@@ -43,8 +43,9 @@ on-air name, ≤10 words, e.g. "The Miracle copper-gold project east of Williams
 copied verbatim from citations, never model-written), `generated_at`.
 
 **Top-up from citations.** `top_up_pool` builds a local digest of deep-dive and discussed roundup articles from
-the last 8 weeks of `podcasts/citations_*.json` (title, source, date, ~25-word summary; deduped by URL; capped
-~60 items). One Sonnet call (thinking off, schema-constrained) proposes cases by **index into that digest**;
+the last 8 weeks of `podcasts/citations_*.json`: every deep-dive article plus the first two discussed roundup
+stories per day (title, source, date, 110-char summary; entities decoded; deduped by URL; newest first, capped at
+120 items, which is about five weeks of a full show). One Sonnet call (thinking off, schema-constrained) proposes cases by **index into that digest**;
 sources are filled from the digest locally, so a URL can't be invented. Prompt rules: a named, concrete,
 real-world subject; Cariboo/BC first; still unresolved (something pending — a vote, a ruling, a build, a
 consultation); reachable by at least four of the seven themes; no either/or questions, no abstractions.
@@ -74,7 +75,8 @@ angle returns an empty string; that day gets the callback only.
 
 ## Cost
 
-- Top-up: ~3–4K input / ~800 output tokens, roughly every 3 weeks (was ~1K/2.5K every ~6 weeks).
+- Top-up: ~7K input / ~800 output tokens (measured against real citations), roughly every 3 weeks
+  (was ~1K/2.5K every ~6 weeks). About 3¢ per top-up at Sonnet list price.
 - Daily: +~200 input tokens in the script and polish prompts (sources block).
 - Net: a few cents a month.
 

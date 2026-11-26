@@ -1,4 +1,4 @@
-"""Tests for the weekly anchor question — selection, no-repetition, and framing.
+"""Tests for the weekly anchor running case — selection, no-repetition, top-up from citations, framing.
 
 State isolation comes from the autouse _isolate_anchor_state fixture in
 conftest.py: select_anchor() writes on the first call of any week, so every test
@@ -57,6 +57,20 @@ class FakeClient:
 FRAMINGS_JSON = '{"0":"a","1":"b","2":"c","3":"d","4":"e","5":"f","6":"g"}'
 
 
+import json
+
+
+def _case(i, *, date_="2026-08-10", **kw):
+    """A running-case pool entry with one dated source."""
+    entry = {
+        "id": f"id-{i}", "subject": f"subj-{i}", "question": f"Case {i}", "premise": f"p{i}",
+        "sources": [{"title": f"T{i}", "source": "Tribune", "url": f"https://x.test/{i}",
+                     "date": date_, "summary": f"s{i}"}],
+    }
+    entry.update(kw)
+    return entry
+
+
 @pytest.fixture
 def pool(monkeypatch):
     """A deterministic pool replacing config/weekly_anchors.json.
@@ -65,12 +79,30 @@ def pool(monkeypatch):
     select_anchor also fires a top-up, which is correct but would consume the
     fake client's canned framing response. TestTopUp covers that path directly.
     """
-    entries = [
-        {"id": f"id-{i}", "question": f"Q {i}?", "dimension": f"dim-{i}", "premise": f"p{i}"}
-        for i in range(wa.MIN_POOL_REMAINING + 3)
-    ]
+    entries = [_case(i) for i in range(wa.MIN_POOL_REMAINING + 3)]
     monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": entries})
     return entries
+
+
+def _write_citations(day, deep=(), roundup=()):
+    """A citations_{day}_x.json in the (tmp) PODCASTS_DIR. roundup: (url, discussed)."""
+    def art(url, discussed=True):
+        return {"title": f"Title {url}", "url": url, "source": "Tribune",
+                "date_published": f"{day}T10:00:00+00:00", "summary": f"About {url}",
+                "discussed": discussed}
+    body = {"segments": {
+        "deep_dive": {"articles": [art(u) for u in deep]},
+        "news_roundup": {"articles": [art(u, d) for u, d in roundup]},
+    }}
+    wa.PODCASTS_DIR.mkdir(parents=True, exist_ok=True)
+    (wa.PODCASTS_DIR / f"citations_{day}_theme.json").write_text(json.dumps(body))
+
+
+def _cases_json(*cases):
+    return json.dumps({"cases": [
+        {"id": c[0], "subject": c[1], "question": f"Case {c[0]}", "premise": "p",
+         "source_indexes": c[2]} for c in cases
+    ]})
 
 
 # ---------------------------------------------------------------------------
@@ -139,46 +171,37 @@ class TestSelectAnchor:
 
     def test_pin_week_wins_over_pool_order(self, monkeypatch):
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [
-            {"id": "ordinary", "question": "Q ordinary?", "dimension": "dim-a"},
-            {"id": "pinned", "question": "Q pinned?", "dimension": "dim-b",
-             "pin_week": "2026-W34"},
+            _case("ordinary"), _case("pinned", pin_week="2026-W34"),
         ]})
         anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient(FRAMINGS_JSON))
-        assert anchor["id"] == "pinned"
+        assert anchor["id"] == "id-pinned"
 
-    def test_seeded_config_pins_the_noema_question_to_2026_w34(self):
-        """The real config, not a fixture — week one must be what was asked for."""
-        anchor = wa.select_anchor(date(2026, 8, 17), client=None)
-        assert anchor["question"] == "Why is everyone in tech so sad?"
-        assert anchor["dimension"] == "labour-meaning"
+    def test_seeded_config_pool_is_empty_since_the_case_format(self):
+        """The W33-W48 abstract questions retired; cases come from citations."""
+        from config_loader import load_weekly_anchors_config
+        assert load_weekly_anchors_config()["pool"] == []
 
     def test_future_pin_is_not_taken_early(self, pool, monkeypatch):
         """Pinning is a statement about a week — pool order must not pre-empt it."""
-        entries = list(pool) + [
-            {"id": "later", "question": "Q later?", "dimension": "dim-later",
-             "pin_week": "2026-W40"},
-        ]
+        entries = list(pool) + [_case("later", pin_week="2026-W40", date_="2026-09-28")]
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": entries})
         # Even when it is the only entry left, a future pin waits its week.
-        used = [{"id": e["id"], "dimension": e["dimension"], "week": "2026-W20"}
-                for e in pool]
+        used = [{"id": e["id"], "subject": e["subject"], "week": "2026-W20"} for e in pool]
         assert wa._pick(entries, used, "2026-W34") is None
-        assert wa._pick(entries, used, "2026-W40")["id"] == "later"
+        assert wa._pick(entries, used, "2026-W40")["id"] == "id-later"
 
     def test_overdue_pin_still_runs(self, monkeypatch):
         """Shipping a week late must not bury the question that was pinned."""
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [
-            {"id": "overdue", "question": "Q overdue?", "dimension": "dim-a",
-             "pin_week": "2026-W34"},
-            {"id": "next", "question": "Q next?", "dimension": "dim-b"},
+            _case("overdue", pin_week="2026-W34"), _case("next"),
         ]})
         anchor = wa.select_anchor(date(2026, 8, 24), client=None)
-        assert anchor["id"] == "overdue"
+        assert anchor["id"] == "id-overdue"
 
     def test_empty_pool_returns_none_rather_than_raising(self, monkeypatch):
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": []})
         assert wa.select_anchor(date(2026, 8, 17), client=None) is None
-        assert any("no eligible anchor" in d for d in wa.drain_degradations())
+        assert any("no eligible running case" in d for d in wa.drain_degradations())
 
 
 # ---------------------------------------------------------------------------
@@ -187,66 +210,94 @@ class TestSelectAnchor:
 
 class TestNoRepetition:
     def test_used_id_is_never_reselected(self, pool):
-        used = [{"id": "id-0", "dimension": "unrelated", "week": "2020-W01"}]
+        used = [{"id": "id-0", "subject": "unrelated", "week": "2020-W01"}]
         eligible = wa._eligible(pool, used, "2026-W34")
         assert "id-0" not in [c["id"] for c in eligible]
 
-    def test_dimension_inside_cooldown_is_skipped(self, pool):
-        recent = wa.iso_week_key(date(2026, 8, 17) - timedelta(weeks=10))
-        used = [{"id": "gone", "dimension": "dim-1", "week": recent}]
-        eligible = wa._eligible(pool, used, "2026-W34")
-        assert "id-1" not in [c["id"] for c in eligible]
+    def test_used_subject_is_never_reselected(self, pool):
+        """Keyed on the real-world thing, so a re-slugged case can't slip back."""
+        used = [{"id": "other-id", "subject": "subj-1", "week": "2020-W01"}]
+        assert "id-1" not in [c["id"] for c in wa._eligible(pool, used, "2026-W34")]
 
-    def test_dimension_past_cooldown_is_eligible_again(self, pool):
-        old = wa.iso_week_key(date(2026, 8, 17) - timedelta(weeks=30))
-        used = [{"id": "gone", "dimension": "dim-1", "week": old}]
-        eligible = wa._eligible(pool, used, "2026-W34")
-        assert "id-1" in [c["id"] for c in eligible]
+    def test_source_url_overlap_blocks_a_case(self, pool):
+        """W42 'leave or stay' came back as W48 'staying put' under a new label."""
+        used = [{"id": "x", "subject": "x", "urls": ["https://x.test/2"], "week": "2026-W30"}]
+        assert "id-2" not in [c["id"] for c in wa._eligible(pool, used, "2026-W34")]
 
-    def test_consecutive_weeks_never_repeat_a_question_or_dimension(self):
-        """Walk the real seeded pool for its full length.
+    def test_case_with_stale_sources_is_ineligible(self):
+        stale = _case("stale", date_="2026-06-01")  # 11 weeks before W34
+        assert wa._eligible([stale], [], "2026-W34") == []
 
-        Length comes from the config, not a literal: a seed added to top the
-        pool up must be walked too, or it is shipped untested.
-        """
-        from config_loader import load_weekly_anchors_config
+    def test_case_older_than_pool_age_is_ineligible(self):
+        old = _case("old", generated_at="2026-07-01")
+        assert wa._eligible([old], [], "2026-W34") == []
 
-        seen_q, seen_dim = set(), set()
-        for i in range(len(load_weekly_anchors_config()["pool"])):
-            monday = date(2026, 8, 17) + timedelta(weeks=i)
-            anchor = wa.select_anchor(monday, client=None)
-            assert anchor is not None, f"pool ran dry at week {i}"
-            assert anchor["question"] not in seen_q
-            assert anchor["dimension"] not in seen_dim
-            seen_q.add(anchor["question"])
-            seen_dim.add(anchor["dimension"])
+    def test_unparseable_source_date_falls_back_to_generated_at(self):
+        fine = _case("fine", date_="", generated_at="2026-08-10")
+        assert [c["id"] for c in wa._eligible([fine], [], "2026-W34")] == ["id-fine"]
 
-    def test_seeded_pool_has_unique_ids_and_dimensions(self):
-        from config_loader import load_weekly_anchors_config
-        entries = load_weekly_anchors_config()["pool"]
-        assert len({e["id"] for e in entries}) == len(entries)
-        assert len({e["dimension"] for e in entries}) == len(entries)
-        assert all(e.get("question") and e.get("premise") for e in entries)
+    def test_legacy_question_without_sources_is_ineligible(self):
+        legacy = {"id": "q", "question": "Is staying put a virtue?", "dimension": "d"}
+        assert wa._eligible([legacy], [], "2026-W34") == []
+
+    def test_consecutive_weeks_never_repeat_a_case(self, monkeypatch):
+        entries = [_case(i, date_="2026-09-01") for i in range(5)]
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": entries})
+        seen = set()
+        for i in range(3):
+            anchor = wa.select_anchor(date(2026, 9, 7) + timedelta(weeks=i), client=None)
+            assert anchor["subject"] not in seen
+            seen.add(anchor["subject"])
+        assert {u["subject"] for u in wa.load_anchor_state()["used"]} == seen
 
 
 # ---------------------------------------------------------------------------
-# Pool top-up
+# Citation digest and pool top-up
 # ---------------------------------------------------------------------------
+
+class TestDigest:
+    def test_digest_reads_recent_citations_only(self):
+        _write_citations("2026-08-14", deep=["https://a"], roundup=[("https://b", True)])
+        _write_citations("2026-05-01", deep=["https://ancient"])
+        _write_citations("2026-08-30", deep=["https://future"])
+        urls = [a["url"] for a in wa.citation_digest(date(2026, 8, 17))]
+        assert urls == ["https://a", "https://b"]
+
+    def test_digest_skips_undiscussed_roundup_and_dedupes(self):
+        _write_citations("2026-08-14", deep=["https://a"],
+                         roundup=[("https://a", True), ("https://skip", False)])
+        assert [a["url"] for a in wa.citation_digest(date(2026, 8, 17))] == ["https://a"]
+
+    def test_digest_takes_only_the_leading_roundup_stories(self):
+        _write_citations("2026-08-14", roundup=[(f"https://r{i}", True) for i in range(6)])
+        assert len(wa.citation_digest(date(2026, 8, 17))) == wa.DIGEST_ROUNDUP_PER_DAY
+
+    def test_digest_titles_are_plain_text_without_outlet_prefix(self):
+        _write_citations("2026-08-14", deep=["https://a"])
+        path = next(wa.PODCASTS_DIR.glob("citations_*.json"))
+        body = json.loads(path.read_text())
+        body["segments"]["deep_dive"]["articles"][0]["title"] = "[Vancouver Sun] B.C.&#039;s mine"
+        path.write_text(json.dumps(body))
+        assert wa.citation_digest(date(2026, 8, 17))[0]["title"] == "B.C.'s mine"
+
+    def test_digest_skips_malformed_files(self):
+        wa.PODCASTS_DIR.mkdir(parents=True, exist_ok=True)
+        (wa.PODCASTS_DIR / "citations_2026-08-13_bad.json").write_text("{not json")
+        (wa.PODCASTS_DIR / "citations_2026-08-12_list.json").write_text("[]")
+        _write_citations("2026-08-14", deep=["https://a"])
+        assert [a["url"] for a in wa.citation_digest(date(2026, 8, 17))] == ["https://a"]
+
 
 class TestTopUp:
     def test_refill_fires_before_the_pool_empties(self, monkeypatch):
         """The threshold exists so a failed top-up costs a warning, not the week."""
-        thin = [
-            {"id": f"t{i}", "question": f"Q{i}?", "dimension": f"d{i}"}
-            for i in range(wa.MIN_POOL_REMAINING - 1)
-        ]
+        thin = [_case(f"t{i}") for i in range(wa.MIN_POOL_REMAINING - 1)]
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": thin})
-        generated = ('{"anchors":[{"id":"gen","question":"Qg?","dimension":"dg",'
-                     '"premise":"p"}]}')
-        client = FakeClient(generated, FRAMINGS_JSON)
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
+        client = FakeClient(_cases_json(("gen", "s-gen", [0, 1])), FRAMINGS_JSON)
         anchor = wa.select_anchor(date(2026, 8, 17), client=client)
         # Still serves from the seeded pool this week — the refill is for later.
-        assert anchor["id"] == "t0"
+        assert anchor["id"] == "id-t0"
         assert "gen" in {e["id"] for e in wa.load_anchor_state()["generated"]}
 
     def test_healthy_pool_makes_no_top_up_call(self, pool):
@@ -256,53 +307,68 @@ class TestTopUp:
 
     def test_exhausted_pool_triggers_generation(self, monkeypatch):
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": []})
-        generated = ('{"anchors":[{"id":"gen-1","question":"Q gen?",'
-                     '"dimension":"dim-z","premise":"pz"}]}')
-        client = FakeClient(generated, FRAMINGS_JSON)
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
+        client = FakeClient(_cases_json(("gen-1", "s1", [0, 1])), FRAMINGS_JSON)
         anchor = wa.select_anchor(date(2026, 8, 17), client=client)
-        assert anchor is not None
         assert anchor["id"] == "gen-1"
         assert anchor["origin"] == "generated"
+        assert [s["url"] for s in anchor["sources"]] == ["https://a", "https://b"]
+        used = wa.load_anchor_state()["used"][-1]
+        assert used["subject"] == "s1" and used["urls"] == ["https://a", "https://b"]
 
-    def test_generated_entries_persist_for_later_weeks(self, monkeypatch):
-        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": []})
-        generated = ('{"anchors":[{"id":"gen-1","question":"Q1?","dimension":"dim-y",'
-                     '"premise":"p"},{"id":"gen-2","question":"Q2?","dimension":"dim-z",'
-                     '"premise":"p"}]}')
-        wa.select_anchor(date(2026, 8, 17), client=FakeClient(generated, FRAMINGS_JSON))
-        state = wa.load_anchor_state()
-        assert {e["id"] for e in state["generated"]} == {"gen-1", "gen-2"}
+    def test_top_up_fills_sources_from_digest_indexes(self):
+        _write_citations("2026-08-14", deep=["https://a", "https://b", "https://c"])
+        fresh = wa.top_up_pool(FakeClient(_cases_json(("g", "s", [2, 0]))), used=[],
+                               today=date(2026, 8, 17))
+        assert [s["url"] for s in fresh[0]["sources"]] == ["https://c", "https://a"]
+        assert fresh[0]["sources"][0]["summary"] == "About https://c"
+        assert fresh[0]["generated_at"] == "2026-08-17"
+
+    def test_invalid_indexes_dropped_and_thin_cases_discarded(self):
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
+        body = _cases_json(("thin", "s1", [0, 0, 99, -1]), ("ok", "s2", [1, 0, 7]))
+        fresh = wa.top_up_pool(FakeClient(body), used=[], today=date(2026, 8, 17))
+        assert [e["id"] for e in fresh] == ["ok"]
+        assert len(fresh[0]["sources"]) == 2
+
+    def test_malformed_generated_entries_are_dropped(self):
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
+        body = json.dumps({"cases": [
+            {"question": "no id", "source_indexes": [0, 1]},
+            {"id": "ok", "subject": "s", "question": "Q", "premise": "", "source_indexes": [0, 1]},
+        ]})
+        fresh = wa.top_up_pool(FakeClient(body), used=[], today=date(2026, 8, 17))
+        assert [e["id"] for e in fresh] == ["ok"]
+
+    def test_no_citations_degrades_without_a_call(self):
+        client = FakeClient()
+        assert wa.top_up_pool(client, used=[], today=date(2026, 8, 17)) == []
+        assert client.calls == 0
+        assert any("no recent citations" in d for d in wa.drain_degradations())
 
     def test_failed_top_up_degrades_instead_of_raising(self, monkeypatch):
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": []})
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
         client = FakeClient(RuntimeError("api down"))
         assert wa.select_anchor(date(2026, 8, 17), client=client) is None
-        details = wa.drain_degradations()
-        assert any("top-up" in d for d in details)
+        assert any("top-up" in d for d in wa.drain_degradations())
 
-    def test_malformed_generated_entries_are_dropped(self, monkeypatch):
-        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": []})
-        body = ('{"anchors":[{"question":"no id"},'
-                '{"id":"ok","question":"Q?","dimension":"d"}]}')
-        fresh = wa.top_up_pool(FakeClient(body), used=[])
-        assert [e["id"] for e in fresh] == ["ok"]
-
-    def test_top_up_prompt_carries_every_used_question_and_dimension(self, monkeypatch):
+    def test_top_up_prompt_carries_digest_and_used_subjects(self, monkeypatch):
         captured = {}
 
         def _fake_call(client, prompt, max_tokens, schema, log_usage=None):
             captured["prompt"] = prompt
-            captured["schema"] = schema
-            return {"anchors": []}
+            return {"cases": []}
 
         monkeypatch.setattr(wa, "_call_claude", _fake_call)
-        wa.top_up_pool(object(), used=[
-            {"question": "Spent one?", "dimension": "dim-a"},
-            {"question": "Spent two?", "dimension": "dim-b"},
+        _write_citations("2026-08-14", deep=["https://a"])
+        wa.top_up_pool(object(), today=date(2026, 8, 17), used=[
+            {"question": "Spent case", "subject": "spent-subject"},
+            {"question": "Old abstract question?"},
         ])
-        assert "Spent one?" in captured["prompt"]
-        assert "Spent two?" in captured["prompt"]
-        assert "dim-a" in captured["prompt"] and "dim-b" in captured["prompt"]
+        assert "[0] 2026-08-14 · Tribune · Title https://a — About https://a" in captured["prompt"]
+        assert "Spent case" in captured["prompt"] and "spent-subject" in captured["prompt"]
+        assert "Old abstract question?" in captured["prompt"]
 
 
 # ---------------------------------------------------------------------------
@@ -322,7 +388,7 @@ class TestFramings:
 
     def test_no_client_yields_an_anchor_without_framings(self, pool):
         anchor = wa.select_anchor(date(2026, 8, 17), client=None)
-        assert anchor["question"] == "Q 0?"
+        assert anchor["question"] == "Case 0"
         assert anchor["framings"] == {}
 
     def test_out_of_range_weekday_keys_are_discarded(self, pool):
@@ -350,9 +416,12 @@ class TestFramings:
 
 class TestPromptSurface:
     ANCHOR = {
-        "question": "Why is everyone in tech so sad?",
-        "premise": "An emotional recession has settled over knowledge work.",
-        "framings": {"1": "What do ranchers know that knowledge workers don't?"},
+        "question": "The Miracle copper-gold project",
+        "premise": "Osiris Copper has an option on the property east of Williams Lake.",
+        "framings": {"1": "What does exploration mean for ranchers near Mount Polley?"},
+        "sources": [{"title": "Osiris Copper to target Miracle", "source": "My Cariboo Now",
+                     "url": "https://x.test/1", "date": "2026-11-23",
+                     "summary": "Osiris Copper has entered an agreement."}],
     }
 
     def test_no_anchor_renders_nothing(self):
@@ -361,35 +430,44 @@ class TestPromptSurface:
 
     def test_block_carries_question_theme_premise_and_framing(self):
         block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "Why is everyone in tech so sad?" in block
+        assert "The Miracle copper-gold project" in block
         assert "Working Lands & Industry" in block
-        assert "emotional recession" in block
-        assert "What do ranchers know" in block
+        assert "east of Williams Lake" in block
+        assert "ranchers near Mount Polley" in block
 
     def test_missing_framing_omits_the_line_without_breaking(self):
         block = wa.format_anchor_for_prompt(self.ANCHOR, 5, "Cariboo Local Affairs")
         assert "TODAY'S ANGLE" not in block
-        assert "Why is everyone in tech so sad?" in block
+        assert "The Miracle copper-gold project" in block
 
-    def test_block_instructs_the_hosts_to_name_it(self):
-        """Unlike the super-cycle focus, the anchor is spoken. Inverse of
-        test_no_prompt_surface_names_the_rotation in test_super_cycles.py."""
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry").lower()
-        assert "say the question out loud" in block
-
-    def test_block_carries_the_drop_it_escape_hatch(self):
-        """The single guard against seven days of manufactured connections."""
+    def test_block_carries_case_sources_with_outlet_and_date(self):
         block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "DOES NOT REACH THE QUESTION, DROP IT COMPLETELY" in block
+        assert "SOURCES ON THE CASE" in block
+        assert "Osiris Copper to target Miracle (My Cariboo Now, 2026-11-23)" in block
+
+    def test_case_without_sources_omits_the_sources_block(self):
+        anchor = {k: v for k, v in self.ANCHOR.items() if k != "sources"}
+        assert "SOURCES ON THE CASE" not in wa.format_anchor_for_prompt(anchor, 1, "X")
+
+    def test_block_requires_a_named_sourced_mention_every_day(self):
+        """You couldn't tell W33-W48 had a theme: the old block hid it."""
+        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
+        assert "same short name every day" in block
+        assert "ONE sourced line" in block
+
+    def test_block_keeps_the_no_manufactured_bridge_rule(self):
+        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
+        assert "never build a speculative bridge" in block
 
     def test_block_is_padded_so_the_template_reads_the_same_either_way(self):
         block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
         assert block.startswith("\n") and block.endswith("\n")
 
     def test_braces_in_generated_text_do_not_break_formatting(self):
-        anchor = dict(self.ANCHOR, framings={"1": "a {curly} brace and a {0}"})
+        anchor = dict(self.ANCHOR, framings={"1": "a {curly} brace and a {0}"},
+                      sources=[dict(self.ANCHOR["sources"][0], summary="odd {x} text")])
         block = wa.format_anchor_for_prompt(anchor, 1, "Working Lands & Industry")
-        assert "{curly}" in block
+        assert "{curly}" in block and "odd {x} text" in block
 
 
 # ---------------------------------------------------------------------------
@@ -413,6 +491,14 @@ class TestPruning:
         state = {"assigned": {}, "generated": [],
                  "used": [{"id": "ancient", "dimension": "d", "week": "2023-W01"}]}
         assert wa._prune(state, "2026-W34")["used"] == []
+
+    def test_prune_drops_legacy_and_stale_generated_entries(self):
+        state = {"assigned": {}, "used": [], "generated": [
+            {"id": "legacy", "question": "Is staying put a virtue?", "dimension": "d"},
+            _case("stale", generated_at="2026-06-01"),
+            _case("fresh", generated_at="2026-08-10"),
+        ]}
+        assert [g["id"] for g in wa._prune(state, "2026-W34")["generated"]] == ["id-fresh"]
 
 
 # ---------------------------------------------------------------------------

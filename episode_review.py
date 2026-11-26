@@ -1172,7 +1172,7 @@ def render_cycle(rows: list[dict], anchor: str | None) -> str:
         else:
             lede = (f"<p class=\"cycle-now\"><strong>{escape(today['day'])} &middot; "
                     f"{escape(today['theme'])}</strong> &mdash; no super-cycle; the plain theme runs.</p>")
-    q = f"<p class=\"note\">This week's anchor question: <em>{escape(anchor)}</em></p>" if anchor else ""
+    q = f"<p class=\"note\">This week's running case: <em>{escape(anchor)}</em></p>" if anchor else ""
     body = []
     for r in rows:
         if r["focus"]:
