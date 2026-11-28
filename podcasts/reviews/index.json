@@ -307,7 +307,7 @@
       "stances": "kept",
       "beats": "kept",
       "landing": "loose",
-      "theme": "loose"
+      "theme": "kept"
     },
     "theme": "Cariboo Local Affairs"
   },
@@ -607,7 +607,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "loose"
+    },
+    "theme": "Wild Spaces & Outdoor Life"
   },
   {
     "date": "2026-11-26",
@@ -917,7 +928,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Indigenous Lands & Innovation"
   },
   {
     "date": "2026-11-25",
@@ -1225,7 +1247,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech"
   },
   {
     "date": "2026-11-24",
@@ -1544,7 +1577,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Working Lands & Industry"
   },
   {
     "date": "2026-11-23",
@@ -1840,7 +1884,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Arts, Culture & Digital Storytelling"
   },
   {
     "date": "2026-11-22",
@@ -2129,7 +2184,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "kept",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Science, Wonder & the Natural World"
   },
   {
     "date": "2026-11-21",
@@ -2415,7 +2481,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Cariboo Local Affairs"
   },
   {
     "date": "2026-11-20",
@@ -2704,7 +2781,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Wild Spaces & Outdoor Life"
   },
   {
     "date": "2026-11-19",
@@ -3004,7 +3092,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "loose",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Indigenous Lands & Innovation"
   },
   {
     "date": "2026-11-18",
@@ -3297,7 +3396,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "kept",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech"
   },
   {
     "date": "2026-11-17",
@@ -3579,7 +3689,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Working Lands & Industry"
   },
   {
     "date": "2026-11-16",
@@ -3857,7 +3978,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Arts, Culture & Digital Storytelling"
   },
   {
     "date": "2026-11-15",
@@ -4156,7 +4288,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "drift"
+    },
+    "theme": "Science, Wonder & the Natural World"
   },
   {
     "date": "2026-11-14",
@@ -4401,7 +4544,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Cariboo Local Affairs"
   },
   {
     "date": "2026-11-13",
@@ -4674,7 +4828,18 @@
           "Local knowledge, crew reporting and dated, named signage for burned roads"
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "loose",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Wild Spaces & Outdoor Life"
   },
   {
     "date": "2026-11-12",
@@ -4946,7 +5111,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "drift",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Indigenous Lands & Innovation"
   },
   {
     "date": "2026-11-11",
@@ -5210,7 +5386,18 @@
           }
         ]
       }
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Repair Culture & Practical Tech"
   },
   {
     "date": "2026-11-10",
@@ -5455,7 +5642,18 @@
           "aired": true
         }
       ]
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Working Lands & Industry"
   },
   {
     "date": "2026-11-09",
@@ -5681,7 +5879,18 @@
           "aired": false
         }
       ]
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "none",
+      "landing": "loose",
+      "theme": "none"
+    },
+    "theme": "Arts, Culture & Digital Storytelling"
   },
   {
     "date": "2026-11-08",
@@ -5941,7 +6150,18 @@
           "aired": false
         }
       ]
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Science, Wonder & the Natural World"
   },
   {
     "date": "2026-11-07",
@@ -6098,7 +6318,18 @@
           "aired": false
         }
       ]
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "drift"
+    },
+    "theme": "Cariboo Local Affairs"
   },
   {
     "date": "2026-11-06",
@@ -6229,7 +6460,18 @@
         }
       ],
       "anchor": "When is keeping the peace worth more than being right?"
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "drift"
+    },
+    "theme": "Wild Spaces & Outdoor Life"
   },
   {
     "date": "2026-11-05",
@@ -6360,7 +6602,18 @@
         }
       ],
       "anchor": "When is keeping the peace worth more than being right?"
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "drift",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Indigenous Lands & Innovation"
   },
   {
     "date": "2026-11-04",
@@ -6374,7 +6627,18 @@
       "tell_hits": 0,
       "roundup_cite_pct": 72.2,
       "deep_dive_cite_pct": 100.0
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "drift",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech"
   },
   {
     "date": "2026-11-03",
@@ -6388,7 +6652,18 @@
       "tell_hits": 1,
       "roundup_cite_pct": 72.2,
       "deep_dive_cite_pct": 100.0
-    }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "none",
+      "landing": "loose",
+      "theme": "none"
+    },
+    "theme": "Working Lands & Industry"
   },
   {
     "date": "2026-11-02",
@@ -6402,7 +6677,18 @@
       "tell_hits": 0,
       "roundup_cite_pct": 100.0,
       "deep_dive_cite_pct": 100.0
-    }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "drift",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "none",
+      "landing": "loose",
+      "theme": "none"
+    },
+    "theme": "Arts, Culture & Digital Storytelling"
   },
   {
     "date": "2026-11-01",
