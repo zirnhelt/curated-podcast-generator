@@ -2393,6 +2393,21 @@
       "theme_day": 0,
       "status": "pending",
       "used_at": null
+    },
+    {
+      "id": "e17e371e",
+      "type": "feedback",
+      "message_id": "<69F9E7C0-C5C4-4623-8168-A2F354F1684B@gmail.com>",
+      "from_address": "z***@gmail.com",
+      "from_producer": false,
+      "subject": "Feedback on today's deep dive episode",
+      "received_at": "2026-11-29T14:48:15-07:00",
+      "body_text": "\ufeffIn today's episode in the deep dive, I noticed that the theme for the week or super cycle was climate change or something like that, but we ended up going pretty deep into the cosmos before we ended up touching anything about the climate change and I found that, even though there were connections between the stories that the overall overarching storyline was pretty disjointed, and I'm hoping that we can do a little bit more of a mindful, thoughtful storyboard for the deep dive going forward Tha",
+      "extracted_urls": [],
+      "theme_tag": "Wild Spaces & Outdoor Life",
+      "theme_day": 4,
+      "status": "pending",
+      "used_at": null
     }
   ],
   "seen_gmail_ids": [
@@ -2582,6 +2597,7 @@
     "1a2203d00b36899b",
     "1a222f12311af5c3",
     "1a222b0197ce701b",
-    "1a228179b472b18e"
+    "1a228179b472b18e",
+    "1a22947e4d1b6475"
   ]
 }
