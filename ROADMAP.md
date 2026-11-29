@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-23..2026-11-27) — 1 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-11-23..2026-11-29) — 1 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -49,8 +49,8 @@ close one; it comes back only if the reviews raise it 2 more times._
       deep_dive_citations_matched 2 of deep_dive_citations_total 4, against 15 of 18 for the
       roundup. The review notes the expand pass may pull claims from outside the four deep dive
       sources. Checking whether expansion-added claims are attributed to their sources, and
-      failing or flagging unattributed ones, would close this. (seen in 2 reviews, latest
-      2026-11-27)
+      failing or flagging unattributed ones, would close this. (seen in 3 reviews, latest
+      2026-11-29)
 
 <!-- reviews:end -->
 
