@@ -1,5 +1,318 @@
 [
   {
+    "date": "2026-11-29",
+    "title": "Episode Review — Science, Wonder & the Natural World, November 29, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-29.html",
+    "content_html": "<p class=\"meta\">Theme: Science, Wonder &amp; the Natural World. Focus: Earth Systems &amp; Climate Science (week 3 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46240943470\">46240943470</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Two of five held articles released; five still held by focus routing</h3>\n<p>Focus routing released 2 articles and held 5. The two released were a lemur study held since 2026-11-23 and a cactus drought study held since 2026-11-24. The five still held were targeted at Wildfire &amp; Climate Resilience, Agriculture &amp; Ranching (two), Digital Life &amp; Security, and Health, Wellness &amp; Aging. Tonight's focus was Earth Systems &amp; Climate Science, so none of the held items matched it.</p>\n<p>Of the 83 articles loaded, 43 were theme and 38 were bonus. Deduplication filtered 63. Those figures leave the held backlog in place and make it the constraint on what can air.</p>\n\n<h3>Roundup cut 38 stories by airtime budget, and 19 on-theme candidates went unused</h3>\n<p>The roundup pool kept 18 stories (13 theme, 5 local). The airtime budget cut 38 from that pool. This is by design: the pool is larger than one segment can air, and a cut story can resurface on a better-matched day. The episode still carried 4 deep dives, and 19 on-theme candidates were never aired.</p>\n<p>Roundup citations matched 10 of 18. The deep-dive citations matched 4 of 4. The gap sits entirely in the roundup, so check whether the citation matcher is failing on roundup-style source titles before blaming the sources.</p>\n\n<h3>Script shipped at 3625 words after a 3086-word first draft</h3>\n<p>The first draft came in at 3086 words against a 3400-word target and went back for one expand pass. The shipped script is 3625 words, above target. Audio runtime is 23.9 minutes.</p>\n\n<h3>Three short TTS segments were retried; three stayed short and the longer take was kept</h3>\n<p>Three TTS takes came back shorter than their word count predicted. Each was retried once, and all three retries remained short. The longer of the two takes was kept in each case, so no content was dropped from the episode. The short takes could still mean slightly clipped delivery in those spots, so listen to them on the next review.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan closely, but the deep dive drifts from the plan's landing and the bridges and stories are reordered. The main gap is the deep dive adds an extended BepiColombo and Sentinel-1 segment that the plan folded into beats, and the Cariboo beat is recast as a logbook question rather than the planned ground-observer argument.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>83</td></tr>\n<tr><td>Kept after dedup</td><td>63</td></tr>\n<tr><td>Held / released</td><td>2 released, 5 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.92, 3625 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 48% of the words</td></tr>\n<tr><td>Audio</td><td>23.9 min</td></tr>\n<tr><td>Audio size</td><td>21.9 MB</td></tr>\n<tr><td>Citations matched</td><td>10/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>305 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>85,225</td></tr>\n<tr><td>API calls</td><td>125 total: openai-tts 100 · claude 12 · cohere 5 · brave-answers 4 · brave-search 3 · kagi-extract 1</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.68 at list price: OpenAI TTS $0.346 · Brave Answers $0.164 · Anthropic $0.151 · Brave Search $0.015 · Kagi Extract $0.004 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
+    "published": "2026-11-29T10:06:04+00:00",
+    "metrics": {
+      "audio_minutes": 23.9,
+      "script_words": 3625,
+      "tell_hits": 0,
+      "roundup_cite_pct": 55.6,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.684
+    },
+    "summary": {
+      "level": "good",
+      "label": "Shipped clean",
+      "summary": "Nothing broke and nothing fell back.",
+      "theme": "Science, Wonder & the Natural World",
+      "kpis": [
+        [
+          "Episode",
+          "23.9 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,625",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "10/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.68",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:26 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [],
+      "cycle": [
+        {
+          "date": "2026-11-23",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Music & Live Performance",
+          "week": 2,
+          "of": 5,
+          "next": "Visual Arts & Heritage",
+          "event": null
+        },
+        {
+          "date": "2026-11-24",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Mining & Energy",
+          "week": 3,
+          "of": 4,
+          "next": "Tourism & the Outdoor Economy",
+          "event": null
+        },
+        {
+          "date": "2026-11-25",
+          "day": "Wed",
+          "today": false,
+          "theme": "Gear, Gadgets & Practical Tech",
+          "focus": "Homestead & Off-Grid Tech",
+          "week": 2,
+          "of": 5,
+          "next": "Digital Life & Security",
+          "event": null
+        },
+        {
+          "date": "2026-11-26",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Economic Development",
+          "week": 3,
+          "of": 4,
+          "next": "Guardians & Land Stewardship",
+          "event": null
+        },
+        {
+          "date": "2026-11-27",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Recreation & Backcountry Access",
+          "week": 3,
+          "of": 4,
+          "next": "Conservation & the Environment",
+          "event": null
+        },
+        {
+          "date": "2026-11-28",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-11-29",
+          "day": "Sun",
+          "today": true,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Earth Systems & Climate Science",
+          "week": 3,
+          "of": 5,
+          "next": "Discovery, Health & How Science Works",
+          "event": null
+        }
+      ],
+      "anchor": "Is staying put a virtue or a failure of nerve?",
+      "focus": {
+        "name": "Sky & Cosmos",
+        "centred": true,
+        "moved_from": "Earth Systems & Climate Science"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+          "title": "[ScienceDaily] Scientists discover mysterious lakes more than a mile beneath the Red Sea",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://nautil.us/this-well-known-butterfly-is-actually-three-species-in-disguise-1286972/",
+          "title": "[Nautilus] This Well-Known Butterfly is Actually Three Species in Disguise",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.livescience.com/archaeology/human-evolution/scientists-may-have-discovered-new-branch-on-the-human-family-tree-100-000-year-old-tooth-in-china-suggests",
+          "title": "[livescience.com] Four Guangxi fossil teeth point to Denisovans and another ancient lineage",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.wired.com/story/dark-matter-might-have-its-own-periodic-table-of-invisible-particles/",
+          "title": "[WIRED] Dark Matter Might Have Its Own Periodic Table of Invisible Particles",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://physicsworld.com/a/traces-of-deepest-known-explosive-volcanism-found-near-the-challenger-deep/",
+          "title": "[physicsworld.com] Scientists propose supercritical fluids drove deep Mariana volcanic eruptions",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.404media.co/the-birds-are-listening-scientists-used-seabirds-to-track-hidden-ships/",
+          "title": "[404 Media] The Birds Are Listening: Scientists Used Seabirds to Track Hidden Ships",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm",
+          "title": "[ScienceDaily] Earth’s tectonic engine may have switched on 2.5 billion years ago",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.wired.com/story/scientists-tried-to-kill-this-dirt-but-it-wouldnt-die/",
+          "title": "[WIRED] Scientists Tried to Kill This Dirt, but It Wouldn’t Die",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://phys.org/news/2026-11-robot-submarine-exploring-world-deepest.html",
+          "title": "[phys.org] Deep-sea robot finds deepest volcanic deposits near Challenger Deep",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://nautil.us/the-scientist-who-wants-to-save-cranberries-1287118/",
+          "title": "[Nautilus] The Scientist Who Wants to Save Cranberries",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://scienceblog.com/galaxy-simulations-suggest-the-norma-arm-is-a-bar-driven-star-forming-shock-front-not-a-spiral-arm-reinterpreting-masers-once-attributed-to-spiral-structure/",
+          "title": "[scienceblog.com] Milky Way study recasts part of Norma arm as star-forming bar shock",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencealert.com/forget-planet-nine-hints-of-a-second-secret-world-emerge-from-the-edge-of-the-solar-system",
+          "title": "[ScienceAlert] Astronomers Find Signs of a SECOND Earth-Like World in The Space Beyond Neptune",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.wired.com/story/el-nino-record-california-marine-heat-wave/",
+          "title": "[WIRED] El Niño Is Driving a Record Marine Heat Wave Off the California Coast",
+          "source": "",
+          "theme_pct": 90,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://newatlas.com/space/planet-size-twice-earth-solar-systems-darkness/",
+          "title": "[New Atlas] Planet twice the size of Earth detected in the Solar System’s darkness",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/lightning-strikes-could-more-than-double-by-2100-thanks-to-climate-change/",
+          "title": "[Scientific American] Lightning strikes could more than double by 2100 thanks to climate change",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Who should hold the record of long-term observation — the patient observer who stays with one site, or the larger instruments and labs that confirm and extend the findings — and what would show that staying has earned its place?",
+        "riley": "Long-term staying is the engine of science: wide surveys and sustained watches build censuses and patterns that one-time visits cannot, and the method and data must be funded as a durable record, not a project.",
+        "casey": "Discoveries and records depend on people and institutions who keep following up, and a consistent method can outlast its builder only if it is written down and someone keeps running it; the costs of ground work and sustained funding are routinely underestimated.",
+        "resolution": "They agreed that the long record must be funded as a record and that the method must be written down, but did not settle who should hold it; Riley said the answer is the logbook and asked to revisit once someone has kept one for a decade.",
+        "topics": [
+          "Euclid quasar discovery and the division of labour between survey and follow-up telescopes",
+          "BepiColombo's arrival at Mercury and the setbacks along its route",
+          "Sentinel-1 satellite measurements of coastal subsidence in African cities",
+          "Local long-term observation in the Cariboo region and the funding of data continuity",
+          "Who maintains long-term records after the observer leaves"
+        ],
+        "sources": [
+          {
+            "title": "Euclid survey identifies ancient quasar, Webb measures black-hole mass",
+            "url": "https://www.space.com/astronomy/black-holes/dark-universe-detective-telescope-discovers-most-distant-and-ancient-supermassive-black-hole-powered-quasar"
+          },
+          {
+            "title": "European-Japanese BepiColombo enters Mercury orbit ahead of two-probe science mission",
+            "url": "https://apnews.com/article/mercury-bepicolombo-space-planet-esa-0c80bbf2039ed4f6ee4a34426b3594a0"
+          },
+          {
+            "title": "ESA's Euclid telescope finds record quasar beyond its survey reach",
+            "url": "https://skyandtelescope.org/astronomy-news/record-breaking-black-hole-beacon-shines-from-the-early-universe/"
+          },
+          {
+            "title": "Satellite study finds sinking African cities face higher coastal flood risks",
+            "url": "https://phys.org/news/2026-11-satellite-reveal-worsen-africa-coastal.html"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Science, Wonder & the Natural World"
+  },
+  {
     "date": "2026-11-28",
     "title": "Episode Review — Cariboo Local Affairs, November 28, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-28.html",
@@ -6716,20 +7029,6 @@
       "tell_hits": 1,
       "roundup_cite_pct": 66.7,
       "deep_dive_cite_pct": 80.0
-    }
-  },
-  {
-    "date": "2026-10-30",
-    "title": "Episode Review — Cariboo Signals, October 30, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-10-30.html",
-    "content_html": "<p class=\"meta\">Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/41024117899\">41024117899</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Two deep dives and a short episode, with a roundup cut by the airtime budget</h3>\n<p>The episode shipped with <code>deep_dive_count</code> at 2, both on the wildfire recovery thread: one from My Cariboo Now on rehabilitation projects planned in the Chilcotin, one from the 100 Mile Free Press on recovery supports still open to Cariboo residents. The debate question was whether responsibility for post-fire slope failure after containment should sit with a funded, deadlined schedule like the fire line. <code>casey_deep_dive_word_pct</code> was 49, and the voice ratio, Casey over Riley, was 0.94.</p>\n<p>The first script draft came in at 2518 words against a target of 3400, so it went back for one expand pass. What shipped was 3931 words, above target. That is the reverse of the usual pattern: the thin first draft was the problem, and the expand pass fixed it. <code>roundup_dropped</code> recorded 36 stories cut from the roundup pool by the airtime budget (NEWS_ROUNDUP_COUNT). The pool was larger than one segment can carry, so those stories stay available for a later day.</p>\n<p>Citation alignment on the roundup was 16 of 18 matched. On the deep dives it was 1 of 2. The deep-dive shortfall is the one to check: the single unmatched citation is on a segment that carries the debate, so a source attribution may be off in the part listeners will weigh most.</p>\n\n<h3>Two short TTS takes, one still short after retry</h3>\n<p><code>tts_short_segments</code> recorded 2 takes that came back shorter than their word count predicts. Each was retried once. One retry remained short, and the longer of the two takes was kept, so no script content was dropped from the episode. The two short takes were the only audio warnings this run, and no other warnings were raised.</p>\n<p>The retry logic is doing its job here. If short takes become a regular occurrence, the place to look is the TTS segment-length check in the render step rather than the script, since the script length was on target.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>2 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.94, 3931 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 49% of the words</td></tr>\n<tr><td>Audio</td><td>24.0 min</td></tr>\n<tr><td>Audio size</td><td>22.0 MB</td></tr>\n<tr><td>Citations matched</td><td>16/18 roundup, 1/2 deep dive</td></tr>\n<tr><td>Feed</td><td>275 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>86,973</td></tr>\n<tr><td>API calls</td><td>29 total: claude 13 · brave-search 7 · kagi-extract 5 · brave-answers 4</td></tr>\n</tbody>\n</table>",
-    "published": "2026-10-30T10:05:57+00:00",
-    "metrics": {
-      "audio_minutes": 24.0,
-      "script_words": 3931,
-      "tell_hits": 0,
-      "roundup_cite_pct": 88.9,
-      "deep_dive_cite_pct": 50.0
     }
   }
 ]
