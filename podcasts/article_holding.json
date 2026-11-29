@@ -457,7 +457,8 @@
     "target_weekday": 6,
     "target_focus_slug": "earth-systems",
     "target_focus_name": "Earth Systems & Climate Science",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-11-29"
   },
   "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/": {
     "article": {
@@ -621,7 +622,8 @@
     "target_weekday": 6,
     "target_focus_slug": "earth-systems",
     "target_focus_name": "Earth Systems & Climate Science",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-11-29"
   },
   "https://newatlas.com/space/planet-size-twice-earth-solar-systems-darkness/": {
     "article": {
@@ -659,7 +661,8 @@
     "target_weekday": 6,
     "target_focus_slug": "earth-systems",
     "target_focus_name": "Earth Systems & Climate Science",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-11-29"
   },
   "https://www.tomshardware.com/tech-industry/supercomputers/japans-most-powerful-supercomputer-may-have-been-hacked-over-4-000-users-personal-data-stolen-investigation-opened-into-fugaku-breach-after-unauthorized-software-installed": {
     "article": {
@@ -829,7 +832,7 @@
       "id": "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/",
       "url": "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/",
       "title": "[RealAgriculture] Chasing 300-bushel corn, crop stress, and a smarter fertilizer spend | Wheat Pete's Word, Nov 25",
-      "content_html": "<img src=\"https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2026/11/Word-Nov-25.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F11%2Fchasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIt\u2019s late November, seed buying season is underway in Ontario, and newly released corn performance trials have host Peter \u201cWheat Pete\u201d Johnson eyeing the 300-bushel-per-acre mark. On this episode of Wheat Pete\u2019s Word, Johnson congratulates RealAgriculture founder Shaun Haney on his CAMA Lifetime Achievement Award before diving into grower plot data and agronomic questions. He... Read More",
+      "content_html": "<img src=\"https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2026/11/Word-Nov-25.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F11%2Fchasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIt\u2019s late November, seed buying season is underway in Ontario, and newly released corn performance trials have host Peter \u201cWheat Pete\u201d Johnson eyeing the 300-bushel-per-acre mark. On this episode of Wheat Pete\u2019s Word, Johnson congratulates RealAgriculture founder Shaun Haney on his CAMA Lifetime Achievement Award before diving into grower plot data and agronomic questions. He... Read More",
       "summary": "It\u2019s late November, seed buying season is underway in Ontario, and newly released corn performance trials have host Peter \u201cWheat Pete\u201d Johnson eyeing the 300-bushel-per-acre mark. On this episode of Wheat Pete\u2019s Word, Johnson congratulates RealAgriculture founder Shaun Haney on his CAMA Lifetime",
       "_excerpt": "It\u2019s late November, seed buying season is underway in Ontario, and newly released corn performance trials have host Peter \u201cWheat Pete\u201d Johnson eyeing the 300-bushel-per-acre mark. On this episode of Wheat Pete\u2019s Word, Johnson congratulates RealAgriculture founder Shaun Haney on his CAMA Lifetime Achievement Award before diving into grower plot data and agronomic questions. He... Read More",
       "date_published": "2026-11-25T21:33:47+00:00",
@@ -843,11 +846,11 @@
       "_quality": 58,
       "_relevance": 75,
       "_local": 35,
-      "_theme_score": 67,
+      "_theme_score": 68,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 61,
+      "_composite_podcast": 56,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -855,13 +858,13 @@
       "_niche": false,
       "image": "https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2026/11/Word-Nov-25.jpg",
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-11-27T06:10:28.438624+00:00"
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-11-28T06:08:13.416416+00:00"
       },
       "_boosted_score": 64
     },
-    "held_date": "2026-11-28",
+    "held_date": "2026-11-29",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
@@ -1037,7 +1040,7 @@
       "id": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
       "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
       "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
-      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Foctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Doctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nOctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
+      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Foctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Doctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nOctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
       "summary": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software",
       "_excerpt": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
       "date_published": "2026-11-26T11:43:21+00:00",
@@ -1051,20 +1054,25 @@
       "_quality": 68,
       "_relevance": 88,
       "_local": 0,
-      "_theme_score": 65,
-      "_theme_score_raw": 8,
+      "_theme_score": 48,
+      "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 54,
+      "_composite_podcast": 42,
       "_keyword_matches": 0,
       "_category": "homelab",
       "_source_category": "homelab",
       "_is_bonus": true,
       "_niche": false,
       "image": "https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-11-27T06:10:28.438624+00:00"
+      },
       "_boosted_score": 66
     },
-    "held_date": "2026-11-27",
+    "held_date": "2026-11-29",
     "target_date": "2026-12-02",
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
@@ -1400,5 +1408,173 @@
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
     "status": "aired_early"
+  },
+  "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust": {
+    "article": {
+      "id": "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust",
+      "url": "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust",
+      "title": "[Castanet.net - Canada] New commissioner has a plan to bring back Indigenous languages \u2014 and rebuild trust",
+      "content_html": "<img src=\"https://www.castanet.net/content/2026/11/84219e80b62b55bf5f9c895d462fe82cf023c54e684b6b1ed5120884a028f3b4.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F639425%2FNew-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nWhen Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\"\n\nHer parents didn't speak English. Neither did she. Her childhood home in Saulteaux Firs...",
+      "summary": "When Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\" Her parents didn't speak English. Neither did she. Her childhood home in Saulteaux Firs...",
+      "_excerpt": "When Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\" Her parents didn't speak English. Neither did she. Her childhood home in Saulteaux Firs...",
+      "date_published": "2026-11-28T22:40:00+00:00",
+      "authors": [
+        {
+          "name": "Castanet.net - Canada",
+          "url": "https://castanet.net"
+        }
+      ],
+      "ai_score": 64,
+      "_quality": 70,
+      "_relevance": 72,
+      "_local": 35,
+      "_theme_score": 68,
+      "_theme_score_raw": 10,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 67,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.castanet.net/content/2026/11/84219e80b62b55bf5f9c895d462fe82cf023c54e684b6b1ed5120884a028f3b4.jpg",
+      "_boosted_score": 64,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-11-29",
+    "target_date": "2026-12-03",
+    "target_weekday": 3,
+    "target_focus_slug": "guardians-stewardship",
+    "target_focus_name": "Guardians & Land Stewardship",
+    "status": "aired_early"
+  },
+  "https://www.theglobeandmail.com/canada/british-columbia/article-bc-weather-rain-storms/": {
+    "article": {
+      "id": "https://www.theglobeandmail.com/canada/british-columbia/article-bc-weather-rain-storms/",
+      "url": "https://www.theglobeandmail.com/canada/british-columbia/article-bc-weather-rain-storms/",
+      "title": "[theglobeandmail.com] B.C. orders Pemberton evacuations as storms flood Vancouver Island",
+      "content_html": "<img src=\"https://kagiproxy.com/img/VzVYObvRGfxj5-RKu3Z1YBoq1RM8GUoUBXTKeVC3mi86w_IHySk5Ju2L_21Z4BdNGkR4gVmG--YYiJJ6k0fDzN66_EQ9IuhTSBu5lrEG7iSqqekSgARPbARINs_Dq45D57yBCaC1x4efo6CTVCH-47cn2hDn50oBleAxC8n_lO5mcW8KmecLLK0S08kBlDSMUEHTMgpffd2ahixaRLJJMwao-UcvF3Xv4ozsB5gbfaMDR3x7B-mK05FUi0Xq6_lIWbyn7MvA1JAZMDz9-g\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theglobeandmail.com%2Fcanada%2Fbritish-columbia%2Farticle-bc-weather-rain-storms%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nBritish Columbia upgraded flood watches to warnings, and Pemberton ordered evacuations along Airport Road as a series of storms brought flooding and heavy rain to the South Coast. The evacuation order covers homes, community facilities and Pemberton Regional Airport. Port Mellon recorded 214 millimetres of rain in 24 hours, and officials reported flooding near One Mile Lake. The Lil\u2019wat Nation also ordered evacuations at some properties, while the Squamish-Lillooet Regional District issued alerts in flood-risk areas.\n\nAbout 13,000 customers remained without electricity across B.C. on Wednesday afternoon, and a mudslide and flooding closed Bamfield Road on Vancouver Island. Forecasters expected a brief lull Thursday or early Friday, followed by another strong system from Friday through Sunday. They said conditions may turn drier around Nov. 15 or 16.",
+      "summary": "British Columbia upgraded flood watches to warnings, and Pemberton ordered evacuations along Airport Road as a series of storms brought flooding and heavy rain to the South Coast. The evacuation order covers homes, community facilities and Pemberton Regional Airport. Port Mellon recorded 214",
+      "_excerpt": "British Columbia upgraded flood watches to warnings, and Pemberton ordered evacuations along Airport Road as a series of storms brought flooding and heavy rain to the South Coast. The evacuation order covers homes, community facilities and Pemberton Regional Airport. Port Mellon recorded 214 millimetres of rain in 24 hours, and officials reported flooding near One Mile Lake (theglobeandmail.com, cbc.ca, winnipegfreepress.com). The Lil\u2019wat Nation also ordered evacuations at some properties, while the Squamish-Lillooet Regional District issued alerts in flood-risk areas (cbc.ca). About 13,000 customers remained without electricity across B.C. on Wednesday afternoon, and a mudslide and flooding closed Bamfield Road on Vancouver Island (cbc.ca). Forecasters expected a brief lull Thursday or early Friday, followed by another strong system from Friday through Sunday. They said conditions may turn drier around Nov. 15 or 16 (theglobeandmail.com, winnipegfreepress.com). Power outages: More than 400,000 B.C. Hydro customers lost power at some point from Friday through Monday (cbc.ca). Communications: Downed power lines disrupted phone and cell service in parts of Vancouver Island and northwest B.C. (cbc.ca). Wind damage: A Prince George resident said a fallen tree remained on her home for days because continuing high winds prevented contractors from removing it. Environment Canada warned of gusts up to 90 km/h in the area (cbc.ca). Rainfall forecast: Forecasters warned of rainfall rates up to 20 millimetres an hour on western and inland Vancouver Island and as much as 160 millimetres along the Sea-to-Sky Highway by Thursday morning (cbc.ca).",
+      "date_published": "2026-11-11T11:49:06+00:00",
+      "authors": [
+        {
+          "name": "theglobeandmail.com",
+          "url": "https://www.theglobeandmail.com"
+        }
+      ],
+      "ai_score": 56,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 71,
+      "_theme_score_raw": 12,
+      "_kite_sources": 7,
+      "_kite_context": "Where: Pemberton, BC, Canada\nPerspective: Village of Pemberton: The village warned that its evacuation alert for all properties in its jurisdiction could become an order with little notice if conditions changed quickly (cbc.ca). (CBC News)\nQuote: \"The weather is not cooperating and the flooding at Sarita river is something that needs to be taken very seriously.\" (John Jack, Huu-ay-aht First Nations Chief Councillor, CBC News)\nTimeline: 6 November 2026: Storm damage and flooding prompted evacuations in Zeballos (news.kagi.com)\nTimeline: 10 November 2026: B.C. issued a South Coast highway traffic advisory as storms approached (gov.bc.ca)\nTimeline: 11 November 2026: Pemberton issued an evacuation alert for all properties in its jurisdiction (cbc.ca)",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/VzVYObvRGfxj5-RKu3Z1YBoq1RM8GUoUBXTKeVC3mi86w_IHySk5Ju2L_21Z4BdNGkR4gVmG--YYiJJ6k0fDzN66_EQ9IuhTSBu5lrEG7iSqqekSgARPbARINs_Dq45D57yBCaC1x4efo6CTVCH-47cn2hDn50oBleAxC8n_lO5mcW8KmecLLK0S08kBlDSMUEHTMgpffd2ahixaRLJJMwao-UcvF3Xv4ozsB5gbfaMDR3x7B-mK05FUi0Xq6_lIWbyn7MvA1JAZMDz9-g",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-11-25T06:12:58.035713+00:00"
+      },
+      "_boosted_score": 56,
+      "_body": "British Columbia upgraded flood watches to warnings, and Pemberton ordered evacuations along Airport Road as a series of storms brought flooding and heavy rain to the South Coast. The evacuation order covers homes, community facilities and Pemberton Regional Airport. Port Mellon recorded 214 millimetres of rain in 24 hours, and officials reported flooding near One Mile Lake (theglobeandmail.com, cbc.ca, winnipegfreepress.com). The Lil\u2019wat Nation also ordered evacuations at some properties, while the Squamish-Lillooet Regional District issued alerts in flood-risk areas (cbc.ca). About 13,000 customers remained without electricity across B.C. on Wednesday afternoon, and a mudslide and flooding closed Bamfield Road on Vancouver Island (cbc.ca). Forecasters expected a brief lull Thursday or early Friday, followed by another strong system from Friday through Sunday. They said conditions may turn drier around Nov. 15 or 16 (theglobeandmail.com, winnipegfreepress.com). Power outages: More than 400,000 B.C. Hydro customers lost power at some point from Friday through Monday (cbc.ca). Communications: Downed power lines disrupted phone and cell service in parts of Vancouver Island and northwest B.C. (cbc.ca). Wind damage: A Prince George resident said a fallen tree remained on her home for days because continuing high winds prevented contractors from removing it. Environment Canada warned of gusts up to 90 km/h in the area (cbc.ca). Rainfall forecast: Forecasters warned of rainfall rates up to 20 millimetres an hour on western and inland Vancouver Island and as much as 160 millimetres along the Sea-to-Sky Highway by Thursday morning (cbc.ca)."
+    },
+    "held_date": "2026-11-29",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://naslovi.net/2026-11-27/moravainfo/rokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom/42661242": {
+    "article": {
+      "id": "https://naslovi.net/2026-11-27/moravainfo/rokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom/42661242",
+      "url": "https://naslovi.net/2026-11-27/moravainfo/rokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom/42661242",
+      "title": "[naslovi.net] EU farmers protest proposed 20% cut to agriculture budget",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnaslovi.net%2F2026-11-27%2Fmoravainfo%2Frokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom%2F42661242\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nFarmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels. EU leaders ended a budget summit without agreement on the 2028-2034 spending plan.\n\nFarmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income. Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing. Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs. European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17.",
+      "summary": "Farmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels. EU leaders ended a budget summit without agreement on the 2028-2034 spending",
+      "_excerpt": "Farmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels (sme.sk). EU leaders ended a budget summit without agreement on the 2028-2034 spending plan (sme.sk). Farmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income (sme.sk). Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing (agroinfo.ro). Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs (dagenslantbruk.se). European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17 (sme.sk). Environmental safeguards: The Food Policy Coalition and environmental groups want governments to direct some funds freed by capping payments to large farms toward sustainable practices. They also object to national co-financing requirements for green aid, which they say could steer governments toward conventional support schemes (sme.sk). Farm credit: Romanian agribusiness entrepreneur C\u0103t\u0103lin Grigoriu says nine out of 10 farmers he works with report that banks have reduced or cut their credit limits, while credit insurance covers only about 18-20% of sales to farmers (agrointel.ro). Input use: Grigoriu estimates Romanian fertilizer use has fallen 40-45% from last year as farmers reduce spending. He warns that lower application could affect the coming harvest (agrointel.ro). Trade concerns: Farmers at Poland\u2019s XI Forum of Farmers and Agribusiness said a proposed EU-Mercosur trade agreement could intensify competition for European beef and poultry producers. They also cited",
+      "date_published": "2026-11-27T07:16:00+00:00",
+      "authors": [
+        {
+          "name": "naslovi.net",
+          "url": "https://naslovi.net"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 55,
+      "_relevance": 60,
+      "_local": 0,
+      "_theme_score": 65,
+      "_theme_score_raw": 8,
+      "_kite_sources": 7,
+      "_kite_context": "Where: Brussels, Belgium\nPerspective: Copa and Cogeca, EU farm organizations: Their \u201cCAP Grows Our Defence\u201d campaign describes agriculture as a historic pillar of Europe\u2019s common defense. Separately, SPPK chair Jozef \u0160umichrast argued that Europe cannot speak of security, strategic independence (SME)\nPerspective: Food Policy Coalition and environmental groups: The coalition says governments should direct some funds freed by limits on payments to large farms toward sustainable practices, and argues that requiring national co-financing for green aid could favor (SME)\nPerspective: Forum of Professional Farmers and Processors of Romania: The group wants investment in irrigation, water storage and efficient water management recognized as critical resilience infrastructure (agroinfo.ro). (Agroinfo)\nTimeline: 10 October 2026: EU Council ministers\u2019 negotiating position omitted a fixed green-spending share (sme.sk)\nTimeline: 26 November 2026: Farmers marched in Brussels as EU budget talks ended without agreement (sme.sk)\nTimeline: 17 December 2026: EU leaders are scheduled to resume negotiations on the 2028-2034 budget (sme.sk)\nBackground: Under the current EU farm policy, each member state must allocate at least 35% of its agricultural subsidy package to green measures. The European Commission\u2019s proposed successor policy removes that requirement, while the European Parliament\u2019s position would",
+      "_composite_podcast": 54,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 47,
+      "_body": "Farmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels (sme.sk). EU leaders ended a budget summit without agreement on the 2028-2034 spending plan (sme.sk). Farmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income (sme.sk). Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing (agroinfo.ro). Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs (dagenslantbruk.se). European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17 (sme.sk). Environmental safeguards: The Food Policy Coalition and environmental groups want governments to direct some funds freed by capping payments to large farms toward sustainable practices. They also object to national co-financing requirements for green aid, which they say could steer governments toward conventional support schemes (sme.sk). Farm credit: Romanian agribusiness entrepreneur C\u0103t\u0103lin Grigoriu says nine out of 10 farmers he works with report that banks have reduced or cut their credit limits, while credit insurance covers only about 18-20% of sales to farmers (agrointel.ro). Input use: Grigoriu estimates Romanian fertilizer use has fallen 40-45% from last year as farmers reduce spending. He warns that lower application could affect the coming harvest (agrointel.ro). Trade concerns: Farmers at Poland\u2019s XI Forum of Farmers and Agribusiness said a proposed EU-Mercosur trade agreement could intensify competition for European beef and poultry producers. They also cited"
+    },
+    "held_date": "2026-11-29",
+    "target_date": "2026-12-08",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises": {
+    "article": {
+      "id": "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises",
+      "url": "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises",
+      "title": "[Vancouver Sun] B.C. doctors urge Conservatives to make good on rural health promises",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fvancouversun.com%2Fnews%2Fbc-doctors-urge-conservatives-to-make-good-on-rural-health-promises\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAmong asks of doctors and nurses is more opportunities for health-care training in small towns",
+      "summary": "Among asks of doctors and nurses is more opportunities for health-care training in small towns",
+      "_excerpt": "Among asks of doctors and nurses is more opportunities for health-care training in small towns",
+      "date_published": "2026-11-24T00:19:05+00:00",
+      "authors": [
+        {
+          "name": "Vancouver Sun",
+          "url": "https://vancouversun.com/news/bc-wildfires-new-evacuation-orders-issued-south-chilcotin"
+        }
+      ],
+      "ai_score": 72,
+      "_quality": 65,
+      "_relevance": 80,
+      "_local": 55,
+      "_theme_score": 48,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 37,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "_cross_theme": {
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-11-28T06:08:13.416416+00:00"
+      },
+      "_boosted_score": 72
+    },
+    "held_date": "2026-11-29",
+    "target_date": "2026-12-13",
+    "target_weekday": 6,
+    "target_focus_slug": "health-wellness-aging",
+    "target_focus_name": "Health, Wellness & Aging",
+    "status": "held"
   }
 }

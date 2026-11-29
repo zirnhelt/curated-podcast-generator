@@ -1,26 +1,4 @@
 {
-  "2026-10-24": {
-    "timestamp": 1792829991.139169,
-    "topics": [
-      "[Williams Lake Tribune] Conservatives remain ahead in polls ",
-      "[Williams Lake Tribune] Eby explains B.C. election call, mak",
-      "[The Tyee] In Kamloops and Across BC, Many Mayors Ousted",
-      "[My Cariboo Now] Cariboo School Districts have elected their",
-      "[Regional News Archives",
-      "[100 Mile Free Press] Two of 3 South Cariboo regional distri",
-      "[Williams Lake Tribune] Surinderpal Rathor re-elected mayor ",
-      "[Quesnel Cariboo Observer] Coralee Oakes elected mayor of Qu"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-24",
-    "focus": null,
-    "focus_name": null
-  },
   "2026-10-25": {
     "timestamp": 1792916114.793648,
     "topics": [
@@ -746,5 +724,26 @@
     "date": "2026-11-28",
     "focus": null,
     "focus_name": null
+  },
+  "2026-11-29": {
+    "timestamp": 1795940111.595283,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake speed skaters attend 2",
+      "[My Cariboo Now] Scientists say record-high ocean temperatur",
+      "[My Cariboo Now] Sussanne Skidmore re-elected as BCFED presi",
+      "[castanet.net] Ottawa fast-tracks $4.2 billion Mackenzie Val",
+      "[Castanet.net",
+      "[space.com] Euclid survey identifies ancient quasar, Webb me",
+      "[apnews.com] European-Japanese BepiColombo enters Mercury or",
+      "[skyandtelescope.org] ESA's Euclid telescope finds record qu"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-11-29",
+    "focus": "sky-cosmos",
+    "focus_name": "Sky & Cosmos"
   }
 }
