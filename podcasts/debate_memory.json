@@ -1,32 +1,4 @@
 {
-  "2026-08-31": {
-    "timestamp": 1788181074.86715,
-    "date": "2026-08-31",
-    "theme": "Arts, Culture & Digital Storytelling",
-    "focus": "visual-arts-heritage",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Should arts and cultural institutions prioritize self-sufficient, local-first infrastructure or embrace network-connected platforms to maximize reach and sustainability?",
-    "riley_position": "Both approaches have merit depending on ambition and scope; the real solution is building smaller, local-first infrastructure pieces that can plug into larger networks on your own terms, maintaining ownership and control while accessing distribution.",
-    "riley_key_evidence": [
-      "ARIA's updated Charts Code requires substantially human-made music with human performers/songwriting, allowing AI only in supporting production roles",
-      "Bandcamp allows artists to keep ownership of master recordings and set their own prices while remaining connected to a platform",
-      "Williams Lake's Performances in the Park operated entirely self-sufficiently all summer with local live musicians and didn't require network infrastructure to succeed locally"
-    ],
-    "casey_position": "The fork between self-sufficiency and connectivity is real and unresolvable; staying fully self-sufficient means durability but zero reach beyond the immediate community, while connecting to networks exposes work to platform dependencies, algorithm changes, and the inability to prevent fakes from spreading first.",
-    "casey_key_evidence": [
-      "Josh Fawaz's fully AI-generated Madonna cover reached 48 million Spotify streams before any ban existed, showing the chart policy arrived too late",
-      "Vocal cloning is nearly undetectable with current tools, making 'substantially human-made' an honor system that can't stop fakes from reaching audiences first",
-      "A Williams Lake Performances concert only reaches as far as the park fence unless recorded and uploaded, requiring the very platform infrastructure that creates the fake-music problem"
-    ],
-    "resolution": "Riley and Casey agreed that the honest answer depends on a community's actual ambitions: local work needs only local infrastructure and can remain self-sufficient, but any work seeking wider reach or archival longevity must accept network dependency. They concluded that communities should decide deliberately upfront whether to archive and distribute performances, rather than discovering this by accident after opportunities are lost.",
-    "topics_covered": [
-      "AI-generated music bans and chart eligibility policies across Australia, Grammy Awards, and proposed US standards",
-      "Platform dependency and ownership of master files versus hosting infrastructure vulnerability",
-      "Local cultural preservation through digitization and archival challenges for under-resourced institutions",
-      "Community partnership models and governance failures in maintaining relationships beyond initial grant cycles",
-      "The trade-off between self-sufficient local culture and network-dependent reach for artistic work"
-    ]
-  },
   "2026-09-01": {
     "timestamp": 1788251208.785877,
     "date": "2026-09-01",
@@ -2554,6 +2526,34 @@
       "Sentinel-1 satellite measurements of coastal subsidence in African cities",
       "Local long-term observation in the Cariboo region and the funding of data continuity",
       "Who maintains long-term records after the observer leaves"
+    ]
+  },
+  "2026-11-30": {
+    "timestamp": 1796026636.043685,
+    "date": "2026-11-30",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "focus": "visual-arts-heritage",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "When a community's visual culture becomes a showpiece or high-resolution copy, does the copy keep the work alive, or does the making drop out of view while the image carries on?",
+    "riley_position": "A copy is a useful record when it is tied to the maker and the object, and it is a poor record when it stands alone; well-built copies with conservation context and access benefits can point people toward the original.",
+    "riley_key_evidence": [
+      "The Ghent Altarpiece gigapixel site (launched 2012, Getty Foundation-backed) pairs zoom with a conservation timeline and infrared and X-ray views, and KIK-IRPA reported over a quarter-million visitors in 2020.",
+      "Chengdu's Shu Brocade Heritage Cultural & Creative Park, launched by the Sichuan Provincial Department of Culture and Tourism, combines exhibitions, education and production so visitors watch the making.",
+      "The Museum of Obsolete Media, curated by Jason Curtis, has documented more than 800 formats across audio, video, data and film, reaching readers on every continent."
+    ],
+    "casey_position": "The copy is easier to show than the making and usually substitutes for it; the image is accepted as close enough, and the maker, the object and the record are at risk of disappearing unless someone deliberately keeps them.",
+    "casey_key_evidence": [
+      "The Ghent article itself concedes that the online viewing experience can never truly be replicated, yet the other works are presented as fine, showing that most copies are accepted as stand-ins.",
+      "The reported 800 percent rise in Ghent site visits during COVID gives no starting base and no post-reopening figures, so it shows direction but not size or durability.",
+      "The Shu brocade park's stated aim is economic activity launched by a provincial department, the weavers' role in deciding patterns and pay is unaddressed, and the studies cited were interviews with managers, researchers and industry, not the weavers."
+    ],
+    "resolution": "They did not fully agree; Riley accepted that copies need a maker, object or timeline attached to be meaningful and that the Cariboo lacks such records, while Casey held that a copy only becomes the record if someone agrees to treat it that way and that it can point toward the making but not carry it. They agreed a practical first step is to get the maker's name recorded alongside each piece at events and keep that list somewhere durable.",
+    "topics_covered": [
+      "Gigapixel copies and access versus loss of material context (Ghent Altarpiece)",
+      "Living making in showcases and whose interests they serve (Shu brocade park, AI tools, NFTs)",
+      "Personal and institutional preservation of obsolete media and who keeps collections after founders retire",
+      "Ephemeral local art at galas and markets and the record of makers and buyers",
+      "Storage versus display as preservation logic (Pompidou Massy annexe)"
     ]
   }
 }
