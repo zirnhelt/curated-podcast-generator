@@ -771,17 +771,18 @@
       "title": "The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.",
       "detail": "The script step degraded with one name lacking a pronunciation entry (Esk'et) on 2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or substituting. The same nation name is expected to recur through the election coverage. Closing this means adding the Esk'et entry to config/pronunciations.json and having the script step fail or flag, rather than pass through, any name with no mapping.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-11-12",
       "seen": [
         "2026-11-12",
         "2026-11-13",
-        "2026-11-19"
+        "2026-11-19",
+        "2026-11-30"
       ],
       "signal": "degraded:script/pronunciation",
-      "signal_seen": "2026-11-19",
-      "last_seen": "2026-11-19"
+      "signal_seen": "2026-11-30",
+      "last_seen": "2026-11-30"
     },
     {
       "id": "local-story-missed-roundup-despite-theme-availability",
@@ -911,5 +912,5 @@
       "last_seen": "2026-11-29"
     }
   ],
-  "updated": "2026-11-29"
+  "updated": "2026-11-30"
 }

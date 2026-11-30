@@ -1,5 +1,325 @@
 [
   {
+    "date": "2026-11-30",
+    "title": "Episode Review — Arts, Culture & Digital Storytelling, November 30, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-30.html",
+    "content_html": "<p class=\"meta\">Theme: Arts, Culture &amp; Digital Storytelling. Focus: Visual Arts &amp; Heritage (week 3 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46378729224\">46378729224</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/pronunciation</code> fell back. Search the run log for <code>Degraded 'script/pronunciation'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 name(s) with no entry in config/pronunciations.json: Powiśle</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Focus routing held all eight candidates; none reached a release</h3>\n<p>The focus-routing stage released 0 articles and held 8. Each held item was targeted at a focus whose slot falls on a later date, so the pipeline kept them back rather than air them against their intended focus. The eight were targeted at Digital Life &amp; Security (3 items, release 2026-12-02), Discovery, Health &amp; How Science Works (2, release 2026-12-06), Agriculture &amp; Ranching (2, release 2026-12-08), and Wildfire &amp; Climate Resilience (1, release 2026-12-11). Tonight the focus of the cycle was Visual Arts &amp; Heritage (cycle week 3 of 5), so none of these were eligible for tonight's show.</p>\n<p>The result is that the held stories are the only thing waiting for their own day, and the episode leaned entirely on the theme and bonus pools. Tonight's pool drew 18 theme articles and 47 bonus articles from 66 loaded, with 51 removed by deduplication. Review whether the held queue should be checked against its release dates before the next focus cycle begins.</p>\n\n<h3>The roundup cut 20 stories, and the script came in under target before the expand pass</h3>\n<p>The roundup pool kept 18 stories (theme 10, local 4, community life 3, kicker 1), but the airtime budget (NEWS_ROUNDUP_COUNT) dropped 20 from the pool. By design those 20 can resurface on a better-matched day, so none of this is lost, but the pool was larger than one segment could air.</p>\n<p>The first script draft came in at 3088 words against a target of 3400. It was sent back for one expand pass, and the shipped script is 3796 words, above target. The draft was short, and the expand pass overshot. The facts record no word count for the pass's own output apart from the shipped total, so the overshoot should be read against the 3796 figure alone. If repeated short drafts are a pattern, check whether the roundup budget or the script target is set too tightly for a day of this pool size.</p>\n\n<h3>The Visual Arts deep dive led the charter, and every deep-dive citation matched</h3>\n<p>The deep-dive lead scored p97 on charter fit, with 4 sources and 4 deep-dive beats aired from 4 planned. All 4 deep-dive citations matched. The four deep dives were the Shu Brocade Culture Museum, the Ghent altarpiece painting, the Museum of Obsolete Media, and the Williams Lake hospital gala. The lead story, the Cariboo deep dive, and the roundup all held to the arts-and-heritage focus, with no off-charter titles in the theme block.</p>\n<p>Eight on-theme candidates went unused. The unused pool and the aired roundup should be compared before the next cycle, since on-theme material was available beyond what aired.</p>\n\n<h3>One name had no pronunciation entry and was spoken without one</h3>\n<p>The script segment reported one degradation: the name Powiśle has no entry in config/pronunciations.json. The pipeline proceeded with the name unpronounced by the config, which is the only recorded degradation for the script segment. Add an entry for Powiśle to config/pronunciations.json so the next episode that uses it is handled the same way as the others.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive argues the planned question and stances, but the Cariboo beat was reworked around a different example and the landing was reframed into a broader question. The roundup also drops several planned bridges and reorders stories.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>66</td></tr>\n<tr><td>Kept after dedup</td><td>51</td></tr>\n<tr><td>Held / released</td><td>0 released, 8 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:10, local:4, community_life:3, kicker:1</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.73, 3796 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 41% of the words</td></tr>\n<tr><td>Audio</td><td>23.0 min</td></tr>\n<tr><td>Audio size</td><td>21.0 MB</td></tr>\n<tr><td>Citations matched</td><td>13/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>306 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>84,908</td></tr>\n<tr><td>API calls</td><td>150 total: openai-tts 117 · claude 13 · brave-search 7 · kagi-extract 6 · cohere 4 · brave-answers 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.23 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.75 at list price: OpenAI TTS $0.333 · Anthropic $0.235 · Brave Answers $0.123 · Brave Search $0.035 · Kagi Extract $0.024 · Cohere $0.001</td></tr>\n</tbody>\n</table>",
+    "published": "2026-11-30T10:06:08+00:00",
+    "metrics": {
+      "audio_minutes": 23.0,
+      "script_words": 3796,
+      "tell_hits": 0,
+      "roundup_cite_pct": 72.2,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.75
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "1 thing to look at before tomorrow's run.",
+      "theme": "Arts, Culture & Digital Storytelling",
+      "kpis": [
+        [
+          "Episode",
+          "23.0 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,796",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "13/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.75",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:27 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/pronunciation",
+          "todo": "script/pronunciation fell back.",
+          "evidence": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: Powiśle",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-11-30",
+          "day": "Mon",
+          "today": true,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Visual Arts & Heritage",
+          "week": 3,
+          "of": 5,
+          "next": "Books, Libraries & Podcasting",
+          "event": null
+        },
+        {
+          "date": "2026-12-01",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-02",
+          "day": "Wed",
+          "today": false,
+          "theme": "Gear, Gadgets & Practical Tech",
+          "focus": "Digital Life & Security",
+          "week": 3,
+          "of": 5,
+          "next": "Vehicles & Field Gear",
+          "event": null
+        },
+        {
+          "date": "2026-12-03",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2026-12-04",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2026-12-05",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-06",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Discovery, Health & How Science Works",
+          "week": 4,
+          "of": 5,
+          "next": "Health, Wellness & Aging",
+          "event": null
+        }
+      ],
+      "anchor": "Who should carry the risk when something goes wrong?",
+      "focus": {
+        "name": "Visual Arts & Heritage",
+        "centred": true
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://hyperallergic.com/hank-willis-thomass-sleight-of-hand/",
+          "title": "[Hyperallergic] Hank Willis Thomas’s Sleight of Hand",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hyperallergic.com/momentous-61st-venice-biennale-ends-with-2nd-highest-visitor-turnout/",
+          "title": "[Hyperallergic] Momentous 61st Venice Biennale Ends With 2nd-Highest Visitor Turnout",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/Culture/2026/11/27/Canadian-Transformation-of-Paul-Theroux/",
+          "title": "[The Tyee] The Canadian Transformation of Paul Theroux",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.cjr.org/analysis/paying-creators-to-save-local-news-przybyla-creator-journalism.php",
+          "title": "[Columbia Journalism Review] Paying Creators to Save Local News",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.archdaily.com/1188041/electric-studio-by-sony-music-ewa-latoszek-architecture",
+          "title": "[ArchDaily] Electric Studio by Sony Music / Ewa Latoszek Architecture",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://dangerousminds.net/history/the-day-10000-women-marched-versailles-won-french-revolution/",
+          "title": "[Dangerous Minds] The day 10,000 women marched on Versailles and won the French Revolution",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.businessinsider.com/helping-kids-connect-grandparents-they-never-knew-2026-11",
+          "title": "[Business Insider] My parents died when my daughters were young. I didn't want our family history to disappear with them.",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.dezeen.com/2026/11/28/centre-pompidou-francilien-pca-stream/",
+          "title": "[Dezeen] Timber grid and external stair offer \"a wink\" to Centre Pompidou at its annexe in Massy",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.tomshardware.com/video-games/retro-gaming/flood-of-ai-coded-games-cancels-this-years-atari-homebrew-awards-some-developers-were-pumping-out-multiple-games-a-week-and-theres-no-reliable-way-to-separate-human-from-ai",
+          "title": "[Tom's Hardware] Flood of AI-coded games cancels this year’s Atari Homebrew Awards",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/6/building-wind-turbines-out-of-parts-found-in-gazas-rubble?traffic_source=rss",
+          "title": "[Al Jazeera English] Building wind turbines out of parts found in Gaza’s rubble",
+          "source": "",
+          "theme_pct": 88,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://newatlas.com/technology/e-hair-dye-read-brain-activity/",
+          "title": "[New Atlas] Electronic hair dye could help researchers read your brain activity",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://macleans.ca/society/technology/whose-land-is-canadas-ai-boom-built-on/",
+          "title": "[Maclean's] Whose Land Is Canada’s AI Boom Built On?",
+          "source": "",
+          "theme_pct": 82,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aptnnews.ca/investigates/shoal-lake-water-rights-would-cripple-winnipeg-aqueduct/",
+          "title": "[APTN News] Letters from 1914 reveal worry that Shoal Lake water rights would cripple Winnipeg aqueduct",
+          "source": "",
+          "theme_pct": 77,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://hackaday.com/2026/11/23/it-isnt-that-the-trackpad-sings-well/",
+          "title": "[Hackaday] It isn’t that the Trackpad Sings Well…",
+          "source": "",
+          "theme_pct": 77,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://indiginews.com/features/grieving-manitoba-mother-fights-for-answers-from-cops-continues/",
+          "title": "[IndigiNews] Grieving her daughter, a Manitoba mother’s fight for answers from police continues: ‘I want transparency’",
+          "source": "",
+          "theme_pct": 77,
+          "reason": "over the airtime budget",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "When a community's visual culture becomes a showpiece or high-resolution copy, does the copy keep the work alive, or does the making drop out of view while the image carries on?",
+        "riley": "A copy is a useful record when it is tied to the maker and the object, and it is a poor record when it stands alone; well-built copies with conservation context and access benefits can point people toward the original.",
+        "casey": "The copy is easier to show than the making and usually substitutes for it; the image is accepted as close enough, and the maker, the object and the record are at risk of disappearing unless someone deliberately keeps them.",
+        "resolution": "They did not fully agree; Riley accepted that copies need a maker, object or timeline attached to be meaningful and that the Cariboo lacks such records, while Casey held that a copy only becomes the record if someone agrees to treat it that way and that it can point toward the making but not carry it. They agreed a practical first step is to get the maker's name recorded alongside each piece at ev",
+        "topics": [
+          "Gigapixel copies and access versus loss of material context (Ghent Altarpiece)",
+          "Living making in showcases and whose interests they serve (Shu brocade park, AI tools, NFTs)",
+          "Personal and institutional preservation of obsolete media and who keeps collections after founders retire",
+          "Ephemeral local art at galas and markets and the record of makers and buyers",
+          "Storage versus display as preservation logic (Pompidou Massy annexe)"
+        ],
+        "sources": [
+          {
+            "title": "Shu Brocade Culture Museum / ARCHSTUDIO",
+            "url": "https://www.archdaily.com/1188820/shu-brocade-culture-museum-archstudio"
+          },
+          {
+            "title": "Behold the Most Detailed Painting in History: The Ghent Altarpiece",
+            "url": "https://www.openculture.com/2026/11/behold-the-most-detailed-painting-in-history-the-ghent-altarpiece.html"
+          },
+          {
+            "title": "Museum of Obsolete Media records more than 800 formats",
+            "url": "https://boingboing.net/2026/11/28/museum-of-obsolete-media-records-more-than-800-formats.html"
+          },
+          {
+            "title": "Williams Lake hospital’s gala raises $430,675 for hospital equipments",
+            "url": "https://wltribune.com/2026/11/25/williams-lake-hospitals-gala-raises-151235-at-auctions-in-one-night/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Arts, Culture & Digital Storytelling"
+  },
+  {
     "date": "2026-11-29",
     "title": "Episode Review — Science, Wonder & the Natural World, November 29, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-29.html",
@@ -7015,20 +7335,6 @@
       "tell_hits": 1,
       "roundup_cite_pct": 88.9,
       "deep_dive_cite_pct": 100.0
-    }
-  },
-  {
-    "date": "2026-10-31",
-    "title": "Episode Review — Cariboo Signals, October 31, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-10-31.html",
-    "content_html": "<p class=\"meta\">Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/41183160068\">41183160068</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/storyboard</code> fell back. Search the run log for <code>Degraded 'script/storyboard'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: storyboard truncated at max_tokens; script ran unplanned</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two runs were interrupted, and the scheduler's fallbacks did their job</h3>\n<p>The primary run started at 1:05 AM Pacific with no delay. The full set of runs shows the Fallback 1 run at 2:05 AM Pacific also completing with a success conclusion, and this review is itself running as Fallback 2 from 3:05 AM Pacific. The facts do not record why the primary path needed fallbacks, so the cause is not stated here. What is established is that the schedule held: no run was late.</p>\n\n<h3>The script was written without a storyboard, and the first draft fell short</h3>\n<p>The storyboard step truncated at max_tokens, and the pipeline fell back to writing the script with no storyboard at all. The script therefore ran unplanned. The first draft came in at 3088 words against a target of 3400, and was sent back for one expand pass. The shipped script is 3662 words, above target, so the expand pass overshot. The unplanned script still matched citations well: 12 of 18 roundup citations and 4 of 5 deep-dive citations. Where the storyboard is truncating, the fix belongs in the storyboard step's max_tokens setting, since that is the step that failed.</p>\n\n<h3>Six TTS takes came back short, and four stayed short after retry</h3>\n<p>Six TTS takes returned shorter than their word counts predicted, and each was retried once. Four of the retries were still short. The longer take of each pair was kept, so the audio carries the full script. The four still-short takes mean the synthesis returned less audio than the text required, even on retry, and this is worth watching if the count rises on future nights.</p>\n\n<h3>The roundup cut 11 stories, as designed, while the deep dives held at five</h3>\n<p>The airtime budget dropped 11 stories from the roundup pool, which the pipeline is built to do. The deep-dive count was 5. This is the normal split between the two segments, and no change is indicated.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>5 articles</td></tr>\n<tr><td>Script</td><td>1 pattern hit(s), voice ratio 0.9, 3662 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 48% of the words</td></tr>\n<tr><td>Audio</td><td>22.2 min</td></tr>\n<tr><td>Audio size</td><td>20.4 MB</td></tr>\n<tr><td>Citations matched</td><td>12/18 roundup, 4/5 deep dive</td></tr>\n<tr><td>Feed</td><td>276 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>76,271</td></tr>\n<tr><td>API calls</td><td>24 total: claude 10 · brave-search 5 · kagi-extract 5 · brave-answers 4</td></tr>\n</tbody>\n</table>",
-    "published": "2026-10-31T10:06:01+00:00",
-    "metrics": {
-      "audio_minutes": 22.2,
-      "script_words": 3662,
-      "tell_hits": 1,
-      "roundup_cite_pct": 66.7,
-      "deep_dive_cite_pct": 80.0
     }
   }
 ]
