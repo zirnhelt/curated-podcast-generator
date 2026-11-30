@@ -1,47 +1,4 @@
 {
-  "2026-10-25": {
-    "timestamp": 1792916114.793648,
-    "topics": [
-      "[Williams Lake Tribune] School District 27 preliminary elect",
-      "[New Atlas] Lab-grown brains can now read Braille and guide ",
-      "[zmescience.com] Protein evidence identifies Chinese fossils",
-      "[NRDC] SCOTUS to Grapple with Climate\u2019s Costs",
-      "[STAT News] Could we one day vaccinate against every cancer?",
-      "[WIRED] Earth\u2019s Condition Is \u2018Serious and Getting Worse\u2019 as ",
-      "[Al Jazeera English] Australia top court rules against coal ",
-      "[The Verge] The fossil fuel comeback is here"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-25",
-    "focus": "earth-systems",
-    "focus_name": "Earth Systems & Climate Science"
-  },
-  "2026-10-26": {
-    "timestamp": 1793002576.333732,
-    "topics": [
-      "[My Cariboo Now] Lorne Doerkson becomes Cariboo-Chilcotin ML",
-      "[Williams Lake Tribune] Author with dwarfism debuts children",
-      "[Nieman Lab] Publishers pressure Meta to nix new terms that ",
-      "[Scientific American] Our love-hate relationship with social",
-      "[ArchDaily] Critical Regionalism Abroad: Aris Konstantinidis",
-      "[Hyperallergic] The War on Art Is Repeating Itself",
-      "[Committee to Protect Journalists] Azerbaijan: Prosecutors s",
-      "[Outside Online] An Interview with Betsy Gaines Quammen, Aut"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-26",
-    "focus": "visual-arts-heritage",
-    "focus_name": "Visual Arts & Heritage"
-  },
   "2026-10-27": {
     "timestamp": 1793088921.933161,
     "topics": [
@@ -745,5 +702,25 @@
     "date": "2026-11-29",
     "focus": "sky-cosmos",
     "focus_name": "Sky & Cosmos"
+  },
+  "2026-11-30": {
+    "timestamp": 1796026634.025075,
+    "topics": [
+      "[Williams Lake Tribune] B.C. premier begins term with Willia",
+      "[My Cariboo Now] Former Quesnel Search and Rescue President ",
+      "[100 Mile Free Press] South Cariboo vendors offer unique hom",
+      "[My Cariboo Now] Teachers question B.C. Conservatives\u2019 plan ",
+      "[macrumors.com] Developer makes MacBook trackpad produce spe",
+      "[ArchDaily] Shu Brocade Culture Museum / ARCHSTUDIO",
+      "[Open Culture] Behold the Most Detailed Painting in History:",
+      "[Boing Boing] Museum of Obsolete Media records more than 800"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact"
+    ],
+    "date": "2026-11-30",
+    "focus": "visual-arts-heritage",
+    "focus_name": "Visual Arts & Heritage"
   }
 }
