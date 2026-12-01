@@ -6057,7 +6057,50 @@ def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -
             lines.append(f"- {_clip(sentences[0], 80)} … {_clip(sentences[-1], 80)}")
     if not lines:
         return ""
+    # Each line once: six identical lines read as an example to copy (2026-11-24..30).
+    lines = list(dict.fromkeys(lines))
     return "RECENT COLD OPENS (greeting … closer):\n" + "\n".join(lines) + "\n\n"
+
+
+def _cold_open_greeting(text: str) -> str:
+    """A teaser's first sentence, lowercased, punctuation dropped: what airs as its greeting."""
+    first = re.split(r'(?<=[.!?])\s+', text.strip(), maxsplit=1)[0]
+    return " ".join(re.findall(r"[a-z0-9']+", first.lower()))
+
+
+def _recent_cold_open_greetings(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -> list[str]:
+    """The past week's cold-open greetings (`_cold_open_greeting`), newest first."""
+    first = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
+    greetings = []
+    for path in sorted(PODCASTS_DIR.glob("podcast_script_*.txt"), reverse=True):
+        m = re.match(r'podcast_script_(\d{4}-\d{2}-\d{2})_', path.name)
+        if not m or not first <= m.group(1) < today:
+            continue
+        try:
+            cold = re.search(r'^\*{0,2}COLD OPEN\*{0,2}\s*\n\*\*(?:RILEY|CASEY):\*\*\s*(.+)$',
+                             path.read_text(encoding="utf-8"), re.M)
+        except OSError:
+            continue
+        if cold:
+            greetings.append(_cold_open_greeting(cold.group(1)))
+    return greetings
+
+
+# The opening words a teaser may not share with one from the past week. "Hey there,
+# good to have you" aired five mornings running, then "Hey there, morning" twice
+# (2026-11-24..30): the producer heard the same greeting either way.
+COLD_OPEN_GREETING_WORDS = 2
+
+
+def _repeated_greeting(text: str, recent: list[str]) -> str | None:
+    """The recent greeting `text` repeats (whole, or its opening words), or None."""
+    greeting = _cold_open_greeting(text)
+    head = greeting.split()[:COLD_OPEN_GREETING_WORDS]
+    for past in recent:
+        if greeting == past or (len(head) == COLD_OPEN_GREETING_WORDS
+                                and past.split()[:COLD_OPEN_GREETING_WORDS] == head):
+            return past
+    return None
 
 
 # The producer wants the cold open to name the super-cycle focus (2026-11-05).
@@ -6080,6 +6123,8 @@ def _focus_hits(script: str, focus: dict | None) -> int:
 # answer gets a second try (2026-11-21 aired no cold open over a 91-word teaser).
 COLD_OPEN_MAX_WORDS = 90
 COLD_OPEN_SHORTER = "\n\nYour teaser ran {words} words. Write it again in 45-70 words, keeping its hook."
+COLD_OPEN_FRESH_GREETING = ("\n\nYour teaser opened \"{opening}\", and a teaser this week already opened "
+                            "\"{past}\". Write it again with a greeting that starts differently, keeping its hook.")
 
 
 def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
@@ -6144,6 +6189,7 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
     )
 
     content = prompt
+    recent_greetings = _recent_cold_open_greetings(today.date().isoformat())
     try:
         # Every way out without a teaser degrade()s: the 91-word drop on
         # 2026-11-21 printed one stdout line and the review never saw it.
@@ -6167,13 +6213,24 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
                 return script
             host, text = m.group(1), ' '.join(m.group(2).split())
             word_count = len(text.split())
+            repeated = _repeated_greeting(text, recent_greetings)
+            if word_count <= COLD_OPEN_MAX_WORDS and repeated and attempt == 1:
+                # The producer, 2026-11-30: "the greeting is getting more and more curt
+                # and meaningless". One more try, naming the words it repeated.
+                print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
+                content = prompt + COLD_OPEN_FRESH_GREETING.format(
+                    opening=_cold_open_greeting(text), past=repeated)
+                continue
             if word_count <= COLD_OPEN_MAX_WORDS:
+                if repeated:
+                    degrade("script/cold-open-greeting",
+                            f"the cold open still repeats a greeting from the past week: {repeated!r}")
                 print(f"  🎙️  Generated cold open ({word_count} words)")
                 return f"**COLD OPEN**\n**{host}:** {text}\n\n{script}"
             print(f"  ⚠️  Cold open too long ({word_count} words)"
                   + (" — asking once for a shorter one" if attempt == 1 else " again — skipping cold open"))
             content = prompt + COLD_OPEN_SHORTER.format(words=word_count)
-        degrade("script/cold-open", f"cold open ran over {COLD_OPEN_MAX_WORDS} words twice "
+        degrade("script/cold-open", f"cold open ran over {COLD_OPEN_MAX_WORDS} words "
                                     f"({word_count} on the retry), episode ships with none")
         return script
     except Exception as e:
