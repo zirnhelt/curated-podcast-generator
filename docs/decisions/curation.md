@@ -991,6 +991,25 @@ list because Greenland's news names them too. The headline test skips a B.C. out
 that never says B.C. (a Fernie council story from My East Kootenay Now); a list of B.C.
 outlets would catch it, and is the next step if one goes missing.
 
+## Sunday's focuses match their subject (2026-12-01, the producer's call on 11-29's note)
+
+On 2026-11-29 Earth Systems & Climate Science matched two fossil stories, potatoes grown in lunar
+soil and a story about resilient dirt, and nothing about climate, while eight climate stories sat in
+the pool at p81-p92 (record ocean temperatures off B.C., El Niño's marine heat wave, 2 degrees for a
+week, peatlands). The focus listed geology words and almost no climate ones. The same night Sky &
+Cosmos counted phys.org's study of sinking African cities on the bare words "satellite" and "space
+agency" (the data was ESA's), and the deep dive put a coastal-flood story beside two Euclid quasar
+reports and BepiColombo.
+
+The climate focus gains climate phrases (climate change, global warming, ocean temperature, ocean
+heat, marine heat wave, heat wave, El Niño, sea level, sea ice, ice sheet, peatland, drought); "soil"
+and "fossil" become confirming words (`~`, counted only beside a real keyword), and so do Sky &
+Cosmos's "satellite" and "space agency". Measured on the 11-22 and 11-29 Sunday pools: the climate
+focus went from 5 and 4 matches at the charter floor to 8 and 9, all climate or earth stories but
+one weak farm-tech story (p74, raw 18) on "drought"; Sky & Cosmos lost the flood study and one
+other story and kept 12 and 8 real space stories. `_focus_hits` (the cold open's naming count) reads
+a confirming word as the word.
+
 ## A wide story moves only a short week (2026-12-01, the producer's call on 11-27 and 11-29)
 
 Twice in three days a story many outlets carried took the day's focus. On 2026-11-27 the

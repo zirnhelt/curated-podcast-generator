@@ -6072,7 +6072,7 @@ def _focus_hits(script: str, focus: dict | None) -> int:
     if not focus or not script:
         return 0
     text = script.lower()
-    return sum(len(re.findall(r"\b" + re.escape(k.lower()) + r"\b", text))
+    return sum(len(re.findall(r"\b" + re.escape(k.lower().removeprefix(CONFIRMING_PREFIX)) + r"\b", text))
                for k in focus.get('keywords') or [] if k)
 
 

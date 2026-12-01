@@ -2137,6 +2137,31 @@ class TestFocusNameKeywords:
         kws = pg._build_focus_keywords(_focus_named(name))
         assert pg._focus_hit_count({"title": title, "summary": ""}, kws)
 
+    @pytest.mark.parametrize("name, stray, real", [
+        # Episode note 2026-11-29: an ESA flood study joined a space deep dive on "satellite".
+        ("Sky & Cosmos", "Satellite study finds sinking African cities face higher coastal flood risk",
+         "Satellite images from the space telescope show a comet's tail"),
+        # Same night: the climate focus matched fossils and lunar soil, not climate.
+        ("Earth Systems & Climate Science", "Researchers grow potatoes in simulated lunar soil",
+         "Soil moisture falls as drought deepens across the Prairies"),
+    ])
+    def test_a_word_with_another_sense_confirms_only(self, name, stray, real):
+        kws = pg._build_focus_keywords(_focus_named(name))
+        assert pg._focus_hit_count({"title": stray, "summary": ""}, kws) == 0
+        assert pg._focus_hit_count({"title": real, "summary": ""}, kws) >= 2
+
+    @pytest.mark.parametrize("title", [
+        "Scientists say record-high ocean temperatures off B.C. coast signal a shift",
+        "El Niño is driving a record marine heat wave off the California coast",
+        "Draining peatlands leaves a long legacy of warming",
+    ])
+    def test_the_climate_focus_matches_climate_stories(self, title):
+        kws = pg._build_focus_keywords(_focus_named("Earth Systems & Climate Science"))
+        assert pg._focus_hit_count({"title": title, "summary": ""}, kws)
+
+    def test_the_cold_open_count_reads_a_confirming_word_as_a_word(self):
+        assert pg._focus_hits("a new satellite and a telescope", _focus_named("Sky & Cosmos")) == 2
+
     def test_name_words_lose_their_punctuation(self):
         kws = pg._build_focus_keywords(_focus_named("Books, Libraries & Podcasting"))
         assert not any(k.endswith(",") for k in kws)
