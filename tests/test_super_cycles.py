@@ -217,6 +217,55 @@ class TestStarvedFocusTakesTheCluster:
         assert moved == {"[Columbia Journalism", "[Nieman Lab] Canada ", "[Committee to Protec"}
         assert [a["title"][:10] for a in bonus_out] == ["[prensa.co"]
 
+    # 2026-11-25: Homestead & Off-Grid Tech matched 0 by keyword; the producer: "Plenty of
+    # articles would have fit the original deep dive super cycle theme."
+    def _offgrid_pool(self):
+        theme = [_story("[Engadget] Which panel type suits a rural roof", raw=40),
+                 _story("[Hackaday] A garage door opener that keeps working offline", raw=62),
+                 _story("[Arts] A gallery opens downtown", raw=50)]
+        bonus = [_story("[Hackster] Upcycle an old desktop into a four-bay home server", raw=62,
+                        bonus=True),
+                 _story("[New Atlas] Sun-powered pump cuts the cost of irrigation", raw=38, bonus=True),
+                 _story("[prensa.com] A stray off the charter", raw=10, bonus=True)]
+        return theme, bonus
+
+    def _scores(self, monkeypatch, scores):
+        seen = {}
+
+        def fake(query, articles, top_n):
+            seen["query"], seen["pool"] = query, [a["title"] for a in articles]
+            return [(a, scores[a["title"]]) for a in articles if a["title"] in scores]
+        monkeypatch.setattr(pg.cohere_enrichment, "rerank_scored", fake)
+        return seen
+
+    def test_a_keyword_starved_focus_keeps_the_day_on_cohere_s_reading(self, monkeypatch):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._offgrid_pool()
+        seen = self._scores(monkeypatch, {theme[0]["title"]: 0.81, theme[1]["title"]: 0.62,
+                                          bonus[0]["title"]: 0.55, bonus[1]["title"]: 0.47,
+                                          theme[2]["title"]: 0.04})
+        focus, theme_out, bonus_out = pg.pick_focus_for_cluster(cal, 0, theme, bonus)
+        assert focus is cal and focus["name"] in seen["query"]
+        assert "[prensa.com] A stray off the charter" not in seen["pool"]
+        assert [a["title"][:10] for a in bonus_out] == ["[prensa.co"]
+        assert {a["title"][:10] for a in theme_out} >= {"[Hackster]", "[New Atlas"}
+        monkeypatch.setattr(pg, "DEEP_DIVE_PICK_ENABLED", False)
+        monkeypatch.setattr(pg.cohere_enrichment, "rerank_for_deep_dive",
+                            lambda *a, **k: pytest.fail("a second rerank for a found focus"))
+        deep_dive, _ = pg.select_deep_dive_from_feed(
+            theme_out, "Arts, Culture & Digital Storytelling", count=4, focus=focus)
+        assert [a["title"][:10] for a in deep_dive] == [
+            "[Engadget]", "[Hackaday]", "[Hackster]", "[New Atlas"]
+        assert all(a["_focus_centred"] for a in deep_dive)
+
+    def test_too_few_over_the_cutoff_leave_the_focus_starved(self, monkeypatch):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._offgrid_pool()
+        self._scores(monkeypatch, {theme[0]["title"]: 0.81, theme[1]["title"]: 0.62,
+                                   bonus[0]["title"]: 0.12})
+        assert pg.pick_focus_for_cluster(cal, 0, theme, bonus) == (cal, theme, bonus)
+        assert not any("_focus_semantic" in a for a in theme + bonus)
+
     def test_no_sibling_cluster_leaves_the_plain_fallback(self):
         cal = _monday_focus("film-screen")
         theme = [_story("[Hyperallergic] A documentary premieres"), _story("[Arts] A gallery opens")]
@@ -767,9 +816,21 @@ class TestWeekInTheCariboo:
         """A Home Assistant add-on (raw 8, p65) took the theme block on 'community'."""
         stray = {"_theme_score": 65, "_theme_score_raw": 8}
         assert pg._charter_demotes(stray, "Cariboo Local Affairs")
-        assert not pg._charter_demotes(stray, "Gear, Gadgets & Practical Tech")
-        assert not pg._charter_demotes({"_theme_score": 65, "_theme_score_raw": 25},
+        assert not pg._charter_demotes({"_theme_score": 65, "_theme_score_raw": 12},
                                        "Cariboo Local Affairs")
+
+    def test_a_weak_raw_fit_is_not_a_theme_story_on_a_topical_day(self):
+        """Episode note 2026-11-30: a MacBook trackpad that speaks (p86, raw 16) aired as
+        arts news on one keyword hit. A weak pool lifts percentiles; raw 25 is the bar."""
+        arts = "Arts, Culture & Digital Storytelling"
+        assert pg._charter_demotes({"_theme_score": 86, "_theme_score_raw": 16}, arts)
+        assert not pg._charter_demotes({"_theme_score": 86, "_theme_score_raw": 25}, arts)
+        assert not pg._charter_demotes({"_keyword_matches": 1}, arts), "unscored keeps the keyword test"
+        trackpad = {"title": "[macrumors.com] Developer makes MacBook trackpad produce speech",
+                    "url": "https://m.com/a", "_keyword_matches": 1, "_theme_score": 86,
+                    "_theme_score_raw": 16, "_boosted_score": 80}
+        ordered, _ = pg._annotate_roundup_blocks([trackpad], arts)
+        assert ordered[0]["_roundup_block"] not in ("theme", "theme_adjacent")
 
 
 class TestWeeklyNicheCloser:
@@ -2088,6 +2149,31 @@ class TestFocusNameKeywords:
         kws = pg._build_focus_keywords(_focus_named(name))
         assert pg._focus_hit_count({"title": title, "summary": ""}, kws)
 
+    @pytest.mark.parametrize("name, stray, real", [
+        # Episode note 2026-11-29: an ESA flood study joined a space deep dive on "satellite".
+        ("Sky & Cosmos", "Satellite study finds sinking African cities face higher coastal flood risk",
+         "Satellite images from the space telescope show a comet's tail"),
+        # Same night: the climate focus matched fossils and lunar soil, not climate.
+        ("Earth Systems & Climate Science", "Researchers grow potatoes in simulated lunar soil",
+         "Soil moisture falls as drought deepens across the Prairies"),
+    ])
+    def test_a_word_with_another_sense_confirms_only(self, name, stray, real):
+        kws = pg._build_focus_keywords(_focus_named(name))
+        assert pg._focus_hit_count({"title": stray, "summary": ""}, kws) == 0
+        assert pg._focus_hit_count({"title": real, "summary": ""}, kws) >= 2
+
+    @pytest.mark.parametrize("title", [
+        "Scientists say record-high ocean temperatures off B.C. coast signal a shift",
+        "El Niño is driving a record marine heat wave off the California coast",
+        "Draining peatlands leaves a long legacy of warming",
+    ])
+    def test_the_climate_focus_matches_climate_stories(self, title):
+        kws = pg._build_focus_keywords(_focus_named("Earth Systems & Climate Science"))
+        assert pg._focus_hit_count({"title": title, "summary": ""}, kws)
+
+    def test_the_cold_open_count_reads_a_confirming_word_as_a_word(self):
+        assert pg._focus_hits("a new satellite and a telescope", _focus_named("Sky & Cosmos")) == 2
+
     def test_name_words_lose_their_punctuation(self):
         kws = pg._build_focus_keywords(_focus_named("Books, Libraries & Podcasting"))
         assert not any(k.endswith(",") for k in kws)
@@ -2151,11 +2237,27 @@ class TestPickFocusForPool:
         focus, picked = pg.pick_focus_for_pool(cal, 1, [story])
         assert focus is cal and picked is story
 
-    def test_no_sibling_match_drops_to_theme(self):
+    def test_a_story_that_fits_no_focus_never_moves_the_day(self):
+        # Episode note 2026-11-27: California's king tides fit no Wild Spaces focus, the day
+        # dropped Recreation & Backcountry Access for the plain theme, and the story never
+        # reached the deep dive. The week keeps its focus; the starved-week search runs.
         cal = _tuesday_focus("forestry")
         story = _wide("Federal budget reshapes rural industry", kite=25, raw=60)
         focus, picked = pg.pick_focus_for_pool(cal, 1, [story])
-        assert focus is None and picked is story
+        assert focus is cal and picked is story
+
+    def test_a_week_with_its_own_stories_keeps_its_focus(self):
+        # Episode note 2026-11-29: a 14-outlet Mercury story took Sunday off a climate week
+        # with its own stories in the pool. A week that isn't short keeps its focus.
+        cal = _tuesday_focus("forestry")
+        story = _wide("H5N1 hits dairy herds as cattle ranching losses mount", kite=14, raw=78)
+        own = [_wide(f"Sawmill {i} restarts as timber prices climb", kite=0) for i in range(3)]
+        bonus = [_wide("Timber harvest plan approved", kite=0, raw=40, _is_bonus=True)]
+        focus, picked = pg.pick_focus_for_pool(cal, 1, [story] + own, bonus)
+        assert focus is cal and picked is story
+        # One story short, and the wide story moves the day as before.
+        focus, _ = pg.pick_focus_for_pool(cal, 1, [story] + own, [])
+        assert focus["slug"] == "agriculture-ranching"
 
     def test_wide_but_off_charter_story_ignored(self):
         # Broad world news with no theme fit must not move the day.

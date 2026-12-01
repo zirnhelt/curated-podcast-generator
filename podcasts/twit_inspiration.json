@@ -1510,6 +1510,38 @@
         "https://arstechnica.com/ai/2026/11/ai-is-the-most-likely-reason-youll-die-openai-board-member-warns",
         "https://www.ft.com/content/08086201-6359-47ec-8854-70462ad5a4c0?syn-25a6b1a6=1"
       ]
+    },
+    "TWiT-1653-898-863871": {
+      "title": "IM 898: We Hardly Missed You - Jensen Huang's Return, Anthropic's IPO, and the Vatican's AI",
+      "pub_date": "Wed, 25 Nov 2026 20:50:00 PST",
+      "episode_url": "https://twit.tv/shows/intelligent-machines/episodes/898",
+      "harvested_at": "2026-11-29T15:16:11.145539+00:00",
+      "question": "Should AI systems be governed primarily by corporate self-regulation and CEO discretion, or by external institutional and national-security oversight?",
+      "perspectives": [
+        "Corporate leaders with deep technical knowledge should retain control, since outside regulators lack the expertise to steer fast-moving AI development.",
+        "Concentrated CEO power over frontier AI is dangerous; governance needs independent boards, transparency, and government accountability to protect the public."
+      ],
+      "open_questions": [
+        "Does Jensen Huang's reinstatement after the Alice Huang China intelligence allegations signal that Nvidia's board can actually constrain its founder, or that the company is too strategically important to discipline?",
+        "If a frontier lab like Anthropic goes public, do shareholder pressures undermine the safety commitments that justified its existence as a private research organization?"
+      ],
+      "topics": [
+        "Nvidia corporate governance and the Jensen Huang reinstatement",
+        "Anthropic IPO and public-market pressure on AI labs",
+        "Local and open-weight AI models versus centralized cloud AI"
+      ],
+      "discussed_links": [
+        "https://cloud.typography.com/6494954/686486/css/fonts.css",
+        "https://fonts.googleapis.com/css?family=Source+Serif+Pro:400,600",
+        "https://podcasts.apple.com/us/podcast/intelligent-machines-audio/id326120877",
+        "http://pcasts.in/twig",
+        "https://twit.memberful.com/account/feeds?id=9064",
+        "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html",
+        "https://www.macrumors.com/2026/09/03/anker-mindbase-new-cameras/",
+        "https://www.nytimes.com/2026/11/24/opinion/jensen-huang-nvidia-ceo-reinstated.html",
+        "https://en.sedaily.com/world/2026/11/25/us-intelligence-tells-congress-alice-huang-passed",
+        "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/"
+      ]
     }
   }
 }

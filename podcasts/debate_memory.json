@@ -1,155 +1,4 @@
 {
-  "2026-08-28": {
-    "timestamp": 1787923748.20073,
-    "date": "2026-08-28",
-    "theme": "Wild Spaces & Outdoor Life",
-    "focus": "wildfire-resilience",
-    "anchor": "allowed-to-fix",
-    "central_question": "Who should have the authority to act on their land during wildfires\u2014individual property owners making real-time decisions, or government agencies issuing formal evacuation orders?",
-    "riley_position": "Current informal individual action during emergencies is necessary but dangerous; formalizing property-defense authority through legal frameworks similar to those in the U.S. and Australia would provide structure, training standards, and legal clarity instead of requiring people to improvise in violation of orders.",
-    "riley_key_evidence": [
-      "Sienna Belanger made critical decisions about her horses and barn in real time while evacuation order systems lagged behind actual fire behavior",
-      "The Pear Lake fire changed alert status twice in one week, demonstrating how orders cannot keep pace with fire dynamics",
-      "Structure protection programs in the U.S. and Australia deputize trained property owners with equipment and defined scope, providing a legal alternative to improvisation"
-    ],
-    "casey_position": "Evacuation orders exist because uncoordinated individual action endangers civilians and fire crews, but institutions are slow to grant authority they'd become accountable for; the real policy gap is the absence of a legal middle ground between full evacuation and nothing.",
-    "casey_key_evidence": [
-      "Uncoordinated individual action gets people and fire crews killed, making evacuation orders necessary for safety",
-      "Managed retreat examples like Newtok and Isle de Jean Charles show agencies only ratify decisions residents made years earlier, after communities have already managed decline with no resources or authority",
-      "No formal training standards, liability frameworks, or funding mechanisms currently exist in B.C. to support deputized property owners"
-    ],
-    "resolution": "Riley and Casey converge on the solution: a new legal category\u2014registered property-defense status that property owners could apply for before fire season, with defined scope and training requirements, requiring only regulatory drafting by the province rather than funding, and potentially raisable by the Cariboo Regional District without waiting for grant cycles.",
-    "topics_covered": [
-      "Individual authority versus institutional control during wildfire evacuation decisions",
-      "Comparison between formal structure protection programs in the U.S./Australia and informal B.C. practices",
-      "Managed retreat and climate migration at slow timescales versus emergency response at fast timescales",
-      "Indigenous fire management authority and the T\u015dilhqot'in National Government's independent emergency protocols",
-      "Policy gaps in B.C. wildfire response requiring legal rather than technological solutions"
-    ]
-  },
-  "2026-08-29": {
-    "timestamp": 1788011917.961836,
-    "date": "2026-08-29",
-    "theme": "Cariboo Local Affairs",
-    "focus": null,
-    "anchor": "allowed-to-fix",
-    "central_question": "Should local government create formal channels to escalate safety complaints about commercial buildings to provincial regulators, or does existing provincial enforcement already adequately protect residents?",
-    "riley_position": "Provincial agencies like WorkSafeBC have the technical expertise and authority to regulate hazards like asbestos, but local government should create a formal referral bridge so complaints reach provincial inspectors faster and with documented accountability, rather than relying on workers to contact the province directly.",
-    "riley_key_evidence": [
-      "WorkSafeBC's $624,000 fine against Sandman Hotel was imposed after an inspection discovered asbestos, demonstrating reactive rather than preventative enforcement",
-      "Asbestos abatement requires certified contractors and that certification regime functions properly to prevent untrained removal",
-      "Williams Lake currently has no formal local channel to escalate safety complaints to WorkSafeBC, leaving the timing of provincial inspections to chance"
-    ],
-    "casey_position": "The current system has only one enforcement lever\u2014punishment after discovery\u2014and creates an accountability gap where hazards can persist for years while residents have no accessible local pathway to report concerns and ensure they reach provincial authorities.",
-    "casey_key_evidence": [
-      "The fine arrived after WorkSafeBC found the violation during an inspection, not before exposure occurred, showing the certification regime didn't prevent the hazard",
-      "A $624,000 fine is a rounding error for Northland Properties' multi-province portfolio, making it insufficient to deter behavior across their national operations",
-      "Most provincial safety regimes in Canada work reactively rather than preventatively because continuous inspection funding has never been prioritized"
-    ],
-    "resolution": "Riley and Casey reached consensus that the solution is a concrete governance fix: Williams Lake council should pass a bylaw requiring staff to formally log safety complaints about commercial buildings and forward them to WorkSafeBC within a set timeframe, with the referral documented in public records\u2014creating accountability without requiring new certifications or inspectors.",
-    "topics_covered": [
-      "Provincial versus local regulatory authority over workplace hazards",
-      "Reactive enforcement versus preventative inspection models in Canadian safety regulation",
-      "The gap between technical capacity requirements and practical accountability in small-town governance",
-      "How public participation mechanisms differ between zoning regulation and safety enforcement",
-      "Concrete policy alternatives for connecting residents to existing provincial authority without duplicating expertise locally"
-    ]
-  },
-  "2026-08-30": {
-    "timestamp": 1788098871.087208,
-    "date": "2026-08-30",
-    "theme": "Science, Wonder & the Natural World",
-    "focus": "earth-systems",
-    "anchor": "allowed-to-fix",
-    "central_question": "How do changes in legal definitions of environmental harm affect the ability to protect endangered species and habitats when institutions lose the authority to act on scientifically documented damage?",
-    "riley_position": "The ESA's redefinition of 'harm' to require direct physical injury rather than habitat destruction has removed the federal government's primary conservation tool, but provincial law and Indigenous Guardian programs operating under their own authority frameworks can provide alternative legal standing to protect habitats.",
-    "riley_key_evidence": [
-      "The July 10th finalization rescinding the regulatory definition of 'harm' to exclude indirect habitat destruction, eliminating fifty years of ESA protections",
-      "eDNA sampling and satellite habitat tracking are now cheap enough for regional agencies to conduct targeted monitoring independent of federal blanket protections",
-      "Indigenous Guardian programs tied to T\u015dilhqot'in Nation have authority grounded in their own land use planning rather than federal ESA definitions"
-    ],
-    "casey_position": "The legal redefinition is worse than a simple lack of political will because it removes institutional authority to act regardless of future elections, and it establishes a precedent that weakens habitat protection mechanisms across all species and ecosystems, not just endangered wildlife.",
-    "casey_key_evidence": [
-      "Satellite monitoring can document real-time habitat destruction like logging in a wetland or calving ground, but the new law creates no legal violation to report",
-      "The ESA mechanism being weakened underpins watershed protection near Cariboo communities, so a precedent weakening habitat protection for one species weakens it generally",
-      "The Itcha-Ilgachuz caribou herd is in steep decline from historic populations but exists in a jurisdictional patchwork making it unclear who has authority to enforce protection"
-    ],
-    "resolution": "Riley and Casey agreed that the practical lever is not new funding or equipment but identifying which existing local authorities in the Cariboo\u2014provincial law, Guardian programs, regional district bylaws, grazing lease conditions\u2014retain the power to act on habitat harm independent of the federal redefinition, and they called on listeners to identify organizations already working this angle or correct any factual errors.",
-    "topics_covered": [
-      "The mechanics and implications of the ESA's redefinition of 'harm' from habitat destruction to direct physical injury only",
-      "The difference between political will changing with elections versus legal authority changes requiring years of litigation to reverse",
-      "Jurisdictional overlap in the Cariboo between provincial land, federal habitat law, T\u015dilhqot'in title claims, and forestry tenure affecting species like the Itcha-Ilgachuz caribou herd",
-      "The distinction between geological processes (like mantle convection) that happen inevitably versus institutional rule changes that are human decisions that can be reversed",
-      "The potential role of Indigenous Guardian programs and provincial law as conservation levers independent of federal ESA definitions"
-    ],
-    "calls_to_action": [
-      "Scout Island Nature Centre in Williams Lake runs weekly volunteer-led nature programs for kids with themes like Water, Bugs, and Birds\u2014sign up at scoutisland.ca.",
-      "Provincial law could define habitat harm more broadly than the federal rollback\u2014this is a live question for legislators in Victoria to answer rather than something nonprofits can solve with grant applications.",
-      "Identify which existing local authorities in the Cariboo\u2014Guardian programs, regional district bylaws, grazing lease conditions\u2014can still act on habitat harm independent of federal definitions and work with them as conservation levers.",
-      "If you know of a Cariboo organization already working on habitat protection despite the ESA changes, or if we've gotten any facts wrong, write in to feedback at cariboosignals dot ca."
-    ]
-  },
-  "2026-08-31": {
-    "timestamp": 1788181074.86715,
-    "date": "2026-08-31",
-    "theme": "Arts, Culture & Digital Storytelling",
-    "focus": "visual-arts-heritage",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Should arts and cultural institutions prioritize self-sufficient, local-first infrastructure or embrace network-connected platforms to maximize reach and sustainability?",
-    "riley_position": "Both approaches have merit depending on ambition and scope; the real solution is building smaller, local-first infrastructure pieces that can plug into larger networks on your own terms, maintaining ownership and control while accessing distribution.",
-    "riley_key_evidence": [
-      "ARIA's updated Charts Code requires substantially human-made music with human performers/songwriting, allowing AI only in supporting production roles",
-      "Bandcamp allows artists to keep ownership of master recordings and set their own prices while remaining connected to a platform",
-      "Williams Lake's Performances in the Park operated entirely self-sufficiently all summer with local live musicians and didn't require network infrastructure to succeed locally"
-    ],
-    "casey_position": "The fork between self-sufficiency and connectivity is real and unresolvable; staying fully self-sufficient means durability but zero reach beyond the immediate community, while connecting to networks exposes work to platform dependencies, algorithm changes, and the inability to prevent fakes from spreading first.",
-    "casey_key_evidence": [
-      "Josh Fawaz's fully AI-generated Madonna cover reached 48 million Spotify streams before any ban existed, showing the chart policy arrived too late",
-      "Vocal cloning is nearly undetectable with current tools, making 'substantially human-made' an honor system that can't stop fakes from reaching audiences first",
-      "A Williams Lake Performances concert only reaches as far as the park fence unless recorded and uploaded, requiring the very platform infrastructure that creates the fake-music problem"
-    ],
-    "resolution": "Riley and Casey agreed that the honest answer depends on a community's actual ambitions: local work needs only local infrastructure and can remain self-sufficient, but any work seeking wider reach or archival longevity must accept network dependency. They concluded that communities should decide deliberately upfront whether to archive and distribute performances, rather than discovering this by accident after opportunities are lost.",
-    "topics_covered": [
-      "AI-generated music bans and chart eligibility policies across Australia, Grammy Awards, and proposed US standards",
-      "Platform dependency and ownership of master files versus hosting infrastructure vulnerability",
-      "Local cultural preservation through digitization and archival challenges for under-resourced institutions",
-      "Community partnership models and governance failures in maintaining relationships beyond initial grant cycles",
-      "The trade-off between self-sufficient local culture and network-dependent reach for artistic work"
-    ]
-  },
-  "2026-09-01": {
-    "timestamp": 1788251208.785877,
-    "date": "2026-09-01",
-    "theme": "Working Lands & Industry",
-    "focus": "mining-energy",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Who actually gets to own the data and monitoring infrastructure that proves a mine is safe, and does legal standing to say no to development translate into independent technical capacity to verify environmental claims?",
-    "riley_position": "Indigenous Nations need more than legal veto power\u2014they need to own the physical monitoring instruments, raw data, and publication rights directly rather than depending on company-generated reports, and this structural choice can be negotiated into permits right now without waiting for new legislation.",
-    "riley_key_evidence": [
-      "Gibraltar Mine already runs its own air quality monitoring as a permanent line item, showing the model exists for water and tailings monitoring too",
-      "T\u015dilhqot'in title case gave a Nation actual veto power upheld by Supreme Court, creating durable legal protection unlike Brazil's vague \"major approval\" standard",
-      "The question isn't whether Nations have legal standing but whether that capacity survives ownership changes the way constitutional title rights do"
-    ],
-    "casey_position": "Legal self-sufficiency and technical self-sufficiency are different things\u2014a Nation can win title rights but still reads data the mining company generates, and independent monitoring built today may not survive corporate ownership changes or personnel transitions five years later.",
-    "casey_key_evidence": [
-      "Xat\u015b\u016bll First Nation, a decade after Mount Polley tailings failure, still largely reads data generated and reported back by the mining company itself",
-      "All three examples (U.S. seabed leases, Brazil's Cinta Larga ruling, Yukon road permit) use \"self-sufficiency\" language while keeping actual decision-making power with whoever sits furthest from the ground being dug up",
-      "If a consultant the company writes the cheque for runs monitoring, incentive structures haven't moved\u2014it's process layering, not independence"
-    ],
-    "resolution": "Riley and Casey agreed they lack a tested case study proving either approach works long-term, and agreed the honest answer is no one has yet tested whether independent monitoring capacity built today survives a mine's ownership change\u2014making it worth tracking whether any Cariboo Nation currently negotiating a permit insists on owning monitoring infrastructure outright.",
-    "topics_covered": [
-      "Washington's seabed mining leases near the Mariana Islands and who bears ecological risk versus economic benefit",
-      "Brazil's Supreme Court ruling allowing Cinta Larga communities to pursue mineral exploration with undefined \"major approval\" standards",
-      "Yukon's Coffee gold project road permit and the distinction between partnership and subcontracting arrangements with First Nations",
-      "The difference between legal veto power (T\u015dilhqot'in title case) and independent technical capacity to verify environmental claims",
-      "Data ownership and monitoring infrastructure as the structural question underlying Indigenous consent in resource extraction"
-    ],
-    "calls_to_action": [
-      "If you're following a specific Cariboo permitting process where the question of who owns monitoring infrastructure is actually on the table right now, send that tip to feedback at cariboo signals dot c-a\u2014the hosts read every submission that comes in.",
-      "Watch over the next year whether any Nation negotiating a new permit in this region insists on owning the monitoring infrastructure outright (the sensors, the data, the publication rights) rather than accepting consultation as the whole deal\u2014track who owns the sensor, not just who signed the agreement photo-op.",
-      "Build permanently-funded independent monitoring into operating agreements, modeled on Gibraltar Mine's air quality budget, with structural ownership and publication authority held by a party the Nation actually trusts rather than the company."
-    ]
-  },
   "2026-09-02": {
     "timestamp": 1788337253.375195,
     "date": "2026-09-02",
@@ -2561,6 +2410,145 @@
     "topics_covered": [
       "AI",
       "funding"
+    ]
+  },
+  "2026-11-27": {
+    "timestamp": 1795767306.474935,
+    "date": "2026-11-27",
+    "theme": "Wild Spaces & Outdoor Life",
+    "focus": null,
+    "anchor": "staying-versus-leaving",
+    "central_question": "Is staying on and replanting burned Chilcotin high country protecting ground that can still be held, or is it clinging to work the warming climate is about to undo?",
+    "riley_position": "Staying is how burned country comes back, since someone has to be on site with the seedlings, and a planting program already running (resistant whitebark pine, prescribed fire, monitoring) makes local presence a real step toward recovery.",
+    "riley_key_evidence": [
+      "Central Chilcotin Rehabilitation planted endangered whitebark pine near Middle Lake after the 2023 Hell Raving Creek wildfire, which burned about 12,000 hectares.",
+      "Parks Canada is growing resistant trees across its seven mountain national parks, and the BC government lists similar actions.",
+      "World Weather Attribution found climate change made hot, dry fire conditions about three times likelier in Indonesia, and Peatland drainage contributed about 2.7 percent of present-day human-caused warming."
+    ],
+    "casey_position": "Presence shows loyalty, not that the ground can hold; the planting targets a species under multiple unresolved threats, and restoration outcomes, funding, and decision authority remain unproven and must be tested over years.",
+    "casey_key_evidence": [
+      "Whitebark pine is federally listed as endangered, with populations declining sharply mostly from white pine blister rust, per a 2025 Canadian Journal of Forest Research paper.",
+      "The 2010 federal assessment named four ongoing threats: blister rust, mountain pine beetle, fire exclusion and climate change.",
+      "Nautilus reports oceans absorbed 35 percent and plants 13 percent of fossil-fuel CO2 since 1990, but scientists don't understand how these sinks will behave in the future."
+    ],
+    "resolution": "They did not fully agree. Riley conceded that the governance terms (nation's role, community forest decisions, funding) are unknown and should be named rather than guessed, and both agreed a written pull-out rule and a named, budgeted person should judge whether a site is holdable. Casey remained unconvinced that staying counts as proof, and the question of who can call a burned site holdable was left open.",
+    "topics_covered": [
+      "Whitebark pine restoration after the Hell Raving Creek wildfire",
+      "Fire, prescribed burning, and the Indonesia fire attribution study",
+      "Peatland drainage and local stewardship",
+      "Carbon sinks and the uncertainty of restoration gains",
+      "Human cost of staying versus leaving, and governance of land decisions"
+    ]
+  },
+  "2026-11-28": {
+    "timestamp": 1795853781.246746,
+    "date": "2026-11-28",
+    "theme": "Cariboo Local Affairs",
+    "focus": null,
+    "anchor": "staying-versus-leaving",
+    "central_question": "Should council approvals and local decisions on development, healthcare staffing, post-fire hazards, and utility fees be accompanied by written reasoning that shows what pressures were weighed, and would such notes actually change decisions?",
+    "riley_position": "Council decisions can be sound when they are specific and efficient, and a short, rule-based staff note on service load, hazard status, and staffing should be written into the record before votes to help the town weigh pressures without slowing routine business.",
+    "riley_key_evidence": [
+      "The Cariboo Living Healthcare Landing Program is a community-based recruitment and retention effort funded through the Cariboo Chilcotin Regional Hospital District, with a housing support component, and the Tribune reports three years of council updates.",
+      "Quesnel's proposed 2027 fees are water up 4 per cent ($13.08) and sewer up 3.5 per cent ($11.64), about $24.72 combined for a single-family dwelling, roughly two dollars a month if annual.",
+      "The Pear Lake preliminary report names a Level 4 Detailed Assessment as the defined next step, so a ranked list lets a council decide which culverts to check before the next storm."
+    ],
+    "casey_position": "Approvals and policy choices need reasoning on the record that names the pressures they were read against, because a general preference or claim of underuse does not show that the council weighed the town's needs, and a note must come before the vote to matter.",
+    "casey_key_evidence": [
+      "The Lakeview approval, as reported, names facade work, a deck, and bike racks but says nothing about the water and sewer draw of two new households, and cites only a general preference and underuse.",
+      "The Williams Lake Social Collective mixer drew 28 healthcare professionals and raised more than $800, but the real measure is how many recruits remain in town after two or three years, and the city's two landing co-ordinators have no published retention count yet.",
+      "The preliminary Pear Lake report, dated October 8 and released November 9, rests largely on August aerial reconnaissance, lists rail and substation exposure with no detailed assessment yet behind them, and leaves private-land slope responsibility unanswered."
+    ],
+    "resolution": "The hosts agreed that a staff note on service draw, hazard status, and staffing should be written seven days before meetings and tested over several months to see whether approvals are ever narrowed or conditioned, but they left open whether such a note changes decisions or only documents them, to be answered at the next approval.",
+    "topics_covered": [
+      "Council development permit reasoning and written service-load notes for the Lakeview Avenue approval in Williams Lake",
+      "Healthcare staffing, the Williams Lake Social Collective mixer, and the Cariboo Living Healthcare Landing Program's retention measurement",
+      "Pear Lake post-fire slope hazard report, its preliminary status, sequencing of detailed assessments, and ownership of private-land risk",
+      "Quesnel's 2027 water and sewer fee increases and how predictable utility rises affect household budgets"
+    ]
+  },
+  "2026-11-29": {
+    "timestamp": 1795940114.018852,
+    "date": "2026-11-29",
+    "theme": "Science, Wonder & the Natural World",
+    "focus": "sky-cosmos",
+    "anchor": "staying-versus-leaving",
+    "central_question": "Who should hold the record of long-term observation \u2014 the patient observer who stays with one site, or the larger instruments and labs that confirm and extend the findings \u2014 and what would show that staying has earned its place?",
+    "riley_position": "Long-term staying is the engine of science: wide surveys and sustained watches build censuses and patterns that one-time visits cannot, and the method and data must be funded as a durable record, not a project.",
+    "riley_key_evidence": [
+      "Euclid's wide-area survey (running since February 2024) flagged quasar J1504+6252 at redshift 8.13, the highest confirmed for a quasar so far",
+      "BepiColombo entered Mercury orbit on November 21 after an eight-year journey, the second spacecraft to orbit Mercury after MESSENGER",
+      "Sentinel-1 radar shows Alexandria sinking about 6 mm/year and Lagos about 5 mm/year, pushing relative sea-level rise estimates for Alexandria up about 36 percent"
+    ],
+    "casey_position": "Discoveries and records depend on people and institutions who keep following up, and a consistent method can outlast its builder only if it is written down and someone keeps running it; the costs of ground work and sustained funding are routinely underestimated.",
+    "casey_key_evidence": [
+      "Euclid's candidate was confirmed only through follow-up from Keck, Hubble, the Large Binocular Telescope and Webb, which measured the black hole at about 360 million solar masses",
+      "BepiColombo suffered a software glitch causing a shorter-than-planned thruster burn and an 11-month delay from a 2024 propulsion problem",
+      "The Sentinel-1 study projects over 7 million people, over a million buildings and about $180 billion in assets exposed to flooding by 2050, but depends on local ground measurement and budgets each season"
+    ],
+    "resolution": "They agreed that the long record must be funded as a record and that the method must be written down, but did not settle who should hold it; Riley said the answer is the logbook and asked to revisit once someone has kept one for a decade.",
+    "topics_covered": [
+      "Euclid quasar discovery and the division of labour between survey and follow-up telescopes",
+      "BepiColombo's arrival at Mercury and the setbacks along its route",
+      "Sentinel-1 satellite measurements of coastal subsidence in African cities",
+      "Local long-term observation in the Cariboo region and the funding of data continuity",
+      "Who maintains long-term records after the observer leaves"
+    ]
+  },
+  "2026-11-30": {
+    "timestamp": 1796026636.043685,
+    "date": "2026-11-30",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "focus": "visual-arts-heritage",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "When a community's visual culture becomes a showpiece or high-resolution copy, does the copy keep the work alive, or does the making drop out of view while the image carries on?",
+    "riley_position": "A copy is a useful record when it is tied to the maker and the object, and it is a poor record when it stands alone; well-built copies with conservation context and access benefits can point people toward the original.",
+    "riley_key_evidence": [
+      "The Ghent Altarpiece gigapixel site (launched 2012, Getty Foundation-backed) pairs zoom with a conservation timeline and infrared and X-ray views, and KIK-IRPA reported over a quarter-million visitors in 2020.",
+      "Chengdu's Shu Brocade Heritage Cultural & Creative Park, launched by the Sichuan Provincial Department of Culture and Tourism, combines exhibitions, education and production so visitors watch the making.",
+      "The Museum of Obsolete Media, curated by Jason Curtis, has documented more than 800 formats across audio, video, data and film, reaching readers on every continent."
+    ],
+    "casey_position": "The copy is easier to show than the making and usually substitutes for it; the image is accepted as close enough, and the maker, the object and the record are at risk of disappearing unless someone deliberately keeps them.",
+    "casey_key_evidence": [
+      "The Ghent article itself concedes that the online viewing experience can never truly be replicated, yet the other works are presented as fine, showing that most copies are accepted as stand-ins.",
+      "The reported 800 percent rise in Ghent site visits during COVID gives no starting base and no post-reopening figures, so it shows direction but not size or durability.",
+      "The Shu brocade park's stated aim is economic activity launched by a provincial department, the weavers' role in deciding patterns and pay is unaddressed, and the studies cited were interviews with managers, researchers and industry, not the weavers."
+    ],
+    "resolution": "They did not fully agree; Riley accepted that copies need a maker, object or timeline attached to be meaningful and that the Cariboo lacks such records, while Casey held that a copy only becomes the record if someone agrees to treat it that way and that it can point toward the making but not carry it. They agreed a practical first step is to get the maker's name recorded alongside each piece at events and keep that list somewhere durable.",
+    "topics_covered": [
+      "Gigapixel copies and access versus loss of material context (Ghent Altarpiece)",
+      "Living making in showcases and whose interests they serve (Shu brocade park, AI tools, NFTs)",
+      "Personal and institutional preservation of obsolete media and who keeps collections after founders retire",
+      "Ephemeral local art at galas and markets and the record of makers and buyers",
+      "Storage versus display as preservation logic (Pompidou Massy annexe)"
+    ]
+  },
+  "2026-12-01": {
+    "timestamp": 1796113100.041355,
+    "date": "2026-12-01",
+    "theme": "Working Lands & Industry",
+    "focus": "agriculture-ranching",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "When a farm suffers a loss from a bad season, falling prices, or a tool that fails, who should bear that loss: the grower who signed, the buyer and suppliers who made the pitch, or the public through insurance and policy?",
+    "riley_position": "Risk should be shared before purchase through validated trials, clear written contracts set before buying, and insurance rules corrected so that growers are not left uncompensated; operators who knowingly choose a gamble should bear its result, but drought or early frost are not gambles.",
+    "riley_key_evidence": [
+      "The AIVA network ran 10 validation projects on four farms in its first season and added about 40 farmer members.",
+      "Poland's National Council of Agricultural Chambers says the crop insurance deductible is calculated from the full insured value rather than the assessed loss, so small claims can fall inside it unpaid.",
+      "The EU Deforestation Regulation applies from December 30th to large and medium businesses, with small operators given until June 30th, 2027."
+    ],
+    "casey_position": "Growers bear disproportionate risk because trials are designed by vendors, data ownership and contract terms are often unclear, and adaptation costs and cost-price squeezes fall on farms without any compensating mechanism, so the burden should rest on buyers and the system unless the operator clearly chose the gamble.",
+    "casey_key_evidence": [
+      "Halter says it does not sell farmers' data, yet its chief executive says data ownership remains an important issue, leaving the governing clause unclear.",
+      "B.C. cranberry growers flood earlier and use water-based coatings as September rain arrives late, and Travis Hopcott says his farm may have to shrink its bogs.",
+      "Former Polish agriculture minister Jan Krzysztof Ardanowski says energy, fertilizer, crop-protection and labour costs are outpacing farm-gate prices and farmers should not expect more EU money after 2027."
+    ],
+    "resolution": "They did not reach agreement. They agreed the written rule must be set before purchase and that the Cariboo case is unsettled, with the list of existing local contracts and the buyer-failure exception left open for further research.",
+    "topics_covered": [
+      "Trial design and vendor-controlled validation of farm technology (AIVA, Halter)",
+      "Crop insurance deductibles and claim rules (Poland)",
+      "Climate adaptation costs for B.C. cranberry growers",
+      "Cost-price squeeze and CAP funding flexibility in the EU",
+      "Local direct-sales markets and the EU Deforestation Regulation's application to Cariboo operators"
     ]
   }
 }

@@ -1,133 +1,4 @@
 {
-  "2026-10-22": {
-    "timestamp": 1792658055.402289,
-    "topics": [
-      "[BC Wildfire Service] Prescribed burn planned near Esler Roa",
-      "[Williams Lake Tribune] Jobs, growth, workforce challenges o",
-      "[100 Mile Free Press] 2026 Starry Nights fundraiser sets mil",
-      "[Williams Lake Tribune] 5th annual Williams Lake First Natio",
-      "[Quesnel Cariboo Observer] West Fraser \u2013 Forest Operations M",
-      "[Canadian Forest Industries] Cultural shrub planting support",
-      "[APTN News] Yukon, Canada, ask for dismissal of $150M mining",
-      "[IndigiNews] My ancestors showed me how to grieve"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-22",
-    "focus": "language-culture",
-    "focus_name": "Language & Culture"
-  },
-  "2026-10-23": {
-    "timestamp": 1792743652.254298,
-    "topics": [
-      "[Williams Lake Tribune] Symbol of hope, respect and peace fo",
-      "[My Cariboo Now] More than 15,000 Cariboo residents vote ear",
-      "[Williams Lake Tribune] Quesnel RCMP officer unable to wear ",
-      "[My Cariboo Now] B.C. RCMP to begin phased rollout of Next G",
-      "[Quesnel Cariboo Observer] Creativity takes wing at Quesnel\u2019",
-      "[My East Kootenay Now] McInnis seeks another term in Columbi",
-      "[Popular Mechanics] A Tragic Death at Six Flags Has Exposed ",
-      "[Williams Lake Tribune] Conservatives remain ahead in polls "
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-23",
-    "focus": "recreation-access",
-    "focus_name": "Recreation & Backcountry Access"
-  },
-  "2026-10-24": {
-    "timestamp": 1792829991.139169,
-    "topics": [
-      "[Williams Lake Tribune] Conservatives remain ahead in polls ",
-      "[Williams Lake Tribune] Eby explains B.C. election call, mak",
-      "[The Tyee] In Kamloops and Across BC, Many Mayors Ousted",
-      "[My Cariboo Now] Cariboo School Districts have elected their",
-      "[Regional News Archives",
-      "[100 Mile Free Press] Two of 3 South Cariboo regional distri",
-      "[Williams Lake Tribune] Surinderpal Rathor re-elected mayor ",
-      "[Quesnel Cariboo Observer] Coralee Oakes elected mayor of Qu"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-24",
-    "focus": null,
-    "focus_name": null
-  },
-  "2026-10-25": {
-    "timestamp": 1792916114.793648,
-    "topics": [
-      "[Williams Lake Tribune] School District 27 preliminary elect",
-      "[New Atlas] Lab-grown brains can now read Braille and guide ",
-      "[zmescience.com] Protein evidence identifies Chinese fossils",
-      "[NRDC] SCOTUS to Grapple with Climate\u2019s Costs",
-      "[STAT News] Could we one day vaccinate against every cancer?",
-      "[WIRED] Earth\u2019s Condition Is \u2018Serious and Getting Worse\u2019 as ",
-      "[Al Jazeera English] Australia top court rules against coal ",
-      "[The Verge] The fossil fuel comeback is here"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-25",
-    "focus": "earth-systems",
-    "focus_name": "Earth Systems & Climate Science"
-  },
-  "2026-10-26": {
-    "timestamp": 1793002576.333732,
-    "topics": [
-      "[My Cariboo Now] Lorne Doerkson becomes Cariboo-Chilcotin ML",
-      "[Williams Lake Tribune] Author with dwarfism debuts children",
-      "[Nieman Lab] Publishers pressure Meta to nix new terms that ",
-      "[Scientific American] Our love-hate relationship with social",
-      "[ArchDaily] Critical Regionalism Abroad: Aris Konstantinidis",
-      "[Hyperallergic] The War on Art Is Repeating Itself",
-      "[Committee to Protect Journalists] Azerbaijan: Prosecutors s",
-      "[Outside Online] An Interview with Betsy Gaines Quammen, Aut"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-26",
-    "focus": "visual-arts-heritage",
-    "focus_name": "Visual Arts & Heritage"
-  },
-  "2026-10-27": {
-    "timestamp": 1793088921.933161,
-    "topics": [
-      "[My Cariboo Now] Cariboo Fire Centre to conduct prescribed b",
-      "[Williams Lake Tribune] From rodeo rider to premier-elect: M",
-      "[My Cariboo Now] B.C.\u2019s premier-designate Doerkson outlines ",
-      "[My Cariboo Now] Ts\u0302ilhqot\u2019in Nation honours War Chiefs in L",
-      "[RealAgriculture] A high-flying solution to establishing cov",
-      "[Mining.com] Chile\u2019s rare earth ambitions hit refining bottl",
-      "[The Northern Miner] Seville panel: Europe must match US min",
-      "[Mining.com] Air strike kills at least 72 miners in Sudan, r"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-27",
-    "focus": "mining-energy",
-    "focus_name": "Mining & Energy"
-  },
   "2026-10-28": {
     "timestamp": 1793175327.555732,
     "topics": [
@@ -747,5 +618,109 @@
     "date": "2026-11-26",
     "focus": "economic-development",
     "focus_name": "Economic Development"
+  },
+  "2026-11-27": {
+    "timestamp": 1795767302.809161,
+    "topics": [
+      "[Williams Lake Tribune] Weather blamed for lower attendance ",
+      "[Williams Lake Tribune] Holiday traditions and sights infuse",
+      "[news releases] Government of Canada and Lheidli T\u2019enneh Fir",
+      "[My Cariboo Now] Cariboo expected to see warmer-than-normal ",
+      "[Quesnel Cariboo Observer] City of Quesnel secures funding f",
+      "[japantimes.co.jp] Climate change intensified Indonesia\u2019s wo",
+      "[theguardian.com] Climate-driven extreme weather kills tens ",
+      "[My Cariboo Now] Endangered whitebark pine planted in Chilco"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-11-27",
+    "focus": null,
+    "focus_name": null
+  },
+  "2026-11-28": {
+    "timestamp": 1795853778.856327,
+    "topics": [
+      "[My Cariboo Now] Operation Red Nose returns to bring another",
+      "[Williams Lake Tribune] Williams Lake TRU trades students da",
+      "[My Cariboo Now] B.C. government to remove SOGI 123 resource",
+      "[My Cariboo Now] Todd Doherty has harsh words for Millar Wes",
+      "[Quesnel Cariboo Observer] Faces behind the counter: Quesnel",
+      "[Williams Lake Tribune] Williams Lake Social Collective help",
+      "[Williams Lake Tribune] 2 residential units, renovated comme",
+      "[Williams Lake Tribune] Williams Lake Salvation Army launche"
+    ],
+    "themes": [
+      "rural development",
+      "Indigenous tech"
+    ],
+    "date": "2026-11-28",
+    "focus": null,
+    "focus_name": null
+  },
+  "2026-11-29": {
+    "timestamp": 1795940111.595283,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake speed skaters attend 2",
+      "[My Cariboo Now] Scientists say record-high ocean temperatur",
+      "[My Cariboo Now] Sussanne Skidmore re-elected as BCFED presi",
+      "[castanet.net] Ottawa fast-tracks $4.2 billion Mackenzie Val",
+      "[Castanet.net",
+      "[space.com] Euclid survey identifies ancient quasar, Webb me",
+      "[apnews.com] European-Japanese BepiColombo enters Mercury or",
+      "[skyandtelescope.org] ESA's Euclid telescope finds record qu"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-11-29",
+    "focus": "sky-cosmos",
+    "focus_name": "Sky & Cosmos"
+  },
+  "2026-11-30": {
+    "timestamp": 1796026634.025075,
+    "topics": [
+      "[Williams Lake Tribune] B.C. premier begins term with Willia",
+      "[My Cariboo Now] Former Quesnel Search and Rescue President ",
+      "[100 Mile Free Press] South Cariboo vendors offer unique hom",
+      "[My Cariboo Now] Teachers question B.C. Conservatives\u2019 plan ",
+      "[macrumors.com] Developer makes MacBook trackpad produce spe",
+      "[ArchDaily] Shu Brocade Culture Museum / ARCHSTUDIO",
+      "[Open Culture] Behold the Most Detailed Painting in History:",
+      "[Boing Boing] Museum of Obsolete Media records more than 800"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact"
+    ],
+    "date": "2026-11-30",
+    "focus": "visual-arts-heritage",
+    "focus_name": "Visual Arts & Heritage"
+  },
+  "2026-12-01": {
+    "timestamp": 1796113097.956957,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake\u2019s 16-year-old Tanner L",
+      "[Quesnel Cariboo Observer] Quesnel residents keep spirit of ",
+      "[Williams Lake Tribune] \u2018Lawyering up\u2019: B.C. First Nations l",
+      "[Vancouver Sun] Ottawa lays out\u00a0plans for $6.5 billion fores",
+      "[farms.com] Canadian wheat reaches 36.1 million tonnes as re",
+      "[Global News] B.C. cranberry farmers say climate change thre",
+      "[topagrar.pl] Polish farm groups challenge insurance, huntin",
+      "[farms.com] Farmers seek proven agtech as financial risks ra"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-01",
+    "focus": "agriculture-ranching",
+    "focus_name": "Agriculture & Ranching"
   }
 }

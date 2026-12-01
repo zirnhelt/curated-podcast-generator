@@ -1,0 +1,659 @@
+{
+  "turns": [
+    {
+      "speaker": "casey",
+      "section": "preamble",
+      "start_ms": 559,
+      "dur_ms": 22504
+    },
+    {
+      "speaker": "casey",
+      "section": "welcome",
+      "start_ms": 36538,
+      "dur_ms": 18952
+    },
+    {
+      "speaker": "riley",
+      "section": "welcome",
+      "start_ms": 56490,
+      "dur_ms": 33982
+    },
+    {
+      "speaker": "casey",
+      "section": "welcome",
+      "start_ms": 90914,
+      "dur_ms": 2696
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 95010,
+      "dur_ms": 39526
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 134986,
+      "dur_ms": 4232
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 140868,
+      "dur_ms": 25104
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 166422,
+      "dur_ms": 4952
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 173014,
+      "dur_ms": 27168
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 201587,
+      "dur_ms": 28536
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 231725,
+      "dur_ms": 28016
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 260191,
+      "dur_ms": 4888
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 266784,
+      "dur_ms": 35254
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 302488,
+      "dur_ms": 3216
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 307372,
+      "dur_ms": 17496
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 326373,
+      "dur_ms": 25064
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 352966,
+      "dur_ms": 20720
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 375236,
+      "dur_ms": 27344
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 403029,
+      "dur_ms": 3856
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 408651,
+      "dur_ms": 26248
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 436314,
+      "dur_ms": 31112
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 467876,
+      "dur_ms": 5672
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 475170,
+      "dur_ms": 17608
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 494296,
+      "dur_ms": 18048
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 512794,
+      "dur_ms": 4512
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 518938,
+      "dur_ms": 11872
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 532329,
+      "dur_ms": 22392
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 555171,
+      "dur_ms": 3192
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 560085,
+      "dur_ms": 31286
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 591821,
+      "dur_ms": 5968
+    },
+    {
+      "speaker": "riley",
+      "section": "news",
+      "start_ms": 598239,
+      "dur_ms": 7288
+    },
+    {
+      "speaker": "casey",
+      "section": "news",
+      "start_ms": 605977,
+      "dur_ms": 3504
+    },
+    {
+      "speaker": "riley",
+      "section": "spotlight",
+      "start_ms": 610881,
+      "dur_ms": 26904
+    },
+    {
+      "speaker": "casey",
+      "section": "spotlight",
+      "start_ms": 638318,
+      "dur_ms": 5008
+    },
+    {
+      "speaker": "casey",
+      "section": "spotlight",
+      "start_ms": 643426,
+      "dur_ms": 3448
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 648274,
+      "dur_ms": 10672
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 659276,
+      "dur_ms": 3704
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 663567,
+      "dur_ms": 27032
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 690958,
+      "dur_ms": 2768
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 694401,
+      "dur_ms": 14048
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 708996,
+      "dur_ms": 5984
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 715648,
+      "dur_ms": 22016
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 738215,
+      "dur_ms": 7224
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 746122,
+      "dur_ms": 14232
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 760880,
+      "dur_ms": 17928
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 779343,
+      "dur_ms": 8704
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 787947,
+      "dur_ms": 4552
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 793089,
+      "dur_ms": 5512
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 799221,
+      "dur_ms": 8360
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 808211,
+      "dur_ms": 7368
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 816252,
+      "dur_ms": 10320
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 827185,
+      "dur_ms": 9488
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 836853,
+      "dur_ms": 400
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 837811,
+      "dur_ms": 41966
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 880405,
+      "dur_ms": 5992
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 887012,
+      "dur_ms": 11184
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 898784,
+      "dur_ms": 14424
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 913870,
+      "dur_ms": 21600
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 935776,
+      "dur_ms": 4208
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 940256,
+      "dur_ms": 5728
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 946504,
+      "dur_ms": 11152
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 958327,
+      "dur_ms": 11896
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 970539,
+      "dur_ms": 3512
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 974368,
+      "dur_ms": 4664
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 978931,
+      "dur_ms": 8928
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 988477,
+      "dur_ms": 9016
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 998057,
+      "dur_ms": 8968
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1007647,
+      "dur_ms": 5168
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1013406,
+      "dur_ms": 7664
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1021714,
+      "dur_ms": 5968
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1028262,
+      "dur_ms": 5488
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1034278,
+      "dur_ms": 24296
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1059251,
+      "dur_ms": 6376
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1066142,
+      "dur_ms": 12008
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1078775,
+      "dur_ms": 5688
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1085082,
+      "dur_ms": 5464
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1091097,
+      "dur_ms": 9624
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1101244,
+      "dur_ms": 8048
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1109905,
+      "dur_ms": 7240
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1117471,
+      "dur_ms": 5456
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1123542,
+      "dur_ms": 4832
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1128918,
+      "dur_ms": 17816
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1147333,
+      "dur_ms": 5880
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1153815,
+      "dur_ms": 6944
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1161405,
+      "dur_ms": 10032
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1171985,
+      "dur_ms": 4648
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1177223,
+      "dur_ms": 4472
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1182249,
+      "dur_ms": 9960
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1192759,
+      "dur_ms": 4816
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1198181,
+      "dur_ms": 6984
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1205711,
+      "dur_ms": 9408
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1215431,
+      "dur_ms": 3344
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1219316,
+      "dur_ms": 6000
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1225922,
+      "dur_ms": 11104
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1237687,
+      "dur_ms": 4144
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1242120,
+      "dur_ms": 2664
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1245101,
+      "dur_ms": 3264
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1248978,
+      "dur_ms": 6952
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1256524,
+      "dur_ms": 6128
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1263308,
+      "dur_ms": 5688
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1269268,
+      "dur_ms": 2520
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1272375,
+      "dur_ms": 17208
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1290104,
+      "dur_ms": 10776
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1301229,
+      "dur_ms": 2528
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1304323,
+      "dur_ms": 6128
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1310980,
+      "dur_ms": 18784
+    },
+    {
+      "speaker": "casey",
+      "section": "deep",
+      "start_ms": 1330287,
+      "dur_ms": 8000
+    },
+    {
+      "speaker": "riley",
+      "section": "deep",
+      "start_ms": 1338889,
+      "dur_ms": 5128
+    },
+    {
+      "speaker": "riley",
+      "section": "credits",
+      "start_ms": 1344617,
+      "dur_ms": 18976,
+      "text": "Cariboo Signals is produced by Erich Zirnhelt \u2014 scripts by Claude, today's voices by OpenAI TTS, theme by Suno. Weather data from Open-Meteo. Today's episode included additional web research via Brave Search and Kagi. Automated with GitHub Actions, hosted on Cloudflare Pages. Find us at cariboo signals dot c-a."
+    }
+  ]
+}

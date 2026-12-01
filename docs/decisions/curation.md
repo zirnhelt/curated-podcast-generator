@@ -631,6 +631,21 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   the theme pool, the way a sibling's do. The p70 floor (below) still decides whether they
   centre the deep dive.
 
+- **A keyword-starved focus can still be the day's subject (2026-11-26, the producer's call on
+  11-25's note "plenty of articles would have fit").** Wednesday's Homestead & Off-Grid Tech
+  matched 0 by keyword while a home NAS build, a garage-door opener that keeps working offline
+  and "Which solar panel type is best for your home?" sat in the bonus stories (p87-98), and the
+  keyword list missed solar alone, batteries and home networks. A week still short after its own
+  bonus matches now asks Cohere: one rerank of the on-charter pool (theme stories plus bonus
+  stories at raw ≥ `HOLD_MIN_THEME_RAW`, all at the p70 floor, at most 100, one search unit)
+  against "News about <focus>: <lens>". `DEEP_DIVE_COUNT` stories at or over
+  `FOCUS_RERANK_MIN_SCORE` keep the focus; they are tagged `_focus_semantic` with their score,
+  count as one focus match each, and the deep dive takes them in score order without a second
+  rerank. Otherwise the sibling search and the plain theme run as before. The 0.3 cutoff is a
+  first guess: every score is logged (`🎯 Focus rerank for …`) to refit it. Cost: the call
+  replaces the deep-dive rerank on a day it centres the focus, and adds one ($0.002) on a
+  keyword-starved day it doesn't, about $0.03 a month.
+
 - **A weak focus doesn't centre the deep dive (2026-11-24, the producer's call on 11-23's
   note).** Monday's week focus (Music & Live Performance) matched one story, so the cluster
   pick moved the day to Visual Arts & Heritage, which matched five, each on a single keyword.
@@ -948,3 +963,80 @@ on it, and otherwise reason from how the story plays out in rural places to a li
 challenge here, never inventing a named person, business or event (the producer's comment: "it's
 okay to infer a connection about rural use cases and hypothesize Cariboo benefits or
 challenges"). About 120 more tokens on the batched Sonnet 5.5 storyboard, under $0.0001 a run.
+
+## A B.C. story outlasts one from abroad when the budget cuts (2026-11-28)
+
+The producer's note on 2026-11-26's episode, approved on 11-27: the budget cut the
+Vancouver Sun's B.C. doctors pressing the Conservatives on rural health (p87) and The Tyee's
+"Building Canada Strong Act Will Hit BC's Environment Hardest" (p93) as over the airtime
+budget, while two Denmark stories, Brazil, Myanmar and California aired. The script told 13
+of the 18: both Denmark stories and a Guardian tribute were listed and never told. The
+overseas stories were in the theme block, which `_curate_roundup_pool` protects, and the B.C.
+ones were tail stories, so the tail was cut first whatever its geography.
+
+`_bc_before_abroad()` runs after the budget cut: each B.C. story the budget cut at
+p`ROUNDUP_BC_KEEP_MIN_PCT` (80) or better takes the place of the weakest kept story from
+outside Canada, strongest B.C. story first. The cut story's reason is "made room for a B.C.
+story". A B.C. story is one whose headline says B.C., BC or British Columbia, or a local one.
+A story is from outside Canada when it is not local, names no Canadian place, people or
+province in its headline or summary (`_CANADA_RE`), and its host is not `.ca`. The local block
+and the kicker are never cut, nor a story the router imported for today, and the theme blocks
+keep `ROUNDUP_THEME_FLOOR`. A kept B.C. story sits after its subject-area mates, or airs as a
+standalone when they were cut. Python only, no spend.
+
+On 11-26 it would have kept both B.C. stories in place of the two weakest overseas ones; on
+11-27 nothing qualified. Names, not a gazetteer: a story from abroad that names Ottawa or a
+province reads as Canadian and is never cut, which is the safe side. Inuit is left off the
+list because Greenland's news names them too. The headline test skips a B.C. outlet's story
+that never says B.C. (a Fernie council story from My East Kootenay Now); a list of B.C.
+outlets would catch it, and is the next step if one goes missing.
+
+## Sunday's focuses match their subject (2026-12-01, the producer's call on 11-29's note)
+
+On 2026-11-29 Earth Systems & Climate Science matched two fossil stories, potatoes grown in lunar
+soil and a story about resilient dirt, and nothing about climate, while eight climate stories sat in
+the pool at p81-p92 (record ocean temperatures off B.C., El Niño's marine heat wave, 2 degrees for a
+week, peatlands). The focus listed geology words and almost no climate ones. The same night Sky &
+Cosmos counted phys.org's study of sinking African cities on the bare words "satellite" and "space
+agency" (the data was ESA's), and the deep dive put a coastal-flood story beside two Euclid quasar
+reports and BepiColombo.
+
+The climate focus gains climate phrases (climate change, global warming, ocean temperature, ocean
+heat, marine heat wave, heat wave, El Niño, sea level, sea ice, ice sheet, peatland, drought); "soil"
+and "fossil" become confirming words (`~`, counted only beside a real keyword), and so do Sky &
+Cosmos's "satellite" and "space agency". Measured on the 11-22 and 11-29 Sunday pools: the climate
+focus went from 5 and 4 matches at the charter floor to 8 and 9, all climate or earth stories but
+one weak farm-tech story (p74, raw 18) on "drought"; Sky & Cosmos lost the flood study and one
+other story and kept 12 and 8 real space stories. `_focus_hits` (the cold open's naming count) reads
+a confirming word as the word.
+
+## A wide story moves only a short week (2026-12-01, the producer's call on 11-27 and 11-29)
+
+Twice in three days a story many outlets carried took the day's focus. On 2026-11-27 the
+Guardian's California king tides (12 outlets, raw 55) fit no Wild Spaces focus, so
+`pick_focus_for_pool` dropped Recreation & Backcountry Access for the plain theme, which also
+skipped the starved-week search; the king tides story then had one keyword hit and never reached
+the deep dive, and the producer rated its Pacifica telling "no local hook". On 11-29 ESA's
+BepiColombo at Mercury (14 outlets) fit Sky & Cosmos and took Sunday off Earth Systems & Climate
+Science while eight climate stories sat in the pool ("the original super cycle theme was climate
+change and there are several articles that fit that").
+
+A high-impact story now moves the day only when the week is short of its own stories, by
+`pick_focus_for_cluster`'s starved test (`_focus_matches`: theme matches plus on-charter bonus
+matches under `DEEP_DIVE_COUNT`), and only to a sibling it fits. A story that fits no focus never
+moves the day: the week keeps its focus and the starved-week search (Cohere, then the sibling
+cluster) runs as on any day. The story still competes in the roundup and the deep dive like any
+other. On 11-29 this needs the climate keyword fix of the same day: before it, the climate focus's
+four matches were fossils and soil.
+
+## A theme story needs raw fit too (2026-12-01, the producer's call on 11-30's note)
+
+On 2026-11-30 MacRumors' tool that makes a MacBook trackpad produce speech aired in the arts theme
+block on one keyword hit ("an odd inclusion"). Its percentile on the arts charter was p86, its raw
+fit 16 of 100: Monday's pool scored low on that charter, so a weak story ranked high, and
+`_charter_demotes` read only the percentile on a topical day. A keyword hit now also needs raw
+`THEME_BLOCK_MIN_RAW` (25, `HOLD_MIN_THEME_RAW`, the bar the focus code uses for bonus stories) to
+count as on-theme on a topical day; the geographic day keeps its raw 12. Over the 11-23..11-30
+feeds it would have moved 0 to 8 keyword stories a day out of the theme block, nearly all stray
+matches (Denmark's Greenland pact at raw 12, a California pier at 4, a COP31 draft at 8). They
+still compete in the tail. Unscored stories keep the keyword test.

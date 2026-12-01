@@ -2378,6 +2378,36 @@
       "theme_day": 0,
       "status": "used",
       "used_at": "2026-11-23"
+    },
+    {
+      "id": "7b8084db",
+      "type": "feedback",
+      "message_id": "<CABACRGVqFrRp_Sx68+H2VPLKRFHwUwecTcCT2zo-YX6J0_G+zA@mail.gmail.com>",
+      "from_address": "z***@gmail.com",
+      "from_producer": false,
+      "subject": "Weekly Pop Culture and Silly Themed Days (Nov 30 - Dec 6, 2026)",
+      "received_at": "2026-11-27T17:29:03+01:00",
+      "body_text": "Here is this week's round-up of pop culture and silly themed days for November 30 to December 6, 2026: Monday, Nov 30: National Mason Jar Day and Computer Security Day Tuesday, Dec 1: National Pie Day and Eat a Red Apple Day Wednesday, Dec 2: National Fritters Day and Mutt Day Thursday, Dec 3: Roof Over Your Head Day and Make a Gift Day Friday, Dec 4: National Cookie Day and National Dice Day Saturday, Dec 5: International Ninja Day and Bathtub Party Day Sunday, Dec 6: National Microwave Oven Da",
+      "extracted_urls": [],
+      "theme_tag": "Arts, Culture & Digital Storytelling",
+      "theme_day": 0,
+      "status": "used",
+      "used_at": "2026-11-30"
+    },
+    {
+      "id": "e17e371e",
+      "type": "feedback",
+      "message_id": "<69F9E7C0-C5C4-4623-8168-A2F354F1684B@gmail.com>",
+      "from_address": "z***@gmail.com",
+      "from_producer": false,
+      "subject": "Feedback on today's deep dive episode",
+      "received_at": "2026-11-29T14:48:15-07:00",
+      "body_text": "\ufeffIn today's episode in the deep dive, I noticed that the theme for the week or super cycle was climate change or something like that, but we ended up going pretty deep into the cosmos before we ended up touching anything about the climate change and I found that, even though there were connections between the stories that the overall overarching storyline was pretty disjointed, and I'm hoping that we can do a little bit more of a mindful, thoughtful storyboard for the deep dive going forward Tha",
+      "extracted_urls": [],
+      "theme_tag": "Wild Spaces & Outdoor Life",
+      "theme_day": 4,
+      "status": "pending",
+      "used_at": null
     }
   ],
   "seen_gmail_ids": [
@@ -2561,6 +2591,16 @@
     "1a1fea49ef924cf0",
     "1a210b0004e083da",
     "1a21416d64af9d1e",
-    "1a2134707d1f9197"
+    "1a2134707d1f9197",
+    "1a21980077f837c4",
+    "1a21dd6c549d9640",
+    "1a2203d00b36899b",
+    "1a222f12311af5c3",
+    "1a222b0197ce701b",
+    "1a228179b472b18e",
+    "1a22947e4d1b6475",
+    "1a22d6b7747e5b6b",
+    "1a22fc0d221ff758",
+    "1a22e41519e608e0"
   ]
 }

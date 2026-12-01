@@ -6072,7 +6072,7 @@ def _focus_hits(script: str, focus: dict | None) -> int:
     if not focus or not script:
         return 0
     text = script.lower()
-    return sum(len(re.findall(r"\b" + re.escape(k.lower()) + r"\b", text))
+    return sum(len(re.findall(r"\b" + re.escape(k.lower().removeprefix(CONFIRMING_PREFIX)) + r"\b", text))
                for k in focus.get('keywords') or [] if k)
 
 
@@ -7220,6 +7220,11 @@ STORYBOARD_BEAT_AIRED_OVERLAP = 0.42
 THEME_BLOCK_MIN_PCT = 50       # a keyword hit below this is not on-theme
 THEME_BLOCK_PROMOTE_PCT = 85   # no keyword, but the charter says on-theme...
 THEME_BLOCK_PROMOTE_RAW = 40   # ...and on an absolute scale, not just relatively
+# A keyword hit also needs this raw charter fit on a topical day. A weak pool lifts
+# percentiles: on 2026-11-30 a MacBook trackpad that speaks sat at p86 with raw 16
+# and aired as arts news (the producer's call, 2026-12-01). The bar the focus code
+# already uses for bonus stories.
+THEME_BLOCK_MIN_RAW = HOLD_MIN_THEME_RAW
 # Stories one outlet may place in the roundup's theme blocks. On 2026-11-04 (Repair &
 # Practical Tech) Hackaday and Adafruit placed three each, and the roundup read as a
 # chip-internals newsletter. Past the cap a story joins the tail like any other.
@@ -7293,13 +7298,15 @@ def _charter_demotes(article: dict, theme_name: str = "") -> bool:
     """True when the charter fit overrules a keyword hit: the word matched, the
     story isn't about the theme. An article with no score keeps the keyword test.
 
-    On the geographic day the raw score decides too. The pool there is mostly
-    non-local, so a Home Assistant add-on at raw 8 sat at p65 and "community"
-    made it a theme story (2026-11-14).
+    The raw score decides too. On the geographic day the pool is mostly non-local,
+    so a Home Assistant add-on at raw 8 sat at p65 and "community" made it a theme
+    story (2026-11-14): there a story needs raw `HOLD_RANK_MIN_THEME_RAW`. On a
+    topical day it needs `THEME_BLOCK_MIN_RAW`: a weak pool lifts percentiles, and a
+    MacBook trackpad at raw 16 sat at p86 on 2026-11-30's arts charter.
     """
     pct, raw = article.get('_theme_score'), article.get('_theme_score_raw')
-    if (isinstance(raw, int) and raw < HOLD_RANK_MIN_THEME_RAW
-            and _is_geographic_theme(theme_name)):
+    floor = HOLD_RANK_MIN_THEME_RAW if _is_geographic_theme(theme_name) else THEME_BLOCK_MIN_RAW
+    if isinstance(raw, int) and raw < floor:
         return True
     return pct is not None and pct < THEME_BLOCK_MIN_PCT
 
@@ -7608,6 +7615,87 @@ def _cut_for(articles: list, reason: str) -> list:
     return articles
 
 
+# When the airtime budget cuts, a B.C. story outlasts one from outside Canada (the
+# producer, 2026-11-27): on 2026-11-26 the budget cut rural B.C. doctors (p87) and the
+# Tyee's Building Canada Strong Act story (p93) while two Denmark stories aired, and
+# the script never told either of them.
+ROUNDUP_BC_KEEP_MIN_PCT = 80
+_BUDGET_CUT_REASONS = ("over the airtime budget", "no room left for a pair from its subject area")
+_BC_RE = re.compile(r"(?<![A-Za-z])(?:B\.C\.|BC|British Columbia)(?![A-Za-z])")
+# ponytail: names, not a gazetteer. Inuit is left out: Greenland's news names them too.
+_CANADA_RE = re.compile(
+    r"(?<![A-Za-z])(?:Canada|Canadians?|B\.C\.|BC|British Columbia|Alberta|Saskatchewan|"
+    r"Manitoba|Ontario|Qu[eé]bec|Nova Scotia|New Brunswick|Newfoundland|Labrador|"
+    r"Prince Edward Island|P\.E\.I\.|Yukon|Northwest Territories|Nunavut|Ottawa|"
+    r"First Nations?|M[eé]tis)(?![A-Za-z])")
+
+
+def _headline(article: dict) -> str:
+    return re.sub(r'^\W*\[[^\]]*\]\s*', '', article.get('title', ''))
+
+
+def _is_bc_story(article: dict) -> bool:
+    """A B.C. story by its headline, or a local one.
+
+    ponytail: the headline, not a list of B.C. outlets (both 2026-11-26 stories say B.C.).
+    """
+    return bool(_BC_RE.search(_headline(article))) or _is_local_article(article)
+
+
+def _outside_canada(article: dict) -> bool:
+    """No Canadian place, people or outlet: not local, no name in headline or summary, no .ca host."""
+    if _is_local_article(article):
+        return False
+    if _CANADA_RE.search(f"{_headline(article)} {article.get('summary', '')}"):
+        return False
+    host = (urlparse(article.get('url', '')).hostname or '').lower()
+    return not host.endswith('.ca')
+
+
+def _bc_before_abroad(protected: list, fill: list, dropped: list) -> list:
+    """Swap budget-cut B.C. stories at p`ROUNDUP_BC_KEEP_MIN_PCT`+ for kept stories from outside Canada.
+
+    The weakest outside-Canada story goes first, from any block but the local one and
+    the kicker; a story imported for today is never cut, and the theme blocks keep their
+    `ROUNDUP_THEME_FLOOR`. A kept B.C. story whose subject-area pair was cut airs as a
+    standalone. Mutates the three lists; returns the B.C. stories it kept.
+    """
+    keep = sorted((a for a in dropped if a.get('_cut_reason') in _BUDGET_CUT_REASONS
+                   and _is_bc_story(a) and (a.get('_theme_score') or 0) >= ROUNDUP_BC_KEEP_MIN_PCT),
+                  key=lambda a: -(a.get('_theme_score') or 0))
+    if not keep:
+        return []
+    theme_blocks = ('theme', 'theme_adjacent')
+    theme_left = sum(1 for a in protected if a['_roundup_block'] in theme_blocks)
+    abroad = sorted((a for a in protected + fill
+                     if a['_roundup_block'] != 'local' and _outside_canada(a)
+                     and not (a.get('_held_from') or a.get('_recalled_from'))),
+                    key=lambda a: a.get('_theme_score') or 0)
+    kept = []
+    for out in abroad:
+        if len(kept) == len(keep):
+            break
+        if out['_roundup_block'] in theme_blocks:
+            if theme_left <= ROUNDUP_THEME_FLOOR:
+                continue
+            theme_left -= 1
+        story = keep[len(kept)]
+        (protected if out in protected else fill).remove(out)
+        dropped.append(_cut_for([out], "made room for a B.C. story")[0])
+        dropped.remove(story)
+        story.pop('_cut_reason', None)
+        mates = [i for i, a in enumerate(fill) if a['_roundup_block'] == story['_roundup_block']]
+        if mates:
+            fill.insert(mates[-1] + 1, story)
+        else:
+            story['_roundup_block'] = 'standalone'
+            fill.append(story)
+        kept.append(story)
+        print(f"   🍁 B.C. story kept: {story.get('title', '')[:60]} "
+              f"(cut instead: {out.get('title', '')[:50]})")
+    return kept
+
+
 def _curate_roundup_pool(articles: list, theme_name: str, pool_size: int) -> tuple:
     """Cap the News Roundup pool at `pool_size` while maximizing coherence.
 
@@ -7716,6 +7804,7 @@ def _curate_roundup_pool(articles: list, theme_name: str, pool_size: int) -> tup
     if not kicker_room:
         dropped.extend(_cut_for(kicker, "no room left for the closing story"))
         kicker = []
+    _bc_before_abroad(protected, kept_fill, dropped)
     return _sequence_roundup(protected + kept_fill + kicker), dropped
 
 
@@ -7925,7 +8014,39 @@ def _deep_dive_body(script: str) -> str:
     return "\n".join(lines[start + 1:end])
 
 
-def storyboard_flow_line(script: str, roundup: list, plan: dict | None) -> str:
+def storyboard_flow(script: str, roundup: list, plan: dict | None) -> dict | None:
+    """How the aired script kept to its storyboard; None without a plan.
+
+    `roundup` is the applied plan order. Each entry's `turn` is the roundup turn
+    that first mentions it (None when it never aired); `beats` says which planned
+    beats aired. The review page draws its plan-vs-aired diagram from these.
+    """
+
+    if not plan:
+        return None
+    _, body, _ = _slice_roundup(script)
+    turns = [l for l in (body or "").splitlines() if _SPEAKER_TURN_RE.match(l.strip())]
+    outlets = Counter(_article_source_name(a).lower() for a in roundup)
+    pos = [_article_first_mention(a, turns,
+                                  match_source=outlets[_article_source_name(a).lower()] == 1)
+           for a in roundup]
+    pairs = [(p, q) for p, q in zip(pos, pos[1:]) if p is not None and q is not None]
+    stories = (plan.get("roundup") or {}).get("stories") or []
+    named = sum(1 for st in stories
+                if (st.get("bridge_to_next") or "").strip().lower() not in ("clean pivot", "handoff", ""))
+    dd_words = _significant_words(_deep_dive_body(script))
+    aired = []
+    for b in (plan.get("deep_dive") or {}).get("beats") or []:
+        words = _significant_words(f"{b.get('claim', '')} {b.get('evidence', '')}")
+        aired.append(bool(words) and len(words & dd_words) / len(words) >= STORYBOARD_BEAT_AIRED_OVERLAP)
+    return {"in_order": sum(1 for p, q in pairs if p <= q), "pairs": len(pairs),
+            "named": named, "bridges": max(len(stories) - 1, 0), "beats": aired,
+            "roundup": [{"title": a.get("title", ""), "turn": p, "merged": bool(a.get("_merged_into"))}
+                        for a, p in zip(roundup, pos)]}
+
+
+def storyboard_flow_line(script: str, roundup: list, plan: dict | None,
+                         flow: dict | None = None) -> str:
     """One log line the episode review reads its storyboard-flow signals from.
 
     The storyboard plans an order, bridges and a beat chain; nothing checked
@@ -7936,29 +8057,12 @@ def storyboard_flow_line(script: str, roundup: list, plan: dict | None) -> str:
     own episode, at most 0.39 against another day's, 2026-10-30..11-03). Named
     bridges are shown, never flagged: a clean pivot beats an invented link.
     """
-    if not plan:
+    flow = flow or storyboard_flow(script, roundup, plan)
+    if not flow:
         return "🧩 Storyboard flow: unplanned"
-    _, body, _ = _slice_roundup(script)
-    turns = [l for l in (body or "").splitlines() if _SPEAKER_TURN_RE.match(l.strip())]
-    outlets = Counter(_article_source_name(a).lower() for a in roundup)
-    pos = [_article_first_mention(a, turns,
-                                  match_source=outlets[_article_source_name(a).lower()] == 1)
-           for a in roundup]
-    pairs = [(p, q) for p, q in zip(pos, pos[1:]) if p is not None and q is not None]
-    in_order = sum(1 for p, q in pairs if p <= q)
-    stories = (plan.get("roundup") or {}).get("stories") or []
-    named = sum(1 for st in stories
-                if (st.get("bridge_to_next") or "").strip().lower() not in ("clean pivot", "handoff", ""))
-    dd_words = _significant_words(_deep_dive_body(script))
-    beats = (plan.get("deep_dive") or {}).get("beats") or []
-    aired = 0
-    for b in beats:
-        words = _significant_words(f"{b.get('claim', '')} {b.get('evidence', '')}")
-        if words and len(words & dd_words) / len(words) >= STORYBOARD_BEAT_AIRED_OVERLAP:
-            aired += 1
-    return (f"🧩 Storyboard flow: roundup in plan order {in_order}/{len(pairs)}, "
-            f"bridges named {named}/{max(len(stories) - 1, 0)}; "
-            f"deep dive beats aired {aired}/{len(beats)}")
+    return (f"🧩 Storyboard flow: roundup in plan order {flow['in_order']}/{flow['pairs']}, "
+            f"bridges named {flow['named']}/{flow['bridges']}; "
+            f"deep dive beats aired {sum(flow['beats'])}/{len(flow['beats'])}")
 
 
 def check_roundup_order(script: str, ordered_articles: list) -> list:
@@ -8545,15 +8649,33 @@ HIGH_IMPACT_MIN_SOURCES = 10
 HIGH_IMPACT_MIN_THEME_RAW = 40
 
 
+def _focus_candidate(a: dict) -> bool:
+    return not (a.get('_no_deep_dive') or a.get('_cluster_suppressed'))
+
+
+def _focus_matches(focus: dict, theme_articles: list, bonus_articles: list) -> tuple[list, list]:
+    """A focus's theme matches and its on-charter bonus matches (raw fit >= HOLD_MIN_THEME_RAW)."""
+    kws = _build_focus_keywords(focus)
+    return ([a for a in theme_articles if _focus_candidate(a) and _focus_hit_count(a, kws)],
+            [a for a in bonus_articles if _focus_candidate(a) and _focus_hit_count(a, kws)
+             and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW])
+
+
 def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
-                        articles: list) -> tuple[dict | None, dict | None]:
+                        articles: list, bonus_articles: list | None = None,
+                        count: int = DEEP_DIVE_COUNT) -> tuple[dict | None, dict | None]:
     """Return (focus, high-impact story) for today's pool.
 
     The calendar focus stands unless an on-theme story has broad coverage
-    (`HIGH_IMPACT_MIN_SOURCES`) and strong charter fit (`HIGH_IMPACT_MIN_THEME_RAW`)
-    and the calendar focus doesn't reach it. Then the day takes the sibling
-    focus in its cycle that the story hits hardest, or the plain theme (None)
-    when none does, so the focus gate can't keep the story out of the deep dive.
+    (`HIGH_IMPACT_MIN_SOURCES`) and strong charter fit (`HIGH_IMPACT_MIN_THEME_RAW`),
+    the calendar focus doesn't reach it, and the week is short of its own stories
+    (fewer than `count` theme and on-charter bonus matches, `pick_focus_for_cluster`'s
+    starved test). Then the day takes the sibling focus in its cycle that the story
+    hits hardest. A story that fits no focus never moves the day: the week keeps its
+    focus and the starved-week search runs as usual (the producer, 2026-12-01: on
+    11-27 California's king tides dropped Recreation & Backcountry Access for the
+    plain theme and then missed the deep dive; on 11-29 BepiColombo took Sunday off a
+    climate week with eight climate stories in the pool).
     The calendar position is untouched: next week rotates as scheduled.
     Deterministic on the pool, so a re-run picks the same focus.
     """
@@ -8572,16 +8694,49 @@ def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
                                            a.get('_theme_score_raw') or 0))
     if _focus_hit_count(story, _build_focus_keywords(calendar_focus)):
         return calendar_focus, story
+    own_theme, own_bonus = _focus_matches(calendar_focus, articles, bonus_articles or [])
+    if len(own_theme) + len(own_bonus) >= count:
+        return calendar_focus, story
     cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
     hits = [(_focus_hit_count(story, _build_focus_keywords(f)), i, f)
             for i, f in enumerate(cycle) if f.get('slug') != calendar_focus.get('slug')]
     best = max(hits, key=lambda h: (h[0], -h[1]), default=(0, 0, None))
     if not best[0]:
-        return None, story
+        return calendar_focus, story
     focus = dict(best[2])
     focus['index'] = best[1]
     focus['cycle_length'] = len(cycle)
     return focus, story
+
+
+# A week's focus short of keyword matches can still be the day's subject: on
+# 2026-11-25 Homestead & Off-Grid Tech matched 0 by keyword while a home NAS, a
+# garage-door opener that works offline and "Which solar panel type is best for
+# your home?" sat in the bonus stories. Cohere scores the on-charter pool against
+# the focus's lens; `count` stories at or over this score centre it. A first
+# guess, logged with every score so it can be refit (PODCAST_FOCUS_RERANK_MIN).
+FOCUS_RERANK_MIN_SCORE = float(os.getenv("PODCAST_FOCUS_RERANK_MIN", "0.3"))
+FOCUS_RERANK_POOL = 100  # one Cohere search unit
+
+
+def _focus_by_rerank(focus: dict, pool: list, count: int) -> list:
+    """Stories Cohere scores as about *focus*, best first; [] under `count`."""
+    query = f"News about {focus.get('name', '')}: {focus.get('lens', '')}".strip()
+    scored = cohere_enrichment.rerank_scored(query, pool[:FOCUS_RERANK_POOL], count * 2)
+    if not scored:
+        return []
+    print(f"  🎯 Focus rerank for {focus.get('name')} (cutoff {FOCUS_RERANK_MIN_SCORE:.2f}): "
+          + "; ".join(f"{s:.2f} {a.get('title', '')[:45]}" for a, s in scored))
+    hits = []
+    for a, s in scored:
+        if s >= FOCUS_RERANK_MIN_SCORE:
+            a['_focus_semantic'] = s
+            hits.append(a)
+    if len(hits) < count:
+        for a in hits:
+            a.pop('_focus_semantic', None)
+        return []
+    return hits
 
 
 def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: list,
@@ -8607,18 +8762,20 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
     ever joined the pool. A week whose theme and on-charter bonus matches reach
     `count` is not starved: it keeps its focus and its bonus matches join the
     theme pool.
+
+    A week still short asks Cohere whether the on-charter pool is about its focus
+    anyway (`_focus_by_rerank`, the producer's call on 2026-11-25's note): `count`
+    stories at or over `FOCUS_RERANK_MIN_SCORE` keep the focus, tagged
+    `_focus_semantic`, and its bonus ones join the theme pool.
     """
     if not focus:
         return focus, theme_articles, bonus_articles
 
     def candidate(a: dict) -> bool:
-        return not (a.get('_no_deep_dive') or a.get('_cluster_suppressed'))
+        return _focus_candidate(a)
 
     def matches(f: dict) -> tuple[list, list]:
-        kws = _build_focus_keywords(f)
-        return ([a for a in theme_articles if candidate(a) and _focus_hit_count(a, kws)],
-                [a for a in bonus_articles if candidate(a) and _focus_hit_count(a, kws)
-                 and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW])
+        return _focus_matches(f, theme_articles, bonus_articles)
 
     own_theme, own_bonus = matches(focus)
     if len(own_theme) >= count:
@@ -8628,6 +8785,18 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
         print(f"🎯 Focus {focus.get('name')} keeps the day: {len(own_theme)} theme match(es) "
               f"and {len(own_bonus)} on-charter bonus stor(ies), which join the theme pool")
         return (focus, theme_articles + own_bonus,
+                [a for a in bonus_articles if id(a) not in moved])
+    pool = [a for a in theme_articles if candidate(a) and _clears_charter_floor(a)] + [
+        a for a in bonus_articles if candidate(a) and _clears_charter_floor(a)
+        and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW]
+    found = _focus_by_rerank(focus, pool, count)
+    if found:
+        bonus_ids = {id(a) for a in bonus_articles}
+        moved = {id(a) for a in found if id(a) in bonus_ids}
+        print(f"🎯 Focus {focus.get('name')} keeps the day on Cohere's reading: {len(found)} "
+              f"stor(ies) at or over {FOCUS_RERANK_MIN_SCORE:.2f}, {len(moved)} from the bonus "
+              "bucket join the theme pool")
+        return (focus, theme_articles + [a for a in found if id(a) in moved],
                 [a for a in bonus_articles if id(a) not in moved])
     cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
     best = None
@@ -9227,10 +9396,13 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
     focus_centred = False
     if focus_keywords:
         for a in candidates:
-            a['_focus_matches'] = _focus_hit_count(a, focus_keywords)
+            # A story Cohere read as about the focus counts as one match.
+            a['_focus_matches'] = (_focus_hit_count(a, focus_keywords)
+                                   or (1 if a.get('_focus_semantic') else 0))
         focus_strong = sorted(
             (a for a in candidates if a.get('_focus_matches', 0) > 0),
-            key=lambda a: (a.get('_focus_matches', 0), a.get('_keyword_matches', 0),
+            key=lambda a: (a.get('_focus_matches', 0), a.get('_focus_semantic') or 0,
+                           a.get('_keyword_matches', 0),
                            a.get('_boosted_score', a.get('ai_score', 0))),
             reverse=True,
         )
@@ -9256,7 +9428,8 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
         # then the event): never reranked.
         deep_dive = subject_deep_dive
     elif deep_dive is not None:
-        rerank_pool = focus_fit
+        # Cohere already ranked a focus it found: never a second call for it.
+        rerank_pool = None if any(a.get('_focus_semantic') for a in focus_fit) else focus_fit
     elif strong_match:
         # Feed provided keyword matches — use them
         rerank_pool = strong_match
@@ -10356,7 +10529,7 @@ def focus_record(calendar_focus: dict | None, used_focus: dict | None,
     return record
 
 
-def generate_citations_file(news_articles, deep_dive_articles, theme_name, script=None, debate_summary=None, psa_info=None, quality=None, brave_used=False, weather_used=False, cohere_used=False, weather_data=None, anchor=None, research=None, kagi_used=False, kagi_news_used=False, storyboard=None, cuts=None, focus=None):
+def generate_citations_file(news_articles, deep_dive_articles, theme_name, script=None, debate_summary=None, psa_info=None, quality=None, brave_used=False, weather_used=False, cohere_used=False, weather_data=None, anchor=None, research=None, kagi_used=False, kagi_news_used=False, storyboard=None, cuts=None, focus=None, storyboard_aired=None):
     """Generate citations file for the episode.
 
     When *script* is provided (the finalized, polished script), each citation
@@ -10494,6 +10667,10 @@ def generate_citations_file(news_articles, deep_dive_articles, theme_name, scrip
     # The plan the script was told to follow, to read against what aired.
     if storyboard:
         citations_data["storyboard"] = storyboard
+    # Where each planned story first aired and which beats made it, for the
+    # review page's plan-vs-aired diagram.
+    if storyboard_aired:
+        citations_data["storyboard_aired"] = storyboard_aired
     # What the run passed over, for the reader's agree/disagree on review.html. Top-level,
     # not under segments: dedup reads segments, and a cut must stay free to resurface.
     if cuts:
@@ -10751,6 +10928,9 @@ STORYBOARD_BATCH_TIMEOUT = int(os.getenv("PODCAST_STORYBOARD_BATCH_TIMEOUT", "30
 _storyboard_used: dict | None = None
 # The roundup in the applied plan's order, for storyboard_flow_line; set per run.
 _storyboard_roundup: list | None = None
+# True when apply_storyboard_order took the plan's order (it hands back the draft
+# list itself when it rejects the plan); only then is the aired order saved.
+_storyboard_applied: bool = False
 
 _STORYBOARD_SCHEMA = {
     "type": "object",
@@ -11429,9 +11609,9 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
     theme_lens = _build_theme_lens(theme_name, focus=focus, event_focus=event_focus,
                                    extra_events=extra_events)
 
-    global _storyboard_used, _storyboard_roundup
+    global _storyboard_used, _storyboard_roundup, _storyboard_applied
     _storyboard_used, storyboard = None, ""  # the fallback; set before the block
-    _storyboard_roundup = None
+    _storyboard_roundup, _storyboard_applied = None, False
     if STORYBOARD_ENABLED and (roundup_articles or deep_dive_articles):
         with segment("script/storyboard", critical=False):
             numbered_news = "\n".join(
@@ -11445,7 +11625,9 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                 weekday, week_so_far=week_so_far_block(get_pacific_now().date(),
                                                      anchor_id=(anchor or {}).get('id')))
             storyboard = format_storyboard_for_prompt(_storyboard_used, roundup_articles)
+            draft = roundup_articles
             roundup_articles = apply_storyboard_order(_storyboard_used, roundup_articles)
+            _storyboard_applied = bool(_storyboard_used) and roundup_articles is not draft
             _storyboard_roundup = list(roundup_articles)
             news_text = _render_news_text(roundup_articles)
         if not storyboard:
@@ -15119,13 +15301,14 @@ def run_script_stage() -> tuple[str, str] | None:
                 theme_articles = [a for a in all_feed_articles if a.get('url', '') not in bonus_urls]
                 bonus_articles = [a for a in all_feed_articles if a.get('url', '') in bonus_urls]
 
-                # A high-impact story outranks the calendar: take the focus it
-                # belongs to (or the plain theme) before routing and selection.
+                # A high-impact story moves a short week to the sibling focus it
+                # belongs to, before routing and selection.
                 picked_focus, high_impact = pick_focus_for_pool(
-                    today_focus, today_weekday, theme_articles)
-                if high_impact and picked_focus is not today_focus:
+                    today_focus, today_weekday, theme_articles, bonus_articles)
+                if high_impact:
                     print(f"📣 High-impact story ({high_impact.get('_kite_sources')} outlets): "
                           f"{high_impact.get('title', '')[:70]}")
+                if high_impact and picked_focus is not today_focus:
                     print(f"🎯 Focus moved off the calendar: "
                           f"{(today_focus or {}).get('name')} → "
                           f"{(picked_focus or {}).get('name', today_theme + ' (no focus)')}")
@@ -15605,11 +15788,16 @@ def run_script_stage() -> tuple[str, str] | None:
                 else:
                     print("✅ Roundup re-sequenced into block order")
 
+        _storyboard_aired = None  # the fallback; set before the block
         with segment("script/roundup-shape", critical=False):
             print(roundup_shape_line(script, news_articles, deep_dive_articles, local_available))
             print(theme_fit_line(news_articles, deep_dive_articles, _roundup_dropped))
-            print(storyboard_flow_line(script, _storyboard_roundup or news_articles,
-                                       _storyboard_used))
+            _flow = storyboard_flow(script, _storyboard_roundup or news_articles, _storyboard_used)
+            print(storyboard_flow_line(script, [], None, flow=_flow))
+            # A rejected plan aired the draft order: drawing that as "the plan" would
+            # misplace every bridge after a fold, so the page shows no diagram.
+            if _flow and _storyboard_applied:
+                _storyboard_aired = {"roundup": _flow["roundup"], "beats": _flow["beats"]}
 
         with segment("script/cold-open", critical=False):
             # Generate the cold open last, now that the News Roundup and Deep
@@ -15696,6 +15884,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 anchor=today_anchor,
                 research={"block": brave_context, "log": list(_RESEARCH_LOG)},
                 storyboard=_storyboard_used,
+                storyboard_aired=_storyboard_aired,
                 cuts=episode_cuts(news_articles, deep_dive_articles, _roundup_dropped),
                 focus=focus_record(calendar_focus, today_focus, deep_dive_articles),
             )

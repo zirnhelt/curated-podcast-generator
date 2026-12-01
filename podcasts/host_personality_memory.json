@@ -1,7 +1,6 @@
 {
   "riley": {
     "consistent_interests": [
-      "AI",
       "[TechRadar] Australian government introduces Digital Duty of",
       "The Tyee Podcast: Inside Canada\u2019s AI Data Centre Fervour",
       "[Williams Lake Tribune] TRAILBLAZER CHRONICLES: Buckles, bik",
@@ -10,7 +9,8 @@
       "[ZDNet] This tiny box gives your older tech smart home super",
       "[Outside Online] Lawmakers Move to Ban AI Data Centers on Na",
       "[agritechinsights.com] Farmers test soil and heat-tolerant c",
-      "[WIRED] A Muslim Author Is Suing xAI After People Used Grok "
+      "[WIRED] A Muslim Author Is Suing xAI After People Used Grok ",
+      "[farms.com] Farmers seek proven agtech as financial risks ra"
     ],
     "recurring_questions": [
       "How would this actually work?",
@@ -43,11 +43,6 @@
         "date": "2026-11-02",
         "clue": "structural-lens:- \u2014 shifts to outlet-first follow-up, softening institutional-archive view",
         "occurrences": 1
-      },
-      {
-        "date": "2026-11-12",
-        "clue": "community-trust:x \u2014 conceded written rules needed before disputes",
-        "occurrences": 2
       },
       {
         "date": "2026-11-04",
@@ -100,11 +95,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-11-22",
-        "clue": "evidence-bar:+ \u2014 insists record and companion are different evidence kinds",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-16",
         "clue": "community-trust:+ Values the public, checkable grant process",
         "occurrences": 1
@@ -125,16 +115,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-24",
-        "clue": "structural-lens:x \u2014 concedes exclusivity clauses worthless without second buyer",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-11-22",
-        "clue": "structural-lens:~ \u2014 gap notes need an independent reader beyond keeper",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-21",
         "clue": "rural-context:~ \u2014 local procurement rules can give partial control",
         "occurrences": 1
@@ -145,18 +125,33 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-25",
-        "clue": "evidence-bar:~ \u2014 concedes U.S. price list may not apply to BC",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-26",
-        "clue": "structural-lens:+ \u2014 rules and seats shape Nation power, repeatedly",
-        "occurrences": 1
+        "date": "2026-11-28",
+        "clue": "evidence-bar:~ \u2014 admits retention needs both lagging and leading signals",
+        "occurrences": 2
       },
       {
         "date": "2026-11-26",
         "clue": "funding-risk:x \u2014 concedes project-funded negotiator concerns, pushes budgets",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-30",
+        "clue": "community-trust:~ \u2014 proposes asking organizers for a partial catalogue",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-11-27",
+        "clue": "evidence-bar:x \u2014 concedes monitoring over planting alone matters",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-29",
+        "clue": "tech-optimism:+ \u2014 Champions Euclid's design and wide-sky detection pipeline",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-01",
+        "clue": "evidence-bar:+ \u2014 demands published failure counts and trial protocols",
         "occurrences": 1
       }
     ],
@@ -339,11 +334,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-06",
-        "clue": "evidence-bar:~ \u2014 DNA match depends on scene samples and catching right bear",
-        "occurrences": 2
-      },
-      {
         "date": "2026-10-27",
         "clue": "rural-context:+ \u2014 presses that newcomer and ranch claims differ",
         "occurrences": 1
@@ -389,11 +379,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-09",
-        "clue": "structural-lens:~ \u2014 notes the pipeline has a postcode, adding geographic complexity",
-        "occurrences": 1
-      },
-      {
         "date": "2026-11-10",
         "clue": "community-trust:+ Consultation is a schedule, not a Crown duty discharge",
         "occurrences": 1
@@ -407,11 +392,6 @@
         "date": "2026-11-10",
         "clue": "evidence-bar:+ Demands a real restart example before accepting the model",
         "occurrences": 1
-      },
-      {
-        "date": "2026-11-15",
-        "clue": "evidence-bar:x \u2014 concedes the cause is documented, not just a day",
-        "occurrences": 2
       },
       {
         "date": "2026-11-16",
@@ -440,17 +420,22 @@
       },
       {
         "date": "2026-11-26",
-        "clue": "funding-risk:+ \u2014 doubts foundation funding interests and project-line staffing",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-26",
-        "clue": "evidence-bar:+ \u2014 demands budget lines before praising any program",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-26",
         "clue": "community-trust:~ \u2014 still open on sacrifice question until budgets seen",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-01",
+        "clue": "funding-risk:+ \u2014 discretionary flexibility could mean funding cuts",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-11-30",
+        "clue": "evidence-bar:+ \u2014 demands base numbers before accepting the 800 percent",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-30",
+        "clue": "funding-risk:~ \u2014 proposals are cheap, maintenance costs; concedes the carrier point",
         "occurrences": 1
       }
     ],
