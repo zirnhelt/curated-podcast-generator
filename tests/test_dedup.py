@@ -271,6 +271,19 @@ class TestCohereEmbeddings:
         assert cohere.detect_evolving_stories(new, past) is not None
         assert max(calls) <= cohere.EMBED_BATCH_SIZE
 
+    def test_clustering_vectors_answer_similarity_without_another_call(self, cohere, monkeypatch):
+        calls = []
+        monkeypatch.setattr(cohere, "_get_client", lambda: self._client(calls))
+        monkeypatch.setattr(cohere, "_vectors", {})
+        arts = [{"title": t, "summary": "", "url": t} for t in ("a", "b", "c")]
+        assert cohere.cluster_articles(arts) is not None
+        assert calls == [3]
+        pairs = cohere.similar_pairs(arts + [{"title": "never embedded", "url": "x"}])
+        assert calls == [3]
+        assert [(a["url"], b["url"]) for _, a, b in pairs] == [("b", "c"), ("a", "b"), ("a", "c")]
+        assert pairs[0][0] >= pairs[1][0] >= pairs[2][0]
+        assert len(cohere.similar_pairs(arts, limit=1)) == 1
+
     def test_disabled_is_a_no_op(self, monkeypatch):
         import cohere_enrichment as ce
         monkeypatch.setattr(ce, "COHERE_ENABLED", False)

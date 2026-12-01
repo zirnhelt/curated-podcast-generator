@@ -9286,6 +9286,28 @@ def _second_report_candidates(pool: list, bonus: list | None) -> list:
             ][:DEEP_DIVE_PICK_REPORTS_MAX]
 
 
+SAME_STORY_LOG_PAIRS = 5
+
+
+def _log_same_story_pairs(candidates: list) -> None:
+    """Print the closest pairs among the deep-dive candidates, by the vectors the
+    same-story clustering pass already embedded. Log only: no airtime or spend change.
+
+    On 2026-11-26 the Globe and Pique both reported the premier's order, and no
+    headline test could pair them without pairing unrelated stories most days. The
+    producer chose (2026-12-01) a week of these lines before setting a cutoff.
+    """
+    pairs = cohere_enrichment.similar_pairs(candidates, limit=SAME_STORY_LOG_PAIRS)
+    if not pairs:
+        return
+    print(f"  🔗 Same-story similarity, closest {len(pairs)} pair(s) of {len(candidates)} "
+          f"deep-dive candidates (clustering merges at "
+          f"{cohere_enrichment.EMBED_CLUSTER_THRESHOLD:.2f}):")
+    for score, a, b in pairs:
+        print(f"     {score:.3f}  {(a.get('source') or '?')[:20]}: {a.get('title', '')[:60]}"
+              f"  ~  {(b.get('source') or '?')[:20]}: {b.get('title', '')[:60]}")
+
+
 def _cariboo_pick_holds(picked: list, recent_local: list | None = None) -> bool:
     """Whether the Cariboo bar's deep dive may replace the ranked one: only with a
     second report of its story.
@@ -9538,6 +9560,7 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
                   + "; ".join(a.get('title', '')[:50] for a in off))
         pool += [a for a in extras if a not in off]
         reports = _second_report_candidates(pool, bonus_reports)
+        _log_same_story_pairs(pool + [a for a in reports if a not in pool])
         if reports:
             print(f"  🧭 Cariboo bar: {len(reports)} other outlet report(s) offered as "
                   "second reports: " + "; ".join(a.get('title', '')[:50] for a in reports))

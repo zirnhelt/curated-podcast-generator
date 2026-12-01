@@ -158,6 +158,24 @@ def detect_evolving_stories(new_articles, past_articles):
     return results
 
 
+# url -> the vector `cluster_articles` embedded for it this run, so later steps can
+# compare stories without a second Embed call (`similar_pairs`).
+_vectors: dict = {}
+
+
+def similar_pairs(articles, min_score: float = 0.0, limit: int = 10) -> list:
+    """[(score, a, b)] for pairs among `articles`, best first, from this run's vectors.
+
+    No API call: an article the clustering pass didn't embed is skipped. The
+    deep dive logs these to fit a same-story cutoff (the producer, 2026-12-01).
+    """
+    have = [a for a in articles if a.get('url') in _vectors]
+    pairs = [(_cosine(_vectors[x['url']], _vectors[y['url']]), x, y)
+             for i, x in enumerate(have) for y in have[i + 1:]]
+    pairs = [p for p in pairs if p[0] >= min_score]
+    return sorted(pairs, key=lambda p: -p[0])[:limit]
+
+
 def cluster_articles(articles):
     """
     Detect duplicate-story clusters using embedding cosine similarity.
@@ -173,6 +191,7 @@ def cluster_articles(articles):
     embeddings = _embed(texts, "same-story clustering")
     if embeddings is None:
         return None
+    _vectors.update({a.get('url'): v for a, v in zip(articles, embeddings) if a.get('url')})
 
     articles = [a.copy() for a in articles]
     assigned = [-1] * len(articles)

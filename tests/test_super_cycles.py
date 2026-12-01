@@ -1967,6 +1967,30 @@ class TestThinThemePoolIsReported:
         assert not pg._is_geographic_theme(THURSDAY_THEME)
 
 
+class TestSameStorySimilarityLog:
+    """The producer's call (2026-12-01): log the clustering pass's similarity for
+    the deep-dive candidates for a week, then set a same-story cutoff."""
+
+    def test_the_closest_pairs_are_logged_and_nothing_else_changes(self, monkeypatch, capsys):
+        import cohere_enrichment as ce
+        monkeypatch.setattr(ce, "_vectors", {"g": [1.0, 0.1], "p": [1.0, 0.12], "k": [0.0, 1.0]})
+        arts = [_article("Doerkson orders reversal", "g"), _article("Premier reverses", "p"),
+                _article("Kalshi ruling", "k")]
+        before = [dict(a) for a in arts]
+        pg._log_same_story_pairs(arts)
+        out = capsys.readouterr().out
+        lines = [l for l in out.splitlines() if l.strip()[:1].isdigit()]
+        assert "Same-story similarity" in out and len(lines) == 3
+        assert "Doerkson orders reversal" in lines[0] and "Premier reverses" in lines[0]
+        assert arts == before
+
+    def test_no_vectors_no_line(self, monkeypatch, capsys):
+        import cohere_enrichment as ce
+        monkeypatch.setattr(ce, "_vectors", {})
+        pg._log_same_story_pairs([_article("a", "a"), _article("b", "b")])
+        assert capsys.readouterr().out == ""
+
+
 class TestCohereDeepDiveRerank:
     """USE_COHERE reranks the live deep-dive pick. It reorders the head of the
     rule-ranked list and never admits what the rules left out. On 2026-10-02

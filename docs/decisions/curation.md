@@ -1040,3 +1040,20 @@ count as on-theme on a topical day; the geographic day keeps its raw 12. Over th
 feeds it would have moved 0 to 8 keyword stories a day out of the theme block, nearly all stray
 matches (Denmark's Greenland pact at raw 12, a California pier at 4, a COP31 draft at 8). They
 still compete in the tail. Unscored stories keep the keyword test.
+
+## Log same-story similarity before trusting it (2026-12-01, the producer's call on 11-26's note)
+
+On 2026-11-26 the Globe and Mail and Pique both reported the premier's order reversing the
+province's Indigenous and climate commitments (p94, p97), yet the deep dive aired four unrelated
+stories and the two reports went to the roundup. One headline named Doerkson, the other "the
+premier", so no headline-word test pairs them, and every looser Python test measured over six days
+of feeds paired unrelated stories most days. A false pair tells the hosts to tell two stories as
+one, which is worse than missing a pair.
+
+The clustering pass already embeds every feed article with Cohere for same-story suppression
+(`cluster_articles`, merging at `EMBED_CLUSTER_THRESHOLD` 0.85), so it now keeps those vectors
+(`cohere_enrichment._vectors`, `similar_pairs`). The Cariboo bar logs the closest
+`SAME_STORY_LOG_PAIRS` (5) pairs among its candidates and second-report offers
+(`_log_same_story_pairs`, "🔗 Same-story similarity" in the job log). It changes nothing that airs
+and makes no new Cohere call. After a week of logs, the cutoff that separates real second reports
+from neighbouring stories gets set from them; until then nothing reads the score.
