@@ -8324,6 +8324,67 @@ class TestRecentColdOpens:
         monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
         assert pg._format_recent_cold_opens("2026-10-14") == ""
 
+    def test_each_line_is_listed_once(self, tmp_path, monkeypatch):
+        """2026-11-24..30: six identical lines read as an example to copy."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        for day in ("2026-11-27", "2026-11-28", "2026-11-29"):
+            self._write(tmp_path, day, "Hey there, good to have you. Today we've got orcas. Stay with us.")
+        out = pg._format_recent_cold_opens("2026-11-30")
+        assert out.count("Hey there, good to have you.") == 1
+
+    def test_a_greeting_repeats_on_its_opening_words_or_whole(self):
+        import podcast_generator as pg
+        recent = ["hey there good to have you"]
+        assert pg._repeated_greeting("Hey there, morning. It's Monday.", recent) == recent[0]
+        assert pg._repeated_greeting("Hey there, good to have you. It's Monday.", recent) == recent[0]
+        assert pg._repeated_greeting("First frost on the windshield this week. It's Monday.", recent) is None
+        assert pg._repeated_greeting("Morning. It's Monday.", ["morning"]) == "morning"
+
+    @staticmethod
+    def _teasers(monkeypatch, *texts):
+        from unittest.mock import MagicMock
+        import podcast_generator as pg
+        client = MagicMock()
+        client.messages.create.side_effect = [_response("end_turn", [_text_block(t)]) for t in texts]
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: client)
+        return client
+
+    def test_a_repeated_greeting_gets_one_more_try(self, tmp_path, monkeypatch, clean_segments):
+        """The producer, 2026-11-30: "the greeting is getting more and more curt and meaningless"."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        from datetime import timedelta
+        yesterday = (pg.get_pacific_now().date() - timedelta(days=1)).isoformat()
+        self._write(tmp_path, yesterday, "Hey there, good to have you. Today we've got orcas. Stay with us.")
+        client = self._teasers(monkeypatch, "**RILEY:** Hey there, morning. Today we've got moose.",
+                               "**RILEY:** First snow on the Horsefly road. Today we've got moose.")
+        with segment("script/cold-open", critical=False):
+            result = pg.generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+        assert result.startswith("**COLD OPEN**\n**RILEY:** First snow on the Horsefly road.")
+        retry = client.messages.create.call_args_list[1].kwargs["messages"][0]["content"]
+        assert '"hey there good to have you"' in retry
+        assert all(r["status"] != "degraded" for r in clean_segments)
+
+    def test_a_greeting_repeated_twice_airs_and_degrades(self, tmp_path, monkeypatch, clean_segments):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        from datetime import timedelta
+        yesterday = (pg.get_pacific_now().date() - timedelta(days=1)).isoformat()
+        self._write(tmp_path, yesterday, "Hey there, good to have you. Today we've got orcas. Stay with us.")
+        self._teasers(monkeypatch, "**RILEY:** Hey there, morning. Moose today.",
+                      "**RILEY:** Hey there, friends. Moose today.")
+        with segment("script/cold-open", critical=False):
+            result = pg.generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+        assert result.startswith("**COLD OPEN**\n**RILEY:** Hey there, friends.")
+        assert any(r["name"] == "script/cold-open-greeting" and r["status"] == "degraded"
+                   for r in clean_segments)
+
+    def test_the_prompt_asks_for_a_greeting_with_something_in_it(self):
+        import config_loader
+        template = config_loader.load_prompts_config()["cold_open_generation"]["template"]
+        assert "a couple words only" not in template and "something real" in template
+
     def test_the_prompt_takes_the_list_and_no_longer_offers_examples(self):
         import config_loader
         template = config_loader.load_prompts_config()["cold_open_generation"]["template"]

@@ -845,3 +845,15 @@ counted columns (`COUNTED_COLUMNS`: beats, theme) are recounted from each night'
 every `--backfill-adherence`, with no model call, so a fix to a count reaches the past nights.
 The line still doesn't carry the deep dive's other sources' scores, so a p65 second source
 (2026-11-27's COP31 draft) grades nothing.
+
+**The greeting says something, and never the same thing (2026-12-01, the producer's call on 11-30's
+note).** "The greeting is getting more and more curt and meaningless." From 11-24 to 11-28 every
+cold open began "Hey there, good to have you", then "Hey there, morning" on 11-29 and 11-30. The
+prompt asked for "a brief, casual greeting — a couple words only" and listed the past week's cold
+opens as ones not to reuse, but with six identical lines the list read as an example to copy (the
+model copies its instructions' register). The prompt now asks for one short greeting sentence that
+carries something real (the season, the week's thread, a line from today's stories), never a stock
+opener; the list shows each line once; and Python checks the greeting: one that repeats a past-week
+greeting whole or on its first two words (`COLD_OPEN_GREETING_WORDS`, so "Hey there, morning" repeats
+"Hey there, good to have you") gets one more try naming both, about $0.0009 on Haiku 5.5. A second
+repeat airs and `degrade()`s `script/cold-open-greeting`, so the review sees it.
