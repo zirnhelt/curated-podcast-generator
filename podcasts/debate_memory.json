@@ -1,37 +1,4 @@
 {
-  "2026-09-01": {
-    "timestamp": 1788251208.785877,
-    "date": "2026-09-01",
-    "theme": "Working Lands & Industry",
-    "focus": "mining-energy",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Who actually gets to own the data and monitoring infrastructure that proves a mine is safe, and does legal standing to say no to development translate into independent technical capacity to verify environmental claims?",
-    "riley_position": "Indigenous Nations need more than legal veto power\u2014they need to own the physical monitoring instruments, raw data, and publication rights directly rather than depending on company-generated reports, and this structural choice can be negotiated into permits right now without waiting for new legislation.",
-    "riley_key_evidence": [
-      "Gibraltar Mine already runs its own air quality monitoring as a permanent line item, showing the model exists for water and tailings monitoring too",
-      "T\u015dilhqot'in title case gave a Nation actual veto power upheld by Supreme Court, creating durable legal protection unlike Brazil's vague \"major approval\" standard",
-      "The question isn't whether Nations have legal standing but whether that capacity survives ownership changes the way constitutional title rights do"
-    ],
-    "casey_position": "Legal self-sufficiency and technical self-sufficiency are different things\u2014a Nation can win title rights but still reads data the mining company generates, and independent monitoring built today may not survive corporate ownership changes or personnel transitions five years later.",
-    "casey_key_evidence": [
-      "Xat\u015b\u016bll First Nation, a decade after Mount Polley tailings failure, still largely reads data generated and reported back by the mining company itself",
-      "All three examples (U.S. seabed leases, Brazil's Cinta Larga ruling, Yukon road permit) use \"self-sufficiency\" language while keeping actual decision-making power with whoever sits furthest from the ground being dug up",
-      "If a consultant the company writes the cheque for runs monitoring, incentive structures haven't moved\u2014it's process layering, not independence"
-    ],
-    "resolution": "Riley and Casey agreed they lack a tested case study proving either approach works long-term, and agreed the honest answer is no one has yet tested whether independent monitoring capacity built today survives a mine's ownership change\u2014making it worth tracking whether any Cariboo Nation currently negotiating a permit insists on owning monitoring infrastructure outright.",
-    "topics_covered": [
-      "Washington's seabed mining leases near the Mariana Islands and who bears ecological risk versus economic benefit",
-      "Brazil's Supreme Court ruling allowing Cinta Larga communities to pursue mineral exploration with undefined \"major approval\" standards",
-      "Yukon's Coffee gold project road permit and the distinction between partnership and subcontracting arrangements with First Nations",
-      "The difference between legal veto power (T\u015dilhqot'in title case) and independent technical capacity to verify environmental claims",
-      "Data ownership and monitoring infrastructure as the structural question underlying Indigenous consent in resource extraction"
-    ],
-    "calls_to_action": [
-      "If you're following a specific Cariboo permitting process where the question of who owns monitoring infrastructure is actually on the table right now, send that tip to feedback at cariboo signals dot c-a\u2014the hosts read every submission that comes in.",
-      "Watch over the next year whether any Nation negotiating a new permit in this region insists on owning the monitoring infrastructure outright (the sensors, the data, the publication rights) rather than accepting consultation as the whole deal\u2014track who owns the sensor, not just who signed the agreement photo-op.",
-      "Build permanently-funded independent monitoring into operating agreements, modeled on Gibraltar Mine's air quality budget, with structural ownership and publication authority held by a party the Nation actually trusts rather than the company."
-    ]
-  },
   "2026-09-02": {
     "timestamp": 1788337253.375195,
     "date": "2026-09-02",
@@ -2554,6 +2521,34 @@
       "Personal and institutional preservation of obsolete media and who keeps collections after founders retire",
       "Ephemeral local art at galas and markets and the record of makers and buyers",
       "Storage versus display as preservation logic (Pompidou Massy annexe)"
+    ]
+  },
+  "2026-12-01": {
+    "timestamp": 1796113100.041355,
+    "date": "2026-12-01",
+    "theme": "Working Lands & Industry",
+    "focus": "agriculture-ranching",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "When a farm suffers a loss from a bad season, falling prices, or a tool that fails, who should bear that loss: the grower who signed, the buyer and suppliers who made the pitch, or the public through insurance and policy?",
+    "riley_position": "Risk should be shared before purchase through validated trials, clear written contracts set before buying, and insurance rules corrected so that growers are not left uncompensated; operators who knowingly choose a gamble should bear its result, but drought or early frost are not gambles.",
+    "riley_key_evidence": [
+      "The AIVA network ran 10 validation projects on four farms in its first season and added about 40 farmer members.",
+      "Poland's National Council of Agricultural Chambers says the crop insurance deductible is calculated from the full insured value rather than the assessed loss, so small claims can fall inside it unpaid.",
+      "The EU Deforestation Regulation applies from December 30th to large and medium businesses, with small operators given until June 30th, 2027."
+    ],
+    "casey_position": "Growers bear disproportionate risk because trials are designed by vendors, data ownership and contract terms are often unclear, and adaptation costs and cost-price squeezes fall on farms without any compensating mechanism, so the burden should rest on buyers and the system unless the operator clearly chose the gamble.",
+    "casey_key_evidence": [
+      "Halter says it does not sell farmers' data, yet its chief executive says data ownership remains an important issue, leaving the governing clause unclear.",
+      "B.C. cranberry growers flood earlier and use water-based coatings as September rain arrives late, and Travis Hopcott says his farm may have to shrink its bogs.",
+      "Former Polish agriculture minister Jan Krzysztof Ardanowski says energy, fertilizer, crop-protection and labour costs are outpacing farm-gate prices and farmers should not expect more EU money after 2027."
+    ],
+    "resolution": "They did not reach agreement. They agreed the written rule must be set before purchase and that the Cariboo case is unsettled, with the list of existing local contracts and the buyer-failure exception left open for further research.",
+    "topics_covered": [
+      "Trial design and vendor-controlled validation of farm technology (AIVA, Halter)",
+      "Crop insurance deductibles and claim rules (Poland)",
+      "Climate adaptation costs for B.C. cranberry growers",
+      "Cost-price squeeze and CAP funding flexibility in the EU",
+      "Local direct-sales markets and the EU Deforestation Regulation's application to Cariboo operators"
     ]
   }
 }

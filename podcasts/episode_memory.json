@@ -1,26 +1,4 @@
 {
-  "2026-10-27": {
-    "timestamp": 1793088921.933161,
-    "topics": [
-      "[My Cariboo Now] Cariboo Fire Centre to conduct prescribed b",
-      "[Williams Lake Tribune] From rodeo rider to premier-elect: M",
-      "[My Cariboo Now] B.C.\u2019s premier-designate Doerkson outlines ",
-      "[My Cariboo Now] Ts\u0302ilhqot\u2019in Nation honours War Chiefs in L",
-      "[RealAgriculture] A high-flying solution to establishing cov",
-      "[Mining.com] Chile\u2019s rare earth ambitions hit refining bottl",
-      "[The Northern Miner] Seville panel: Europe must match US min",
-      "[Mining.com] Air strike kills at least 72 miners in Sudan, r"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-27",
-    "focus": "mining-energy",
-    "focus_name": "Mining & Energy"
-  },
   "2026-10-28": {
     "timestamp": 1793175327.555732,
     "topics": [
@@ -722,5 +700,27 @@
     "date": "2026-11-30",
     "focus": "visual-arts-heritage",
     "focus_name": "Visual Arts & Heritage"
+  },
+  "2026-12-01": {
+    "timestamp": 1796113097.956957,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake\u2019s 16-year-old Tanner L",
+      "[Quesnel Cariboo Observer] Quesnel residents keep spirit of ",
+      "[Williams Lake Tribune] \u2018Lawyering up\u2019: B.C. First Nations l",
+      "[Vancouver Sun] Ottawa lays out\u00a0plans for $6.5 billion fores",
+      "[farms.com] Canadian wheat reaches 36.1 million tonnes as re",
+      "[Global News] B.C. cranberry farmers say climate change thre",
+      "[topagrar.pl] Polish farm groups challenge insurance, huntin",
+      "[farms.com] Farmers seek proven agtech as financial risks ra"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-01",
+    "focus": "agriculture-ranching",
+    "focus_name": "Agriculture & Ranching"
   }
 }

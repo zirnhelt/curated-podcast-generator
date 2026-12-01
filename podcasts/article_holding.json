@@ -409,7 +409,8 @@
     "target_weekday": 1,
     "target_focus_slug": "tourism-outdoor-economy",
     "target_focus_name": "Tourism & the Outdoor Economy",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-01"
   },
   "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/": {
     "article": {
@@ -825,7 +826,7 @@
       "id": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
       "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
       "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
-      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Foctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Doctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nOctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
+      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Foctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Doctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nOctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
       "summary": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software",
       "_excerpt": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
       "date_published": "2026-11-26T11:43:21+00:00",
@@ -839,11 +840,11 @@
       "_quality": 68,
       "_relevance": 88,
       "_local": 0,
-      "_theme_score": 59,
-      "_theme_score_raw": 6,
+      "_theme_score": 46,
+      "_theme_score_raw": 5,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 50,
+      "_composite_podcast": 41,
       "_keyword_matches": 0,
       "_category": "homelab",
       "_source_category": "homelab",
@@ -851,13 +852,13 @@
       "_niche": false,
       "image": "https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png",
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-11-29T06:08:06.791603+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-11-30T06:06:20.287873+00:00"
       },
       "_boosted_score": 66
     },
-    "held_date": "2026-11-30",
+    "held_date": "2026-12-01",
     "target_date": "2026-12-02",
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
@@ -1078,7 +1079,8 @@
     "target_weekday": 1,
     "target_focus_slug": "tourism-outdoor-economy",
     "target_focus_name": "Tourism & the Outdoor Economy",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-01"
   },
   "https://www.simon42.com/homekit-secure-video-home-assistant/": {
     "article": {
@@ -1289,7 +1291,7 @@
       "id": "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises",
       "url": "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises",
       "title": "[Vancouver Sun] B.C. doctors urge Conservatives to make good on rural health promises",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fvancouversun.com%2Fnews%2Fbc-doctors-urge-conservatives-to-make-good-on-rural-health-promises\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAmong asks of doctors and nurses is more opportunities for health-care training in small towns",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fvancouversun.com%2Fnews%2Fbc-doctors-urge-conservatives-to-make-good-on-rural-health-promises\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAmong asks of doctors and nurses is more opportunities for health-care training in small towns",
       "summary": "Among asks of doctors and nurses is more opportunities for health-care training in small towns",
       "_excerpt": "Among asks of doctors and nurses is more opportunities for health-care training in small towns",
       "date_published": "2026-11-24T00:19:05+00:00",
@@ -1301,13 +1303,13 @@
       ],
       "ai_score": 72,
       "_quality": 65,
-      "_relevance": 80,
+      "_relevance": 0,
       "_local": 55,
-      "_theme_score": 48,
-      "_theme_score_raw": 5,
+      "_theme_score": 69,
+      "_theme_score_raw": 16,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 37,
+      "_composite_podcast": 46,
       "_keyword_matches": 0,
       "_category": "wellness",
       "_source_category": "wellness",
@@ -1315,13 +1317,13 @@
       "_niche": false,
       "_thin_body": true,
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-11-28T06:08:13.416416+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-11-29T06:08:06.791603+00:00"
       },
       "_boosted_score": 72
     },
-    "held_date": "2026-11-29",
+    "held_date": "2026-12-01",
     "target_date": "2026-12-13",
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
@@ -1564,6 +1566,295 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/": {
+    "article": {
+      "id": "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/",
+      "url": "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/",
+      "title": "[Williams Lake Tribune] \u2018Lawyering up\u2019: B.C. First Nations leaders warn incoming government on DRIPA repeal",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F11%2F27%2Flawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nCaroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia\u2019s First Nations leaders say they want to work with the incoming Conservative government, but have so far been sidelined amid signals of a more adversarial approach to Indigenous rights. \u201cWe need to meet with the premier, attorney general, and all the ministers, because I just want to get back to work,\u201d said Robert Phillips of First Nations Summit and the First Nations Leadership Council in an interview. Premier Lorne Doerkson put Indigenous affairs",
+      "summary": "Caroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia\u2019s First Nations leaders say they want to work with the incoming Conservative government, but have so far been sidelined amid signals of a more adversarial approach to",
+      "_excerpt": "Caroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia\u2019s First Nations leaders say they want to work with the incoming Conservative government, but have so far been sidelined amid signals of a more adversarial approach to Indigenous rights. \u201cWe need to meet with the premier, attorney general, and all the ministers, because I just want to get back to work,\u201d said Robert Phillips of First Nations Summit and the First Nations Leadership Council in an interview. Premier Lorne Doerkson put Indigenous affairs front-and-centre in his mandate letter to new Attorney General Caroline Elliott, tasking her with repealing the Declaration on the Rights of Indigenous Peoples Act and defending private property rights against Aboriginal title claims. But First Nations leaders oppose any changes to or repeal of DRIPA, arguing it provides a reliable framework for government-to-government relations. They say repeal will create uncertainty, especially with so many large resource projects underway that rely on Indigenous consent. Phillips warns of \u201cdire consequences\u201d and endless court action if the DRIPA is repealed without something meaningful to replace it. Elliott is a well-known commentator on Aboriginal affairs, and holds a related PhD. But her stances stir controversy, especially her argument that Indigenous sovereignty can undermine democratic principles. She has called for not just the repeal of DRIPA, but constitutional change. \u201cJust repealing one law isn\u2019t enough,\u201d she said in an Instagram reel released when she was running for Conservative leadership, adding, \u201cI\u2019ll lead the way on bold constitutional change because we can\u2019t just sit by and accept the idea that it\u2019s impossible.\u201d In her first week as attorney general, Elliott declined interviews and held no press conferences. A written statement from her ministry takes a more conciliatory tone, saying the attorney general\u2019s office will remain dedicated",
+      "date_published": "2026-11-27T23:55:00+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 82,
+      "_quality": 80,
+      "_relevance": 80,
+      "_local": 88,
+      "_theme_score": 59,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 67,
+      "_keyword_matches": 1,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": false,
+      "_niche": false,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-11-30T06:06:20.287873+00:00"
+      },
+      "_boosted_score": 82,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-03",
+    "target_weekday": 3,
+    "target_focus_slug": "guardians-stewardship",
+    "target_focus_name": "Guardians & Land Stewardship",
+    "status": "aired_early"
+  },
+  "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/": {
+    "article": {
+      "id": "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/",
+      "url": "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/",
+      "title": "[Adafruit Blog] Training post-WW2 economies process and quality control",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F11%2F11%2Ftraining-post-ww2-economies-process-and-quality-control%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nW. Edwards Deming (1900 to 1993) trained as an electrical engineer, took graduate degrees in mathematics and physics, and built the sampling methods used in the 1940 U.S. Census. He\u2019s better known for what he taught Japanese industry after World War II. Starting in 1950, he trained hundreds of engineers, managers and executives in statistical [\u2026]",
+      "summary": "W. Edwards Deming (1900 to 1993) trained as an electrical engineer, took graduate degrees in mathematics and physics, and built the sampling methods used in the 1940 U.S. Census. He\u2019s better known for what he taught Japanese industry after World War II. Starting in 1950, he trained hundreds of",
+      "_excerpt": "W. Edwards Deming (1900 to 1993) trained as an electrical engineer, took graduate degrees in mathematics and physics, and built the sampling methods used in the 1940 U.S. Census. He\u2019s better known for what he taught Japanese industry after World War II. Starting in 1950, he trained hundreds of engineers, managers and executives in statistical [\u2026]",
+      "date_published": "2026-11-11T14:40:30+00:00",
+      "authors": [
+        {
+          "name": "Adafruit Blog",
+          "url": "https://blog.adafruit.com"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 69,
+      "_theme_score_raw": 18,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 60
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://thenarwhal.ca/canada-2026-federal-budget-arctic-oil-drilling/?utm_source=rss": {
+    "article": {
+      "id": "https://thenarwhal.ca/canada-2026-federal-budget-arctic-oil-drilling/?utm_source=rss",
+      "url": "https://thenarwhal.ca/canada-2026-federal-budget-arctic-oil-drilling/?utm_source=rss",
+      "title": "[The Narwhal] Ottawa is considering lifting its ban on Arctic offshore oil and gas. Here\u2019s what you need to know",
+      "content_html": "<img src=\"https://thenarwhal.ca/wp-content/uploads/2026/11/AP-Kulluk-Drill-Ship-1983-Paulin-WEB-1400x968.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthenarwhal.ca%2Fcanada-2026-federal-budget-arctic-oil-drilling%2F%3Futm_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA line in the federal budget could reopen a decade-old debate. Northern leaders want control of their resources. Others warn of the risks for wildlife and the climate",
+      "summary": "A line in the federal budget could reopen a decade-old debate. Northern leaders want control of their resources. Others warn of the risks for wildlife and the climate",
+      "_excerpt": "A line in the federal budget could reopen a decade-old debate. Northern leaders want control of their resources. Others warn of the risks for wildlife and the climate",
+      "date_published": "2026-11-30T17:08:28+00:00",
+      "authors": [
+        {
+          "name": "The Narwhal",
+          "url": "https://thenarwhal.ca"
+        }
+      ],
+      "ai_score": 66,
+      "_quality": 77,
+      "_relevance": 80,
+      "_local": 15,
+      "_theme_score": 77,
+      "_theme_score_raw": 24,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://thenarwhal.ca/wp-content/uploads/2026/11/AP-Kulluk-Drill-Ship-1983-Paulin-WEB-1400x968.jpg",
+      "_boosted_score": 66
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-04",
+    "target_weekday": 4,
+    "target_focus_slug": "conservation-environment",
+    "target_focus_name": "Conservation & the Environment",
+    "status": "held"
+  },
+  "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/": {
+    "article": {
+      "id": "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/",
+      "url": "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/",
+      "title": "[KFF Health News] States Offer Perks To Attract Healthcare Workers to Rural Areas \u2014 With a Catch",
+      "content_html": "<img src=\"https://kffhealthnews.org/wp-content/uploads/sites/8/2026/10/RuralDoctors_01.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fkffhealthnews.org%2Frural-health%2Frural-healthcare-provider-shortage-incentives-service-requirement-hawaii%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nStates are using some of the $50 billion from the Rural Health Transformation Program to provide incentives to healthcare providers to practice in rural America. But the money comes with strings attached: a five-year service commitment.",
+      "summary": "States are using some of the $50 billion from the Rural Health Transformation Program to provide incentives to healthcare providers to practice in rural America. But the money comes with strings attached: a five-year service commitment.",
+      "_excerpt": "States are using some of the $50 billion from the Rural Health Transformation Program to provide incentives to healthcare providers to practice in rural America. But the money comes with strings attached: a five-year service commitment.",
+      "date_published": "2026-11-16T10:00:00+00:00",
+      "authors": [
+        {
+          "name": "KFF Health News",
+          "url": "https://kffhealthnews.org"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 72,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 65,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 42,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://kffhealthnews.org/wp-content/uploads/sites/8/2026/10/RuralDoctors_01.jpg",
+      "_boosted_score": 62
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-13",
+    "target_weekday": 6,
+    "target_focus_slug": "health-wellness-aging",
+    "target_focus_name": "Health, Wellness & Aging",
+    "status": "held"
+  },
+  "https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/": {
+    "article": {
+      "id": "https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/",
+      "url": "https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/",
+      "title": "[Outside Online] New Research Shows Why Running Takes More Energy as We Get Older",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.outsideonline.com%2Fhealth%2Ftraining-performance%2Fhow-aging-affects-running-calf-strength%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<figure><img alt=\"New Research Shows Why Running Takes More Energy as We Get Older\" src=\"https://cdn.outsideonline.com/wp-content/uploads/2026/11/calves-running-aging.jpg?width=1200\"/></figure>\n<p>A new study examines how lower body strength changes in runners as they age. An orthopedist shares how to keep them strong.</p>\n<p>The post <a href=\"https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/\">New Research Shows Why Running Takes More Energy as We Get Older</a> appeared first on <a href=\"https://www.outsideonline.com\">Outside Online</a>.</p>",
+      "summary": "A new study examines how lower body strength changes in runners as they age. An orthopedist shares how to keep them strong. The post New Research Shows Why Running Takes More Energy as We Get Older appeared first on Outside Online .",
+      "_excerpt": "A new study examines how lower body strength changes in runners as they age. An orthopedist shares how to keep them strong. The post New Research Shows Why Running Takes More Energy as We Get Older appeared first on Outside Online .",
+      "date_published": "2026-11-19T10:02:04+00:00",
+      "authors": [
+        {
+          "name": "Outside Online",
+          "url": "https://www.outsideonline.com"
+        }
+      ],
+      "ai_score": 37,
+      "_quality": 63,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 38,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 38,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "_boosted_score": 37
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.sciencealert.com/major-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus": {
+    "article": {
+      "id": "https://www.sciencealert.com/major-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus",
+      "url": "https://www.sciencealert.com/major-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus",
+      "title": "[ScienceAlert] Major Fossil Discovery in China Reveals New Secrets About Mysterious Hominin Ancestors",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fmajor-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Homo erectus replica\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/10/HomoErectus-1200x675.jpg\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>We didn't think it could live there.</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
+      "summary": "We didn't think it could live there. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+      "_excerpt": "We didn't think it could live there. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+      "date_published": "2026-11-18T16:00:00+00:00",
+      "authors": [
+        {
+          "name": "ScienceAlert",
+          "url": "https://www.sciencealert.com"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 70,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 22,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 36,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-11-29T06:08:06.791603+00:00"
+      },
+      "_boosted_score": 47
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/": {
+    "article": {
+      "id": "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/",
+      "url": "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/",
+      "title": "[Adafruit Blog] A passive USB 1.1 packet sniffer using the RP2040 PIO coprocessor",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F11%2F30%2Fa-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n\u00c2ngelo Mois\u00e9s Alves has released USBSnifferPIO_RP2040 on GitHub. It\u2019s a USB packet sniffer which runs on a Raspberry Pi Pico. It reads the traffic between a computer and a USB device. Both ends keep working as normal while it listens. The RP2040\u2019s own USB hardware can act as a host or a device. The sniffer [\u2026]",
+      "summary": "\u00c2ngelo Mois\u00e9s Alves has released USBSnifferPIO_RP2040 on GitHub. It\u2019s a USB packet sniffer which runs on a Raspberry Pi Pico. It reads the traffic between a computer and a USB device. Both ends keep working as normal while it listens. The RP2040\u2019s own USB hardware can act as a host or a device. The",
+      "_excerpt": "\u00c2ngelo Mois\u00e9s Alves has released USBSnifferPIO_RP2040 on GitHub. It\u2019s a USB packet sniffer which runs on a Raspberry Pi Pico. It reads the traffic between a computer and a USB device. Both ends keep working as normal while it listens. The RP2040\u2019s own USB hardware can act as a host or a device. The sniffer [\u2026]",
+      "date_published": "2026-11-30T14:59:41+00:00",
+      "authors": [
+        {
+          "name": "Adafruit Blog",
+          "url": "https://blog.adafruit.com"
+        }
+      ],
+      "ai_score": 61,
+      "_quality": 80,
+      "_relevance": 75,
+      "_local": 0,
+      "_theme_score": 22,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 31,
+      "_keyword_matches": 0,
+      "_category": "homelab",
+      "_source_category": "homelab",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 61
+    },
+    "held_date": "2026-12-01",
+    "target_date": "2026-12-02",
+    "target_weekday": 2,
+    "target_focus_slug": "digital-life-security",
+    "target_focus_name": "Digital Life & Security",
     "status": "held"
   }
 }
