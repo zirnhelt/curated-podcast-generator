@@ -7277,6 +7277,11 @@ STORYBOARD_BEAT_AIRED_OVERLAP = 0.42
 THEME_BLOCK_MIN_PCT = 50       # a keyword hit below this is not on-theme
 THEME_BLOCK_PROMOTE_PCT = 85   # no keyword, but the charter says on-theme...
 THEME_BLOCK_PROMOTE_RAW = 40   # ...and on an absolute scale, not just relatively
+# A keyword hit also needs this raw charter fit on a topical day. A weak pool lifts
+# percentiles: on 2026-11-30 a MacBook trackpad that speaks sat at p86 with raw 16
+# and aired as arts news (the producer's call, 2026-12-01). The bar the focus code
+# already uses for bonus stories.
+THEME_BLOCK_MIN_RAW = HOLD_MIN_THEME_RAW
 # Stories one outlet may place in the roundup's theme blocks. On 2026-11-04 (Repair &
 # Practical Tech) Hackaday and Adafruit placed three each, and the roundup read as a
 # chip-internals newsletter. Past the cap a story joins the tail like any other.
@@ -7350,13 +7355,15 @@ def _charter_demotes(article: dict, theme_name: str = "") -> bool:
     """True when the charter fit overrules a keyword hit: the word matched, the
     story isn't about the theme. An article with no score keeps the keyword test.
 
-    On the geographic day the raw score decides too. The pool there is mostly
-    non-local, so a Home Assistant add-on at raw 8 sat at p65 and "community"
-    made it a theme story (2026-11-14).
+    The raw score decides too. On the geographic day the pool is mostly non-local,
+    so a Home Assistant add-on at raw 8 sat at p65 and "community" made it a theme
+    story (2026-11-14): there a story needs raw `HOLD_RANK_MIN_THEME_RAW`. On a
+    topical day it needs `THEME_BLOCK_MIN_RAW`: a weak pool lifts percentiles, and a
+    MacBook trackpad at raw 16 sat at p86 on 2026-11-30's arts charter.
     """
     pct, raw = article.get('_theme_score'), article.get('_theme_score_raw')
-    if (isinstance(raw, int) and raw < HOLD_RANK_MIN_THEME_RAW
-            and _is_geographic_theme(theme_name)):
+    floor = HOLD_RANK_MIN_THEME_RAW if _is_geographic_theme(theme_name) else THEME_BLOCK_MIN_RAW
+    if isinstance(raw, int) and raw < floor:
         return True
     return pct is not None and pct < THEME_BLOCK_MIN_PCT
 
