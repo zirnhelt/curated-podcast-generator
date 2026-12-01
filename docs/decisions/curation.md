@@ -1009,3 +1009,22 @@ focus went from 5 and 4 matches at the charter floor to 8 and 9, all climate or 
 one weak farm-tech story (p74, raw 18) on "drought"; Sky & Cosmos lost the flood study and one
 other story and kept 12 and 8 real space stories. `_focus_hits` (the cold open's naming count) reads
 a confirming word as the word.
+
+## A wide story moves only a short week (2026-12-01, the producer's call on 11-27 and 11-29)
+
+Twice in three days a story many outlets carried took the day's focus. On 2026-11-27 the
+Guardian's California king tides (12 outlets, raw 55) fit no Wild Spaces focus, so
+`pick_focus_for_pool` dropped Recreation & Backcountry Access for the plain theme, which also
+skipped the starved-week search; the king tides story then had one keyword hit and never reached
+the deep dive, and the producer rated its Pacifica telling "no local hook". On 11-29 ESA's
+BepiColombo at Mercury (14 outlets) fit Sky & Cosmos and took Sunday off Earth Systems & Climate
+Science while eight climate stories sat in the pool ("the original super cycle theme was climate
+change and there are several articles that fit that").
+
+A high-impact story now moves the day only when the week is short of its own stories, by
+`pick_focus_for_cluster`'s starved test (`_focus_matches`: theme matches plus on-charter bonus
+matches under `DEEP_DIVE_COUNT`), and only to a sibling it fits. A story that fits no focus never
+moves the day: the week keeps its focus and the starved-week search (Cohere, then the sibling
+cluster) runs as on any day. The story still competes in the roundup and the deep dive like any
+other. On 11-29 this needs the climate keyword fix of the same day: before it, the climate focus's
+four matches were fossils and soil.

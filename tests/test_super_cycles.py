@@ -2225,11 +2225,27 @@ class TestPickFocusForPool:
         focus, picked = pg.pick_focus_for_pool(cal, 1, [story])
         assert focus is cal and picked is story
 
-    def test_no_sibling_match_drops_to_theme(self):
+    def test_a_story_that_fits_no_focus_never_moves_the_day(self):
+        # Episode note 2026-11-27: California's king tides fit no Wild Spaces focus, the day
+        # dropped Recreation & Backcountry Access for the plain theme, and the story never
+        # reached the deep dive. The week keeps its focus; the starved-week search runs.
         cal = _tuesday_focus("forestry")
         story = _wide("Federal budget reshapes rural industry", kite=25, raw=60)
         focus, picked = pg.pick_focus_for_pool(cal, 1, [story])
-        assert focus is None and picked is story
+        assert focus is cal and picked is story
+
+    def test_a_week_with_its_own_stories_keeps_its_focus(self):
+        # Episode note 2026-11-29: a 14-outlet Mercury story took Sunday off a climate week
+        # with its own stories in the pool. A week that isn't short keeps its focus.
+        cal = _tuesday_focus("forestry")
+        story = _wide("H5N1 hits dairy herds as cattle ranching losses mount", kite=14, raw=78)
+        own = [_wide(f"Sawmill {i} restarts as timber prices climb", kite=0) for i in range(3)]
+        bonus = [_wide("Timber harvest plan approved", kite=0, raw=40, _is_bonus=True)]
+        focus, picked = pg.pick_focus_for_pool(cal, 1, [story] + own, bonus)
+        assert focus is cal and picked is story
+        # One story short, and the wide story moves the day as before.
+        focus, _ = pg.pick_focus_for_pool(cal, 1, [story] + own, [])
+        assert focus["slug"] == "agriculture-ranching"
 
     def test_wide_but_off_charter_story_ignored(self):
         # Broad world news with no theme fit must not move the day.
