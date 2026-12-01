@@ -43,6 +43,28 @@ an editorial idea and the reason to listen more than one day a week.
   fallback here must append to `_degradations`** or it will not reach the run report.
 - Preview the schedule without spending or writing state: `python weekly_anchor.py --preview 12`.
 
+### From an open question to a running case (2026-W50, the producer's call on 11-27 and 12-01)
+
+Sixteen weeks of questions (W33–W48) gave no week the editor could tell had a spine. The
+`pool_top_up` prompt asked for questions tied to no event, company or date, which produced seminar
+dichotomies the hosts grafted onto unrelated stories (Polish saffron farms → "is staying a choice"),
+and the on-air block forbade labelling the question and let the hosts drop it, so most days it
+vanished or was forced. The dimension guard failed too: W42 `mobility-belonging` came back as W48
+`rootedness-mobility`.
+
+Each week now follows one real case the show has already cited. The pool is built from the last
+eight weeks of citations, so a case comes with 2–4 sources copied from the digest, never written by
+the model, and those sources ride into every script prompt, so a day whose stories miss the case
+can still give it one sourced line. The dimension cooldown is gone: a case never repeats its
+`subject` or reuses a source URL. The seeded questions retire (only entries with sources are
+eligible), and the RSS line reads THIS WEEK WE'RE FOLLOWING. A top-up costs about 7K input tokens
+roughly every three weeks; the sources add about 200 input tokens a day. The design is in
+`docs/superpowers/specs/2026-11-26-weekly-anchor-running-case-design.md`.
+
+The branch was written on 11-26 by another session for a W49 start, deleted, and restored on 12-01.
+It merged for W50 rather than mid-W49: W49's question was already pinned, and the case prompt would
+have handled an abstract question with no sources for five episodes.
+
 ## Naming a nation on air (`native_land.py`, `config/indigenous_nations.json`)
 
 On 2026-09-18 the Wild Spaces episode ran its deep dive on a BC Wildfire Service
