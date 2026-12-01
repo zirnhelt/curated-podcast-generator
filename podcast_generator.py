@@ -8649,15 +8649,33 @@ HIGH_IMPACT_MIN_SOURCES = 10
 HIGH_IMPACT_MIN_THEME_RAW = 40
 
 
+def _focus_candidate(a: dict) -> bool:
+    return not (a.get('_no_deep_dive') or a.get('_cluster_suppressed'))
+
+
+def _focus_matches(focus: dict, theme_articles: list, bonus_articles: list) -> tuple[list, list]:
+    """A focus's theme matches and its on-charter bonus matches (raw fit >= HOLD_MIN_THEME_RAW)."""
+    kws = _build_focus_keywords(focus)
+    return ([a for a in theme_articles if _focus_candidate(a) and _focus_hit_count(a, kws)],
+            [a for a in bonus_articles if _focus_candidate(a) and _focus_hit_count(a, kws)
+             and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW])
+
+
 def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
-                        articles: list) -> tuple[dict | None, dict | None]:
+                        articles: list, bonus_articles: list | None = None,
+                        count: int = DEEP_DIVE_COUNT) -> tuple[dict | None, dict | None]:
     """Return (focus, high-impact story) for today's pool.
 
     The calendar focus stands unless an on-theme story has broad coverage
-    (`HIGH_IMPACT_MIN_SOURCES`) and strong charter fit (`HIGH_IMPACT_MIN_THEME_RAW`)
-    and the calendar focus doesn't reach it. Then the day takes the sibling
-    focus in its cycle that the story hits hardest, or the plain theme (None)
-    when none does, so the focus gate can't keep the story out of the deep dive.
+    (`HIGH_IMPACT_MIN_SOURCES`) and strong charter fit (`HIGH_IMPACT_MIN_THEME_RAW`),
+    the calendar focus doesn't reach it, and the week is short of its own stories
+    (fewer than `count` theme and on-charter bonus matches, `pick_focus_for_cluster`'s
+    starved test). Then the day takes the sibling focus in its cycle that the story
+    hits hardest. A story that fits no focus never moves the day: the week keeps its
+    focus and the starved-week search runs as usual (the producer, 2026-12-01: on
+    11-27 California's king tides dropped Recreation & Backcountry Access for the
+    plain theme and then missed the deep dive; on 11-29 BepiColombo took Sunday off a
+    climate week with eight climate stories in the pool).
     The calendar position is untouched: next week rotates as scheduled.
     Deterministic on the pool, so a re-run picks the same focus.
     """
@@ -8676,12 +8694,15 @@ def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
                                            a.get('_theme_score_raw') or 0))
     if _focus_hit_count(story, _build_focus_keywords(calendar_focus)):
         return calendar_focus, story
+    own_theme, own_bonus = _focus_matches(calendar_focus, articles, bonus_articles or [])
+    if len(own_theme) + len(own_bonus) >= count:
+        return calendar_focus, story
     cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
     hits = [(_focus_hit_count(story, _build_focus_keywords(f)), i, f)
             for i, f in enumerate(cycle) if f.get('slug') != calendar_focus.get('slug')]
     best = max(hits, key=lambda h: (h[0], -h[1]), default=(0, 0, None))
     if not best[0]:
-        return None, story
+        return calendar_focus, story
     focus = dict(best[2])
     focus['index'] = best[1]
     focus['cycle_length'] = len(cycle)
@@ -8751,13 +8772,10 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
         return focus, theme_articles, bonus_articles
 
     def candidate(a: dict) -> bool:
-        return not (a.get('_no_deep_dive') or a.get('_cluster_suppressed'))
+        return _focus_candidate(a)
 
     def matches(f: dict) -> tuple[list, list]:
-        kws = _build_focus_keywords(f)
-        return ([a for a in theme_articles if candidate(a) and _focus_hit_count(a, kws)],
-                [a for a in bonus_articles if candidate(a) and _focus_hit_count(a, kws)
-                 and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW])
+        return _focus_matches(f, theme_articles, bonus_articles)
 
     own_theme, own_bonus = matches(focus)
     if len(own_theme) >= count:
@@ -15283,13 +15301,14 @@ def run_script_stage() -> tuple[str, str] | None:
                 theme_articles = [a for a in all_feed_articles if a.get('url', '') not in bonus_urls]
                 bonus_articles = [a for a in all_feed_articles if a.get('url', '') in bonus_urls]
 
-                # A high-impact story outranks the calendar: take the focus it
-                # belongs to (or the plain theme) before routing and selection.
+                # A high-impact story moves a short week to the sibling focus it
+                # belongs to, before routing and selection.
                 picked_focus, high_impact = pick_focus_for_pool(
-                    today_focus, today_weekday, theme_articles)
-                if high_impact and picked_focus is not today_focus:
+                    today_focus, today_weekday, theme_articles, bonus_articles)
+                if high_impact:
                     print(f"📣 High-impact story ({high_impact.get('_kite_sources')} outlets): "
                           f"{high_impact.get('title', '')[:70]}")
+                if high_impact and picked_focus is not today_focus:
                     print(f"🎯 Focus moved off the calendar: "
                           f"{(today_focus or {}).get('name')} → "
                           f"{(picked_focus or {}).get('name', today_theme + ' (no focus)')}")
