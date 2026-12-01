@@ -1,7 +1,6 @@
 {
   "riley": {
     "consistent_interests": [
-      "AI",
       "[TechRadar] Australian government introduces Digital Duty of",
       "The Tyee Podcast: Inside Canada\u2019s AI Data Centre Fervour",
       "[Williams Lake Tribune] TRAILBLAZER CHRONICLES: Buckles, bik",
@@ -10,7 +9,8 @@
       "[ZDNet] This tiny box gives your older tech smart home super",
       "[Outside Online] Lawmakers Move to Ban AI Data Centers on Na",
       "[agritechinsights.com] Farmers test soil and heat-tolerant c",
-      "[WIRED] A Muslim Author Is Suing xAI After People Used Grok "
+      "[WIRED] A Muslim Author Is Suing xAI After People Used Grok ",
+      "[farms.com] Farmers seek proven agtech as financial risks ra"
     ],
     "recurring_questions": [
       "How would this actually work?",
@@ -115,11 +115,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-22",
-        "clue": "structural-lens:~ \u2014 gap notes need an independent reader beyond keeper",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-21",
         "clue": "rural-context:~ \u2014 local procurement rules can give partial control",
         "occurrences": 1
@@ -152,6 +147,11 @@
       {
         "date": "2026-11-29",
         "clue": "tech-optimism:+ \u2014 Champions Euclid's design and wide-sky detection pipeline",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-01",
+        "clue": "evidence-bar:+ \u2014 demands published failure counts and trial protocols",
         "occurrences": 1
       }
     ],
@@ -394,11 +394,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-15",
-        "clue": "evidence-bar:x \u2014 concedes the cause is documented, not just a day",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-16",
         "clue": "structural-lens:+ Frames the brief and editor as hidden constraints",
         "occurrences": 1
@@ -429,9 +424,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-29",
-        "clue": "funding-risk:+ \u2014 Repeatedly stresses who funds the long record",
-        "occurrences": 1
+        "date": "2026-12-01",
+        "clue": "funding-risk:+ \u2014 discretionary flexibility could mean funding cuts",
+        "occurrences": 2
       },
       {
         "date": "2026-11-30",

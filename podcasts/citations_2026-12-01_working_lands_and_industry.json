@@ -1,0 +1,877 @@
+{
+  "episode": {
+    "date": "2026-12-01",
+    "formatted_date": "Tuesday, December 01, 2026",
+    "theme": "Working Lands & Industry",
+    "title": "Cariboo Signals - Working Lands & Industry",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Working Lands & Industry.</p><p><b>THIS WEEK WE'RE ASKING:</b> Who should carry the risk when something goes wrong?</p><p><b>NEWS ROUNDUP:</b> We break down Williams Lake’s 16-year-old Tanner Loring bull rider heads to Vegas and Quesnel residents keep spirit of Max Pius Memorial Walk For Sobriety alive, plus 10 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> When a farm suffers a loss from a bad season, falling prices, or a tool that fails, who should bear that loss: the grower who signed, the buyer and suppliers who made the pitch, or the public through insurance and policy? Topics include: Trial design and vendor-controlled validation of farm technology (AIVA, Halter), Crop insurance deductibles and claim rules (Poland), Climate adaptation costs for B.C. cranberry growers, Cost-price squeeze and CAP funding flexibility in the EU, Local direct-sales markets and the EU Deforestation Regulation's application to Cariboo operators.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> <a href=\"https://habitatcariboo.org\">Habitat for Humanity Cariboo</a></p><p><b>Sources discussed:</b></p><ul><li>Khushi Arora, Local Journalism Initiative (Williams Lake Tribune): <a href=\"https://wltribune.com/2026/11/30/williams-lakes-16-year-old-tanner-loring-bull-rider-heads-to-vegas/\">[Williams Lake Tribune] Williams Lake’s 16-year-old Tanner L...</a></li><li>Laisa Conde (Quesnel Cariboo Observer): <a href=\"https://quesnelobserver.com/2026/11/30/quesnel-residents-keep-spirit-of-max-pius-memorial-walk-for-sobriety-alive/\">[Quesnel Cariboo Observer] Quesnel residents keep spirit of ...</a></li><li>Williams Lake Tribune: <a href=\"https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/\">[Williams Lake Tribune] ‘Lawyering up’: B.C. First Nations l...</a></li><li>Vancouver Sun: <a href=\"https://vancouversun.com/news/local-news/ottawa-announces-65-billion-forestry-rescue-package\">[Vancouver Sun] Ottawa lays out plans for $6.5 billion fores...</a></li><li>farms.com: <a href=\"https://www.farms.com/news/canadian-wheat-quality-good-despite-challenging-prairie-harvest-249796.aspx\">[farms.com] Canadian wheat reaches 36.1 million tonnes as re...</a></li><li>Pacific Economic Development Canada (news releases): <a href=\"https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html\">[news releases] Government of Canada announces over $19.2 mi...</a></li><li>Colin McClelland (The Northern Miner): <a href=\"https://www.northernminer.com/news/barrick-gives-mine-managers-more-say-on-targets/1003898385/\">[The Northern Miner] Barrick gives mine managers more say on...</a></li><li>RealAgriculture: <a href=\"https://www.realagriculture.com/2026/11/farm-tax-is-changing-is-your-farm-ready/\">[RealAgriculture] Farm tax is changing — is your farm ready?</a></li><li>Small Farm Canada: <a href=\"https://www.smallfarmcanada.ca/news/how-many-christmas-tree-farms-are-there-in-canada/\">[Small Farm Canada] How Many Christmas Tree Farms Are There ...</a></li><li>agritechinsights.com: <a href=\"https://agritechinsights.com/index.php/2026/11/28/ai-powered-grape-harvester-slashes-labor-waste/\">[agritechinsights.com] Farm equipment makers and growers tur...</a></li><li>RealAgriculture: <a href=\"https://www.realagriculture.com/2026/11/canola-pulse-prices-grains-research-record-beef-demand-realag-on-the-weekend-nov-28-29-26/\">[RealAgriculture] Canola &amp; pulse prices, grains research, &amp; ...</a></li><li>cbc.ca: <a href=\"https://www.cbc.ca/news/canada/edmonton/alberta-proposed-restrictions-data-centres-9.7427099\">[cbc.ca] Alberta bill sets data-centre limits and well clean...</a></li><li>topagrar.pl: <a href=\"https://www.topagrar.pl/articles/polityka-rolna/polskie-rolnictwo-moze-sie-rozleciec-j-k-ardanowski-ostrzega-przed-skutkami-nowej-polityki-ue-2696031\">[topagrar.pl] Polish farm groups challenge insurance, huntin...</a></li><li>farms.com: <a href=\"https://www.farms.com/news/seed-growers-don-t-need-more-agtech-they-need-better-agtech-249786.aspx\">[farms.com] Farmers seek proven agtech as financial risks ra...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Canadian Forest Industries: <a href=\"https://www.woodbusiness.ca/tpi-shares-plan-to-restart-temiscaming-pulp-mill/\">[Canadian Forest Industries] TPI shares plan to restart Témi...</a></li><li>The Northern Miner: <a href=\"https://www.northernminer.com/news/canadians-want-more-local-say-on-mining-poll-finds/1003898312/\">[The Northern Miner] Canadians want more local say on mining...</a></li><li>Canadian Forest Industries: <a href=\"https://www.woodbusiness.ca/eudr-rules-introduce-new-customs-requirements-for-international-exporters-starting-december-30/\">[Canadian Forest Industries] EUDR rules introduce new custom...</a></li><li>Mining.com: <a href=\"https://www.mining.com/an-under-resourced-mining-agency-might-be-brazils-next-challenge-in-mining-push/\">[Mining.com] An under-resourced mining agency might be Brazi...</a></li><li>Mining.com: <a href=\"https://www.mining.com/us-military-pause-clouds-ecuadors-illegal-mining-fight/\">[Mining.com] US military pause clouds Ecuador’s illegal mini...</a></li><li>The Atlantic: <a href=\"https://www.theatlantic.com/international/2026/11/venezuela-maduro-oil-earthquake-intervention/689113/?utm_source=feed\">[The Atlantic] The Hollowing of the Venezuelan State</a></li><li>Global News: <a href=\"https://globalnews.ca/news/12170622/climate-change-effects-cranberry-growing/\">[Global News] B.C. cranberry farmers say climate change thre...</a></li><li>RealAgriculture: <a href=\"https://www.realagriculture.com/2026/11/is-the-regenerative-agriculture-movement-getting-in-its-own-way-ruminating-with-realag-ep-46/\">[RealAgriculture] Is the regenerative agriculture movement g...</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-5<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Environment and Climate Change Canada (Open Government Licence – Canada)<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>News Summaries: Kagi News (CC BY-NC 4.0)<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-01T01:17:50.936021-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-5",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3290,
+      "voice_ratio_casey_riley": 0.78,
+      "casey_share_deep_dive_pct": 42,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 0,
+        "thats_closer": 1,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 1,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 21,
+        "turns": 98,
+        "avg_turn_words": 32.3,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "risk-and-who-carries-it",
+      "question": "Who should carry the risk when something goes wrong?"
+    },
+    "focus": {
+      "name": "Agriculture & Ranching",
+      "centred": true,
+      "moved_from": "Tourism & the Outdoor Economy"
+    },
+    "audio_file_size": 19229996,
+    "audio_duration": "20:01"
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[RealAgriculture] Farm tax is changing — is your farm ready?",
+          "url": "https://www.realagriculture.com/2026/11/farm-tax-is-changing-is-your-farm-ready/",
+          "source": "RealAgriculture",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-11-27T14:30:28+00:00",
+          "summary": "From writing off equipment purchases to creating new opportunities for farm succession, proposed tax changes in the federal budget could have significant implications for Canadian farm businesses. At ...",
+          "discussed": true,
+          "mention_offset_frac": 0.0084
+        },
+        {
+          "title": "[Williams Lake Tribune] Williams Lake’s 16-year-old Tanner Loring bull rider heads to Vegas",
+          "url": "https://wltribune.com/2026/11/30/williams-lakes-16-year-old-tanner-loring-bull-rider-heads-to-vegas/",
+          "source": "Williams Lake Tribune",
+          "author": "Khushi Arora, Local Journalism Initiative",
+          "ai_score": 42,
+          "date_published": "2026-12-01T06:04:18.558651+00:00",
+          "summary": "Williams Lake's Tanner Loring is headed to Las Vegas to compete in rodeo championship. The picture is from the Interior Rodeo where Loring scored 83 points on a bull ride. Tanner Loring poses along wi...",
+          "discussed": true,
+          "mention_offset_frac": 0.0194
+        },
+        {
+          "title": "[Canadian Forest Industries] EUDR rules introduce new customs requirements for international exporters starting December 30",
+          "url": "https://www.woodbusiness.ca/eudr-rules-introduce-new-customs-requirements-for-international-exporters-starting-december-30/",
+          "source": "Canadian Forest Industries",
+          "author": "",
+          "ai_score": 48,
+          "date_published": "2026-11-27T18:10:56+00:00",
+          "summary": "With just over a month remaining before the EU Deforestation Regulation (EUDR) starts to apply, international exporters and European importers need to prepare for new requirements governing the trade ...",
+          "discussed": false
+        },
+        {
+          "title": "[cbc.ca] Alberta bill sets data-centre limits and well cleanup funds",
+          "url": "https://www.cbc.ca/news/canada/edmonton/alberta-proposed-restrictions-data-centres-9.7427099",
+          "source": "cbc.ca",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-11-18T21:13:18+00:00",
+          "summary": "Alberta introduced Bill 42 on Nov. 18, proposing new siting and water rules for large data centres and mandatory cleanup funding for every new oil and gas well. Centres using at least 10 megawatts wou...",
+          "discussed": true,
+          "mention_offset_frac": 0.0738
+        },
+        {
+          "title": "[RealAgriculture] Canola & pulse prices, grains research, & record beef demand | RealAg on the Weekend Nov 28 & 29/26",
+          "url": "https://www.realagriculture.com/2026/11/canola-pulse-prices-grains-research-record-beef-demand-realag-on-the-weekend-nov-28-29-26/",
+          "source": "RealAgriculture",
+          "author": "",
+          "ai_score": 45,
+          "date_published": "2026-11-29T01:05:35+00:00",
+          "summary": "Welcome to this week’s edition of RealAg on the Weekend with your host Shaun Haney! Today on the show, Haney is joined by Chuck Penner of Leftfield Commodity Research to talk price trends across canol...",
+          "discussed": true,
+          "mention_offset_frac": 0.0833
+        },
+        {
+          "title": "[Quesnel Cariboo Observer] Quesnel residents keep spirit of Max Pius Memorial Walk For Sobriety alive",
+          "url": "https://quesnelobserver.com/2026/11/30/quesnel-residents-keep-spirit-of-max-pius-memorial-walk-for-sobriety-alive/",
+          "source": "Quesnel Cariboo Observer",
+          "author": "Laisa Conde",
+          "ai_score": 66,
+          "date_published": "2026-12-01T06:04:18.559476+00:00",
+          "summary": "",
+          "discussed": true,
+          "mention_offset_frac": 0.1032
+        },
+        {
+          "title": "[Williams Lake Tribune] ‘Lawyering up’: B.C. First Nations leaders warn incoming government on DRIPA repeal",
+          "url": "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/",
+          "source": "Williams Lake Tribune",
+          "author": "none",
+          "ai_score": 82,
+          "date_published": "2026-11-27T23:55:00+00:00",
+          "summary": "Caroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia’s First Nations leaders say they want to work with the incoming Conse...",
+          "discussed": true,
+          "mention_offset_frac": 0.1523
+        },
+        {
+          "title": "[The Northern Miner] Canadians want more local say on mining, poll finds",
+          "url": "https://www.northernminer.com/news/canadians-want-more-local-say-on-mining-poll-finds/1003898312/",
+          "source": "The Northern Miner",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-11-26T20:35:32+00:00",
+          "summary": "Nearly three-quarters of respondents to a Canadian survey said local communities should have more influence over mining projects. Only 21% thought their own community had... The post Canadians want mo...",
+          "discussed": false
+        },
+        {
+          "title": "[Mining.com] US military pause clouds Ecuador’s illegal mining fight",
+          "url": "https://www.mining.com/us-military-pause-clouds-ecuadors-illegal-mining-fight/",
+          "source": "Mining.com",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-11-25T11:37:00+00:00",
+          "summary": "A Pentagon probe raises uncertainty over efforts to combat criminal gangs that have infiltrated Ecuador’s gold supply chain.",
+          "discussed": false
+        },
+        {
+          "title": "[Vancouver Sun] Ottawa lays out plans for $6.5 billion forestry rescue package",
+          "url": "https://vancouversun.com/news/local-news/ottawa-announces-65-billion-forestry-rescue-package",
+          "source": "Vancouver Sun",
+          "author": "",
+          "ai_score": 72,
+          "date_published": "2026-11-27T23:02:42+00:00",
+          "summary": "'With these investments as our foundation, our strategy sets out a clear plan to position Canada's forest sector as a world-leading supplier of both traditional and advanced forest products' — Natural...",
+          "discussed": true,
+          "mention_offset_frac": 0.2385
+        },
+        {
+          "title": "[news releases] Government of Canada announces over $19.2 million to protect businesses and jobs in B.C.’s forest sector",
+          "url": "https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html",
+          "source": "news releases",
+          "author": "Pacific Economic Development Canada",
+          "ai_score": 50,
+          "date_published": "2026-11-27T17:00:03+00:00",
+          "summary": "PacifiCan to announce investments to protect businesses and jobs in B.C.’s forest sector as the Government of Canada launches a new national initative to help forestry-dependant communities.",
+          "discussed": true,
+          "mention_offset_frac": 0.2512
+        },
+        {
+          "title": "[Small Farm Canada] How Many Christmas Tree Farms Are There in Canada?",
+          "url": "https://www.smallfarmcanada.ca/news/how-many-christmas-tree-farms-are-there-in-canada/",
+          "source": "Small Farm Canada",
+          "author": "https://www.smallfarmcanada.ca/topics/ray-douglas/",
+          "ai_score": 51,
+          "date_published": "2026-11-30T05:00:00+00:00",
+          "summary": "Canada's Christmas trees are a multimillion-dollar agricultural crop grown on more than 50,000 acres. Here is where they are grown, how many farms produce them and just how far Canadian trees travel a...",
+          "discussed": true,
+          "mention_offset_frac": 0.2533
+        },
+        {
+          "title": "[Mining.com] An under-resourced mining agency might be Brazil’s next challenge in mining push",
+          "url": "https://www.mining.com/an-under-resourced-mining-agency-might-be-brazils-next-challenge-in-mining-push/",
+          "source": "Mining.com",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-11-24T15:10:38+00:00",
+          "summary": "As Brazil aims to become a critical mineral destination for investors, it may need to look inwards before attracting new projects.",
+          "discussed": false
+        },
+        {
+          "title": "[The Northern Miner] Barrick gives mine managers more say on targets",
+          "url": "https://www.northernminer.com/news/barrick-gives-mine-managers-more-say-on-targets/1003898385/",
+          "source": "The Northern Miner",
+          "author": "Colin McClelland",
+          "ai_score": 50,
+          "date_published": "2026-11-27T21:10:55+00:00",
+          "summary": "Barrick Mining (TSX: ABX; NYSE: B) has given mine managers more responsibility in setting and meeting production targets after years of missed forecasts eroded investor... The post Barrick gives mine ...",
+          "discussed": true,
+          "mention_offset_frac": 0.457
+        },
+        {
+          "title": "[farms.com] Canadian wheat reaches 36.1 million tonnes as regional yields diverge",
+          "url": "https://www.farms.com/news/canadian-wheat-quality-good-despite-challenging-prairie-harvest-249796.aspx",
+          "source": "farms.com",
+          "author": "",
+          "ai_score": 45,
+          "date_published": "2026-11-27T11:37:34+00:00",
+          "summary": "Canada’s 2026 wheat crop is estimated at 36.1 million tonnes, 8% above its five-year average, with most classes grading No. 1 or No. 2 despite difficult Prairie harvest conditions. Cereals Canada expe...",
+          "discussed": true,
+          "mention_offset_frac": 0.7637
+        },
+        {
+          "title": "[agritechinsights.com] Farm equipment makers and growers turn to automation and low-cost retrofits",
+          "url": "https://agritechinsights.com/index.php/2026/11/28/ai-powered-grape-harvester-slashes-labor-waste/",
+          "source": "agritechinsights.com",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-11-28T01:35:00+00:00",
+          "summary": "Agricultural machinery makers, researchers and farmers are developing automation and precision tools, from a grape-picking robot that grades fruit in the field to redesigned fertilizer spreaders and i...",
+          "discussed": true,
+          "mention_offset_frac": 0.8856
+        },
+        {
+          "title": "[Canadian Forest Industries] TPI shares plan to restart Témiscaming pulp mill",
+          "url": "https://www.woodbusiness.ca/tpi-shares-plan-to-restart-temiscaming-pulp-mill/",
+          "source": "Canadian Forest Industries",
+          "author": "",
+          "ai_score": 48,
+          "date_published": "2026-11-26T20:05:02+00:00",
+          "summary": "Temiscaming Precision Industries (TPI) in Gatineau, Que., which aims to build a sovereign ammunition supply chain within Canada, shared a plan today for restarting the Témiscaming mill’s paperboard an...",
+          "discussed": false
+        },
+        {
+          "title": "[The Atlantic] The Hollowing of the Venezuelan State",
+          "url": "https://www.theatlantic.com/international/2026/11/venezuela-maduro-oil-earthquake-intervention/689113/?utm_source=feed",
+          "source": "The Atlantic",
+          "author": "",
+          "ai_score": 65,
+          "date_published": "2026-11-17T14:00:00+00:00",
+          "summary": "Photographs of a collapsing economy, a decaying oil industry, and citizens left to fend for themselves",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Working Lands & Industry",
+      "articles": [
+        {
+          "title": "[Global News] B.C. cranberry farmers say climate change threatening crops",
+          "url": "https://globalnews.ca/news/12170622/climate-change-effects-cranberry-growing/",
+          "source": "Global News",
+          "author": "",
+          "ai_score": 65,
+          "date_published": "2026-11-29T19:47:04+00:00",
+          "summary": "Climate change means cranberry farmers in B.C. are left trying to adjust their growing and harvesting seasons due to changing weather.",
+          "discussed": false
+        },
+        {
+          "title": "[topagrar.pl] Polish farm groups challenge insurance, hunting and livestock transport rules",
+          "url": "https://www.topagrar.pl/articles/polityka-rolna/polskie-rolnictwo-moze-sie-rozleciec-j-k-ardanowski-ostrzega-przed-skutkami-nowej-polityki-ue-2696031",
+          "source": "topagrar.pl",
+          "author": "",
+          "ai_score": 36,
+          "date_published": "2026-11-28T09:00:00+00:00",
+          "summary": "Polish farmers and industry groups are pressing for changes to policies they say could raise costs or weaken protections, while former agriculture minister Jan Krzysztof Ardanowski warns that market-d...",
+          "discussed": true
+        },
+        {
+          "title": "[farms.com] Farmers seek proven agtech as financial risks raise adoption stakes",
+          "url": "https://www.farms.com/news/seed-growers-don-t-need-more-agtech-they-need-better-agtech-249786.aspx",
+          "source": "farms.com",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-11-27T09:46:53+00:00",
+          "summary": "Agricultural technology companies are rolling out artificial intelligence, automation and digital tools, but farmers say the products must prove they work on real farms and improve returns. Manitoba s...",
+          "discussed": true
+        },
+        {
+          "title": "[RealAgriculture] Is the regenerative agriculture movement getting in its own way? | Ruminating with RealAg, Ep 46",
+          "url": "https://www.realagriculture.com/2026/11/is-the-regenerative-agriculture-movement-getting-in-its-own-way-ruminating-with-realag-ep-46/",
+          "source": "RealAgriculture",
+          "author": "",
+          "ai_score": 59,
+          "date_published": "2026-11-24T18:25:27+00:00",
+          "summary": "Regenerative agriculture may be rooted in the idea of improving natural resources through farming practices, but somewhere along the way, the term itself has become a point of division within the agri...",
+          "discussed": false
+        }
+      ],
+      "discussion": {
+        "central_question": "When a farm suffers a loss from a bad season, falling prices, or a tool that fails, who should bear that loss: the grower who signed, the buyer and suppliers who made the pitch, or the public through insurance and policy?",
+        "riley_position": "Risk should be shared before purchase through validated trials, clear written contracts set before buying, and insurance rules corrected so that growers are not left uncompensated; operators who knowingly choose a gamble should bear its result, but drought or early frost are not gambles.",
+        "riley_key_evidence": [
+          "The AIVA network ran 10 validation projects on four farms in its first season and added about 40 farmer members.",
+          "Poland's National Council of Agricultural Chambers says the crop insurance deductible is calculated from the full insured value rather than the assessed loss, so small claims can fall inside it unpaid.",
+          "The EU Deforestation Regulation applies from December 30th to large and medium businesses, with small operators given until June 30th, 2027."
+        ],
+        "casey_position": "Growers bear disproportionate risk because trials are designed by vendors, data ownership and contract terms are often unclear, and adaptation costs and cost-price squeezes fall on farms without any compensating mechanism, so the burden should rest on buyers and the system unless the operator clearly chose the gamble.",
+        "casey_key_evidence": [
+          "Halter says it does not sell farmers' data, yet its chief executive says data ownership remains an important issue, leaving the governing clause unclear.",
+          "B.C. cranberry growers flood earlier and use water-based coatings as September rain arrives late, and Travis Hopcott says his farm may have to shrink its bogs.",
+          "Former Polish agriculture minister Jan Krzysztof Ardanowski says energy, fertilizer, crop-protection and labour costs are outpacing farm-gate prices and farmers should not expect more EU money after 2027."
+        ],
+        "resolution": "They did not reach agreement. They agreed the written rule must be set before purchase and that the Cariboo case is unsettled, with the list of existing local contracts and the buyer-failure exception left open for further research.",
+        "topics_covered": [
+          "Trial design and vendor-controlled validation of farm technology (AIVA, Halter)",
+          "Crop insurance deductibles and claim rules (Poland)",
+          "Climate adaptation costs for B.C. cranberry growers",
+          "Cost-price squeeze and CAP funding flexibility in the EU",
+          "Local direct-sales markets and the EU Deforestation Regulation's application to Cariboo operators"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Williams Lake",
+          "temp": -3,
+          "conditions": "Periods of snow",
+          "high": 1,
+          "low": -3
+        },
+        {
+          "name": "100 Mile House",
+          "temp": -1,
+          "conditions": "Chance of flurries",
+          "high": 3,
+          "low": -1
+        },
+        {
+          "name": "Quesnel",
+          "temp": -1,
+          "conditions": "Periods of snow",
+          "high": 0,
+          "low": -1
+        }
+      ],
+      "source": "Environment Canada"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Habitat for Humanity Cariboo",
+      "description": "Builds affordable homes for Cariboo families in need; ReStore diverts building materials from landfill while funding housing projects",
+      "website": "habitatcariboo.org",
+      "psa_angle": "It's Giving Tuesday. Habitat for Humanity Cariboo does vital work right here in the Cariboo — consider a donation at habitatcariboo.org.",
+      "event_name": "Giving Tuesday"
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\nRESEARCH QUESTION: Is the EU's post-2027 farm budget really shrinking, and what does that mean for Polish farms' call for more support?\nFindings: The European Commission proposed the next long-term EU budget (the Multiannual Financial Framework, 2028–2034) in July 2025. It totals about EUR 1.98 trillion, and the Commission describes the CAP post-2027 as part of it. The proposal merges the CAP's two existing funds into one structure, which the Commission says would make the policy simpler and more flexible. Critics say the environmental ring-fencing is gone. The IEEP think tank warns that member states will not be required or incentivised to spend as much on environmental and climate measures, and that no environmental scheme is fully EU-funded. On October 26, 2026, the Council adopted a partial negotiating position on the CAP regulation, which emphasises young and small farmers. Agriland reported in November 2026 that reorganising existing funds \"will not wash\" for farmers. The overall size of CAP money after 2027 is still uncertain, because the budget negotiations are ongoing.\nSuggested angle: Ardanowski's warning that farmers should not expect more EU money after 2027 fits this picture. Riley could argue that a single, simpler fund and more flexible national rules let member states target spending on the tools farms actually need, including technology and precision adoption. Casey could counter that \"flexibility\" in practice means less guaranteed money and weaker environmental commitments, and that the farms most exposed to rising energy, fertilizer and labour costs are the ones that lose most when support becomes discretionary. The debate can turn on one question: is the problem too little money, or too little certainty about where it goes?\n\nRESEARCH QUESTION: Does agtech actually pay off on working farms, and is there independent validation behind the tools being sold?\nFindings: The Agriculture Innovation, Validation and Adoption Network (AIVA) launched in May 2026 as a national partnership that tests early-stage farm technology on real farms. It grew out of EMILI's Manitoba validation model and has Validation Hubs at EMILI in Manitoba, Olds College in the western Prairies, and Innovation Farms Ontario and Area X.O. in the East. For the 2026 season it planned nine multi-site projects with companies including Geco Weed Management, Corteva, Picketa, Miraterra and FarmerTitan. Geco's founder, Greg Stewart, said that testing across regions would be \"unprecedented\" for innovators; he said the company began with only three fields in the Prairies. The Winnipeg Free Press reported in November 2026 that AIVA's first season was praised by stakeholders. The network cites an FCC (2025) estimate that agtech could unlock $30 billion in farmer income over the next decade. That estimate comes from the network's own promotion, so it should be treated as a projection rather than a measured result. The validation process is still young, so published, peer-reviewed outcomes are limited.\nSuggested angle: Manitoba seed grower Mark Keating's point that a wrong technology choice is costly makes a good test case. Riley can present AIVA as the fix: farmers get tools that have been tested on multiple fields across regions before they buy, which lowers risk and speeds adoption. Casey can ask who is funding and running the validation, since the trials involve the companies being tested, and whether a single season across nine projects is enough to prove returns. The useful question for listeners is what a farmer should demand before buying: independent data, yield or margin results, or simply a field demonstration.\n\nRESEARCH QUESTION: Does regenerative agriculture deliver the climate and soil benefits it promises, given that the term itself is now contested?\nFindings: Researchers distinguish between practices that preserve soil carbon and practices that add it. Some studies find that practices such as cover crops and reduced tillage can preserve existing soil carbon, but scientists still disagree on whether no-till reliably increases carbon storage. Ranganathan et al. (2020) concluded that regenerative agriculture is good for soil health but has limited potential to mitigate climate change. Measurement is a major obstacle: soil carbon is hard to quantify, and nitrous oxide from nitrogen fertiliser, which accounts for about 6% of warming, is even harder to track. Research on voluntary soil carbon markets (Taylor & Francis, 2025) finds that programmes use a \"triple win\" story of climate, sustainability and farmer profit under regenerative branding, but practical commitment is often limited and serves corporate interests. A 2025 North American study of 210 farms reports that regenerative farmers' broader focus on human, social and environmental health was linked to more biodiversity, soil carbon and resilience. That study is correlational, so it shows association rather than cause.\nSuggested angle: The RealAgriculture episode frames the term itself as dividing the industry. Riley can argue that the division is a sign of maturing science: practices like cover crops and reduced tillage are measurable, and farmers can be paid for verified results once measurement improves. Casey can answer that the label is being sold faster than the evidence, and that soil carbon credits may pay farmers for carbon that is not actually being added. A good exchange would ask whether a farmer's field can be measured and paid for in a credible way, or whether the marketing has outrun the data.\n\nRESEARCH QUESTION: Is climate change reshaping B.C. cranberry farming in a measurable way, or is this an isolated local story?\nFindings: Growers in the Fraser Valley say September rain, which once supplied roughly 50 million gallons of water for flooding fields before harvest, now arrives later. That creates two problems: water shortages in key months and a higher risk of frost damage when fields cannot be flooded in time. Growers are responding by flooding earlier and using water-based coatings to protect berries. Warmer winters and earlier springs cause buds to swell early, which increases frost vulnerability. Travis Hopcott, a grower whose family entered the business in the late 1990s, has said the farm may have to shrink its bogs so they are easier to flood, which would take food production out of use. Provincial agriculture minister Lana Popham has said that growers are \"battling on the front lines\" and struggling to keep pace with drought and flooding. This research did not find a published, long-run dataset on B.C. cranberry yields, so the claim of climate impact rests mainly on grower testimony and local observation. The Global News comment section is dominated by climate scepticism and does not offer evidence either way.\nSuggested angle: This is a strong local case that tests the broader debate. Riley can use it to show adaptation working: growers are changing timing, water use and bog design in response to real conditions, which is what resilient working lands look like. Casey can argue that the story is about one crop's seasonal timing, and that the claim of a climate-driven trend needs multi-year yield and weather data before it can be asserted. Both sides can agree that the adaptation trade-off, where smaller bogs mean less food production, is the real stake for the industry.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[Canadian Forest Industries] TPI shares plan to restart Témiscaming pulp mill",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Canadian Forest Industries] EUDR rules introduce new customs requirements for international exporters starting December 30",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Mining.com] An under-resourced mining agency might be Brazil’s next challenge in mining push",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Mining.com] US military pause clouds Ecuador’s illegal mining fight",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[The Atlantic] The Hollowing of the Venezuelan State",
+        "result": "timed out"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[RealAgriculture] Canola & pulse prices, grains research, & record beef demand | RealAg on the Weekend Nov 28 & 29/26",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Mining.com] Nisga’a, Tahltan Nations affirm KSM project support after BC Supreme Court setback",
+        "result": "used"
+      },
+      {
+        "kind": "body-search",
+        "story": "[The Atlantic] The Hollowing of the Venezuelan State",
+        "result": "used (via i.buzzing.cc)"
+      },
+      {
+        "kind": "agent-search",
+        "query": "EU post-2027 CAP budget proposal farmers funding cut Multiannual Financial Framework",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "AIVA Agriculture Innovation Validation and Adoption Network Prairie agtech trials results",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "regenerative agriculture term divisive evidence soil carbon payments farmers study",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "B.C. cranberry farmers climate change Fraser Valley harvest flooding weather",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "question",
+        "query": "Tanner Loring Junior National Finals Rodeo 2026 Las Vegas"
+      },
+      {
+        "kind": "question",
+        "query": "Barrick Mining American Barrick Gold listing date 2027"
+      },
+      {
+        "kind": "question",
+        "query": "Temiscaming Precision Industries nitrocellulose propellant plant cost"
+      },
+      {
+        "kind": "question",
+        "query": "Alberta Bill 42 oil and gas well $50,000 orphan well data centre water standards"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A day where Cariboo local news sits beside a wide spread of working-lands and resource stories, from forestry aid and farm crops to mines and tariffs.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "Williams Lake's 16-year-old Tanner Loring qualified for the Junior National Finals Rodeo in Las Vegas, riding bulls on Dec. 4 and 6 with a shot at the championship round on Dec. 7, after finishing second in the Crooked Horn series in Alberta.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "The Quesnel Tillicum Society-Native Friendship Centre held its annual Max Pius Memorial Walk For Sobriety, which Pius started in 1992, with Nazko Elder Doreen Patrick opening it with a prayer.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "B.C. First Nations leaders say they have been sidelined by the incoming Conservative government and oppose repealing DRIPA, warning of uncertainty and endless court action for resource projects that rely on Indigenous consent.",
+          "bridge_to_next": "Resource projects and who backs the forest sector: the DRIPA story ends on resource projects needing consent, and the next is federal support for forestry-dependent communities."
+        },
+        {
+          "n": 4,
+          "merge_with": [
+            6
+          ],
+          "point": "Ottawa has laid out a $6.5 billion forestry strategy, and PacifiCan announced over $19.2 million in tariff-response help for B.C. forest-sector businesses and jobs through the Regional Tariff Response Initiative.",
+          "bridge_to_next": "Another forest-product mill restart plan, in Témiscaming, Quebec, under the same pressure on mills."
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "Temiscaming Precision Industries has proposed restarting the Témiscaming mill's paperboard and high-purity cellulose lines to make nitrocellulose propellant, and is asking provincial and federal governments for support.",
+          "bridge_to_next": "The EU deforestation rules reach wood and cattle exports, tying forest products to the rules of the buyers."
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "The EU Deforestation Regulation applies from Dec. 30, 2026 to large and medium businesses, covering wood, cattle and five other commodities, with small operators given until June 30, 2027.",
+          "bridge_to_next": "Moving from timber and cattle rules to the land-use rules in mining: who gets a say locally."
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "In a Canadian survey of 5,074 people, nearly three-quarters said local communities should have more influence over mining projects, while only 21% thought their own community had a say.",
+          "bridge_to_next": "Mining as the shared topic: Barrick's management shift in mines."
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "Barrick has given mine managers more responsibility for setting and meeting production targets after years of missed forecasts eroded investor confidence, ahead of floating its North American gold business.",
+          "bridge_to_next": "Mining as the shared topic: two more mining stories on state capacity abroad."
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "A study by Instituto Escolhas says Brazil's National Mining Agency is chronically underfunded and understaffed, and lacks the resources to inspect 72 high-risk dams out of 906 registered.",
+          "bridge_to_next": "Mining and weak oversight again, this time illegal mining in Ecuador."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "Reports that the US halted joint military operations with Ecuador in mid-October cloud the fight against gangs that have infiltrated Ecuador's gold supply chain; Ecuador's interior minister defends the partnership.",
+          "bridge_to_next": "State capacity and resource economies: the Venezuelan oil industry's decline."
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "The Atlantic's photo essay from earlier this week depicts a collapsing Venezuelan economy and decaying oil industry, with citizens left to fend for themselves.",
+          "bridge_to_next": "Alberta's oil and gas rules: well cleanup funds attached to the well, a different way of settling who pays."
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "Alberta's Bill 42 would require cleanup funding for each new oil and gas well, up to $50,000 initially and equal annual payments for up to 10 years, and set siting and water rules for large data centres.",
+          "bridge_to_next": "Turning to agriculture: crops and harvests on the farm side of working lands."
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "Canada's 2026 wheat crop is estimated at 36.1 million tonnes, 8% above the five-year average, with most classes grading No. 1 or No. 2, while regional yields diverge and Ontario winter wheat came in below average.",
+          "bridge_to_next": "Farm economics: federal tax changes for farm businesses, a topic shared with crop prices."
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "Proposed federal budget tax changes could affect Canadian farm businesses, from equipment write-offs to succession opportunities, according to a RealAgriculture discussion with an MNP partner.",
+          "bridge_to_next": "Farm markets: canola, pulse and beef price talk."
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "RealAgriculture's weekend show covers price trends for canola, pulses and spring wheat heading into winter, and a beef market update.",
+          "bridge_to_next": "Farm machinery: low-cost retrofits and automation, a technology angle on farm economics."
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "Machinery makers and farmers are developing automation and low-cost retrofits to cut labour and fuel use, though one farmer's sunflower-header modification raised concern about plastic pieces left in fields.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "More than 1,300 Canadian farms grow Christmas trees on about 50,803 acres, according to the 2021 Census of Agriculture, with Ontario leading in farm numbers and Quebec in acreage.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Farm risk is shifting from sweat equity to flat financial risk, and the roundup leaves the listener asking who is left holding it when a crop, a price or a technology bet goes wrong.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When a farm or ranch takes a hit from a bad season, a price drop or a technology bet that does not pay, who should carry that loss: the grower, the buyer and input suppliers, or the wider public through insurance and policy rules?",
+      "riley_holds": "Risk is best shared through tools that growers help shape, such as independent field validation of technology, fairer insurance terms and shared testing, so a single operator is not left alone with a bad outcome.",
+      "casey_holds": "Risk keeps sliding to the person closest to the land, while the margin and the sales pitch sit with vendors and buyers, so any sharing arrangement has to be proven against who actually pays when it fails.",
+      "beats": [
+        {
+          "claim": "Farming risk has changed character: from labour and sweat equity to flat financial risk, so a wrong bet now lands on the grower's balance sheet.",
+          "evidence": "Mark Keating, Manitoba seed grower, told a Winnipeg conference that the cost of choosing wrong technology is a greater concern given the substantial investment needed to produce crops (farms.com).",
+          "pushback": "none",
+          "leads_to_next": "If the grower carries the cost of a wrong technology choice, the question is whether anyone shares the testing before the purchase."
+        },
+        {
+          "claim": "Sharing the technology risk up front, by testing tools on working farms before growers buy, moves some risk off the individual.",
+          "evidence": "AIVA, launched May 2026, ran 10 validation projects on four farms in the latest season and added about 40 farmer members, letting developers test products under working conditions (farms.com); manager Carl Havixbeck says growers want options when new problems arise.",
+          "pushback": "Casey: ten projects on four farms is a small base, and Halter's chief executive admits data ownership remains an important unresolved issue even while saying it does not sell farmers' data (RNZ), so the testing may still leave the grower's information and downside with the grower.",
+          "leads_to_next": "Technology is only one source of loss; weather is the one that insurance is meant to cover, so the next test is whether the insurance sharing works."
+        },
+        {
+          "claim": "Insurance is the main formal way of spreading farm loss, but its design can push small and medium losses back onto the farmer.",
+          "evidence": "Poland's National Council of Agricultural Chambers says current deductible rules, calculated on full insured value, can leave small and medium claims unpaid, and wants deductibles based on assessed loss (agropolska.pl, topagrar.pl); the chambers asked the minister to change the law on 24 November.",
+          "pushback": "Riley: the fact that the chambers are organised, have formally asked for the change and are in front of the minister shows that the terms of shared risk can be corrected when growers are at the table.",
+          "leads_to_next": "Insurance only covers what policy writes in; when conditions change faster than the rules, the question is who adjusts."
+        },
+        {
+          "claim": "When climate shifts the growing calendar, the producer is left adjusting alone, and the public argument over who should help gets heated.",
+          "evidence": "B.C. cranberry farmers are trying to adjust growing and harvesting seasons due to changing weather (Global News); the comment thread under that story accuses farmers of seeking subsidies, showing how contested sharing the loss is.",
+          "pushback": "Riley: the thin Global News summary says growers are adjusting their own seasons, which is also a sign they are adapting rather than waiting for rescue; Casey notes adaptation is still done at the grower's own expense.",
+          "leads_to_next": "Part of the loss is set by costs and prices outside the farm gate, which brings in who keeps the margin."
+        },
+        {
+          "claim": "Squeezed margins mean the market-dependent farm carries costs it cannot pass on, and some respond by capturing more of the chain themselves.",
+          "evidence": "Former Polish agriculture minister Jan Krzysztof Ardanowski says energy, fertilizer, crop-protection and labour costs are outpacing farm-gate prices, and that farmers should not expect more EU funding after 2027; farmers describe shifting to direct sales and processing (topagrar.pl, tygodnik-rolniczy.pl).",
+          "pushback": "Casey: competition from South American beef and poultry imports, which farmers named, is set by trade rules the farmer cannot change, so direct sales only help those with a local market.",
+          "leads_to_next": "Which brings the question to Cariboo ranches and farms facing the same cost and price squeeze."
+        },
+        {
+          "claim": "For Cariboo ranchers and growers, the same pattern likely applies: a bad year or tool that fails lands first on the operator, and fair sharing depends on terms they have a hand in.",
+          "evidence": "Roundup stories this episode: EUDR covers cattle and wood exports from Dec. 30, 2026, with small operators given until June 30, 2027 (Canadian Forest Industries); Ottawa's tariff response help is aimed at forest businesses and jobs (news releases).",
+          "pushback": "Riley: the small-operator delay in the EU rule shows that rule-makers can write in a shorter runway for those least able to carry compliance cost; Casey: a delay only postpones the same cost.",
+          "leads_to_next": "This sets up the landing on who should hold the downside by default."
+        }
+      ],
+      "set_aside": [
+        "Regenerative agriculture term debate (RealAgriculture): only a headline in the material, no evidence on risk",
+        "Polish hunting bill and cattle transport disputes: separate rule fights not bearing on who carries loss in the core argument"
+      ],
+      "cariboo_beat": "Beat 6 brings it home to Cariboo ranchers and growers, reasoning from the roundup's EUDR coverage of cattle and the tariff response for forestry: a likely effect is that small Cariboo cattle operations would face export-compliance paperwork and price swings first, and the extension for small operators is a real, named relief; nothing in the material names a specific Cariboo ranch.",
+      "landing": "Held open: should the default for a failed season or failed tool be that the operator carries it unless a written rule says otherwise, or that the buyer and the system carry it unless the operator chose the gamble, and who in a place like the Cariboo decides which a given loss was."
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[Williams Lake Tribune] Williams Lake’s 16-year-old Tanner Loring bull rider heads to Vegas",
+        "turn": 0,
+        "merged": false
+      },
+      {
+        "title": "[Quesnel Cariboo Observer] Quesnel residents keep spirit of Max Pius Memorial Walk For Sobriety alive",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[Williams Lake Tribune] ‘Lawyering up’: B.C. First Nations leaders warn incoming government on DRIPA repeal",
+        "turn": 3,
+        "merged": false
+      },
+      {
+        "title": "[Vancouver Sun] Ottawa lays out plans for $6.5 billion forestry rescue package",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[news releases] Government of Canada announces over $19.2 million to protect businesses and jobs in B.C.’s forest sector",
+        "turn": 5,
+        "merged": true
+      },
+      {
+        "title": "[Canadian Forest Industries] TPI shares plan to restart Témiscaming pulp mill",
+        "turn": 6,
+        "merged": false
+      },
+      {
+        "title": "[Canadian Forest Industries] EUDR rules introduce new customs requirements for international exporters starting December 30",
+        "turn": 8,
+        "merged": false
+      },
+      {
+        "title": "[The Northern Miner] Canadians want more local say on mining, poll finds",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[The Northern Miner] Barrick gives mine managers more say on targets",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[Mining.com] An under-resourced mining agency might be Brazil’s next challenge in mining push",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[Mining.com] US military pause clouds Ecuador’s illegal mining fight",
+        "turn": 13,
+        "merged": false
+      },
+      {
+        "title": "[The Atlantic] The Hollowing of the Venezuelan State",
+        "turn": 14,
+        "merged": false
+      },
+      {
+        "title": "[cbc.ca] Alberta bill sets data-centre limits and well cleanup funds",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[farms.com] Canadian wheat reaches 36.1 million tonnes as regional yields diverge",
+        "turn": 18,
+        "merged": false
+      },
+      {
+        "title": "[RealAgriculture] Farm tax is changing — is your farm ready?",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[RealAgriculture] Canola & pulse prices, grains research, & record beef demand | RealAg on the Weekend Nov 28 & 29/26",
+        "turn": 21,
+        "merged": false
+      },
+      {
+        "title": "[agritechinsights.com] Farm equipment makers and growers turn to automation and low-cost retrofits",
+        "turn": 22,
+        "merged": false
+      },
+      {
+        "title": "[Small Farm Canada] How Many Christmas Tree Farms Are There in Canada?",
+        "turn": 24,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://agritechinsights.com/index.php/2026/11/28/ai-powered-grape-harvester-slashes-labor-waste/",
+      "title": "[agritechinsights.com] Farm equipment makers and growers turn to automation and low-cost retrofits",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.farms.com/news/canadian-wheat-quality-good-despite-challenging-prairie-harvest-249796.aspx",
+      "title": "[farms.com] Canadian wheat reaches 36.1 million tonnes as regional yields diverge",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.realagriculture.com/2026/11/canola-pulse-prices-grains-research-record-beef-demand-realag-on-the-weekend-nov-28-29-26/",
+      "title": "[RealAgriculture] Canola & pulse prices, grains research, & record beef demand | RealAg on the Weekend Nov 28 & 29/26",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://vancouversun.com/news/local-news/ottawa-announces-65-billion-forestry-rescue-package",
+      "title": "[Vancouver Sun] Ottawa lays out plans for $6.5 billion forestry rescue package",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html",
+      "title": "[news releases] Government of Canada announces over $19.2 million to protect businesses and jobs in B.C.’s forest sector",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.woodbusiness.ca/tpi-shares-plan-to-restart-temiscaming-pulp-mill/",
+      "title": "[Canadian Forest Industries] TPI shares plan to restart Témiscaming pulp mill",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.realagriculture.com/2026/11/mid-sized-u-s-beef-processors-join-call-for-congress-to-drop-mcool-from-farm-bill/",
+      "title": "[RealAgriculture] Mid-sized U.S. beef processors join call for Congress to drop MCOOL from Farm Bill",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.woodbusiness.ca/fpac-welcomes-canadas-forest-sector-strategy/",
+      "title": "[Canadian Forest Industries] FPAC Welcomes Canada’s Forest Sector Strategy - Wood Business",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.realagriculture.com/2026/11/farm-tax-is-changing-is-your-farm-ready/",
+      "title": "[RealAgriculture] Farm tax is changing — is your farm ready?",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.northernminer.com/news/nyrstar-halts-dutch-zinc-smelter-over-energy-costs/1003898353/",
+      "title": "[The Northern Miner] Nyrstar halts Dutch zinc smelter over energy costs",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wrp.pl/pozostale/pustynia-ponad-40degc-i-plan-na-270-tys-krow-inwestycja-juz-ruszyla-pasze-dla-stada-maja-dac-wlasne-uprawy-2696029",
+      "title": "[wrp.pl] Dairy farms scale up through desert investment, processing and automation",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.woodbusiness.ca/eudr-rules-introduce-new-customs-requirements-for-international-exporters-starting-december-30/",
+      "title": "[Canadian Forest Industries] EUDR rules introduce new customs requirements for international exporters starting December 30",
+      "source": "",
+      "theme_pct": 91,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.northernminer.com/news/barrick-gives-mine-managers-more-say-on-targets/1003898385/",
+      "title": "[The Northern Miner] Barrick gives mine managers more say on targets",
+      "source": "",
+      "theme_pct": 90,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.northernminer.com/news/canadians-want-more-local-say-on-mining-poll-finds/1003898312/",
+      "title": "[The Northern Miner] Canadians want more local say on mining, poll finds",
+      "source": "",
+      "theme_pct": 88,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.smallfarmcanada.ca/news/how-many-christmas-tree-farms-are-there-in-canada/",
+      "title": "[Small Farm Canada] How Many Christmas Tree Farms Are There in Canada?",
+      "source": "",
+      "theme_pct": 88,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    }
+  ]
+}
