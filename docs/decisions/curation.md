@@ -1009,3 +1009,15 @@ focus went from 5 and 4 matches at the charter floor to 8 and 9, all climate or 
 one weak farm-tech story (p74, raw 18) on "drought"; Sky & Cosmos lost the flood study and one
 other story and kept 12 and 8 real space stories. `_focus_hits` (the cold open's naming count) reads
 a confirming word as the word.
+
+## A theme story needs raw fit too (2026-12-01, the producer's call on 11-30's note)
+
+On 2026-11-30 MacRumors' tool that makes a MacBook trackpad produce speech aired in the arts theme
+block on one keyword hit ("an odd inclusion"). Its percentile on the arts charter was p86, its raw
+fit 16 of 100: Monday's pool scored low on that charter, so a weak story ranked high, and
+`_charter_demotes` read only the percentile on a topical day. A keyword hit now also needs raw
+`THEME_BLOCK_MIN_RAW` (25, `HOLD_MIN_THEME_RAW`, the bar the focus code uses for bonus stories) to
+count as on-theme on a topical day; the geographic day keeps its raw 12. Over the 11-23..11-30
+feeds it would have moved 0 to 8 keyword stories a day out of the theme block, nearly all stray
+matches (Denmark's Greenland pact at raw 12, a California pier at 4, a COP31 draft at 8). They
+still compete in the tail. Unscored stories keep the keyword test.

@@ -816,9 +816,21 @@ class TestWeekInTheCariboo:
         """A Home Assistant add-on (raw 8, p65) took the theme block on 'community'."""
         stray = {"_theme_score": 65, "_theme_score_raw": 8}
         assert pg._charter_demotes(stray, "Cariboo Local Affairs")
-        assert not pg._charter_demotes(stray, "Gear, Gadgets & Practical Tech")
-        assert not pg._charter_demotes({"_theme_score": 65, "_theme_score_raw": 25},
+        assert not pg._charter_demotes({"_theme_score": 65, "_theme_score_raw": 12},
                                        "Cariboo Local Affairs")
+
+    def test_a_weak_raw_fit_is_not_a_theme_story_on_a_topical_day(self):
+        """Episode note 2026-11-30: a MacBook trackpad that speaks (p86, raw 16) aired as
+        arts news on one keyword hit. A weak pool lifts percentiles; raw 25 is the bar."""
+        arts = "Arts, Culture & Digital Storytelling"
+        assert pg._charter_demotes({"_theme_score": 86, "_theme_score_raw": 16}, arts)
+        assert not pg._charter_demotes({"_theme_score": 86, "_theme_score_raw": 25}, arts)
+        assert not pg._charter_demotes({"_keyword_matches": 1}, arts), "unscored keeps the keyword test"
+        trackpad = {"title": "[macrumors.com] Developer makes MacBook trackpad produce speech",
+                    "url": "https://m.com/a", "_keyword_matches": 1, "_theme_score": 86,
+                    "_theme_score_raw": 16, "_boosted_score": 80}
+        ordered, _ = pg._annotate_roundup_blocks([trackpad], arts)
+        assert ordered[0]["_roundup_block"] not in ("theme", "theme_adjacent")
 
 
 class TestWeeklyNicheCloser:
