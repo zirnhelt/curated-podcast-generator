@@ -9901,12 +9901,12 @@ def generate_episode_description(news_articles, deep_dive_articles, theme_name, 
     else:
         deep_dive_desc = f"Deep dive into {theme_name.lower()}, discussing how rural and remote communities can thoughtfully adopt and adapt emerging technologies."
 
-    # The week's anchor question is named on air, so it belongs in the show
+    # The week's running case is named on air, so it belongs in the show
     # notes too — it is what ties this episode to the other six.
     anchor_line = ""
     if anchor and anchor.get("question"):
         anchor_line = (
-            f"<p><b>THIS WEEK WE'RE ASKING:</b> "
+            f"<p><b>THIS WEEK WE'RE FOLLOWING:</b> "
             f"{saxutils.escape(anchor['question'])}</p>"
         )
 
@@ -15260,12 +15260,12 @@ def run_script_stage() -> tuple[str, str] | None:
                 pacific_now.date(), client=get_anthropic_client(), log_usage=_log_api_call
             )
             if today_anchor:
-                print(f"❓ This week's question: {today_anchor['question']}")
+                print(f"🧭 This week's running case: {today_anchor['question']}")
                 _framing = (today_anchor.get('framings') or {}).get(str(today_weekday))
                 if _framing:
                     print(f"   Today's angle: {_framing}")
             else:
-                print("❓ No anchor question this week")
+                print("🧭 No running case this week")
         # Drained outside the block: a segment that raised still recorded
         # whatever it degraded on the way down, and those rows are the useful ones.
         _report_anchor_degradations("script/anchor")

@@ -17,14 +17,23 @@ state instead — the week's choice is pinned in podcasts/weekly_anchor_state.js
 on first use and every later run that week returns it unchanged. A Thursday
 re-render sees exactly what Monday chose.
 
-No repetition works on two levels: an `id` is never reused at all, and a
-`dimension` — the thing the question makes you uncertain about — has a
-MIN_WEEKS_BETWEEN_DIMENSIONS cooldown. Keying the guard on dimension rather than
-wording is what stops a generated question coming back as a paraphrase.
+Since 2026-W49 an anchor is a running case, not an abstract question: one real,
+still-open project, decision or document the show has already cited, built from
+the last DIGEST_WEEKS of podcasts/citations_*.json and carrying those citations
+as its sources, so every on-air mention can be sourced (see
+docs/superpowers/specs/2026-11-26-weekly-anchor-running-case-design.md — the
+question pool produced sixteen weeks of seminar dichotomies nobody noticed).
+
+No repetition: an `id` and a `subject` (the real-world thing) are never reused,
+and a case sharing a source URL with a used one is skipped. Freshness: a case
+whose newest source is older than CASE_SOURCE_MAX_AGE_WEEKS, or that has sat in
+the pool longer than CASE_POOL_MAX_AGE_WEEKS, has gone cold and is skipped.
 """
 
+import html
 import json
 import os
+import re
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -45,14 +54,26 @@ _MEMORY_BASE = Path(os.environ.get("MEMORY_DIR", Path(__file__).parent))
 PODCASTS_DIR = _MEMORY_BASE / "podcasts"
 ANCHOR_STATE_FILE = PODCASTS_DIR / "weekly_anchor_state.json"
 
-# A dimension may not come back for this many weeks. Six months is long enough
-# that a listener who noticed the first one will not feel the second as a repeat.
-MIN_WEEKS_BETWEEN_DIMENSIONS = 26
-
 # Refill the pool before it empties, so a top-up failure costs a warning rather
-# than the week's anchor.
-MIN_POOL_REMAINING = 4
-TOP_UP_COUNT = 6
+# than the week's anchor. Small and frequent, because a case goes cold.
+MIN_POOL_REMAINING = 2
+TOP_UP_COUNT = 3
+
+# Freshness. A case is news, not a value: past these it is no longer live.
+CASE_SOURCE_MAX_AGE_WEEKS = 8
+CASE_POOL_MAX_AGE_WEEKS = 6
+
+# The citation digest a top-up builds cases from. Per day, every deep-dive
+# article plus the first few discussed roundup stories (the roundup is sequenced,
+# so the first are the day's leads). Newest first, the cap is reached after
+# roughly three weeks of a full show and bounds the prompt at ~6K tokens; the
+# eight-week window only matters when the show has been thin.
+DIGEST_WEEKS = 8
+DIGEST_ROUNDUP_PER_DAY = 2
+DIGEST_CAP = 120
+DIGEST_SUMMARY_CHARS = 110
+CASE_MIN_SOURCES = 2
+CASE_MAX_SOURCES = 4
 
 # Retention. `assigned` only needs to outlive a re-render; `used` is the
 # no-repeat ledger and is a few hundred bytes a year.
@@ -117,7 +138,11 @@ def save_anchor_state(state: dict) -> None:
 
 
 def _prune(state: dict, now_week: str) -> dict:
-    """Drop assigned weeks and used entries past their retention windows."""
+    """Drop assigned weeks, used entries and pool entries past their windows.
+
+    Generated entries without sources (the pre-W49 question format) or older
+    than CASE_POOL_MAX_AGE_WEEKS can never be picked again, so they go too.
+    """
     state["assigned"] = {
         wk: rec for wk, rec in state.get("assigned", {}).items()
         if _weeks_between(wk, now_week) <= ASSIGNED_RETENTION_WEEKS
@@ -125,6 +150,12 @@ def _prune(state: dict, now_week: str) -> dict:
     state["used"] = [
         u for u in state.get("used", [])
         if _weeks_between(u.get("week", now_week), now_week) <= USED_RETENTION_WEEKS
+    ]
+    start = _week_start(now_week)
+    state["generated"] = [
+        g for g in state.get("generated", [])
+        if _is_case(g) and not _older_than(_parse_date(g.get("generated_at")), start,
+                                           CASE_POOL_MAX_AGE_WEEKS)
     ]
     return state
 
@@ -135,23 +166,47 @@ def _pool(state: dict) -> list:
     return list(seeded) + list(state.get("generated", []))
 
 
-def _eligible(candidates: list, used: list, now_week: str) -> list:
-    """Candidates that break neither no-repetition rule, in pool order.
+def _parse_date(value) -> date | None:
+    """The date part of an ISO date or datetime string, or None."""
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
 
-    An id is spent forever. A dimension is spent for MIN_WEEKS_BETWEEN_DIMENSIONS
-    weeks — this is the rule that matters, because it is what a paraphrase cannot
-    get around.
-    """
+
+def _older_than(d: date | None, ref: date, weeks: int) -> bool:
+    """True when *d* is known and more than *weeks* before *ref*."""
+    return d is not None and (ref - d).days > weeks * 7
+
+
+def _is_case(c: dict) -> bool:
+    """A running case carries sources; a pre-W49 abstract question does not."""
+    return bool(c.get("sources"))
+
+
+def _source_urls(c: dict) -> set:
+    return {s.get("url") for s in c.get("sources", []) if s.get("url")}
+
+
+def _eligible(candidates: list, used: list, now_week: str) -> list:
+    """Cases that are fresh and repeat nothing already followed, in pool order."""
     used_ids = {u.get("id") for u in used}
-    cooling = {
-        u.get("dimension") for u in used
-        if u.get("dimension")
-        and _weeks_between(u.get("week", now_week), now_week) < MIN_WEEKS_BETWEEN_DIMENSIONS
-    }
-    return [
-        c for c in candidates
-        if c.get("id") not in used_ids and c.get("dimension") not in cooling
-    ]
+    used_subjects = {u.get("subject") for u in used if u.get("subject")}
+    used_urls = {url for u in used for url in u.get("urls", [])}
+    start = _week_start(now_week)
+    eligible = []
+    for c in candidates:
+        if not _is_case(c) or c.get("id") in used_ids or c.get("subject") in used_subjects:
+            continue
+        if _source_urls(c) & used_urls:
+            continue
+        dates = [d for d in (_parse_date(s.get("date")) for s in c["sources"]) if d]
+        if dates and _older_than(max(dates), start, CASE_SOURCE_MAX_AGE_WEEKS):
+            continue
+        if _older_than(_parse_date(c.get("generated_at")), start, CASE_POOL_MAX_AGE_WEEKS):
+            continue
+        eligible.append(c)
+    return eligible
 
 
 def _pick(candidates: list, used: list, week: str):
@@ -215,11 +270,22 @@ def _themes_block() -> str:
     )
 
 
+def _sources_block(anchor: dict) -> str:
+    """The case's sources, one line each, for the framing and on-air prompts."""
+    return "\n".join(
+        f"- {src.get('title', '')} ({src.get('source', '')}, {src.get('date', '')}): "
+        f"{src.get('summary', '')}"
+        for src in anchor.get("sources", [])
+    )
+
+
 def generate_framings(anchor: dict, client, log_usage=None) -> dict:
-    """The seven per-weekday angles on this week's question. One call per week.
+    """The per-weekday angles on this week's case. One call per week.
 
     Returns {} on any failure — an anchor with no framings still works, the
-    question just reaches each day with less shaping.
+    case just reaches each day with less shaping. A theme with no honest way in
+    gets an empty string from the model and is dropped here, so that day falls
+    back to the one-line status mention.
     """
     cfg = load_prompts_config().get("weekly_anchor", {}).get("framings", {})
     template = cfg.get("template")
@@ -231,6 +297,7 @@ def generate_framings(anchor: dict, client, log_usage=None) -> dict:
         template.format(
             question=anchor.get("question", ""),
             premise=anchor.get("premise", ""),
+            sources_block=_sources_block(anchor) or "- (none)",
             themes_block=_themes_block(),
         ),
         max_tokens=1500,
@@ -245,56 +312,121 @@ def generate_framings(anchor: dict, client, log_usage=None) -> dict:
     if not isinstance(parsed, dict):
         _degradations.append(
             f"no per-weekday framings for {anchor.get('question', '?')!r} — "
-            "each day frames the question unaided"
+            "each day frames the case unaided"
         )
         return {}
-    return {str(k): str(v) for k, v in parsed.items() if str(k) in "0123456"}
+    return {
+        str(k): str(v).strip() for k, v in parsed.items()
+        if str(k) in "0123456" and len(str(k)) == 1 and str(v).strip()
+    }
 
 
-def top_up_pool(client, used: list, count: int = TOP_UP_COUNT, log_usage=None) -> list:
-    """Generate fresh anchor candidates conditioned on everything already used.
+def _clean(text) -> str:
+    """Feed text as plain prose: entities decoded, whitespace collapsed."""
+    return " ".join(html.unescape(str(text or "")).split())
 
-    Roughly one call every eleven weeks. The prompt is handed every spent
-    question *and* its dimension, and told to open a dimension none of them
-    touch — the same rule _eligible() then enforces locally.
+
+def citation_digest(today: date) -> list[dict]:
+    """Stories the show cited in the last DIGEST_WEEKS, newest first, deduped by URL.
+
+    Local and free: this is what a top-up builds cases from, and what each
+    case's `sources` are copied out of — the model only ever returns indexes.
+    """
+    cutoff = today - timedelta(weeks=DIGEST_WEEKS)
+    dated = []
+    for path in PODCASTS_DIR.glob("citations_*.json"):
+        file_date = _parse_date(path.name[len("citations_"):])
+        if file_date is None or not (cutoff <= file_date <= today):
+            continue
+        dated.append((file_date, path))
+
+    digest, seen = [], set()
+    for file_date, path in sorted(dated, reverse=True):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                segments = json.load(f).get("segments") or {}
+            picks = list((segments.get("deep_dive") or {}).get("articles") or [])
+            discussed = [a for a in (segments.get("news_roundup") or {}).get("articles") or []
+                         if a.get("discussed", True)]
+            picks += discussed[:DIGEST_ROUNDUP_PER_DAY]
+        except (OSError, ValueError, AttributeError):
+            continue
+        for art in picks:
+            url = art.get("url") if isinstance(art, dict) else None
+            if not url or url in seen or not art.get("title"):
+                continue
+            seen.add(url)
+            published = _parse_date(art.get("date_published")) or file_date
+            digest.append({
+                # Titles arrive as "[Outlet] Headline"; the outlet has its own field.
+                "title": re.sub(r"^\[[^\]]*\]\s*", "", _clean(art["title"])),
+                "source": _clean(art.get("source", "")),
+                "url": str(url),
+                "date": published.isoformat(),
+                "summary": _clean(art.get("summary", ""))[:DIGEST_SUMMARY_CHARS],
+            })
+            if len(digest) >= DIGEST_CAP:
+                return digest
+    return digest
+
+
+def top_up_pool(client, used: list, count: int = TOP_UP_COUNT, log_usage=None,
+                today: date | None = None) -> list:
+    """Generate fresh running cases from recent citations.
+
+    The model sees a numbered digest and returns `source_indexes`; sources are
+    then copied from the digest here, so no URL or summary is model-written. A
+    case left with fewer than CASE_MIN_SOURCES valid sources is discarded.
     """
     cfg = load_prompts_config().get("weekly_anchor", {}).get("pool_top_up", {})
     template = cfg.get("template")
     if not template:
         return []
 
+    today = today or date.today()
+    digest = citation_digest(today)
+    if not digest:
+        _degradations.append("no recent citations to build a running case from — pool not refilled")
+        return []
+
+    digest_block = "\n".join(
+        f"[{i}] {a['date']} · {a['source']} · {a['title']} — {a['summary']}"
+        for i, a in enumerate(digest)
+    )
     used_block = "\n".join(
-        f"- {u.get('question', '?')}  [dimension: {u.get('dimension', '?')}]" for u in used
+        f"- {u.get('question', '?')}" + (f"  [subject: {u['subject']}]" if u.get("subject") else "")
+        for u in used[-20:]
     ) or "- (none yet)"
 
     parsed = _call_claude(
         client,
-        template.format(used_block=used_block, count=count),
-        max_tokens=2500,
+        template.format(digest_block=digest_block, used_block=used_block, count=count),
+        max_tokens=2000,
         schema={
             "type": "object",
             "properties": {
-                "anchors": {
+                "cases": {
                     "type": "array",
                     "items": {
                         "type": "object",
                         "properties": {
                             "id": {"type": "string"},
+                            "subject": {"type": "string"},
                             "question": {"type": "string"},
-                            "dimension": {"type": "string"},
                             "premise": {"type": "string"},
+                            "source_indexes": {"type": "array", "items": {"type": "integer"}},
                         },
-                        "required": ["id", "question", "dimension", "premise"],
+                        "required": ["id", "subject", "question", "premise", "source_indexes"],
                         "additionalProperties": False,
                     },
                 },
             },
-            "required": ["anchors"],
+            "required": ["cases"],
             "additionalProperties": False,
         },
         log_usage=log_usage,
     )
-    entries = parsed.get("anchors") if isinstance(parsed, dict) else None
+    entries = parsed.get("cases") if isinstance(parsed, dict) else None
     if not isinstance(entries, list):
         _degradations.append("anchor pool top-up produced nothing — pool not refilled")
         return []
@@ -303,19 +435,28 @@ def top_up_pool(client, used: list, count: int = TOP_UP_COUNT, log_usage=None) -
     for entry in entries:
         if not isinstance(entry, dict):
             continue
-        if entry.get("id") and entry.get("question") and entry.get("dimension"):
-            fresh.append({
-                "id": str(entry["id"]),
-                "question": str(entry["question"]),
-                "dimension": str(entry["dimension"]),
-                "premise": str(entry.get("premise", "")),
-                "origin": "generated",
-            })
+        if not (entry.get("id") and entry.get("question") and entry.get("subject")):
+            continue
+        indexes = []
+        for i in entry.get("source_indexes") or []:
+            if isinstance(i, int) and 0 <= i < len(digest) and i not in indexes:
+                indexes.append(i)
+        if len(indexes) < CASE_MIN_SOURCES:
+            continue
+        fresh.append({
+            "id": str(entry["id"]),
+            "subject": str(entry["subject"]),
+            "question": str(entry["question"]),
+            "premise": str(entry.get("premise", "")),
+            "sources": [dict(digest[i]) for i in indexes[:CASE_MAX_SOURCES]],
+            "generated_at": today.isoformat(),
+            "origin": "generated",
+        })
     return fresh
 
 
 def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
-    """This week's anchor question, assigning one if the week has none yet.
+    """This week's running case, assigning one if the week has none yet.
 
     Idempotent within an ISO week: the first call of the week picks and pins,
     every later call returns that same record. Returns None when no anchor is
@@ -336,7 +477,7 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
     # on a count, so a week whose only eligible entries are cooling down still
     # triggers a refill.
     if chosen is None or len(_eligible(candidates, state.get("used", []), week)) < MIN_POOL_REMAINING:
-        fresh = top_up_pool(client, state.get("used", []), log_usage=log_usage)
+        fresh = top_up_pool(client, state.get("used", []), log_usage=log_usage, today=d)
         if fresh:
             state.setdefault("generated", []).extend(fresh)
             candidates = _pool(state)
@@ -344,7 +485,7 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
 
     if chosen is None:
         _degradations.append(
-            f"no eligible anchor question for {week} — episode runs without one"
+            f"no eligible running case for {week} — episode runs without one"
         )
         save_anchor_state(_prune(state, week))
         return None
@@ -352,8 +493,9 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
     record = {
         "id": chosen["id"],
         "question": chosen["question"],
-        "dimension": chosen.get("dimension", ""),
+        "subject": chosen.get("subject", ""),
         "premise": chosen.get("premise", ""),
+        "sources": chosen.get("sources", []),
         "reading": chosen.get("reading"),
         "framings": generate_framings(chosen, client, log_usage=log_usage),
         "assigned_at": d.isoformat(),
@@ -363,8 +505,9 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
     state.setdefault("assigned", {})[week] = record
     state.setdefault("used", []).append({
         "id": record["id"],
-        "dimension": record["dimension"],
+        "subject": record["subject"],
         "question": record["question"],
+        "urls": sorted(_source_urls(record)),
         "week": week,
     })
     save_anchor_state(_prune(state, week))
@@ -389,8 +532,10 @@ def format_anchor_for_prompt(anchor: dict | None, weekday: int, theme_name: str)
     return "\n" + template.format(
         question=anchor["question"],
         theme_name=theme_name,
-        premise_line=f"WHY IT'S LIVE: {premise}\n" if premise else "",
+        premise_line=f"WHERE IT STANDS: {premise}\n" if premise else "",
         framing_line=f"TODAY'S ANGLE: {framing}\n" if framing else "",
+        sources_block=(f"SOURCES ON THE CASE:\n{_sources_block(anchor)}\n"
+                       if anchor.get("sources") else ""),
     ) + "\n"
 
 
@@ -408,21 +553,22 @@ def preview(start: date, weeks: int = 12) -> list:
         week = iso_week_key(monday)
         assigned = state.get("assigned", {}).get(week)
         if assigned:
-            rows.append((week, monday, assigned["question"], assigned.get("dimension", ""), "assigned"))
+            rows.append((week, monday, assigned["question"], assigned.get("subject", ""), "assigned"))
             continue
         chosen = _pick(_pool(state), used, week)
         if chosen is None:
             rows.append((week, monday, "(pool exhausted — top-up would run)", "", "generate"))
             continue
-        rows.append((week, monday, chosen["question"], chosen.get("dimension", ""), "pending"))
-        used.append({"id": chosen["id"], "dimension": chosen.get("dimension", ""), "week": week})
+        rows.append((week, monday, chosen["question"], chosen.get("subject", ""), "pending"))
+        used.append({"id": chosen["id"], "subject": chosen.get("subject", ""),
+                     "urls": sorted(_source_urls(chosen)), "week": week})
     return rows
 
 
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Preview upcoming weekly anchor questions")
+    parser = argparse.ArgumentParser(description="Preview upcoming weekly running cases")
     parser.add_argument("--preview", type=int, default=12, metavar="WEEKS",
                         help="how many weeks to show (default 12)")
     parser.add_argument("--from", dest="start", metavar="YYYY-MM-DD",
@@ -432,10 +578,10 @@ if __name__ == "__main__":
     today = date.fromisoformat(args.start) if args.start else date.today()
     monday = today - timedelta(days=today.weekday())
 
-    print(f"Weekly anchor questions from {monday} ({iso_week_key(monday)}):\n")
-    for week, start_date, question, dimension, status in preview(monday, args.preview):
+    print(f"Weekly running cases from {monday} ({iso_week_key(monday)}):\n")
+    for week, start_date, question, subject, status in preview(monday, args.preview):
         flag = {"assigned": "●", "pending": "○", "generate": "+"}[status]
         print(f" {flag} {week}  {start_date}  {question}")
-        if dimension:
-            print(f"              dimension: {dimension}")
+        if subject:
+            print(f"              subject: {subject}")
     print("\n ● already assigned   ○ next in pool   + pool exhausted, top-up runs")

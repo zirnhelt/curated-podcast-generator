@@ -23,11 +23,12 @@ paths:
 
 ### Editorial voice — see [docs/decisions/editorial-voice.md](../../docs/decisions/editorial-voice.md)
 
-**Weekly anchor** (`weekly_anchor.py`) — one open question per ISO week, **named on air**, circled by all seven deep dives.
+**Weekly anchor** (`weekly_anchor.py`) — since 2026-W50, one **running case** per ISO week: a named, still-open project, decision or document the show has already cited, **named on air** by the same short name every day and checked in on from each day's theme.
 - It is pinned in `weekly_anchor_state.json` on the week's first run; every later run reads it back.
-- No repetition by **dimension** (26-week cooldown) as well as by id.
+- Cases are built from the last `DIGEST_WEEKS` (8) weeks of citations (`citation_digest`, `top_up_pool`): the model names stories by index and the sources are copied from the digest, never model-written. Only an entry with sources is eligible.
+- No repetition by `subject` or by a shared source URL; a case is stale 8 weeks after its newest source or 6 weeks in the pool.
 - It frames, never selects.
-- The prompt's escape hatch (drop the anchor when the material doesn't reach it) is load-bearing, and tested.
+- Every mention is sourced. A day whose material misses the case gives it one sourced status line, never a manufactured bridge; that rule is load-bearing, and tested.
 
 **Naming a nation.** The three house nations describe the Cariboo and nowhere else. Name a nation only for its own territory, and only when a source names it. **Naming the wrong people is worse than naming none.**
 - `script/territory-check` (`native_land.py`) only ever disconfirms. A crowd-sourced map may remove a claim; it must never supply one.
