@@ -8481,6 +8481,38 @@ class TestMatchDeepDiveToScript:
 
 
 
+    JEEP = {"title": "[Hackaday] Reading Jeep ECUs With AI And Arduino", "source": "Hackaday",
+            "summary": "Let's say you've got one of the best Jeeps ever made, the XJ Cherokee. "
+                       "You might, now and then, want to read the ECU and see what's going on."}
+    JEEP_SCRIPT = (
+        "**DEEP DIVE: Repair Culture**\n\n"
+        "**CASEY:** A Jeep throws a fault code. Who pays when the Jeep won't start?\n\n"
+        "**RILEY:** Hackaday's builder wired an Arduino Nano into the diagnostic port on an "
+        "XJ Cherokee's engine computer. It shows fault codes and live data.\n\n"
+        "**CASEY:** The Jeep owner still reads the log. The Jeep doesn't.\n\n"
+        "**RILEY:** A Jeep with a log is a Jeep someone can check.\n\n")
+
+    def test_a_named_outlet_counts_as_one_of_the_words(self):
+        """2026-12-02: "Jeep" is the section's subject and the script never says "ECU",
+        so the turn that tells the Hackaday story held only two rare words."""
+        [(_, discussed)] = match_deep_dive_to_script([self.JEEP], self.JEEP_SCRIPT)
+        assert discussed is True
+        unnamed = self.JEEP_SCRIPT.replace("Hackaday's builder", "A builder")
+        [(_, discussed)] = match_deep_dive_to_script([self.JEEP], unnamed)
+        assert discussed is False
+
+    def test_an_outlet_name_matches_only_as_whole_words(self):
+        import podcast_generator as pg
+        gov = pg._outlet_pattern({"source": "BC Gov News"})
+        assert gov.search("per bc gov news on friday")
+        assert not gov.search("the provincial government said")
+        assert pg._outlet_pattern({"title": "[My Cariboo Now] Story"}).search(
+            "per my cariboo now")
+        assert not pg._outlet_pattern({"source": "My Cariboo Now"}).search(
+            "cariboo-chilcotin is now")
+        assert pg._outlet_pattern({"source": "CBC"}) is None
+
+
 class TestSameSubjectAndKicker:
     """2026-10-28 aired six iPhone Duo stories as six slots, three first and
     three last. Same-subject detection is a shared headline word pair."""

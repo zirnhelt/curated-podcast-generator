@@ -9749,8 +9749,10 @@ def match_articles_to_script(articles, script):
 # found 25 of 38 hand-labelled October sources, with 2 false positives. Title
 # plus summary words, at least this many distinct ones in one host turn, each
 # rare in the deep dive (at most _MATCH_RARE_MAX mentions), found 35 of 38 with
-# none. Naming the outlet was not added: it bought one source and cost one
-# false positive (two stories from the same outlet).
+# none. Naming the outlet was not added then: it bought one source and cost one
+# false positive (two stories from the same outlet). Since 2026-12-02 an outlet
+# named as a whole phrase counts as one of the words (`_outlet_pattern`): the hosts
+# now name their sources, so it buys 7 of 976 with none lost.
 _DEEP_MATCH_MIN_TOKENS = 3
 
 # The rarity rule misses the source a deep dive is *about*: its subject words
@@ -9779,6 +9781,22 @@ def _deep_dive_subject_match(title: str, turns: list, boilerplate: frozenset) ->
                for _, turn in turns)
 
 
+def _outlet_pattern(article: dict) -> "re.Pattern | None":
+    """The article's outlet name as a whole phrase ("hackaday's", "per My Cariboo Now").
+
+    Whole words at both ends: a prefix match let "BC Gov News" credit any turn that
+    said "government". None for a name under 4 letters.
+    """
+    name = article.get('source') or ''
+    if not name:
+        m = re.match(r'^\s*\[([^\]]+)\]', article.get('title', ''))
+        name = m.group(1) if m else ''
+    words = re.findall(r"[a-z0-9]+", name.lower())
+    if len(''.join(words)) < 4:
+        return None
+    return re.compile(r"\b" + r"\W+".join(map(re.escape, words)) + r"\b")
+
+
 def match_deep_dive_to_script(articles, script):
     """(article, discussed) pairs for the deep dive, judged on its own section.
 
@@ -9787,6 +9805,12 @@ def match_deep_dive_to_script(articles, script):
     floods and landslide warnings") read as undiscussed because no single turn held
     3 of its words. Only the headline test: replayed over 922 committed sources, the
     summary-word test on pairs credited "call / change / day" and "stop / past / like".
+
+    The outlet named in a turn counts as one of the rare words (`_outlet_pattern`):
+    the hosts name their sources, and on 2026-12-02 "Hackaday's builder wired an
+    Arduino Nano into ... an XJ Cherokee's" read as undiscussed because "Jeep" is the
+    section's subject and the script never says "ECU". Over 976 committed sources it
+    credits 7 more, all checked, and loses none.
     """
     if not script:
         return [(a, True) for a in articles]
@@ -9800,8 +9824,10 @@ def match_deep_dive_to_script(articles, script):
         tokens = _content_tokens(f"{title} {article.get('summary') or ''}")
         counts = {t: len(re.findall(r"\b" + re.escape(t), section)) for t in tokens}
         rare = [t for t in tokens if 0 < counts[t] <= _MATCH_RARE_MAX]
+        outlet = _outlet_pattern(article)
         discussed = any(
-            sum(1 for t in rare if re.search(r"\b" + re.escape(t), turn)) >= _DEEP_MATCH_MIN_TOKENS
+            sum(1 for t in rare if re.search(r"\b" + re.escape(t), turn))
+            + bool(outlet and outlet.search(turn)) >= _DEEP_MATCH_MIN_TOKENS
             for _, turn in turns) or _deep_dive_subject_match(title, pairs, boilerplate)
         results.append((article, discussed))
     return results
