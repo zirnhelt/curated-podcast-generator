@@ -722,5 +722,24 @@
     "date": "2026-12-01",
     "focus": "agriculture-ranching",
     "focus_name": "Agriculture & Ranching"
+  },
+  "2026-12-02": {
+    "timestamp": 1796199295.954357,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake Stampede Association p",
+      "[My Cariboo Now] City Council approves variance for new long",
+      "[100 Mile Free Press] Houseman Road Bridge closed for repair",
+      "[My Cariboo Now] Cariboo Pulp and Paper employees in Quesnel",
+      "[Quesnel Cariboo Observer] Road, weather conditions cancel a",
+      "[WIRED] Welcome to the Repair Caf\u00e9, Where Neighbors Fight Th",
+      "[How-To Geek] My biggest 3D printing mistake was neglecting ",
+      "[Hackaday] Reading Jeep ECUs With AI And Arduino"
+    ],
+    "themes": [
+      "rural development"
+    ],
+    "date": "2026-12-02",
+    "focus": "maker-repair",
+    "focus_name": "Maker & Repair"
   }
 }

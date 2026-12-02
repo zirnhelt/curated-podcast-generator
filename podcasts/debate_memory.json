@@ -1,33 +1,4 @@
 {
-  "2026-09-02": {
-    "timestamp": 1788337253.375195,
-    "date": "2026-09-02",
-    "theme": "Repair Culture & Practical Tech",
-    "focus": "digital-life-security",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Should households and small businesses prioritize self-sufficient technical skills or rely on well-connected networks and institutional channels to stay secure against malware and security threats?",
-    "riley_position": "Neither self-sufficiency nor institutional trust works alone; security requires both individual competence and community-level intelligence networks feeding information back and forth across multiple nodes.",
-    "riley_key_evidence": [
-      "Geekom's malware fix was caught quickly because engaged users in the company's support ecosystem flagged the compromised driver file before it spread",
-      "Threat actor schemes like Sable Squirrel buying 10,000 expired domains (costing $7M) are only discovered through researchers pooling intelligence across thousands of sightings at once",
-      "Passkey vulnerabilities still require clean devices first\u2014the maintenance burden never disappears, it just gets reframed"
-    ],
-    "casey_position": "Rural communities lack access to network-level threat intelligence that urban areas receive through institutional channels; the actual gap is not funding but a structural wiring problem of who serves as the local information node.",
-    "casey_key_evidence": [
-      "A small business in Wells running budget hardware doesn't have in-house IT to check signatures daily, making them dependent on whoever runs the local repair shop",
-      "Geekom's official support page was itself the compromised source\u2014the trusted channel became the vector",
-      "Passkeys were marketed as a fix-it-once solution that removes user vigilance, but no credential system actually achieves that"
-    ],
-    "resolution": "Riley and Casey agreed that individual skills and network-level intelligence are complementary layers rather than competing options, and identified a concrete local solution: a regional one-page monthly bulletin distributed through existing business associations to surface current threats and fixes without formal funding.",
-    "topics_covered": [
-      "Geekom malware incident and repair culture response",
-      "Expired domain exploitation by threat actors and trust signals",
-      "Passkey security vulnerabilities and credential system limitations",
-      "Infrastructure gaps between urban and rural security information access",
-      "Local computer repair shops as informal security intelligence nodes",
-      "Educational programs like SD27 trades training as long-term capacity building"
-    ]
-  },
   "2026-09-03": {
     "timestamp": 1788426923.119889,
     "date": "2026-09-03",
@@ -2549,6 +2520,34 @@
       "Climate adaptation costs for B.C. cranberry growers",
       "Cost-price squeeze and CAP funding flexibility in the EU",
       "Local direct-sales markets and the EU Deforestation Regulation's application to Cariboo operators"
+    ]
+  },
+  "2026-12-02": {
+    "timestamp": 1796199298.522406,
+    "date": "2026-12-02",
+    "theme": "Repair Culture & Practical Tech",
+    "focus": "maker-repair",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "When a maker's repair or diagnostic tool fails or causes harm, who should carry the risk and responsibility: the owner, the maker, the vendor, or the standards body and law?",
+    "riley_position": "The owner should do first-line maintenance and diagnosis, the maker and vendor should design for repairability and publish documentation, and a community of checkers at repair caf\u00e9s and shared benches provides the practical verification layer.",
+    "riley_key_evidence": [
+      "Repair caf\u00e9 foundation reported 1,000 caf\u00e9s in March 2016 and 750 before that, showing growth from 750 to a few thousand in under a decade",
+      "Volunteers at repair caf\u00e9s repair more than 18,000 items a month according to the foundation",
+      "A diagnostic scanner built on an Arduino Nano was wired into an XJ Cherokee's OBD-1 port and can be bench-tested against a known-good engine before running on a live vehicle"
+    ],
+    "casey_position": "The risk of failures falls disproportionately on the household with the least capacity to absorb it, and without vendor-published failure data, standards, or legal duties, the owner cannot reliably assess or control the risk of tools that command parts.",
+    "casey_key_evidence": [
+      "Repair caf\u00e9 counts conflict across sources (over 2,500, nearly 3,200, and 3,652 registered), and nobody has confirmed how many are still active",
+      "Right-to-repair law trackers disagree on whether eight or twenty-three states have such laws, with one tracker counting seven, and the EU-only battery swap on the Switch 2 leaves Japan and the Americas, which account for over 60 per cent of sales, without it",
+      "The SBEC fault-code definitions come from disassembled EPROMs with no published vendor definition or standards body vouching for them"
+    ],
+    "resolution": "They did not fully resolve the question. They agreed that a record is needed and that a bench test with engine off and on is a practical gate, and that the vendor owes published failure data. Casey still doubts the household can be the first reader, and Riley concedes the neighbour and vendor come before any standards body, so the question of who reads first when the cause is undocumented was left open.",
+    "topics_covered": [
+      "Owner maintenance of 3D printer build plates and cheap failures",
+      "Diagnostic tools built from disassembled engine code and the risks of commanding vehicle parts",
+      "Repair caf\u00e9 growth, registration counts, and volunteer activity",
+      "Right-to-repair legislation, state counts, and EU battery rules affecting devices like the Switch 2",
+      "Design for repairability and the role of vendor-published failure data"
     ]
   }
 }

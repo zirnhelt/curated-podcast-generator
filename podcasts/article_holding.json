@@ -84,7 +84,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119": {
     "article": {
@@ -203,7 +204,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/": {
     "article": {
@@ -285,7 +287,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362": {
     "article": {
@@ -367,50 +370,6 @@
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
     "status": "aired_early"
-  },
-  "https://www.theatlantic.com/international/2026/11/venezuela-maduro-oil-earthquake-intervention/689113/?utm_source=feed": {
-    "article": {
-      "id": "https://www.theatlantic.com/international/2026/11/venezuela-maduro-oil-earthquake-intervention/689113/?utm_source=feed",
-      "url": "https://www.theatlantic.com/international/2026/11/venezuela-maduro-oil-earthquake-intervention/689113/?utm_source=feed",
-      "title": "[The Atlantic] The Hollowing of the Venezuelan State",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theatlantic.com%2Finternational%2F2026%2F11%2Fvenezuela-maduro-oil-earthquake-intervention%2F689113%2F%3Futm_source%3Dfeed\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPhotographs of a collapsing economy, a decaying oil industry, and citizens left to fend for themselves",
-      "summary": "Photographs of a collapsing economy, a decaying oil industry, and citizens left to fend for themselves",
-      "_excerpt": "Photographs of a collapsing economy, a decaying oil industry, and citizens left to fend for themselves",
-      "date_published": "2026-11-17T14:00:00+00:00",
-      "authors": [
-        {
-          "name": "The Atlantic",
-          "url": "https://www.theatlantic.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 84,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 60,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_boosted_score": 65
-    },
-    "held_date": "2026-11-23",
-    "target_date": "2026-12-01",
-    "target_weekday": 1,
-    "target_focus_slug": "tourism-outdoor-economy",
-    "target_focus_name": "Tourism & the Outdoor Economy",
-    "status": "released",
-    "release_date": "2026-12-01"
   },
   "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/": {
     "article": {
@@ -574,7 +533,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/": {
     "article": {
@@ -697,7 +657,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/": {
     "article": {
@@ -863,7 +824,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/": {
     "article": {
@@ -1042,46 +1004,6 @@
     "target_focus_name": "Wildfire & Climate Resilience",
     "status": "held"
   },
-  "https://www.realagriculture.com/2026/11/is-the-regenerative-agriculture-movement-getting-in-its-own-way-ruminating-with-realag-ep-46/": {
-    "article": {
-      "id": "https://www.realagriculture.com/2026/11/is-the-regenerative-agriculture-movement-getting-in-its-own-way-ruminating-with-realag-ep-46/",
-      "url": "https://www.realagriculture.com/2026/11/is-the-regenerative-agriculture-movement-getting-in-its-own-way-ruminating-with-realag-ep-46/",
-      "title": "[RealAgriculture] Is the regenerative agriculture movement getting in its own way? | Ruminating with RealAg, Ep 46",
-      "content_html": "<img src=\"https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2023/06/IMG_1556.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F11%2Fis-the-regenerative-agriculture-movement-getting-in-its-own-way-ruminating-with-realag-ep-46%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nRegenerative agriculture may be rooted in the idea of improving natural resources through farming practices, but somewhere along the way, the term itself has become a point of division within the agricultural industry. On this episode of Ruminating with RealAg, host Amber Bell is joined by Manitoba rancher Arron Nerbas and Amy Hughes of Empower... Read More",
-      "summary": "Regenerative agriculture may be rooted in the idea of improving natural resources through farming practices, but somewhere along the way, the term itself has become a point of division within the agricultural industry. On this episode of Ruminating with RealAg, host Amber Bell is joined by Manitoba",
-      "_excerpt": "Regenerative agriculture may be rooted in the idea of improving natural resources through farming practices, but somewhere along the way, the term itself has become a point of division within the agricultural industry. On this episode of Ruminating with RealAg, host Amber Bell is joined by Manitoba rancher Arron Nerbas and Amy Hughes of Empower... Read More",
-      "date_published": "2026-11-24T18:25:27+00:00",
-      "authors": [
-        {
-          "name": "RealAgriculture",
-          "url": "https://www.realagriculture.com"
-        }
-      ],
-      "ai_score": 59,
-      "_quality": 55,
-      "_relevance": 80,
-      "_local": 0,
-      "_theme_score": 75,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 65,
-      "_keyword_matches": 0,
-      "_category": "homestead",
-      "_source_category": "homestead",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2023/06/IMG_1556.jpg",
-      "_boosted_score": 59
-    },
-    "held_date": "2026-11-28",
-    "target_date": "2026-12-01",
-    "target_weekday": 1,
-    "target_focus_slug": "tourism-outdoor-economy",
-    "target_focus_name": "Tourism & the Outdoor Economy",
-    "status": "released",
-    "release_date": "2026-12-01"
-  },
   "https://www.simon42.com/homekit-secure-video-home-assistant/": {
     "article": {
       "id": "https://www.simon42.com/homekit-secure-video-home-assistant/",
@@ -1119,7 +1041,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://wltribune.com/2026/11/26/a-milestone-with-four-paws-wounded-warriors-pairs-500th-service-dog/": {
     "article": {
@@ -1370,7 +1293,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://www.sciencedaily.com/releases/2026/11/261128014306.htm": {
     "article": {
@@ -1486,7 +1410,8 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-02"
   },
   "https://www.sootoday.com/national-news/theres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231": {
     "article": {
@@ -1526,46 +1451,6 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://globalnews.ca/news/12170622/climate-change-effects-cranberry-growing/": {
-    "article": {
-      "id": "https://globalnews.ca/news/12170622/climate-change-effects-cranberry-growing/",
-      "url": "https://globalnews.ca/news/12170622/climate-change-effects-cranberry-growing/",
-      "title": "[Global News] B.C. cranberry farmers say climate change threatening crops",
-      "content_html": "<img src=\"https://globalnews.ca/wp-content/uploads/2026/11/cranberry-crop.jpg?quality=65&amp;strip=all\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fglobalnews.ca%2Fnews%2F12170622%2Fclimate-change-effects-cranberry-growing%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nClimate change means cranberry farmers in B.C. are left trying to adjust their growing and harvesting seasons due to changing weather.",
-      "summary": "Climate change means cranberry farmers in B.C. are left trying to adjust their growing and harvesting seasons due to changing weather.",
-      "_excerpt": "Climate change means cranberry farmers in B.C. are left trying to adjust their growing and harvesting seasons due to changing weather.",
-      "date_published": "2026-11-29T19:47:04+00:00",
-      "authors": [
-        {
-          "name": "Global News",
-          "url": "https://globalnews.ca"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 55,
-      "_relevance": 75,
-      "_local": 45,
-      "_theme_score": 59,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 39,
-      "_keyword_matches": 0,
-      "_category": "homestead",
-      "_source_category": "homestead",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://globalnews.ca/wp-content/uploads/2026/11/cranberry-crop.jpg?quality=65&strip=all",
-      "_boosted_score": 65
-    },
-    "held_date": "2026-11-30",
-    "target_date": "2026-12-08",
-    "target_weekday": 1,
-    "target_focus_slug": "agriculture-ranching",
-    "target_focus_name": "Agriculture & Ranching",
     "status": "held"
   },
   "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/": {
@@ -1776,49 +1661,6 @@
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   },
-  "https://www.sciencealert.com/major-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus": {
-    "article": {
-      "id": "https://www.sciencealert.com/major-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus",
-      "url": "https://www.sciencealert.com/major-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus",
-      "title": "[ScienceAlert] Major Fossil Discovery in China Reveals New Secrets About Mysterious Hominin Ancestors",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencealert.com%2Fmajor-fossil-discovery-in-china-reveals-two-new-secrets-about-the-home-of-homo-erectus\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Homo erectus replica\" class=\"attachment-large size-large wp-post-image\" height=\"675\" src=\"https://www.sciencealert.com/images/2026/10/HomoErectus-1200x675.jpg\" style=\"float:left;margin:0 15px 15px 0;\" width=\"1200\"/>We didn't think it could live there.</p><p><a href=\"https://www.sciencealert.com/newsletter?utm_source=rss_feed&amp;utm_medium=feed&amp;utm_campaign=rss_feed_promo\" rel=\"noopener noreferrer\" target=\"_blank\">ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.</a></p>",
-      "summary": "We didn't think it could live there. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
-      "_excerpt": "We didn't think it could live there. ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
-      "date_published": "2026-11-18T16:00:00+00:00",
-      "authors": [
-        {
-          "name": "ScienceAlert",
-          "url": "https://www.sciencealert.com"
-        }
-      ],
-      "ai_score": 47,
-      "_quality": 70,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 22,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 36,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-11-29T06:08:06.791603+00:00"
-      },
-      "_boosted_score": 47
-    },
-    "held_date": "2026-12-01",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
   "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/": {
     "article": {
       "id": "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/",
@@ -1855,6 +1697,208 @@
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
+    "status": "released",
+    "release_date": "2026-12-02"
+  },
+  "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/": {
+    "article": {
+      "id": "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/",
+      "url": "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/",
+      "title": "[My Cariboo Now] City Council approves variance for new long-term care facility in West Quesnel",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317753%2Fnews%2Fhealth-care%2Fcity-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"522\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/assisted-living-facility-in-quesnel.jpg?fit=696%2C522&amp;quality=89&amp;ssl=1\" width=\"696\"/>A new long-term care and assisted living facility on Roddis Drive in West Quesnel continues to move forward.</p>\n<p>The post <a href=\"https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/\">City Council approves variance for new long-term care facility in West Quesnel</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
+      "summary": "A new long-term care and assisted living facility on Roddis Drive in West Quesnel continues to move forward. The post City Council approves variance for new long-term care facility in West Quesnel appeared first on My Cariboo Now .",
+      "_excerpt": "A new long-term care and assisted living facility on Roddis Drive in West Quesnel continues to move forward. The post City Council approves variance for new long-term care facility in West Quesnel appeared first on My Cariboo Now .",
+      "date_published": "2026-12-02T03:36:23+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 84,
+      "_quality": 65,
+      "_relevance": 85,
+      "_local": 100,
+      "_theme_score": 97,
+      "_theme_score_raw": 2,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 89,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 84,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-02",
+    "target_date": "2026-12-13",
+    "target_weekday": 6,
+    "target_focus_slug": "health-wellness-aging",
+    "target_focus_name": "Health, Wellness & Aging",
+    "status": "aired_early"
+  },
+  "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world": {
+    "article": {
+      "id": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
+      "title": "[The Verge] Anthropic says its AI hasn\u2019t broken current encryption standards",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fai-artificial-intelligence%2F1047388%2Fa-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nEarly Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
+      "summary": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research,",
+      "_excerpt": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
+      "date_published": "2026-11-30T23:06:28+00:00",
+      "authors": [
+        {
+          "name": "The Verge",
+          "url": "https://www.theverge.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 83,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 77,
+      "_theme_score_raw": 14,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 72,
+      "_keyword_matches": 0,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": true,
+      "_niche": false,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News",
+      "_boosted_score": 65
+    },
+    "held_date": "2026-12-02",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/": {
+    "article": {
+      "id": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+      "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
+      "title": "[MIT Technology Review] Here\u2019s what you need to know about AI\u2019s potential threat to encryption",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.technologyreview.com%2F2026%2F11%2F30%2F1150115%2Fexplain-ai-potential-threat-encryption%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nMIT Technology Review\u00a0Explains:\u00a0Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next.\u00a0You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
+      "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers",
+      "_excerpt": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
+      "date_published": "2026-11-30T16:40:30+00:00",
+      "authors": [
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com"
+        }
+      ],
+      "ai_score": 61,
+      "_quality": 80,
+      "_relevance": 75,
+      "_local": 0,
+      "_theme_score": 77,
+      "_theme_score_raw": 14,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 71,
+      "_keyword_matches": 0,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 61
+    },
+    "held_date": "2026-12-02",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/": {
+    "article": {
+      "id": "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/",
+      "url": "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/",
+      "title": "[RealAgriculture] From fencing to forage, new program offers up to $25,000 for Prairie livestock producers",
+      "content_html": "<img src=\"https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2016/01/DSC0020.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Ffrom-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPrairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock production and healthy soil and water systems. They are also among the country's most threatened ecosystems,... Read More",
+      "summary": "Prairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock",
+      "_excerpt": "Prairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock production and healthy soil and water systems. They are also among the country's most threatened ecosystems,... Read More",
+      "date_published": "2026-12-01T17:48:37+00:00",
+      "authors": [
+        {
+          "name": "RealAgriculture",
+          "url": "https://www.realagriculture.com"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 62,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 65,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 54,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2016/01/DSC0020.jpg",
+      "_boosted_score": 60
+    },
+    "held_date": "2026-12-02",
+    "target_date": "2026-12-08",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://www.aptnnews.ca/infocus/indigenous-peoples-leading-a-global-fire-stewardship-resurgence/": {
+    "article": {
+      "id": "https://www.aptnnews.ca/infocus/indigenous-peoples-leading-a-global-fire-stewardship-resurgence/",
+      "url": "https://www.aptnnews.ca/infocus/indigenous-peoples-leading-a-global-fire-stewardship-resurgence/",
+      "title": "[APTN News] InFocus: How Indigenous Peoples are leading a global fire stewardship resurgence",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aptnnews.ca%2Finfocus%2Findigenous-peoples-leading-a-global-fire-stewardship-resurgence%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>When APTN Investigates journalist Tom Fennario applied for the R. James Travers Foreign Corresponding Fellowship,...</p>\n<p>The post <a href=\"https://www.aptnnews.ca/infocus/indigenous-peoples-leading-a-global-fire-stewardship-resurgence/\">InFocus: How Indigenous Peoples are leading a global fire stewardship resurgence\u00a0</a> appeared first on <a href=\"https://www.aptnnews.ca\">APTN News</a>.</p>",
+      "summary": "When APTN Investigates journalist Tom Fennario applied for the R. James Travers Foreign Corresponding Fellowship,... The post InFocus: How Indigenous Peoples are leading a global fire stewardship resurgence appeared first on APTN News .",
+      "_excerpt": "When APTN Investigates journalist Tom Fennario applied for the R. James Travers Foreign Corresponding Fellowship,... The post InFocus: How Indigenous Peoples are leading a global fire stewardship resurgence appeared first on APTN News .",
+      "date_published": "2026-11-30T22:14:13+00:00",
+      "authors": [
+        {
+          "name": "APTN News",
+          "url": "https://www.aptnnews.ca"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 75,
+      "_relevance": 75,
+      "_local": 0,
+      "_theme_score": 53,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 53,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-01T06:11:47.927252+00:00"
+      },
+      "_boosted_score": 60
+    },
+    "held_date": "2026-12-02",
+    "target_date": "2026-12-03",
+    "target_weekday": 3,
+    "target_focus_slug": "guardians-stewardship",
+    "target_focus_name": "Guardians & Land Stewardship",
     "status": "held"
   }
 }
