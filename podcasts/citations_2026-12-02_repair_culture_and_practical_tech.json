@@ -1,0 +1,881 @@
+{
+  "episode": {
+    "date": "2026-12-02",
+    "formatted_date": "Wednesday, December 02, 2026",
+    "theme": "Repair Culture & Practical Tech",
+    "title": "Cariboo Signals - Repair Culture & Practical Tech",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Repair Culture & Practical Tech.</p><p><b>THIS WEEK WE'RE FOLLOWING:</b> Who should carry the risk when something goes wrong?</p><p><b>NEWS ROUNDUP:</b> We break down Williams Lake Stampede Association proposes $250,000 annual fee for service and City Council approves variance for new long-term care facility in West Quesnel, plus 13 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> When a maker's repair or diagnostic tool fails or causes harm, who should carry the risk and responsibility: the owner, the maker, the vendor, or the standards body and law? Topics include: Owner maintenance of 3D printer build plates and cheap failures, Diagnostic tools built from disassembled engine code and the risks of commanding vehicle parts, Repair café growth, registration counts, and volunteer activity, Right-to-repair legislation, state counts, and EU battery rules affecting devices like the Switch 2, Design for repairability and the role of vendor-published failure data.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> <a href=\"https://wlwomenscentre.org\">Williams Lake Women's Centre</a></p><p><b>Sources discussed:</b></p><ul><li>Rebecca Dyok (Williams Lake Tribune): <a href=\"https://wltribune.com/2026/12/01/williams-lake-stampede-association-proposes-250000-annual-fee-for-service/\">[Williams Lake Tribune] Williams Lake Stampede Association p...</a></li><li>George Henderson (My Cariboo Now): <a href=\"https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/\">[My Cariboo Now] City Council approves variance for new long...</a></li><li>Patrick Davies (100 Mile Free Press): <a href=\"https://100milefreepress.net/2026/12/01/houseman-road-bridge-closed-for-repairs-for-next-10-days/\">[100 Mile Free Press] Houseman Road Bridge closed for repair...</a></li><li>George Henderson (My Cariboo Now): <a href=\"https://www.mycariboonow.com/317744/news/forestry/cariboo-pulp-and-paper-employees-in-quesnel-have-new-collective-bargaining-agreement/\">[My Cariboo Now] Cariboo Pulp and Paper employees in Quesnel...</a></li><li>Laisa Conde (Quesnel Cariboo Observer): <a href=\"https://quesnelobserver.com/2026/12/01/road-weather-conditions-cancel-all-school-district-buses-in-quesnel/\">[Quesnel Cariboo Observer] Road, weather conditions cancel a...</a></li><li>ArchDaily: <a href=\"https://www.archdaily.com/1189001/designing-for-maintenance-the-long-life-of-buildings-after-completion\">[ArchDaily] Designing for Maintenance: The Long Life of Buil...</a></li><li>Paloma Duran (3D Printing Industry): <a href=\"https://3dprintingindustry.com/news/fraunhofer-ilt-repairs-landing-gear-without-replacing-it-257526/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=fraunhofer-ilt-repairs-landing-gear-without-replacing-it\">[3D Printing Industry] Fraunhofer ILT Repairs Landing Gear W...</a></li><li>Aura Moreno (3D Printing Industry): <a href=\"https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections\">[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to ...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/11/30/prius-air-conditioner-compressor-drives-cable-winch/\">[Hackaday] Prius Air Conditioner Compressor Drives Cable Win...</a></li><li>9M2PJU: <a href=\"https://hamradio.my/cardputer-hamos-m5stack-cardputer-adv-amateur-radio-toolkit/\">[9M2PJU] Cardputer HamOS: 47 Amateur Radio Apps in One Pocke...</a></li><li>jontracey4: <a href=\"https://www.jonathantracey.com/post/how-to-charge-an-anker-solix-with-surplus-solaredge-power\">[jontracey4] How to charge an Anker SOLIX with surplus Solar...</a></li><li>iFixit: <a href=\"https://www.youtube.com/watch?v=s8zYIlBc3nw\">[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Ever...</a></li><li>Dreaming3D Inc - News: <a href=\"https://dreaming3d.net/blogs/news/north-carolina-has-the-3d-printing-appendix-in-its-code-book-that-book-isn-t-in-force-yet\">[Dreaming3D Inc - News] North Carolina has the 3D-printing a...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/11/26/another-split-flap-display-you-can-print-yourself/\">[Hackaday] Another Split Flap Display You Can Print Yourself</a></li><li>TechCrunch: <a href=\"https://techcrunch.com/2026/11/20/a-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online/\">[TechCrunch] A transcription firm used by police, prosecutor...</a></li><li>How-To Geek: <a href=\"https://www.howtogeek.com/my-biggest-3d-printing-mistake-was-neglecting-my-build-plate-heres-what-i-learned/\">[How-To Geek] My biggest 3D printing mistake was neglecting ...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Hackster News: <a href=\"https://www.hackster.io/news/this-guy-vibe-coded-his-own-autonomous-lawnmower-17a4c681d86f\">[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnm...</a></li><li>Maddie Fisher (Engadget): <a href=\"https://www.engadget.com/2319538/monitor-flickering-when-turned-on-how-to-fix/\">[Engadget] Why your monitor flickers when you turn it on and...</a></li><li>EEVblog: <a href=\"https://www.eevblog.com/2026/11/30/eevblog-1786-owon-ads3500a-500mhz-oscilloscope-teardown/\">EEVblog 1786 – OWON ADS3500A 500MHz Oscilloscope TEARDOWN</a></li><li>Johnny Kauffman (WIRED): <a href=\"https://www.wired.com/story/welcome-to-the-repair-cafe-where-neighbors-fight-throw-away-culture/\">[WIRED] Welcome to the Repair Café, Where Neighbors Fight Th...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/11/30/reading-jeep-ecus-with-ai-and-arduino/\">[Hackaday] Reading Jeep ECUs With AI And Arduino</a></li><li>Make Magazine: <a href=\"https://makezine.com/article/digital-fabrication/3d-printing-workshop/einstar-ez-go-ai-powered-mobile-3d-scanner/\">[Make Magazine] EINSTAR EZ GO: AI-Powered Mobile 3D Scanner</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-5<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-02T01:14:53.649366-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-5",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3564,
+      "voice_ratio_casey_riley": 0.68,
+      "casey_share_deep_dive_pct": 42,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 0,
+        "thats_closer": 8,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 0,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 17,
+        "turns": 96,
+        "avg_turn_words": 35.8,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "risk-and-who-carries-it",
+      "question": "Who should carry the risk when something goes wrong?"
+    },
+    "focus": {
+      "name": "Maker & Repair",
+      "centred": true,
+      "moved_from": "Digital Life & Security"
+    },
+    "audio_file_size": 21021740,
+    "audio_duration": "21:53"
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[Quesnel Cariboo Observer] Road, weather conditions cancel all school district buses in Quesnel",
+          "url": "https://quesnelobserver.com/2026/12/01/road-weather-conditions-cancel-all-school-district-buses-in-quesnel/",
+          "source": "Quesnel Cariboo Observer",
+          "author": "Laisa Conde",
+          "ai_score": 76,
+          "date_published": "2026-12-02T06:03:13.806057+00:00",
+          "summary": "SD 28 confirmed that all schools remain open",
+          "discussed": true,
+          "mention_offset_frac": 0.0057
+        },
+        {
+          "title": "[ArchDaily] Designing for Maintenance: The Long Life of Buildings After Completion",
+          "url": "https://www.archdaily.com/1189001/designing-for-maintenance-the-long-life-of-buildings-after-completion",
+          "source": "ArchDaily",
+          "author": "",
+          "ai_score": 46,
+          "date_published": "2026-11-30T04:00:00+00:00",
+          "summary": "Architectural photography often presents buildings shortly after completion, with clean surfaces and carefully composed views. These images rarely show the effects of weathering, repairs, and alterati...",
+          "discussed": true,
+          "mention_offset_frac": 0.0084
+        },
+        {
+          "title": "[3D Printing Industry] Fraunhofer ILT Repairs Landing Gear Without Replacing It",
+          "url": "https://3dprintingindustry.com/news/fraunhofer-ilt-repairs-landing-gear-without-replacing-it-257526/?utm_source=rss&utm_medium=rss&utm_campaign=fraunhofer-ilt-repairs-landing-gear-without-replacing-it",
+          "source": "3D Printing Industry",
+          "author": "Paloma Duran",
+          "ai_score": 48,
+          "date_published": "2026-11-30T16:48:28+00:00",
+          "summary": "The Fraunhofer Institute for Laser Technology ILT has developed a process that deposits metal on damaged landing gear components and mechanically finishes it in the same pass. Called SCaRB, for Simult...",
+          "discussed": true,
+          "mention_offset_frac": 0.0129
+        },
+        {
+          "title": "[Williams Lake Tribune] Williams Lake Stampede Association proposes $250,000 annual fee for service",
+          "url": "https://wltribune.com/2026/12/01/williams-lake-stampede-association-proposes-250000-annual-fee-for-service/",
+          "source": "Williams Lake Tribune",
+          "author": "Rebecca Dyok",
+          "ai_score": 81,
+          "date_published": "2026-12-02T06:03:13.805589+00:00",
+          "summary": "Williams Lake Stampede Association President Court Smith speaks at a Nov. 25 Central Cariboo Joint Committee meeting. The Williams Lake Stampede Association (WLSA) is seeking a 900 per cent increase i...",
+          "discussed": true,
+          "mention_offset_frac": 0.015
+        },
+        {
+          "title": "[My Cariboo Now] City Council approves variance for new long-term care facility in West Quesnel",
+          "url": "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/",
+          "source": "My Cariboo Now",
+          "author": "George Henderson",
+          "ai_score": 84,
+          "date_published": "2026-12-02T03:36:23+00:00",
+          "summary": "A new long-term care and assisted living facility on Roddis Drive in West Quesnel continues to move forward. The post City Council approves variance for new long-term care facility in West Quesnel app...",
+          "discussed": true,
+          "mention_offset_frac": 0.1052
+        },
+        {
+          "title": "[Engadget] Why your monitor flickers when you turn it on and can it be fixed?",
+          "url": "https://www.engadget.com/2319538/monitor-flickering-when-turned-on-how-to-fix/",
+          "source": "Engadget",
+          "author": "Maddie Fisher",
+          "ai_score": 50,
+          "date_published": "2026-11-22T21:45:00+00:00",
+          "summary": "A flickering computer monitor can be a symptom of several different issues. Let's explore some common ones.",
+          "discussed": false
+        },
+        {
+          "title": "[My Cariboo Now] Cariboo Pulp and Paper employees in Quesnel have new collective bargaining agreement",
+          "url": "https://www.mycariboonow.com/317744/news/forestry/cariboo-pulp-and-paper-employees-in-quesnel-have-new-collective-bargaining-agreement/",
+          "source": "My Cariboo Now",
+          "author": "George Henderson",
+          "ai_score": 83,
+          "date_published": "2026-12-02T03:30:05+00:00",
+          "summary": "A mediated contract settlement has been ratified at Cariboo Pulp and Paper in Quesnel. The post Cariboo Pulp and Paper employees in Quesnel have new collective bargaining agreement appeared first on M...",
+          "discussed": true,
+          "mention_offset_frac": 0.1983
+        },
+        {
+          "title": "[100 Mile Free Press] Houseman Road Bridge closed for repairs for next 10 days",
+          "url": "https://100milefreepress.net/2026/12/01/houseman-road-bridge-closed-for-repairs-for-next-10-days/",
+          "source": "100 Mile Free Press",
+          "author": "Patrick Davies",
+          "ai_score": 58,
+          "date_published": "2026-12-02T06:03:13.806429+00:00",
+          "summary": "The closure will last from 8 a.m. to 4:30 p.m. every day from Dec. 1 to Dec. 10",
+          "discussed": true,
+          "mention_offset_frac": 0.2973
+        },
+        {
+          "title": "[Hackaday] Prius Air Conditioner Compressor Drives Cable Winch",
+          "url": "https://hackaday.com/2026/11/30/prius-air-conditioner-compressor-drives-cable-winch/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-11-30T21:00:09+00:00",
+          "summary": "In addition to its fuel efficiency and legendary reliability, the Toyota Prius has a number of things going for it that make it an extremely useful car to own. It …read more",
+          "discussed": true,
+          "mention_offset_frac": 0.4938
+        },
+        {
+          "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
+          "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
+          "source": "3D Printing Industry",
+          "author": "Aura Moreno",
+          "ai_score": 66,
+          "date_published": "2026-11-26T11:43:21+00:00",
+          "summary": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can...",
+          "discussed": true,
+          "mention_offset_frac": 0.5569
+        },
+        {
+          "title": "[Dreaming3D Inc - News] North Carolina has the 3D-printing appendix in its code book. That book isn’t in force yet.",
+          "url": "https://dreaming3d.net/blogs/news/north-carolina-has-the-3d-printing-appendix-in-its-code-book-that-book-isn-t-in-force-yet",
+          "source": "Dreaming3D Inc - News",
+          "author": "",
+          "ai_score": 51,
+          "date_published": "2026-12-01T16:21:18+00:00",
+          "summary": "&&& Update · November 30, 2026 · U.S. building codes North Carolina has the 3D-printing appendix in its code book. That book isn’t in force yet. When we wrote this guide, “most others are still develo...",
+          "discussed": true,
+          "mention_offset_frac": 0.5788
+        },
+        {
+          "title": "[Hackaday] Another Split Flap Display You Can Print Yourself",
+          "url": "https://hackaday.com/2026/11/26/another-split-flap-display-you-can-print-yourself/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-11-26T21:00:35+00:00",
+          "summary": "Split flap displays were once widely popular in everything from airport terminal displays to alarm clocks. Now they’re a little bit out of vogue in the mainstream, but that doesn’t …read more",
+          "discussed": true,
+          "mention_offset_frac": 0.5935
+        },
+        {
+          "title": "[9M2PJU] Cardputer HamOS: 47 Amateur Radio Apps in One Pocket Firmware for the M5Stack Cardputer ADV",
+          "url": "https://hamradio.my/cardputer-hamos-m5stack-cardputer-adv-amateur-radio-toolkit/",
+          "source": "9M2PJU",
+          "author": "",
+          "ai_score": 62,
+          "date_published": "2026-11-27T02:56:21+00:00",
+          "summary": "Cardputer HamOS (v1.0.0 by TA3BLD, MIT licence) turns the M5Stack Cardputer ADV and optional Cap LoRa-1262 + GNSS module into a 47-app amateur radio field toolkit. Featuring standalone FT8/FT4/WSPR, 1...",
+          "discussed": true,
+          "mention_offset_frac": 0.6991
+        },
+        {
+          "title": "[jontracey4] How to charge an Anker SOLIX with surplus SolarEdge power",
+          "url": "https://www.jonathantracey.com/post/how-to-charge-an-anker-solix-with-surplus-solaredge-power",
+          "source": "jontracey4",
+          "author": "jontracey4",
+          "ai_score": 59,
+          "date_published": "2026-11-20T11:31:57+00:00",
+          "summary": "Use Home Assistant to connect SolarEdge grid-export readings to an Anker SOLIX charging target. Includes the schedule automation, one-minute charging automation, and both YAML examples.",
+          "discussed": true,
+          "mention_offset_frac": 0.7769
+        },
+        {
+          "title": "[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Everywhere",
+          "url": "https://www.youtube.com/watch?v=s8zYIlBc3nw",
+          "source": "iFixit",
+          "author": "",
+          "ai_score": 46,
+          "date_published": "2026-11-30T15:12:50+00:00",
+          "summary": "",
+          "discussed": true,
+          "mention_offset_frac": 0.8288
+        },
+        {
+          "title": "[TechCrunch] A transcription firm used by police, prosecutors, and tech giants exposed customer data online",
+          "url": "https://techcrunch.com/2026/11/20/a-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online/",
+          "source": "TechCrunch",
+          "author": "",
+          "ai_score": 40,
+          "date_published": "2026-11-20T15:46:07+00:00",
+          "summary": "Exclusive: A simple security lapse exposed transcriptions of police interviews and bodycam footage on a cloud server without a password.",
+          "discussed": true,
+          "mention_offset_frac": 0.9084
+        },
+        {
+          "title": "[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnmower",
+          "url": "https://www.hackster.io/news/this-guy-vibe-coded-his-own-autonomous-lawnmower-17a4c681d86f",
+          "source": "Hackster News",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-11-25T19:56:47+00:00",
+          "summary": "Jakkuh converted a mass-produced RC lawnmower into an autonomous beast.",
+          "discussed": false
+        },
+        {
+          "title": "EEVblog 1786 – OWON ADS3500A 500MHz Oscilloscope TEARDOWN",
+          "url": "https://www.eevblog.com/2026/11/30/eevblog-1786-owon-ads3500a-500mhz-oscilloscope-teardown/",
+          "source": "EEVblog",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-11-30T06:02:09+00:00",
+          "summary": "Teardown of the OWON ADS3500A 12 bit 500MHz android based oscilloscope. https://en.owon.com.cn/productsdetail/ads3000a-series-12-bits-multifunction-digital-oscilloscope.html 00:00 – OWON ADS3500A 12 b...",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Repair Culture & Practical Tech",
+      "articles": [
+        {
+          "title": "[WIRED] Welcome to the Repair Café, Where Neighbors Fight Throwaway Culture",
+          "url": "https://www.wired.com/story/welcome-to-the-repair-cafe-where-neighbors-fight-throw-away-culture/",
+          "source": "WIRED",
+          "author": "Johnny Kauffman",
+          "ai_score": 50,
+          "date_published": "2026-11-27T11:30:00+00:00",
+          "summary": "In church basements and warehouses, Americans are building cozy yet radical spaces to encourage each other to fix broken items instead of throwing them away.",
+          "discussed": false
+        },
+        {
+          "title": "[How-To Geek] My biggest 3D printing mistake was neglecting my build plate, here's what I learned",
+          "url": "https://www.howtogeek.com/my-biggest-3d-printing-mistake-was-neglecting-my-build-plate-heres-what-i-learned/",
+          "source": "How-To Geek",
+          "author": "",
+          "ai_score": 41,
+          "date_published": "2026-11-29T01:00:15+00:00",
+          "summary": "A warped print and spaghetti prints traced back to one neglected surface so careful cleaning and the right scraper saved me.",
+          "discussed": true
+        },
+        {
+          "title": "[Hackaday] Reading Jeep ECUs With AI And Arduino",
+          "url": "https://hackaday.com/2026/11/30/reading-jeep-ecus-with-ai-and-arduino/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-01T06:00:43+00:00",
+          "summary": "Let’s say you’ve got one of the best Jeeps ever made, the XJ Cherokee. You might, now and then, want to read the ECU and get an idea of what’s …read more",
+          "discussed": false
+        },
+        {
+          "title": "[Make Magazine] EINSTAR EZ GO: AI-Powered Mobile 3D Scanner",
+          "url": "https://makezine.com/article/digital-fabrication/3d-printing-workshop/einstar-ez-go-ai-powered-mobile-3d-scanner/",
+          "source": "Make Magazine",
+          "author": "",
+          "ai_score": 47,
+          "date_published": "2026-11-25T17:17:08+00:00",
+          "summary": "EINSTAR EZ GO is a new AI-powered mobile 3D scanner for 3D printing enthusiasts. The post EINSTAR EZ GO: AI-Powered Mobile 3D Scanner appeared first on Make: DIY Projects and Ideas for Makers .",
+          "discussed": false
+        }
+      ],
+      "discussion": {
+        "central_question": "When a maker's repair or diagnostic tool fails or causes harm, who should carry the risk and responsibility: the owner, the maker, the vendor, or the standards body and law?",
+        "riley_position": "The owner should do first-line maintenance and diagnosis, the maker and vendor should design for repairability and publish documentation, and a community of checkers at repair cafés and shared benches provides the practical verification layer.",
+        "riley_key_evidence": [
+          "Repair café foundation reported 1,000 cafés in March 2016 and 750 before that, showing growth from 750 to a few thousand in under a decade",
+          "Volunteers at repair cafés repair more than 18,000 items a month according to the foundation",
+          "A diagnostic scanner built on an Arduino Nano was wired into an XJ Cherokee's OBD-1 port and can be bench-tested against a known-good engine before running on a live vehicle"
+        ],
+        "casey_position": "The risk of failures falls disproportionately on the household with the least capacity to absorb it, and without vendor-published failure data, standards, or legal duties, the owner cannot reliably assess or control the risk of tools that command parts.",
+        "casey_key_evidence": [
+          "Repair café counts conflict across sources (over 2,500, nearly 3,200, and 3,652 registered), and nobody has confirmed how many are still active",
+          "Right-to-repair law trackers disagree on whether eight or twenty-three states have such laws, with one tracker counting seven, and the EU-only battery swap on the Switch 2 leaves Japan and the Americas, which account for over 60 per cent of sales, without it",
+          "The SBEC fault-code definitions come from disassembled EPROMs with no published vendor definition or standards body vouching for them"
+        ],
+        "resolution": "They did not fully resolve the question. They agreed that a record is needed and that a bench test with engine off and on is a practical gate, and that the vendor owes published failure data. Casey still doubts the household can be the first reader, and Riley concedes the neighbour and vendor come before any standards body, so the question of who reads first when the cause is undocumented was left open.",
+        "topics_covered": [
+          "Owner maintenance of 3D printer build plates and cheap failures",
+          "Diagnostic tools built from disassembled engine code and the risks of commanding vehicle parts",
+          "Repair café growth, registration counts, and volunteer activity",
+          "Right-to-repair legislation, state counts, and EU battery rules affecting devices like the Switch 2",
+          "Design for repairability and the role of vendor-published failure data"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": -1,
+          "conditions": "overcast",
+          "high": 3,
+          "low": -4
+        },
+        {
+          "name": "100 Mile House",
+          "temp": -3,
+          "conditions": "clear skies",
+          "high": 2,
+          "low": -4
+        },
+        {
+          "name": "Williams Lake",
+          "temp": -3,
+          "conditions": "overcast",
+          "high": 4,
+          "low": -4
+        },
+        {
+          "name": "Quesnel",
+          "temp": 1,
+          "conditions": "overcast",
+          "high": 2,
+          "low": -1
+        },
+        {
+          "name": "Anahim Lake",
+          "temp": -4,
+          "conditions": "slight snowfall",
+          "high": 2,
+          "low": -5
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Williams Lake Women's Centre",
+      "description": "Provides crisis support, advocacy, and community programming for women and families in the Williams Lake area",
+      "website": "wlwomenscentre.org",
+      "psa_angle": "It's Giving Tuesday. Williams Lake Women's Centre does vital work right here in the Cariboo — consider a donation at wlwomenscentre.org.",
+      "event_name": "Giving Tuesday"
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\nRESEARCH QUESTION: Where does the U.S. right-to-repair policy landscape stand in 2026, and how does it bear on community repair spaces like the Decatur repair café?\n\nFindings: Sources disagree on the count, mostly because they use different definitions. Several trackers say eight states have general consumer-electronics right-to-repair laws: California, Colorado, Connecticut, Maine, Minnesota, New York, Oregon, Texas, and Washington. One tracker, last checked September 4, 2026, says seven and calls Texas the newest, effective September 1, 2026. Morgan Lewis describes California, Minnesota, and New York as the leaders on \"digital\" right-to-repair laws, with Colorado and Oregon following. Other sources count broader categories, including vehicles and equipment, and put the number as high as 23 states with comprehensive legislation. Waste Dive reports that bills from 2025 carry over into 2026 in Pennsylvania, Ohio, Massachusetts, and Wisconsin. Coverage also notes that the laws target parts-pairing restrictions and that they take effect on different dates. For the story, the key point is that the legal right to repair is spreading, but unevenly, and a repair café's work is mostly about skills and community rather than legal access.\nSuggested angle: Riley can argue that the laws are a sign the repair movement has won political momentum, and that a Decatur-style volunteer event is the grassroots counterpart to statute. Casey can push back that a state law does nothing for someone whose device is locked by software, and that the \"8 vs. 23\" disagreement shows how fragile the policy picture still is. Ask whether a café fixing a lamp matters much against manufacturers' parts-pairing and software locks.\n\nRESEARCH QUESTION: How large is the repair café movement, and how reliable are the membership figures?\n\nFindings: The numbers vary by source and date. The repaircafe.org \"About\" page says there are \"over 2,500\" repair cafés worldwide. A Christian Science Monitor article from January 2025 says the movement is in more than 40 countries across six continents, with \"nearly 3,200\" cafés in operation. A Springer Nature reference entry cites 3,652 cafés registered with the Repair Café International Federation, plus an estimated 425 in the UK. The movement's own history is well documented: the foundation was set up to help local groups start their own cafés, and it reported 1,000 cafés in March 2016 and 750 earlier. The foundation also says volunteers repair more than 18,000 items a month. The gap between \"over 2,500\" and \"3,652\" probably reflects registration versus active status, but the sources don't say so. Casey should not treat any single count as settled.\nSuggested angle: Riley can use the growth from 750 to roughly 3,000-plus cafés as evidence of a durable, expanding practice. Casey can ask how many of those listings are still active, and whether a movement measured by registrations is really measuring repair. This is a good place for the hosts to talk about how to read advocacy statistics.\n\nRESEARCH QUESTION: Is the Decatur event a typical repair café, and is it part of a local network?\n\nFindings: The Decatur event is a real, ongoing program. Decatur Makers hosts a Community Repair Café at 605 W Ponce de Leon Ave, Decatur, GA 30030. Volunteer \"fixers\" help visitors repair lamps, small electronics, clothes, and similar items. Decaturish has covered the café as a neighborhood effort to teach fixing and reuse, and DeKalb County Public Library lists a repair café held with Covington Library in partnership with Decatur Makers, scheduled for September 12, 2026, with registration required. The WIRED/Grist piece appears to describe the same kind of space, a church-parking-lot warehouse, so the local details are consistent across outlets. The fact that a public library and a maker space run these events suggests that repair cafés in the U.S. often rely on existing civic institutions instead of standing alone.\nSuggested angle: Riley can argue that institutional partnerships with libraries and makerspaces are how repair culture scales beyond activists. Casey can ask whether these events depend on volunteer labor that is hard to sustain, and whether the \"cozy radicalism\" framing hides the question of who has time to show up on a Saturday morning.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[My Cariboo Now] City Council approves variance for new long-term care facility in West Quesnel",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[My Cariboo Now] Cariboo Pulp and Paper employees in Quesnel have new collective bargaining agreement",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnmower",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Everywhere",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[TechCrunch] A transcription firm used by police, prosecutors, and tech giants exposed customer data online",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] KiTherm: open source software that calculates the temperature of a KiCad board in 3D",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] An ePaper tag updated over NFC from your phone",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[All3DP] Blender 3D Print Toolbox: Find Print Problems Before Your Slicer Does",
+        "result": "used"
+      },
+      {
+        "kind": "agent-search",
+        "query": "right to repair legislation 2026 status states electronics",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Repair Café movement number of repair cafés worldwide Repair Café Foundation",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Grist repair café Decatur Georgia warehouse church",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "question",
+        "query": "Switch 2 battery replacement Japan Americas rollout Nintendo iFixit"
+      },
+      {
+        "kind": "question",
+        "query": "Williams Lake Stampede Association fee for service request $250,000 2028 centennial"
+      },
+      {
+        "kind": "question",
+        "query": "Houseman Road Bridge closure December 2026 100 Mile House crane"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A day of keeping things running: patched roads, repaired bridges, and people fixing and rebuilding their own gear.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "The Williams Lake Stampede Association is asking for a fee for service of $250,000 a year, up from the $25,000 the city now provides, as planning starts for the 2028 centennial rodeo.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "Quesnel council unanimously approved a development permit and variance for a long-term care and assisted living facility on Roddis Drive, made up of two 3-storey buildings with 144 beds each.",
+          "bridge_to_next": "Quesnel, where the next story is also decided"
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "Unifor Local 1115 members at Cariboo Pulp and Paper in Quesnel ratified a four-year mediated agreement running through April 2029, retroactive to May 2025.",
+          "bridge_to_next": "Quesnel, where the next story is about the roads"
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "School District 28 cancelled all bus routes in Quesnel on Dec. 1 because of weather and road conditions, kept schools open, and told parents to arrange their own transportation.",
+          "bridge_to_next": "Cariboo roads and the crews who maintain them"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "The Houseman Road Bridge near 100 Mile House is closed 8 a.m. to 4:30 p.m. daily from Dec. 1 to Dec. 10 for maintenance that needs a heavy crane, with no alternate route and emergency vehicles accommodated.",
+          "bridge_to_next": "maintenance and repair of built structures, which is the theme for the day"
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "ArchDaily says maintenance is decided at the design stage, because joint design, access for inspection and the layout of services determine whether later repair is routine or needs specialist equipment and dismantling.",
+          "bridge_to_next": "repairing rather than replacing a worn part"
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "Fraunhofer ILT's SCaRB process deposits metal on worn landing gear parts and burnishes it in the same pass, aiming to restore wheel axles, pistons and pins instead of replacing them.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "OctoPrint 2.0.0 adds connectors so plugins can link to printer ecosystems beyond serial, with Klipper/Moonraker and Bambu Lab local-network connectors in development.",
+          "bridge_to_next": "the topic of 3D printing, which the next story also covers"
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "North Carolina has the 3D-printing appendix in its code book, but that code book is not yet in force.",
+          "bridge_to_next": "the topic of 3D printing, with a printable build you can make yourself"
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "OpenFlaps is an open-source, 3D-printed split flap display built on a Raspberry Pi Pico W, with ATtiny85 boards and stepper motors in each flap, released under CC BY-SA 4.0 or MIT licences.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "Jeremy used a Toyota Prius air conditioner compressor to drive a winch on his electric Jeep conversion, because the conversion's small 12V battery could not run the winch's original 12V motor.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "Cardputer HamOS v1.0.0 turns the M5Stack Cardputer ADV into a 47-app amateur radio field toolkit under an MIT licence.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "Jakkuh vibe-coded an autonomous lawnmower by adapting mass-produced RC lawnmower robots that use off-the-shelf RC receivers.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "A Home Assistant setup can send surplus SolarEdge grid-export power to charge an Anker SOLIX, and the writer warns to check the sign and unit of the meter reading before copying the automation.",
+          "bridge_to_next": "batteries, with the next story about a swappable one"
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "iFixit says Nintendo built a Switch 2 with a lift-out battery for the EU, where a battery rule starts February 18, 2027, while Japan and the Americas are missing from the rollout list.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "Engadget says a flickering monitor has many possible causes, and a loose or faulty display cable is among the most common, so basic troubleshooting can save a replacement.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "Earlier this week, TechCrunch reported that transcription firm Tigerfish left police interview transcriptions and customer files on an open cloud server with no password, and has since resolved the lapse.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "EEVblog tore down the OWON ADS3500A 500MHz Android-based oscilloscope, covering a bodge and thermal pads that seem to lead nowhere.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "When a gadget someone built or fixed themselves goes wrong, who can tell why, and who ends up holding the bill.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When a home-built or home-repaired rig fails, what can the maker's own evidence show about whether the cause was the maker's upkeep or the parts and documentation they were given, and does that decide who should carry the cost? Near the top, name 'Who should carry the risk when something goes wrong?' and tie it to How-To Geek's account of tracing failed prints to the writer's own neglected build plate and Hackaday's scanner that logs faults.",
+      "riley_holds": "When a maker's own upkeep or build choice caused the failure, the maker should carry it, and the vendor's job is to leave access and documentation so the cause can be found.",
+      "casey_holds": "A maker cannot fairly carry the cost when the parts come with no documentation, so the cause has to be shown with evidence before anyone is blamed.",
+      "beats": [
+        {
+          "claim": "Many home failures trace to a findable maker-side cause, and finding it is the first step to deciding who pays.",
+          "evidence": "How-To Geek: warped and spaghetti prints were traced to one neglected build plate; the fix is washing with soap and warm water, drying thoroughly, and sometimes wiping with 99% IPA.",
+          "pushback": "Casey: the fix only buys 'several problem-free prints' before first-layer problems return, so the maker's duty never ends, and the diagnosis is the writer's own account.",
+          "leads_to_next": "If maintenance is a standing maker duty, the question is whether makers can build tools that show the cause for harder gear."
+        },
+        {
+          "claim": "A maker can build the diagnostic tool that shows cause, using community-published work.",
+          "evidence": "Hackaday: an Arduino Nano wired to the OBD-1 diagnostic port of an XJ Cherokee's SBEC Chrysler ECU shows fault codes and live data, logs, and used ChryslerScanner and disassembled SBEC code from dumped EPROMs; the builder used it to diagnose his own Jeep.",
+          "pushback": "Casey: the same tool does actuator tests, so it can command parts as well as read them, it was built with Claude Code, and its source is dumped EPROMs rather than vendor documentation, so no vendor or standards body vouches for it.",
+          "leads_to_next": "If the tool itself carries unvouched risk, the next question is whether shared checking by neighbours spreads that risk."
+        },
+        {
+          "claim": "A shared repair bench spreads the checking, so one person is not the only judge of their own fix.",
+          "evidence": "WIRED (from Grist): in a Decatur, Georgia warehouse, volunteer electricians, tailors, luthiers, carpenters and a cutler worked with multimeters at shared tables, and a volunteer tightened a clamp on a cracked dining chair as the glue set.",
+          "pushback": "Casey: the items in that story are lamps, a chair and household electronics, much lower stakes than a scanner that can command parts on a vehicle.",
+          "leads_to_next": "Low-stakes shared repair differs from road and school settings, so the next beat looks at how a Cariboo place states who carries risk."
+        },
+        {
+          "claim": "Where institutions repair, they state who carries the risk in advance; a home maker has no such statement unless they write one themselves.",
+          "evidence": "100 Mile Free Press: the Ministry of Transportation closes the Houseman Road Bridge 8 a.m. to 4:30 p.m. Dec. 1 to 10 for critical maintenance, notifies affected residents personally and accommodates emergency vehicles. Quesnel Cariboo Observer: SD 28 cancelled buses on Dec. 1 and said parents are responsible for alternate transport.",
+          "pushback": "Riley: those are public operators with a duty to notify; a Cariboo household that builds its own rig is a different case, and the likely local answer is for makers to write down their own limits and warnings.",
+          "leads_to_next": "If the maker has to write the statement, the question becomes what record would let someone else read the cause."
+        },
+        {
+          "claim": "A record kept with the gear is what lets anyone separate maker error from part fault.",
+          "evidence": "Hackaday: the Jeep scanner offers fault codes, live data and logging; How-To Geek: the cause of the failed prints was found by tracing back to the plate, which a log would have shown earlier.",
+          "pushback": "none",
+          "leads_to_next": "Both agree a record is needed, which sets up the question of who reads it when the maker cannot."
+        }
+      ],
+      "set_aside": [
+        "Make Magazine: EINSTAR EZ GO mobile 3D scanner gives features and affordability but nothing on failure or responsibility."
+      ],
+      "cariboo_beat": "Beat 4 brings it home to the Cariboo: the 100 Mile Free Press report on the Houseman Road Bridge near 100 Mile House and the Quesnel Cariboo Observer report on School District 28 buses show public bodies stating who notifies and who arranges transport. The hosts state plainly that a Cariboo household or small shop running its own rig, far from a repair shop, would likely need to write its own equivalent, as a likely effect and not a fact about any named person.",
+      "landing": "Held open: should a home-built rig carry a log and a written limit of use that someone who did not build it can read, and if it fails, who reads that record first: a neighbour at a repair café, the vendor that sold the parts, or a standards body?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[Williams Lake Tribune] Williams Lake Stampede Association proposes $250,000 annual fee for service",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] City Council approves variance for new long-term care facility in West Quesnel",
+        "turn": 3,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] Cariboo Pulp and Paper employees in Quesnel have new collective bargaining agreement",
+        "turn": 4,
+        "merged": false
+      },
+      {
+        "title": "[Quesnel Cariboo Observer] Road, weather conditions cancel all school district buses in Quesnel",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[100 Mile Free Press] Houseman Road Bridge closed for repairs for next 10 days",
+        "turn": 7,
+        "merged": false
+      },
+      {
+        "title": "[ArchDaily] Designing for Maintenance: The Long Life of Buildings After Completion",
+        "turn": 8,
+        "merged": false
+      },
+      {
+        "title": "[3D Printing Industry] Fraunhofer ILT Repairs Landing Gear Without Replacing It",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
+        "turn": 11,
+        "merged": false
+      },
+      {
+        "title": "[Dreaming3D Inc - News] North Carolina has the 3D-printing appendix in its code book. That book isn’t in force yet.",
+        "turn": 12,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] Another Split Flap Display You Can Print Yourself",
+        "turn": 13,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] Prius Air Conditioner Compressor Drives Cable Winch",
+        "turn": 14,
+        "merged": false
+      },
+      {
+        "title": "[9M2PJU] Cardputer HamOS: 47 Amateur Radio Apps in One Pocket Firmware for the M5Stack Cardputer ADV",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnmower",
+        "turn": 17,
+        "merged": false
+      },
+      {
+        "title": "[jontracey4] How to charge an Anker SOLIX with surplus SolarEdge power",
+        "turn": 18,
+        "merged": false
+      },
+      {
+        "title": "[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Everywhere",
+        "turn": 20,
+        "merged": false
+      },
+      {
+        "title": "[Engadget] Why your monitor flickers when you turn it on and can it be fixed?",
+        "turn": 21,
+        "merged": false
+      },
+      {
+        "title": "[TechCrunch] A transcription firm used by police, prosecutors, and tech giants exposed customer data online",
+        "turn": 22,
+        "merged": false
+      },
+      {
+        "title": "EEVblog 1786 – OWON ADS3500A 500MHz Oscilloscope TEARDOWN",
+        "turn": 24,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://www.youtube.com/watch?v=s8zYIlBc3nw",
+      "title": "[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Everywhere",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/11/30/prius-air-conditioner-compressor-drives-cable-winch/",
+      "title": "[Hackaday] Prius Air Conditioner Compressor Drives Cable Winch",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.hackster.io/news/this-guy-vibe-coded-his-own-autonomous-lawnmower-17a4c681d86f",
+      "title": "[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnmower",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.engadget.com/2319538/monitor-flickering-when-turned-on-how-to-fix/",
+      "title": "[Engadget] Why your monitor flickers when you turn it on and can it be fixed?",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://all3dp.com/2/blender-3d-print-toolbox-simply-explained/",
+      "title": "[All3DP] Blender 3D Print Toolbox: Find Print Problems Before Your Slicer Does",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.archdaily.com/1189001/designing-for-maintenance-the-long-life-of-buildings-after-completion",
+      "title": "[ArchDaily] Designing for Maintenance: The Long Life of Buildings After Completion",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://dreaming3d.net/blogs/news/north-carolina-has-the-3d-printing-appendix-in-its-code-book-that-book-isn-t-in-force-yet",
+      "title": "[Dreaming3D Inc - News] North Carolina has the 3D-printing appendix in its code book. That book isn’t in force yet.",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/11/26/another-split-flap-display-you-can-print-yourself/",
+      "title": "[Hackaday] Another Split Flap Display You Can Print Yourself",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
+      "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.jonathantracey.com/post/how-to-charge-an-anker-solix-with-surplus-solaredge-power",
+      "title": "[jontracey4] How to charge an Anker SOLIX with surplus SolarEdge power",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularwoodworking.com/toolreviews/nano-truer-by-nano-hone-review/",
+      "title": "[Popular Woodworking] Nano Truer by Nano Hone Review",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hamradio.my/cardputer-hamos-m5stack-cardputer-adv-amateur-radio-toolkit/",
+      "title": "[9M2PJU] Cardputer HamOS: 47 Amateur Radio Apps in One Pocket Firmware for the M5Stack Cardputer ADV",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/01/an-epaper-tag-updated-over-nfc-from-your-phone/",
+      "title": "[Adafruit Blog] An ePaper tag updated over NFC from your phone",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://3dprintingindustry.com/news/fraunhofer-ilt-repairs-landing-gear-without-replacing-it-257526/?utm_source=rss&utm_medium=rss&utm_campaign=fraunhofer-ilt-repairs-landing-gear-without-replacing-it",
+      "title": "[3D Printing Industry] Fraunhofer ILT Repairs Landing Gear Without Replacing It",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://3dprintingindustry.com/news/u-s-army-patents-dual-polymer-filament-that-doubles-interlayer-strength-257513/?utm_source=rss&utm_medium=rss&utm_campaign=u-s-army-patents-dual-polymer-filament-that-doubles-interlayer-strength",
+      "title": "[3D Printing Industry] U.S. Army Patents Dual-Polymer Filament That Doubles Interlayer Strength",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "not picked for the deep dive"
+    }
+  ]
+}

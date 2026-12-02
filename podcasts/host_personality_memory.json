@@ -1,7 +1,6 @@
 {
   "riley": {
     "consistent_interests": [
-      "[TechRadar] Australian government introduces Digital Duty of",
       "The Tyee Podcast: Inside Canada\u2019s AI Data Centre Fervour",
       "[Williams Lake Tribune] TRAILBLAZER CHRONICLES: Buckles, bik",
       "[Tom's Hardware] Tech sleuth claims to have found the oldest",
@@ -10,7 +9,8 @@
       "[Outside Online] Lawmakers Move to Ban AI Data Centers on Na",
       "[agritechinsights.com] Farmers test soil and heat-tolerant c",
       "[WIRED] A Muslim Author Is Suing xAI After People Used Grok ",
-      "[farms.com] Farmers seek proven agtech as financial risks ra"
+      "[farms.com] Farmers seek proven agtech as financial risks ra",
+      "[Hackaday] Reading Jeep ECUs With AI And Arduino"
     ],
     "recurring_questions": [
       "How would this actually work?",
@@ -125,11 +125,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-28",
-        "clue": "evidence-bar:~ \u2014 admits retention needs both lagging and leading signals",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-26",
         "clue": "funding-risk:x \u2014 concedes project-funded negotiator concerns, pushes budgets",
         "occurrences": 1
@@ -152,6 +147,16 @@
       {
         "date": "2026-12-01",
         "clue": "evidence-bar:+ \u2014 demands published failure counts and trial protocols",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-02",
+        "clue": "community-trust:+ \u2014 repair caf\u00e9s as method-spreading civic infrastructure",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-02",
+        "clue": "structural-lens:+ \u2014 design decides how much later repair is routine",
         "occurrences": 1
       }
     ],
@@ -359,9 +364,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-03",
-        "clue": "rural-context:~ \u2014 Cariboo freight desks unquoted, not guessed at",
-        "occurrences": 1
+        "date": "2026-12-02",
+        "clue": "rural-context:~ \u2014 neighbour with multimeter may be the only reader",
+        "occurrences": 2
       },
       {
         "date": "2026-11-04",
@@ -429,13 +434,18 @@
         "occurrences": 2
       },
       {
-        "date": "2026-11-30",
-        "clue": "evidence-bar:+ \u2014 demands base numbers before accepting the 800 percent",
-        "occurrences": 1
+        "date": "2026-12-02",
+        "clue": "evidence-bar:+ \u2014 insists on published failure counts before trusting",
+        "occurrences": 2
       },
       {
         "date": "2026-11-30",
         "clue": "funding-risk:~ \u2014 proposals are cheap, maintenance costs; concedes the carrier point",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-02",
+        "clue": "funding-risk:x \u2014 concedes volunteer Saturday cost is real",
         "occurrences": 1
       }
     ],
