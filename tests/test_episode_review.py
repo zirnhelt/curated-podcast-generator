@@ -1047,6 +1047,20 @@ def test_the_summary_carries_the_focus_the_run_used(tmp_path, monkeypatch):
     assert er.load_focus("2026-10-01") == {}
 
 
+def test_the_review_header_names_the_focus_the_run_used():
+    """2026-12-01: the header said Tourism while the deep dive ran on Agriculture &
+    Ranching, and the producer read the episode against tourism."""
+    import episode_review as er
+    today = {"focus": "Tourism & the Outdoor Economy", "week": 4, "of": 4}
+    assert er.focus_meta(today, {}) == "Focus: Tourism &amp; the Outdoor Economy (week 4 of 4)."
+    moved = er.focus_meta(today, {"name": "Agriculture & Ranching", "centred": True,
+                                  "moved_from": "Tourism & the Outdoor Economy"})
+    assert moved == ("Focus: Agriculture &amp; Ranching (moved from Tourism &amp; the "
+                     "Outdoor Economy, week 4 of 4).")
+    assert er.focus_meta(today, {"name": "", "moved_from": "Tourism & the Outdoor Economy"}
+                         ).startswith("Focus: none, the plain theme ran")
+
+
 def test_load_deep_dive_plain_and_capped(tmp_path, monkeypatch):
     import episode_review as er
     seg = {"deep_dive": {

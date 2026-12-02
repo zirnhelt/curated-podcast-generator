@@ -1057,3 +1057,15 @@ The clustering pass already embeds every feed article with Cohere for same-story
 (`_log_same_story_pairs`, "🔗 Same-story similarity" in the job log). It changes nothing that airs
 and makes no new Cohere call. After a week of logs, the cutoff that separates real second reports
 from neighbouring stories gets set from them; until then nothing reads the score.
+
+## The review header names the focus the run used (2026-12-02, the producer's call on 12-01's note)
+
+On 2026-12-01 the producer wrote "Not sure how the deep dive addressed tourism." It didn't: the
+pool had one tourism story, Cohere scored every candidate under 0.02 against the focus, and the run
+moved to Agriculture & Ranching (9 matches). #591 had put the focus the run used on review.html's
+Episode card, but the review article's header, the line the producer reads in the feed, still
+printed the calendar's "Focus: Tourism & the Outdoor Economy (week 4 of 4)". `focus_meta` now
+reads the citations' `episode.focus` for that line: "Focus: Agriculture & Ranching (moved from
+Tourism & the Outdoor Economy, week 4 of 4)", "Focus: none, the plain theme ran (... was due)"
+when the run used no focus, and the calendar's line on nights recorded before the citations
+carried a focus.
