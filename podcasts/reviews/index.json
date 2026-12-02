@@ -1,5 +1,314 @@
 [
   {
+    "date": "2026-12-02",
+    "title": "Episode Review — Repair Culture & Practical Tech, December 2, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-02.html",
+    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Digital Life &amp; Security (week 3 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46838127130\">46838127130</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the day's citations JSON and check which deep-dive sources the script failed to use.</strong><br><span class=\"evidence\">1/4 deep-dive citations matched the script</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Four of nine released articles came from a held backlog, and the Cariboo deep dive was pinned to the front</h3>\n<p>Focus routing released 9 held articles and kept 4 held. The 4 still held are from the Discovery, Health &amp; How Science Works, Agriculture &amp; Ranching, and Guardians &amp; Land Stewardship focuses, released on 2026-12-06, 2026-12-08 and 2026-12-03. Two of the held articles were released from the Digital Life &amp; Security week, which is the week's focus.</p>\n<p>The roundup opened on local news, with all 5 local stories available aired. The deep dive also led on Cariboo material. Those were editorial choices the pipeline made against the week's focus, and they are why the 4 held articles went unaired tonight.</p>\n\n<h3>Script shipped at 3564 words against a 3400 target after a single expand pass</h3>\n<p>The first draft came in at 2663 words against a 3400 target and was sent back for one expand pass. The shipped script is 3564 words. The draft was 737 words under target, and the expand pass landed the script above it.</p>\n<p>The roundup pool kept 18 stories, 13 from the theme feed and 5 local, but the airtime budget cut 37 from the pool. Those cut stories remain available and may air on a better-matched day. The deep dive ran 4 segments, and 4 deep dive sources were used. Only 1 of the 4 deep dive citations matched, against 15 of 18 roundup citations matched. That gap in citation alignment is the weakest point of the run.</p>\n<p>Change the deep dive's citation step so that unmatched sources are flagged before render, not after.</p>\n\n<h3>One TTS take stayed short after retry, and the longer take was kept</h3>\n<p>One TTS take came back shorter than its word count predicted. It was retried once, and the retry was still short. The longer of the two takes was kept, so no content was dropped from the episode. The take that stayed short is the only audio-side anomaly in the run.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan's shape, but the deep dive drifts into an unplanned repair-café and right-to-repair detour and skips or reshapes several beats. The landing is also left open in a different way than planned.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Backstop (4:05 AM Pacific) — GitHub cron — this review's own run</td><td>1:42 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>63</td></tr>\n<tr><td>Kept after dedup</td><td>54</td></tr>\n<tr><td>Held / released</td><td>9 released, 4 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.68, 3564 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 42% of the words</td></tr>\n<tr><td>Audio</td><td>21.9 min</td></tr>\n<tr><td>Audio size</td><td>20.0 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 1/4 deep dive</td></tr>\n<tr><td>Feed</td><td>308 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>88,331</td></tr>\n<tr><td>API calls</td><td>140 total: openai-tts 104 · claude 12 · kagi-extract 8 · brave-search 7 · cohere 6 · brave-answers 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.308 · Anthropic $0.155 · Brave Answers $0.123 · Brave Search $0.035 · Kagi Extract $0.032 · Cohere $0.005</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-02T08:42:41+00:00",
+    "metrics": {
+      "audio_minutes": 21.9,
+      "script_words": 3564,
+      "tell_hits": 0,
+      "roundup_cite_pct": 83.3,
+      "deep_dive_cite_pct": 25.0,
+      "cost_usd": 0.658
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "1 thing to look at before tomorrow's run.",
+      "theme": "Repair Culture & Practical Tech",
+      "kpis": [
+        [
+          "Episode",
+          "21.9 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,564",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "15/18 · 1/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.66",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:25 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "citations:deep-dive",
+          "todo": "Open the day's citations JSON and check which deep-dive sources the script failed to use.",
+          "evidence": "1/4 deep-dive citations matched the script",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-11-30",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Visual Arts & Heritage",
+          "week": 3,
+          "of": 5,
+          "next": "Books, Libraries & Podcasting",
+          "event": null
+        },
+        {
+          "date": "2026-12-01",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-02",
+          "day": "Wed",
+          "today": true,
+          "theme": "Gear, Gadgets & Practical Tech",
+          "focus": "Digital Life & Security",
+          "week": 3,
+          "of": 5,
+          "next": "Vehicles & Field Gear",
+          "event": null
+        },
+        {
+          "date": "2026-12-03",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2026-12-04",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2026-12-05",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-06",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Discovery, Health & How Science Works",
+          "week": 4,
+          "of": 5,
+          "next": "Health, Wellness & Aging",
+          "event": null
+        }
+      ],
+      "anchor": "Who should carry the risk when something goes wrong?",
+      "focus": {
+        "name": "Maker & Repair",
+        "centred": true,
+        "moved_from": "Digital Life & Security"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.youtube.com/watch?v=s8zYIlBc3nw",
+          "title": "[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Everywhere",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/11/30/prius-air-conditioner-compressor-drives-cable-winch/",
+          "title": "[Hackaday] Prius Air Conditioner Compressor Drives Cable Winch",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.hackster.io/news/this-guy-vibe-coded-his-own-autonomous-lawnmower-17a4c681d86f",
+          "title": "[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnmower",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.engadget.com/2319538/monitor-flickering-when-turned-on-how-to-fix/",
+          "title": "[Engadget] Why your monitor flickers when you turn it on and can it be fixed?",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://all3dp.com/2/blender-3d-print-toolbox-simply-explained/",
+          "title": "[All3DP] Blender 3D Print Toolbox: Find Print Problems Before Your Slicer Does",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.archdaily.com/1189001/designing-for-maintenance-the-long-life-of-buildings-after-completion",
+          "title": "[ArchDaily] Designing for Maintenance: The Long Life of Buildings After Completion",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://dreaming3d.net/blogs/news/north-carolina-has-the-3d-printing-appendix-in-its-code-book-that-book-isn-t-in-force-yet",
+          "title": "[Dreaming3D Inc - News] North Carolina has the 3D-printing appendix in its code book. That book isn’t in force yet.",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/11/26/another-split-flap-display-you-can-print-yourself/",
+          "title": "[Hackaday] Another Split Flap Display You Can Print Yourself",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
+          "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.jonathantracey.com/post/how-to-charge-an-anker-solix-with-surplus-solaredge-power",
+          "title": "[jontracey4] How to charge an Anker SOLIX with surplus SolarEdge power",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.popularwoodworking.com/toolreviews/nano-truer-by-nano-hone-review/",
+          "title": "[Popular Woodworking] Nano Truer by Nano Hone Review",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hamradio.my/cardputer-hamos-m5stack-cardputer-adv-amateur-radio-toolkit/",
+          "title": "[9M2PJU] Cardputer HamOS: 47 Amateur Radio Apps in One Pocket Firmware for the M5Stack Cardputer ADV",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/01/an-epaper-tag-updated-over-nfc-from-your-phone/",
+          "title": "[Adafruit Blog] An ePaper tag updated over NFC from your phone",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://3dprintingindustry.com/news/fraunhofer-ilt-repairs-landing-gear-without-replacing-it-257526/?utm_source=rss&utm_medium=rss&utm_campaign=fraunhofer-ilt-repairs-landing-gear-without-replacing-it",
+          "title": "[3D Printing Industry] Fraunhofer ILT Repairs Landing Gear Without Replacing It",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://3dprintingindustry.com/news/u-s-army-patents-dual-polymer-filament-that-doubles-interlayer-strength-257513/?utm_source=rss&utm_medium=rss&utm_campaign=u-s-army-patents-dual-polymer-filament-that-doubles-interlayer-strength",
+          "title": "[3D Printing Industry] U.S. Army Patents Dual-Polymer Filament That Doubles Interlayer Strength",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "When a maker's repair or diagnostic tool fails or causes harm, who should carry the risk and responsibility: the owner, the maker, the vendor, or the standards body and law?",
+        "riley": "The owner should do first-line maintenance and diagnosis, the maker and vendor should design for repairability and publish documentation, and a community of checkers at repair cafés and shared benches provides the practical verification layer.",
+        "casey": "The risk of failures falls disproportionately on the household with the least capacity to absorb it, and without vendor-published failure data, standards, or legal duties, the owner cannot reliably assess or control the risk of tools that command parts.",
+        "resolution": "They did not fully resolve the question. They agreed that a record is needed and that a bench test with engine off and on is a practical gate, and that the vendor owes published failure data. Casey still doubts the household can be the first reader, and Riley concedes the neighbour and vendor come before any standards body, so the question of who reads first when the cause is undocumented was left",
+        "topics": [
+          "Owner maintenance of 3D printer build plates and cheap failures",
+          "Diagnostic tools built from disassembled engine code and the risks of commanding vehicle parts",
+          "Repair café growth, registration counts, and volunteer activity",
+          "Right-to-repair legislation, state counts, and EU battery rules affecting devices like the Switch 2",
+          "Design for repairability and the role of vendor-published failure data"
+        ],
+        "sources": [
+          {
+            "title": "My biggest 3D printing mistake was neglecting my build plate, here's what I learned",
+            "url": "https://www.howtogeek.com/my-biggest-3d-printing-mistake-was-neglecting-my-build-plate-heres-what-i-learned/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech"
+  },
+  {
     "date": "2026-12-01",
     "title": "Episode Review — Working Lands & Industry, December 1, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-01.html",
@@ -7610,30 +7919,5 @@
       "theme": "none"
     },
     "theme": "Working Lands & Industry"
-  },
-  {
-    "date": "2026-11-02",
-    "title": "Episode Review — Cariboo Signals, November 2, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-02.html",
-    "content_html": "<p class=\"meta\">Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/41410515349\">41410515349</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Most of the pool went unaired, by design</h3>\n<p>Thirty-seven stories were cut from the roundup pool by the airtime budget (NEWS_ROUNDUP_COUNT). That is the intended behaviour: the pool is larger than one segment can air, and a cut story can resurface on a better-matched day. Eighteen roundup citations were matched against the 18 in the roundup, so every story that did air is sourced to its origin.</p>\n\n<h3>The script shipped at 3719 words against a 3400-word target</h3>\n<p>The first draft came in at 2404 words, under the 3400-word target, and was sent back for one expand pass. The shipped script is 3719 words. A thin first draft is expected to be sent back; the expand pass is what brought it over target. Whether that matters depends on SHORT_EPISODE_WORDS, which this review does not measure against.</p>\n<p>The deep dive was a single council story, \"[My Cariboo Now] Williams Lake Councillors give farewells in their las...\", and it accounts for 41 percent of the script's words. Its one citation matched. The debate question it raises is whether a council recap carrying only departing members' farewell remarks is a usable public record or a courtesy, and what a small outlet owes those last words once they cannot be tested. Change nothing in the pipeline; if a deep-dive topic like this recurs, consider whether the citation check needs to cover claims attributed to speakers, not just the source link.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>1 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.8, 3719 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 41% of the words</td></tr>\n<tr><td>Audio</td><td>21.9 min</td></tr>\n<tr><td>Audio size</td><td>20.0 MB</td></tr>\n<tr><td>Citations matched</td><td>18/18 roundup, 1/1 deep dive</td></tr>\n<tr><td>Feed</td><td>278 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>73,693</td></tr>\n<tr><td>API calls</td><td>27 total: claude 15 · brave-search 5 · brave-answers 4 · kagi-extract 3</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-02T10:06:02+00:00",
-    "metrics": {
-      "audio_minutes": 21.9,
-      "script_words": 3719,
-      "tell_hits": 0,
-      "roundup_cite_pct": 100.0,
-      "deep_dive_cite_pct": 100.0
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "drift",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "none",
-      "landing": "loose",
-      "theme": "none"
-    },
-    "theme": "Arts, Culture & Digital Storytelling"
   }
 ]
