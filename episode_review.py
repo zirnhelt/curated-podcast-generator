@@ -1369,6 +1369,22 @@ def load_focus(date: str) -> dict[str, Any]:
     return out
 
 
+def focus_meta(today: dict[str, Any], used: dict[str, Any]) -> str:
+    """The review header's focus line: the focus the run used, and the calendar's
+    when the run moved off it (`load_focus`), else the calendar's.
+
+    2026-12-01: the header said Tourism & the Outdoor Economy while the run had moved
+    to Agriculture & Ranching, and the producer read the deep dive against tourism.
+    """
+    week = f"week {today['week']} of {today['of']}"
+    moved = used.get("moved_from")
+    if moved and used.get("name"):
+        return f"Focus: {escape(used['name'])} (moved from {escape(moved)}, {week})."
+    if moved:
+        return f"Focus: none, the plain theme ran ({escape(moved)} was due, {week})."
+    return f"Focus: {escape(today['focus'])} ({week})."
+
+
 def load_deep_dive(date: str) -> dict[str, Any]:
     """What the deep dive covered, from the aired script's debate summary, for review.html.
 
@@ -1734,7 +1750,7 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     rows = cycle_week(date)
     today = next((r for r in rows if r["today"]), None)
     if today and today["focus"]:
-        parts.append(f"Focus: {escape(today['focus'])} (week {today['week']} of {today['of']}).")
+        parts.append(focus_meta(today, load_focus(date)))
     if generated and generated.get("url"):
         parts.append(f'Run <a href="{escape(generated["url"])}">{generated["run_id"]}</a>.')
     lede = f"<p class=\"meta\">{' '.join(parts)}</p>" if parts else ""
