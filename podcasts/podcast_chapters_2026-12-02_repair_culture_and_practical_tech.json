@@ -1,0 +1,29 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Cold Open"
+    },
+    {
+      "startTime": 25.2,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 85.6,
+      "title": "News Roundup"
+    },
+    {
+      "startTime": 651.8,
+      "title": "Community Spotlight"
+    },
+    {
+      "startTime": 675.3,
+      "title": "Deep Dive"
+    },
+    {
+      "startTime": 1280.3,
+      "title": "Credits"
+    }
+  ]
+}
