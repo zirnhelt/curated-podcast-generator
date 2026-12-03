@@ -53,10 +53,15 @@ def test_producer_needs_env(monkeypatch):
     assert not config_loader.is_producer_sender('P <producer@example.test>', AUTH)
 
 
+# Placeholders only: the producer's real address lives in the PRODUCER_EMAILS secret. A new
+# personal-looking address in the repo fails here; add a placeholder only if it is one.
+ALLOWED_GMAIL = {'producer.test@gmail.com', 'x@gmail.com', 'mailer-daemon@googlemail.com'}
+
+
 def test_no_personal_address_in_repo():
-    out = subprocess.run(['git', 'grep', '-l', 'zirnhelt' + '@gmail', '--', '.', ':!venv'],
+    out = subprocess.run(['git', 'grep', '-ohE', r'[A-Za-z0-9._%+-]+@g(oogle)?mail\.com', '--', '.', ':!venv'],
                          capture_output=True, text=True, cwd=REPO).stdout
-    assert out == '', out
+    assert set(out.split()) <= ALLOWED_GMAIL, set(out.split()) - ALLOWED_GMAIL
 
 
 def test_review_scripts_reads_private_repo():
