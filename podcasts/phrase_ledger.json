@@ -1,11 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-11-12",
-      "words": 3388,
-      "counts": {}
-    },
-    {
       "date": "2026-11-13",
       "words": 3248,
       "counts": {
@@ -155,8 +150,16 @@
       "counts": {
         "disassembly": 4
       }
+    },
+    {
+      "date": "2026-12-03",
+      "words": 3236,
+      "counts": {
+        "culturally": 2,
+        "eventually": 2
+      }
     }
   ],
   "burned": {},
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }

@@ -1,92 +1,4 @@
 {
-  "https://100milefreepress.net/2026/10/30/interlakes-community-buys-fire-department-a-new-pickup-truck/": {
-    "article": {
-      "id": "https://100milefreepress.net/2026/10/30/interlakes-community-buys-fire-department-a-new-pickup-truck/",
-      "url": "https://100milefreepress.net/2026/10/30/interlakes-community-buys-fire-department-a-new-pickup-truck/",
-      "title": "[100 Mile Free Press] Interlakes community buys fire department a new pickup truck",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F100milefreepress.net%2F2026%2F10%2F30%2Finterlakes-community-buys-fire-department-a-new-pickup-truck%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n",
-      "summary": "",
-      "_excerpt": "",
-      "date_published": "2026-10-31T06:02:41.828056+00:00",
-      "authors": [
-        {
-          "name": "100 Mile Free Press",
-          "url": "https://100milefreepress.net"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 50,
-      "_relevance": 0,
-      "_local": 85,
-      "_theme_score": 74,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_thin_body": true,
-      "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-11-06T06:11:15.551820+00:00"
-      },
-      "_boosted_score": 63,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-11-10",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "vehicles-field-gear",
-    "target_focus_name": "Vehicles & Field Gear",
-    "status": "aired_early"
-  },
-  "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/": {
-    "article": {
-      "id": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/",
-      "title": "[Krebs on Security] Attackers Used Optimizely to A/B Test Malware on Top Websites",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fkrebsonsecurity.com%2F2026%2F11%2Fattackers-used-optimizely-to-a-b-test-malware-on-top-websites%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAt least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw data-stealing malicious software silently injected into sites like the BBC, CNN,\u00a0Equifax, Ledger and Zoom, was exacerbated by the reality that few popular websites enforce strict rules on the sources of third-party content.",
-      "summary": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw",
-      "_excerpt": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw data-stealing malicious software silently injected into sites like the BBC, CNN, Equifax, Ledger and Zoom, was exacerbated by the reality that few popular websites enforce strict rules on the sources of third-party content.",
-      "date_published": "2026-11-18T02:52:04+00:00",
-      "authors": [
-        {
-          "name": "Krebs on Security",
-          "url": "https://krebsonsecurity.com"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 80,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 42,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 44,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-11-18T06:11:19.280655+00:00"
-      },
-      "_boosted_score": 61
-    },
-    "held_date": "2026-11-22",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119": {
     "article": {
       "id": "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119",
@@ -166,47 +78,6 @@
     "target_focus_name": "Conservation & the Environment",
     "status": "held"
   },
-  "https://gizmodo.com/ai-may-be-breaking-everything-because-its-finding-too-many-things-to-fix-2000841787": {
-    "article": {
-      "id": "https://gizmodo.com/ai-may-be-breaking-everything-because-its-finding-too-many-things-to-fix-2000841787",
-      "url": "https://gizmodo.com/ai-may-be-breaking-everything-because-its-finding-too-many-things-to-fix-2000841787",
-      "title": "[gizmodo.com] AI-driven flaw discovery strains patching as outages hit US services",
-      "content_html": "<img src=\"https://kagiproxy.com/img/hvCZbzKFLPgCwtB62hyxaN5G-sBw8mwHg2waVPfsPCr0nYQ_VUnIhjVppV2VAYRaOjn1Q97d5GbK1olvJQHDNBQI89HnIBsvGM0-2Kr0F8FYn27Ri9QLfbrQULky-7U5Uc2k0BwPS7bwFVE1\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fgizmodo.com%2Fai-may-be-breaking-everything-because-its-finding-too-many-things-to-fix-2000841787\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAI tools are rapidly uncovering software vulnerabilities and helping automate cyberattacks as outages disrupt U.S. email, flight operations, banking services and an internal National Security Agency communications network. Cybersecurity experts have linked some disruptions to rushed fixes for newly found flaws, but Director of National Intelligence Jay Clayton said the incidents were separate operational problems and officials had no indication of malicious activity or a coordinated attack.\n\nHackers are also using AI to automate attacks. The FBI said hackers used the Artex AI framework in attacks worldwide, with some gaining privileged access in under three hours, while Palo Alto Networks linked another framework, Cairn, to 25 operations against at least 19 organizations. Researchers also used AI to find Java4Shell, a flaw in Java\u2019s Base64 decoding library that could let an attacker execute commands on a vulnerable server. The U.S. Cybersecurity and Infrastructure Security Agency urged organizations to patch it.\n\nU.S. regulators sent inquiries to banks affected by outages, and the Office of the Comptroller of the Currency plans a deeper review of the incidents. Canonical, the company behind Ubuntu, is separately offering AI-generated fixes to Ubuntu Pro customers through an optional early-release channel before its engineers complete normal review and testing.",
-      "summary": "AI tools are rapidly uncovering software vulnerabilities and helping automate cyberattacks as outages disrupt U.S. email, flight operations, banking services and an internal National Security Agency communications network. Cybersecurity experts have linked some disruptions to rushed fixes for newly",
-      "_excerpt": "AI tools are rapidly uncovering software vulnerabilities and helping automate cyberattacks as outages disrupt U.S. email, flight operations, banking services and an internal National Security Agency communications network. Cybersecurity experts have linked some disruptions to rushed fixes for newly found flaws, but Director of National Intelligence Jay Clayton said the incidents were separate operational problems and officials had no indication of malicious activity or a coordinated attack (gizmodo.com, aftenposten.no, rappler.com, fortune.com). Hackers are also using AI to automate attacks. The FBI said hackers used the Artex AI framework in attacks worldwide, with some gaining privileged access in under three hours, while Palo Alto Networks linked another framework, Cairn, to 25 operations against at least 19 organizations (axios.com). Researchers also used AI to find Java4Shell, a flaw in Java\u2019s Base64 decoding library that could let an attacker execute commands on a vulnerable server. The U.S. Cybersecurity and Infrastructure Security Agency urged organizations to patch it (theconversation.com). U.S. regulators sent inquiries to banks affected by outages, and the Office of the Comptroller of the Currency plans a deeper review of the incidents (rappler.com). Canonical, the company behind Ubuntu, is separately offering AI-generated fixes to Ubuntu Pro customers through an optional early-release channel before its engineers complete normal review and testing (helpnetsecurity.com). Patch volume: Microsoft addressed more than 1,200 software vulnerabilities in November, nearly 20 times the number in the same month a year earlier, Qualys said (rappler.com). Attack scale: CrowdStrike observed one group using Artex to target more than 200 organizations worldwide over 11 days last month (axios.com). Vulnerability counts: The industry tracked 100,000 publicly disclosed vulnerabilities in 2026, including 1,363 known to have been exploited, VulnCheck said (rappler.com).",
-      "date_published": "2026-11-18T18:10:31+00:00",
-      "authors": [
-        {
-          "name": "gizmodo.com",
-          "url": "https://gizmodo.com"
-        }
-      ],
-      "ai_score": 52,
-      "_quality": 65,
-      "_relevance": 65,
-      "_local": 0,
-      "_theme_score": 55,
-      "_theme_score_raw": 6,
-      "_kite_sources": 15,
-      "_kite_context": "Perspective: Sen. Mark Warner, vice chair of the Senate Intelligence Committee: Warner described the outages as a consequence of how quickly AI is changing cybersecurity. (Gizmodo)\nPerspective: Cliff Steinhauer, director of information security and engagement at the National Cybersecurity Alliance: Steinhauer said teams face too many fixes to test fully. He described the surge as a phase organizations must work through as they secure their software, (Fortune)\nQuote: \"The AI finds a vulnerability in seconds and may not know what else breaks when you fix it. The person approving the patch sees a recommendation, not the systems it touches. So a tool built to prevent outages can end up causing them.\" (Amit Shah, founder and CEO of InstaLILY AI, Fortune)\nTimeline: 12 November 2026: A Microsoft outage disrupted Outlook, Teams and other services worldwide (gizmodo.com)\nTimeline: 13 November 2026: The FAA ordered a nationwide ground stop after a telecommunications failure (gizmodo.com)\nTimeline: 16 November 2026: Customers reported problems at JPMorgan Chase and other banks (gizmodo.com, rappler.com)\nTimeline: 17 November 2026: The NSA\u2019s internal classified communications network experienced an outage (gizmodo.com, aftenposten.no)",
-      "_composite_podcast": 50,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/hvCZbzKFLPgCwtB62hyxaN5G-sBw8mwHg2waVPfsPCr0nYQ_VUnIhjVppV2VAYRaOjn1Q97d5GbK1olvJQHDNBQI89HnIBsvGM0-2Kr0F8FYn27Ri9QLfbrQULky-7U5Uc2k0BwPS7bwFVE1",
-      "_boosted_score": 52,
-      "_body": "AI tools are rapidly uncovering software vulnerabilities and helping automate cyberattacks as outages disrupt U.S. email, flight operations, banking services and an internal National Security Agency communications network. Cybersecurity experts have linked some disruptions to rushed fixes for newly found flaws, but Director of National Intelligence Jay Clayton said the incidents were separate operational problems and officials had no indication of malicious activity or a coordinated attack (gizmodo.com, aftenposten.no, rappler.com, fortune.com). Hackers are also using AI to automate attacks. The FBI said hackers used the Artex AI framework in attacks worldwide, with some gaining privileged access in under three hours, while Palo Alto Networks linked another framework, Cairn, to 25 operations against at least 19 organizations (axios.com). Researchers also used AI to find Java4Shell, a flaw in Java\u2019s Base64 decoding library that could let an attacker execute commands on a vulnerable server. The U.S. Cybersecurity and Infrastructure Security Agency urged organizations to patch it (theconversation.com). U.S. regulators sent inquiries to banks affected by outages, and the Office of the Comptroller of the Currency plans a deeper review of the incidents (rappler.com). Canonical, the company behind Ubuntu, is separately offering AI-generated fixes to Ubuntu Pro customers through an optional early-release channel before its engineers complete normal review and testing (helpnetsecurity.com). Patch volume: Microsoft addressed more than 1,200 software vulnerabilities in November, nearly 20 times the number in the same month a year earlier, Qualys said (rappler.com). Attack scale: CrowdStrike observed one group using Artex to target more than 200 organizations worldwide over 11 days last month (axios.com). Vulnerability counts: The industry tracked 100,000 publicly disclosed vulnerabilities in 2026, including 1,363 known to have been exploited, VulnCheck said (rappler.com)."
-    },
-    "held_date": "2026-11-20",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/": {
     "article": {
       "id": "https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/",
@@ -249,46 +120,6 @@
     "target_focus_slug": "conservation-environment",
     "target_focus_name": "Conservation & the Environment",
     "status": "held"
-  },
-  "https://hackaday.com/2026/11/19/digital-badge-gets-reverse-engineered/": {
-    "article": {
-      "id": "https://hackaday.com/2026/11/19/digital-badge-gets-reverse-engineered/",
-      "url": "https://hackaday.com/2026/11/19/digital-badge-gets-reverse-engineered/",
-      "title": "[Hackaday] Digital Badge Gets Reverse Engineered",
-      "content_html": "<img src=\"https://hackaday.com/wp-content/uploads/2026/11/I-Bought-a-10-E-Badge-and-Ended-Up-Open-Sourcing-Its-SDK-\u2013-Andres-Sabas-18-23-screenshot-1-e1795094155782.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F11%2F19%2Fdigital-badge-gets-reverse-engineered%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"447\" src=\"https://hackaday.com/wp-content/uploads/2026/11/I-Bought-a-10-E-Badge-and-Ended-Up-Open-Sourcing-Its-SDK-\u2013-Andres-Sabas-18-23-screenshot-1-e1795094155782.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>The JieLi AC707N is a cheap $10 digital badge that actually packs in a fair bit of interesting hardware. [Sabas] reverse-engineered the product and figured out how to flash custom <a class=\"read-more\" href=\"https://hackaday.com/2026/11/19/digital-badge-gets-reverse-engineered/\">\u2026read more</a>",
-      "summary": "The JieLi AC707N is a cheap $10 digital badge that actually packs in a fair bit of interesting hardware. [Sabas] reverse-engineered the product and figured out how to flash custom \u2026read more",
-      "_excerpt": "The JieLi AC707N is a cheap $10 digital badge that actually packs in a fair bit of interesting hardware. [Sabas] reverse-engineered the product and figured out how to flash custom \u2026read more",
-      "date_published": "2026-11-19T18:00:00+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 90,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 78,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/11/I-Bought-a-10-E-Badge-and-Ended-Up-Open-Sourcing-Its-SDK-\u2013-Andres-Sabas-18-23-screenshot-1-e1795094155782.png",
-      "_boosted_score": 63
-    },
-    "held_date": "2026-11-23",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
   },
   "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362": {
     "article": {
@@ -495,47 +326,6 @@
     "target_focus_name": "Conservation & the Environment",
     "status": "aired_early"
   },
-  "https://www.tomshardware.com/tech-industry/supercomputers/japans-most-powerful-supercomputer-may-have-been-hacked-over-4-000-users-personal-data-stolen-investigation-opened-into-fugaku-breach-after-unauthorized-software-installed": {
-    "article": {
-      "id": "https://www.tomshardware.com/tech-industry/supercomputers/japans-most-powerful-supercomputer-may-have-been-hacked-over-4-000-users-personal-data-stolen-investigation-opened-into-fugaku-breach-after-unauthorized-software-installed",
-      "url": "https://www.tomshardware.com/tech-industry/supercomputers/japans-most-powerful-supercomputer-may-have-been-hacked-over-4-000-users-personal-data-stolen-investigation-opened-into-fugaku-breach-after-unauthorized-software-installed",
-      "title": "[Tom's Hardware] Japan\u2019s most powerful supercomputer may have been hacked, over 4,000 users\u2019 personal data stolen",
-      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/6rDhobkBTZGfCJioLc5JfK-1920-80.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.tomshardware.com%2Ftech-industry%2Fsupercomputers%2Fjapans-most-powerful-supercomputer-may-have-been-hacked-over-4-000-users-personal-data-stolen-investigation-opened-into-fugaku-breach-after-unauthorized-software-installed\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nFugaku, Japan's most powerful supercomputer, has suffered a suspected data breach, with the information of more than 4,000 of its users potentially stolen as a result.",
-      "summary": "Fugaku, Japan's most powerful supercomputer, has suffered a suspected data breach, with the information of more than 4,000 of its users potentially stolen as a result.",
-      "_excerpt": "Fugaku, Japan's most powerful supercomputer, has suffered a suspected data breach, with the information of more than 4,000 of its users potentially stolen as a result.",
-      "date_published": "2026-11-17T11:47:47+00:00",
-      "authors": [
-        {
-          "name": "Tom's Hardware",
-          "url": "https://www.tomshardware.com"
-        }
-      ],
-      "ai_score": 42,
-      "_quality": 60,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 74,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 54,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://cdn.mos.cms.futurecdn.net/6rDhobkBTZGfCJioLc5JfK-1920-80.jpg",
-      "_boosted_score": 42
-    },
-    "held_date": "2026-11-25",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/": {
     "article": {
       "id": "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/",
@@ -619,46 +409,6 @@
     "target_focus_slug": "conservation-environment",
     "target_focus_name": "Conservation & the Environment",
     "status": "aired_early"
-  },
-  "https://hackaday.com/2026/11/25/camera-upgrades-for-3d-printers/": {
-    "article": {
-      "id": "https://hackaday.com/2026/11/25/camera-upgrades-for-3d-printers/",
-      "url": "https://hackaday.com/2026/11/25/camera-upgrades-for-3d-printers/",
-      "title": "[Hackaday] Camera Upgrades for 3D Printers",
-      "content_html": "<img src=\"https://hackaday.com/wp-content/uploads/2026/11/prusa-camera-main.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F11%2F25%2Fcamera-upgrades-for-3d-printers%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/11/prusa-camera-main.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>3D printing has come a long way over the years, from being a fussy, barely usable mess to essentially being plug-and-play for a large variety of plastics. And the industry <a class=\"read-more\" href=\"https://hackaday.com/2026/11/25/camera-upgrades-for-3d-printers/\">\u2026read more</a>",
-      "summary": "3D printing has come a long way over the years, from being a fussy, barely usable mess to essentially being plug-and-play for a large variety of plastics. And the industry \u2026read more",
-      "_excerpt": "3D printing has come a long way over the years, from being a fussy, barely usable mess to essentially being plug-and-play for a large variety of plastics. And the industry \u2026read more",
-      "date_published": "2026-11-26T00:00:27+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 55,
-      "_quality": 50,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 38,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 37,
-      "_keyword_matches": 0,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/11/prusa-camera-main.jpg",
-      "_boosted_score": 55
-    },
-    "held_date": "2026-11-26",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
   },
   "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/": {
     "article": {
@@ -781,51 +531,6 @@
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
-  },
-  "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections": {
-    "article": {
-      "id": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
-      "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
-      "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
-      "content_html": "<img src=\"https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2F3dprintingindustry.com%2Fnews%2Foctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Doctoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nOctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
-      "summary": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software",
-      "_excerpt": "OctoPrint, the free and open software for controlling 3D printers, has released version 2.0.0. Until now, OctoPrint connected to printers through a serial connection. With the new version, plugins can add other ways to connect. Its creator and maintainer, Gina H\u00e4u\u00dfge, says this opens the software up to other printer ecosystems. H\u00e4u\u00dfge works on OctoPrint\u2026",
-      "date_published": "2026-11-26T11:43:21+00:00",
-      "authors": [
-        {
-          "name": "3D Printing Industry",
-          "url": "https://3dprintingindustry.com"
-        }
-      ],
-      "ai_score": 66,
-      "_quality": 68,
-      "_relevance": 88,
-      "_local": 0,
-      "_theme_score": 46,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 41,
-      "_keyword_matches": 0,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://3dprintingindustry.com/wp-content/uploads/2026/11/Captura-de-pantalla-2026-11-25-a-las-10.12.05-p.m-150x100.png",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-11-30T06:06:20.287873+00:00"
-      },
-      "_boosted_score": 66
-    },
-    "held_date": "2026-12-01",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
   },
   "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/": {
     "article": {
@@ -1004,46 +709,6 @@
     "target_focus_name": "Wildfire & Climate Resilience",
     "status": "held"
   },
-  "https://www.simon42.com/homekit-secure-video-home-assistant/": {
-    "article": {
-      "id": "https://www.simon42.com/homekit-secure-video-home-assistant/",
-      "url": "https://www.simon42.com/homekit-secure-video-home-assistant/",
-      "title": "[simon42.com] Home Assistant Beta enables camera recordings with HomeKit Secure Video in Apple Home",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.simon42.com%2Fhomekit-secure-video-home-assistant%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe second beta of the smart home software Home Assistant 2026.12 makes it possible for the first time to connect cameras via the HomeKit Bridge and save their recordings with HomeKit Secure Video in Apple Home. Until now, the Bridge only transmitted live video; additional software was needed for recordings. Requirements include an Apple home hub, an iCloud+ subscription, a motion sensor, and setting up the camera as a standalone HomeKit accessory. Recording must be enabled separately for each camera.\n\nRecordings only start when motion is detected. As a result, the first few seconds may be missing. Home Assistant recommends H.264 streams, since conversion via FFmpeg uses processing power. In the developer test, an H.265 source failed to meet the Apple home hub\u2019s time limit. The final version is planned for December 2, 2026; until then, beta features may still change.",
-      "summary": "The second beta of the smart home software Home Assistant 2026.12 makes it possible for the first time to connect cameras via the HomeKit Bridge and save their recordings with HomeKit Secure Video in Apple Home. Until now, the Bridge only transmitted live video; additional software was needed for",
-      "_excerpt": "The second beta of the smart home software Home Assistant 2026.12 makes it possible for the first time to connect cameras via the HomeKit Bridge and save their recordings with HomeKit Secure Video in Apple Home. Until now, the Bridge only transmitted live video; additional software was needed for recordings. Requirements include an Apple home hub, an iCloud+ subscription, a motion sensor, and setting up the camera as a standalone HomeKit accessory. Recording must be enabled separately for each camera (smarthomeassistent.de, ifun.de, simon42.com). Recordings only start when motion is detected. As a result, the first few seconds may be missing. Home Assistant recommends H.264 streams, since conversion via FFmpeg uses processing power. In the developer test, an H.265 source failed to meet the Apple home hub\u2019s time limit (smarthomeassistent.de, simon42.com). The final version is planned for December 2, 2026; until then, beta features may still change (ifun.de, stadt-bremerhaven.de). New controls: The redesigned dialog operates shutters and blinds using a device graphic, dedicated Open, Stop, and Close buttons, and saved favorite positions (ifun.de, stadt-bremerhaven.de). Camera player: A dedicated player standardizes the camera view across browsers and apps, and offers zoom, picture-in-picture, and full-screen mode (ifun.de, stadt-bremerhaven.de). Further changes: Home Assistant Cloud is being renamed Home Assistant Link, while subscriptions and features such as remote access and voice assistants continue unchanged (ifun.de, stadt-bremerhaven.de, simon42.com).",
-      "date_published": "2026-11-26T14:42:00+00:00",
-      "authors": [
-        {
-          "name": "simon42.com",
-          "url": "https://www.simon42.com"
-        }
-      ],
-      "ai_score": 58,
-      "_quality": 50,
-      "_relevance": 80,
-      "_local": 0,
-      "_theme_score": 20,
-      "_theme_score_raw": 3,
-      "_kite_sources": 4,
-      "_kite_context": "",
-      "_composite_podcast": 30,
-      "_keyword_matches": 0,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 58,
-      "_body": "The second beta of the smart home software Home Assistant 2026.12 makes it possible for the first time to connect cameras via the HomeKit Bridge and save their recordings with HomeKit Secure Video in Apple Home. Until now, the Bridge only transmitted live video; additional software was needed for recordings. Requirements include an Apple home hub, an iCloud+ subscription, a motion sensor, and setting up the camera as a standalone HomeKit accessory. Recording must be enabled separately for each camera (smarthomeassistent.de, ifun.de, simon42.com). Recordings only start when motion is detected. As a result, the first few seconds may be missing. Home Assistant recommends H.264 streams, since conversion via FFmpeg uses processing power. In the developer test, an H.265 source failed to meet the Apple home hub\u2019s time limit (smarthomeassistent.de, simon42.com). The final version is planned for December 2, 2026; until then, beta features may still change (ifun.de, stadt-bremerhaven.de). New controls: The redesigned dialog operates shutters and blinds using a device graphic, dedicated Open, Stop, and Close buttons, and saved favorite positions (ifun.de, stadt-bremerhaven.de). Camera player: A dedicated player standardizes the camera view across browsers and apps, and offers zoom, picture-in-picture, and full-screen mode (ifun.de, stadt-bremerhaven.de). Further changes: Home Assistant Cloud is being renamed Home Assistant Link, while subscriptions and features such as remote access and voice assistants continue unchanged (ifun.de, stadt-bremerhaven.de, simon42.com)."
-    },
-    "held_date": "2026-11-28",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://wltribune.com/2026/11/26/a-milestone-with-four-paws-wounded-warriors-pairs-500th-service-dog/": {
     "article": {
       "id": "https://wltribune.com/2026/11/26/a-milestone-with-four-paws-wounded-warriors-pairs-500th-service-dog/",
@@ -1083,46 +748,6 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "aired_early"
-  },
-  "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust": {
-    "article": {
-      "id": "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust",
-      "url": "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust",
-      "title": "[Castanet.net - Canada] New commissioner has a plan to bring back Indigenous languages \u2014 and rebuild trust",
-      "content_html": "<img src=\"https://www.castanet.net/content/2026/11/84219e80b62b55bf5f9c895d462fe82cf023c54e684b6b1ed5120884a028f3b4.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F639425%2FNew-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nWhen Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\"\n\nHer parents didn't speak English. Neither did she. Her childhood home in Saulteaux Firs...",
-      "summary": "When Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\" Her parents didn't speak English. Neither did she. Her childhood home in Saulteaux Firs...",
-      "_excerpt": "When Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\" Her parents didn't speak English. Neither did she. Her childhood home in Saulteaux Firs...",
-      "date_published": "2026-11-28T22:40:00+00:00",
-      "authors": [
-        {
-          "name": "Castanet.net - Canada",
-          "url": "https://castanet.net"
-        }
-      ],
-      "ai_score": 64,
-      "_quality": 70,
-      "_relevance": 72,
-      "_local": 35,
-      "_theme_score": 68,
-      "_theme_score_raw": 10,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 67,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.castanet.net/content/2026/11/84219e80b62b55bf5f9c895d462fe82cf023c54e684b6b1ed5120884a028f3b4.jpg",
-      "_boosted_score": 64,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-11-29",
-    "target_date": "2026-12-03",
-    "target_weekday": 3,
-    "target_focus_slug": "guardians-stewardship",
-    "target_focus_name": "Guardians & Land Stewardship",
     "status": "aired_early"
   },
   "https://www.theglobeandmail.com/canada/british-columbia/article-bc-weather-rain-storms/": {
@@ -1253,49 +878,6 @@
     "target_focus_name": "Health, Wellness & Aging",
     "status": "held"
   },
-  "https://www.theverge.com/tech/1043228/android-play-store-google-developer-address-eu": {
-    "article": {
-      "id": "https://www.theverge.com/tech/1043228/android-play-store-google-developer-address-eu",
-      "url": "https://www.theverge.com/tech/1043228/android-play-store-google-developer-address-eu",
-      "title": "[The Verge] Android app developers will soon have to share their address publicly",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Ftech%2F1043228%2Fandroid-play-store-google-developer-address-eu\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIndependent Android app developers are worried about their privacy after Google announced that from next year many of them will be required to share a phone number and address publicly. The policy change is intended to meet European Union regulations under the Digital Services Act, but Google says contact details will be made public worldwide. [\u2026]",
-      "summary": "Independent Android app developers are worried about their privacy after Google announced that from next year many of them will be required to share a phone number and address publicly. The policy change is intended to meet European Union regulations under the Digital Services Act, but Google says",
-      "_excerpt": "Independent Android app developers are worried about their privacy after Google announced that from next year many of them will be required to share a phone number and address publicly. The policy change is intended to meet European Union regulations under the Digital Services Act, but Google says contact details will be made public worldwide. [\u2026]",
-      "date_published": "2026-11-26T17:06:24+00:00",
-      "authors": [
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 82,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 72,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News",
-      "_boosted_score": 60
-    },
-    "held_date": "2026-11-30",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://www.sciencedaily.com/releases/2026/11/261128014306.htm": {
     "article": {
       "id": "https://www.sciencedaily.com/releases/2026/11/261128014306.htm",
@@ -1373,46 +955,6 @@
     "target_focus_name": "Wildfire & Climate Resilience",
     "status": "held"
   },
-  "https://techcrunch.com/2026/11/20/a-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online/": {
-    "article": {
-      "id": "https://techcrunch.com/2026/11/20/a-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online/",
-      "url": "https://techcrunch.com/2026/11/20/a-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online/",
-      "title": "[TechCrunch] A transcription firm used by police, prosecutors, and tech giants exposed customer data online",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Ftechcrunch.com%2F2026%2F11%2F20%2Fa-transcription-firm-used-by-police-prosecutors-and-tech-giants-exposed-customer-data-online%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nExclusive: A simple security lapse exposed transcriptions of police interviews and bodycam footage on a cloud server without a password.",
-      "summary": "Exclusive: A simple security lapse exposed transcriptions of police interviews and bodycam footage on a cloud server without a password.",
-      "_excerpt": "Exclusive: A simple security lapse exposed transcriptions of police interviews and bodycam footage on a cloud server without a password.",
-      "date_published": "2026-11-20T15:46:07+00:00",
-      "authors": [
-        {
-          "name": "TechCrunch",
-          "url": "https://techcrunch.com"
-        }
-      ],
-      "ai_score": 40,
-      "_quality": 65,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 77,
-      "_theme_score_raw": 10,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 57,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "_boosted_score": 40
-    },
-    "held_date": "2026-11-30",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://www.sootoday.com/national-news/theres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231": {
     "article": {
       "id": "https://www.sootoday.com/national-news/theres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231",
@@ -1452,54 +994,6 @@
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
-  },
-  "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/": {
-    "article": {
-      "id": "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/",
-      "url": "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/",
-      "title": "[Williams Lake Tribune] \u2018Lawyering up\u2019: B.C. First Nations leaders warn incoming government on DRIPA repeal",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F11%2F27%2Flawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nCaroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia\u2019s First Nations leaders say they want to work with the incoming Conservative government, but have so far been sidelined amid signals of a more adversarial approach to Indigenous rights. \u201cWe need to meet with the premier, attorney general, and all the ministers, because I just want to get back to work,\u201d said Robert Phillips of First Nations Summit and the First Nations Leadership Council in an interview. Premier Lorne Doerkson put Indigenous affairs",
-      "summary": "Caroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia\u2019s First Nations leaders say they want to work with the incoming Conservative government, but have so far been sidelined amid signals of a more adversarial approach to",
-      "_excerpt": "Caroline Elliott talked to reporters at the B.C. legislature on Nov. 19, 2026, prior to being sworn in as an MLA. British Columbia\u2019s First Nations leaders say they want to work with the incoming Conservative government, but have so far been sidelined amid signals of a more adversarial approach to Indigenous rights. \u201cWe need to meet with the premier, attorney general, and all the ministers, because I just want to get back to work,\u201d said Robert Phillips of First Nations Summit and the First Nations Leadership Council in an interview. Premier Lorne Doerkson put Indigenous affairs front-and-centre in his mandate letter to new Attorney General Caroline Elliott, tasking her with repealing the Declaration on the Rights of Indigenous Peoples Act and defending private property rights against Aboriginal title claims. But First Nations leaders oppose any changes to or repeal of DRIPA, arguing it provides a reliable framework for government-to-government relations. They say repeal will create uncertainty, especially with so many large resource projects underway that rely on Indigenous consent. Phillips warns of \u201cdire consequences\u201d and endless court action if the DRIPA is repealed without something meaningful to replace it. Elliott is a well-known commentator on Aboriginal affairs, and holds a related PhD. But her stances stir controversy, especially her argument that Indigenous sovereignty can undermine democratic principles. She has called for not just the repeal of DRIPA, but constitutional change. \u201cJust repealing one law isn\u2019t enough,\u201d she said in an Instagram reel released when she was running for Conservative leadership, adding, \u201cI\u2019ll lead the way on bold constitutional change because we can\u2019t just sit by and accept the idea that it\u2019s impossible.\u201d In her first week as attorney general, Elliott declined interviews and held no press conferences. A written statement from her ministry takes a more conciliatory tone, saying the attorney general\u2019s office will remain dedicated",
-      "date_published": "2026-11-27T23:55:00+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 82,
-      "_quality": 80,
-      "_relevance": 80,
-      "_local": 88,
-      "_theme_score": 59,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 67,
-      "_keyword_matches": 1,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": false,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-11-30T06:06:20.287873+00:00"
-      },
-      "_boosted_score": 82,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-12-01",
-    "target_date": "2026-12-03",
-    "target_weekday": 3,
-    "target_focus_slug": "guardians-stewardship",
-    "target_focus_name": "Guardians & Land Stewardship",
-    "status": "aired_early"
   },
   "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/": {
     "article": {
@@ -1661,45 +1155,6 @@
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   },
-  "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/": {
-    "article": {
-      "id": "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/",
-      "url": "https://blog.adafruit.com/2026/11/30/a-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor/",
-      "title": "[Adafruit Blog] A passive USB 1.1 packet sniffer using the RP2040 PIO coprocessor",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F11%2F30%2Fa-passive-usb-1-1-packet-sniffer-using-the-rp2040-pio-coprocessor%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n\u00c2ngelo Mois\u00e9s Alves has released USBSnifferPIO_RP2040 on GitHub. It\u2019s a USB packet sniffer which runs on a Raspberry Pi Pico. It reads the traffic between a computer and a USB device. Both ends keep working as normal while it listens. The RP2040\u2019s own USB hardware can act as a host or a device. The sniffer [\u2026]",
-      "summary": "\u00c2ngelo Mois\u00e9s Alves has released USBSnifferPIO_RP2040 on GitHub. It\u2019s a USB packet sniffer which runs on a Raspberry Pi Pico. It reads the traffic between a computer and a USB device. Both ends keep working as normal while it listens. The RP2040\u2019s own USB hardware can act as a host or a device. The",
-      "_excerpt": "\u00c2ngelo Mois\u00e9s Alves has released USBSnifferPIO_RP2040 on GitHub. It\u2019s a USB packet sniffer which runs on a Raspberry Pi Pico. It reads the traffic between a computer and a USB device. Both ends keep working as normal while it listens. The RP2040\u2019s own USB hardware can act as a host or a device. The sniffer [\u2026]",
-      "date_published": "2026-11-30T14:59:41+00:00",
-      "authors": [
-        {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 80,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 22,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 31,
-      "_keyword_matches": 0,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 61
-    },
-    "held_date": "2026-12-01",
-    "target_date": "2026-12-02",
-    "target_weekday": 2,
-    "target_focus_slug": "digital-life-security",
-    "target_focus_name": "Digital Life & Security",
-    "status": "released",
-    "release_date": "2026-12-02"
-  },
   "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/": {
     "article": {
       "id": "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/",
@@ -1744,7 +1199,7 @@
       "id": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
       "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
       "title": "[The Verge] Anthropic says its AI hasn\u2019t broken current encryption standards",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fai-artificial-intelligence%2F1047388%2Fa-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nEarly Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fai-artificial-intelligence%2F1047388%2Fa-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nEarly Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
       "summary": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research,",
       "_excerpt": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
       "date_published": "2026-11-30T23:06:28+00:00",
@@ -1758,11 +1213,11 @@
       "_quality": 83,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 77,
-      "_theme_score_raw": 14,
+      "_theme_score": 41,
+      "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 72,
+      "_composite_podcast": 48,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
@@ -1772,9 +1227,14 @@
         "subscriber-access"
       ],
       "_subscriber_access": "Apple News",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-02T06:12:31.481588+00:00"
+      },
       "_boosted_score": 65
     },
-    "held_date": "2026-12-02",
+    "held_date": "2026-12-03",
     "target_date": "2026-12-06",
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
@@ -1786,7 +1246,7 @@
       "id": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
       "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
       "title": "[MIT Technology Review] Here\u2019s what you need to know about AI\u2019s potential threat to encryption",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.technologyreview.com%2F2026%2F11%2F30%2F1150115%2Fexplain-ai-potential-threat-encryption%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nMIT Technology Review\u00a0Explains:\u00a0Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next.\u00a0You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.technologyreview.com%2F2026%2F11%2F30%2F1150115%2Fexplain-ai-potential-threat-encryption%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nMIT Technology Review\u00a0Explains:\u00a0Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next.\u00a0You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
       "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers",
       "_excerpt": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
       "date_published": "2026-11-30T16:40:30+00:00",
@@ -1800,19 +1260,24 @@
       "_quality": 80,
       "_relevance": 75,
       "_local": 0,
-      "_theme_score": 77,
-      "_theme_score_raw": 14,
+      "_theme_score": 41,
+      "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 71,
+      "_composite_podcast": 47,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
       "_is_bonus": true,
       "_niche": false,
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-02T06:12:31.481588+00:00"
+      },
       "_boosted_score": 61
     },
-    "held_date": "2026-12-02",
+    "held_date": "2026-12-03",
     "target_date": "2026-12-06",
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
@@ -1824,7 +1289,7 @@
       "id": "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/",
       "url": "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/",
       "title": "[RealAgriculture] From fencing to forage, new program offers up to $25,000 for Prairie livestock producers",
-      "content_html": "<img src=\"https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2016/01/DSC0020.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Ffrom-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPrairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock production and healthy soil and water systems. They are also among the country's most threatened ecosystems,... Read More",
+      "content_html": "<img src=\"https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2016/01/DSC0020.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Ffrom-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPrairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock production and healthy soil and water systems. They are also among the country's most threatened ecosystems,... Read More",
       "summary": "Prairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock",
       "_excerpt": "Prairie livestock producers could receive up to $25,000 each to improve grazing infrastructure and pasture productivity through RangeFlex, a new program from Ducks Unlimited Canada (DUC). Canada's prairie grasslands provide habitat for migratory birds and pollinators while supporting livestock production and healthy soil and water systems. They are also among the country's most threatened ecosystems,... Read More",
       "date_published": "2026-12-01T17:48:37+00:00",
@@ -1838,20 +1303,25 @@
       "_quality": 62,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 65,
-      "_theme_score_raw": 8,
+      "_theme_score": 85,
+      "_theme_score_raw": 12,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 54,
+      "_composite_podcast": 66,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
       "_is_bonus": true,
       "_niche": false,
       "image": "https://www.realagriculture.com/cdn-cgi/image/w=1200,h=630,quality=70,fit=cover,f=auto,metadata=none/https://cdn.realagriculture.com/file/ramedia/uploads/2016/01/DSC0020.jpg",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-02T06:12:31.481588+00:00"
+      },
       "_boosted_score": 60
     },
-    "held_date": "2026-12-02",
+    "held_date": "2026-12-03",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
@@ -1899,6 +1369,251 @@
     "target_weekday": 3,
     "target_focus_slug": "guardians-stewardship",
     "target_focus_name": "Guardians & Land Stewardship",
+    "status": "released",
+    "release_date": "2026-12-03"
+  },
+  "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/": {
+    "article": {
+      "id": "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/",
+      "url": "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/",
+      "title": "[My East Kootenay Now] Coal mining in Elk Valley identified as major source of downstream pollution",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.myeastkootenaynow.com%2F59993%2Fnews%2Fenvironment%2Ffish-wildlife%2Fcoal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.myeastkootenaynow.com/wp-content/uploads/2026/11/Elk-River-Fernie-scaled-e1795631883243.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>Coal mining in the Elk Valley has been identified as the largest source of water pollution across the Elk-Kootenay watershed, according to the findings of a study more than two years in the making.</p>\n<p>The post <a href=\"https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/\">Coal mining in Elk Valley identified as major source of downstream pollution</a> appeared first on <a href=\"https://www.myeastkootenaynow.com\">My East Kootenay Now</a>.</p>",
+      "summary": "Coal mining in the Elk Valley has been identified as the largest source of water pollution across the Elk-Kootenay watershed, according to the findings of a study more than two years in the making. The post Coal mining in Elk Valley identified as major source of downstream pollution appeared first",
+      "_excerpt": "Coal mining in the Elk Valley has been identified as the largest source of water pollution across the Elk-Kootenay watershed, according to the findings of a study more than two years in the making. The post Coal mining in Elk Valley identified as major source of downstream pollution appeared first on My East Kootenay Now .",
+      "date_published": "2026-12-02T20:54:07+00:00",
+      "authors": [
+        {
+          "name": "My East Kootenay Now",
+          "url": "https://www.myeastkootenaynow.com"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 73,
+      "_relevance": 62,
+      "_local": 55,
+      "_theme_score": 86,
+      "_theme_score_raw": 14,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 82,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 62
+    },
+    "held_date": "2026-12-03",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill": {
+    "article": {
+      "id": "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill",
+      "url": "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill",
+      "title": "[feedstuffs.com] Congressional leaders race to complete five-year farm bill",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.feedstuffs.com%2Fpolicy%2Fboozman-rallies-congress-to-finish-farm-bill\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSenate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension. The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs.\n\nThe bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then. The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline.",
+      "summary": "Senate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension. The four committee leaders were",
+      "_excerpt": "Senate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension (feedstuffs.com, agdaily.com, thefencepost.com). The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs (thefencepost.com). The bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then (agdaily.com, thefencepost.com). The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline (thepoultrysite.com). Nutrition costs: The One Big Beautiful Bill Act would require states to cover part of Supplemental Nutrition Assistance Program (SNAP) costs starting Oct. 1, 2027. Committee leaders are discussing a two-year delay, while Senate Democrats seek a delay of at least two years (thefencepost.com). Fuel provisions: Boozman and House Agriculture Chairman Glenn \u201cGT\u201d Thompson said they expect the bill to allow year-round nationwide sales of E15 fuel (thefencepost.com). Pork rules: Thompson wants the bill to override California\u2019s Proposition 12 and a similar Massachusetts law (thefencepost.com).",
+      "date_published": "2026-12-01T17:37:18+00:00",
+      "authors": [
+        {
+          "name": "feedstuffs.com",
+          "url": "https://www.feedstuffs.com"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 65,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 75,
+      "_theme_score_raw": 6,
+      "_kite_sources": 4,
+      "_kite_context": "Perspective: National Chicken Council: The poultry trade group says the House and Senate committee bills would benefit chicken producers through provisions on hot rotisserie chicken in SNAP, poultry disease monitoring, broiler export support and disaster assistance. (The Poultry Site)\nPerspective: Sen. Amy Klobuchar, Senate Agriculture Committee ranking member: Klobuchar says voters are concerned about grocery costs, including the effects of SNAP cuts. (The Fence Post)\nPerspective: American Meat Producers Association: The association represents pork producers complying with Proposition 12 and backed a letter from 500 farmers urging Congress not to include the Save Our Bacon Act in the farm bill or similar legislation. (The Fence Post)\nTimeline: 2018: The current farm bill was signed into law (agdaily.com, thefencepost.com)\nTimeline: 2023: The farm bill expired; Congress continued programs through annual extensions (agdaily.com, thefencepost.com)\nTimeline: April 2026: The House passed the Farm, Food, and National Security Act (thepoultrysite.com)\nTimeline: September 2026: The Senate Agriculture Committee advanced its farm bill version (thepoultrysite.com)\nBackground: Disputes over SNAP and mandatory country-of-origin labeling had stalled Senate negotiations (agdaily.com). More than 400 agriculture, food and rural groups said prospects for bipartisan passage were better than at any other point in recent negotiations.",
+      "_composite_podcast": 65,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_us_policy": true,
+      "_us_policy_scope": "out-of-jurisdiction",
+      "tags": [
+        "us-policy"
+      ],
+      "_boosted_score": 62,
+      "_body": "Senate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension (feedstuffs.com, agdaily.com, thefencepost.com). The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs (thefencepost.com). The bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then (agdaily.com, thefencepost.com). The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline (thepoultrysite.com). Nutrition costs: The One Big Beautiful Bill Act would require states to cover part of Supplemental Nutrition Assistance Program (SNAP) costs starting Oct. 1, 2027. Committee leaders are discussing a two-year delay, while Senate Democrats seek a delay of at least two years (thefencepost.com). Fuel provisions: Boozman and House Agriculture Chairman Glenn \u201cGT\u201d Thompson said they expect the bill to allow year-round nationwide sales of E15 fuel (thefencepost.com). Pork rules: Thompson wants the bill to override California\u2019s Proposition 12 and a similar Massachusetts law (thefencepost.com)."
+    },
+    "held_date": "2026-12-03",
+    "target_date": "2026-12-08",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://www.hobbyfarms.com/wind-chill-livestock/": {
+    "article": {
+      "id": "https://www.hobbyfarms.com/wind-chill-livestock/",
+      "url": "https://www.hobbyfarms.com/wind-chill-livestock/",
+      "title": "[Hobby Farms] Wind Chill: How Winter Wind Affects Livestock",
+      "content_html": "<img src=\"https://img.hobbyfarms.com/wind-chill-scaled.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hobbyfarms.com%2Fwind-chill-livestock%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026]</p>\n<p>The post <a href=\"https://www.hobbyfarms.com/wind-chill-livestock/\">Wind Chill: How Winter Wind Affects Livestock</a> appeared first on <a href=\"https://www.hobbyfarms.com\">Hobby Farms</a>.</p>",
+      "summary": "Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help",
+      "_excerpt": "Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026] The post Wind Chill: How Winter Wind Affects Livestock appeared first on Hobby Farms .",
+      "date_published": "2026-12-02T19:19:16+00:00",
+      "authors": [
+        {
+          "name": "Hobby Farms",
+          "url": "https://www.hobbyfarms.com"
+        }
+      ],
+      "ai_score": 61,
+      "_quality": 50,
+      "_relevance": 75,
+      "_local": 30,
+      "_theme_score": 75,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://img.hobbyfarms.com/wind-chill-scaled.jpeg",
+      "_boosted_score": 61
+    },
+    "held_date": "2026-12-03",
+    "target_date": "2026-12-08",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/": {
+    "article": {
+      "id": "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/",
+      "url": "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/",
+      "title": "[Resilience.org] Beyond \u2018saving the planet\u2019: Could a culture of care for nature transform conservation?",
+      "content_html": "<img src=\"https://www.resilience.org/wp-content/uploads/2026/11/Whanganui_River.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.resilience.org%2Fstories%2F2026-11-27%2Fbeyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe idea of caring for nature as we would for kin or neighbours is gaining traction globally. Yet it remains radical in a world that mostly treats nature as a resource or a problem to be managed.",
+      "summary": "The idea of caring for nature as we would for kin or neighbours is gaining traction globally. Yet it remains radical in a world that mostly treats nature as a resource or a problem to be managed.",
+      "_excerpt": "The idea of caring for nature as we would for kin or neighbours is gaining traction globally. Yet it remains radical in a world that mostly treats nature as a resource or a problem to be managed.",
+      "date_published": "2026-11-27T08:00:11+00:00",
+      "authors": [
+        {
+          "name": "Resilience.org",
+          "url": "https://www.resilience.org"
+        }
+      ],
+      "ai_score": 48,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 87,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 59,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.resilience.org/wp-content/uploads/2026/11/Whanganui_River.jpg",
+      "_boosted_score": 48
+    },
+    "held_date": "2026-12-03",
+    "target_date": "2026-12-04",
+    "target_weekday": 4,
+    "target_focus_slug": "conservation-environment",
+    "target_focus_name": "Conservation & the Environment",
+    "status": "held"
+  },
+  "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/": {
+    "article": {
+      "id": "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/",
+      "url": "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/",
+      "title": "[Resilience.org] Seed banks buffer Central American farmers against climate change",
+      "content_html": "<img src=\"https://www.resilience.org/wp-content/uploads/2026/12/Seed-Banks_1400x840-1024x683.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.resilience.org%2Fstories%2F2026-12-01%2Fseed-banks-buffer-central-american-farmers-against-climate-change%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nHeirloom seeds can bolster the resilience of rural farming communities.",
+      "summary": "Heirloom seeds can bolster the resilience of rural farming communities.",
+      "_excerpt": "Heirloom seeds can bolster the resilience of rural farming communities.",
+      "date_published": "2026-12-01T08:00:16+00:00",
+      "authors": [
+        {
+          "name": "Resilience.org",
+          "url": "https://www.resilience.org"
+        }
+      ],
+      "ai_score": 61,
+      "_quality": 65,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 87,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.resilience.org/wp-content/uploads/2026/12/Seed-Banks_1400x840-1024x683.jpg",
+      "_boosted_score": 61
+    },
+    "held_date": "2026-12-03",
+    "target_date": "2026-12-08",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://newatlas.com/physics/physicists-flip-atom-experiment/": {
+    "article": {
+      "id": "https://newatlas.com/physics/physicists-flip-atom-experiment/",
+      "url": "https://newatlas.com/physics/physicists-flip-atom-experiment/",
+      "title": "[New Atlas] Physicists flip an atom's magnetic heart in 'impossible' experiment",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fphysics%2Fphysicists-flip-atom-experiment%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Graphic of nuclear spin\" src=\"https://assets.newatlas.com/dims4/default/e565028/2147483647/strip/true/crop/2000x1500+0+0/resize/1280x960!/format/webp/quality/90/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F11%2Fdd%2Fa3e663404bb3ab4ee8efaf740dcd%2Fnuclear-spin-experiment.jpg\"/><p>A magnetic switch buried deep within an atom\u2019s heart has been flipped in a baffling new experiment, giving physicists both a mystery to solve and potentially a handy new tool in quantum technology.</p><p><a href=\"https://newatlas.com/physics/physicists-flip-atom-experiment/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://refractor.io/physics/\">Physics</a>, <a href=\"https://refractor.io/science/\">Science</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/electrons/\" rel=\"tag\">Electrons</a>, <a href=\"https://newatlas.com/tag/nucleus/\" rel=\"tag\">Nucleus</a>, <a href=\"https://newatlas.com/tag/quantum-mechanics/\" rel=\"tag\">Quantum Mechanics</a>, <a href=\"https://newatlas.com/tag/electromagnetic/\" rel=\"tag\">Electromagnetic</a>, <a href=\"https://newatlas.com/tag/delft-university-of-technology/\" rel=\"tag\">Delft University of Technology</a>, <a href=\"https://newatlas.com/tag/physics/\" rel=\"tag\">Physics</a>, <a href=\"https://newatlas.com/tag/experimental/\" rel=\"tag\">Experimental</a></p></p>",
+      "summary": "A magnetic switch buried deep within an atom\u2019s heart has been flipped in a baffling new experiment, giving physicists both a mystery to solve and potentially a handy new tool in quantum technology. Continue Reading Category: Physics , Science Tags: Electrons , Nucleus , Quantum Mechanics ,",
+      "_excerpt": "A magnetic switch buried deep within an atom\u2019s heart has been flipped in a baffling new experiment, giving physicists both a mystery to solve and potentially a handy new tool in quantum technology. Continue Reading Category: Physics , Science Tags: Electrons , Nucleus , Quantum Mechanics , Electromagnetic , Delft University of Technology , Physics , Experimental",
+      "date_published": "2026-11-20T01:03:00+00:00",
+      "authors": [
+        {
+          "name": "New Atlas",
+          "url": "https://newatlas.com"
+        }
+      ],
+      "ai_score": 28,
+      "_quality": 65,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 41,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 47,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-01T06:11:47.927252+00:00"
+      },
+      "_boosted_score": 28
+    },
+    "held_date": "2026-12-03",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   }
 }
