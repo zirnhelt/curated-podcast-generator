@@ -879,3 +879,12 @@ opener; the list shows each line once; and Python checks the greeting: one that 
 greeting whole or on its first two words (`COLD_OPEN_GREETING_WORDS`, so "Hey there, morning" repeats
 "Hey there, good to have you") gets one more try naming both, about $0.0009 on Haiku 5.5. A second
 repeat airs and `degrade()`s `script/cold-open-greeting`, so the review sees it.
+
+## Technical stories in plain language (2026-12-03, the producer's call)
+
+With the Repair-day floor the producer asked to "level up the deeply technical articles into more
+accessible language". The script prompt's roundup and deep-dive rules now say: a handy rural household
+follows every story; tell what a technical thing does and what it means for someone who fixes their
+own gear before any model number, spec or part name, and give a technical term a few plain words the
+first time. Every fact stays. Both the cached system prompt and the legacy single prompt carry it; the
+polish prompts are unchanged. About 120 tokens in the cached system prompt.
