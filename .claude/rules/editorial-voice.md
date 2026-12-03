@@ -67,7 +67,7 @@ paths:
 - **Never `git fetch --depth` over the full checkout**: a shallow repo answers `git log --since` with one commit and no error.
 - **Protect the segment; never force it.** A NONE or a guard drop gets one retry, with upstream changes and the refusal reason (`script/meta-moment/retry`); a failed call degrades; the splice falls back to the deep dive; and a Sunday that ships without it turns the run red (last step, after deploy).
 
-**Inbound mail** (`email_ingest.py`). `podcasts/email_queue.json` is public: senders are masked and contact details redacted at ingest.
+**Inbound mail** (`email_ingest.py`). `podcasts/email_queue.json` lives in the private `zirnhelt/curator-data` repo (CI checks it out into `_data/`; reach it via `config_loader.private_path()`), because a masked sender plus a signed body still names the listener. Senders are masked and contact details redacted at ingest too. The producer's own address comes from the `PRODUCER_EMAILS` secret, never `blocklist.json`.
 - "From the producer" is decided at ingest (`is_producer_sender`, stamped `from_producer`); never re-derive it from the masked address. It takes the exact parsed address **and** Gmail's DMARC pass for its domain (`_gmail_dmarc_pass`: every `dmarc=` result must pass); anything less is a listener.
 - The block header stays `LISTENER CORRECTIONS`; attribution is per item.
 - A correction airs as the final beat of the next roundup (`docs/corrections-policy.md`); a production correction with `air_date` waits for that day. **Every point of a production correction airs** (`_PRODUCTION_POINTS_RULE`, in the block and the polish's ground truth): condense, never drop a point.

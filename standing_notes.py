@@ -42,11 +42,12 @@ from config_loader import (
     json_output_config,
     load_standing_notes,
     message_text,
+    private_path,
     thinking_off,
 )
 
 BASE_DIR = Path(__file__).parent
-EMAIL_QUEUE_FILE = BASE_DIR / "podcasts" / "email_queue.json"
+EMAIL_QUEUE_FILE = private_path("podcasts/email_queue.json")
 LEDGER_FILE = BASE_DIR / "podcasts" / "standing_notes_ledger.json"
 NOTES_FILE = BASE_DIR / "config" / "standing_notes.txt"
 PR_BODY_FILE = BASE_DIR / "standing_notes_pr.md"
@@ -188,7 +189,8 @@ def write_proposals(proposals: list[dict[str, str]], today: str) -> None:
             "**Close** to decline: they will not be proposed again.",
             "Edit the wording in this PR before merging if it's not quite right.",
             ""]
-    body += [f"- **{p['note']}** _(from: {p['from_subject']})_" for p in proposals]
+    # No email subject: the PR is public and the mail is curator-data's.
+    body += [f"- **{p['note']}**" for p in proposals]
     PR_BODY_FILE.write_text("\n".join(body) + "\n", encoding="utf-8")
 
 

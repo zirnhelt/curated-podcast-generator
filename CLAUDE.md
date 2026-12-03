@@ -162,6 +162,7 @@ The full rule, and the story behind it, is in the rule file and decision record 
 - Billing walls are recognised by credit wording; an `except` that falls back calls `_abort_if_billing_wall` first (operations).
 - Every Sonnet or Opus call goes through `send_claude` or `create_message`; a small or structured call passes `thinking=thinking_off(model)` (api-cost).
 - Never `git fetch --depth` over the full checkout (editorial-voice).
+- Listener mail (`podcasts/email_queue.json`) and the reader's ratings live in the private `zirnhelt/curator-data` repo (`CURATOR_DATA_TOKEN`); never commit or deploy them here (editorial-voice).
 
 ## API Cost Discipline
 

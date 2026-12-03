@@ -39,6 +39,12 @@ inputs:
       ::warning:: — but only after three genuine rebase+push attempts.
     required: false
     default: 'false'
+  working-directory:
+    description: >
+      Repository to commit in. "_data" is the private curator-data checkout
+      (reader data and listener mail); "." is this repo.
+    required: false
+    default: '.'
   attempts:
     description: How many rebase+push attempts before giving up.
     required: false
@@ -65,9 +71,11 @@ runs:
         INPUT_BRANCH: ${{ inputs.branch }}
         INPUT_FATAL: ${{ inputs.fatal }}
         INPUT_ATTEMPTS: ${{ inputs.attempts }}
+        INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
       run: |
         set +e
         set -uo pipefail
+        cd "$INPUT_WORKING_DIRECTORY" || { echo "::error::no checkout at $INPUT_WORKING_DIRECTORY"; exit 1; }
 
         git config user.name "github-actions[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"

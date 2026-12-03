@@ -21,10 +21,20 @@ jobs:
     # the ceiling is GitHub's 6-hour default, so the next stall would burn a
     # runner all day and still explain nothing. Fail fast and legibly instead.
     timeout-minutes: 10
+    env:
+      # Listener mail (the email queue) lives in the private curator-data repo.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -37,7 +47,7 @@ jobs:
           pip install -r requirements-lock.txt
 
       - name: Ensure podcasts directory exists
-        run: mkdir -p podcasts
+        run: mkdir -p _data/podcasts
 
       - name: Ingest new emails from Gmail
         env:
@@ -45,16 +55,16 @@ jobs:
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_LABEL: ${{ secrets.GMAIL_LABEL }}
+          PRODUCER_EMAILS: ${{ secrets.PRODUCER_EMAILS }}
         run: python email_ingest.py
 
       - name: Stamp ingest time
         id: stamp
         run: echo "at=$(date -u '+%Y-%m-%d %H:%M UTC')" >> "$GITHUB_OUTPUT"
 
-      - name: Commit queue changes
+      - name: Commit the email queue to curator-data
         uses: ./.github/actions/commit-push
         with:
-          message: Auto-ingest emails [skip ci] - ${{ steps.stamp.outputs.at }}
-          fatal: 'true'
+          working-directory: _data
+          message: Auto-ingest emails - ${{ steps.stamp.outputs.at }} [skip ci]
           paths: podcasts/email_queue.json
-        continue-on-error: true

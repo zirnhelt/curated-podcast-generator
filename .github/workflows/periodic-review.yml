@@ -31,6 +31,9 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
+    env:
+      # The verdict table (the producer's ratings) is written to curator-data, never reviews/.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
@@ -41,6 +44,13 @@ jobs:
           # shipped as a header and nothing else — silently, because an empty
           # log and a quiet week are the same answer.
           fetch-depth: 0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -62,9 +72,9 @@ jobs:
       - name: Run script review
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          # The verdict table reads super-rss-feed's public feedback files, about 29 requests.
-          # Unauthenticated, a shared runner IP gets 60 an hour for everyone on it.
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The verdict table reads the reader's ratings in the private curator-data repo,
+          # about 29 requests; this token is the only one with read access there.
+          GH_TOKEN: ${{ secrets.CURATOR_DATA_TOKEN }}
           DAYS_TO_REVIEW: ${{ steps.params.outputs.days }}
         run: |
           python review_scripts.py --days "$DAYS_TO_REVIEW" --output file
@@ -108,6 +118,13 @@ jobs:
           fatal: 'true'
           paths: reviews/
 
+      - name: Commit the verdict table to curator-data
+        uses: ./.github/actions/commit-push
+        with:
+          working-directory: _data
+          message: Add verdict table ${{ steps.stamp.outputs.date }}
+          paths: reviews/
+
   # The week's correction and feedback emails -> proposed standing notes, as a
   # PR the producer merges or closes. Never auto-merged: email text is
   # untrusted, and config/standing_notes.txt reaches every script prompt. One
@@ -119,10 +136,20 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    env:
+      # Listener mail (the email queue) lives in the private curator-data repo.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Skip while a proposal PR is open
         id: pending

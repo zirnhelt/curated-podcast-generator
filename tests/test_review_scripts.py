@@ -304,18 +304,23 @@ class TestBuildVerdictSection:
         out = rs.build_verdict_section(TODAY)
         assert "could not be built (RuntimeError)" in out
 
-    def test_main_puts_it_ahead_of_the_model_report(self, tmp_path, monkeypatch):
-        """The issue body keeps the first 65,000 characters: a cut should take the long model
-        report, never the table that decides the polish trial."""
+    def test_main_keeps_the_table_out_of_the_public_report(self, tmp_path, monkeypatch, capsys):
+        """The table is the producer's ratings: it goes to curator-data, never to reviews/,
+        the public issue or the public Actions log."""
         monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv("CURATOR_DATA_DIR", str(tmp_path / "_data"))
+        (tmp_path / "_data").mkdir()
         monkeypatch.setattr(rs, "fetch_verdicts_safely", lambda today: ({}, None))
         monkeypatch.setattr(rs, "run_review", lambda days, notes: "MODEL REPORT")
         monkeypatch.setattr(rs, "build_verdict_section",
                             lambda today, fetched: "## Listener verdicts by polish arm\n\nTABLE\n")
-        monkeypatch.setattr(sys, "argv", ["review_scripts.py", "--output", "file"])
+        monkeypatch.setattr(sys, "argv", ["review_scripts.py", "--output", "both"])
         rs.main()
-        saved = next((tmp_path / "reviews").glob("review_*.md")).read_text()
-        assert saved.index("## Listener verdicts by polish arm") < saved.index("MODEL REPORT")
+        public = next((tmp_path / "reviews").glob("review_*.md")).read_text()
+        private = next((tmp_path / "_data" / "reviews").glob("verdicts_*.md")).read_text()
+        assert "MODEL REPORT" in public and "TABLE" not in public
+        assert "TABLE" in private and "MODEL REPORT" not in private
+        assert "TABLE" not in capsys.readouterr().out
 
 
 def _commented(when, verdict, segments=None, note=None, reasons=()):
@@ -371,6 +376,8 @@ class TestEpisodeCommentary:
 
     def test_main_reads_the_verdicts_once_and_hands_them_to_both(self, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv("CURATOR_DATA_DIR", str(tmp_path / "_data"))
+        (tmp_path / "_data").mkdir()
         reads = []
         # main() reads the real clock: a pinned date aged out of the 7-day window on 2026-10-26.
         yesterday = (rs.datetime.utcnow().date() - rs.timedelta(days=1)).isoformat()
@@ -383,8 +390,28 @@ class TestEpisodeCommentary:
         rs.main()
         assert len(reads) == 1
         assert "Wrong mayor named." in seen["notes"]
-        saved = next((tmp_path / "reviews").glob("review_*.md")).read_text()
-        assert "“Wrong mayor named.”" in saved
+        private = next((tmp_path / "_data" / "reviews").glob("verdicts_*.md")).read_text()
+        assert "“Wrong mayor named.”" in private
+
+    def test_a_note_the_model_quotes_is_scrubbed_from_the_public_report(self, tmp_path, monkeypatch, capsys):
+        monkeypatch.chdir(tmp_path)
+        monkeypatch.setenv("CURATOR_DATA_DIR", str(tmp_path / "_data"))
+        (tmp_path / "_data").mkdir()
+        yesterday = (rs.datetime.utcnow().date() - rs.timedelta(days=1)).isoformat()
+        verdicts = {yesterday: _commented(yesterday, "skip", note="Wrong  mayor\nnamed.")}
+        monkeypatch.setattr(rs, "fetch_verdicts_safely", lambda today: (verdicts, None))
+        monkeypatch.setattr(rs, "run_review", lambda days, notes: 'They said "Wrong mayor named." twice.')
+        monkeypatch.setattr(rs, "load_episode_models", lambda today: {})
+        monkeypatch.setattr(sys, "argv", ["review_scripts.py", "--output", "both"])
+        rs.main()
+        public = next((tmp_path / "reviews").glob("review_*.md")).read_text()
+        assert "Wrong mayor named" not in public
+        assert "Wrong mayor named" not in capsys.readouterr().out
+
+    def test_the_prompt_tells_the_reviewer_the_report_is_public(self):
+        block = rs.listener_notes_block({"2026-10-18": _commented("2026-10-18", "keep", note="n")},
+                                        TODAY, days=7)
+        assert "published" in block and "never quote" in block.lower()
 
     def test_a_failed_read_still_lets_the_review_run(self, monkeypatch):
         def boom(today):

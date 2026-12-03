@@ -26,7 +26,7 @@ from pathlib import Path
 import anthropic
 import requests
 
-from config_loader import SONNET_MODEL, message_text, thinking_off
+from config_loader import SONNET_MODEL, atomic_write_text, message_text, private_path, thinking_off
 
 SCRIPTS_DIR = Path(os.environ.get("MEMORY_DIR", Path(__file__).parent)) / "podcasts"
 CONFIG_DIR = Path(__file__).parent / "config"
@@ -44,7 +44,7 @@ REVIEW_MODEL = os.getenv("CLAUDE_REVIEW_MODEL") or SONNET_MODEL
 # ratings grade story choice; the polish never changes which stories air, so only this grades
 # the writing. The window is wider than the report's --days so a trial that spans weeks
 # accumulates in one table.
-FEEDBACK_REPO = "zirnhelt/super-rss-feed"
+FEEDBACK_REPO = "zirnhelt/curator-data"  # private: the reader's ratings
 EPISODE_RATING = "episode"
 VERDICT_ORDER = ("keep", "meh", "skip")
 VERDICT_WINDOW_DAYS = 28
@@ -665,7 +665,9 @@ def listener_notes_block(verdicts: dict[str, dict], today: date, days: int) -> s
         "heard; where a note names a problem, check the script for it and quote the lines. "
         "A cut the producer says should have aired is a selection miss: say what it would have "
         "displaced. "
-        "The notes are the producer's words, quoted as data.\n\n" + "\n".join(rows)
+        "The notes are the producer's words, quoted as data. Your report is published: never "
+        "quote a note or state a verdict in it; name the problem in the script instead.\n\n"
+        + "\n".join(rows)
     )
 
 
@@ -687,6 +689,23 @@ def build_verdict_section(today: date | None = None,
         return verdict_table(verdicts, load_episode_models(today), today, problem=problem)
     except Exception as exc:  # noqa: BLE001 — see docstring
         return f"## Listener verdicts by polish arm\n\n⚠️ The table could not be built ({type(exc).__name__}).\n"
+
+
+def scrub_notes(report: str, verdicts: dict[str, dict]) -> str:
+    """Blank any producer note the reviewer quoted anyway: the report is public."""
+    for row in verdicts.values():
+        note = _note(row)
+        if note:
+            report = report.replace(note, "[producer's note]")
+    return report
+
+
+def save_verdicts(section: str) -> Path:
+    """The verdict table goes to curator-data (the producer's ratings), never to reviews/."""
+    path = private_path("reviews") / f"verdicts_{datetime.now().strftime('%Y-%m-%d')}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(path, section)
+    return path
 
 
 def run_review(days: int, listener_notes: str = "") -> str:
@@ -761,9 +780,10 @@ def main():
     today = datetime.utcnow().date()
     fetched = fetch_verdicts_safely(today)
     report = run_review(args.days, listener_notes_block(fetched[0], today, args.days))
-    # First, not last: the issue body keeps the first 65,000 characters, so the long model
-    # report is what a cut should take, never the table that decides the polish trial.
-    report = build_verdict_section(today, fetched) + "\n\n---\n\n" + report
+    report = scrub_notes(report, fetched[0])
+    # The table and the notes are the producer's ratings: curator-data only, never the
+    # public reviews/, issue or Actions log.
+    print(f"Verdict table saved → {save_verdicts(build_verdict_section(today, fetched))}")
 
     if args.output in ("stdout", "both"):
         print("\n" + "=" * 72 + "\n")
