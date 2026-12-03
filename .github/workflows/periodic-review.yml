@@ -31,6 +31,9 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
+    env:
+      # The verdict table (the producer's ratings) is written to curator-data, never reviews/.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
@@ -41,6 +44,13 @@ jobs:
           # shipped as a header and nothing else — silently, because an empty
           # log and a quiet week are the same answer.
           fetch-depth: 0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -106,6 +116,13 @@ jobs:
         with:
           message: Add script review ${{ steps.stamp.outputs.date }}
           fatal: 'true'
+          paths: reviews/
+
+      - name: Commit the verdict table to curator-data
+        uses: ./.github/actions/commit-push
+        with:
+          working-directory: _data
+          message: Add verdict table ${{ steps.stamp.outputs.date }}
           paths: reviews/
 
   # The week's correction and feedback emails -> proposed standing notes, as a

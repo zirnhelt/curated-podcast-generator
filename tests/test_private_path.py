@@ -104,7 +104,9 @@ def test_queue_never_committed_or_deployed_publicly():
     for wf, name, job in _jobs():
         for step in job.get('steps', []):
             if 'commit-push' in str(step.get('uses', '')):
-                assert 'email_queue' not in str((step.get('with') or {}).get('paths', '')), (wf, name, step.get('name'))
+                w = step.get('with') or {}
+                if w.get('working-directory') != '_data':
+                    assert 'email_queue' not in str(w.get('paths', '')), (wf, name, step.get('name'))
             run = str(step.get('run', ''))
             if run.lstrip().startswith('cd _data'):
                 continue   # the private checkout
@@ -128,3 +130,35 @@ def test_ingest_passes_producer_secret():
         for step in job.get('steps', []):
             if 'python email_ingest.py' in str(step.get('run', '')):
                 assert (step.get('env') or {}).get('PRODUCER_EMAILS') == '${{ secrets.PRODUCER_EMAILS }}', (wf, name)
+
+
+def test_private_commits_go_through_commit_push_and_never_fail_the_run():
+    # The house rule (workflows commit only through commit-push) holds for curator-data too,
+    # and a private push that misses must not cost the episode (fatal stays off).
+    private = []
+    for wf, name, job in _jobs():
+        for step in job.get('steps', []):
+            run = str(step.get('run', ''))
+            assert not ('_data' in run and 'git push' in run), (wf, name, step.get('name'))
+            w = step.get('with') or {}
+            if 'commit-push' in str(step.get('uses', '')) and w.get('working-directory') == '_data':
+                private.append((wf, name))
+                assert str(w.get('fatal', 'false')) == 'false', (wf, name, step.get('name'))
+    assert {('daily-podcast.yml', 'generate-podcast'), ('ingest-emails.yml', 'ingest'),
+            ('periodic-review.yml', 'review')} <= set(private), private
+
+
+def test_commit_push_action_takes_a_working_directory():
+    action = yaml.safe_load((REPO / '.github/actions/commit-push/action.yml').read_text(encoding='utf-8'))
+    assert 'working-directory' in action['inputs']
+    run = action['runs']['steps'][0]['run']
+    assert 'cd "$INPUT_WORKING_DIRECTORY"' in run
+
+
+def test_review_job_writes_the_verdict_table_to_curator_data():
+    job = yaml.safe_load((WORKFLOWS / 'periodic-review.yml').read_text(encoding='utf-8'))['jobs']['review']
+    assert (job.get('env') or {}).get('CURATOR_DATA_DIR') == '${{ github.workspace }}/_data'
+    co = [s for s in job['steps'] if (s.get('with') or {}).get('repository') == 'zirnhelt/curator-data']
+    assert co and co[0]['with'].get('path') == '_data'
+    commits = [s.get('with') or {} for s in job['steps'] if 'commit-push' in str(s.get('uses', ''))]
+    assert any(c.get('working-directory') == '_data' and 'reviews/' in c.get('paths', '') for c in commits)

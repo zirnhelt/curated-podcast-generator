@@ -189,7 +189,8 @@ def write_proposals(proposals: list[dict[str, str]], today: str) -> None:
             "**Close** to decline: they will not be proposed again.",
             "Edit the wording in this PR before merging if it's not quite right.",
             ""]
-    body += [f"- **{p['note']}** _(from: {p['from_subject']})_" for p in proposals]
+    # No email subject: the PR is public and the mail is curator-data's.
+    body += [f"- **{p['note']}**" for p in proposals]
     PR_BODY_FILE.write_text("\n".join(body) + "\n", encoding="utf-8")
 
 

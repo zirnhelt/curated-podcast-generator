@@ -6,6 +6,7 @@ Single-file swap point for a future DB-backed or per-tenant config layer.
 
 import json
 import os
+import sys
 import re
 import tempfile
 from datetime import date, timedelta
@@ -247,6 +248,9 @@ def _gmail_dmarc_pass(auth_results: str, domain: str) -> bool:
         tokens[0] == "dmarc=pass" and f"header.from={domain}" in tokens for tokens in dmarc)
 
 
+_warned_producer = False
+
+
 def is_producer_sender(from_address: str, auth_results: str = "") -> bool:
     """True if an email came from the show's own production side, not a listener.
 
@@ -263,6 +267,11 @@ def is_producer_sender(from_address: str, auth_results: str = "") -> bool:
     costs one misattributed thank-you, not a stranger's text aired as the show's
     own catch.
     """
+    global _warned_producer
+    if not os.environ.get("PRODUCER_EMAILS", "").strip() and not _warned_producer:
+        _warned_producer = True
+        print("⚠️  PRODUCER_EMAILS is unset: the producer's own mail will read as a listener's",
+              file=sys.stderr)
     addr = parseaddr(from_address or "")[1].lower()
     if "@" not in addr or not _gmail_dmarc_pass(auth_results, addr.rsplit("@", 1)[1]):
         return False

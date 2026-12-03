@@ -92,6 +92,8 @@ def test_a_run_records_every_email_and_writes_the_proposals(paths, monkeypatch):
     assert ledger["proposed"][0]["note"] == "Quesnel is north of Williams Lake."
     assert "Quesnel is north of Williams Lake." in (paths / "standing_notes.txt").read_text()
     assert "Merge" in (paths / "standing_notes_pr.md").read_text()
+    # The PR is public; the email's subject is listener mail (curator-data only).
+    assert "Geography" not in (paths / "standing_notes_pr.md").read_text()
 
 
 def test_email_text_is_quoted_as_data():

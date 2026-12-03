@@ -318,3 +318,12 @@ class TestModelSwitch:
         finally:
             monkeypatch.delenv("CLAUDE_SONNET_MODEL")
             importlib.reload(config_loader)
+
+
+def test_an_unset_producer_secret_warns(monkeypatch, capsys):
+    import config_loader
+    # Without PRODUCER_EMAILS the producer's own mail reads as a listener's: say so in the log.
+    monkeypatch.delenv("PRODUCER_EMAILS", raising=False)
+    monkeypatch.setattr(config_loader, "_warned_producer", False, raising=False)
+    config_loader.is_producer_sender("x@gmail.com", "dmarc=pass header.from=gmail.com")
+    assert "PRODUCER_EMAILS" in capsys.readouterr().err
