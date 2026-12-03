@@ -1,32 +1,4 @@
 {
-  "2026-09-03": {
-    "timestamp": 1788426923.119889,
-    "date": "2026-09-03",
-    "theme": "Indigenous Lands & Innovation",
-    "focus": "economic-development",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Who controls decision-making and ownership of infrastructure projects on Indigenous lands\u2014is it sufficient for land-connected communities to have self-sufficiency, or does the quality of their connections and contractual terms matter more?",
-    "riley_position": "The key distinction isn't independence versus dependence, but rather which network a project connects to and whether the community can actually renegotiate or walk away from the terms\u2014tribally-owned projects with decision-making authority represent genuine sovereignty compared to externally-controlled projects regardless of location.",
-    "riley_key_evidence": [
-      "Native Renewables' off-grid solar installations on Navajo and Hopi land where the Nation owns the panels and controls power decisions, versus Google-backed solar retrofit on former West Virginia coal land",
-      "T\u015dilhqot'in salmon hatchery project where governance structure determines if the Nation holds authority over brood stock and data rather than receiving provincial summaries months later",
-      "Proposed community-scale solar-plus-storage pilot on band-owned BC land as a test case to verify whether interconnection agreements allow Nations to walk away from utility contracts"
-    ],
-    "casey_position": "Both self-sufficiency and external connections exist simultaneously and require examination of contractual power dynamics; Indigenous-owned projects aren't automatically safe without scrutiny, and even tribally-owned infrastructure can lock communities into unfavorable long-term deals written by outside lawyers if not carefully negotiated first.",
-    "casey_key_evidence": [
-      "Barclays financing the Rampal coal plant in Bangladesh next to the Sundarbans mangrove forest, where capital and decision-making from London banks eliminate local participation in projects affecting their livelihoods",
-      "Native Renewables' dependence on grant cycles and philanthropic funding, creating vulnerability if that funding tightens despite community ownership of physical assets",
-      "BC Hydro's interconnection agreements potentially locking Nations into twenty-year contracts entirely written by utility lawyers, turning project announcements into locked commitments rather than negotiable partnerships"
-    ],
-    "resolution": "Riley and Casey agreed that the operative question is not independence versus dependence but rather contractual control and the right to refuse or renegotiate terms; they jointly identified the salmon hatchery's governance structure as a real-world test case worth investigating and invited listeners to provide actual interconnection and governance details to examine this distinction empirically.",
-    "topics_covered": [
-      "Distinction between land reclamation retrofits versus Indigenous-led projects with decision-making authority",
-      "Financing structures and funding vulnerability in tribally-owned renewable energy infrastructure",
-      "Contractual power asymmetries in infrastructure development on Indigenous territory",
-      "Data sovereignty and governance in long-term infrastructure partnerships",
-      "Community-scale energy pilots as accessible tests for Indigenous decision-making authority"
-    ]
-  },
   "2026-09-04": {
     "timestamp": 1788510399.120525,
     "date": "2026-09-04",
@@ -2548,6 +2520,34 @@
       "Repair caf\u00e9 growth, registration counts, and volunteer activity",
       "Right-to-repair legislation, state counts, and EU battery rules affecting devices like the Switch 2",
       "Design for repairability and the role of vendor-published failure data"
+    ]
+  },
+  "2026-12-03": {
+    "timestamp": 1796285750.207046,
+    "date": "2026-12-03",
+    "theme": "Indigenous Lands & Innovation",
+    "focus": "guardians-stewardship",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "Who should carry the risk and hold the authority when Indigenous-led projects and government-driven processes go wrong, and who should hold the pen on the terms?",
+    "riley_position": "Riley argues that Nation-led projects where Indigenous communities choose and control the decisions, including bearing the risk, are a legitimate form of self-determination, and that the key is writing clear terms about who answers and who can change them.",
+    "riley_key_evidence": [
+      "The president of the Nisga'a Nation said her treaty nation backs Bill C-39, which Riley treats as a Nation accepting fast terms on its own judgment.",
+      "Indigenous fire stewards from Australia, Bolivia, the U.S. and Canada decide when and where to burn, with the schedule not set in Ottawa or Victoria.",
+      "Denisiqi Services Society has run culturally grounded child and family services for T\u015dilhqot'in and Ulkatcho communities for more than 20 years."
+    ],
+    "casey_position": "Casey argues that compressed timelines and concentrated decision-making push risk onto the people who cannot rewrite the process, and that claims of Indigenous-led benefit need measured outcomes, written terms, and clarity on who benefits and who absorbs losses.",
+    "casey_key_evidence": [
+      "Eighteen First Nations have filed judicial reviews of Pacific Link, while the Assembly of First Nations asks for slower study of Bill C-39.",
+      "The DicinFoam pilot plant produces up to 200 kilograms a day, and no price per kilogram has been published yet.",
+      "The Yawanawa and Refik Anadol project's total sale price is unknown, and the sculpture revenue share to land demarcation is only half of one sculpture's proceeds."
+    ],
+    "resolution": "The two agreed that Nation-led governance matters and that outcomes must be measured and terms written down, but did not settle who holds the pen on standards; Casey asked to see the first draft and who can rewrite it after a bad season, and Riley proposed the Nation drafts first with partners proposing amendments and the Nation signing off on changes, leaving the question open for the next project.",
+    "topics_covered": [
+      "Bill C-39 and the compressed parliamentary review timeline",
+      "Indigenous-led cultural burning and the distribution of risk from smoke",
+      "Yawanawa partnership with Refik Anadol and the ethics of AI art funding land rights",
+      "DicinFoam wood-fibre foam pilot and pricing transparency",
+      "Governance and written terms in Nation-rooted services such as Denisiqi Services Society"
     ]
   }
 }

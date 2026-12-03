@@ -1,25 +1,4 @@
 {
-  "2026-10-28": {
-    "timestamp": 1793175327.555732,
-    "topics": [
-      "[TechRadar] iFixit awards the iPhone Duo the highest repair ",
-      "[MacRumors] iPhone Duo Teardowns Reveal Two Batteries and Mo",
-      "[macobserver.com] Apple issues iPhone Duo hinge guidance as ",
-      "[Yellowhead Institute] The Narrow National Interest: Sacrifi",
-      "[Country Life] 'Buildings are living, breathing things \u2014 we ",
-      "[The Verge] The FCC is beginning to block gadgets with \u2018fore",
-      "[TechRadar] These social media posts promise big online disc",
-      "[Krebs on Security] U.K. Sanctions Cryptomus for RU Money La"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-28",
-    "focus": "digital-life-security",
-    "focus_name": "Digital Life & Security"
-  },
   "2026-10-29": {
     "timestamp": 1793262803.818998,
     "topics": [
@@ -741,5 +720,27 @@
     "date": "2026-12-02",
     "focus": "maker-repair",
     "focus_name": "Maker & Repair"
+  },
+  "2026-12-03": {
+    "timestamp": 1796285747.918681,
+    "topics": [
+      "[CFJC Today Kamloops] \u2018We need help\u2019: 100 Mile House forced ",
+      "[100 Mile Free Press] 100 Mile House Christmas Bird Count se",
+      "[Quesnel Cariboo Observer] Artemis Gold, Wheaton donate $163",
+      "[100 Mile Free Press] South Cariboo holiday markets the perf",
+      "[Regional News Archives",
+      "[APTN News] InFocus: How Indigenous Peoples are leading a gl",
+      "[Hyperallergic] Why Did an Amazonian Indigenous Group Partne",
+      "[APTN News] One project, one review, one year and a widening"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-03",
+    "focus": "guardians-stewardship",
+    "focus_name": "Guardians & Land Stewardship"
   }
 }
