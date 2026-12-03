@@ -5,7 +5,67 @@
     <link>https://zirnhelt.github.io/curated-podcast-generator</link>
     <description>A daily editorial review of the Cariboo Signals generation run: what it produced, what failed, and what it chose instead.</description>
     <language>en-ca</language>
-    <lastBuildDate>Wed, 02 Dec 2026 08:42:41 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 10:06:10 +0000</lastBuildDate>
+    <item>
+      <title>Episode Review — Indigenous Lands &amp; Innovation, December 3, 2026</title>
+      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-03.html</link>
+      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-03.html</guid>
+      <pubDate>Thu, 03 Dec 2026 10:06:10 +0000</pubDate>
+      <description>&lt;p class="meta"&gt;Theme: Indigenous Lands &amp;amp; Innovation. Focus: Guardians &amp;amp; Land Stewardship (week 4 of 4). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47063413605"&gt;47063413605&lt;/a&gt;.&lt;/p&gt;
+
+&lt;div class="verdict lvl-good"&gt;&lt;span class="icon" aria-hidden="true"&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
+
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Focus routing held nine articles and released none&lt;/h3&gt;
+&lt;p&gt;The focus cycle reached week 4 of 4, targeting "Guardians &amp;amp; Land Stewardship", but only 1 article matched that focus, below the minimum of 4. The pipeline fell back to base theme selection, so the episode ran on the standard Indigenous Lands &amp;amp; Innovation mix. Nine articles were held across the Discovery, Agriculture and Conservation focuses, with release dates of 2026-12-04, 2026-12-06 and 2026-12-08, and none were released tonight. Nine articles were held for focus slots that did not run, so the held queue is the thing to check: if the Guardians cycle keeps starving, the minimum match count or the focus rotation needs adjusting.&lt;/p&gt;
+
+&lt;h3&gt;Roundup kept 18 stories and aired 11 pairs, with 28 cut by the airtime budget&lt;/h3&gt;
+&lt;p&gt;The roundup pool held 18 stories, composed of 8 local, 7 theme, 2 life sciences and 1 kicker. Of 18 roundup citations, 14 matched. The 28 stories cut from the pool were dropped by the airtime budget (NEWS_ROUNDUP_COUNT), not by quality checks. This is by design: a cut story can resurface on a better-matched day. The local block aired in full, all 8 of 8 stories, and opened the roundup. The 28 cut stories remain eligible, but a pool this size means most of the candidates on hand did not air.&lt;/p&gt;
+
+&lt;h3&gt;Script shipped at 3,204 words against a 3,400-word target&lt;/h3&gt;
+&lt;p&gt;The first draft came in at 2,350 words and was sent back for one expand pass, ending at 3,204. The episode is under target, which the pipeline accepts as intended for a thin day. It becomes a problem only if the figure falls under SHORT_EPISODE_WORDS, which this run did not reach. Casey's deep dive accounted for 55% of the words, and the voice ratio of Casey over Riley was 1.16.&lt;/p&gt;
+
+&lt;h3&gt;One TTS take stayed short after retry; the longer take was kept&lt;/h3&gt;
+&lt;p&gt;One TTS take came back shorter than its word count predicted and was retried once. The retry was still short, so the longer of the two takes was kept. Nothing was dropped from the episode. A single recurring short take across future runs would point to a voice or chunking problem worth investigating.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The episode keeps the deep dive's central question and host stances, but it adds a Neskantaga/roundup reshuffle and a long fire-stewardship and Yawanawa detour that the plan did not lay out. The Cariboo beat is reframed around the ER closure rather than the planned likely-effect framing, and the closing landing is reworded into a pen-holder question.&lt;/p&gt;
+
+&lt;h3&gt;The day's triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;74&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;59&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 9 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — local:8, theme:7, life_sciences:2, kicker:1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 1.16, 3204 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 55% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;19.6 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;18.0 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;14/18 roundup, 4/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;309 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;75,573&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;123 total: openai-tts 85 · claude 12 · brave-search 9 · kagi-extract 7 · cohere 6 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.14 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.67 at list price: OpenAI TTS $0.281 · Brave Answers $0.164 · Anthropic $0.145 · Brave Search $0.045 · Kagi Extract $0.028 · Cohere $0.005&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+    </item>
     <item>
       <title>Episode Review — Repair Culture &amp; Practical Tech, December 2, 2026</title>
       <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-02.html</link>
@@ -1673,57 +1733,6 @@
 &lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;280 episodes&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;77,520&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;27 total: claude 12 · brave-search 6 · kagi-extract 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;</description>
-    </item>
-    <item>
-      <title>Episode Review — Cariboo Signals, November 3, 2026</title>
-      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-03.html</link>
-      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-03.html</guid>
-      <pubDate>Tue, 03 Nov 2026 10:06:00 +0000</pubDate>
-      <description>&lt;p class="meta"&gt;Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/41600703701"&gt;41600703701&lt;/a&gt;.&lt;/p&gt;
-
-&lt;div class="verdict lvl-good"&gt;&lt;span class="icon" aria-hidden="true"&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
-
-&lt;h2&gt;What to do&lt;/h2&gt;
-&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
-
-&lt;h2&gt;What happened&lt;/h2&gt;
-&lt;h3&gt;One warning from a single pass: the AI-tell check fired once&lt;/h3&gt;
-&lt;p&gt;The script passed quality review on the first pass of the expand step. The AI-tell pattern check recorded 1 hit, and the Casey-to-Riley voice ratio was 1.02, so the two hosts carried nearly equal word counts. The shipped script ran 3632 words against a 3400-word target. Casey's share of deep-dive words was 50%.&lt;/p&gt;
-
-&lt;h3&gt;The first draft came in under target and needed one expand pass&lt;/h3&gt;
-&lt;p&gt;The first draft was 3118 words against a 3400-word target, so it was sent back once for expansion. The shipped script is the expanded version at 3632 words. The pipeline treats a short draft as acceptable on a thin news day, and it only fails the episode if the final length falls under SHORT_EPISODE_WORDS.&lt;/p&gt;
-
-&lt;h3&gt;24 roundup stories were cut by the airtime budget&lt;/h3&gt;
-&lt;p&gt;The roundup pool had 24 more stories than the segment could air, and the airtime budget (NEWS_ROUNDUP_COUNT) dropped all of them. This is the designed behaviour: the pool is intentionally larger than one segment, and a cut story can return on a day when it fits the topic better. Of the 18 roundup citations, 13 matched sources in the pool.&lt;/p&gt;
-
-&lt;h3&gt;The deep dive was one story on the tanker ban, and one citation matched&lt;/h3&gt;
-&lt;p&gt;The deep dive used a single source, a CBC report that the Liberals defeated a Conservative bill to repeal the B.C. tanker ban. The debate question was whether the ban should be repealed to allow expanded crude exports through a proposed Strathcona pipeline-and-tanker route, or kept to protect the coast and Indigenous economies. The one deep-dive citation matched. Because the segment rests on one source, its framing is only as wide as that story.&lt;/p&gt;
-
-&lt;h3&gt;The day's triggers&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;h3&gt;What shipped&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;1 articles&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;1 pattern hit(s), voice ratio 1.02, 3632 words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 50% of the words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;21.9 min&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;20.1 MB&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;13/18 roundup, 1/1 deep dive&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;279 episodes&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;87,961&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;30 total: claude 14 · kagi-extract 8 · brave-search 4 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description>
     </item>

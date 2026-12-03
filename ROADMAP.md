@@ -41,17 +41,10 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-12..2026-11-30) — 2 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-11-23..2026-11-29) — 1 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.**
-      The script step degraded with one name lacking a pronunciation entry (Esk'et) on
-      2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or
-      substituting. The same nation name is expected to recur through the election coverage.
-      Closing this means adding the Esk'et entry to config/pronunciations.json and having the
-      script step fail or flag, rather than pass through, any name with no mapping. (signal
-      `degraded:script/pronunciation`; seen in 2 reviews, latest 2026-11-30)
 - [ ] **Deep dive citations matched only 2 of 4 on this run.** citation_alignment shows
       deep_dive_citations_matched 2 of deep_dive_citations_total 4, against 15 of 18 for the
       roundup. The review notes the expand pass may pull claims from outside the four deep dive

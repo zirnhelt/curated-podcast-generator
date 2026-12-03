@@ -771,8 +771,8 @@
       "title": "The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.",
       "detail": "The script step degraded with one name lacking a pronunciation entry (Esk'et) on 2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or substituting. The same nation name is expected to recur through the election coverage. Closing this means adding the Esk'et entry to config/pronunciations.json and having the script step fail or flag, rather than pass through, any name with no mapping.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-11-12",
       "seen": [
         "2026-11-12",
@@ -925,7 +925,20 @@
       "signal": "degraded:script/weather-fallback",
       "signal_seen": "2026-12-01",
       "last_seen": "2026-12-01"
+    },
+    {
+      "id": "guardians-focus-starved-held-queue-unreleased",
+      "title": "The Guardians & Land Stewardship focus starved on one matching article, so the held queue released nothing.",
+      "detail": "Focus week 4 of 4 targeted Guardians & Land Stewardship, but only 1 article matched, below the minimum of 4, so the pipeline fell back to base theme selection. Nine articles were held across Discovery, Agriculture and Conservation focuses with release dates of 2026-12-04, 2026-12-06 and 2026-12-08, and none were released tonight (articles_released 0). The held queue is growing while its target slots never open. Closing this means deciding whether the minimum match count or the focus rotation should adjust when a cycle week cannot reach its floor.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-03",
+      "seen": [
+        "2026-12-03"
+      ],
+      "last_seen": "2026-12-03"
     }
   ],
-  "updated": "2026-12-02"
+  "updated": "2026-12-03"
 }
