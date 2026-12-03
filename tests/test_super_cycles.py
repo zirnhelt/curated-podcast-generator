@@ -833,6 +833,16 @@ class TestWeekInTheCariboo:
         assert ordered[0]["_roundup_block"] not in ("theme", "theme_adjacent")
 
 
+    def test_a_specialist_story_is_not_a_theme_story_on_repair_day(self):
+        """Episode note 2026-12-02: amateur-radio firmware (raw 52, p94) and an
+        oscilloscope teardown (raw 45, p92) aired as Repair-day theme stories."""
+        repair = "Repair Culture & Practical Tech"
+        assert pg._charter_demotes({"_theme_score": 94, "_theme_score_raw": 52}, repair)
+        assert not pg._charter_demotes({"_theme_score": 94, "_theme_score_raw": 55}, repair)
+        assert not pg._charter_demotes({"_theme_score": 94, "_theme_score_raw": 52},
+                                       "Working Lands & Industry")
+
+
 class TestWeeklyNicheCloser:
     """Niche interests (super-rss-feed `_niche`: Dezeen, Architizer, PyTorch, Dark
     Reading) air about once a week, as the roundup's closer. The producer rated them
