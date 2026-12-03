@@ -52,6 +52,7 @@ paths:
 - **Already aired** (`config/prompts.json` → `aired_ledger`): the past week's Roundup and Deep Dive lines that today's material restates go into the dynamic prompt, and the draft's repeats go to polish. Python matching, never whole past scripts in the prompt. A candidate's name is never a repeat. The polish gets the research half of the ledger too: it is told to weave in findings the draft left out, and a polish that adds repeats `degrade()`s (`script/aired-check`).
 - **A roundup story in the deep dive gets a callback, never a retelling.** `find_roundup_echoes` (same `_echoes` matcher) hands the draft's deep dive lines that restate the roundup to both polishes (`roundup_echo_template`); more than `ROUNDUP_ECHO_SLACK` left after polish `degrade()`s `script/roundup-echo`. Rule (u) asks for "we mentioned up top", not "state the fact itself".
 - **TIME OF DAY:** listeners hear the show in the morning. Never "tonight's episode".
+- **Technical stories are told in plain language** (roundup and deep dive rules in the script prompt): what the thing does and what it changes for someone who fixes their own gear first, then the detail; a technical term gets a few plain words the first time (the producer, 2026-12-03).
 
 **Host voice cards** (`hosts.json` → `voice_style`): style and perspective from a real writer's prose, rendered under each host's SPEECH rules. Never personal traits, civic positions, examples, or the source's own phrasing; a test runs every line through the tell lists.
 

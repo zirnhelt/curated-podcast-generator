@@ -7283,6 +7283,12 @@ THEME_BLOCK_PROMOTE_RAW = 40   # ...and on an absolute scale, not just relativel
 # and aired as arts news (the producer's call, 2026-12-01). The bar the focus code
 # already uses for bonus stories.
 THEME_BLOCK_MIN_RAW = HOLD_MIN_THEME_RAW
+# A theme story on Repair day needs the upstream charter's "a capable DIYer can
+# follow it" band (55-79): on 2026-12-02 a weak pool put raw 45-52 specialist stories
+# (amateur-radio firmware, an oscilloscope teardown, laser repair of landing gear) at
+# p92+, and the producer heard a roundup too technical for a Cariboo DIYer. Keyed by
+# the feed's theme name, which replaces themes.json's on that day.
+THEME_BLOCK_MIN_RAW_BY_THEME = {"Repair Culture & Practical Tech": 55}
 # Stories one outlet may place in the roundup's theme blocks. On 2026-11-04 (Repair &
 # Practical Tech) Hackaday and Adafruit placed three each, and the roundup read as a
 # chip-internals newsletter. Past the cap a story joins the tail like any other.
@@ -7360,10 +7366,12 @@ def _charter_demotes(article: dict, theme_name: str = "") -> bool:
     so a Home Assistant add-on at raw 8 sat at p65 and "community" made it a theme
     story (2026-11-14): there a story needs raw `HOLD_RANK_MIN_THEME_RAW`. On a
     topical day it needs `THEME_BLOCK_MIN_RAW`: a weak pool lifts percentiles, and a
-    MacBook trackpad at raw 16 sat at p86 on 2026-11-30's arts charter.
+    MacBook trackpad at raw 16 sat at p86 on 2026-11-30's arts charter. A theme can
+    set its own (`THEME_BLOCK_MIN_RAW_BY_THEME`: Repair day, 55).
     """
     pct, raw = article.get('_theme_score'), article.get('_theme_score_raw')
-    floor = HOLD_RANK_MIN_THEME_RAW if _is_geographic_theme(theme_name) else THEME_BLOCK_MIN_RAW
+    floor = (HOLD_RANK_MIN_THEME_RAW if _is_geographic_theme(theme_name)
+             else THEME_BLOCK_MIN_RAW_BY_THEME.get(theme_name, THEME_BLOCK_MIN_RAW))
     if isinstance(raw, int) and raw < floor:
         return True
     return pct is not None and pct < THEME_BLOCK_MIN_PCT

@@ -1069,3 +1069,18 @@ reads the citations' `episode.focus` for that line: "Focus: Agriculture & Ranchi
 Tourism & the Outdoor Economy, week 4 of 4)", "Focus: none, the plain theme ran (... was due)"
 when the run used no focus, and the calendar's line on nights recorded before the citations
 carried a focus.
+
+## Repair day's theme stories need the DIYer band (2026-12-03, the producer's call on 12-02's note)
+
+"The articles are still too technical for a Cariboo DIYer." On 2026-12-02 the theme block carried
+amateur-radio firmware for a pocket computer (raw 52), an EEVblog oscilloscope teardown (45), laser
+repair of aircraft landing gear (48) and an OctoPrint plugin (58). Upstream's Wednesday charter puts
+specialist hardware in its 30-54 band and "a capable DIYer can follow it" at 55-79, but the pool had
+2 stories at 80+ and 14 at 55-79, so raw 45 sat at p92. `THEME_BLOCK_MIN_RAW_BY_THEME` gives Repair
+day a theme-block floor of raw 55; the specialists join the tail and compete there. On 12-02 that
+left about 16 stories for 13 theme slots, so a weak night's theme block is thinner. It is keyed by
+the feed's theme name: the feed's "Repair Culture & Practical Tech" replaces themes.json's
+"Gear, Gadgets & Practical Tech" on Wednesdays, so `_theme_info` finds no entry there. The other half
+of the call went upstream (feed discovery looks for household and small-engine repair feeds,
+super-rss-feed), and the script prompt now asks for technical stories in plain language
+(editorial-voice).
