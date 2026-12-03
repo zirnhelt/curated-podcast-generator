@@ -51,11 +51,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-from config_loader import atomic_write_json, is_producer_sender
+from config_loader import atomic_write_json, is_producer_sender, private_path
 
 
 SCRIPT_DIR = Path(__file__).parent
-QUEUE_FILE = SCRIPT_DIR / "podcasts" / "email_queue.json"
+QUEUE_FILE = private_path("podcasts/email_queue.json")
 THEMES_FILE = SCRIPT_DIR / "config" / "themes.json"
 
 GMAIL_SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]

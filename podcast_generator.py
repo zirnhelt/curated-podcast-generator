@@ -40,6 +40,7 @@ except ImportError:
 
 # Import configuration loader
 from config_loader import (
+    private_path,
     HAIKU_MODEL,
     SONNET_MODEL,
     thinking_off,
@@ -1537,7 +1538,7 @@ HOST_MEMORY_FILE = PODCASTS_DIR / "host_personality_memory.json"
 DEBATE_MEMORY_FILE = PODCASTS_DIR / "debate_memory.json"
 CTA_MEMORY_FILE = PODCASTS_DIR / "cta_memory.json"
 SEEDS_FILE = PODCASTS_DIR / "content_seeds.json"
-EMAIL_QUEUE_FILE = PODCASTS_DIR / "email_queue.json"
+EMAIL_QUEUE_FILE = private_path("podcasts/email_queue.json")
 # Super-cycle article holding: off-focus, non-urgent articles wait here for the
 # upcoming rotation day they actually belong to (e.g. a mining story fetched on
 # Saturday waits for the next mining-focus Tuesday).
@@ -12678,7 +12679,7 @@ _MERGE_SUBJECT_RE = re.compile(r"Merge (pull request|branch|remote-tracking|comm
 
 # super-rss-feed finds and scores every story before this repo picks from them,
 # so a change there is a change to what the show airs. Paths are the ones that
-# shape the pool; `feedback/`, caches and reports are the nightly bot's churn.
+# shape the pool; caches and reports are the nightly bot's churn.
 # The show's own list is wider than the reviewer's GENERATION_PATHS: a
 # pronunciation fix, a standing note or the territory check changes what the
 # hosts say as surely as a prompt edit, and before 2026-09-27 "Update reference

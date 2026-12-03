@@ -22,3 +22,7 @@ podcasts/bespoke/*.mp3
 # Episode videos — rendered for YouTube upload (or CI artifact review), never committed
 podcasts/*.mp4
 standing_notes_pr.md
+
+# Listener mail lives in the private curator-data repo; CI checks it out into _data/.
+_data/
+podcasts/email_queue.json

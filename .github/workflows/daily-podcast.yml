@@ -117,12 +117,22 @@ jobs:
     if: |
       needs.check-episode.outputs.episode_exists != 'true' ||
       inputs.force == true
+    env:
+      # Listener mail (the email queue) lives in the private curator-data repo.
+      CURATOR_DATA_DIR: ${{ github.workspace }}/_data
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
+
+      - name: Check out private reader data
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
 
       # The commit steps below are composite-action calls, so they cannot run
       # $(TZ=... date) inline. Stamp the episode date once here instead — which
@@ -338,9 +348,22 @@ jobs:
             podcasts/phrase_ledger.json
             podcasts/twit_inspiration.json
             podcasts/content_seeds.json
-            podcasts/email_queue.json
             podcasts/ballot_research_cache.json
             podcasts/native_land_cache.json
+
+      - name: Commit the email queue to curator-data
+        run: |
+          cd _data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add podcasts/email_queue.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Mark used emails - ${{ steps.stamp.outputs.date }} [skip ci]"
+          for attempt in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 10))
+          done
+          echo "::error::could not push the email queue to curator-data"; exit 1
 
       # The audio half is three steps, not one. They fail for different reasons
       # — back-catalogue TTS, today's TTS, and publishing surfaces (R2
@@ -546,7 +569,6 @@ jobs:
             podcasts/phrase_ledger.json
             podcasts/twit_inspiration.json
             podcasts/content_seeds.json
-            podcasts/email_queue.json
             podcasts/podcast_script_*.txt
             podcasts/citations_*.json
             podcasts/podcast_transcript_*.html
@@ -583,8 +605,8 @@ jobs:
           cp podcasts/episode_memory.json podcasts/host_personality_memory.json podcasts/debate_memory.json output/podcasts/ 2>/dev/null || echo "No memory files to copy"
           cp podcasts/psa_rotation_state.json output/podcasts/ 2>/dev/null || echo "No PSA rotation state to copy"
           cp podcasts/twit_inspiration.json output/podcasts/ 2>/dev/null || echo "No TWIT inspiration cache to copy"
-          # NOTE: email_queue.json is intentionally NOT deployed — it contains
-          # email sender addresses (PII) and partial message bodies.
+          # NOTE: email_queue.json is never deployed (listener names in partial bodies):
+          # it lives in the private curator-data repo, checked out into _data/.
 
           # Copy website files and all cover images referenced by index.html
           cp index.html output/

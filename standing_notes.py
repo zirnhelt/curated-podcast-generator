@@ -42,11 +42,12 @@ from config_loader import (
     json_output_config,
     load_standing_notes,
     message_text,
+    private_path,
     thinking_off,
 )
 
 BASE_DIR = Path(__file__).parent
-EMAIL_QUEUE_FILE = BASE_DIR / "podcasts" / "email_queue.json"
+EMAIL_QUEUE_FILE = private_path("podcasts/email_queue.json")
 LEDGER_FILE = BASE_DIR / "podcasts" / "standing_notes_ledger.json"
 NOTES_FILE = BASE_DIR / "config" / "standing_notes.txt"
 PR_BODY_FILE = BASE_DIR / "standing_notes_pr.md"

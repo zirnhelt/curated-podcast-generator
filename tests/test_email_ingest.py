@@ -108,7 +108,7 @@ class TestIsBlockedSender:
 
     def test_allows_listener_feedback(self):
         assert not _is_blocked_sender(
-            "Erich Zirnhelt <zirnhelt@gmail.com>", SAMPLE_BLOCKLIST
+            "Pat Producer <producer.test@gmail.com>", SAMPLE_BLOCKLIST
         )
 
     def test_empty_blocklist_allows_all(self):
@@ -156,7 +156,7 @@ class TestIsRecipientAllowed:
 
     def test_rejects_personal_address_only(self):
         assert not _is_recipient_allowed(
-            "zirnhelt@gmail.com", SAMPLE_RECIPIENT_ALLOWLIST
+            "producer.test@gmail.com", SAMPLE_RECIPIENT_ALLOWLIST
         )
 
     def test_empty_allowlist_allows_all(self):
@@ -164,7 +164,7 @@ class TestIsRecipientAllowed:
 
     def test_matches_within_combined_header_text(self):
         # Simulates To + Delivered-To + Cc joined together; match anywhere in it.
-        headers = "zirnhelt@gmail.com youtube@cariboosignals.ca"
+        headers = "producer.test@gmail.com youtube@cariboosignals.ca"
         assert _is_recipient_allowed(headers, SAMPLE_RECIPIENT_ALLOWLIST)
 
 
@@ -429,7 +429,7 @@ class TestIngest:
         than thanking him on air as a listener (2026-09-02)."""
         raw = _make_raw_email(
             subject="Correction: Monday",
-            from_addr="Erich Zirnhelt <zirnhelt@gmail.com>",
+            from_addr="Pat Producer <producer.test@gmail.com>",
             body="Williams Lake and Cariboo community stories — the Okanagan is south and east of us.",
             auth_results="mx.google.com; spf=pass; dmarc=pass (p=NONE) header.from=gmail.com",
         )
@@ -444,13 +444,13 @@ class TestIngest:
         item = json.loads(queue_file.read_text())["items"][0]
         assert item["from_producer"] is True
         # The stored address is still masked — the flag is what survives.
-        assert item["from_address"] == "z***@gmail.com"
+        assert item["from_address"] == "p***@gmail.com"
 
     def test_forged_producer_from_is_not_flagged(self, tmp_path, monkeypatch):
         """A From header naming the producer proves nothing without Gmail's DMARC pass."""
         raw = _make_raw_email(
             subject="Correction: Monday",
-            from_addr="Erich Zirnhelt <zirnhelt@gmail.com>",
+            from_addr="Pat Producer <producer.test@gmail.com>",
             body="Williams Lake and Cariboo community stories — the Okanagan is south and east of us.",
             auth_results="mx.google.com; spf=fail; dmarc=fail",
         )
@@ -594,7 +594,7 @@ class TestIngest:
             subject="Verify your email address",
             from_addr="verify@google.com",
             body="Williams Lake and Cariboo rural communities need your verification.",
-            to_addr="zirnhelt@gmail.com",
+            to_addr="producer.test@gmail.com",
         )
         svc = _mock_gmail_service([raw])
 

@@ -166,3 +166,9 @@ def _storyboard_in_real_time(monkeypatch):
     import podcast_generator
 
     monkeypatch.setattr(podcast_generator, "STORYBOARD_BATCH", False)
+
+
+@pytest.fixture(autouse=True)
+def _producer_address(monkeypatch):
+    """The producer's address comes from the PRODUCER_EMAILS secret; tests use a placeholder."""
+    monkeypatch.setenv("PRODUCER_EMAILS", "producer.test@gmail.com")

@@ -1,0 +1,125 @@
+"""The email queue (listener mail) lives in the private curator-data repo.
+
+`config_loader.private_path` resolves against $CURATOR_DATA_DIR when set (CI checks the
+private repo out into _data/) and against this repo otherwise, mirroring super-rss-feed.
+The producer's own address comes from the PRODUCER_EMAILS secret, never the repo.
+"""
+import subprocess
+from pathlib import Path
+
+import pytest
+import yaml
+
+import config_loader
+import review_scripts
+
+REPO = Path(__file__).resolve().parent.parent
+WORKFLOWS = REPO / '.github' / 'workflows'
+QUEUE = 'podcasts/email_queue.json'
+AUTH = 'mx.google.com; dmarc=pass (p=NONE) header.from=example.test'
+
+
+def test_private_path_defaults_to_repo_root(monkeypatch):
+    monkeypatch.delenv('CURATOR_DATA_DIR', raising=False)
+    assert config_loader.private_path(QUEUE) == REPO / QUEUE
+
+
+def test_private_path_uses_data_dir(monkeypatch, tmp_path):
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path))
+    assert config_loader.private_path(QUEUE) == tmp_path / QUEUE
+
+
+def test_private_path_missing_root_raises(monkeypatch, tmp_path):
+    monkeypatch.setenv('CURATOR_DATA_DIR', str(tmp_path / 'nope'))
+    with pytest.raises(FileNotFoundError, match='CURATOR_DATA_DIR'):
+        config_loader.private_path(QUEUE)
+
+
+@pytest.mark.parametrize('mod', ['email_ingest', 'podcast_generator', 'standing_notes'])
+def test_queue_path_goes_through_private_path(mod):
+    src = (REPO / f'{mod}.py').read_text(encoding='utf-8')
+    assert 'private_path("podcasts/email_queue.json")' in src, mod
+    assert '/ "email_queue.json"' not in src and '"podcasts" / "email_queue.json"' not in src, mod
+
+
+def test_producer_from_env(monkeypatch):
+    monkeypatch.setenv('PRODUCER_EMAILS', 'producer@example.test, other@example.test')
+    assert config_loader.is_producer_sender('P <producer@example.test>', AUTH)
+    assert config_loader.is_producer_sender('other@example.test', AUTH)
+
+
+def test_producer_needs_env(monkeypatch):
+    monkeypatch.delenv('PRODUCER_EMAILS', raising=False)
+    assert not config_loader.is_producer_sender('P <producer@example.test>', AUTH)
+
+
+def test_no_personal_address_in_repo():
+    out = subprocess.run(['git', 'grep', '-l', 'zirnhelt' + '@gmail', '--', '.', ':!venv'],
+                         capture_output=True, text=True, cwd=REPO).stdout
+    assert out == '', out
+
+
+def test_review_scripts_reads_private_repo():
+    assert review_scripts.FEEDBACK_REPO == 'zirnhelt/curator-data'
+
+
+def test_queue_is_git_ignored():
+    assert subprocess.run(['git', 'check-ignore', '-q', '--no-index', QUEUE], cwd=REPO).returncode == 0
+    assert subprocess.run(['git', 'check-ignore', '-q', '--no-index', '_data/x'], cwd=REPO).returncode == 0
+
+
+def _jobs():
+    for wf in sorted(WORKFLOWS.glob('*.yml')):
+        for name, job in (yaml.safe_load(wf.read_text(encoding='utf-8')).get('jobs') or {}).items():
+            yield wf.name, name, job
+
+
+QUEUE_USERS = ('python email_ingest.py', 'python standing_notes.py',
+               'python podcast_generator.py --stage script', 'python podcast_generator.py --stage all')
+
+
+def test_queue_jobs_check_out_private_data():
+    seen = 0
+    for wf, name, job in _jobs():
+        steps = job.get('steps', [])
+        runs = '\n'.join(str(s.get('run', '')) for s in steps)
+        if not any(u in runs for u in QUEUE_USERS):
+            continue
+        seen += 1
+        assert (job.get('env') or {}).get('CURATOR_DATA_DIR') == '${{ github.workspace }}/_data', (wf, name)
+        co = [s for s in steps if (s.get('with') or {}).get('repository') == 'zirnhelt/curator-data']
+        assert co and co[0]['with'].get('path') == '_data', (wf, name)
+        assert 'CURATOR_DATA_TOKEN' in co[0]['with'].get('token', ''), (wf, name)
+    assert seen >= 2
+
+
+def test_queue_never_committed_or_deployed_publicly():
+    # The security audit may still mention the file; what may not happen is a public
+    # commit (commit-push paths, git add) or a copy into the Pages output.
+    for wf, name, job in _jobs():
+        for step in job.get('steps', []):
+            if 'commit-push' in str(step.get('uses', '')):
+                assert 'email_queue' not in str((step.get('with') or {}).get('paths', '')), (wf, name, step.get('name'))
+            run = str(step.get('run', ''))
+            if run.lstrip().startswith('cd _data'):
+                continue   # the private checkout
+            for line in run.splitlines():
+                if 'email_queue' in line and ('git add' in line or line.strip().startswith('cp ')):
+                    assert '_data' in line, (wf, name, line)
+
+
+def test_review_scripts_step_uses_private_token():
+    found = False
+    for wf, name, job in _jobs():
+        for step in job.get('steps', []):
+            if 'review_scripts.py' in str(step.get('run', '')):
+                found = True
+                assert (step.get('env') or {}).get('GH_TOKEN') == '${{ secrets.CURATOR_DATA_TOKEN }}', (wf, name)
+    assert found
+
+
+def test_ingest_passes_producer_secret():
+    for wf, name, job in _jobs():
+        for step in job.get('steps', []):
+            if 'python email_ingest.py' in str(step.get('run', '')):
+                assert (step.get('env') or {}).get('PRODUCER_EMAILS') == '${{ secrets.PRODUCER_EMAILS }}', (wf, name)

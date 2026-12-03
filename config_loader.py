@@ -14,7 +14,27 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-CONFIG_DIR = Path(__file__).parent / "config"
+BASE_DIR = Path(__file__).parent
+CONFIG_DIR = BASE_DIR / "config"
+
+# Listener mail (podcasts/email_queue.json) lives in the private curator-data repo, shared
+# with super-rss-feed. CI checks it out into _data/ and sets CURATOR_DATA_DIR; unset,
+# paths resolve against this repo (git-ignored), so local runs and tests need no env.
+DATA_DIR_ENV = "CURATOR_DATA_DIR"
+
+
+def private_path(rel: str) -> Path:
+    """`rel` under $CURATOR_DATA_DIR when set, else under this repo.
+
+    A set but missing root raises: a failed checkout must not read as an empty queue.
+    """
+    root = os.environ.get(DATA_DIR_ENV)
+    if not root:
+        return BASE_DIR / rel
+    root_path = Path(root)
+    if not root_path.is_dir():
+        raise FileNotFoundError(f"{DATA_DIR_ENV}={root} does not exist (private data checkout failed?)")
+    return root_path / rel
 
 # One switch for every Haiku call in the show. Haiku 5.5 replaced Haiku 4.5 on
 # 2026-10-08 at a tenth of the price ($0.10/$0.50 per MTok). It thinks unless
@@ -247,7 +267,10 @@ def is_producer_sender(from_address: str, auth_results: str = "") -> bool:
     if "@" not in addr or not _gmail_dmarc_pass(auth_results, addr.rsplit("@", 1)[1]):
         return False
     cfg = load_blocklist().get("email_producer_senders", {})
-    if addr in {a.lower() for a in cfg.get("addresses", []) if a}:
+    # The producer's own addresses come from the PRODUCER_EMAILS secret (comma-separated),
+    # so the public repo never carries them; the config list stays for non-personal ones.
+    addresses = list(cfg.get("addresses", [])) + os.environ.get("PRODUCER_EMAILS", "").split(",")
+    if addr in {a.strip().lower() for a in addresses if a.strip()}:
         return True
     return any(p.lower() in addr for p in cfg.get("patterns", []) if p)
 

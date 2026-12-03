@@ -44,7 +44,7 @@ REVIEW_MODEL = os.getenv("CLAUDE_REVIEW_MODEL") or SONNET_MODEL
 # ratings grade story choice; the polish never changes which stories air, so only this grades
 # the writing. The window is wider than the report's --days so a trial that spans weeks
 # accumulates in one table.
-FEEDBACK_REPO = "zirnhelt/super-rss-feed"
+FEEDBACK_REPO = "zirnhelt/curator-data"  # private: the reader's ratings
 EPISODE_RATING = "episode"
 VERDICT_ORDER = ("keep", "meh", "skip")
 VERDICT_WINDOW_DAYS = 28
