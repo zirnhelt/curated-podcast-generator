@@ -916,15 +916,16 @@
       "title": "Open-Meteo outage left Horsefly with no weather figure and no spoken fallback line.",
       "detail": "On 2026-12-01 Open-Meteo did not answer, so the script used Environment Canada's forecast with Williams Lake leading and Horsefly receiving no figure at all. The weather segment has no path for a community missing from the fallback source, so a Horsefly listener heard no local temperature. The fix direction is a second weather source for the Cariboo communities, or a spoken fallback line when a community has no figure, rather than silently omitting it.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-12-01",
       "seen": [
-        "2026-12-01"
+        "2026-12-01",
+        "2026-12-04"
       ],
       "signal": "degraded:script/weather-fallback",
-      "signal_seen": "2026-12-01",
-      "last_seen": "2026-12-01"
+      "signal_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
     },
     {
       "id": "guardians-focus-starved-held-queue-unreleased",
@@ -940,5 +941,5 @@
       "last_seen": "2026-12-03"
     }
   ],
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }

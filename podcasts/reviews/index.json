@@ -1,5 +1,325 @@
 [
   {
+    "date": "2026-12-04",
+    "title": "Episode Review — Wild Spaces & Outdoor Life, December 4, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-04.html",
+    "content_html": "<p class=\"meta\">Theme: Wild Spaces &amp; Outdoor Life. Focus: Wildfire &amp; Climate Resilience (moved from Conservation &amp; the Environment, week 4 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47294505785\">47294505785</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no local source and named no Cariboo community on air</span></li>\n<li><strong><code>script/weather-fallback</code> fell back. Search the run log for <code>Degraded 'script/weather-fallback'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)</span> <span class=\"recur\">Recurring: pending for the roadmap, seen 1 night.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Ten of 24 focus-routed articles held, and two of three releases came from the older queue</h3>\n<p>Of the articles routed by focus this run, 3 were released and 10 were held. The released set included <em>[MIT News] Study reveals data centers’ long-distance damage</em> and <em>[Al Jazeera English] Smog blankets New Delhi as Diwali fireworks</em>, both held since 2026-11-20, and <em>[CleanTechnica] Overshoot Demands a New Era of Adaptation</em>, held since 2026-11-21. The ten still held are all targeted at upcoming focus weeks: Vehicles &amp; Field Gear, Agriculture &amp; Ranching, Discovery, Health &amp; How Science Works, and Wildfire &amp; Climate Resilience. The held items carry release dates from 2026-12-06 through 2026-12-11. The cycle is in week 4 of 4, on Conservation &amp; the Environment, so none of those targets airs tonight.</p>\n<p>Two of the held items were carried into the deep-dive pool or the roundup on the strength of their theme fit, and the other 8 wait for their own focus week. Check whether the release schedule should be pulled forward when a theme week has more held material than it can air.</p>\n\n<h3>Weather fell back to Environment Canada and Horsefly got no figure</h3>\n<p>The weather segment's primary source, Open-Meteo, did not answer. The script instead used Environment Canada's forecast. Williams Lake leads the forecast, and Horsefly gets no figure at all, so the listener hears a forecast for one community and nothing for the other.</p>\n<p>Add a second fallback source for Horsefly, or have the script state the gap aloud, so a Horsefly listener is not left with silence where the forecast should be.</p>\n\n<h3>Script came in 2587 words against a 3400 target and was expanded once to 3489</h3>\n<p>The first draft was 2587 words against a target of 3400. It was sent back for one expand pass, and the shipped script is 3489 words, inside the target. Only one short TTS take was recorded, and its retry is noted; the single short segment is not a count of missing material.</p>\n<p>The first draft ran short on a day with 21 on-theme articles loaded and 60 removed by dedup. If thin drafts keep needing an expand pass, check whether the dedup threshold is trimming too much of the theme feed before the writer sees it.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive keeps its central question and stances, but the script adds several beats the plan did not plan, including a Doerkson/Eby history and a Vancouver Island evacuation example, and the landing is pushed toward answering who writes the timeline rather than holding it open. The roundup drops and reorders a few stories and uses no named bridges.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>81</td></tr>\n<tr><td>Kept after dedup</td><td>60</td></tr>\n<tr><td>Held / released</td><td>3 released, 10 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:14, local:4</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>2 pattern hit(s), voice ratio 0.93, 3489 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 48% of the words</td></tr>\n<tr><td>Audio</td><td>21.1 min</td></tr>\n<tr><td>Audio size</td><td>19.3 MB</td></tr>\n<tr><td>Citations matched</td><td>16/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>310 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>77,500</td></tr>\n<tr><td>API calls</td><td>117 total: openai-tts 85 · claude 12 · brave-search 7 · cohere 6 · brave-answers 4 · kagi-extract 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.67 at list price: OpenAI TTS $0.304 · Brave Answers $0.164 · Anthropic $0.145 · Brave Search $0.035 · Kagi Extract $0.012 · Cohere $0.005</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-04T10:06:06+00:00",
+    "metrics": {
+      "audio_minutes": 21.1,
+      "script_words": 3489,
+      "tell_hits": 2,
+      "roundup_cite_pct": 88.9,
+      "deep_dive_cite_pct": 50.0,
+      "cost_usd": 0.665
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "2 things to look at before tomorrow's run.",
+      "theme": "Wild Spaces & Outdoor Life",
+      "kpis": [
+        [
+          "Episode",
+          "21.1 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,489",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "16/18 · 2/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.67",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:30 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "deep-dive-non-local",
+          "todo": "Investigate.",
+          "evidence": "the deep dive had no local source and named no Cariboo community on air",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/weather-fallback",
+          "todo": "script/weather-fallback fell back.",
+          "evidence": "degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)",
+          "minor": false,
+          "nights_seen": 1
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-11-30",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Visual Arts & Heritage",
+          "week": 3,
+          "of": 5,
+          "next": "Books, Libraries & Podcasting",
+          "event": null
+        },
+        {
+          "date": "2026-12-01",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-02",
+          "day": "Wed",
+          "today": false,
+          "theme": "Gear, Gadgets & Practical Tech",
+          "focus": "Digital Life & Security",
+          "week": 3,
+          "of": 5,
+          "next": "Vehicles & Field Gear",
+          "event": null
+        },
+        {
+          "date": "2026-12-03",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2026-12-04",
+          "day": "Fri",
+          "today": true,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2026-12-05",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-06",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Discovery, Health & How Science Works",
+          "week": 4,
+          "of": 5,
+          "next": "Health, Wellness & Aging",
+          "event": null
+        }
+      ],
+      "anchor": "Who should carry the risk when something goes wrong?",
+      "focus": {
+        "name": "Wildfire & Climate Resilience",
+        "centred": true,
+        "moved_from": "Conservation & the Environment"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/News/2026/12/04/Mapping-Rocky-Mountain-Hot-Spots-Humans-Wildlife/",
+          "title": "[The Tyee] Mapping the Rocky Mountain Hot Spots Where Humans and Wildlife Overlap",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/",
+          "title": "[My East Kootenay Now] Coal mining in Elk Valley identified as major source of downstream pollution",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aljazeera.com/news/2026/12/2/bulldozer-at-glacial-lake-kashmiris-protest-india-building-himalayan-road?traffic_source=rss",
+          "title": "[Al Jazeera English] Bulldozer at glacial lake: Kashmiris protest India building Himalayan road",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/11/30/satellite-monitoring-for-bridge-maintenance/",
+          "title": "[Hackaday] Satellite Monitoring For Bridge Maintenance",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/",
+          "title": "[Resilience.org] Beyond ‘saving the planet’: Could a culture of care for nature transform conservation?",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.outsideonline.com/outdoor-adventure/exploration-survival/abandoned-mine-rescues-dangers/",
+          "title": "[Outside Online] Three People Were Rescued From Abandoned Mines in Six Days. Here’s Why Getting Them Out Is So Difficult.",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.rte.ie/news/2026/1202/1601389-storm-california-climate/",
+          "title": "[rte.ie] El Niño and warming seas add moisture to California storm",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://time.com/article/2026/12/01/climate-el-nino-southern-california-flooding/",
+          "title": "[time.com] Climate change intensifies California flooding as record El Niño persists",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/News/2026/12/04/BC-Logging-Air-Pollution/",
+          "title": "[The Tyee] Slash, Burn, Cough: How BC Allowed More Logging Air Pollution",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nasa.gov/missions/swot/nasa-data-captures-el-ninos-kelvin-waves-off-california-coastline/",
+          "title": "[nasa.gov] NASA satellite tracks El Niño waves raising California flood risk",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theatlantic.com/health/2026/11/salmon-worm-parasite-allergic-reaction/689585/?utm_source=feed",
+          "title": "[The Atlantic] The Fish Parasite That Tried to Kill Me",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/earth-just-saw-the-most-anomalously-hot-day-ever-on-record/",
+          "title": "[Scientific American] Earth just saw the most anomalously hot day ever on record",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.wired.com/story/november-2026-hottest-month-on-record-yikes/",
+          "title": "[WIRED] The World Just Had Its Hottest Month on Record. That’s Not Even the Bad News",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aljazeera.com/news/2026/11/22/fossil-fuel-impasse-pushes-cop31-climate-talks-into-second-day-of-overtime?traffic_source=rss",
+          "title": "[Al Jazeera English] Fossil fuel impasse pushes COP31 climate talks into second day of overtime",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "over the 3-story cap for one subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.bbc.co.uk/news/articles/cqwy06zrd26lo",
+          "title": "[bbc.co.uk] UN climate summit ends without pact as fossil fuel dispute stalls talks",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "over the airtime budget",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Who should carry the risk and accountability when a wildfire or flood response goes wrong, and how should a review record the decisions made by agencies and residents?",
+        "riley": "A review of the Pear Lake fire response should publish its scope in advance, measure speed, scope and fire growth, record resident decisions alongside agency decisions on one dated timeline, and be housed in a permanent office so the record outlasts the review.",
+        "casey": "A review's scope and authorship decide accountability, so the terms must be published, the fire's growth and the decisions about aircraft allocation must be named, and residents need access to raw logs, not just summaries.",
+        "resolution": "They agreed that fire size alone explains nothing, that resident decisions belong in the timeline, that blank fields must be flagged, and that the review should publish its scope first. They did not settle who writes the timeline, who decides which decisions count as the record, or whether the review will cover fuel work, leaving these open.",
+        "topics": [
+          "Terms and scope of the Pear Lake fire review",
+          "Agency decisions on aircraft allocation and response speed",
+          "Resident evacuation choices and search and rescue costs",
+          "Fuel breaks and pile burning trade-offs near Mirage Lake",
+          "Who authors and keeps a permanent, dated record of decisions"
+        ],
+        "sources": [
+          {
+            "title": "B.C. premier supports wildfire response review of blaze that destroyed homes, businesses",
+            "url": "https://globalnews.ca/news/12177895/bc-premier-supports-wildfire-response-review-pear-lake-wildfire/"
+          },
+          {
+            "title": "Floodwaters peak along parts of B.C. coast; central Island remains under warning",
+            "url": "https://www.thestar.com/news/canada/british-columbia/weather-station-records-469-millimetres-of-rain-in-latest-b-c-soaking/article_bb9e24c2-1d6a-5edf-b4f4-b2a33968ccd1.html"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "drift",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Wild Spaces & Outdoor Life"
+  },
+  {
     "date": "2026-12-03",
     "title": "Episode Review — Indigenous Lands & Innovation, December 3, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-03.html",
@@ -8181,30 +8501,5 @@
       "theme": "kept"
     },
     "theme": "Indigenous Lands & Innovation"
-  },
-  {
-    "date": "2026-11-04",
-    "title": "Episode Review — Cariboo Signals, November 4, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-04.html",
-    "content_html": "<p class=\"meta\">Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/41796831545\">41796831545</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Run completed on the primary trigger; no fallback needed</h3>\n<p>The primary run at 1:05 AM Pacific completed and published with 0 minutes late. The fallback runs at 2:05 AM and 3:05 AM were scheduled as backstops and were not needed to produce the episode. The 3:05 AM run is the one writing this review.</p>\n\n<h3>Script came in under target and shipped at 3,244 words</h3>\n<p>The first draft came in at 2,832 words against a target of 3,400, so it was sent back for one expand pass. The shipped script is 3,244 words. This is the pipeline working as designed on a thin day, and it sits under the target without tripping the short-episode threshold.</p>\n<p>The roundup pool is larger than one segment can air. 19 stories were cut by the airtime budget, while 18 roundup citations were in the pool and 13 of them matched a cited source. The 19 dropped stories are a normal consequence of the budget, and a cut story can resurface on a better-matched day.</p>\n\n<h3>One TTS take came back short and was retried</h3>\n<p>One TTS take came back shorter than its word count predicts. It was retried once. The retry is the only action taken on it, and the facts record no further warning. Nothing needs changing unless short takes start recurring across runs.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.87, 3244 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 48% of the words</td></tr>\n<tr><td>Audio</td><td>19.6 min</td></tr>\n<tr><td>Audio size</td><td>17.9 MB</td></tr>\n<tr><td>Citations matched</td><td>13/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>280 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>77,520</td></tr>\n<tr><td>API calls</td><td>27 total: claude 12 · brave-search 6 · kagi-extract 5 · brave-answers 4</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-04T10:05:57+00:00",
-    "metrics": {
-      "audio_minutes": 19.6,
-      "script_words": 3244,
-      "tell_hits": 0,
-      "roundup_cite_pct": 72.2,
-      "deep_dive_cite_pct": 100.0
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "loose",
-      "bridges": "drift",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "kept",
-      "theme": "kept"
-    },
-    "theme": "Repair Culture & Practical Tech"
   }
 ]
