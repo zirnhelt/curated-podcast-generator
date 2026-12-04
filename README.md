@@ -244,7 +244,7 @@ Themes rotate on a weekly cycle. Each day has its own themed feed and deep-dive 
 |---|---|---|
 | Monday | Arts, Culture & Digital Storytelling | Local arts, festivals, creative economy, media |
 | Tuesday | Working Lands & Industry | Forestry, ranching, mining, agriculture tech |
-| Wednesday | Gear, Gadgets & Practical Tech | Consumer devices, maker projects, homelab, practical tools |
+| Wednesday | Repair Culture & Practical Tech | Right to repair, DIY fixes, tools and gear built to last |
 | Thursday | Indigenous Lands & Innovation | First Nations governance, land stewardship, language tech |
 | Friday | Wild Spaces & Outdoor Life | Conservation, wildfire, backcountry recreation |
 | Saturday | Cariboo Local Affairs | Williams Lake, CRD, SD27, Quesnel, 100 Mile: civic and community stories |

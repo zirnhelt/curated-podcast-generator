@@ -1084,3 +1084,16 @@ the feed's theme name: the feed's "Repair Culture & Practical Tech" replaces the
 of the call went upstream (feed discovery looks for household and small-engine repair feeds,
 super-rss-feed), and the script prompt now asks for technical stories in plain language
 (editorial-voice).
+
+## Wednesday's own theme entry carries the feed's name (2026-12-04, the producer's call)
+
+Since upstream renamed Wednesday to Repair Culture & Practical Tech, the feed's name replaced the
+show's on that day, and themes.json's "Gear, Gadgets & Practical Tech" entry matched nothing:
+`_theme_info` found no keywords, source boosts or lens, so Wednesday ran on its name words alone
+("repair", "culture", "practical", "tech"), and the weekly script review judged it against the old
+gadget theme. The entry now carries the feed's name, repair vocabulary in place of the gadget list
+(right to repair, teardown, spare parts, small engine, chainsaw, appliance repair, woodworking...),
+repair outlets as source boosts, and a lens for a handy rural household. On 12-02's pool it adds a
+keyword hit to Popular Woodworking (raw 58) and to two specialist stories the Repair-day raw floor
+(55) keeps out of the theme block anyway. config/ambient.json's key moved too; its
+`ambient-gadgets.mp3` was never in `ambient/`, so Wednesday still uses the interval music.

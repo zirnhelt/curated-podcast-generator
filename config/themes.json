@@ -12,11 +12,11 @@
     "lens": "Center the Deep Dive on the resource economy — forestry, ranching, mining, agriculture — and how technology and ownership models change who captures the value. Ecological or governance threads can support the argument but the core question should be about the working-lands economy itself."
   },
   "2": {
-    "name": "Gear, Gadgets & Practical Tech",
-    "description": "Consumer devices, maker projects, homelab, practical tools — technology you can hold, build, or deploy at home or on the job",
-    "keywords": ["gadget", "hardware", "maker", "DIY", "homelab", "raspberry pi", "3D printer", "3D printing", "sensor", "wearable", "hands-on review", "solar panel", "router", "NAS", "smart home", "Arduino", "mechanical keyboard", "headphone", "laptop", "right to repair", "repair guide", "GPS unit", "battery pack", "battery chemistry", "power tool", "action camera", "smartphone", "consumer drone", "smart device", "tech gadget", "e-bike", "power station"],
-    "source_boost": ["Hackaday", "Engadget", "The Verge", "TechRadar", "Ars Technica", "Make Magazine", "iFixit", "Tom's Hardware", "New Atlas", "XDA Developers", "Wirecutter", "Android Authority", "Gizmodo", "PCMag", "Digital Trends", "MakeUseOf", "Cool Tools"],
-    "lens": "Center the Deep Dive on a specific device, tool, or piece of hardware and what it's actually like to own, repair, or build — practical and hands-on. Broader policy or industry debates should stay secondary to the gear itself."
+    "name": "Repair Culture & Practical Tech",
+    "description": "Fixing, maintaining and making things last: right to repair, DIY fixes, and tools and gear built for longevity, told so a handy rural household can use it",
+    "keywords": ["right to repair", "repair guide", "repair café", "repair cafe", "repairability", "teardown", "spare parts", "replacement part", "DIY", "fix-it", "home repair", "home maintenance", "equipment maintenance", "vehicle maintenance", "small engine", "chainsaw", "snowblower", "appliance repair", "battery replacement", "screen replacement", "power tool", "woodworking", "off-grid", "solar panel", "portable power station", "3D printed part"],
+    "source_boost": ["iFixit", "Hackaday", "Make Magazine", "Cool Tools", "The Family Handyman", "Popular Woodworking", "Low-tech Magazine", "Old House Journal"],
+    "lens": "Center the Deep Dive on fixing, maintaining or making something last: a repair, a tool, a right-to-repair fight, and what it means for a handy rural household. Keep it practical and plain-spoken; broader policy stays secondary to what an owner can actually do."
   },
   "3": {
     "name": "Indigenous Lands & Innovation",
