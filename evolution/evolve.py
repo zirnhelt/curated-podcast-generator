@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import fnmatch
 import json
+import math
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
@@ -134,6 +135,9 @@ def _check_value(t: dict, old: Any, new: Any, reasons: list[str]) -> None:
     if not (_is_num(old) and _is_num(new)):
         reasons.append(f"{tid}: old/new values must be numbers (got {old!r} -> {new!r})")
         return
+    if not (math.isfinite(old) and math.isfinite(new)):
+        reasons.append(f"{tid}: non-finite value ({old!r} -> {new!r})")
+        return
     if t["type"] == "int" and not (isinstance(old, int) and isinstance(new, int)):
         reasons.append(f"{tid}: int tunable must stay an integer")
         return
@@ -188,6 +192,8 @@ def check_change(
                 reasons.append(f"{path}: {'.'.join(map(str, leaf))} is not a listed tunable")
             elif o is MISSING or n is MISSING:
                 reasons.append(f"{t['id']}: key added or removed")
+            elif _is_num(o) and _is_num(n) and o == n:
+                continue  # 1 -> 1.0: same value, not a change
             else:
                 hits[t["id"]] = (t, o, n)
 
@@ -205,6 +211,8 @@ def check_change(
     if retry_blocked(events, tid, today):
         reasons.append(f"{tid}: reverted within the last {RETRY_BLOCK_DAYS} days")
 
+    if not all(math.isfinite(x) for x in (spend.trailing_30d_usd, spend.projected_delta_usd)):
+        reasons.append("spend figures are not finite")
     cost_up = False
     if _is_num(old) and _is_num(new):
         d = new - old

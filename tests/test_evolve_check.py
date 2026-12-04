@@ -238,3 +238,25 @@ def test_shipped_tunables_yaml_loads() -> None:
     assert {e["id"]: e["anchor"] for e in t} == vals
     assert all(e["path"] == ["tunables", e["id"]] and e["file"] == PODCAST for e in t)
     assert isinstance(CheckResult(True, []), CheckResult)
+
+
+def test_type_flip_same_value_is_no_change(tmp_path: Path) -> None:
+    t = _write(tmp_path, [_entry("f", type="float", min=0.0, max=5.0, max_step=1.0,
+                                 max_drift=2.0, anchor=1.0, cost_when_raised="none")])
+    r = check_change(_chg('{"tunables": {"f": 1}}', '{"tunables": {"f": 1.0}}'), t, [], Spend(0.0), TODAY)
+    assert not r.ok and any("no tunable changed" in x for x in r.reasons)
+
+
+def test_nonfinite_spend_rejected(tun: list[dict]) -> None:
+    ch = _chg(_doc(), _doc(brave_search_call_limit=14))
+    for bad in (float("nan"), float("inf")):
+        assert not check_change(ch, tun, [], Spend(bad), TODAY).ok
+        assert not check_change(ch, tun, [], Spend(1.0, bad), TODAY).ok
+
+
+def test_nonfinite_value_rejected(tmp_path: Path) -> None:
+    t = _write(tmp_path, [_entry("f", type="float", min=0.0, max=5.0, max_step=1.0,
+                                 max_drift=2.0, anchor=1.0, cost_when_raised="none")])
+    for old, new in (("NaN", "1.5"), ("1.0", "NaN"), ("Infinity", "1.5")):
+        ch = _chg('{"tunables": {"f": %s}}' % old, '{"tunables": {"f": %s}}' % new)
+        assert not check_change(ch, t, [], Spend(0.0), TODAY).ok
