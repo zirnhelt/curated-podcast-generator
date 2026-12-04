@@ -7287,7 +7287,7 @@ THEME_BLOCK_MIN_RAW = HOLD_MIN_THEME_RAW
 # follow it" band (55-79): on 2026-12-02 a weak pool put raw 45-52 specialist stories
 # (amateur-radio firmware, an oscilloscope teardown, laser repair of landing gear) at
 # p92+, and the producer heard a roundup too technical for a Cariboo DIYer. Keyed by
-# the feed's theme name, which replaces themes.json's on that day.
+# theme name (themes.json's Wednesday entry carries the feed's name since 2026-12-04).
 THEME_BLOCK_MIN_RAW_BY_THEME = {"Repair Culture & Practical Tech": 55}
 # Stories one outlet may place in the roundup's theme blocks. On 2026-11-04 (Repair &
 # Practical Tech) Hackaday and Adafruit placed three each, and the roundup read as a

@@ -20,7 +20,7 @@ class TestLoadAmbientConfig:
         expected = [
             "Arts, Culture & Digital Storytelling",
             "Working Lands & Industry",
-            "Gear, Gadgets & Practical Tech",
+            "Repair Culture & Practical Tech",
             "Indigenous Lands & Innovation",
             "Wild Spaces & Outdoor Life",
             "Cariboo Local Affairs",
