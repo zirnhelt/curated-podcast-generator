@@ -77,5 +77,21 @@
     "verdict": "Exemplary",
     "assessment_date": "2026-05-18",
     "assessed_by": "self"
+  },
+  "tunables": {
+    "api_retry_max_retries": 3,
+    "api_retry_base_delay": 2,
+    "batch_poll_timeout": 1200,
+    "brave_search_call_limit": 12,
+    "brave_deep_dive_call_limit": 16,
+    "brave_answers_call_limit": 8,
+    "kagi_extract_call_limit": 10,
+    "topic_page_fetch_limit": 3,
+    "hold_max_days": 14,
+    "hold_min_focus_hits": 2,
+    "urgent_score_threshold": 85,
+    "roundup_min_story_words": 70,
+    "opus_quality_hit_threshold": 3,
+    "opus_review_article_threshold": 3
   }
 }

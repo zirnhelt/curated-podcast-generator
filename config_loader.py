@@ -149,6 +149,11 @@ def load_podcast_config():
     with open(CONFIG_DIR / "podcast.json", 'r') as f:
         return json.load(f)
 
+def load_tunable_values() -> dict[str, int]:
+    """Tunable numeric constants from config/podcast.json["tunables"] (empty if absent)."""
+    return dict(load_podcast_config().get("tunables", {}))
+
+
 @lru_cache(maxsize=1)
 def load_hosts_config():
     """Load host personalities and settings (cached)."""

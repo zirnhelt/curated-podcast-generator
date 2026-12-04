@@ -45,6 +45,7 @@ from config_loader import (
     SONNET_MODEL,
     thinking_off,
     load_podcast_config,
+    load_tunable_values,
     load_hosts_config,
     load_themes_config,
     load_credits_config,
@@ -453,9 +454,16 @@ def check_api_budget() -> None:
     _check_tts_budget()
 
 
-def api_retry(func, max_retries=3, base_delay=2):
+_TUNABLES = load_tunable_values()
+API_RETRY_MAX_RETRIES = _TUNABLES.get("api_retry_max_retries", 3)
+API_RETRY_BASE_DELAY = _TUNABLES.get("api_retry_base_delay", 2)
+
+
+def api_retry(func, max_retries: int | None = None, base_delay: float | None = None):
     """Call func() with exponential backoff on transient errors."""
     import time
+    max_retries = API_RETRY_MAX_RETRIES if max_retries is None else max_retries
+    base_delay = API_RETRY_BASE_DELAY if base_delay is None else base_delay
     for attempt in range(max_retries + 1):
         try:
             return func()
@@ -972,11 +980,11 @@ def _speech_rate_fit() -> tuple[int, int]:
 # Threshold: escalate polish+factcheck to Opus when the deep dive had fewer
 # than this many source articles.  Thin sourcing means the generator had more
 # creative latitude, so there are more potential hallucinations to catch.
-OPUS_REVIEW_ARTICLE_THRESHOLD = int(os.getenv("OPUS_REVIEW_ARTICLE_THRESHOLD", "3"))
+OPUS_REVIEW_ARTICLE_THRESHOLD = int(os.getenv("OPUS_REVIEW_ARTICLE_THRESHOLD", _TUNABLES.get("opus_review_article_threshold", 3)))
 # Threshold: escalate polish+factcheck to Opus when raw pattern hits exceed this value.
 # High pattern counts on the pre-polish script mean the generator made multiple stylistic
 # errors, making a more capable polish model worth the cost.
-OPUS_QUALITY_HIT_THRESHOLD = int(os.getenv("OPUS_QUALITY_HIT_THRESHOLD", "3"))
+OPUS_QUALITY_HIT_THRESHOLD = int(os.getenv("OPUS_QUALITY_HIT_THRESHOLD", _TUNABLES.get("opus_quality_hit_threshold", 3)))
 
 # When PODCAST_SKIP_CLEAN_POLISH=1 and total_hits <= CLEAN_POLISH_MAX_HITS,
 # skip the full polish+factcheck rewrite and keep the raw script.
@@ -1015,9 +1023,9 @@ CLEAN_POLISH_MAX_HITS = int(os.getenv("CLEAN_POLISH_MAX_HITS", "2"))
 # The defaults bound a runaway day rather than a normal one — 2026-08-29 used
 # 10 speculative and ~6 demand-driven — so a limit that bites is a signal the
 # pool was unusually thin, not routine.
-BRAVE_SEARCH_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_SEARCH_CALL_LIMIT", "12"))  # 0=disabled
+BRAVE_SEARCH_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_SEARCH_CALL_LIMIT", _TUNABLES.get("brave_search_call_limit", 12)))  # 0=disabled
 BRAVE_SEARCH_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_SEARCH_COOLDOWN_SECS", "0"))
-BRAVE_DEEP_DIVE_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_DEEP_DIVE_CALL_LIMIT", "16"))
+BRAVE_DEEP_DIVE_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_DEEP_DIVE_CALL_LIMIT", _TUNABLES.get("brave_deep_dive_call_limit", 16)))
 BRAVE_DEEP_DIVE_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_DEEP_DIVE_COOLDOWN_SECS", "0"))
 #
 # Kagi Extract reads a thin roundup story's own page (rendered, clean markdown)
@@ -1026,7 +1034,7 @@ BRAVE_DEEP_DIVE_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_DEEP_DIVE_COOLDOW
 # are the unit, so one page a request costs the same: Kagi fetches a request's
 # pages under one shared time budget, and one slow site came back as an empty
 # reply for all six pages sent on 2026-11-19. Unset key = off.
-KAGI_EXTRACT_CALL_LIMIT = int(os.getenv("PODCAST_KAGI_EXTRACT_CALL_LIMIT", "10"))  # 0=disabled
+KAGI_EXTRACT_CALL_LIMIT = int(os.getenv("PODCAST_KAGI_EXTRACT_CALL_LIMIT", _TUNABLES.get("kagi_extract_call_limit", 10)))  # 0=disabled
 KAGI_EXTRACT_BATCH = 1
 #
 # A themes.json `event_focus` carrying a `research` brief turns the research pass
@@ -1070,7 +1078,7 @@ PRIOR_BALLOT_RESEARCH_CHARS = 6000
 #
 # The deep dive's own pass reads pages too. A read is a plain HTTP GET on no Brave
 # meter: the only cost is the Claude tokens of the page it returns (<=6000 chars).
-TOPIC_PAGE_FETCH_LIMIT = 3
+TOPIC_PAGE_FETCH_LIMIT = _TUNABLES.get("topic_page_fetch_limit", 3)
 #
 # Until 2026-10-02 an all-week event that rode in on one roundup story (the
 # provincial vote, via a candidate profile) turned the deep dive's research pass
@@ -1102,7 +1110,7 @@ EVENT_UNFOUND_DEGRADE_SHARE = 1 / 3
 # October 1-8 43 queries for $1.82 — about $0.041 a query, ~90% of it input
 # tokens (~7K a query). The $5 credit buys ~120 queries a month, so 4 a run
 # lasts the month; October's pace under 8 would have spent it by about the 22nd.
-BRAVE_ANSWERS_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_ANSWERS_CALL_LIMIT", "8"))  # 0=disabled
+BRAVE_ANSWERS_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_ANSWERS_CALL_LIMIT", _TUNABLES.get("brave_answers_call_limit", 8)))  # 0=disabled
 #
 # September 2026 spent ~65 Answers queries against ~2,750 Search: the only
 # caller that asked Answers first was _resolve_script_questions_with_brave, capped
@@ -1160,7 +1168,7 @@ NEWS_ROUNDUP_COUNT = 18
 # Minimum airtime a story must be able to command to be worth airing at all.
 # Below this it cannot carry what happened / why it matters / the rural angle,
 # and it becomes a headline read out for no one's benefit.
-ROUNDUP_MIN_STORY_WORDS = 70
+ROUNDUP_MIN_STORY_WORDS = _TUNABLES.get("roundup_min_story_words", 70)
 
 # Weekday deep-dive sources. 4 since 2026-10-14: on 3 the Deep Dive drafted
 # 1,000-1,600 words against its 2,000 floor; a fourth source gives the hosts
@@ -1547,14 +1555,14 @@ HOLDING_FILE = PODCASTS_DIR / "article_holding.json"
 # A phrase nobody predicted (see "genuinely", 146 hits over 30 episodes) is caught
 # by its rate, not by a human noticing it first.
 PHRASE_LEDGER_FILE = PODCASTS_DIR / "phrase_ledger.json"
-HOLD_MAX_DAYS = 14              # max days an article may wait for its focus day
+HOLD_MAX_DAYS = _TUNABLES.get("hold_max_days", 14)              # max days an article may wait for its focus day
 # Deep dive lines that may still restate the roundup after polish before
 # script/roundup-echo degrades. A shared figure in a callback can trip _echoes.
 ROUNDUP_ECHO_SLACK = 1
 # Repeated lines the polish may add over the draft before script/aired-check degrades.
 AIRED_POLISH_SLACK = 2
 AIRED_EARLY_RETENTION_DAYS = 30 # how long the aired-early callback ledger keeps entries
-HOLD_MIN_FOCUS_HITS = 2         # focus-keyword hits required before holding
+HOLD_MIN_FOCUS_HITS = _TUNABLES.get("hold_min_focus_hits", 2)         # focus-keyword hits required before holding
 # An article the feed scores at or above this against TODAY's charter is never
 # exported to another day, whatever the keyword match says. Anchored to the
 # thinnest upstream per-day `min_score` (Thursday's 25) rather than to a band of
@@ -1582,7 +1590,7 @@ HOLD_RANK_MIN_COVERAGE = 0.5
 # theme block wants ROUNDUP_THEME_FLOOR. Set at the sum, since those are the two
 # consumers and they do not share.
 THEME_POOL_FLOOR = 6
-URGENT_SCORE_THRESHOLD = 85     # _boosted_score at/above this always airs same-day
+URGENT_SCORE_THRESHOLD = _TUNABLES.get("urgent_score_threshold", 85)     # _boosted_score at/above this always airs same-day
 # Newsletter bodies below this length are treated as URL-only → Brave enrichment
 EMAIL_BODY_MIN_CHARS = 300
 # News articles with less body text than this are treated as sparse; Brave is tried before skipping
@@ -1647,7 +1655,7 @@ BATCH_POLL_INTERVAL = 10   # seconds between status checks
 # finished before the cancel (6 of those 12). Waiting costs runner minutes; the
 # fallback costs about $0.40. The script step's timeout-minutes leaves room.
 # Override with PODCAST_BATCH_TIMEOUT env var if needed.
-BATCH_POLL_TIMEOUT = int(os.getenv("PODCAST_BATCH_TIMEOUT", "1200"))
+BATCH_POLL_TIMEOUT = int(os.getenv("PODCAST_BATCH_TIMEOUT", _TUNABLES.get("batch_poll_timeout", 1200)))
 
 # ---------------------------------------------------------------------------
 # Content seeding helpers

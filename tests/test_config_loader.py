@@ -327,3 +327,41 @@ def test_an_unset_producer_secret_warns(monkeypatch, capsys):
     monkeypatch.setattr(config_loader, "_warned_producer", False, raising=False)
     config_loader.is_producer_sender("x@gmail.com", "dmarc=pass header.from=gmail.com")
     assert "PRODUCER_EMAILS" in capsys.readouterr().err
+
+
+TUNABLE_CONSTANTS = {
+    "api_retry_max_retries": "API_RETRY_MAX_RETRIES",
+    "api_retry_base_delay": "API_RETRY_BASE_DELAY",
+    "batch_poll_timeout": "BATCH_POLL_TIMEOUT",
+    "brave_search_call_limit": "BRAVE_SEARCH_CALL_LIMIT",
+    "brave_deep_dive_call_limit": "BRAVE_DEEP_DIVE_CALL_LIMIT",
+    "brave_answers_call_limit": "BRAVE_ANSWERS_CALL_LIMIT",
+    "kagi_extract_call_limit": "KAGI_EXTRACT_CALL_LIMIT",
+    "topic_page_fetch_limit": "TOPIC_PAGE_FETCH_LIMIT",
+    "hold_max_days": "HOLD_MAX_DAYS",
+    "hold_min_focus_hits": "HOLD_MIN_FOCUS_HITS",
+    "urgent_score_threshold": "URGENT_SCORE_THRESHOLD",
+    "roundup_min_story_words": "ROUNDUP_MIN_STORY_WORDS",
+    "opus_quality_hit_threshold": "OPUS_QUALITY_HIT_THRESHOLD",
+    "opus_review_article_threshold": "OPUS_REVIEW_ARTICLE_THRESHOLD",
+}
+
+
+def test_load_tunable_values_matches_constants():
+    import config_loader
+    import podcast_generator
+    values = config_loader.load_tunable_values()
+    assert set(values) == set(TUNABLE_CONSTANTS)
+    for key, const in TUNABLE_CONSTANTS.items():
+        assert values[key] == getattr(podcast_generator, const), key
+
+
+def test_env_overrides_config_tunable(monkeypatch):
+    import importlib
+    import podcast_generator
+    monkeypatch.setenv("PODCAST_BRAVE_SEARCH_CALL_LIMIT", "5")
+    try:
+        assert importlib.reload(podcast_generator).BRAVE_SEARCH_CALL_LIMIT == 5
+    finally:
+        monkeypatch.delenv("PODCAST_BRAVE_SEARCH_CALL_LIMIT")
+        importlib.reload(podcast_generator)
