@@ -1060,7 +1060,7 @@ from neighbouring stories gets set from them; until then nothing reads the score
 
 ## The review header names the focus the run used (2026-12-02, the producer's call on 12-01's note)
 
-On 2026-12-01 the producer wrote "Not sure how the deep dive addressed tourism." It didn't: the
+The producer's 2026-12-01 note asked how the deep dive covered the Tourism focus. It didn't: the
 pool had one tourism story, Cohere scored every candidate under 0.02 against the focus, and the run
 moved to Agriculture & Ranching (9 matches). #591 had put the focus the run used on review.html's
 Episode card, but the review article's header, the line the producer reads in the feed, still
@@ -1072,7 +1072,7 @@ carried a focus.
 
 ## Repair day's theme stories need the DIYer band (2026-12-03, the producer's call on 12-02's note)
 
-"The articles are still too technical for a Cariboo DIYer." On 2026-12-02 the theme block carried
+The producer's 2026-12-02 note found the roundup pitched over a home DIYer's head. The theme block carried
 amateur-radio firmware for a pocket computer (raw 52), an EEVblog oscilloscope teardown (45), laser
 repair of aircraft landing gear (48) and an OctoPrint plugin (58). Upstream's Wednesday charter puts
 specialist hardware in its 30-54 band and "a capable DIYer can follow it" at 55-79, but the pool had
