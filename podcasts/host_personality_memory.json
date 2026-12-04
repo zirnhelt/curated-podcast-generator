@@ -26,11 +26,6 @@
     "personality_clues": [
       {
         "date": "2026-10-31",
-        "clue": "structural-lens:+ Pushes for proactive alerts and budgeted replacement reserves",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-31",
         "clue": "community-trust:x Concedes Casey's point on Lytton's random draw",
         "occurrences": 1
       },
@@ -167,6 +162,16 @@
       {
         "date": "2026-12-03",
         "clue": "structural-lens:~ \u2014 national fights mirror local Cariboo terms debate",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "community-trust:+ Residents' staying framed as reasoned, local knowledge valued",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "evidence-bar:+ Insists review publish timeline fields and dated decisions",
         "occurrences": 1
       }
     ],
@@ -451,6 +456,16 @@
       {
         "date": "2026-12-02",
         "clue": "funding-risk:x \u2014 concedes volunteer Saturday cost is real",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "evidence-bar:+ Demands scope and terms published before any interviews",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "community-trust:~ Joint timeline only meaningful if residents see raw logs",
         "occurrences": 1
       }
     ],

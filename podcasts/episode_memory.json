@@ -1,26 +1,4 @@
 {
-  "2026-10-29": {
-    "timestamp": 1793262803.818998,
-    "topics": [
-      "[Williams Lake Tribune] Tiffany Jorgensen completed Chilcoti",
-      "[Williams Lake Tribune] New Williams Lake First Nation, TRU ",
-      "[My Cariboo Now] First Nations leaders warn repeal of B.C. D",
-      "[100 Mile Free Press] Wildfire recovery supports still avail",
-      "[APTN News] Canada appeals landmark rulings that found it ha",
-      "[cbc.ca] Carney says Indian Act review may stop short of abo",
-      "[APTN News] Nearly 200 First Nations leaders, the prime mini",
-      "[Global News] Sask. First Nations leaders raise land rights,"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-29",
-    "focus": "economic-development",
-    "focus_name": "Economic Development"
-  },
   "2026-10-30": {
     "timestamp": 1793348183.461675,
     "topics": [
@@ -742,5 +720,25 @@
     "date": "2026-12-03",
     "focus": "guardians-stewardship",
     "focus_name": "Guardians & Land Stewardship"
+  },
+  "2026-12-04": {
+    "timestamp": 1796372170.091174,
+    "topics": [
+      "[Williams Lake Tribune] A bag, a grabber and 14 years of cle",
+      "[100 Mile Free Press] Greenbelt Commissioner, pickleball pre",
+      "[Williams Lake Tribune] 13-year-old crochets donated yarn in",
+      "[My Cariboo Now] Fuel break and burn project ongoing near Mi",
+      "[The Tyee] Mapping the Rocky Mountain Hot Spots Where Humans",
+      "[globalnews.ca] B.C. premier supports wildfire response revi",
+      "[WIRED] How This Year\u2019s Super El Ni\u00f1o Will Worsen Global Hun",
+      "[thestar.com] Floodwaters peak along parts of B.C. coast; ce"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact"
+    ],
+    "date": "2026-12-04",
+    "focus": "wildfire-resilience",
+    "focus_name": "Wildfire & Climate Resilience"
   }
 }

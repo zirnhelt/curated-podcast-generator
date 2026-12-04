@@ -1,40 +1,4 @@
 {
-  "2026-09-04": {
-    "timestamp": 1788510399.120525,
-    "date": "2026-09-04",
-    "theme": "Wild Spaces & Outdoor Life",
-    "focus": "wildlife-conservation",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Should wildlife safety in backcountry areas rely primarily on individual preparedness and gear, or on enforced systemic rules and dedicated coordination roles?",
-    "riley_position": "Both individual preparedness (gear, knowledge) and systemic protections matter at different scales; individual gear doesn't solve population-level problems, but it does matter enormously in the moment of crisis on the ground.",
-    "riley_key_evidence": [
-      "A hiker with a leashed dog and bear spray is safer than one doing either alone",
-      "The conservation hatchery west of Williams Lake demonstrates patchwork governance working effectively through provincial staff, First Nations, and community stewardship without waiting on unified legislation",
-      "WildSafeBC coordinators paired with volunteer networks show the infrastructure already exists\u2014it's often a vacancy problem rather than a funding problem"
-    ],
-    "casey_position": "Systemic failures\u2014unenforced rules, vacant coordinator positions, lack of defined legal ownership\u2014are the real leverage points; individual gear is a reassuring story that masks the actual structural gaps where protection happens.",
-    "casey_key_evidence": [
-      "A 2026 study found injury rates for hikers with off-leash dogs in bear encounters at 70%, far higher than hikers without dogs, and Parks Canada's internal document identifies dogs as 'a well recognized important risk factor'",
-      "The northern spotted owl has held threatened status for 36 years under a patchwork regulatory approach and continues declining, while defined-owner systems like the provincial hatchery show active progress",
-      "Poaching is organized crime requiring cross-agency intelligence networks, not individual ranger capability"
-    ],
-    "resolution": "Riley concedes that poaching requires systemic solutions and that individual preparedness cannot scale to population-level protection; both agree the real distinction is whether a species or location has a defined owner and enforced mandate versus diffused responsibility.",
-    "topics_covered": [
-      "Off-leash dog encounters with bears and injury risk data",
-      "Bear conflict prevention: gear versus enforced rules and coordinator roles",
-      "WildSafeBC vacancy problems and regional coordinator gaps",
-      "B.C.'s stalled Species at Risk Act versus patchwork governance approaches",
-      "Wildlife trafficking as organized crime requiring intelligence networks",
-      "Defined ownership as the key structural element in protection systems"
-    ],
-    "calls_to_action": [
-      "Scout Island Nature Centre applications are open now at scoutisland dot ca for the Salmon Trip program offering three days of hands-on field science at Gavin Lake.",
-      "The Cariboo Regional District could establish a leash requirement on high-traffic forest service roads during confirmed grizzly activity, posted physically at trailheads and tied to a current sightings log.",
-      "Scout Island's volunteer field naturalist model could be expanded to maintain a live bear-activity map that people check before heading out, using the same volunteer infrastructure already in place.",
-      "If you know how Queest Mountain road is currently signed or whether a leash bylaw for forest service roads has been proposed in the region, send information to feedback at cariboo signals dot c-a.",
-      "When heading to the backcountry, leash your dog and check the trailhead sign before heading out, not just on the way back."
-    ]
-  },
   "2026-09-05": {
     "timestamp": 1788596365.342016,
     "date": "2026-09-05",
@@ -2548,6 +2512,34 @@
       "Yawanawa partnership with Refik Anadol and the ethics of AI art funding land rights",
       "DicinFoam wood-fibre foam pilot and pricing transparency",
       "Governance and written terms in Nation-rooted services such as Denisiqi Services Society"
+    ]
+  },
+  "2026-12-04": {
+    "timestamp": 1796372171.907813,
+    "date": "2026-12-04",
+    "theme": "Wild Spaces & Outdoor Life",
+    "focus": "wildfire-resilience",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "Who should carry the risk and accountability when a wildfire or flood response goes wrong, and how should a review record the decisions made by agencies and residents?",
+    "riley_position": "A review of the Pear Lake fire response should publish its scope in advance, measure speed, scope and fire growth, record resident decisions alongside agency decisions on one dated timeline, and be housed in a permanent office so the record outlasts the review.",
+    "riley_key_evidence": [
+      "Premier Doerkson says he called for a provincial state of emergency because there did not seem to be enough support in the Cariboo-Chilcotin, a decision with a time and a recipient.",
+      "Global News reports residents want answers on the speed and scope of the BC Wildfire Service response, which can be measured as the gap between first report and first crew on the ground.",
+      "Dave Stewart of Nanaimo Search and Rescue said some residents under the Cedar evacuation order chose not to leave, and Jenny James was driven through floodwater to reach her property around 2 a.m."
+    ],
+    "casey_position": "A review's scope and authorship decide accountability, so the terms must be published, the fire's growth and the decisions about aircraft allocation must be named, and residents need access to raw logs, not just summaries.",
+    "casey_key_evidence": [
+      "The fire grew past 73,000 hectares, with more than 1,700 properties on evacuation order and more than 100 structures destroyed by the end of July.",
+      "Eby promised a review of an emergency response in an August 12 CBC story, and Doerkson was sworn in on November 20, so the review has already changed hands once.",
+      "Environment Canada meteorologist Jennifer Kowal said heavy rain, storm surge and king tides caused flooding in 2022, the same ingredients as the recent Vancouver Island floods, raising the question of whether earlier reports were read."
+    ],
+    "resolution": "They agreed that fire size alone explains nothing, that resident decisions belong in the timeline, that blank fields must be flagged, and that the review should publish its scope first. They did not settle who writes the timeline, who decides which decisions count as the record, or whether the review will cover fuel work, leaving these open.",
+    "topics_covered": [
+      "Terms and scope of the Pear Lake fire review",
+      "Agency decisions on aircraft allocation and response speed",
+      "Resident evacuation choices and search and rescue costs",
+      "Fuel breaks and pile burning trade-offs near Mirage Lake",
+      "Who authors and keeps a permanent, dated record of decisions"
     ]
   }
 }
