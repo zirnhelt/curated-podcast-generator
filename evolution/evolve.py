@@ -1,0 +1,234 @@
+"""Evolution policy: the envelope an auto-tuner's config PR must stay inside.
+
+``check_change`` is the gate. It fails closed: any doubt appends a reason and the
+result is not ok.
+"""
+from __future__ import annotations
+
+import fnmatch
+import json
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+TUNABLES_FILE = Path(__file__).resolve().parent / "tunables.yaml"
+
+MISSING: object = object()
+
+_REQUIRED = ("id", "file", "path", "type", "min", "max", "max_step", "max_drift",
+             "anchor", "direction", "cost_when_raised")
+_NUMERIC = ("min", "max", "max_step", "max_drift", "anchor")
+_TYPES = ("int", "float")
+_DIRECTIONS = ("both", "up_only", "down_only")
+_COSTS = ("up", "down", "none")
+_EPS = 1e-9
+
+SPEND_TARGET_USD = 25.0
+SPEND_CAP_USD = 35.0
+RETRY_BLOCK_DAYS = 14
+
+PROTECTED: tuple[str, ...] = (
+    "evolution/*", ".github/*", "requirements*", "CLAUDE.md", ".claude/*", "docs/*",
+    "*.py", "config/prompts.json", "config/hosts.json", "config/credits.json",
+    "config/standing_*", "config/*interests*", "config/ai_tells.json",
+    "config/themes.json", "config/super_cycles.json", "config/weekly_anchors.json",
+    "podcasts/*", "cloudflare/*",
+)
+
+
+@dataclass
+class CheckResult:
+    ok: bool
+    reasons: list[str] = field(default_factory=list)
+    tunable_id: str | None = None
+    old: Any = None
+    new: Any = None
+    cost_up: bool = False
+
+
+@dataclass
+class Spend:
+    trailing_30d_usd: float
+    projected_delta_usd: float = 0.0
+
+
+def load_tunables(path: Path = TUNABLES_FILE) -> list[dict]:
+    """Load and validate the envelope. Raises ValueError on any malformed entry."""
+    raw = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    entries = raw.get("tunables") if isinstance(raw, dict) else None
+    if not isinstance(entries, list):
+        raise ValueError("tunables file needs a top-level 'tunables' list")
+    seen: set[str] = set()
+    for e in entries:
+        if not isinstance(e, dict):
+            raise ValueError(f"tunable entry is not a mapping: {e!r}")
+        for key in _REQUIRED:
+            if key not in e:
+                raise ValueError(f"tunable {e.get('id', '?')}: missing key {key!r}")
+        tid = e["id"]
+        if tid in seen:
+            raise ValueError(f"duplicate tunable id {tid!r}")
+        seen.add(tid)
+        if e["type"] not in _TYPES:
+            raise ValueError(f"tunable {tid}: unsupported type {e['type']!r}")
+        for key in _NUMERIC:
+            v = e[key]
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
+                raise ValueError(f"tunable {tid}: {key} must be a number")
+        if not (isinstance(e["path"], list) and e["path"] and all(isinstance(p, str) for p in e["path"])):
+            raise ValueError(f"tunable {tid}: path must be a non-empty list of keys")
+        if not e["min"] <= e["anchor"] <= e["max"]:
+            raise ValueError(f"tunable {tid}: anchor outside [min, max]")
+        if e["max_drift"] < e["max_step"]:
+            raise ValueError(f"tunable {tid}: max_drift below max_step")
+        if e["direction"] not in _DIRECTIONS:
+            raise ValueError(f"tunable {tid}: bad direction {e['direction']!r}")
+        if e["cost_when_raised"] not in _COSTS:
+            raise ValueError(f"tunable {tid}: bad cost_when_raised {e['cost_when_raised']!r}")
+    return entries
+
+
+def json_leaf_changes(old: Any, new: Any, prefix: tuple = ()) -> list[tuple[tuple, Any, Any]]:
+    """Structural diff: (path, old, new) per changed leaf. Lists are leaves."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        out: list[tuple[tuple, Any, Any]] = []
+        for k in sorted(set(old) | set(new), key=str):
+            o, n = old.get(k, MISSING), new.get(k, MISSING)
+            if o is MISSING or n is MISSING:
+                out.append((prefix + (k,), o, n))
+            else:
+                out.extend(json_leaf_changes(o, n, prefix + (k,)))
+        return out
+    if old == new and type(old) is type(new):
+        return []
+    return [(prefix, old, new)]
+
+
+def retry_blocked(events: list[dict], tunable_id: str, today: date) -> bool:
+    """True when this tunable was reverted fewer than 14 days before ``today``."""
+    for ev in events:
+        if ev.get("event") != "reverted" or ev.get("tunable") != tunable_id:
+            continue
+        try:
+            at = datetime.fromisoformat(str(ev["at"])).date()
+        except (KeyError, ValueError):
+            return True  # unreadable timestamp: fail closed
+        if (today - at).days < RETRY_BLOCK_DAYS:
+            return True
+    return False
+
+
+def _is_num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _fail(reasons: list[str]) -> CheckResult:
+    return CheckResult(False, reasons)
+
+
+def _check_value(t: dict, old: Any, new: Any, reasons: list[str]) -> None:
+    tid = t["id"]
+    if not (_is_num(old) and _is_num(new)):
+        reasons.append(f"{tid}: old/new values must be numbers (got {old!r} -> {new!r})")
+        return
+    if t["type"] == "int" and not (isinstance(old, int) and isinstance(new, int)):
+        reasons.append(f"{tid}: int tunable must stay an integer")
+        return
+    lo, hi, anchor = t["min"], t["max"], t["anchor"]
+    delta = new - old
+    toward = abs(new - anchor) < abs(old - anchor) - _EPS
+    if not (lo - _EPS <= new <= hi + _EPS):
+        # Already outside bounds: may only move back toward (not past) the anchor.
+        a, b = sorted((old, anchor))
+        if not (not (lo - _EPS <= old <= hi + _EPS) and a - _EPS <= new <= b + _EPS and toward):
+            reasons.append(f"{tid}: {new} outside bounds [{lo}, {hi}]")
+    if abs(delta) > t["max_step"] + _EPS:
+        reasons.append(f"{tid}: step {abs(delta)} exceeds max_step {t['max_step']}")
+    if abs(new - anchor) > t["max_drift"] + _EPS and not toward:
+        reasons.append(f"{tid}: {new} drifts more than {t['max_drift']} from anchor {anchor}")
+    if t["direction"] == "up_only" and delta < 0:
+        reasons.append(f"{tid}: up_only tunable cannot go down")
+    if t["direction"] == "down_only" and delta > 0:
+        reasons.append(f"{tid}: down_only tunable cannot go up")
+
+
+def check_change(
+    changed: dict[str, tuple[str | None, str | None]],
+    tunables: list[dict],
+    events: list[dict],
+    spend: Spend,
+    today: date,
+) -> CheckResult:
+    reasons: list[str] = []
+    by_loc = {(t["file"], tuple(t["path"])): t for t in tunables}
+    files = {t["file"] for t in tunables}
+    hits: dict[str, tuple[dict, Any, Any]] = {}
+
+    for path, (old_text, new_text) in changed.items():
+        if any(fnmatch.fnmatch(path, g) for g in PROTECTED):
+            reasons.append(f"{path}: protected path")
+            continue
+        if path not in files:
+            reasons.append(f"{path}: not a tunable file")
+            continue
+        if old_text is None or new_text is None:
+            reasons.append(f"{path}: file missing on one side")
+            continue
+        try:
+            old_doc, new_doc = json.loads(old_text), json.loads(new_text)
+        except ValueError:
+            reasons.append(f"{path}: not valid JSON")
+            continue
+        for leaf, o, n in json_leaf_changes(old_doc, new_doc):
+            t = by_loc.get((path, tuple(str(k) for k in leaf)))
+            if t is None:
+                reasons.append(f"{path}: {'.'.join(map(str, leaf))} is not a listed tunable")
+            elif o is MISSING or n is MISSING:
+                reasons.append(f"{t['id']}: key added or removed")
+            else:
+                hits[t["id"]] = (t, o, n)
+
+    if len(hits) == 0 and not reasons:
+        reasons.append("no tunable changed")
+    elif len(hits) > 1:
+        reasons.append(f"{len(hits)} tunables changed; exactly one allowed")
+    if reasons or len(hits) != 1:
+        if len(hits) == 0 and "no tunable changed" not in reasons:
+            reasons.append("no tunable changed")
+        return _fail(reasons)
+
+    tid, (t, old, new) = next(iter(hits.items()))
+    _check_value(t, old, new, reasons)
+    if retry_blocked(events, tid, today):
+        reasons.append(f"{tid}: reverted within the last {RETRY_BLOCK_DAYS} days")
+
+    cost_up = False
+    if _is_num(old) and _is_num(new):
+        d = new - old
+        cost_up = (d > 0 and t["cost_when_raised"] == "up") or (d < 0 and t["cost_when_raised"] == "down")
+    if cost_up and spend.trailing_30d_usd > SPEND_TARGET_USD:
+        reasons.append(f"{tid}: raises cost while trailing 30d spend ${spend.trailing_30d_usd:.2f} > ${SPEND_TARGET_USD:.0f}")
+    if spend.trailing_30d_usd + spend.projected_delta_usd > SPEND_CAP_USD:
+        reasons.append(f"{tid}: projected spend exceeds ${SPEND_CAP_USD:.0f} cap")
+    return CheckResult(not reasons, reasons, tid, old, new, cost_up)
+
+
+def check_revert(
+    changed: dict[str, tuple[str | None, str | None]],
+    recorded: dict[str, tuple[str, str]],
+) -> CheckResult:
+    """A revert PR is ok only if it is the exact inverse of the recorded change."""
+    reasons: list[str] = []
+    if not recorded:
+        reasons.append("no recorded change to revert")
+    for path in sorted(set(changed) | set(recorded)):
+        if path not in recorded:
+            reasons.append(f"{path}: not part of the recorded change")
+        elif path not in changed:
+            reasons.append(f"{path}: recorded change not reverted")
+        elif changed[path] != (recorded[path][1], recorded[path][0]):
+            reasons.append(f"{path}: not the exact inverse of the recorded change")
+    return CheckResult(not reasons, reasons)

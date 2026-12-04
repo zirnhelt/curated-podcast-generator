@@ -1,0 +1,171 @@
+# Changing anything in this file is a producer-reviewed PR (hard stop 4).
+# auto-tune PRs that touch it fail `evolve.py check`.
+tunables:
+  - id: api_retry_max_retries
+    file: config/podcast.json
+    path: [tunables, api_retry_max_retries]
+    type: int
+    min: 2
+    max: 5
+    max_step: 1
+    max_drift: 2
+    anchor: 3
+    direction: both
+    cost_when_raised: none
+    reason: "transient-error recovery; quota errors already never retry"
+  - id: api_retry_base_delay
+    file: config/podcast.json
+    path: [tunables, api_retry_base_delay]
+    type: int
+    min: 1
+    max: 8
+    max_step: 2
+    max_drift: 4
+    anchor: 2
+    direction: both
+    cost_when_raised: none
+    reason: "backoff for 429/503"
+  - id: batch_poll_timeout
+    file: config/podcast.json
+    path: [tunables, batch_poll_timeout]
+    type: int
+    min: 900
+    max: 2400
+    max_step: 300
+    max_drift: 900
+    anchor: 1200
+    direction: both
+    cost_when_raised: none
+    reason: "Batch API wait before realtime fallback"
+  - id: brave_search_call_limit
+    file: config/podcast.json
+    path: [tunables, brave_search_call_limit]
+    type: int
+    min: 6
+    max: 16
+    max_step: 2
+    max_drift: 4
+    anchor: 12
+    direction: both
+    cost_when_raised: up
+    reason: "shared Brave cap; floor keeps research on"
+  - id: brave_deep_dive_call_limit
+    file: config/podcast.json
+    path: [tunables, brave_deep_dive_call_limit]
+    type: int
+    min: 10
+    max: 20
+    max_step: 2
+    max_drift: 4
+    anchor: 16
+    direction: both
+    cost_when_raised: up
+    reason: "same"
+  - id: brave_answers_call_limit
+    file: config/podcast.json
+    path: [tunables, brave_answers_call_limit]
+    type: int
+    min: 4
+    max: 10
+    max_step: 2
+    max_drift: 2
+    anchor: 8
+    direction: both
+    cost_when_raised: up
+    reason: "same"
+  - id: kagi_extract_call_limit
+    file: config/podcast.json
+    path: [tunables, kagi_extract_call_limit]
+    type: int
+    min: 5
+    max: 12
+    max_step: 2
+    max_drift: 2
+    anchor: 10
+    direction: both
+    cost_when_raised: up
+    reason: "floor keeps extraction on"
+  - id: topic_page_fetch_limit
+    file: config/podcast.json
+    path: [tunables, topic_page_fetch_limit]
+    type: int
+    min: 2
+    max: 5
+    max_step: 1
+    max_drift: 2
+    anchor: 3
+    direction: both
+    cost_when_raised: none
+    reason: "plain GETs; floor keeps sourcing on"
+  - id: hold_max_days
+    file: config/podcast.json
+    path: [tunables, hold_max_days]
+    type: int
+    min: 7
+    max: 14
+    max_step: 2
+    max_drift: 4
+    anchor: 14
+    direction: down_only
+    cost_when_raised: none
+    reason: "longer holds air staler stories"
+  - id: hold_min_focus_hits
+    file: config/podcast.json
+    path: [tunables, hold_min_focus_hits]
+    type: int
+    min: 2
+    max: 4
+    max_step: 1
+    max_drift: 2
+    anchor: 2
+    direction: up_only
+    cost_when_raised: none
+    reason: "stricter evidence before holding"
+  - id: urgent_score_threshold
+    file: config/podcast.json
+    path: [tunables, urgent_score_threshold]
+    type: int
+    min: 80
+    max: 92
+    max_step: 2
+    max_drift: 6
+    anchor: 85
+    direction: both
+    cost_when_raised: none
+    reason: "same-day airing bar"
+  - id: roundup_min_story_words
+    file: config/podcast.json
+    path: [tunables, roundup_min_story_words]
+    type: int
+    min: 60
+    max: 100
+    max_step: 10
+    max_drift: 20
+    anchor: 70
+    direction: up_only
+    cost_when_raised: none
+    reason: "sparse-news floor is a quality floor"
+  - id: opus_quality_hit_threshold
+    file: config/podcast.json
+    path: [tunables, opus_quality_hit_threshold]
+    type: int
+    min: 2
+    max: 3
+    max_step: 1
+    max_drift: 1
+    anchor: 3
+    direction: down_only
+    cost_when_raised: down
+    reason: "lower = more Opus polish (tighter, costlier)"
+  - id: opus_review_article_threshold
+    file: config/podcast.json
+    path: [tunables, opus_review_article_threshold]
+    type: int
+    min: 3
+    max: 4
+    max_step: 1
+    max_drift: 1
+    anchor: 3
+    direction: up_only
+    cost_when_raised: up
+    reason: "higher = more Opus fact-checks (tighter, costlier)"
