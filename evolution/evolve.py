@@ -146,6 +146,8 @@ def append_event(path: Path, event: dict) -> dict:
     """Append one event: read whole file, add the row, rewrite atomically."""
     if event.get("event") not in EVENTS:
         raise ValueError(f"unknown ledger event {event.get('event')!r}")
+    if not event.get("change_id"):
+        raise ValueError("ledger event needs a non-empty change_id")
     unknown = set(event) - set(LEDGER_KEYS)
     if unknown:
         raise ValueError(f"unknown ledger keys {sorted(unknown)}")
@@ -168,6 +170,8 @@ def live_change(events: list[dict]) -> dict | None:
         if ev.get("event") not in ("merged", "shadow"):
             continue
         cid = ev.get("change_id")
+        if not cid:
+            return ev  # no id: can never be closed, so it stays live (fail closed)
         if not any(e.get("change_id") == cid and e.get("event") in _CLOSERS
                    for e in events[i + 1:]):
             return ev
@@ -195,9 +199,13 @@ def lock_held(own: list[dict], sibling_text: str | None, open_autotune_prs: int)
     if live is not None:
         return True, f"own live change {live.get('change_id')}"
     try:
-        sib = live_change(read_ledger(sibling_text))
+        sib_rows = read_ledger(sibling_text)
     except ValueError:
         return True, "sibling ledger unparseable"
+    for row in sib_rows:
+        if row.get("event") not in EVENTS:
+            return True, f"sibling ledger has unknown event {row.get('event')!r}"
+    sib = live_change(sib_rows)
     if sib is not None:
         return True, f"sibling live change {sib.get('change_id')}"
     return False, ""

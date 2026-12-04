@@ -108,3 +108,22 @@ def test_fetch_text(monkeypatch: pytest.MonkeyPatch) -> None:
         raise TimeoutError()
     monkeypatch.setattr(urllib.request, "urlopen", raises)
     assert evolve.fetch_text("http://x") is None
+
+
+def test_missing_change_id_stays_live() -> None:
+    evs = [{"event": "merged", "tunable": "x"}, {"event": "reverted", "tunable": "y"}]
+    assert live_change(evs) is not None
+    sib = json.dumps({"event": "shadow"}) + "\n" + json.dumps({"event": "kept", "change_id": None}) + "\n"
+    assert lock_held([], sib, 0)[0]
+
+
+def test_append_requires_change_id(tmp_path: Path) -> None:
+    for bad in ({"event": "merged"}, {"event": "merged", "change_id": ""}):
+        with pytest.raises(ValueError):
+            append_event(tmp_path / "l.jsonl", bad)
+
+
+def test_lock_sibling_unknown_event_is_held() -> None:
+    text = json.dumps({"change_id": "x", "event": "Merged"}) + "\n"
+    held, why = lock_held([], text, 0)
+    assert held and "Merged" in why
