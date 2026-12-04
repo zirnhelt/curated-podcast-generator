@@ -747,6 +747,17 @@ jobs:
         # --skip-if-reviewed: on a night rung 3 ran, the backstop has nothing to add.
         run: python episode_review.py --skip-if-reviewed
 
+      # Nightly Haiku grade for the evolution policy. Never fails the review job.
+      - name: Grade the episode
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Not read by --nightly; the repo's private-path rule wants it on every review_scripts.py step.
+          GH_TOKEN: ${{ secrets.CURATOR_DATA_TOKEN }}
+        run: |
+          DATE=$(TZ='America/Vancouver' date '+%Y-%m-%d')
+          python review_scripts.py --nightly --date "$DATE" || echo "::warning::episode grading failed"
+
       # ROADMAP.md and the ledger ride along: the review distils itself into
       # the roadmap's managed block, and a stage that writes a tracked file
       # some step must stage — an unstaged regeneration sits permanently dirty
@@ -761,6 +772,7 @@ jobs:
             episode-reviews.xml
             ROADMAP.md
             podcasts/roadmap_ledger.json
+            evolution/grades.jsonl
           branch: main
 
       - name: Stage review for Pages

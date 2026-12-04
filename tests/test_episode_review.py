@@ -1477,3 +1477,13 @@ class TestPlanDiagram:
         monkeypatch.setattr(episode_review, "CITATIONS_GLOB", str(tmp_path / "citations_{date}_*.json"))
         (tmp_path / "citations_2026-11-27_x.json").write_text(json.dumps({"storyboard_aired": self.AIRED}))
         assert episode_review.load_storyboard_aired("2026-11-27") == self.AIRED
+
+
+def test_repair_minutes():
+    ok = {"created_at": "2026-12-01T09:00:00Z", "updated_at": "2026-12-01T09:50:00Z", "conclusion": "success"}
+    bad = {"created_at": "2026-12-01T09:05:00Z", "updated_at": "2026-12-01T09:30:00Z", "conclusion": "failure"}
+    late = {"created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:20:00Z", "conclusion": "success"}
+    assert episode_review.repair_minutes([ok]) == 0.0
+    assert episode_review.repair_minutes([bad, late]) == 75.0
+    assert episode_review.repair_minutes([bad]) is None
+    assert episode_review.review_metrics({"repair_minutes": 75.0})["repair_minutes"] == 75.0

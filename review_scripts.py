@@ -14,6 +14,7 @@ Usage:
 import argparse
 import difflib
 import glob
+import hashlib
 import json
 import os
 import re
@@ -22,11 +23,13 @@ import sys
 from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import anthropic
 import requests
 
-from config_loader import SONNET_MODEL, atomic_write_text, message_text, private_path, thinking_off
+from config_loader import (HAIKU_MODEL, SONNET_MODEL, atomic_write_text, json_output_config, message_text,
+                           private_path, thinking_off)
 
 SCRIPTS_DIR = Path(os.environ.get("MEMORY_DIR", Path(__file__).parent)) / "podcasts"
 CONFIG_DIR = Path(__file__).parent / "config"
@@ -132,6 +135,146 @@ Each script below is labeled with the theme its date is assigned. Use that label
 
 13. **Show Values** — Score against the producer's values (docs/MANIFESTO.md). Never mislead: a story that can't be told from its sources is left out, not stretched. Where a story holds something being fixed, built or protected, it gets its due. Technology gets an evidence-led tone, neither booster nor skeptic. Indigenous stories lead with self-determination and achievement. The hosts weigh stakes and costs but never endorse. A past story returns only with a new fact. The roundup's last story is a deliberate wildcard, the one furthest from the day's theme: say whether it earned its place. Quote the line that best keeps these values and the one that most breaks them.\
 """
+
+
+# --- Per-episode grade series (evolution policy) -----------------------------------------
+# The weekly reviewer scores 13 dimensions in prose; the nightly grader scores the same 13
+# with Haiku so every auto-tune change is measured against one series. Rows carry the grader
+# and a hash of the rubric so a model or rubric change is visible and never mixed silently.
+GRADES_FILE = Path("evolution/grades.jsonl")
+RUBRIC_HASH = hashlib.sha256(REVIEW_CRITERIA.encode()).hexdigest()[:12]
+# Haiku 5.5 list price, USD per million tokens (docs: .claude/rules/api-cost.md).
+_HAIKU_PRICE = {"in": 0.10, "out": 0.50, "cache_read": 0.01}
+_DIM_RE = re.compile(r"^\d+\.\s+\*\*(.+?)\*\*", re.MULTILINE)
+DIMENSIONS: list[str] = _DIM_RE.findall(REVIEW_CRITERIA)
+_SECTION_RE = re.compile(r"^##+ (?:Script \d+: )?(\d{4}-\d{2}-\d{2})\b.*$", re.MULTILINE)
+
+
+def _grade_row(day: str, dims: dict[str, int], grader: str, source: str) -> dict[str, Any]:
+    return {"date": day, "grade": round(sum(dims.values()) / len(dims), 2), "dims": dims,
+            "grader": grader, "rubric_hash": RUBRIC_HASH, "source": source}
+
+
+def parse_review_scores(md: str) -> list[dict]:
+    """One {date, grade, dims} per `## YYYY-MM-DD` section holding a score table.
+
+    Dimension names are keyed by number from the current rubric, because the weekly
+    reviewer has worded them differently over time. N/A rows are left out of the mean.
+    """
+    rows: list[dict] = []
+    marks = list(_SECTION_RE.finditer(md))
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(md)
+        body = md[m.end():end]
+        if not re.search(r"^\|\s*Dimension\s*\|\s*Score", body, re.MULTILINE):
+            continue
+        dims: dict[str, int] = {}
+        for line in body.splitlines():
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 2:
+                continue
+            if cells[0].rstrip(".").isdigit() and len(cells) >= 3:       # | 5 | Evidence Honesty | 5 | ... |
+                num, score = int(cells[0].rstrip(".")), cells[2]
+            else:                                              # | 1 Mission Alignment | 3 | ... |
+                head = re.match(r"(\d+)\.?\s+\S", cells[0])
+                if not head:
+                    continue
+                num, score = int(head.group(1)), cells[1]
+            if score.isdigit() and 1 <= int(score) <= 5 and 1 <= num <= len(DIMENSIONS):
+                dims[DIMENSIONS[num - 1]] = int(score)
+        if dims:
+            rows.append({"date": m.group(1), "grade": round(sum(dims.values()) / len(dims), 2), "dims": dims})
+    return rows
+
+
+def _log_grader_usage(response: Any) -> None:
+    u = response.usage
+    inp = getattr(u, "input_tokens", 0) or 0
+    out = getattr(u, "output_tokens", 0) or 0
+    cached = getattr(u, "cache_read_input_tokens", 0) or 0
+    cost = (inp * _HAIKU_PRICE["in"] + out * _HAIKU_PRICE["out"] + cached * _HAIKU_PRICE["cache_read"]) / 1e6
+    print(f"  grader usage: in={inp} out={out} cache_read={cached} ~${cost:.4f}")
+
+
+def grade_episode(script: str, date: str, client: Any, config: dict) -> dict:
+    """Grade one full script on the weekly rubric with Haiku. Raises ValueError on a bad reply."""
+    schema = {"type": "object", "properties": {d: {"type": "integer"} for d in DIMENSIONS},
+              "required": list(DIMENSIONS)}
+    system = [{"type": "text", "text": SYSTEM_PROMPT},
+              {"type": "text", "text": REVIEW_CRITERIA.format(**config),
+               "cache_control": {"type": "ephemeral"}}]
+    user = (f"Score this episode script ({date}) on every dimension above, 1-5 each "
+            f"(use 5 where a dimension does not apply). Reply with JSON only.\n\n{script}")
+    response = client.messages.create(
+        model=HAIKU_MODEL, max_tokens=1024, system=system,
+        messages=[{"role": "user", "content": user}],
+        thinking=thinking_off(HAIKU_MODEL), output_config=json_output_config(schema))
+    _log_grader_usage(response)
+    try:
+        scores = json.loads(message_text(response))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"grader reply is not JSON: {exc}") from exc
+    dims: dict[str, int] = {}
+    for name in DIMENSIONS:
+        v = scores.get(name) if isinstance(scores, dict) else None
+        if isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 5:
+            raise ValueError(f"grader reply has no valid 1-5 score for {name!r}: {v!r}")
+        dims[name] = v
+    return _grade_row(date, dims, HAIKU_MODEL, "nightly")
+
+
+def load_grades(path: Path = GRADES_FILE) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(ln) for ln in path.read_text("utf-8").splitlines() if ln.strip()]
+
+
+def append_grades(rows: list[dict], path: Path = GRADES_FILE) -> None:
+    if not rows:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    old = path.read_text("utf-8") if path.exists() else ""
+    if old and not old.endswith("\n"):
+        old += "\n"
+    atomic_write_text(path, old + "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def run_nightly(day: str, client: Any | None = None, path: Path = GRADES_FILE,
+                scripts_dir: Path | None = None) -> int:
+    if any(r["date"] == day and r["source"] == "nightly" for r in load_grades(path)):
+        print(f"{day} already has a nightly grade.")
+        return 0
+    matches = sorted(glob.glob(str((scripts_dir or SCRIPTS_DIR) / f"podcast_script_{day}_*.txt")))
+    if not matches:
+        print(f"No script for {day}; nothing to grade.")
+        return 0
+    client = client or anthropic.Anthropic()
+    row = grade_episode(Path(matches[0]).read_text("utf-8"), day, client, load_config())
+    append_grades([row], path)
+    print(f"Graded {day}: {row['grade']}")
+    return 0
+
+
+def backfill_grades(since: str = "", path: Path = GRADES_FILE, reviews_dir: Path | None = None) -> int:
+    """Append weekly-review scores not already present; returns rows added."""
+    have = {r["date"] for r in load_grades(path) if r["source"] == "weekly"}
+    new: list[dict] = []
+    for f in sorted((reviews_dir or REVIEWS_DIR).glob("review_*.md")):
+        if since and f.stem.removeprefix("review_") < since:
+            continue
+        md = f.read_text("utf-8")
+        by = re.search(r"\*Reviewed by: (.+?)\*", md)
+        grader = by.group(1).strip() if by else "weekly-review"
+        for r in parse_review_scores(md):
+            if r["date"] in have:
+                continue
+            have.add(r["date"])
+            new.append(_grade_row(r["date"], r["dims"], grader, "weekly"))
+    append_grades(new, path)
+    print(f"Backfilled {len(new)} weekly grade row(s) into {path}")
+    return len(new)
 
 
 def _format_voice_card(host: dict) -> str:
@@ -765,7 +908,7 @@ def save_report(report: str, days: int) -> Path:
     return path
 
 
-def main():
+def main() -> int | None:
     parser = argparse.ArgumentParser(description="Review recent podcast scripts against mission and quality standards")
     parser.add_argument("--days", type=int, default=7, help="Number of days to review (default: 7)")
     parser.add_argument(
@@ -774,7 +917,19 @@ def main():
         default="both",
         help="Where to send the report (default: both)",
     )
+    parser.add_argument("--nightly", action="store_true", help="Grade one episode (--date) with Haiku")
+    parser.add_argument("--date", help="Episode date for --nightly (YYYY-MM-DD)")
+    parser.add_argument("--backfill-grades", action="store_true", help="Append weekly review scores to the grade series")
+    parser.add_argument("--since", default="", help="With --backfill-grades: only reviews dated on/after this")
     args = parser.parse_args()
+
+    if args.nightly:
+        if not args.date:
+            parser.error("--nightly needs --date")
+        return run_nightly(args.date)
+    if args.backfill_grades:
+        backfill_grades(args.since)
+        return 0
 
     # One read of the verdicts serves both the reviewer's prompt and the table.
     today = datetime.utcnow().date()
@@ -795,4 +950,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

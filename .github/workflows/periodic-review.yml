@@ -78,6 +78,9 @@ jobs:
           DAYS_TO_REVIEW: ${{ steps.params.outputs.days }}
         run: |
           python review_scripts.py --days "$DAYS_TO_REVIEW" --output file
+          # Weekly scores into the grade series; a parse problem must not lose the review.
+          python review_scripts.py --backfill-grades --since "$(date -u +%F)" \
+            || echo "::warning::grade backfill failed"
 
       - name: Read report for issue body
         id: report
@@ -116,7 +119,9 @@ jobs:
         with:
           message: Add script review ${{ steps.stamp.outputs.date }}
           fatal: 'true'
-          paths: reviews/
+          paths: |
+            reviews/
+            evolution/grades.jsonl
 
       - name: Commit the verdict table to curator-data
         uses: ./.github/actions/commit-push

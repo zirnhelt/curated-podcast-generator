@@ -918,9 +918,30 @@ def render_charts(facts: dict[str, Any]) -> str:
             if blocks else "")
 
 
+def _utc(ts: str) -> datetime:
+    return datetime.fromisoformat(ts.replace("Z", "+00:00"))
+
+
+def repair_minutes(runs: list[dict]) -> float | None:
+    """Minutes from the day's first failure to the run that finally succeeded.
+
+    None when nothing succeeded; 0.0 when the first run did.
+    """
+    ordered = sorted(runs, key=lambda r: r.get("created_at", ""))
+    win = next((r for r in ordered if r.get("conclusion") == "success"), None)
+    if win is None:
+        return None
+    fail = next((r for r in ordered if r.get("conclusion") == "failure"), None)
+    if fail is None or fail["created_at"] >= win["created_at"]:
+        return 0.0
+    return round((_utc(win["updated_at"]) - _utc(fail["created_at"])).total_seconds() / 60, 1)
+
+
 def review_metrics(facts: dict[str, Any]) -> dict[str, float]:
     """The handful of numbers worth a trend line; saved with each index entry."""
     m: dict[str, float] = {}
+    if facts.get("repair_minutes") is not None:
+        m["repair_minutes"] = facts["repair_minutes"]
     if isinstance(facts.get("audio_minutes"), float):
         m["audio_minutes"] = facts["audio_minutes"]
     quality = facts.get("quality")
@@ -2606,6 +2627,7 @@ def main() -> int:
     runs: list[dict] = []
     slow_steps: list[dict] = []
     log = ""
+    raw_runs: list[dict] = []
     if args.log:
         log = Path(args.log).read_text("utf-8", errors="replace")
         print(f"  📄 Log from {args.log} ({len(log.splitlines())} lines)")
@@ -2630,6 +2652,9 @@ def main() -> int:
     facts = scan_log(log) if log else {}
     facts["date"] = date
     facts["runs"] = runs
+    repair = repair_minutes(raw_runs)
+    if repair is not None:
+        facts["repair_minutes"] = repair
     if not args.dry_run:
         yt = check_youtube(facts)
         if yt:

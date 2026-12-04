@@ -458,3 +458,87 @@ def test_cut_calls_are_tallied_and_misses_listed():
     block = rs.listener_notes_block({"2026-11-06": row}, date(2026, 11, 7), 7)
     assert 'cut but should have aired: "Caribou herd count"' in block
     assert rs.cut_lines({"2026-11-06": {"episode_verdict": "keep"}}) == []
+
+
+# --- grade series -------------------------------------------------------------------------
+SHAPE_A = """## 2026-11-22 — Science (Sunday)
+
+| Dimension | Score | Rationale |
+|---|---|---|
+| 1 Mission Alignment | 3 | x |
+| 2 Voice Differentiation | 5 | y |
+| 7 Land Acknowledgement | N/A | omitted |
+"""
+SHAPE_B = """## 2026-10-18 (Sunday: Science)
+
+| Dimension | Score | Rationale |
+|---|---|---|
+| 1 | Mission Alignment | 4 | x |
+| 5 | Evidence Honesty | 2 | y |
+"""
+
+
+def test_parse_review_scores_both_row_shapes():
+    a, b = rs.parse_review_scores(SHAPE_A + "\n" + SHAPE_B)
+    assert a["date"] == "2026-11-22" and a["dims"] == {rs.DIMENSIONS[0]: 3, rs.DIMENSIONS[1]: 5}
+    assert a["grade"] == 4.0
+    assert b["dims"] == {rs.DIMENSIONS[0]: 4, rs.DIMENSIONS[4]: 2} and b["grade"] == 3.0
+
+
+def test_parse_review_skips_sections_without_table():
+    md = "## 2026-11-01 — Flags\n\nJust prose.\n\n" + SHAPE_A
+    assert [r["date"] for r in rs.parse_review_scores(md)] == ["2026-11-22"]
+
+
+class _FakeMessages:
+    def __init__(self, reply):
+        self.reply, self.calls = reply, []
+
+    def create(self, **kw):
+        self.calls.append(kw)
+        usage = SimpleNamespace(input_tokens=10, output_tokens=5, cache_read_input_tokens=0)
+        return SimpleNamespace(content=[SimpleNamespace(type="text", text=json.dumps(self.reply))], usage=usage)
+
+
+def _client(reply):
+    return SimpleNamespace(messages=_FakeMessages(reply))
+
+
+def test_grade_episode_uses_full_script_and_haiku():
+    script = "line\n" * 5000 + "THE LAST LINE"
+    client = _client({d: 4 for d in rs.DIMENSIONS})
+    row = rs.grade_episode(script, "2026-12-01", client, rs.load_config())
+    call = client.messages.calls[0]
+    assert call["model"] == rs.HAIKU_MODEL and call["thinking"] == rs.thinking_off(rs.HAIKU_MODEL)
+    assert "THE LAST LINE" in call["messages"][0]["content"] and len(call["messages"][0]["content"]) > 8000
+    assert call["system"][1]["cache_control"] == {"type": "ephemeral"}
+    assert row["grade"] == 4.0 and row["source"] == "nightly" and row["rubric_hash"] == rs.RUBRIC_HASH
+
+
+@pytest.mark.parametrize("bad", ["missing", "range"])
+def test_grade_episode_rejects_bad_reply(bad):
+    reply = {d: 4 for d in rs.DIMENSIONS}
+    if bad == "missing":
+        reply.pop(rs.DIMENSIONS[0])
+    else:
+        reply[rs.DIMENSIONS[0]] = 6
+    with pytest.raises(ValueError):
+        rs.grade_episode("s", "2026-12-01", _client(reply), rs.load_config())
+
+
+def test_backfill_is_idempotent_and_nightly_skips_existing(tmp_path):
+    rev = tmp_path / "reviews"
+    rev.mkdir()
+    (rev / "review_2026-11-29.md").write_text(SHAPE_A)
+    out = tmp_path / "g.jsonl"
+    assert rs.backfill_grades(path=out, reviews_dir=rev) == 1
+    assert rs.backfill_grades(path=out, reviews_dir=rev) == 0
+    assert rs.backfill_grades(since="2026-12-01", path=out, reviews_dir=rev) == 0
+    sd = tmp_path / "podcasts"
+    sd.mkdir()
+    (sd / "podcast_script_2026-12-01_x.txt").write_text("hi")
+    client = _client({d: 3 for d in rs.DIMENSIONS})
+    rs.run_nightly("2026-12-01", client, out, sd)
+    rs.run_nightly("2026-12-01", client, out, sd)
+    assert len(client.messages.calls) == 1
+    assert [r["source"] for r in rs.load_grades(out)] == ["weekly", "nightly"]
