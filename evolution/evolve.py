@@ -8,12 +8,16 @@ from __future__ import annotations
 import fnmatch
 import json
 import math
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
 import yaml
+
+from config_loader import atomic_write_text
 
 TUNABLES_FILE = Path(__file__).resolve().parent / "tunables.yaml"
 
@@ -30,6 +34,20 @@ _EPS = 1e-9
 SPEND_TARGET_USD = 25.0
 SPEND_CAP_USD = 35.0
 RETRY_BLOCK_DAYS = 14
+
+LEDGER_KEYS: tuple[str, ...] = (
+    "change_id", "repo", "event", "tunable", "old", "new", "hypothesis",
+    "target_metric", "pr", "sha", "effective_from", "baseline", "after",
+    "confounders", "outcome", "reason", "at",
+)
+EVENTS: tuple[str, ...] = (
+    "proposed", "blocked", "merged", "shadow", "evaluated", "kept", "reverted",
+    "shadow-closed",
+)
+_CLOSERS = ("kept", "reverted", "shadow-closed")
+SIBLING_LEDGER_URL = (
+    "https://raw.githubusercontent.com/zirnhelt/super-rss-feed/main/evolution/ledger.jsonl"
+)
 
 PROTECTED: tuple[str, ...] = (
     "evolution/*", ".github/*", "requirements*", "CLAUDE.md", ".claude/*", "docs/*",
@@ -106,6 +124,83 @@ def json_leaf_changes(old: Any, new: Any, prefix: tuple = ()) -> list[tuple[tupl
     if old == new and type(old) is type(new):
         return []
     return [(prefix, old, new)]
+
+
+def read_ledger(text: str) -> list[dict]:
+    """Parse JSONL, skipping blank lines. Raises ValueError on a bad row."""
+    rows: list[dict] = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError as exc:
+            raise ValueError(f"ledger line {n}: bad JSON: {exc}") from exc
+        if not isinstance(row, dict):
+            raise ValueError(f"ledger line {n}: not an object")
+        rows.append(row)
+    return rows
+
+
+def append_event(path: Path, event: dict) -> dict:
+    """Append one event: read whole file, add the row, rewrite atomically."""
+    if event.get("event") not in EVENTS:
+        raise ValueError(f"unknown ledger event {event.get('event')!r}")
+    unknown = set(event) - set(LEDGER_KEYS)
+    if unknown:
+        raise ValueError(f"unknown ledger keys {sorted(unknown)}")
+    row = {k: event.get(k) for k in LEDGER_KEYS}
+    if row["at"] is None:
+        row["at"] = datetime.now(timezone.utc).isoformat()
+    path = Path(path)
+    existing = path.read_text(encoding="utf-8") if path.exists() else ""
+    read_ledger(existing)  # refuse to extend a corrupt ledger
+    if existing and not existing.endswith("\n"):
+        existing += "\n"
+    atomic_write_text(path, existing + json.dumps(row) + "\n")
+    return row
+
+
+def live_change(events: list[dict]) -> dict | None:
+    """Latest merged/shadow row whose change_id has no later kept/reverted/shadow-closed."""
+    for i in range(len(events) - 1, -1, -1):
+        ev = events[i]
+        if ev.get("event") not in ("merged", "shadow"):
+            continue
+        cid = ev.get("change_id")
+        if not any(e.get("change_id") == cid and e.get("event") in _CLOSERS
+                   for e in events[i + 1:]):
+            return ev
+    return None
+
+
+def fetch_text(url: str, timeout: float = 15.0) -> str | None:
+    """GET text. "" on 404 (no ledger yet); None on any other failure. Never raises."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:
+            return resp.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        return "" if exc.code == 404 else None
+    except Exception:  # noqa: BLE001 - fail closed on anything else
+        return None
+
+
+def lock_held(own: list[dict], sibling_text: str | None, open_autotune_prs: int) -> tuple[bool, str]:
+    """One live auto-tune across both repos. Fails closed on any doubt."""
+    if sibling_text is None:
+        return True, "sibling ledger unreachable"
+    if open_autotune_prs > 0:
+        return True, f"{open_autotune_prs} open auto-tune PR(s)"
+    live = live_change(own)
+    if live is not None:
+        return True, f"own live change {live.get('change_id')}"
+    try:
+        sib = live_change(read_ledger(sibling_text))
+    except ValueError:
+        return True, "sibling ledger unparseable"
+    if sib is not None:
+        return True, f"sibling live change {sib.get('change_id')}"
+    return False, ""
 
 
 def retry_blocked(events: list[dict], tunable_id: str, today: date) -> bool:
