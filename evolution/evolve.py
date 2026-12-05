@@ -13,7 +13,7 @@ import statistics
 import urllib.request
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
 
@@ -391,17 +391,19 @@ class Verdict:
     after: dict
 
 
-def nights_from(grades: list[dict], review_index: list[dict],
+def nights_from(grades: list[dict], review_index: list[dict], start: str, end: str,
                 source_pref: str = "nightly") -> list[Night]:
-    """One Night per date in the index or grade rows (sorted). Fails closed:
-    a date missing from the index is failed; a date with no source_pref row is ungraded."""
+    """One Night per calendar date start..end inclusive. Fails closed: a date missing
+    from the index is failed; a date with no source_pref grade row is ungraded."""
     by_date: dict[str, dict] = {}
     for row in grades:
         if row.get("source") == source_pref and row.get("date"):
             by_date[row["date"]] = row  # last row wins
     index = {e["date"]: e for e in review_index if e.get("date")}
     nights = []
-    for d in sorted(set(by_date) | set(index)):
+    day, last = date.fromisoformat(start), date.fromisoformat(end)
+    while day <= last:
+        d = day.isoformat()
         row, entry = by_date.get(d), index.get(d)
         metrics = (entry or {}).get("metrics") or {}
         level = ((entry or {}).get("summary") or {}).get("level")
@@ -414,6 +416,7 @@ def nights_from(grades: list[dict], review_index: list[dict],
             cost_usd=metrics.get("cost_usd"),
             repair_minutes=metrics.get("repair_minutes"),
         ))
+        day += timedelta(days=1)
     return nights
 
 
@@ -424,16 +427,22 @@ def build_baseline(nights: list[Night], effective_from: str) -> Baseline | None:
     graded = [n for n in window if n.grade is not None and n.grader and n.rubric_hash]
     if len(graded) < BASELINE_MIN_GRADED:
         return None
-    pair = Counter((n.grader, n.rubric_hash) for n in graded).most_common(1)[0][0]
+    counts = Counter((n.grader, n.rubric_hash) for n in graded)
+    latest = {}  # pair -> most recent date; ties on count go to the most recent pair
+    for n in graded:
+        latest[(n.grader, n.rubric_hash)] = n.date
+    pair = max(counts, key=lambda k: (counts[k], latest[k]))
     same = [n.grade for n in graded if (n.grader, n.rubric_hash) == pair]
+    if len(same) < BASELINE_MIN_GRADED:
+        return None
     costs = [n.cost_usd for n in window if n.cost_usd is not None]
     repairs = [n.repair_minutes for n in window if n.repair_minutes is not None]
     return Baseline(
         grade_mean=statistics.mean(same),
         grade_sd=statistics.stdev(same) if len(same) > 1 else 0.0,
         failed_nights=sum(n.failed for n in window),
-        cost_mean=statistics.mean(costs) if costs else None,
-        repair_median=statistics.median(repairs) if repairs else None,
+        cost_mean=statistics.mean(costs) if len(costs) >= 2 else None,
+        repair_median=statistics.median(repairs) if len(repairs) >= 2 else None,
         grader=pair[0], rubric_hash=pair[1], dates=[n.date for n in window],
     )
 
@@ -474,12 +483,14 @@ def evaluate(baseline: Baseline, after: list[Night], days_elapsed: int) -> Verdi
     }
     if max_streak >= STREAK_REVERT:
         return Verdict("revert", f"{STREAK_REVERT} consecutive episodes below {bar:.2f}", info)
-    if days_elapsed >= HEALTH_NIGHTS:
+    health_ok = False
+    if len(after) >= HEALTH_NIGHTS or days_elapsed >= HEALTH_NIGHTS:
         figs, trigger = _run_health(baseline, after[:HEALTH_NIGHTS])
         info.update(figs)
         if trigger:
             return Verdict("revert", f"run health: {trigger}", info)
-    if len(comparable) >= KEEP_GRADED:
+        health_ok = len(after) >= HEALTH_NIGHTS
+    if len(comparable) >= KEEP_GRADED and health_ok:
         return Verdict("keep", f"{len(comparable)} graded episodes, no trigger", info)
     if days_elapsed >= HARD_STOP_DAYS or (
             days_elapsed >= INCONCLUSIVE_DAYS and len(comparable) < BASELINE_MIN_GRADED):
