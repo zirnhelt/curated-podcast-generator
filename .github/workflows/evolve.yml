@@ -34,9 +34,15 @@ permissions:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+# An explicit `shell: bash` runs `bash -eo pipefail {0}`: a crash piped into tee fails the step.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   propose:
-    if: github.event.schedule == '0 15 * * 2' || inputs.command == 'propose'
+    # Main only: commit-push would push a dispatched branch's commits to main.
+    if: (github.event.schedule == '0 15 * * 2' || inputs.command == 'propose') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       MODE: ${{ vars.EVOLUTION_MODE == 'live' && 'live' || 'shadow' }}
@@ -66,6 +72,13 @@ jobs:
           case "$n" in ''|*[!0-9]*) n=1 ;; esac
           echo "open=$n" >> "$GITHUB_OUTPUT"
           echo "Open auto-tune PRs across both repos: $n"
+
+      # propose commits the auto-tune branch; a fresh runner has no identity and every
+      # proposal would end "blocked: git failed" on a green run. Writes .git/config only.
+      - name: Set git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
       # propose refuses a dirty tree; nothing before it may write a tracked file.
       - name: Guard clean tree
@@ -148,7 +161,7 @@ jobs:
           fatal: 'true'
 
   evaluate:
-    if: github.event.schedule == '40 13 * * *' || inputs.command == 'evaluate'
+    if: (github.event.schedule == '40 13 * * *' || inputs.command == 'evaluate') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       MODE: ${{ vars.EVOLUTION_MODE == 'live' && 'live' || 'shadow' }}
@@ -178,7 +191,8 @@ jobs:
               echo "change_id=$id" >> "$GITHUB_OUTPUT"
               echo "sha=$sha" >> "$GITHUB_OUTPUT"
               echo "Revert due: $id ($sha)" | tee -a "$GITHUB_STEP_SUMMARY" ;;
-            *) echo "change_id=" >> "$GITHUB_OUTPUT" ;;
+            OK) echo "change_id=" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::unexpected evaluate output: $last"; exit 1 ;;
           esac
 
       - name: Commit ledger

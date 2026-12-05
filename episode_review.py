@@ -1817,7 +1817,8 @@ def evolution_summary(date: str) -> str:
         return ""
     try:
         from evolution import evolve  # lazy: weekday reviews never load the machinery
-        text = evolve.summary_text(evolve.ROOT, 7)
+        day = datetime.strptime(date, "%Y-%m-%d").date()
+        text = evolve.summary_text(evolve.ROOT, 7, today=day)  # a backfill gets its own week
     except Exception as exc:  # noqa: BLE001 — never break the review
         print(f"  ⚠️  Evolution summary skipped ({exc})")
         return ""

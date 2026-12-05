@@ -139,3 +139,51 @@ def test_summary_failure_never_breaks_review(monkeypatch, capsys):
     monkeypatch.setattr(evolve, "summary_text", boom)
     assert episode_review.evolution_summary("2026-12-06") == ""
     assert "ledger unreadable" in capsys.readouterr().out
+
+
+# --- Fix round 1 -------------------------------------------------------------
+
+def test_git_identity_set_before_propose(wf):
+    p = _steps(wf, "propose")
+    assert _index(p, "git config user.name") < _index(p, "evolution.evolve propose")
+    assert _index(p, "git config user.email") < _index(p, "evolution.evolve propose")
+
+
+def test_git_identity_set_before_revert(wf):
+    e = _steps(wf, "evaluate")
+    step = e[_index(e, "git revert")]["run"]
+    first = _index(e, "git config user.name")
+    assert first < _index(e, "git revert") or (
+        first == _index(e, "git revert")
+        and step.index("git config user.name") < step.index("git revert"))
+
+
+def test_steps_run_with_pipefail(wf):
+    assert wf["defaults"]["run"]["shell"] == "bash"  # bash -eo pipefail {0}
+    for s in _all_steps(wf):
+        assert "shell" not in s or s["shell"] == "bash", s.get("name")
+
+
+def test_evaluate_unknown_last_line_fails(wf):
+    run = _steps(wf, "evaluate")[_index(_steps(wf, "evaluate"), "evolution.evolve evaluate")]["run"]
+    assert "OK)" in run
+    tail = run[run.index("    *)") if "    *)" in run else run.rindex("*)"):]
+    assert "::error::" in tail and "exit 1" in tail
+
+
+def test_jobs_run_only_on_main(wf):
+    for name, job in wf["jobs"].items():
+        assert "github.ref == 'refs/heads/main'" in job["if"], name
+
+
+def test_backfilled_sunday_summary_uses_review_date(monkeypatch):
+    from datetime import date
+    from evolution import evolve
+    seen = {}
+
+    def fake(root, days, today=None):
+        seen["today"] = today
+        return "s"
+    monkeypatch.setattr(evolve, "summary_text", fake)
+    assert episode_review.evolution_summary("2026-11-29") != ""
+    assert seen["today"] == date(2026, 11, 29)

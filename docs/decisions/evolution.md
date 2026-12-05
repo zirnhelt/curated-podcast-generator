@@ -72,5 +72,8 @@ deliberate change there, which is an editorial call for the producer, not this m
 - Merging with `GITHUB_TOKEN` needs "Allow GitHub Actions to create and approve pull
   requests" and the `auto-tune` label to exist; branch protection that requires checks
   would block `gh pr merge` (the token's PRs trigger no checks).
+- The evaluate job commits the `reverted` row before the revert PR merges. If the revert
+  then fails (conflict, check-revert, tests, merge), the job is red, the ledger already says
+  reverted and the next night won't retry: a human finishes the revert by hand.
 - The open-PR count uses the search API across both repos; a failed call passes 1 and
   holds the lock.
