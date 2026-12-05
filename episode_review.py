@@ -1837,7 +1837,8 @@ def update_index(date: str, title: str, content: str,
                  metrics: dict[str, float] | None = None,
                  summary: dict[str, Any] | None = None,
                  adherence: dict[str, str] | None = None,
-                 theme: str = "") -> list[dict]:
+                 theme: str = "",
+                 signals: dict[str, str] | None = None) -> list[dict]:
     """Record this review in the index, replacing any entry for the same date."""
     index = [e for e in load_index() if e.get("date") != date]
     index.append({
@@ -1853,6 +1854,9 @@ def update_index(date: str, title: str, content: str,
         # The adherence heatmap's history: this night's graded cells and its theme.
         "adherence": adherence or {},
         "theme": theme,
+        # The night's run signals (key -> evidence): the evolution policy's signal
+        # proposer reads them (evolution_policy.propose_signals). Already on the page.
+        "signals": signals or {},
     })
     index.sort(key=lambda e: e["date"], reverse=True)
     atomic_write_json(INDEX_FILE, index[:FEED_LIMIT], ensure_ascii=False)
@@ -2661,7 +2665,8 @@ def main() -> int:
     index = update_index(date, title, content, review_metrics(facts),
                          review_summary(date, runs, facts, load_ledger()),
                          adherence=cells,
-                         theme=facts.get("theme_feed") or facts.get("theme_configured") or "")
+                         theme=facts.get("theme_feed") or facts.get("theme_configured") or "",
+                         signals={k: v[:200] for k, v in run_signals(facts).items()})
     atomic_write_text(FEED_FILE, build_feed(index))
 
     print(f"✅ {page_path}")
