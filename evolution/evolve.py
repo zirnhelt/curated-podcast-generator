@@ -14,6 +14,7 @@ import sys
 import urllib.error
 import statistics
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -32,7 +33,7 @@ MISSING: object = object()
 _REQUIRED = ("id", "file", "path", "type", "min", "max", "max_step", "max_drift",
              "anchor", "direction", "cost_when_raised")
 _NUMERIC = ("min", "max", "max_step", "max_drift", "anchor")
-_TYPES = ("int", "float")
+_TYPES = ("int", "float", "opml_add")
 _DIRECTIONS = ("both", "up_only", "down_only")
 _COSTS = ("up", "down", "none")
 _EPS = 1e-9
@@ -40,6 +41,8 @@ _EPS = 1e-9
 SPEND_TARGET_USD = 25.0
 SPEND_CAP_USD = 35.0
 RETRY_BLOCK_DAYS = 14
+OPML_MIN_SCORE = 65  # an opml_add outline must be a source candidate scoring at least this
+FITTING_ONLY_REASON = "fitting_only: no fitter (fit_ref unsupported)"
 
 LEDGER_KEYS: tuple[str, ...] = (
     "change_id", "repo", "event", "tunable", "old", "new", "hypothesis",
@@ -113,6 +116,8 @@ def load_tunables(path: Path = TUNABLES_FILE) -> list[dict]:
             raise ValueError(f"tunable {tid}: bad direction {e['direction']!r}")
         if e["cost_when_raised"] not in _COSTS:
             raise ValueError(f"tunable {tid}: bad cost_when_raised {e['cost_when_raised']!r}")
+        if not isinstance(e.get("fitting_only", False), bool):
+            raise ValueError(f"tunable {tid}: fitting_only must be true or false")
     return entries
 
 
@@ -268,17 +273,76 @@ def _check_value(t: dict, old: Any, new: Any, reasons: list[str]) -> None:
         reasons.append(f"{tid}: down_only tunable cannot go up")
 
 
+def _canon(el: ET.Element) -> tuple:
+    """Order-preserving structure of an element; whitespace and tails ignored."""
+    return (el.tag, tuple(sorted(el.attrib.items())), (el.text or "").strip(),
+            tuple(_canon(c) for c in el))
+
+
+def opml_added(old_text: str, new_text: str) -> tuple[list[dict] | None, int, str | None]:
+    """(added outlines' attributes, old outline count, error).
+
+    Ok only when the new OPML is the old one plus childless outlines whose xmlUrl the
+    old file lacks: any removal, attribute or structure change is an error.
+    """
+    for text in (old_text, new_text):
+        if "<!DOCTYPE" in text or "<!ENTITY" in text:
+            return None, 0, "OPML with a DTD or entities refused"
+    try:
+        old_root, new_root = ET.fromstring(old_text), ET.fromstring(new_text)
+    except ET.ParseError as exc:
+        return None, 0, f"not valid OPML ({exc})"
+    old_n = sum(1 for _ in old_root.iter("outline"))
+    old_urls = {o.get("xmlUrl") for o in old_root.iter("outline")}
+    added: list[dict] = []
+    for parent in list(new_root.iter()):
+        for child in list(parent):
+            url = child.get("xmlUrl")
+            if child.tag != "outline" or not url or url in old_urls:
+                continue
+            if len(child):
+                return None, old_n, f"added outline {url} has children"
+            if any(a.get("xmlUrl") == url for a in added):
+                return None, old_n, f"{url} added twice"
+            added.append(dict(child.attrib))
+            parent.remove(child)
+    if _canon(old_root) != _canon(new_root):
+        return None, old_n, "OPML changed beyond added outlines"
+    return added, old_n, None
+
+
+def _check_opml(t: dict, added: list[dict], candidates: list[dict] | None,
+                reasons: list[str]) -> None:
+    tid = t["id"]
+    if len(added) > t["max_step"]:
+        reasons.append(f"{tid}: {len(added)} outlines added; at most {t['max_step']:g}")
+    scores: dict[str, Any] = {}
+    for c in candidates or []:
+        if isinstance(c, dict) and isinstance(c.get("xmlUrl"), str):
+            scores[c["xmlUrl"]] = c.get("score")
+    for a in added:
+        url = a.get("xmlUrl")
+        score = scores.get(url)
+        if url not in scores:
+            reasons.append(f"{tid}: {url} is not a source candidate")
+        elif not _is_num(score) or score < OPML_MIN_SCORE:
+            reasons.append(f"{tid}: {url} scores {score!r}, below {OPML_MIN_SCORE}")
+
+
 def check_change(
     changed: dict[str, tuple[str | None, str | None]],
     tunables: list[dict],
     events: list[dict],
     spend: Spend,
     today: date,
+    source_candidates: list[dict] | None = None,
 ) -> CheckResult:
     reasons: list[str] = []
-    by_loc = {(t["file"], tuple(t["path"])): t for t in tunables}
+    by_loc = {(t["file"], tuple(t["path"])): t for t in tunables if t["type"] != "opml_add"}
+    opml_by_file = {t["file"]: t for t in tunables if t["type"] == "opml_add"}
     files = {t["file"] for t in tunables}
     hits: dict[str, tuple[dict, Any, Any]] = {}
+    added: list[dict] = []
 
     for path, (old_text, new_text) in changed.items():
         if any(fnmatch.fnmatch(path, g) for g in PROTECTED):
@@ -289,6 +353,15 @@ def check_change(
             continue
         if old_text is None or new_text is None:
             reasons.append(f"{path}: file missing on one side")
+            continue
+        if path in opml_by_file:
+            got, old_n, err = opml_added(old_text, new_text)
+            if err or got is None:
+                reasons.append(f"{path}: {err}")
+            elif got:
+                t = opml_by_file[path]
+                added = got
+                hits[t["id"]] = (t, old_n, old_n + len(got))
             continue
         try:
             old_doc, new_doc = json.loads(old_text), json.loads(new_text)
@@ -316,7 +389,12 @@ def check_change(
         return _fail(reasons)
 
     tid, (t, old, new) = next(iter(hits.items()))
-    _check_value(t, old, new, reasons)
+    if t["type"] == "opml_add":
+        _check_opml(t, added, source_candidates, reasons)  # never the numeric leaf logic
+    elif t.get("fitting_only"):
+        reasons.append(f"{tid}: {FITTING_ONLY_REASON}")
+    else:
+        _check_value(t, old, new, reasons)
     if retry_blocked(events, tid, today):
         reasons.append(f"{tid}: reverted within the last {RETRY_BLOCK_DAYS} days")
 

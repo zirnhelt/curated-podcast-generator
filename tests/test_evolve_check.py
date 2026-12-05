@@ -260,3 +260,138 @@ def test_nonfinite_value_rejected(tmp_path: Path) -> None:
     for old, new in (("NaN", "1.5"), ("1.0", "NaN"), ("Infinity", "1.5")):
         ch = _chg('{"tunables": {"f": %s}}' % old, '{"tunables": {"f": %s}}' % new)
         assert not check_change(ch, t, [], Spend(0.0), TODAY).ok
+
+
+# --- Shared core (identical in both repos): fitting_only and opml_add -------------
+
+_OPML_OLD = """<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head><title>t</title></head>
+  <body>
+    <outline type="rss" text="A" title="A" xmlUrl="https://a.example/feed" htmlUrl="" />
+    <outline text="Folder" title="Folder"><outline type="rss" text="B" title="B" xmlUrl="https://b.example/feed" /></outline>
+  </body>
+</opml>
+"""
+_CANDS = [
+    {"xmlUrl": "https://c1.example/feed", "title": "C1", "score": 80, "htmlUrl": ""},
+    {"xmlUrl": "https://c2.example/feed", "title": "C2", "score": 70, "htmlUrl": ""},
+    {"xmlUrl": "https://c3.example/feed", "title": "C3", "score": 66, "htmlUrl": ""},
+    {"xmlUrl": "https://low.example/feed", "title": "Low", "score": 60, "htmlUrl": ""},
+]
+_SOURCES_ADD = {
+    "id": "sources.add", "file": "feeds.opml", "path": ["outline"], "type": "opml_add",
+    "min": 0, "max": 2, "max_step": 2, "max_drift": 2, "anchor": 0,
+    "direction": "up_only", "cost_when_raised": "up",
+}
+_WEIGHT = {
+    "id": "scoring_weights.general.w_quality", "file": "config/scoring_weights.json",
+    "path": ["general", "w_quality"], "type": "float", "min": 0.1, "max": 0.3,
+    "max_step": 0.05, "max_drift": 0.1, "anchor": 0.2, "direction": "both",
+    "cost_when_raised": "none", "fitting_only": True,
+}
+
+
+def _shared_load(tmp_path: Path, entries: list[dict], extra: dict | None = None) -> list[dict]:
+    p = tmp_path / "shared_tunables.yaml"
+    p.write_text(yaml.safe_dump({"tunables": entries, **(extra or {})}))
+    return load_tunables(p)
+
+
+def _opml_with(*urls: str, base: str = _OPML_OLD) -> str:
+    rows = "".join(f'    <outline type="rss" text="{u}" title="{u}" xmlUrl="{u}" htmlUrl="" />\n'
+                   for u in urls)
+    return base.replace("  </body>", rows + "  </body>")
+
+
+def _opml_check(tmp_path: Path, new: str, cands: list[dict] | None = _CANDS,
+                spend: float = 0.0) -> CheckResult:
+    t = _shared_load(tmp_path, [_SOURCES_ADD])
+    return check_change({"feeds.opml": (_OPML_OLD, new)}, t, [], Spend(spend), TODAY,
+                        source_candidates=cands)
+
+
+def test_fitting_only_rejected_always(tmp_path: Path) -> None:
+    t = _shared_load(tmp_path, [_WEIGHT])
+    old = json.dumps({"general": {"w_quality": 0.2}})
+    new = json.dumps({"general": {"w_quality": 0.25}})
+    r = check_change({"config/scoring_weights.json": (old, new)}, t, [], Spend(0.0), TODAY)
+    assert not r.ok
+    assert any("fitting_only: no fitter (fit_ref unsupported)" in x for x in r.reasons)
+
+
+def test_load_rejects_non_bool_fitting_only(tmp_path: Path) -> None:
+    with pytest.raises(ValueError):
+        _shared_load(tmp_path, [{**_WEIGHT, "fitting_only": "yes"}])
+
+
+def test_load_accepts_opml_add_and_ignores_calibration_block(tmp_path: Path) -> None:
+    t = _shared_load(tmp_path, [_SOURCES_ADD, _WEIGHT],
+                     {"calibration": {"forbidden": ["x"], "global_caps": {"a": 1}}})
+    assert [e["id"] for e in t] == ["sources.add", "scoring_weights.general.w_quality"]
+
+
+def test_opml_add_two_candidates_ok(tmp_path: Path) -> None:
+    r = _opml_check(tmp_path, _opml_with("https://c1.example/feed", "https://c2.example/feed"))
+    assert r.ok, r.reasons
+    assert r.tunable_id == "sources.add" and r.cost_up
+    assert (r.old, r.new) == (3, 5)  # outline counts before and after
+
+
+def test_opml_add_three_fails(tmp_path: Path) -> None:
+    new = _opml_with("https://c1.example/feed", "https://c2.example/feed", "https://c3.example/feed")
+    assert not _opml_check(tmp_path, new).ok
+
+
+def test_opml_removal_fails(tmp_path: Path) -> None:
+    new = _OPML_OLD.replace(
+        '    <outline type="rss" text="A" title="A" xmlUrl="https://a.example/feed" htmlUrl="" />\n', "")
+    assert not _opml_check(tmp_path, new).ok
+    assert not _opml_check(tmp_path, _opml_with("https://c1.example/feed", base=new)).ok
+
+
+def test_opml_attribute_change_fails(tmp_path: Path) -> None:
+    changed = _OPML_OLD.replace('text="A" title="A"', 'text="A" title="A2"')
+    assert not _opml_check(tmp_path, _opml_with("https://c1.example/feed", base=changed)).ok
+    retired = _OPML_OLD.replace('type="rss" text="A"', 'type="retired" text="A"')
+    assert not _opml_check(tmp_path, retired).ok
+    moved = _OPML_OLD.replace("https://a.example/feed", "https://c1.example/feed")
+    assert not _opml_check(tmp_path, moved).ok
+
+
+def test_opml_unlisted_or_low_score_fails(tmp_path: Path) -> None:
+    assert not _opml_check(tmp_path, _opml_with("https://nope.example/feed")).ok
+    assert not _opml_check(tmp_path, _opml_with("https://low.example/feed")).ok
+    assert not _opml_check(tmp_path, _opml_with("https://c1.example/feed"), cands=None).ok
+
+
+def test_opml_garbage_fails(tmp_path: Path) -> None:
+    assert not _opml_check(tmp_path, "<opml><body><outline").ok
+    dtd = ('<?xml version="1.0"?><!DOCTYPE opml [<!ENTITY x "y">]>'
+           + _OPML_OLD.split("?>", 1)[1])
+    assert not _opml_check(tmp_path, dtd).ok
+
+
+def test_opml_duplicate_or_nested_addition_fails(tmp_path: Path) -> None:
+    dup = _opml_with("https://c1.example/feed", "https://c1.example/feed")
+    assert not _opml_check(tmp_path, dup).ok
+    nested = _OPML_OLD.replace("  </body>", '    <outline type="rss" text="C" xmlUrl="https://c1.example/feed">'
+                               '<outline type="rss" text="D" xmlUrl="https://c2.example/feed" /></outline>\n  </body>')
+    assert not _opml_check(tmp_path, nested).ok
+
+
+def test_opml_no_change_is_no_tunable_changed(tmp_path: Path) -> None:
+    r = _opml_check(tmp_path, _OPML_OLD.replace("  <body>", "  <body>\n"))
+    assert not r.ok and any("no tunable changed" in x for x in r.reasons)
+
+
+def test_opml_add_cost_up_blocked_over_target(tmp_path: Path) -> None:
+    assert not _opml_check(tmp_path, _opml_with("https://c1.example/feed"), spend=30.0).ok
+
+
+def test_opml_add_never_reaches_numeric_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def boom(*a: object, **k: object) -> None:
+        raise AssertionError("numeric leaf logic ran on an opml_add tunable")
+    monkeypatch.setattr(evolve, "_check_value", boom)
+    monkeypatch.setattr(evolve, "json_leaf_changes", boom)
+    assert _opml_check(tmp_path, _opml_with("https://c1.example/feed")).ok
