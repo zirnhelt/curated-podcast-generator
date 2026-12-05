@@ -5,21 +5,25 @@ result is not ok.
 """
 from __future__ import annotations
 
+import argparse
 import fnmatch
 import json
 import math
+import subprocess
+import sys
 import urllib.error
 import statistics
 import urllib.request
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal
+from zoneinfo import ZoneInfo
 
 import yaml
 
-from config_loader import atomic_write_text
+from config_loader import HAIKU_MODEL, atomic_write_text, json_output_config, message_text, thinking_off
 
 TUNABLES_FILE = Path(__file__).resolve().parent / "tunables.yaml"
 
@@ -498,3 +502,567 @@ def evaluate(baseline: Baseline, after: list[Night], days_elapsed: int) -> Verdi
                        f"only {len(comparable)} comparable graded episodes after "
                        f"{days_elapsed} days", info)
     return Verdict("pending", f"{len(comparable)} graded episodes, day {days_elapsed}", info)
+
+
+# --- Proposer and CLI ---------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parent.parent
+SIBLING_SPEND_URL = (
+    "https://raw.githubusercontent.com/zirnhelt/super-rss-feed/main/evolution/spend_30d.json"
+)
+UNKNOWN_SIBLING_COST_USD = 15.0  # above the feed's ~$6-10/month so unknown errs toward blocking
+SHADOW_DAYS = 7
+PACIFIC = ZoneInfo("America/Vancouver")
+# Haiku 5.5 list price, USD per million tokens
+_PRICE_IN, _PRICE_OUT, _PRICE_CACHE_READ, _CACHE_WRITE_X = 0.10, 0.50, 0.01, 1.25
+
+PROPOSER_SYSTEM = (
+    "You tune one numeric setting of a daily podcast pipeline. You are given a list of legal "
+    "moves, recent nightly grades (1-5) and run-health numbers, and recent ledger rows. Pick "
+    "exactly one move from the list, copying tunable_id and new unchanged. State a one-sentence "
+    "hypothesis, the metric you expect to move, and its direction. sibling_note is a finding "
+    "that applies to the other repo's settings, or null. Prefer moves that have not been tried "
+    "recently; never invent a value."
+)
+
+
+def _today() -> date:
+    return datetime.now(PACIFIC).date()
+
+
+def effective_from(merged_at: datetime) -> str:
+    """Pacific calendar date after the merge (naive datetimes are UTC)."""
+    if merged_at.tzinfo is None:
+        merged_at = merged_at.replace(tzinfo=timezone.utc)
+    return (merged_at.astimezone(PACIFIC).date() + timedelta(days=1)).isoformat()
+
+
+def _get_path(doc: Any, path: list[str]) -> Any:
+    for key in path:
+        if not isinstance(doc, dict) or key not in doc:
+            return MISSING
+        doc = doc[key]
+    return doc
+
+
+def _nest(path: list[str], value: Any) -> dict:
+    out: Any = value
+    for key in reversed(path):
+        out = {key: out}
+    return out
+
+
+def _projected_delta(t: dict, old: Any, new: Any, trailing: float) -> float:
+    d = new - old
+    cost_up = (d > 0 and t["cost_when_raised"] == "up") or (d < 0 and t["cost_when_raised"] == "down")
+    return trailing * abs(d) / max(abs(old), 1) if cost_up else 0.0
+
+
+def legal_moves(tunables: list[dict], current: dict[str, Any], events: list[dict],
+                spend: Spend, today: date) -> list[dict]:
+    """For each tunable, the values one max_step up and down that pass check_change."""
+    moves: list[dict] = []
+    for t in tunables:
+        old = current.get(t["id"], MISSING)
+        if old is MISSING or not _is_num(old):
+            continue
+        seen: set = set()
+        for sign in (1, -1):
+            new = old + sign * t["max_step"]
+            new = int(new) if t["type"] == "int" else round(float(new), 6)
+            if new == old or new in seen:
+                continue
+            seen.add(new)
+            sp = Spend(spend.trailing_30d_usd, _projected_delta(t, old, new, spend.trailing_30d_usd))
+            res = check_change(
+                {t["file"]: (json.dumps(_nest(t["path"], old)), json.dumps(_nest(t["path"], new)))},
+                [t], events, sp, today)
+            if res.ok:
+                moves.append({"tunable_id": t["id"], "old": old, "new": new,
+                              "cost_up": res.cost_up, "projected_delta_usd": sp.projected_delta_usd})
+    return moves
+
+
+def trailing_spend(review_index: list[dict], sibling_cost_30d: float | None,
+                   today: date | None = None) -> float:
+    """Podcast cost over the last 30 days plus the feed's (unknown feed = $15)."""
+    today = today or _today()
+    floor = (today - timedelta(days=30)).isoformat()
+    own = sum(float((e.get("metrics") or {}).get("cost_usd") or 0.0)
+              for e in review_index if str(e.get("date", "")) > floor)
+    return own + (UNKNOWN_SIBLING_COST_USD if sibling_cost_30d is None else sibling_cost_30d)
+
+
+def _object_schema(props: dict) -> dict:
+    return {"type": "object", "properties": props, "required": list(props),
+            "additionalProperties": False}
+
+
+PROPOSER_SCHEMA = _object_schema({
+    "tunable_id": {"type": "string"},
+    "new": {"type": "number"},
+    "hypothesis": {"type": "string"},
+    "target_metric": {"type": "string"},
+    "expected_direction": {"type": "string"},
+    "sibling_note": {"type": ["string", "null"]},
+})
+
+
+def _log_usage(response: Any) -> None:
+    u = getattr(response, "usage", None)
+    if u is None:
+        return
+    inp = getattr(u, "input_tokens", 0) or 0
+    out = getattr(u, "output_tokens", 0) or 0
+    read = getattr(u, "cache_read_input_tokens", 0) or 0
+    write = getattr(u, "cache_creation_input_tokens", 0) or 0
+    usd = (inp * _PRICE_IN + out * _PRICE_OUT + read * _PRICE_CACHE_READ
+           + write * _PRICE_IN * _CACHE_WRITE_X) / 1e6
+    print(f"evolve proposer usage: in={inp} out={out} cache_read={read} "
+          f"cache_write={write} ${usd:.5f}", file=sys.stderr)
+
+
+def ask_proposer(moves: list[dict], nights: list[Night], ledger_tail: list[dict],
+                 client: Any) -> dict | None:
+    """One Haiku call. None unless the reply is exactly one of ``moves``."""
+    if not moves:
+        return None
+    keys = ("change_id", "event", "tunable", "old", "new", "outcome", "reason")
+    payload = {
+        "legal_moves": [{k: m[k] for k in ("tunable_id", "old", "new")} for m in moves],
+        "nights": [{"date": n.date, "grade": n.grade, "failed": n.failed,
+                    "cost_usd": n.cost_usd, "repair_minutes": n.repair_minutes} for n in nights],
+        "ledger_tail": [{k: r.get(k) for k in keys} for r in ledger_tail],
+    }
+    try:
+        response = client.messages.create(
+            model=HAIKU_MODEL,
+            max_tokens=600,
+            thinking=thinking_off(HAIKU_MODEL),
+            output_config=json_output_config(PROPOSER_SCHEMA),
+            system=[{"type": "text", "text": PROPOSER_SYSTEM,
+                     "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user", "content": json.dumps(payload)}],
+        )
+        _log_usage(response)
+        reply = json.loads(message_text(response))
+    except Exception as exc:  # noqa: BLE001 - fail closed: no proposal
+        print(f"evolve proposer failed: {exc}", file=sys.stderr)
+        return None
+    if not isinstance(reply, dict):
+        return None
+    for key in ("hypothesis", "target_metric", "expected_direction"):
+        if not isinstance(reply.get(key), str) or not reply[key].strip():
+            return None
+    note = reply.get("sibling_note")
+    if note is not None and not isinstance(note, str):
+        return None
+    new = reply.get("new")
+    for m in moves:
+        if m["tunable_id"] == reply.get("tunable_id") and _is_num(new) and new == m["new"]:
+            return {**reply, "new": m["new"], "old": m["old"]}
+    return None
+
+
+# -- data loading ---------------------------------------------------------------
+
+def _ledger_path(root: Path) -> Path:
+    return root / "evolution" / "ledger.jsonl"
+
+
+def _read_own_ledger(root: Path) -> list[dict]:
+    p = _ledger_path(root)
+    return read_ledger(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def _read_index(root: Path) -> list[dict]:
+    p = root / "podcasts" / "reviews" / "index.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def _read_grades(root: Path) -> list[dict]:
+    p = root / "evolution" / "grades.jsonl"
+    return read_ledger(p.read_text(encoding="utf-8")) if p.exists() else []
+
+
+def _sibling_cost() -> float | None:
+    text = fetch_text(SIBLING_SPEND_URL)
+    if not text:
+        return None
+    try:
+        v = json.loads(text)["usd_30d"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    return float(v) if _is_num(v) and math.isfinite(v) else None
+
+
+def _first_index_date(index: list[dict]) -> str | None:
+    dates = [e["date"] for e in index if e.get("date")]
+    return min(dates) if dates else None
+
+
+def _baseline_for(root: Path, eff: str, end: str) -> Baseline | None:
+    """Baseline from the 7 nights before ``eff``; never reaches before the index starts."""
+    index = _read_index(root)
+    first = _first_index_date(index)
+    if first is None:
+        return None
+    last = min(date.fromisoformat(end), date.fromisoformat(eff) - timedelta(days=1)).isoformat()
+    start = max(first, (date.fromisoformat(eff) - timedelta(days=BASELINE_NIGHTS + 3)).isoformat())
+    if start > last:
+        return None
+    return build_baseline(nights_from(_read_grades(root), index, start, last), eff)
+
+
+def _row_day(row: dict) -> str:
+    try:
+        at = datetime.fromisoformat(str(row["at"]))
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=timezone.utc)
+        return at.astimezone(PACIFIC).date().isoformat()
+    except (KeyError, ValueError):
+        return ""
+
+
+def _git(root: Path, *args: str, check: bool = True) -> str:
+    res = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, check=check)
+    return res.stdout
+
+
+def _show(root: Path, ref: str, path: str) -> str | None:
+    res = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=root, capture_output=True, text=True)
+    return res.stdout if res.returncode == 0 else None
+
+
+def _blocked(root: Path, today: date, reason: str, tunable: str | None = None) -> int:
+    append_event(_ledger_path(root), {
+        "change_id": f"blocked-{today.isoformat()}", "repo": "podcast", "event": "blocked",
+        "tunable": tunable, "reason": reason})
+    print(f"blocked: {reason}", file=sys.stderr)
+    print("NONE")
+    return 0
+
+
+def _baseline_text(b: Baseline | None) -> str:
+    if b is None:
+        return "baseline unavailable"
+    return (f"{b.dates[0]}..{b.dates[-1]}: grade mean {b.grade_mean:.2f} (sd {b.grade_sd:.2f}), "
+            f"failed nights {b.failed_nights}, cost mean {b.cost_mean}, repair median {b.repair_median}")
+
+
+def build_pr_body(pick: dict, t: dict, baseline: Baseline | None, mode: str,
+                  cost_delta: float) -> str:
+    drift = abs(pick["new"] - t["anchor"])
+    return "\n".join([
+        f"Hypothesis: {pick['hypothesis']}",
+        f"Target metric: {pick['target_metric']} ({pick['expected_direction']})",
+        f"Tunable: {t['id']}",
+        f"Change: {pick['old']} -> {pick['new']}",
+        f"Anchor: {t['anchor']}; drift used: {drift:g} of {t['max_drift']:g}",
+        f"Baseline: {_baseline_text(baseline)}",
+        f"Cost effect: projected +${cost_delta:.2f}/30d" if cost_delta else "Cost effect: none expected",
+        f"EVOLUTION_MODE: {mode}",
+    ])
+
+
+def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
+            today: date | None = None) -> int:
+    today = today or _today()
+    events = _read_own_ledger(root)
+    held, why = lock_held(events, fetch_text(SIBLING_LEDGER_URL), open_prs)
+    if held:
+        return _blocked(root, today, f"lock held: {why}")
+    index = _read_index(root)
+    spend = Spend(trailing_spend(index, _sibling_cost(), today))
+    tunables = load_tunables(root / "evolution" / "tunables.yaml")
+    current: dict[str, Any] = {}
+    for t in tunables:
+        f = root / t["file"]
+        if f.exists():
+            v = _get_path(json.loads(f.read_text(encoding="utf-8")), t["path"])
+            if v is not MISSING:
+                current[t["id"]] = v
+    moves = legal_moves(tunables, current, events, spend, today)
+    if not moves:
+        return _blocked(root, today, "no legal moves")
+    first = _first_index_date(index)
+    start = max(first, (today - timedelta(days=14)).isoformat()) if first else today.isoformat()
+    yesterday = (today - timedelta(days=1)).isoformat()
+    nights = nights_from(_read_grades(root), index, start, yesterday) if start <= yesterday else []
+    pick = ask_proposer(moves, nights, events[-10:], client)
+    if pick is None:
+        return _blocked(root, today, "proposer returned no legal move")
+    t = next(x for x in tunables if x["id"] == pick["tunable_id"])
+    move = next(m for m in moves if m["tunable_id"] == t["id"] and m["new"] == pick["new"])
+    eff = (today + timedelta(days=1)).isoformat()
+    baseline = _baseline_for(root, eff, yesterday)
+    change_id = f"{t['id']}-{today.isoformat()}"
+    branch = f"auto-tune/{change_id}"
+    body = build_pr_body(pick, t, baseline, mode, move["projected_delta_usd"])
+    cfg = root / t["file"]
+    doc = json.loads(cfg.read_text(encoding="utf-8"))
+    parent = doc
+    for key in t["path"][:-1]:
+        parent = parent[key]
+    parent[t["path"][-1]] = pick["new"]
+    orig = _git(root, "rev-parse", "--abbrev-ref", "HEAD").strip()
+    if orig == "HEAD":
+        orig = _git(root, "rev-parse", "HEAD").strip()
+    try:
+        _git(root, "checkout", "-b", branch)
+        try:
+            atomic_write_text(cfg, json.dumps(doc, indent=2, ensure_ascii=False) + "\n")
+            _git(root, "add", t["file"])
+            _git(root, "commit", "-m", f"auto-tune: {t['id']} {pick['old']} -> {pick['new']}",
+                 "-m", body, "--", t["file"])
+        finally:
+            _git(root, "checkout", "-f", orig)
+    except subprocess.CalledProcessError as exc:
+        return _blocked(root, today, f"git failed: {(exc.stderr or str(exc)).strip()[:200]}", t["id"])
+    append_event(_ledger_path(root), {
+        "change_id": change_id, "repo": "podcast", "event": "shadow" if mode == "shadow" else "proposed",
+        "tunable": t["id"], "old": pick["old"], "new": pick["new"],
+        "hypothesis": pick["hypothesis"], "target_metric": pick["target_metric"],
+        "effective_from": eff, "baseline": asdict(baseline) if baseline else None,
+        "reason": None if baseline else "baseline unavailable"})
+    note = pick.get("sibling_note")
+    if note and note.strip():
+        p = root / "evolution" / "cross_repo.json"
+        rows = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
+        rows.append({"date": today.isoformat(), "note": note.strip(), "evidence_change_id": change_id})
+        atomic_write_text(p, json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
+    print(branch)
+    return 0
+
+
+def record_merge(root: Path, change_id: str, sha: str, merged_at: datetime,
+                 today: date | None = None) -> int:
+    today = today or _today()
+    events = _read_own_ledger(root)
+    prop = next((e for e in reversed(events)
+                 if e.get("change_id") == change_id and e.get("event") == "proposed"), None)
+    if prop is None:
+        print(f"no proposed row for {change_id}", file=sys.stderr)
+        return 1
+    eff = effective_from(merged_at)
+    baseline = _baseline_for(root, eff, (today - timedelta(days=1)).isoformat())
+    append_event(_ledger_path(root), {
+        "change_id": change_id, "repo": "podcast", "event": "merged", "tunable": prop.get("tunable"),
+        "old": prop.get("old"), "new": prop.get("new"), "hypothesis": prop.get("hypothesis"),
+        "target_metric": prop.get("target_metric"), "sha": sha, "effective_from": eff,
+        "baseline": asdict(baseline) if baseline else None,
+        "reason": None if baseline else "baseline unavailable"})
+    print("OK")
+    return 0
+
+
+def _after_nights(root: Path, eff: str, yesterday: date) -> tuple[list[Night], int]:
+    days = (yesterday - date.fromisoformat(eff)).days + 1
+    if days <= 0:
+        return [], days
+    return nights_from(_read_grades(root), _read_index(root), eff, yesterday.isoformat()), days
+
+
+def evaluate_cmd(mode: str, root: Path, today: date | None = None) -> int:
+    today = today or _today()
+    yesterday = today - timedelta(days=1)  # never today: its episode may not be graded yet
+    ledger = _ledger_path(root)
+    events = _read_own_ledger(root)
+    last_line = "OK"
+    live = live_change(events)
+    if live is not None and live.get("event") in ("merged", "shadow"):
+        cid, eff = live["change_id"], live.get("effective_from")
+        base = live.get("baseline")
+        if not eff or date.fromisoformat(eff) > yesterday:
+            verdict = None
+        elif not isinstance(base, dict):
+            verdict = Verdict("inconclusive", "baseline unavailable", {})
+            days = (yesterday - date.fromisoformat(eff)).days + 1
+        else:
+            after, days = _after_nights(root, eff, yesterday)
+            verdict = evaluate(Baseline(**base), after, days)
+        common = {"change_id": cid, "repo": "podcast", "tunable": live.get("tunable"),
+                  "old": live.get("old"), "new": live.get("new"), "sha": live.get("sha"),
+                  "effective_from": eff}
+        if verdict is not None and live["event"] == "merged":
+            if verdict.outcome in ("revert", "inconclusive"):
+                append_event(ledger, {**common, "event": "reverted", "outcome": verdict.outcome,
+                                      "reason": verdict.reason, "after": verdict.after})
+                last_line = f"REVERT {cid} {live.get('sha')}"
+            elif verdict.outcome == "keep":
+                append_event(ledger, {**common, "event": "kept", "outcome": "keep",
+                                      "reason": verdict.reason, "after": verdict.after})
+            else:
+                _evaluated_once(ledger, events, today, common, verdict)
+        elif verdict is not None:  # shadow row
+            if verdict.outcome != "pending" or days >= SHADOW_DAYS:
+                would = "would_keep" if verdict.outcome in ("keep", "pending") else "would_revert"
+                append_event(ledger, {**common, "event": "shadow-closed", "outcome": would,
+                                      "reason": verdict.reason, "after": verdict.after})
+            else:
+                _evaluated_once(ledger, events, today, common, verdict)
+    if mode == "shadow":
+        _noise_row(root, ledger, today)
+    print(last_line)
+    return 0
+
+
+def _evaluated_once(ledger: Path, events: list[dict], today: date, common: dict,
+                    verdict: Verdict) -> None:
+    if any(e.get("change_id") == common["change_id"] and e.get("event") == "evaluated"
+           and _row_day(e) == today.isoformat() for e in events):
+        return
+    noon = datetime(today.year, today.month, today.day, 12, tzinfo=PACIFIC).isoformat()
+    append_event(ledger, {**common, "event": "evaluated", "outcome": verdict.outcome,
+                          "reason": verdict.reason, "after": verdict.after, "at": noon})
+
+
+def _noise_row(root: Path, ledger: Path, today: date) -> None:
+    """False-revert measurement: judge the last 7 real nights as if a change went live then."""
+    cid = f"noise-{today.isoformat()}"
+    if any(e.get("change_id") == cid for e in read_ledger(ledger.read_text(encoding="utf-8"))
+           if ledger.exists()):
+        return
+    yesterday = today - timedelta(days=1)
+    eff = (today - timedelta(days=SHADOW_DAYS)).isoformat()
+    baseline = _baseline_for(root, eff, yesterday.isoformat())
+    row: dict[str, Any] = {"change_id": cid, "repo": "podcast", "event": "evaluated",
+                           "effective_from": eff,
+                           "baseline": asdict(baseline) if baseline else None}
+    if baseline is None:
+        row.update(outcome="inconclusive", reason="baseline unavailable")
+    else:
+        after, days = _after_nights(root, eff, yesterday)
+        v = evaluate(baseline, after, days)
+        outcome = {"revert": "would_revert", "keep": "would_keep"}.get(v.outcome, v.outcome)
+        row.update(outcome=outcome, reason=v.reason, after=v.after)
+    append_event(ledger, row)
+
+
+def _changed_between(root: Path, base: str) -> dict[str, tuple[str | None, str | None]]:
+    names = _git(root, "diff", "--name-only", f"{base}...HEAD").split()
+    return {p: (_show(root, base, p), _show(root, "HEAD", p)) for p in names}
+
+
+def check_cmd(root: Path, base: str, today: date | None = None) -> int:
+    today = today or _today()
+    try:
+        changed = _changed_between(root, base)
+        tunables = load_tunables(root / "evolution" / "tunables.yaml")
+        events = _read_own_ledger(root)
+        trailing = trailing_spend(_read_index(root), _sibling_cost(), today)
+    except (subprocess.CalledProcessError, ValueError, OSError) as exc:
+        print(f"check failed closed: {exc}")
+        return 1
+    res = check_change(changed, tunables, events, Spend(trailing), today)
+    if res.cost_up and res.tunable_id:
+        t = next(x for x in tunables if x["id"] == res.tunable_id)
+        res = check_change(changed, tunables, events,
+                           Spend(trailing, _projected_delta(t, res.old, res.new, trailing)), today)
+    for r in res.reasons:
+        print(r)
+    if not res.ok:
+        return 1
+    print(f"ok: {res.tunable_id} {res.old} -> {res.new}")
+    return 0
+
+
+def check_revert_cmd(root: Path, change_id: str, base: str) -> int:
+    try:
+        events = _read_own_ledger(root)
+        row = next((e for e in reversed(events)
+                    if e.get("change_id") == change_id and e.get("event") == "merged"), None)
+        recorded: dict[str, tuple[str, str]] = {}
+        if row and row.get("sha"):
+            sha = str(row["sha"])
+            for p in _git(root, "diff", "--name-only", f"{sha}^", sha).split():
+                recorded[p] = (_show(root, f"{sha}^", p) or "", _show(root, sha, p) or "")
+        res = check_revert(_changed_between(root, base), recorded)
+    except (subprocess.CalledProcessError, ValueError, OSError) as exc:
+        print(f"check-revert failed closed: {exc}")
+        return 1
+    for r in res.reasons:
+        print(r)
+    return 0 if res.ok else 1
+
+
+def summary_cmd(root: Path, days: int, today: date | None = None) -> int:
+    today = today or _today()
+    floor = (today - timedelta(days=days)).isoformat()
+    own = _read_own_ledger(root)
+    sib_text = fetch_text(SIBLING_LEDGER_URL)
+    lines = [f"# Evolution summary, last {days} days", ""]
+
+    def rows_md(title: str, rows: list[dict]) -> None:
+        lines.append(f"## {title}")
+        recent = [r for r in rows if _row_day(r) >= floor]
+        if not recent:
+            lines.append("- no rows")
+        for r in recent:
+            lines.append(f"- {_row_day(r)} {r.get('change_id')} {r.get('event')} "
+                         f"{r.get('outcome') or ''} {r.get('reason') or ''}".rstrip())
+        lines.append("")
+
+    rows_md("Podcast ledger", own)
+    if sib_text is None:
+        lines += ["## Feed ledger", "- unreachable", ""]
+    else:
+        try:
+            rows_md("Feed ledger", read_ledger(sib_text))
+        except ValueError:
+            lines += ["## Feed ledger", "- unparseable", ""]
+    live = live_change(own)
+    lines += ["## Live change", f"- {live.get('change_id') if live else 'none'}", ""]
+    noise = [r for r in own if str(r.get("change_id", "")).startswith("noise-")]
+    lines += ["## Noise (false-revert measurement)",
+              f"- would_revert: {sum(r.get('outcome') == 'would_revert' for r in noise)}",
+              f"- would_keep: {sum(r.get('outcome') == 'would_keep' for r in noise)}", ""]
+    spend = trailing_spend(_read_index(root), _sibling_cost(), today)
+    lines += ["## Spend",
+              f"- trailing 30d, both repos: ${spend:.2f} vs target ${SPEND_TARGET_USD:.0f} "
+              f"and cap ${SPEND_CAP_USD:.0f}"]
+    print("\n".join(lines))
+    return 0
+
+
+def _make_client() -> Any:
+    import anthropic  # lazy: only propose needs it
+    return anthropic.Anthropic()
+
+
+def main(argv: list[str] | None = None, root: Path | None = None) -> int:
+    root = Path(root) if root else ROOT
+    ap = argparse.ArgumentParser(prog="evolution.evolve")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("propose")
+    p.add_argument("--mode", choices=("shadow", "live"), required=True)
+    p.add_argument("--open-prs", type=int, default=0)
+    p = sub.add_parser("check")
+    p.add_argument("--base", required=True)
+    p = sub.add_parser("check-revert")
+    p.add_argument("--change-id", required=True)
+    p.add_argument("--base", default="origin/main")
+    p = sub.add_parser("record-merge")
+    p.add_argument("--change-id", required=True)
+    p.add_argument("--sha", required=True)
+    p.add_argument("--merged-at", required=True)
+    p = sub.add_parser("evaluate")
+    p.add_argument("--mode", choices=("shadow", "live"), required=True)
+    p = sub.add_parser("summary")
+    p.add_argument("--days", type=int, default=7)
+    a = ap.parse_args(argv)
+    if a.cmd == "propose":
+        return propose(a.mode, root, _make_client(), a.open_prs)
+    if a.cmd == "check":
+        return check_cmd(root, a.base)
+    if a.cmd == "check-revert":
+        return check_revert_cmd(root, a.change_id, a.base)
+    if a.cmd == "record-merge":
+        return record_merge(root, a.change_id, a.sha, datetime.fromisoformat(a.merged_at.replace("Z", "+00:00")))
+    if a.cmd == "evaluate":
+        return evaluate_cmd(a.mode, root)
+    return summary_cmd(root, a.days)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
