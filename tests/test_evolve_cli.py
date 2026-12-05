@@ -347,3 +347,54 @@ def test_main_dispatch(repo, monkeypatch, capsys):
     monkeypatch.setattr(ev, "_make_client", lambda: good_client())
     assert ev.main(["summary", "--days", "3"], root=repo) == 0
     assert "Evolution summary" in capsys.readouterr().out
+
+
+def test_propose_dirty_tree_blocks_and_keeps_uncommitted_row(repo, capsys):
+    p = repo / "evolution" / "ledger.jsonl"
+    ev.append_event(p, {"change_id": "prior", "repo": "podcast", "event": "kept"})
+    ev.propose("live", repo, good_client(), today=TODAY)
+    rows = ledger(repo)
+    assert rows[0]["change_id"] == "prior"
+    assert rows[-1]["event"] == "blocked" and rows[-1]["reason"] == "dirty tree"
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
+    assert git(repo, "branch", "--list", "auto-tune/*").strip() == ""
+
+
+def test_propose_rechecks_lock_after_proposer(repo, monkeypatch, capsys):
+    calls = []
+    live = json.dumps({"change_id": "feed-1", "event": "merged", "at": "2026-12-01T00:00:00+00:00"})
+
+    def fetch(url, timeout=15.0):
+        if url != ev.SIBLING_LEDGER_URL:
+            return ""
+        calls.append(url)
+        return "" if len(calls) == 1 else live
+    monkeypatch.setattr(ev, "fetch_text", fetch)
+    ev.propose("live", repo, good_client(), today=TODAY)
+    assert len(calls) == 2
+    assert ledger(repo)[-1]["reason"] == "lock taken during proposal"
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
+    assert git(repo, "branch", "--list", "auto-tune/*").strip() == ""
+
+
+def test_shadow_pending_at_day_seven_is_would_pending(repo):
+    (repo / "evolution" / "grades.jsonl").write_text(make_grades("2026-11-01", "2026-12-01"))
+    _merged_row(repo, eff="2026-11-28", event="shadow")
+    ev.evaluate_cmd("live", repo, today=TODAY)
+    closed = [r for r in ledger(repo) if r["event"] == "shadow-closed"]
+    assert len(closed) == 1 and closed[0]["outcome"] == "would_pending"
+    assert closed[0]["reason"]
+
+
+def test_summary_counts_would_pending(repo, capsys):
+    ev.append_event(repo / "evolution" / "ledger.jsonl", {
+        "change_id": "noise-2026-12-04", "repo": "podcast", "event": "evaluated",
+        "outcome": "would_pending", "at": "2026-12-04T12:00:00+00:00"})
+    ev.summary_cmd(repo, 7, today=TODAY)
+    assert "would_pending: 1" in capsys.readouterr().out
+
+
+def test_noise_row_with_missing_ledger_file(repo):
+    (repo / "evolution" / "ledger.jsonl").unlink()
+    ev.evaluate_cmd("shadow", repo, today=TODAY)
+    assert ledger(repo)[-1]["change_id"] == "noise-2026-12-05"

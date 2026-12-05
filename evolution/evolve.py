@@ -768,6 +768,9 @@ def build_pr_body(pick: dict, t: dict, baseline: Baseline | None, mode: str,
 def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
             today: date | None = None) -> int:
     today = today or _today()
+    # An uncommitted ledger row from an earlier step must survive: never touch a dirty tree.
+    if _git(root, "status", "--porcelain", "--untracked-files=no").strip():
+        return _blocked(root, today, "dirty tree")
     events = _read_own_ledger(root)
     held, why = lock_held(events, fetch_text(SIBLING_LEDGER_URL), open_prs)
     if held:
@@ -794,6 +797,9 @@ def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
         return _blocked(root, today, "proposer returned no legal move")
     t = next(x for x in tunables if x["id"] == pick["tunable_id"])
     move = next(m for m in moves if m["tunable_id"] == t["id"] and m["new"] == pick["new"])
+    held, why = lock_held(_read_own_ledger(root), fetch_text(SIBLING_LEDGER_URL), open_prs)
+    if held:
+        return _blocked(root, today, "lock taken during proposal")
     eff = (today + timedelta(days=1)).isoformat()
     baseline = _baseline_for(root, eff, yesterday)
     change_id = f"{t['id']}-{today.isoformat()}"
@@ -815,8 +821,11 @@ def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
             _git(root, "add", t["file"])
             _git(root, "commit", "-m", f"auto-tune: {t['id']} {pick['old']} -> {pick['new']}",
                  "-m", body, "--", t["file"])
-        finally:
-            _git(root, "checkout", "-f", orig)
+        except subprocess.CalledProcessError:
+            _git(root, "checkout", orig)
+            _git(root, "checkout", orig, "--", t["file"])  # restore only the config file
+            raise
+        _git(root, "checkout", orig)
     except subprocess.CalledProcessError as exc:
         return _blocked(root, today, f"git failed: {(exc.stderr or str(exc)).strip()[:200]}", t["id"])
     append_event(_ledger_path(root), {
@@ -896,7 +905,8 @@ def evaluate_cmd(mode: str, root: Path, today: date | None = None) -> int:
                 _evaluated_once(ledger, events, today, common, verdict)
         elif verdict is not None:  # shadow row
             if verdict.outcome != "pending" or days >= SHADOW_DAYS:
-                would = "would_keep" if verdict.outcome in ("keep", "pending") else "would_revert"
+                would = {"keep": "would_keep", "pending": "would_pending"}.get(
+                    verdict.outcome, "would_revert")
                 append_event(ledger, {**common, "event": "shadow-closed", "outcome": would,
                                       "reason": verdict.reason, "after": verdict.after})
             else:
@@ -920,8 +930,7 @@ def _evaluated_once(ledger: Path, events: list[dict], today: date, common: dict,
 def _noise_row(root: Path, ledger: Path, today: date) -> None:
     """False-revert measurement: judge the last 7 real nights as if a change went live then."""
     cid = f"noise-{today.isoformat()}"
-    if any(e.get("change_id") == cid for e in read_ledger(ledger.read_text(encoding="utf-8"))
-           if ledger.exists()):
+    if any(e.get("change_id") == cid for e in _read_own_ledger(root)):
         return
     yesterday = today - timedelta(days=1)
     eff = (today - timedelta(days=SHADOW_DAYS)).isoformat()
@@ -972,11 +981,11 @@ def check_revert_cmd(root: Path, change_id: str, base: str) -> int:
         events = _read_own_ledger(root)
         row = next((e for e in reversed(events)
                     if e.get("change_id") == change_id and e.get("event") == "merged"), None)
-        recorded: dict[str, tuple[str, str]] = {}
+        recorded: dict[str, tuple[str | None, str | None]] = {}
         if row and row.get("sha"):
             sha = str(row["sha"])
             for p in _git(root, "diff", "--name-only", f"{sha}^", sha).split():
-                recorded[p] = (_show(root, f"{sha}^", p) or "", _show(root, sha, p) or "")
+                recorded[p] = (_show(root, f"{sha}^", p), _show(root, sha, p))
         res = check_revert(_changed_between(root, base), recorded)
     except (subprocess.CalledProcessError, ValueError, OSError) as exc:
         print(f"check-revert failed closed: {exc}")
@@ -1016,7 +1025,8 @@ def summary_cmd(root: Path, days: int, today: date | None = None) -> int:
     noise = [r for r in own if str(r.get("change_id", "")).startswith("noise-")]
     lines += ["## Noise (false-revert measurement)",
               f"- would_revert: {sum(r.get('outcome') == 'would_revert' for r in noise)}",
-              f"- would_keep: {sum(r.get('outcome') == 'would_keep' for r in noise)}", ""]
+              f"- would_keep: {sum(r.get('outcome') == 'would_keep' for r in noise)}",
+              f"- would_pending: {sum(r.get('outcome') == 'would_pending' for r in noise)}", ""]
     spend = trailing_spend(_read_index(root), _sibling_cost(), today)
     lines += ["## Spend",
               f"- trailing 30d, both repos: ${spend:.2f} vs target ${SPEND_TARGET_USD:.0f} "
