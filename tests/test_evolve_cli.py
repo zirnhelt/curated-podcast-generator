@@ -138,8 +138,20 @@ def test_trailing_spend_unknown_sibling_uses_15():
     idx = make_index("2026-11-20", "2026-12-04", cost=1.0)  # 15 rows, all within 30 days
     assert ev.trailing_spend(idx, None, TODAY) == pytest.approx(30.0)
     assert ev.trailing_spend(idx, 5.0, TODAY) == pytest.approx(20.0)
-    old = make_index("2026-09-01", "2026-09-10", cost=1.0)
-    assert ev.trailing_spend(old, 0.0, TODAY) == 0.0
+    old = make_index("2026-09-01", "2026-09-10", cost=1.0)  # nothing in the window: unknown
+    assert ev.trailing_spend(old, 0.0, TODAY) == ev.UNKNOWN_PODCAST_COST_USD
+
+
+def test_trailing_spend_imputes_missing_nightly_cost():
+    idx = make_index("2026-11-20", "2026-12-04", cost=1.0)  # 15 rows in the window
+    for e in idx[:5]:
+        del e["metrics"]["cost_usd"]
+    assert ev.trailing_spend(idx, 0.0, TODAY) == pytest.approx(15.0)  # 5 imputed at the mean, not $0
+    for e in idx[:9]:
+        e["metrics"].pop("cost_usd", None)
+    assert ev.trailing_spend(idx, 0.0, TODAY) == ev.UNKNOWN_PODCAST_COST_USD  # 6 carrying < 7
+    assert ev.index_cost_30d(idx, TODAY) is None
+    assert ev.index_cost_30d(make_index("2026-11-28", "2026-12-04", cost=2.0), TODAY) == pytest.approx(14.0)
 
 
 def test_effective_from_is_next_pacific_day():

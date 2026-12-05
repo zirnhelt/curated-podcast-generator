@@ -511,6 +511,7 @@ SIBLING_SPEND_URL = (
     "https://raw.githubusercontent.com/zirnhelt/super-rss-feed/main/evolution/spend_30d.json"
 )
 UNKNOWN_SIBLING_COST_USD = 15.0  # above the feed's ~$6-10/month so unknown errs toward blocking
+UNKNOWN_PODCAST_COST_USD = 25.0  # own cost unknown: above the podcast's ~$21/month (feed uses the same)
 SHADOW_DAYS = 7
 PACIFIC = ZoneInfo("America/Vancouver")
 # Haiku 5.5 list price, USD per million tokens
@@ -583,14 +584,39 @@ def legal_moves(tunables: list[dict], current: dict[str, Any], events: list[dict
     return moves
 
 
+COST_MIN_ROWS = 7
+
+
+def index_cost_30d(index: list[dict], today: date) -> float | None:
+    """metrics.cost_usd over the last 30 days of a review index.
+
+    A row without a cost is imputed at the mean of the rows that carry one (a $0 row
+    would understate spend). None when fewer than 7 rows carry a cost or any cost is
+    not a finite number: the caller then counts the unknown figure.
+    """
+    floor = (today - timedelta(days=30)).isoformat()
+    rows = [e for e in index if isinstance(e, dict) and str(e.get("date", "")) > floor]
+    costs: list[float] = []
+    for e in rows:
+        metrics = e.get("metrics")
+        v = metrics.get("cost_usd") if isinstance(metrics, dict) else None
+        if v is None:
+            continue
+        if not (_is_num(v) and math.isfinite(v)):
+            return None
+        costs.append(float(v))
+    if len(costs) < COST_MIN_ROWS:
+        return None
+    return sum(costs) + statistics.mean(costs) * (len(rows) - len(costs))
+
+
 def trailing_spend(review_index: list[dict], sibling_cost_30d: float | None,
                    today: date | None = None) -> float:
-    """Podcast cost over the last 30 days plus the feed's (unknown feed = $15)."""
+    """Podcast cost over the last 30 days plus the feed's (unknown podcast = $25, feed = $15)."""
     today = today or _today()
-    floor = (today - timedelta(days=30)).isoformat()
-    own = sum(float((e.get("metrics") or {}).get("cost_usd") or 0.0)
-              for e in review_index if str(e.get("date", "")) > floor)
-    return own + (UNKNOWN_SIBLING_COST_USD if sibling_cost_30d is None else sibling_cost_30d)
+    own = index_cost_30d(review_index, today)
+    return ((UNKNOWN_PODCAST_COST_USD if own is None else own)
+            + (UNKNOWN_SIBLING_COST_USD if sibling_cost_30d is None else sibling_cost_30d))
 
 
 def _object_schema(props: dict) -> dict:
