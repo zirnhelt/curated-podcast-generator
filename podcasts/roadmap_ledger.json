@@ -939,7 +939,20 @@
         "2026-12-03"
       ],
       "last_seen": "2026-12-03"
+    },
+    {
+      "id": "cold-open-repeats-recent-greeting",
+      "title": "The cold open repeated a recent greeting and weather-and-focus opener.",
+      "detail": "On 2026-12-05 the cold open repeated a recent greeting, \"snow's on the cariboo roofs and it's friday so we're on wildfire and climate resilience\", and the pipeline flagged it and asked once more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of 1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's opener. Closing this would mean adding an instruction to the cold-open prompt to avoid reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive episodes.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-05",
+      "seen": [
+        "2026-12-05"
+      ],
+      "last_seen": "2026-12-05"
     }
   ],
-  "updated": "2026-12-04"
+  "updated": "2026-12-05"
 }
