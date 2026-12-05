@@ -40,6 +40,7 @@ except ImportError:
 
 # Import configuration loader
 from config_loader import (
+    runtime_int,
     private_path,
     HAIKU_MODEL,
     SONNET_MODEL,
@@ -797,7 +798,7 @@ def _truncated(response) -> bool:
 # docs/MANIFESTO.md, "short and strong beats full and thin".
 MIN_SCRIPT_WORDS = 2400
 TARGET_SCRIPT_WORDS = 3400
-EXPAND_MAX_PASSES = 1
+EXPAND_MAX_PASSES = runtime_int("expand_max_passes", "PODCAST_EXPAND_MAX_PASSES", 1)
 # The polish takes 4-14% off a draft (2026-10-22: 3,705 -> 3,183; 10-25:
 # 3,545 -> 3,371), so the expand loop aims past TARGET_SCRIPT_WORDS by this
 # share and the shipped script lands on the target.
@@ -1015,9 +1016,9 @@ CLEAN_POLISH_MAX_HITS = int(os.getenv("CLEAN_POLISH_MAX_HITS", "2"))
 # The defaults bound a runaway day rather than a normal one — 2026-08-29 used
 # 10 speculative and ~6 demand-driven — so a limit that bites is a signal the
 # pool was unusually thin, not routine.
-BRAVE_SEARCH_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_SEARCH_CALL_LIMIT", "12"))  # 0=disabled
+BRAVE_SEARCH_CALL_LIMIT = runtime_int("brave_search_call_limit", "PODCAST_BRAVE_SEARCH_CALL_LIMIT", 12)  # 0=disabled
 BRAVE_SEARCH_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_SEARCH_COOLDOWN_SECS", "0"))
-BRAVE_DEEP_DIVE_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_DEEP_DIVE_CALL_LIMIT", "16"))
+BRAVE_DEEP_DIVE_CALL_LIMIT = runtime_int("brave_deep_dive_call_limit", "PODCAST_BRAVE_DEEP_DIVE_CALL_LIMIT", 16)
 BRAVE_DEEP_DIVE_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_DEEP_DIVE_COOLDOWN_SECS", "0"))
 #
 # Kagi Extract reads a thin roundup story's own page (rendered, clean markdown)
@@ -1048,7 +1049,7 @@ EVENT_RESEARCH_SEARCH_LIMIT = int(os.getenv("PODCAST_EVENT_RESEARCH_SEARCH_LIMIT
 # A Saturday is ~27 local + ~4 provincial searches (~$0.16 at $5/1000); a weekday
 # carrying provincial material ~4-12. The Search cap is shared with
 # super-rss-feed: read Brave's per-key export before raising this.
-BRAVE_EVENT_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_EVENT_CALL_LIMIT", "40"))  # 0=disabled
+BRAVE_EVENT_CALL_LIMIT = runtime_int("brave_event_call_limit", "PODCAST_BRAVE_EVENT_CALL_LIMIT", 40)  # 0=disabled
 EVENT_PAGE_FETCH_LIMIT = int(os.getenv("PODCAST_EVENT_PAGE_FETCH_LIMIT", "6"))
 # Results per roll-call search (was 3). Same price per request; a Saturday's ~27
 # searches add ~9k input tokens to the research loop, mostly read from cache.
@@ -1102,7 +1103,7 @@ EVENT_UNFOUND_DEGRADE_SHARE = 1 / 3
 # October 1-8 43 queries for $1.82 — about $0.041 a query, ~90% of it input
 # tokens (~7K a query). The $5 credit buys ~120 queries a month, so 4 a run
 # lasts the month; October's pace under 8 would have spent it by about the 22nd.
-BRAVE_ANSWERS_CALL_LIMIT = int(os.getenv("PODCAST_BRAVE_ANSWERS_CALL_LIMIT", "8"))  # 0=disabled
+BRAVE_ANSWERS_CALL_LIMIT = runtime_int("brave_answers_call_limit", "PODCAST_BRAVE_ANSWERS_CALL_LIMIT", 8)  # 0=disabled
 #
 # September 2026 spent ~65 Answers queries against ~2,750 Search: the only
 # caller that asked Answers first was _resolve_script_questions_with_brave, capped
@@ -1647,7 +1648,7 @@ BATCH_POLL_INTERVAL = 10   # seconds between status checks
 # finished before the cancel (6 of those 12). Waiting costs runner minutes; the
 # fallback costs about $0.40. The script step's timeout-minutes leaves room.
 # Override with PODCAST_BATCH_TIMEOUT env var if needed.
-BATCH_POLL_TIMEOUT = int(os.getenv("PODCAST_BATCH_TIMEOUT", "1200"))
+BATCH_POLL_TIMEOUT = runtime_int("batch_poll_timeout_s", "PODCAST_BATCH_TIMEOUT", 1200)
 
 # ---------------------------------------------------------------------------
 # Content seeding helpers
@@ -11038,7 +11039,7 @@ STORYBOARD_MAX_TOKENS = 32000
 # more if the batch had already finished. PODCAST_STORYBOARD_BATCH=0 (or
 # PODCAST_USE_BATCH=0) plans in real time.
 STORYBOARD_BATCH = os.getenv("PODCAST_STORYBOARD_BATCH", "1") != "0"
-STORYBOARD_BATCH_TIMEOUT = int(os.getenv("PODCAST_STORYBOARD_BATCH_TIMEOUT", "300"))
+STORYBOARD_BATCH_TIMEOUT = runtime_int("storyboard_batch_timeout_s", "PODCAST_STORYBOARD_BATCH_TIMEOUT", 300)
 # The citations record what the script was told to follow; set per run.
 _storyboard_used: dict | None = None
 # The roundup in the applied plan's order, for storyboard_flow_line; set per run.

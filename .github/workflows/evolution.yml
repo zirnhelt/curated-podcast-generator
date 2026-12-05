@@ -1,0 +1,72 @@
+name: Evolution policy
+
+# Daily evaluator for the evolution policy (CLAUDE.md, "Evolution policy"):
+# records yesterday's run health, judges every auto-tune change still being
+# measured against its 7-day baseline (kept, reverted in live mode, would_revert
+# in shadow mode), then lets the signal proposer raise a run-health knob when a
+# degrade signal repeats (evolution/tunables.yaml `raise_on`). The global lock
+# means it proposes nothing while any change is measuring here or a grade-signal
+# change is measuring in super-rss-feed.
+#
+# GitHub cron, not the Worker: a late evaluation costs nothing. 17:17 UTC is
+# after the episode review has committed tonight's grade.
+
+on:
+  schedule:
+    - cron: '17 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write   # dispatch tests.yml on a bot branch (GITHUB_TOKEN pushes trigger nothing)
+
+concurrency:
+  group: evolution
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          fetch-depth: 0   # a revert needs the change's merge commit
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt pytest
+
+      - name: Evaluate measured changes, then propose from signals
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          python evolution_policy.py evaluate
+          git checkout main
+          python evolution_policy.py propose-signals
+          git checkout main
+          python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
+
+      # Bot pushes trigger no workflows, so tests.yml never sees this commit.
+      - name: Validate before committing
+        run: python -m pytest tests/ -q
+
+      - name: Commit the ledger and health record
+        uses: ./.github/actions/commit-push
+        with:
+          message: Evolution ledger - ${{ github.run_id }}
+          paths: |
+            evolution/ledger.jsonl
+            evolution/health.jsonl
+          branch: main

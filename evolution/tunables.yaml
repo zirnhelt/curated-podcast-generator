@@ -1,0 +1,143 @@
+# Evolution envelope for curated-podcast-generator.
+# What the system may change without the producer. Anything not listed here is
+# out of bounds. This file is evolution machinery (hard stop 4): only the
+# producer edits it, and the auto-merge validator refuses any PR that touches it.
+# Spec: super-rss-feed docs/superpowers/specs/2026-12-04-evolution-policy-design.md
+
+# shadow: propose, validate and measure, but never merge or revert (ledger only).
+# live:   merge and revert on their own. Only the producer flips this.
+mode: shadow
+repo: zirnhelt/curated-podcast-generator
+peer_repo: zirnhelt/super-rss-feed
+peer_ledger_url: https://raw.githubusercontent.com/zirnhelt/super-rss-feed/main/evolution/ledger.jsonl
+spend_cap_usd: 35          # hard stop 3: both Anthropic keys, per month
+measurement_days: 7
+retry_block_days: 14
+# Where the evaluator and the signal proposer read (spec §5).
+health_workflow: daily-podcast.yml
+cost_source: review_index                 # metrics.cost_usd per night, every vendor
+grades_source: podcasts/grades.jsonl
+signals_index: podcasts/reviews/index.json
+
+# Hard stops by path. Every config file but podcast.json is listed, and inside
+# podcast.json only the `runtime` keys below are in the envelope (TRACE, the
+# mission, hosts and everything else there is not).
+forbidden_paths:
+  - "evolution/**"
+  - ".github/**"
+  - ".claude/**"
+  - "CLAUDE.md"
+  - "requirements*"
+  - "*.py"
+  - "tests/**"
+  - "cloudflare/**"
+  - "templates/**"
+  - "docs/**"
+  - "podcasts/**"
+  - "config/ai_tells.json"
+  - "config/ambient.json"
+  - "config/bespoke_config.json"
+  - "config/bespoke_hosts.json"
+  - "config/blocklist.json"
+  - "config/credits.json"
+  - "config/disciplines.json"
+  - "config/hosts.json"
+  - "config/indigenous_nations.json"
+  - "config/interests.txt"
+  - "config/notable_dates.json"
+  - "config/prompts.json"
+  - "config/pronunciations.json"
+  - "config/psa_events.json"
+  - "config/psa_organizations.json"
+  - "config/standing_notes.txt"
+  - "config/super_cycles.json"
+  - "config/themes.json"
+  - "config/twit_sources.json"
+  - "config/weekly_anchors.json"
+
+# Reliability knobs (config/podcast.json -> runtime). Baselines are today's values.
+# A Brave limit costs per call ($0.005 Search, ~$0.04 Answers, x 30 nights) and
+# shares the Search cap with super-rss-feed: cost-bearing, and nothing raises it
+# automatically (a limit biting means a thin pool, not a broken run).
+knobs:
+  runtime.storyboard_batch_timeout_s:
+    file: config/podcast.json
+    path: ["runtime", "storyboard_batch_timeout_s"]
+    type: int
+    min: 120
+    max: 900
+    max_step: 120
+    baseline: 300
+    drift_budget: 240
+    signal: run_health
+    raise_on: {signal: "degraded:script/storyboard-batch", evidence: "not finished in"}
+  runtime.batch_poll_timeout_s:
+    file: config/podcast.json
+    path: ["runtime", "batch_poll_timeout_s"]
+    type: int
+    min: 600
+    max: 2400
+    max_step: 120
+    baseline: 1200
+    drift_budget: 240
+    signal: run_health
+  runtime.expand_max_passes:
+    file: config/podcast.json
+    path: ["runtime", "expand_max_passes"]
+    type: int
+    min: 1
+    max: 2
+    max_step: 1
+    baseline: 1
+    drift_budget: 1
+    signal: both                       # a second expand pass changes the script
+    cost_bearing: true
+    cost_per_unit_usd_month: 1.5
+  runtime.brave_search_call_limit:
+    file: config/podcast.json
+    path: ["runtime", "brave_search_call_limit"]
+    type: int
+    min: 6
+    max: 18
+    max_step: 2
+    baseline: 12
+    drift_budget: 4
+    signal: both
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.15
+  runtime.brave_deep_dive_call_limit:
+    file: config/podcast.json
+    path: ["runtime", "brave_deep_dive_call_limit"]
+    type: int
+    min: 8
+    max: 24
+    max_step: 2
+    baseline: 16
+    drift_budget: 4
+    signal: both
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.15
+  runtime.brave_event_call_limit:
+    file: config/podcast.json
+    path: ["runtime", "brave_event_call_limit"]
+    type: int
+    min: 20
+    max: 60
+    max_step: 5
+    baseline: 40
+    drift_budget: 10
+    signal: both
+    cost_bearing: true
+    cost_per_unit_usd_month: 0.15
+  runtime.brave_answers_call_limit:
+    file: config/podcast.json
+    path: ["runtime", "brave_answers_call_limit"]
+    type: int
+    min: 4
+    max: 12
+    max_step: 1
+    baseline: 8
+    drift_budget: 2
+    signal: both
+    cost_bearing: true
+    cost_per_unit_usd_month: 1.25

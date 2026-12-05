@@ -77,5 +77,14 @@
     "verdict": "Exemplary",
     "assessment_date": "2026-05-18",
     "assessed_by": "self"
+  },
+  "runtime": {
+    "expand_max_passes": 1,
+    "brave_search_call_limit": 12,
+    "brave_deep_dive_call_limit": 16,
+    "brave_event_call_limit": 40,
+    "brave_answers_call_limit": 8,
+    "batch_poll_timeout_s": 1200,
+    "storyboard_batch_timeout_s": 300
   }
 }
