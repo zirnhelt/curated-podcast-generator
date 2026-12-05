@@ -147,45 +147,69 @@ RUBRIC_HASH = hashlib.sha256(REVIEW_CRITERIA.encode()).hexdigest()[:12]
 _HAIKU_PRICE = {"in": 0.10, "out": 0.50, "cache_read": 0.01}
 _DIM_RE = re.compile(r"^\d+\.\s+\*\*(.+?)\*\*", re.MULTILINE)
 DIMENSIONS: list[str] = _DIM_RE.findall(REVIEW_CRITERIA)
-_SECTION_RE = re.compile(r"^##+ (?:Script \d+: )?(\d{4}-\d{2}-\d{2})\b.*$", re.MULTILINE)
+_HEADING_RE = re.compile(r"^(#{1,3}) [^\n]*$", re.MULTILINE)
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_TABLE_HEAD_RE = re.compile(r"^\|\s*Dimension\s*\|\s*Score", re.MULTILINE)
 
 
-def _grade_row(day: str, dims: dict[str, int], grader: str, source: str) -> dict[str, Any]:
+def _grade_row(day: str, dims: dict[str, int], grader: str, source: str,
+               rubric_hash: str = RUBRIC_HASH) -> dict[str, Any]:
     return {"date": day, "grade": round(sum(dims.values()) / len(dims), 2), "dims": dims,
-            "grader": grader, "rubric_hash": RUBRIC_HASH, "source": source}
+            "grader": grader, "rubric_hash": rubric_hash, "source": source}
+
+
+def _score_table(body: str) -> dict[str, int] | None:
+    """Scores from the one contiguous table under a `| Dimension | Score |` header.
+
+    None when the section has no table, more than one, or a row repeats a dimension
+    number: a table that cannot be read unambiguously is skipped, never guessed at.
+    """
+    heads = list(_TABLE_HEAD_RE.finditer(body))
+    if len(heads) != 1:
+        return None
+    dims: dict[str, int] = {}
+    seen: set[int] = set()
+    for line in body[heads[0].start():].splitlines():
+        if not line.startswith("|"):
+            break
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        if cells[0].rstrip(".").isdigit() and len(cells) >= 3:   # | 5 | Evidence Honesty | 5 | ... |
+            num, score = int(cells[0].rstrip(".")), cells[2]
+        else:                                                      # | 1 Mission Alignment | 3 | ... |
+            head = re.match(r"(\d+)\.?\s+\S", cells[0])
+            if not head:
+                continue
+            num, score = int(head.group(1)), cells[1]
+        if not 1 <= num <= len(DIMENSIONS):
+            continue
+        if num in seen:
+            return None
+        seen.add(num)
+        if score.isdigit() and 1 <= int(score) <= 5:
+            dims[DIMENSIONS[num - 1]] = int(score)
+    return dims or None
 
 
 def parse_review_scores(md: str) -> list[dict]:
-    """One {date, grade, dims} per `## YYYY-MM-DD` section holding a score table.
+    """One {date, grade, dims} per dated `##`/`###` section holding one score table.
 
+    Sections end at the next heading of any kind, so an undated synthesis table never
+    attaches to the episode above it. The date is the first one in the heading line.
     Dimension names are keyed by number from the current rubric, because the weekly
     reviewer has worded them differently over time. N/A rows are left out of the mean.
     """
     rows: list[dict] = []
-    marks = list(_SECTION_RE.finditer(md))
+    marks = list(_HEADING_RE.finditer(md))
     for i, m in enumerate(marks):
-        end = marks[i + 1].start() if i + 1 < len(marks) else len(md)
-        body = md[m.end():end]
-        if not re.search(r"^\|\s*Dimension\s*\|\s*Score", body, re.MULTILINE):
+        day = _DATE_RE.search(m.group(0))
+        if len(m.group(1)) == 1 or not day:
             continue
-        dims: dict[str, int] = {}
-        for line in body.splitlines():
-            if not line.startswith("|"):
-                continue
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) < 2:
-                continue
-            if cells[0].rstrip(".").isdigit() and len(cells) >= 3:       # | 5 | Evidence Honesty | 5 | ... |
-                num, score = int(cells[0].rstrip(".")), cells[2]
-            else:                                              # | 1 Mission Alignment | 3 | ... |
-                head = re.match(r"(\d+)\.?\s+\S", cells[0])
-                if not head:
-                    continue
-                num, score = int(head.group(1)), cells[1]
-            if score.isdigit() and 1 <= int(score) <= 5 and 1 <= num <= len(DIMENSIONS):
-                dims[DIMENSIONS[num - 1]] = int(score)
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(md)
+        dims = _score_table(md[m.end():end])
         if dims:
-            rows.append({"date": m.group(1), "grade": round(sum(dims.values()) / len(dims), 2), "dims": dims})
+            rows.append({"date": day.group(0), "grade": round(sum(dims.values()) / len(dims), 2), "dims": dims})
     return rows
 
 
@@ -200,13 +224,14 @@ def _log_grader_usage(response: Any) -> None:
 
 def grade_episode(script: str, date: str, client: Any, config: dict) -> dict:
     """Grade one full script on the weekly rubric with Haiku. Raises ValueError on a bad reply."""
-    schema = {"type": "object", "properties": {d: {"type": "integer"} for d in DIMENSIONS},
-              "required": list(DIMENSIONS)}
+    # null = the rubric's own "N/A" (e.g. Theme Adherence on a trailer); it stays out of the mean.
+    schema = {"type": "object", "properties": {d: {"type": ["integer", "null"]} for d in DIMENSIONS},
+              "required": list(DIMENSIONS), "additionalProperties": False}
     system = [{"type": "text", "text": SYSTEM_PROMPT},
               {"type": "text", "text": REVIEW_CRITERIA.format(**config),
                "cache_control": {"type": "ephemeral"}}]
-    user = (f"Score this episode script ({date}) on every dimension above, 1-5 each "
-            f"(use 5 where a dimension does not apply). Reply with JSON only.\n\n{script}")
+    user = (f"Score this episode script ({date}) on every dimension above, 1-5 each. "
+            f"Reply with JSON only.\n\n{script}")
     response = client.messages.create(
         model=HAIKU_MODEL, max_tokens=1024, system=system,
         messages=[{"role": "user", "content": user}],
@@ -218,10 +243,16 @@ def grade_episode(script: str, date: str, client: Any, config: dict) -> dict:
         raise ValueError(f"grader reply is not JSON: {exc}") from exc
     dims: dict[str, int] = {}
     for name in DIMENSIONS:
-        v = scores.get(name) if isinstance(scores, dict) else None
+        if not isinstance(scores, dict) or name not in scores:
+            raise ValueError(f"grader reply is missing {name!r}")
+        v = scores[name]
+        if v is None:
+            continue
         if isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 5:
             raise ValueError(f"grader reply has no valid 1-5 score for {name!r}: {v!r}")
         dims[name] = v
+    if not dims:
+        raise ValueError("grader reply scored no dimension")
     return _grade_row(date, dims, HAIKU_MODEL, "nightly")
 
 
@@ -248,7 +279,7 @@ def run_nightly(day: str, client: Any | None = None, path: Path = GRADES_FILE,
         return 0
     matches = sorted(glob.glob(str((scripts_dir or SCRIPTS_DIR) / f"podcast_script_{day}_*.txt")))
     if not matches:
-        print(f"No script for {day}; nothing to grade.")
+        print(f"::warning::No script for {day}; nothing to grade.")
         return 0
     client = client or anthropic.Anthropic()
     row = grade_episode(Path(matches[0]).read_text("utf-8"), day, client, load_config())
@@ -271,7 +302,7 @@ def backfill_grades(since: str = "", path: Path = GRADES_FILE, reviews_dir: Path
             if r["date"] in have:
                 continue
             have.add(r["date"])
-            new.append(_grade_row(r["date"], r["dims"], grader, "weekly"))
+            new.append(_grade_row(r["date"], r["dims"], grader, "weekly", "legacy"))
     append_grades(new, path)
     print(f"Backfilled {len(new)} weekly grade row(s) into {path}")
     return len(new)

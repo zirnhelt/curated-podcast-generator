@@ -542,3 +542,66 @@ def test_backfill_is_idempotent_and_nightly_skips_existing(tmp_path):
     rs.run_nightly("2026-12-01", client, out, sd)
     assert len(client.messages.calls) == 1
     assert [r["source"] for r in rs.load_grades(out)] == ["weekly", "nightly"]
+
+
+MULTI = """# Review
+
+## Script 5, 2026-10-08, Indigenous
+| Dimension | Score | Rationale |
+|---|---|---|
+| 1. Mission Alignment | 2 | x |
+| 2. Host Voice | 2 | x |
+
+## Episode 1 \u2014 2026-10-09 (Friday)
+| Dimension | Score | Rationale |
+|---|---|---|
+| 1 | Mission Alignment | 4 | x |
+| 12 | Theme Adherence | N/A | trailer |
+
+## Cross-Episode Synthesis
+| Dimension | Score | Rationale |
+|---|---|---|
+| 1. Mission Alignment | 1 | avg |
+"""
+
+
+def test_parse_splits_at_every_heading_and_ignores_synthesis():
+    rows = {r["date"]: r for r in rs.parse_review_scores(MULTI)}
+    assert set(rows) == {"2026-10-08", "2026-10-09"}
+    assert rows["2026-10-08"]["grade"] == 2.0
+    assert rows["2026-10-09"]["dims"] == {rs.DIMENSIONS[0]: 4}
+
+
+def test_parse_refuses_two_tables_or_repeated_dimension():
+    two = SHAPE_A + "\n" + SHAPE_A.split("\n", 1)[1]
+    assert rs.parse_review_scores(two) == []
+    dup = SHAPE_A.replace("| 2 Voice Differentiation | 5 |", "| 1 Mission Alignment | 5 |")
+    assert rs.parse_review_scores(dup) == []
+
+
+def test_grader_schema_closed_and_nullable():
+    client = _client({d: None for d in rs.DIMENSIONS} | {rs.DIMENSIONS[0]: 3})
+    row = rs.grade_episode("s", "2026-12-01", client, rs.load_config())
+    schema = client.messages.calls[0]["output_config"]["format"]["schema"]
+    assert schema["additionalProperties"] is False
+    assert schema["properties"][rs.DIMENSIONS[0]]["type"] == ["integer", "null"]
+    assert set(schema["required"]) == set(rs.DIMENSIONS)
+    assert row["dims"] == {rs.DIMENSIONS[0]: 3} and row["grade"] == 3.0
+    assert "does not apply" not in client.messages.calls[0]["messages"][0]["content"]
+
+
+@pytest.mark.parametrize("reply", [{d: None for d in rs.DIMENSIONS}, {d: True for d in rs.DIMENSIONS}])
+def test_grader_rejects_all_null_and_bool(reply):
+    with pytest.raises(ValueError):
+        rs.grade_episode("s", "2026-12-01", _client(reply), rs.load_config())
+
+
+def test_missing_script_warns_and_backfill_is_legacy(tmp_path, capsys):
+    out = tmp_path / "g.jsonl"
+    rs.run_nightly("2026-12-01", _client({}), out, tmp_path)
+    assert "::warning::" in capsys.readouterr().out
+    rev = tmp_path / "r"
+    rev.mkdir()
+    (rev / "review_2026-11-29.md").write_text(SHAPE_A)
+    rs.backfill_grades(path=out, reviews_dir=rev)
+    assert rs.load_grades(out)[0]["rubric_hash"] == "legacy"
