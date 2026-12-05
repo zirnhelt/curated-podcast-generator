@@ -25,16 +25,6 @@
     ],
     "personality_clues": [
       {
-        "date": "2026-10-31",
-        "clue": "community-trust:x Concedes Casey's point on Lytton's random draw",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-31",
-        "clue": "evidence-bar:~ Admits no proof local consultation is safer",
-        "occurrences": 1
-      },
-      {
         "date": "2026-11-02",
         "clue": "structural-lens:- \u2014 shifts to outlet-first follow-up, softening institutional-archive view",
         "occurrences": 1
@@ -150,9 +140,9 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-02",
-        "clue": "structural-lens:+ \u2014 design decides how much later repair is routine",
-        "occurrences": 1
+        "date": "2026-12-05",
+        "clue": "structural-lens:+ \u2014 insists risk owner must be named in approval",
+        "occurrences": 2
       },
       {
         "date": "2026-12-03",
@@ -172,6 +162,16 @@
       {
         "date": "2026-12-04",
         "clue": "evidence-bar:+ Insists review publish timeline fields and dated decisions",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-05",
+        "clue": "evidence-bar:~ \u2014 asks for retention rule and flight logs",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-05",
+        "clue": "community-trust:x \u2014 concedes worker supports are first agenda item",
         "occurrences": 1
       }
     ],
@@ -334,11 +334,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-11-18",
-        "clue": "pilot-skepticism:+ \u2014 Solar tracker and bioprinter treated as single prototypes",
-        "occurrences": 2
-      },
-      {
         "date": "2026-10-24",
         "clue": "evidence-bar:+ Insists the record, not the margin, proves trust",
         "occurrences": 1
@@ -439,13 +434,8 @@
         "occurrences": 2
       },
       {
-        "date": "2026-11-26",
-        "clue": "community-trust:~ \u2014 still open on sacrifice question until budgets seen",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-12-01",
-        "clue": "funding-risk:+ \u2014 discretionary flexibility could mean funding cuts",
+        "date": "2026-12-05",
+        "clue": "community-trust:~ \u2014 residents' seat before vote, not just after",
         "occurrences": 2
       },
       {

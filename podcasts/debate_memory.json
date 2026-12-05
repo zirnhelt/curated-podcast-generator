@@ -1,60 +1,4 @@
 {
-  "2026-09-05": {
-    "timestamp": 1788596365.342016,
-    "date": "2026-09-05",
-    "theme": "Cariboo Local Affairs",
-    "focus": null,
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Does Quesnel need to develop a repeatable, documented process for siting difficult facilities like shelters, or can it continue to handle each proposal case-by-case as political circumstances demand?",
-    "riley_position": "Quesnel lacks a standing infrastructure for recurring crises and needs written siting criteria that survive past individual council terms and neighborhood opposition. The real gap is the absence of a systematic, documented process that includes people with lived experience from the start.",
-    "riley_key_evidence": [
-      "BC's NIMBY Toolkit exists specifically because supportive housing hits neighborhood resistance everywhere, and communities that engage neighbors early see fewer reversals",
-      "Tammy Janzen pointed out that people who'd actually use the shelter aren't in the room when the site gets chosen",
-      "The underlying issue mirrors the Cariboo Regional District's fire-season response pattern: rebuilding approach from nothing every time instead of having standing infrastructure"
-    ],
-    "casey_position": "Quesnel followed a formal process with a public hearing and approved permit in July, yet council still reversed course on the extension, showing that process alone doesn't prevent political reversals when neighborhood pressure builds. The toolkit and provincial best practice didn't stop this outcome.",
-    "casey_key_evidence": [
-      "Council approved a temporary use permit in July but then voted down BC Housing's request for a two-year extension weeks later despite the public process",
-      "Even with the NIMBY Toolkit's best practices, the shelter reversal happened anyway on schedule under the funding deadline",
-      "Quesnel is now holding both costs: political fallout from its own reversal plus running against BC Housing's timeline with no confirmed alternative site"
-    ],
-    "resolution": "Riley and Casey agreed to disagree on whether provincial tools prevent reversals, but converged on the structural solution: Quesnel council should be directly asked whether written siting criteria and a role for lived-experience input actually exist in any documented form, making this question actionable for residents at public meetings without waiting for external programs.",
-    "topics_covered": [
-      "The distinction between self-sufficiency and provincial partnership in rural governance",
-      "Whether the BC NIMBY Toolkit prevents reversals or only earlier-stage collapses",
-      "The absence of lived-experience voices in facility siting decisions",
-      "Institutional knowledge versus fresh perspective in the mayoral/council candidates Leclerc and Cave",
-      "The need for written, repeatable criteria matrices that survive across multiple council terms"
-    ]
-  },
-  "2026-09-06": {
-    "timestamp": 1788682514.802055,
-    "date": "2026-09-06",
-    "theme": "Science, Wonder & the Natural World",
-    "focus": "discovery-health",
-    "anchor": "self-sufficient-or-connected",
-    "central_question": "Do communities survive through local self-sufficiency or through reliance on invisible regional and provincial infrastructure networks?",
-    "riley_position": "Communities depend fundamentally on shared infrastructure systems\u2014fire dispatch networks, drug approval libraries, air quality monitoring\u2014that they often fail to recognize or acknowledge, making genuine self-sufficiency largely illusory.",
-    "riley_key_evidence": [
-      "EPA and peer-reviewed meta-analyses confirm smoke exposure raises all-cause mortality and respiratory hospitalizations well beyond immediate fire radius",
-      "Being held classification on Bonanza Creek means crews and equipment remain assigned through provincial resource allocation, not local action",
-      "The drug lead for childhood dementia exists only because of a shared, catalogued library of approved drugs built by other institutions for different diseases"
-    ],
-    "casey_position": "While shared networks matter significantly, the narrative obscures differential impacts\u2014urban populations experience network benefits differently than frontline communities, and local knowledge and volunteer crews provide genuine value that infrastructure alone cannot capture.",
-    "casey_key_evidence": [
-      "North Thompson crews deploying between Barriere, Clearwater, and other B.C. communities demonstrates working mutual aid, but reflects undersized individual departments requiring coordination",
-      "Childhood dementia stem cell drug screen is still lab-dish results years away from approved therapy, despite headlines claiming effective treatment",
-      "MD Anderson found 52.9% of American adults don't know alcohol affects cancer risk, indicating the message network has stalled between research and public awareness"
-    ],
-    "resolution": "They converge on the concrete question: local communities should investigate which regional networks they rely on invisibly, audit their transparency, and ask Interior Health specifically how monitoring stations and data collection function\u2014moving from assuming infrastructure exists to actually understanding it.",
-    "topics_covered": [
-      "Wildfire smoke dispersal patterns and health effects versus differential community impacts",
-      "Childhood dementia gene therapy and drug screening timelines versus headline compression",
-      "Alcohol-attributable cancer mortality trends and public health communication failure",
-      "Infrastructure visibility: monitoring stations, fire dispatch coordination, and drug approval processes",
-      "Local versus regional decision-making: campfire bans, evacuation networks, and provincial resource allocation"
-    ]
-  },
   "2026-09-07": {
     "timestamp": 1788769640.191459,
     "date": "2026-09-07",
@@ -2540,6 +2484,33 @@
       "Resident evacuation choices and search and rescue costs",
       "Fuel breaks and pile burning trade-offs near Mirage Lake",
       "Who authors and keeps a permanent, dated record of decisions"
+    ]
+  },
+  "2026-12-05": {
+    "timestamp": 1796458563.853928,
+    "date": "2026-12-05",
+    "theme": "Cariboo Local Affairs",
+    "focus": null,
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "When a council makes a risky decision, is the vote enough for residents, or does the person carrying the risk need a seat before the vote and a named party written into the approval?",
+    "riley_position": "Residents and councils should write a named party responsible for risk into the approval itself, with monitoring funded as a condition, so the accountability survives councillor turnover and government changes; a seat before the vote is a sound design.",
+    "riley_key_evidence": [
+      "Williams Lake council unanimously voted on December 1st to apply to the B.C. Air Access Program for $176,917.50 to replace fuel equipment at the Williams Lake Regional Airport, with components past their service life",
+      "The RCMP's published privacy impact assessment for its remotely piloted aircraft program states images and video can include personal information under the federal Privacy Act",
+      "Quesnel's provincial Community Transition meeting on November 20th included the city, province, First Nations, Millar Western and community organizations, with worker supports as the first agenda item"
+    ],
+    "casey_position": "Residents need a real seat in the room before the vote and an ongoing named party in the file afterward; a name on paper is easy, but without funding and enforcement the risk quietly returns to the town when budgets are cut or a company leaves.",
+    "casey_key_evidence": [
+      "The Social Planning Council of Williams Lake forum on November 23rd had over 90 attendees across 18 round tables but produced no motion and the coverage does not say where table notes go",
+      "The BC Civil Liberties Association notes the RCMP completed its drone privacy assessment in 2017, about seven years after first using a drone, and Quesnel's transition funding may be cut in years two and three subject to available funds",
+      "The B.C. attorney general asked the Supreme Court of Canada to delay the Gitxaa\u0142a case until the government repeals the Declaration on the Rights of Indigenous Peoples Act, with hearings set for January 19th and 20th"
+    ],
+    "resolution": "They agreed on the form, a named party and a seat before the vote, but disagreed on the order and on whether the seat is enough; Casey left open whose name stays on the hook when a company can walk away, and Riley agreed a condition-based approval with developer or province-funded monitoring is the design to pursue.",
+    "topics_covered": [
+      "Williams Lake airport fuel system replacement and who carries the risk of asset failure",
+      "RCMP drone use, privacy assessments and retention rules in Williams Lake and Cranbrook",
+      "Quesnel QRP mill curtailment and the sequencing and funding of the Community Transition process",
+      "The Gitxaa\u0142a case, the DRIPA repeal and First Nations consultation before mineral claims are awarded"
     ]
   }
 }
