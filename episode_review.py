@@ -1646,6 +1646,186 @@ def judge_storyboard_fidelity(plan: dict | None, script: str) -> dict | None:
     return judged
 
 
+# ---------------------------------------------------------------------------
+# Episode grade (the evolution policy's quality signal)
+# ---------------------------------------------------------------------------
+#
+# One small call per episode, six dimensions scored 1-5, so the policy can see
+# whether a tuning change moved quality. The model is pinned, never read from env:
+# a grader that changes under the series makes every comparison across the change
+# meaningless (the weekly reviewer's model drifted twice in 2026). In shadow mode
+# each episode is graded twice; the pair difference is the grader's own noise,
+# which sets the revert threshold (evolution_policy.grader_sd).
+
+GRADER_MODEL = "claude-haiku-5-5"
+GRADER_MAX_TOKENS = 600
+GRADER_SCRIPT_CHARS = 60000
+GRADES_FILE = Path("podcasts/grades.jsonl")
+TUNABLES_FILE = Path("evolution/tunables.yaml")
+GRADE_DIMENSIONS = ("mission", "source_fidelity", "theme_adherence", "rural_lens",
+                    "host_differentiation", "show_values")
+_GRADER_RUBRIC = """You grade one episode script of Cariboo Signals, a daily two-host news show for
+the Cariboo region of rural British Columbia. Score each dimension 1-5 (5 best), as integers:
+
+mission: helps a rural listener understand the day's stories and why they matter to them.
+source_fidelity: every claim is attributed to and supported by a named source; nothing invented.
+theme_adherence: the deep dive serves the day's theme and the episode keeps to its segments.
+rural_lens: the stories are read through rural and Cariboo life, not a big-city default.
+host_differentiation: the two hosts hold distinct views and voices instead of agreeing in turn.
+show_values: fair, curious and respectful; no hype, scolding or false balance.
+
+Grade the script as written. Return only the JSON object."""
+_GRADE_SCHEMA = {
+    "type": "object",
+    "properties": {d: {"type": "integer"} for d in GRADE_DIMENSIONS},
+    "required": list(GRADE_DIMENSIONS),
+    "additionalProperties": False,
+}
+
+
+def grade_episode(script: str, theme: str, client) -> dict | None:
+    """Six 1-5 scores plus their mean as `overall`, or None (no script, refusal, bad JSON)."""
+    if not script:
+        return None
+    try:
+        resp = client.messages.create(
+            model=GRADER_MODEL,
+            thinking=thinking_off(GRADER_MODEL),
+            max_tokens=GRADER_MAX_TOKENS,
+            system=[{"type": "text", "text": _GRADER_RUBRIC, "cache_control": {"type": "ephemeral"}}],
+            messages=[{"role": "user",
+                       "content": f"Today's theme: {theme or 'unknown'}\n\n<script>\n"
+                                  f"{script[:GRADER_SCRIPT_CHARS]}\n</script>"}],
+            output_config=json_output_config(_GRADE_SCHEMA),
+        )
+        usage = getattr(resp, "usage", None)
+        if usage:
+            print(f"  [api] service=claude model={GRADER_MODEL} "
+                  f"input_tokens={usage.input_tokens} output_tokens={usage.output_tokens}")
+        graded = json.loads(message_text(resp))
+    except Exception as exc:
+        print(f"  ⚠️  Episode grade failed ({exc}) — no grade recorded tonight")
+        return None
+    if not isinstance(graded, dict):
+        return None
+    scores = {d: graded.get(d) for d in GRADE_DIMENSIONS}
+    if not all(isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 5 for v in scores.values()):
+        print("  ⚠️  Episode grade out of range — no grade recorded tonight")
+        return None
+    return {**scores, "overall": sum(scores.values()) / len(scores)}
+
+
+def record_grade(date: str, theme: str, grades: list[dict], path: Path | None = None) -> dict:
+    """Write the night's row to grades.jsonl, replacing any earlier row for the date."""
+    path = path or GRADES_FILE
+    first = grades[0]
+    row: dict[str, Any] = {
+        "date": date,
+        "weekday": datetime.strptime(date, "%Y-%m-%d").strftime("%A"),
+        "theme": theme,
+        "model": GRADER_MODEL,
+        "overall": round(first["overall"], 3),
+        "dims": {d: first[d] for d in GRADE_DIMENSIONS if d in first},
+        "n": len(grades),
+    }
+    if len(grades) > 1:
+        row["pair_diff"] = round(grades[0]["overall"] - grades[1]["overall"], 4)
+    kept: list[str] = []
+    if path.exists():
+        for line in path.read_text("utf-8").splitlines():
+            try:
+                if line.strip() and json.loads(line).get("date") != date:
+                    kept.append(line)
+            except json.JSONDecodeError:
+                continue
+    kept.append(json.dumps(row, ensure_ascii=False))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(path, "\n".join(kept) + "\n")
+    return row
+
+
+def evolution_mode() -> str:
+    """`mode` from evolution/tunables.yaml; shadow when unreadable (grading twice is the safe side)."""
+    try:
+        import yaml
+        return str((yaml.safe_load(TUNABLES_FILE.read_text("utf-8")) or {}).get("mode", "shadow"))
+    except Exception:
+        return "shadow"
+
+
+def grade_and_record(date: str, theme: str, script: str, client) -> dict | None:
+    """Grade the episode (twice in shadow mode) and record it. Never raises."""
+    passes = 2 if evolution_mode() == "shadow" else 1
+    grades = []
+    for _ in range(passes):
+        g = grade_episode(script, theme, client)
+        if g is None:
+            break
+        grades.append(g)
+    if not grades:
+        return None
+    row = record_grade(date, theme, grades)
+    print(f"  🎓 Episode grade: {row['overall']:.2f} ({row['n']} pass(es))")
+    return row
+
+
+def _public_rows(rows: list[dict] | None) -> list[dict]:
+    """Ledger rows safe to publish: anything carrying a note or a rating is dropped whole."""
+    return [r for r in rows or [] if isinstance(r, dict) and "note" not in r and "rating" not in r]
+
+
+def render_ledger_summary(own: list[dict] | None, peer: list[dict] | None, mode: str,
+                          today: Any) -> str:
+    """The evolution section of the night's review.
+
+    Sundays (Pacific): the week's changes in both repos. In live mode, until the
+    first live change appears in either ledger, every night says auto-merge is on.
+    `peer` None means the other repo's ledger could not be read. Escaped throughout.
+    """
+    from evolution_policy import current_entries
+
+    own_rows, peer_rows = _public_rows(own), _public_rows(peer)
+    parts: list[str] = []
+    if mode == "live" and not any(r.get("mode") == "live" for r in own_rows + peer_rows):
+        parts.append("<p><strong>Auto-merge is on.</strong> The evolution policy left shadow mode: "
+                     "tuning changes inside the envelope now merge on their own, are measured "
+                     "for 7 days and revert themselves on a regression.</p>")
+    if today.weekday() == 6:
+        since = (today - timedelta(days=7)).isoformat()
+        sections = []
+        for label, rows, missing in (("This repo", own_rows, False), ("Peer repo", peer_rows, peer is None)):
+            if missing:
+                sections.append(f"<li>{label}: its ledger could not be read.</li>")
+                continue
+            for e in current_entries(rows):
+                when = str(e.get("decided_at") or e.get("proposed_at") or "")[:10]
+                if when < since and e.get("status") not in ("measuring", "stuck"):
+                    continue
+                state = e.get("outcome") or e.get("status") or ""
+                sections.append(
+                    f"<li>{escape(label)}: <code>{escape(str(e.get('knob') or e.get('branch') or ''))}</code> "
+                    f"{escape(str(e.get('old')))} → {escape(str(e.get('new')))}: "
+                    f"<strong>{escape(str(state))}</strong>. {escape(str(e.get('reason') or '')[:300])}</li>")
+        body = "".join(sections) or "<li>No changes proposed or measured this week.</li>"
+        parts.append(f"<h2>Evolution ledger ({escape(mode)} mode)</h2>\n<ul>{body}</ul>")
+    return "\n".join(parts)
+
+
+def evolution_section(today: Any) -> str:
+    """The ledger summary for tonight's review, or "" on any failure: it must not cost the review."""
+    try:
+        from evolution_policy import fetch_peer_ledger, load_envelope, read_ledger
+        mode = evolution_mode()
+        env = load_envelope()
+        if mode != "live" and today.weekday() != 6:
+            return ""
+        return render_ledger_summary(read_ledger(), fetch_peer_ledger(env.get("peer_ledger_url", "")),
+                                     mode, today)
+    except Exception as exc:
+        print(f"  ⚠️  Evolution ledger summary skipped ({exc})")
+        return ""
+
+
 def _fidelity_lede(judged: dict) -> str:
     return (f"<p><strong>Script vs. storyboard: {escape(str(judged.get('verdict', '')))}.</strong> "
             f"{escape(str(judged.get('summary', ''))[:400])}</p>")
@@ -1730,7 +1910,8 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
                  history: list[dict] | None = None,
                  ledger: dict | None = None,
                  fidelity: dict | None = None,
-                 adherence: dict[str, str] | None = None) -> tuple[str, str, str]:
+                 adherence: dict[str, str] | None = None,
+                 evolution: str = "") -> tuple[str, str, str]:
     """Return (title, content_html, page_html).
 
     content_html goes into the RSS feed, which super-rss-feed reads as text, so
@@ -1764,10 +1945,10 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     detail = f"<h2>What happened</h2>\n{narrative}" if narrative else ""
     tables = "\n\n".join(t for t in [render_run_table(runs), render_numbers_table(facts)] if t)
 
-    content = "\n\n".join(p for p in [lede, banner, actions, detail,
+    content = "\n\n".join(p for p in [lede, banner, evolution, actions, detail,
                                       render_fidelity(fidelity, full=False), tables] if p)
     page_body = "\n\n".join(p for p in [
-        lede, banner, render_kpis(facts, runs), render_cycle(rows, week_anchor(date, facts)),
+        lede, banner, evolution, render_kpis(facts, runs), render_cycle(rows, week_anchor(date, facts)),
         render_adherence_heatmap(history or [], adherence or {}, date, theme),
         actions, render_charts(facts),
         render_trends(history or [], review_metrics(facts), date), detail,
@@ -2655,9 +2836,20 @@ def main() -> int:
     fidelity = None if args.no_llm else judge_storyboard_fidelity(load_storyboard(date),
                                                                   load_script(date))
     cells = adherence_cells(facts, fidelity)
+    theme = facts.get("theme_feed") or facts.get("theme_configured") or ""
+    if not args.no_llm:
+        # The evolution policy's quality signal; a failure records nothing and the review goes on.
+        try:
+            import anthropic
+            grade_and_record(date, theme, load_script(date),
+                             anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")))
+        except Exception as exc:
+            print(f"  ⚠️  Episode grade skipped ({exc})")
     title, content, page = build_review(date, runs, facts, narrative,
                                         history=load_index(), ledger=load_ledger(),
-                                        fidelity=fidelity, adherence=cells)
+                                        fidelity=fidelity, adherence=cells,
+                                        evolution=evolution_section(
+                                            datetime.strptime(date, "%Y-%m-%d").date()))
 
     REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
     page_path = REVIEWS_DIR / f"episode-review-{date}.html"
@@ -2665,7 +2857,7 @@ def main() -> int:
     index = update_index(date, title, content, review_metrics(facts),
                          review_summary(date, runs, facts, load_ledger()),
                          adherence=cells,
-                         theme=facts.get("theme_feed") or facts.get("theme_configured") or "",
+                         theme=theme,
                          signals={k: v[:200] for k, v in run_signals(facts).items()})
     atomic_write_text(FEED_FILE, build_feed(index))
 
