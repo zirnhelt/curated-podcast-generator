@@ -149,6 +149,25 @@ def load_podcast_config():
     with open(CONFIG_DIR / "podcast.json", 'r') as f:
         return json.load(f)
 
+def load_runtime() -> dict:
+    """Reliability knobs (`config/podcast.json` -> `runtime`): the evolution policy's
+    podcast-side envelope (evolution/tunables.yaml). Empty when the block is absent."""
+    try:
+        with open(CONFIG_DIR / "podcast.json", 'r') as f:
+            runtime = json.load(f).get("runtime")
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return runtime if isinstance(runtime, dict) else {}
+
+
+def runtime_int(key: str, env_var: str, default: int) -> int:
+    """Environment variable > `runtime` block > code default."""
+    if os.getenv(env_var):
+        return int(os.environ[env_var])
+    value = load_runtime().get(key)
+    return int(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else default
+
+
 @lru_cache(maxsize=1)
 def load_hosts_config():
     """Load host personalities and settings (cached)."""
