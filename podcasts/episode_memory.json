@@ -1,47 +1,4 @@
 {
-  "2026-10-30": {
-    "timestamp": 1793348183.461675,
-    "topics": [
-      "[My Cariboo Now] Temporary shutdown at Quesnel River Pulp wi",
-      "[100 Mile Free Press] Evening of Song to feature South Carib",
-      "[Quesnel Cariboo Observer] Quesnel Chamber announces Busines",
-      "[Vox] Wild animals can&#8217;t vote. Here&#8217;s where they",
-      "[Neuroscience News] Genetic Blueprint of Personality Reveale",
-      "[My Cariboo Now] Wildfire rehabilitation projects planned in",
-      "[100 Mile Free Press] Wildfire recovery supports still avail",
-      "AI"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-30",
-    "focus": "wildfire-resilience",
-    "focus_name": "Wildfire & Climate Resilience"
-  },
-  "2026-10-31": {
-    "timestamp": 1793434556.311726,
-    "topics": [
-      "[Williams Lake Tribune] Marg Bublitz can\u2019t sit on her hands,",
-      "[BC Wildfire Service] Wildfire risk reduction project planne",
-      "[Regional News Archives",
-      "[100 Mile Free Press] 2026 Coats For All looking for fresh d",
-      "[Quesnel Cariboo Observer] Doerkson set to become B.C. premi",
-      "[Williams Lake Tribune] Future Voters cast ballot in William",
-      "[Quesnel Cariboo Observer] West Fraser \u2013 Forest Operations M",
-      "[100 Mile Free Press] Interlakes community buys fire departm"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-10-31",
-    "focus": null,
-    "focus_name": null
-  },
   "2026-11-01": {
     "timestamp": 1793520966.296985,
     "topics": [
@@ -740,5 +697,26 @@
     "date": "2026-12-04",
     "focus": "wildfire-resilience",
     "focus_name": "Wildfire & Climate Resilience"
+  },
+  "2026-12-05": {
+    "timestamp": 1796458562.007672,
+    "topics": [
+      "[Williams Lake Tribune] B.C. Conservatives form government a",
+      "[Williams Lake Tribune] LETTER: How my heart grew two sizes ",
+      "[My Cariboo Now] Experts warn B.C. government\u2019s repeal of Cl",
+      "[Williams Lake Tribune] Williams Lake Swim Club begins harve",
+      "[Williams Lake Tribune] Operation Red Nose gave 47 rides and",
+      "[Williams Lake Tribune] Collaboration for action in poverty ",
+      "[My Cariboo Now] Williams Lake Council approves bid for airp",
+      "[Williams Lake Tribune] Williams Lake RCMP expanding use of "
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-05",
+    "focus": null,
+    "focus_name": null
   }
 }

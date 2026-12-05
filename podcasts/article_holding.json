@@ -1,129 +1,4 @@
 {
-  "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119": {
-    "article": {
-      "id": "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119",
-      "url": "https://news.mit.edu/2026/study-reveals-data-centers-long-distance-damage-air-quality-1119",
-      "title": "[MIT News] Study reveals data centers\u2019 long-distance damage to air quality",
-      "content_html": "<img src=\"https://news.mit.edu/sites/default/files/styles/news_article__cover_image__original/public/images/202611/MIT-Datacenter-Health-01-press.jpg?itok=GrhdbTzT\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnews.mit.edu%2F2026%2Fstudy-reveals-data-centers-long-distance-damage-air-quality-1119\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nResearchers find air pollution from data center electricity use can affect communities far from the facilities, with some of the highest impacts in the Midwest.",
-      "summary": "Researchers find air pollution from data center electricity use can affect communities far from the facilities, with some of the highest impacts in the Midwest.",
-      "_excerpt": "Researchers find air pollution from data center electricity use can affect communities far from the facilities, with some of the highest impacts in the Midwest.",
-      "date_published": "2026-11-19T14:00:00+00:00",
-      "authors": [
-        {
-          "name": "MIT News",
-          "url": ""
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 20,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://news.mit.edu/sites/default/files/styles/news_article__cover_image__original/public/images/202611/MIT-Datacenter-Health-01-press.jpg?itok=GrhdbTzT",
-      "_boosted_score": 60
-    },
-    "held_date": "2026-11-20",
-    "target_date": "2026-12-04",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "released",
-    "release_date": "2026-12-04"
-  },
-  "https://www.aljazeera.com/news/2026/11/9/smog-blankets-new-delhi-as-diwali-firecrackers-worsen-air-quality?traffic_source=rss": {
-    "article": {
-      "id": "https://www.aljazeera.com/news/2026/11/9/smog-blankets-new-delhi-as-diwali-firecrackers-worsen-air-quality?traffic_source=rss",
-      "url": "https://www.aljazeera.com/news/2026/11/9/smog-blankets-new-delhi-as-diwali-firecrackers-worsen-air-quality?traffic_source=rss",
-      "title": "[Al Jazeera English] Smog blankets New Delhi as Diwali firecrackers worsen air quality",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aljazeera.com%2Fnews%2F2026%2F11%2F9%2Fsmog-blankets-new-delhi-as-diwali-firecrackers-worsen-air-quality%3Ftraffic_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAir quality in Indian capital reaches severe levels, posing heightened health risks for more than 30 million residents.",
-      "summary": "Air quality in Indian capital reaches severe levels, posing heightened health risks for more than 30 million residents.",
-      "_excerpt": "Air quality in Indian capital reaches severe levels, posing heightened health risks for more than 30 million residents.",
-      "date_published": "2026-11-09T05:20:08+00:00",
-      "authors": [
-        {
-          "name": "Al Jazeera English",
-          "url": "https://www.aljazeera.com"
-        }
-      ],
-      "ai_score": 20,
-      "_quality": 50,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 58,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "_boosted_score": 20
-    },
-    "held_date": "2026-11-20",
-    "target_date": "2026-12-04",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "released",
-    "release_date": "2026-12-04"
-  },
-  "https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/": {
-    "article": {
-      "id": "https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/",
-      "url": "https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/",
-      "title": "[CleanTechnica] Overshoot Demands a New Era of Adaptation, Loss & Damage, and Climate Justice",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fcleantechnica.com%2F2026%2F11%2F03%2Fovershoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>As the world is on track to exceed 1.5 degrees Celsius of global warming, climate action must double down but also go beyond emissions cuts to prioritize adaptation, respond to loss and damage, and confront growing inequality. For decades, climate policy has been dominated by a central question: How do   ... [continued]</p>\n<p>The post <a href=\"https://cleantechnica.com/2026/11/03/overshoot-demands-a-new-era-of-adaptation-loss-damage-and-climate-justice/\">Overshoot Demands a New Era of Adaptation, Loss &amp; Damage, and Climate Justice</a> appeared first on <a href=\"https://cleantechnica.com\">CleanTechnica</a>.</p>",
-      "summary": "As the world is on track to exceed 1.5 degrees Celsius of global warming, climate action must double down but also go beyond emissions cuts to prioritize adaptation, respond to loss and damage, and confront growing inequality. For decades, climate policy has been dominated by a central question:",
-      "_excerpt": "As the world is on track to exceed 1.5 degrees Celsius of global warming, climate action must double down but also go beyond emissions cuts to prioritize adaptation, respond to loss and damage, and confront growing inequality. For decades, climate policy has been dominated by a central question: How do ... [continued] The post Overshoot Demands a New Era of Adaptation, Loss & Damage, and Climate Justice appeared first on CleanTechnica .",
-      "date_published": "2026-11-03T23:56:16+00:00",
-      "authors": [
-        {
-          "name": "CleanTechnica",
-          "url": "https://cleantechnica.com"
-        }
-      ],
-      "ai_score": 33,
-      "_quality": 60,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 69,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 57,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-11-17T06:09:40.585373+00:00"
-      },
-      "_boosted_score": 33
-    },
-    "held_date": "2026-11-21",
-    "target_date": "2026-12-04",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "released",
-    "release_date": "2026-12-04"
-  },
   "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362": {
     "article": {
       "id": "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362",
@@ -289,46 +164,6 @@
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   },
-  "https://www.castanet.net/news/Canada/638657/All-signs-show-Canada-can-t-meet-its-Paris-target-here-s-why-Ottawa-won-t-admit-it": {
-    "article": {
-      "id": "https://www.castanet.net/news/Canada/638657/All-signs-show-Canada-can-t-meet-its-Paris-target-here-s-why-Ottawa-won-t-admit-it",
-      "url": "https://www.castanet.net/news/Canada/638657/All-signs-show-Canada-can-t-meet-its-Paris-target-here-s-why-Ottawa-won-t-admit-it",
-      "title": "[Castanet.net - Canada] All signs show Canada can\u2019t meet its Paris target \u2014 here\u2019s why Ottawa won\u2019t admit it",
-      "content_html": "<img src=\"https://www.castanet.net/content/2026/11/large/ab57666a5f4236470ec6f6f5aef6494af0a14d855be1e40fbdf565065f5b10f9.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F638657%2FAll-signs-show-Canada-can-t-meet-its-Paris-target-here-s-why-Ottawa-won-t-admit-it\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIn June, Prime Minister Mark Carney told Canadians that the country's emissions would be higher \u201cin the next few years\u201d than previously projected. Those projections already said Canada would miss its 2030 emissions target under the Paris climate accord.\n\nThe government's own projection...",
-      "summary": "In June, Prime Minister Mark Carney told Canadians that the country's emissions would be higher \u201cin the next few years\u201d than previously projected. Those projections already said Canada would miss its 2030 emissions target under the Paris climate accord. The government's own projection...",
-      "_excerpt": "In June, Prime Minister Mark Carney told Canadians that the country's emissions would be higher \u201cin the next few years\u201d than previously projected. Those projections already said Canada would miss its 2030 emissions target under the Paris climate accord. The government's own projection...",
-      "date_published": "2026-11-22T14:25:00+00:00",
-      "authors": [
-        {
-          "name": "Castanet.net - Canada",
-          "url": "https://castanet.net"
-        }
-      ],
-      "ai_score": 67,
-      "_quality": 75,
-      "_relevance": 80,
-      "_local": 20,
-      "_theme_score": 72,
-      "_theme_score_raw": 20,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 72,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.castanet.net/content/2026/11/large/ab57666a5f4236470ec6f6f5aef6494af0a14d855be1e40fbdf565065f5b10f9.jpg",
-      "_boosted_score": 67,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-11-24",
-    "target_date": "2026-12-04",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "aired_early"
-  },
   "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/": {
     "article": {
       "id": "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/",
@@ -371,47 +206,6 @@
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
-  },
-  "https://quesnelobserver.com/2026/11/24/air-quality-warning-issued-for-quesnel-due-to-coarse-particulate-matter/": {
-    "article": {
-      "id": "https://quesnelobserver.com/2026/11/24/air-quality-warning-issued-for-quesnel-due-to-coarse-particulate-matter/",
-      "url": "https://quesnelobserver.com/2026/11/24/air-quality-warning-issued-for-quesnel-due-to-coarse-particulate-matter/",
-      "title": "[Quesnel Cariboo Observer] Air quality warning issued for Quesnel due to coarse particulate matter",
-      "content_html": "<img src=\"https://quesnelobserver.com/wp-content/uploads/sites/18/2026/11/Screen20Shot202026-11-2420at204.02.3520PM.jpg?w=406\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fquesnelobserver.com%2F2026%2F11%2F24%2Fair-quality-warning-issued-for-quesnel-due-to-coarse-particulate-matter%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAn air quality warning has been issued for Quesnel due to elevated levels of coarse particulate matter. According to Environment Canada\u2019s website, the Ministry of\u2026",
-      "summary": "An air quality warning has been issued for Quesnel due to elevated levels of coarse particulate matter. According to Environment Canada\u2019s website, the Ministry of\u2026",
-      "_excerpt": "An air quality warning has been issued for Quesnel due to elevated levels of coarse particulate matter. According to Environment Canada\u2019s website, the Ministry of\u2026",
-      "date_published": "2026-11-25T06:03:56.730480+00:00",
-      "authors": [
-        {
-          "name": "Quesnel Cariboo Observer",
-          "url": "https://quesnelobserver.com"
-        }
-      ],
-      "ai_score": 73,
-      "_quality": 40,
-      "_relevance": 75,
-      "_local": 100,
-      "_theme_score": 0,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 20,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://quesnelobserver.com/wp-content/uploads/sites/18/2026/11/Screen20Shot202026-11-2420at204.02.3520PM.jpg?w=406",
-      "_boosted_score": 73,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-11-25",
-    "target_date": "2026-12-04",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "aired_early"
   },
   "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/": {
     "article": {
@@ -803,7 +597,7 @@
       "id": "https://naslovi.net/2026-11-27/moravainfo/rokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom/42661242",
       "url": "https://naslovi.net/2026-11-27/moravainfo/rokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom/42661242",
       "title": "[naslovi.net] EU farmers protest proposed 20% cut to agriculture budget",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnaslovi.net%2F2026-11-27%2Fmoravainfo%2Frokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom%2F42661242\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nFarmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels. EU leaders ended a budget summit without agreement on the 2028-2034 spending plan.\n\nFarmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income. Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing. Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs. European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnaslovi.net%2F2026-11-27%2Fmoravainfo%2Frokove-za-isplatu-subvencija-poljoprivrednicima-treba-utvrditi-zakonom-a-ne-menjati-sa-svakom-vladom%2F42661242\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nFarmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels. EU leaders ended a budget summit without agreement on the 2028-2034 spending plan.\n\nFarmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income. Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing. Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs. European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17.",
       "summary": "Farmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels. EU leaders ended a budget summit without agreement on the 2028-2034 spending",
       "_excerpt": "Farmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels (sme.sk). EU leaders ended a budget summit without agreement on the 2028-2034 spending plan (sme.sk). Farmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income (sme.sk). Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing (agroinfo.ro). Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs (dagenslantbruk.se). European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17 (sme.sk). Environmental safeguards: The Food Policy Coalition and environmental groups want governments to direct some funds freed by capping payments to large farms toward sustainable practices. They also object to national co-financing requirements for green aid, which they say could steer governments toward conventional support schemes (sme.sk). Farm credit: Romanian agribusiness entrepreneur C\u0103t\u0103lin Grigoriu says nine out of 10 farmers he works with report that banks have reduced or cut their credit limits, while credit insurance covers only about 18-20% of sales to farmers (agrointel.ro). Input use: Grigoriu estimates Romanian fertilizer use has fallen 40-45% from last year as farmers reduce spending. He warns that lower application could affect the coming harvest (agrointel.ro). Trade concerns: Farmers at Poland\u2019s XI Forum of Farmers and Agribusiness said a proposed EU-Mercosur trade agreement could intensify competition for European beef and poultry producers. They also cited",
       "date_published": "2026-11-27T07:16:00+00:00",
@@ -815,22 +609,27 @@
       ],
       "ai_score": 47,
       "_quality": 55,
-      "_relevance": 60,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 65,
+      "_theme_score": 68,
       "_theme_score_raw": 8,
       "_kite_sources": 7,
       "_kite_context": "Where: Brussels, Belgium\nPerspective: Copa and Cogeca, EU farm organizations: Their \u201cCAP Grows Our Defence\u201d campaign describes agriculture as a historic pillar of Europe\u2019s common defense. Separately, SPPK chair Jozef \u0160umichrast argued that Europe cannot speak of security, strategic independence (SME)\nPerspective: Food Policy Coalition and environmental groups: The coalition says governments should direct some funds freed by limits on payments to large farms toward sustainable practices, and argues that requiring national co-financing for green aid could favor (SME)\nPerspective: Forum of Professional Farmers and Processors of Romania: The group wants investment in irrigation, water storage and efficient water management recognized as critical resilience infrastructure (agroinfo.ro). (Agroinfo)\nTimeline: 10 October 2026: EU Council ministers\u2019 negotiating position omitted a fixed green-spending share (sme.sk)\nTimeline: 26 November 2026: Farmers marched in Brussels as EU budget talks ended without agreement (sme.sk)\nTimeline: 17 December 2026: EU leaders are scheduled to resume negotiations on the 2028-2034 budget (sme.sk)\nBackground: Under the current EU farm policy, each member state must allocate at least 35% of its agricultural subsidy package to green measures. The European Commission\u2019s proposed successor policy removes that requirement, while the European Parliament\u2019s position would",
-      "_composite_podcast": 54,
+      "_composite_podcast": 61,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
       "_is_bonus": true,
       "_niche": false,
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-11-29T06:08:06.791603+00:00"
+      },
       "_boosted_score": 47,
       "_body": "Farmers from across the European Union protested in Brussels on Nov. 26 against a European Commission proposal to cut the next Common Agricultural Policy budget by 20%, demanding that farm support remain at current levels (sme.sk). EU leaders ended a budget summit without agreement on the 2028-2034 spending plan (sme.sk). Farmers report rising costs for fertilizer, fuel and other inputs, as well as pressure on farm income (sme.sk). Romania\u2019s Forum of Professional Farmers and Processors says the proposed EU crisis fund of \u20ac900 million a year has disappeared from the Irish presidency\u2019s revised budget approach. The group wants a protected fund and support that does not require national co-financing (agroinfo.ro). Swedish farmers\u2019 federation LRF also criticized the government\u2019s spring budget for failing to address high fertilizer and diesel costs (dagenslantbruk.se). European Council President Ant\u00f3nio Costa is due to present a revised compromise before a summit scheduled for Dec. 17 (sme.sk). Environmental safeguards: The Food Policy Coalition and environmental groups want governments to direct some funds freed by capping payments to large farms toward sustainable practices. They also object to national co-financing requirements for green aid, which they say could steer governments toward conventional support schemes (sme.sk). Farm credit: Romanian agribusiness entrepreneur C\u0103t\u0103lin Grigoriu says nine out of 10 farmers he works with report that banks have reduced or cut their credit limits, while credit insurance covers only about 18-20% of sales to farmers (agrointel.ro). Input use: Grigoriu estimates Romanian fertilizer use has fallen 40-45% from last year as farmers reduce spending. He warns that lower application could affect the coming harvest (agrointel.ro). Trade concerns: Farmers at Poland\u2019s XI Forum of Farmers and Agribusiness said a proposed EU-Mercosur trade agreement could intensify competition for European beef and poultry producers. They also cited"
     },
-    "held_date": "2026-11-29",
+    "held_date": "2026-12-05",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
@@ -1296,50 +1095,12 @@
     "target_focus_name": "Agriculture & Ranching",
     "status": "held"
   },
-  "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/": {
-    "article": {
-      "id": "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/",
-      "url": "https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/",
-      "title": "[My East Kootenay Now] Coal mining in Elk Valley identified as major source of downstream pollution",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.myeastkootenaynow.com%2F59993%2Fnews%2Fenvironment%2Ffish-wildlife%2Fcoal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.myeastkootenaynow.com/wp-content/uploads/2026/11/Elk-River-Fernie-scaled-e1795631883243.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>Coal mining in the Elk Valley has been identified as the largest source of water pollution across the Elk-Kootenay watershed, according to the findings of a study more than two years in the making.</p>\n<p>The post <a href=\"https://www.myeastkootenaynow.com/59993/news/environment/fish-wildlife/coal-mining-in-elk-valley-identified-as-major-source-of-downstream-pollution/\">Coal mining in Elk Valley identified as major source of downstream pollution</a> appeared first on <a href=\"https://www.myeastkootenaynow.com\">My East Kootenay Now</a>.</p>",
-      "summary": "Coal mining in the Elk Valley has been identified as the largest source of water pollution across the Elk-Kootenay watershed, according to the findings of a study more than two years in the making. The post Coal mining in Elk Valley identified as major source of downstream pollution appeared first",
-      "_excerpt": "Coal mining in the Elk Valley has been identified as the largest source of water pollution across the Elk-Kootenay watershed, according to the findings of a study more than two years in the making. The post Coal mining in Elk Valley identified as major source of downstream pollution appeared first on My East Kootenay Now .",
-      "date_published": "2026-12-02T20:54:07+00:00",
-      "authors": [
-        {
-          "name": "My East Kootenay Now",
-          "url": "https://www.myeastkootenaynow.com"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 73,
-      "_relevance": 62,
-      "_local": 55,
-      "_theme_score": 86,
-      "_theme_score_raw": 14,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 82,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 62
-    },
-    "held_date": "2026-12-03",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
   "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill": {
     "article": {
       "id": "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill",
       "url": "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill",
       "title": "[feedstuffs.com] Congressional leaders race to complete five-year farm bill",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.feedstuffs.com%2Fpolicy%2Fboozman-rallies-congress-to-finish-farm-bill\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSenate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension. The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs.\n\nThe bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then. The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.feedstuffs.com%2Fpolicy%2Fboozman-rallies-congress-to-finish-farm-bill\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSenate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension. The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs.\n\nThe bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then. The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline.",
       "summary": "Senate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension. The four committee leaders were",
       "_excerpt": "Senate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension (feedstuffs.com, agdaily.com, thefencepost.com). The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs (thefencepost.com). The bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then (agdaily.com, thefencepost.com). The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline (thepoultrysite.com). Nutrition costs: The One Big Beautiful Bill Act would require states to cover part of Supplemental Nutrition Assistance Program (SNAP) costs starting Oct. 1, 2027. Committee leaders are discussing a two-year delay, while Senate Democrats seek a delay of at least two years (thefencepost.com). Fuel provisions: Boozman and House Agriculture Chairman Glenn \u201cGT\u201d Thompson said they expect the bill to allow year-round nationwide sales of E15 fuel (thefencepost.com). Pork rules: Thompson wants the bill to override California\u2019s Proposition 12 and a similar Massachusetts law (thefencepost.com).",
       "date_published": "2026-12-01T17:37:18+00:00",
@@ -1353,11 +1114,11 @@
       "_quality": 65,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 64,
+      "_theme_score": 68,
       "_theme_score_raw": 8,
       "_kite_sources": 4,
       "_kite_context": "Perspective: National Chicken Council: The poultry trade group says the House and Senate committee bills would benefit chicken producers through provisions on hot rotisserie chicken in SNAP, poultry disease monitoring, broiler export support and disaster assistance. (The Poultry Site)\nPerspective: Sen. Amy Klobuchar, Senate Agriculture Committee ranking member: Klobuchar says voters are concerned about grocery costs, including the effects of SNAP cuts. (The Fence Post)\nPerspective: American Meat Producers Association: The association represents pork producers complying with Proposition 12 and backed a letter from 500 farmers urging Congress not to include the Save Our Bacon Act in the farm bill or similar legislation. (The Fence Post)\nTimeline: 2018: The current farm bill was signed into law (agdaily.com, thefencepost.com)\nTimeline: 2023: The farm bill expired; Congress continued programs through annual extensions (agdaily.com, thefencepost.com)\nTimeline: April 2026: The House passed the Farm, Food, and National Security Act (thepoultrysite.com)\nTimeline: September 2026: The Senate Agriculture Committee advanced its farm bill version (thepoultrysite.com)\nBackground: Disputes over SNAP and mandatory country-of-origin labeling had stalled Senate negotiations (agdaily.com). More than 400 agriculture, food and rural groups said prospects for bipartisan passage were better than at any other point in recent negotiations.",
-      "_composite_podcast": 58,
+      "_composite_podcast": 60,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1369,14 +1130,14 @@
         "us-policy"
       ],
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-03T06:15:00.751369+00:00"
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-04T06:13:10.397312+00:00"
       },
       "_boosted_score": 62,
       "_body": "Senate and House agriculture committee leaders are trying to reach agreement on a five-year farm bill before Congress adjourns this month. Senate Agriculture Committee Chairman John Boozman urged lawmakers to finish the measure rather than adopt another extension (feedstuffs.com, agdaily.com, thefencepost.com). The four committee leaders were scheduled to meet Dec. 1, with the White House involved in talks over nutrition-program costs (thefencepost.com). The bill would replace the law signed in 2018, which expired in 2023; Congress has relied on annual extensions since then (agdaily.com, thefencepost.com). The House passed its version in April, and the Senate Agriculture Committee advanced its version in September, but the chambers must reconcile differences before the year-end deadline (thepoultrysite.com). Nutrition costs: The One Big Beautiful Bill Act would require states to cover part of Supplemental Nutrition Assistance Program (SNAP) costs starting Oct. 1, 2027. Committee leaders are discussing a two-year delay, while Senate Democrats seek a delay of at least two years (thefencepost.com). Fuel provisions: Boozman and House Agriculture Chairman Glenn \u201cGT\u201d Thompson said they expect the bill to allow year-round nationwide sales of E15 fuel (thefencepost.com). Pork rules: Thompson wants the bill to override California\u2019s Proposition 12 and a similar Massachusetts law (thefencepost.com)."
     },
-    "held_date": "2026-12-04",
+    "held_date": "2026-12-05",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
@@ -1388,7 +1149,7 @@
       "id": "https://www.hobbyfarms.com/wind-chill-livestock/",
       "url": "https://www.hobbyfarms.com/wind-chill-livestock/",
       "title": "[Hobby Farms] Wind Chill: How Winter Wind Affects Livestock",
-      "content_html": "<img src=\"https://img.hobbyfarms.com/wind-chill-scaled.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hobbyfarms.com%2Fwind-chill-livestock%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026]</p>\n<p>The post <a href=\"https://www.hobbyfarms.com/wind-chill-livestock/\">Wind Chill: How Winter Wind Affects Livestock</a> appeared first on <a href=\"https://www.hobbyfarms.com\">Hobby Farms</a>.</p>",
+      "content_html": "<img src=\"https://img.hobbyfarms.com/wind-chill-scaled.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hobbyfarms.com%2Fwind-chill-livestock%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026]</p>\n<p>The post <a href=\"https://www.hobbyfarms.com/wind-chill-livestock/\">Wind Chill: How Winter Wind Affects Livestock</a> appeared first on <a href=\"https://www.hobbyfarms.com\">Hobby Farms</a>.</p>",
       "summary": "Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help",
       "_excerpt": "Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026] The post Wind Chill: How Winter Wind Affects Livestock appeared first on Hobby Farms .",
       "date_published": "2026-12-02T19:19:16+00:00",
@@ -1402,11 +1163,11 @@
       "_quality": 50,
       "_relevance": 75,
       "_local": 30,
-      "_theme_score": 81,
+      "_theme_score": 77,
       "_theme_score_raw": 18,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 69,
+      "_composite_podcast": 67,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -1414,59 +1175,18 @@
       "_niche": false,
       "image": "https://img.hobbyfarms.com/wind-chill-scaled.jpeg",
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-03T06:15:00.751369+00:00"
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-04T06:13:10.397312+00:00"
       },
       "_boosted_score": 61
     },
-    "held_date": "2026-12-04",
+    "held_date": "2026-12-05",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
     "status": "held"
-  },
-  "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/": {
-    "article": {
-      "id": "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/",
-      "url": "https://www.resilience.org/stories/2026-11-27/beyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation/",
-      "title": "[Resilience.org] Beyond \u2018saving the planet\u2019: Could a culture of care for nature transform conservation?",
-      "content_html": "<img src=\"https://www.resilience.org/wp-content/uploads/2026/11/Whanganui_River.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.resilience.org%2Fstories%2F2026-11-27%2Fbeyond-saving-the-planet-could-a-culture-of-care-for-nature-transform-conservation%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe idea of caring for nature as we would for kin or neighbours is gaining traction globally. Yet it remains radical in a world that mostly treats nature as a resource or a problem to be managed.",
-      "summary": "The idea of caring for nature as we would for kin or neighbours is gaining traction globally. Yet it remains radical in a world that mostly treats nature as a resource or a problem to be managed.",
-      "_excerpt": "The idea of caring for nature as we would for kin or neighbours is gaining traction globally. Yet it remains radical in a world that mostly treats nature as a resource or a problem to be managed.",
-      "date_published": "2026-11-27T08:00:11+00:00",
-      "authors": [
-        {
-          "name": "Resilience.org",
-          "url": "https://www.resilience.org"
-        }
-      ],
-      "ai_score": 48,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://www.resilience.org/wp-content/uploads/2026/11/Whanganui_River.jpg",
-      "_boosted_score": 48
-    },
-    "held_date": "2026-12-03",
-    "target_date": "2026-12-04",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "released",
-    "release_date": "2026-12-04"
   },
   "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/": {
     "article": {
@@ -1675,7 +1395,7 @@
       "id": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm",
       "url": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm",
       "title": "[ScienceDaily] Ice at Mars\u2019 north pole is far cleaner than scientists thought",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261127203631.htm\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe ice at Mars\u2019 north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet\u2019s ancient climate. Researchers discovered layers of relatively clean ice separated by dustier layers, with dust concentrations closer to 3% rather than 25% in exposed older ice. These frozen deposits could hold valuable records of dramatic Martian ice ages.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F11%2F261127203631.htm\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe ice at Mars\u2019 north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet\u2019s ancient climate. Researchers discovered layers of relatively clean ice separated by dustier layers, with dust concentrations closer to 3% rather than 25% in exposed older ice. These frozen deposits could hold valuable records of dramatic Martian ice ages.",
       "summary": "The ice at Mars\u2019 north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet\u2019s ancient climate. Researchers discovered layers of relatively clean ice separated by dustier layers, with dust concentrations closer to 3% rather than 25% in",
       "_excerpt": "The ice at Mars\u2019 north pole contains far less dust than scientists previously believed, potentially revealing new clues about the planet\u2019s ancient climate. Researchers discovered layers of relatively clean ice separated by dustier layers, with dust concentrations closer to 3% rather than 25% in exposed older ice. These frozen deposits could hold valuable records of dramatic Martian ice ages.",
       "date_published": "2026-11-29T12:55:28+00:00",
@@ -1689,19 +1409,24 @@
       "_quality": 75,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 64,
-      "_theme_score_raw": 8,
+      "_theme_score": 23,
+      "_theme_score_raw": 3,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 62,
+      "_composite_podcast": 30,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
       "_is_bonus": true,
       "_niche": false,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-04T06:13:10.397312+00:00"
+      },
       "_boosted_score": 63
     },
-    "held_date": "2026-12-04",
+    "held_date": "2026-12-05",
     "target_date": "2026-12-11",
     "target_weekday": 4,
     "target_focus_slug": "wildfire-resilience",
@@ -1749,6 +1474,46 @@
     "target_weekday": 4,
     "target_focus_slug": "wildfire-resilience",
     "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html": {
+    "article": {
+      "id": "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html",
+      "url": "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html",
+      "title": "[lemonde.fr] 2026 heat, drought and floods cut EU output by \u20ac112 billion",
+      "content_html": "<img src=\"https://kagiproxy.com/img/8RLcGbOvNqVyllTfTDbiRsOAZhmWozM7RNugz6vvCnVwuT2bRerjKmbv4ouamVoQxavljWTmFdA8qQ6GSVA4m_mhA06gNs-YP3GPqpa3kiG5yXQK_KGZVrrMGVxX9bpv7CmPpH4JoaxAMjxvF-5YMF-A5SKtfyH6IASXlBIuTJmq_suthHvtYIbsUSpkK7U7M6pis2seFfW-Je2wVz2TvjaDk4Fco-0nNBGFS7wzoFmNDLoNPhBFRRtE77qt9H0JfcRQXDQVHcp1cVA\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.lemonde.fr%2Fen%2Fenvironment%2Farticle%2F2026%2F12%2F04%2Feurope-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nHeatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025. Researchers project that the effects of this summer\u2019s weather will persist, with annual output losses reaching \u20ac304 billion by 2030.\n\nExtreme weather affected 718 of the EU\u2019s 1,104 regions, about two-thirds, compared with one-quarter in 2025. Heatwaves reached 630 regions, up from 96. The researchers attribute this year\u2019s losses to heat (\u20ac58 billion), drought (\u20ac50 billion) and flooding (\u20ac4 billion). They say lost productivity, reduced investment and disruptions to economic activity can persist beyond the immediate physical damage.\n\nThe study combined summer weather data with historical relationships between weather and regional economic output to estimate losses against a hypothetical scenario with normal weather. Its authors said the estimates are likely conservative because they exclude wildfires and the combined effects of simultaneous heat and drought. The research appeared in Nature\u2019s journal Communications Earth &amp; Environment.",
+      "summary": "Heatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025.",
+      "_excerpt": "Heatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025. Researchers project that the effects of this summer\u2019s weather will persist, with annual output losses reaching \u20ac304 billion by 2030 (theguardian.com, lemonde.fr, insiderpaper.com). Extreme weather affected 718 of the EU\u2019s 1,104 regions, about two-thirds, compared with one-quarter in 2025. Heatwaves reached 630 regions, up from 96. The researchers attribute this year\u2019s losses to heat (\u20ac58 billion), drought (\u20ac50 billion) and flooding (\u20ac4 billion). They say lost productivity, reduced investment and disruptions to economic activity can persist beyond the immediate physical damage (insiderpaper.com, thejournal.ie, greencentralbanking.com). The study combined summer weather data with historical relationships between weather and regional economic output to estimate losses against a hypothetical scenario with normal weather. Its authors said the estimates are likely conservative because they exclude wildfires and the combined effects of simultaneous heat and drought. The research appeared in Nature\u2019s journal Communications Earth & Environment (theguardian.com, faz.net). National losses: France had the largest estimated 2026 loss at \u20ac29 billion, followed by Germany at \u20ac24 billion, Italy at \u20ac23 billion and Spain at \u20ac16 billion (insiderpaper.com, libertatea.ro). Regional exposure: By 2030, output in the hardest-hit southern and southeastern European economies could be 4% to 6% below a scenario without extreme weather; estimates for specific areas exceed 8% (theguardian.com, ertnews.gr). Food prices: Researchers estimate summer heat could add 0.3 to 0.8 percentage points to euro-area food inflation over the following year, with fresh-food inflation as much as 1.6 points higher in France, Italy",
+      "date_published": "2026-12-04T04:16:19+00:00",
+      "authors": [
+        {
+          "name": "lemonde.fr",
+          "url": "https://www.lemonde.fr"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 79,
+      "_theme_score_raw": 22,
+      "_kite_sources": 21,
+      "_kite_context": "Perspective: Felix Pretis, University of Oxford climate econometrist: Pretis, who was not involved in the study, said early estimates of heat\u2019s contribution to food prices could feed directly into inflation forecasts and help direct aid to the hardest-hit regions (The Guardian)\nPerspective: Manuel Linsenmeier, Goethe University Frankfurt environmental economist: Linsenmeier described the method as a useful tool for quasi-real-time analysis, while cautioning that existing studies may miss costs because some impact mechanisms remain poorly (Frankfurter Allgemeine Zeitung)\nPerspective: Maximilian Auffhammer, University of California, Berkeley agricultural and resource economist: Auffhammer said the estimates should indicate possible magnitudes and regional differences rather than be treated as precise forecasts for individual economic (Frankfurter Allgemeine Zeitung)\nQuote: \"Extreme heat in the summer is a climate story, it\u2019s a health story, of course, but it\u2019s also a cost-of-living story.\" (Friderike Kuik, lead economist at the European Central Bank, Insider Paper)\nTimeline: 2025: Researchers estimated \u20ac43 billion in EU output losses from summer weather (theguardian.com, insiderpaper.com)\nTimeline: June 2026: The study\u2019s assessment period began for summer weather and economic impacts (lemonde.fr)\nTimeline: 3 December 2026: The study appeared in Communications Earth & Environment (theguardian.com, greencentralbanking.com)",
+      "_composite_podcast": 71,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/8RLcGbOvNqVyllTfTDbiRsOAZhmWozM7RNugz6vvCnVwuT2bRerjKmbv4ouamVoQxavljWTmFdA8qQ6GSVA4m_mhA06gNs-YP3GPqpa3kiG5yXQK_KGZVrrMGVxX9bpv7CmPpH4JoaxAMjxvF-5YMF-A5SKtfyH6IASXlBIuTJmq_suthHvtYIbsUSpkK7U7M6pis2seFfW-Je2wVz2TvjaDk4Fco-0nNBGFS7wzoFmNDLoNPhBFRRtE77qt9H0JfcRQXDQVHcp1cVA",
+      "_boosted_score": 60,
+      "_body": "Heatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025. Researchers project that the effects of this summer\u2019s weather will persist, with annual output losses reaching \u20ac304 billion by 2030 (theguardian.com, lemonde.fr, insiderpaper.com). Extreme weather affected 718 of the EU\u2019s 1,104 regions, about two-thirds, compared with one-quarter in 2025. Heatwaves reached 630 regions, up from 96. The researchers attribute this year\u2019s losses to heat (\u20ac58 billion), drought (\u20ac50 billion) and flooding (\u20ac4 billion). They say lost productivity, reduced investment and disruptions to economic activity can persist beyond the immediate physical damage (insiderpaper.com, thejournal.ie, greencentralbanking.com). The study combined summer weather data with historical relationships between weather and regional economic output to estimate losses against a hypothetical scenario with normal weather. Its authors said the estimates are likely conservative because they exclude wildfires and the combined effects of simultaneous heat and drought. The research appeared in Nature\u2019s journal Communications Earth & Environment (theguardian.com, faz.net). National losses: France had the largest estimated 2026 loss at \u20ac29 billion, followed by Germany at \u20ac24 billion, Italy at \u20ac23 billion and Spain at \u20ac16 billion (insiderpaper.com, libertatea.ro). Regional exposure: By 2030, output in the hardest-hit southern and southeastern European economies could be 4% to 6% below a scenario without extreme weather; estimates for specific areas exceed 8% (theguardian.com, ertnews.gr). Food prices: Researchers estimate summer heat could add 0.3 to 0.8 percentage points to euro-area food inflation over the following year, with fresh-food inflation as much as 1.6 points higher in France, Italy"
+    },
+    "held_date": "2026-12-05",
+    "target_date": "2026-12-06",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   }
 }
