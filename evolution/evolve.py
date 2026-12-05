@@ -997,7 +997,8 @@ def check_revert_cmd(root: Path, change_id: str, base: str) -> int:
     return 0 if res.ok else 1
 
 
-def summary_cmd(root: Path, days: int, today: date | None = None) -> int:
+def summary_text(root: Path, days: int, today: date | None = None) -> str:
+    """The weekly ledger summary as plain text (the Sunday episode review appends it)."""
     today = today or _today()
     floor = (today - timedelta(days=days)).isoformat()
     own = _read_own_ledger(root)
@@ -1035,7 +1036,11 @@ def summary_cmd(root: Path, days: int, today: date | None = None) -> int:
     lines += ["## Spend",
               f"- trailing 30d, both repos: ${spend:.2f} vs target ${SPEND_TARGET_USD:.0f} "
               f"and cap ${SPEND_CAP_USD:.0f}"]
-    print("\n".join(lines))
+    return "\n".join(lines)
+
+
+def summary_cmd(root: Path, days: int, today: date | None = None) -> int:
+    print(summary_text(root, days, today))
     return 0
 
 

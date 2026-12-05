@@ -164,6 +164,17 @@ The full rule, and the story behind it, is in the rule file and decision record 
 - Never `git fetch --depth` over the full checkout (editorial-voice).
 - Listener mail (`podcasts/email_queue.json`) and the reader's ratings live in the private `zirnhelt/curator-data` repo (`CURATOR_DATA_TOKEN`); never commit or deploy them here (editorial-voice).
 
+## Evolution policy — rules in `.claude/rules/evolution.md`, story in [evolution.md](docs/decisions/evolution.md)
+
+Only `.github/workflows/evolve.yml` merges `auto-tune` PRs, and only changes `evolve.py check` passes. Anything not in `evolution/tunables.yaml` is out of bounds. One live auto-tune across this repo and `super-rss-feed`. Hard stops (always a proposal, never auto-merged):
+1. TRACE enforcement and attribution rules.
+2. The show's mission, Casey and Riley's personas and voices, and any prompt text that shapes tone or editorial judgment.
+3. New dependencies, new paid APIs, or projected spend above $35/month.
+4. Secrets, workflow permissions, and the evolution machinery itself, including tunables.yaml bounds.
+5. Anything that disables a check or loosens a guardrail.
+
+Sessions never edit `evolution/`, `tunables.yaml` bounds or anchors, or `evolve.yml` unless the producer asks in that session. `EVOLUTION_MODE` (unset = `shadow`) is set only by the producer. Design: [spec](docs/superpowers/specs/2026-12-04-evolution-policy-design.md).
+
 ## API Cost Discipline
 
 Treat API budget as a first-class constraint on every change.
@@ -196,6 +207,7 @@ Treat API budget as a first-class constraint on every change.
 | `api-cost.md` | `podcast_generator.py`, `episode_review.py`, `review_scripts.py`, `standing_notes.py`, `config_loader.py`, workflows | [operations.md](docs/decisions/operations.md) |
 | `configuration.md` | `config/`, `config_loader.py`, `podcasts/` | — |
 | `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `generate_bespoke.py`, `seed.py`, `psa_selector.py` | — |
+| `evolution.md` | `evolution/`, `config/podcast.json`, `evolve.yml` | [evolution.md](docs/decisions/evolution.md) |
 
 Also: [MANIFESTO.md](docs/MANIFESTO.md) (the editor's values for both curators) and
 [2026-02-16-multi-feed-model.md](docs/decisions/2026-02-16-multi-feed-model.md) (the move to seven themed upstream feeds).

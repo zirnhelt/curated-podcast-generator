@@ -1751,8 +1751,11 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
                  history: list[dict] | None = None,
                  ledger: dict | None = None,
                  fidelity: dict | None = None,
-                 adherence: dict[str, str] | None = None) -> tuple[str, str, str]:
+                 adherence: dict[str, str] | None = None,
+                 evolution: str = "") -> tuple[str, str, str]:
     """Return (title, content_html, page_html).
+
+    `evolution` is the Sunday evolution-ledger summary (`evolution_summary`), or "".
 
     content_html goes into the RSS feed, which super-rss-feed reads as text, so
     it carries the verdict, the actions, the prose and the storyboard-fidelity
@@ -1786,7 +1789,8 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     tables = "\n\n".join(t for t in [render_run_table(runs), render_numbers_table(facts)] if t)
 
     content = "\n\n".join(p for p in [lede, banner, actions, detail,
-                                      render_fidelity(fidelity, full=False), tables] if p)
+                                      render_fidelity(fidelity, full=False), tables,
+                                      evolution] if p)
     page_body = "\n\n".join(p for p in [
         lede, banner, render_kpis(facts, runs), render_cycle(rows, week_anchor(date, facts)),
         render_adherence_heatmap(history or [], adherence or {}, date, theme),
@@ -1796,10 +1800,28 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
         render_plan(load_storyboard(date), facts),
         render_fidelity(fidelity),
         render_research(load_research(date)),
+        evolution,
         f"<details><summary>Raw numbers</summary>\n{tables}\n</details>" if tables else ""] if p)
     page = PAGE.format(title=escape(title), published=_human_date(date),
                        site=SITE_URL, content=page_body)
     return title, content, page
+
+
+def evolution_summary(date: str) -> str:
+    """Sundays only: the evolution ledger's 7-day summary, so it rides episode-reviews.xml.
+
+    `date` is the review's Pacific date. Any failure is logged and returns "": the
+    summary must never cost the night's review.
+    """
+    if datetime.strptime(date, "%Y-%m-%d").weekday() != 6:
+        return ""
+    try:
+        from evolution import evolve  # lazy: weekday reviews never load the machinery
+        text = evolve.summary_text(evolve.ROOT, 7)
+    except Exception as exc:  # noqa: BLE001 — never break the review
+        print(f"  ⚠️  Evolution summary skipped ({exc})")
+        return ""
+    return f"<h2>Evolution summary</h2>\n<pre>{escape(text)}</pre>"
 
 
 def review_summary(date: str, runs: list[dict], facts: dict[str, Any],
@@ -2678,7 +2700,8 @@ def main() -> int:
     cells = adherence_cells(facts, fidelity)
     title, content, page = build_review(date, runs, facts, narrative,
                                         history=load_index(), ledger=load_ledger(),
-                                        fidelity=fidelity, adherence=cells)
+                                        fidelity=fidelity, adherence=cells,
+                                        evolution=evolution_summary(date))
 
     REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
     page_path = REVIEWS_DIR / f"episode-review-{date}.html"

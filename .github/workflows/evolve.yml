@@ -1,0 +1,216 @@
+name: Evolve
+
+# The evolution policy's one writer: proposes one auto-tune a week, evaluates the live
+# change nightly, and reverts it when it hurts. Design: docs/superpowers/specs/
+# 2026-12-04-evolution-policy-design.md; reasons: docs/decisions/evolution.md.
+#
+# EVOLUTION_MODE (repository variable, set only by the producer): anything but exactly
+# `live` is shadow. Shadow writes the ledger and tests the branch locally, and never
+# pushes a branch, opens a PR or merges. Every step that does is gated on MODE == 'live'
+# (tests/test_evolve_workflow.py enforces it).
+
+on:
+  schedule:
+    - cron: '0 15 * * 2'    # propose: Tuesday 15:00 UTC (the feed proposes Saturdays)
+    - cron: '40 13 * * *'   # evaluate: daily, after the 11:05 UTC backstop's review
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'Which job to run'
+        required: true
+        default: evaluate
+        type: choice
+        options: [propose, evaluate]
+
+# One writer for evolution/ledger.jsonl, and a manual run queues behind a scheduled one.
+concurrency:
+  group: evolve
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  propose:
+    if: github.event.schedule == '0 15 * * 2' || inputs.command == 'propose'
+    runs-on: ubuntu-latest
+    env:
+      MODE: ${{ vars.EVOLUTION_MODE == 'live' && 'live' || 'shadow' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # check and check-revert diff against origin/main and the recorded commit.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements-lock.txt
+
+      # An open auto-tune PR in either repo holds the lock. A failed count fails closed.
+      - name: Count open auto-tune PRs
+        id: prs
+        run: |
+          n=$(gh api -X GET search/issues \
+                -f q='is:pr is:open label:auto-tune repo:zirnhelt/curated-podcast-generator repo:zirnhelt/super-rss-feed' \
+                --jq .total_count) || n=1
+          case "$n" in ''|*[!0-9]*) n=1 ;; esac
+          echo "open=$n" >> "$GITHUB_OUTPUT"
+          echo "Open auto-tune PRs across both repos: $n"
+
+      # propose refuses a dirty tree; nothing before it may write a tracked file.
+      - name: Guard clean tree
+        run: git diff --quiet HEAD || { echo "::error::tracked files modified before propose"; exit 1; }
+
+      # A non-zero exit can leave the checkout on the auto-tune branch: the job stops
+      # here and commits nothing.
+      - name: Propose
+        id: propose
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPEN_PRS: ${{ steps.prs.outputs.open }}
+        run: |
+          python -m evolution.evolve propose --mode "$MODE" --open-prs "$OPEN_PRS" | tee /tmp/propose.out
+          last=$(tail -n 1 /tmp/propose.out)
+          newest=$(python -c "import json; rows=[json.loads(l) for l in open('evolution/ledger.jsonl') if l.strip()]; r=rows[-1] if rows else {}; print(r.get('event'), r.get('reason'))")
+          if [ "$newest" = "blocked dirty tree" ]; then
+            echo "::error::propose found a dirty tree (blocked: dirty tree)"
+            exit 1
+          fi
+          case "$last" in
+            auto-tune/*) echo "branch=$last" >> "$GITHUB_OUTPUT" ;;
+            NONE) echo "branch=" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::unexpected propose output: $last"; exit 1 ;;
+          esac
+
+      # The ledger row (proposed, shadow or blocked) lands on main before anything else.
+      - name: Commit ledger
+        uses: ./.github/actions/commit-push
+        with:
+          paths: |
+            evolution/ledger.jsonl
+            evolution/cross_repo.json
+          message: 'evolve: propose (${{ env.MODE }})'
+          fatal: 'true'
+
+      - name: Test the auto-tune branch
+        if: steps.propose.outputs.branch != ''
+        env:
+          BRANCH: ${{ steps.propose.outputs.branch }}
+        run: |
+          set +e
+          git fetch origin main
+          git checkout "$BRANCH" || { echo "::error::cannot check out $BRANCH"; exit 1; }
+          python config_loader.py; cfg=$?
+          python -m pytest tests/ -q; tests=$?
+          python -m evolution.evolve check --base origin/main; chk=$?
+          word() { [ "$1" -eq 0 ] && echo pass || echo fail; }
+          if [ "$MODE" = live ]; then verb="tested"; else verb="would merge"; fi
+          echo "$verb: $BRANCH, config $(word $cfg), tests $(word $tests), check $(word $chk)" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ $cfg -ne 0 ] || [ $tests -ne 0 ] || [ $chk -ne 0 ]; then
+            echo "::error::$BRANCH failed config/tests/check: nothing pushed, nothing merged"
+            exit 1
+          fi
+
+      - name: Open and merge the auto-tune PR
+        id: merge
+        if: env.MODE == 'live' && steps.propose.outputs.branch != ''
+        env:
+          BRANCH: ${{ steps.propose.outputs.branch }}
+        run: |
+          git push origin "$BRANCH"
+          git log -1 --format=%b "$BRANCH" > /tmp/pr_body.md
+          url=$(gh pr create --base main --head "$BRANCH" --label auto-tune \
+                  --title "$(git log -1 --format=%s "$BRANCH")" --body-file /tmp/pr_body.md)
+          gh pr merge "$url" --squash --delete-branch
+          sha=$(gh pr view "$url" --json mergeCommit --jq .mergeCommit.oid)
+          at=$(gh pr view "$url" --json mergedAt --jq .mergedAt)
+          [ -n "$sha" ] && [ -n "$at" ] || { echo "::error::merged $url but could not read its commit"; exit 1; }
+          git checkout main
+          git pull --ff-only origin main
+          python -m evolution.evolve record-merge --change-id "${BRANCH#auto-tune/}" --sha "$sha" --merged-at "$at"
+
+      - name: Commit merge record
+        if: env.MODE == 'live' && steps.propose.outputs.branch != ''
+        uses: ./.github/actions/commit-push
+        with:
+          paths: evolution/ledger.jsonl
+          message: 'evolve: merged ${{ steps.propose.outputs.branch }}'
+          fatal: 'true'
+
+  evaluate:
+    if: github.event.schedule == '40 13 * * *' || inputs.command == 'evaluate'
+    runs-on: ubuntu-latest
+    env:
+      MODE: ${{ vars.EVOLUTION_MODE == 'live' && 'live' || 'shadow' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements-lock.txt
+
+      - name: Evaluate
+        id: evaluate
+        run: |
+          python -m evolution.evolve evaluate --mode "$MODE" | tee /tmp/evaluate.out
+          last=$(tail -n 1 /tmp/evaluate.out)
+          case "$last" in
+            "REVERT "*)
+              read -r _ id sha <<< "$last"
+              echo "change_id=$id" >> "$GITHUB_OUTPUT"
+              echo "sha=$sha" >> "$GITHUB_OUTPUT"
+              echo "Revert due: $id ($sha)" | tee -a "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "change_id=" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Commit ledger
+        uses: ./.github/actions/commit-push
+        with:
+          paths: evolution/ledger.jsonl
+          message: 'evolve: evaluate (${{ env.MODE }})'
+          fatal: 'true'
+
+      - name: Test the revert
+        if: env.MODE == 'live' && steps.evaluate.outputs.change_id != ''
+        env:
+          ID: ${{ steps.evaluate.outputs.change_id }}
+          SHA: ${{ steps.evaluate.outputs.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git checkout -b "auto-tune-revert/$ID" origin/main
+          git revert --no-edit "$SHA" || { echo "::error::git revert of $SHA failed"; exit 1; }
+          python -m evolution.evolve check-revert --change-id "$ID" --base origin/main \
+            || { echo "::error::revert of $ID is not the exact inverse"; exit 1; }
+          python config_loader.py || { echo "::error::config invalid after revert"; exit 1; }
+          python -m pytest tests/ -q || { echo "::error::tests fail on the revert of $ID"; exit 1; }
+
+      - name: Open and merge the revert PR
+        if: env.MODE == 'live' && steps.evaluate.outputs.change_id != ''
+        env:
+          ID: ${{ steps.evaluate.outputs.change_id }}
+        run: |
+          git push origin "auto-tune-revert/$ID"
+          url=$(gh pr create --base main --head "auto-tune-revert/$ID" --label auto-tune \
+                  --title "auto-tune revert: $ID" \
+                  --body "Automatic revert of $ID. Trigger and numbers: the \`reverted\` row in evolution/ledger.jsonl.")
+          gh pr merge "$url" --squash --delete-branch
