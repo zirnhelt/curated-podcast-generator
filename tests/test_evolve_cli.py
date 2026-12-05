@@ -278,7 +278,7 @@ def test_noise_rows_use_evaluated_and_never_hold_lock(repo):
     rows = ledger(repo)
     assert [r["change_id"] for r in rows] == ["noise-2026-12-05"]
     assert rows[0]["event"] == "evaluated" and rows[0]["effective_from"] == "2026-11-28"
-    assert rows[0]["outcome"] in ("would_keep", "would_revert", "pending", "inconclusive")
+    assert rows[0]["outcome"] in ("would_keep", "would_revert", "would_pending")
     assert ev.live_change(rows) is None
     assert ev.lock_held(rows, "", 0)[0] is False
 
@@ -398,3 +398,40 @@ def test_noise_row_with_missing_ledger_file(repo):
     (repo / "evolution" / "ledger.jsonl").unlink()
     ev.evaluate_cmd("shadow", repo, today=TODAY)
     assert ledger(repo)[-1]["change_id"] == "noise-2026-12-05"
+
+
+def test_propose_config_write_oserror_returns_to_main_and_blocks(repo, monkeypatch, capsys):
+    real = ev.atomic_write_text
+
+    def flaky(path, text):
+        if Path(path).name == "podcast.json":
+            raise OSError("disk full")
+        return real(path, text)
+    monkeypatch.setattr(ev, "atomic_write_text", flaky)
+    assert ev.propose("live", repo, good_client(), today=TODAY) == 0
+    assert git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip() == "main"
+    rows = ledger(repo)
+    assert rows[-1]["event"] == "blocked" and "disk full" in rows[-1]["reason"]
+    assert capsys.readouterr().out.strip().splitlines()[-1] == "NONE"
+    assert json.loads((repo / "config" / "podcast.json").read_text())["tunables"]["retries"] == 3
+
+
+def test_summary_counts_real_pending_noise_row(repo, capsys):
+    # Two ungraded nights in the noise window: 5 graded by day 7 -> pending.
+    grades = make_grades("2026-11-01", "2026-12-04")
+    keep = [ln for ln in grades.splitlines()
+            if '"2026-12-01"' not in ln and '"2026-12-02"' not in ln]
+    (repo / "evolution" / "grades.jsonl").write_text("\n".join(keep) + "\n")
+    ev.evaluate_cmd("shadow", repo, today=TODAY)
+    assert ledger(repo)[-1]["change_id"] == "noise-2026-12-05"
+    capsys.readouterr()
+    ev.summary_cmd(repo, 7, today=TODAY)
+    assert "would_pending: 1" in capsys.readouterr().out
+
+
+def test_summary_counts_real_inconclusive_noise_row(repo, capsys):
+    (repo / "podcasts" / "reviews" / "index.json").write_text(json.dumps(make_index("2026-11-27")))
+    ev.evaluate_cmd("shadow", repo, today=TODAY)
+    capsys.readouterr()
+    ev.summary_cmd(repo, 7, today=TODAY)
+    assert "inconclusive: 1" in capsys.readouterr().out

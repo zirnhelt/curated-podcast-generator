@@ -821,13 +821,14 @@ def propose(mode: str, root: Path, client: Any, open_prs: int = 0,
             _git(root, "add", t["file"])
             _git(root, "commit", "-m", f"auto-tune: {t['id']} {pick['old']} -> {pick['new']}",
                  "-m", body, "--", t["file"])
-        except subprocess.CalledProcessError:
+        except (subprocess.CalledProcessError, OSError):
             _git(root, "checkout", orig)
             _git(root, "checkout", orig, "--", t["file"])  # restore only the config file
             raise
         _git(root, "checkout", orig)
-    except subprocess.CalledProcessError as exc:
-        return _blocked(root, today, f"git failed: {(exc.stderr or str(exc)).strip()[:200]}", t["id"])
+    except (subprocess.CalledProcessError, OSError) as exc:
+        detail = getattr(exc, "stderr", None) or str(exc)
+        return _blocked(root, today, f"branch failed: {detail.strip()[:200]}", t["id"])
     append_event(_ledger_path(root), {
         "change_id": change_id, "repo": "podcast", "event": "shadow" if mode == "shadow" else "proposed",
         "tunable": t["id"], "old": pick["old"], "new": pick["new"],
@@ -943,7 +944,8 @@ def _noise_row(root: Path, ledger: Path, today: date) -> None:
     else:
         after, days = _after_nights(root, eff, yesterday)
         v = evaluate(baseline, after, days)
-        outcome = {"revert": "would_revert", "keep": "would_keep"}.get(v.outcome, v.outcome)
+        # Same labels as a shadow close: live mode reverts an inconclusive change too.
+        outcome = {"keep": "would_keep", "pending": "would_pending"}.get(v.outcome, "would_revert")
         row.update(outcome=outcome, reason=v.reason, after=v.after)
     append_event(ledger, row)
 
@@ -1026,7 +1028,9 @@ def summary_cmd(root: Path, days: int, today: date | None = None) -> int:
     lines += ["## Noise (false-revert measurement)",
               f"- would_revert: {sum(r.get('outcome') == 'would_revert' for r in noise)}",
               f"- would_keep: {sum(r.get('outcome') == 'would_keep' for r in noise)}",
-              f"- would_pending: {sum(r.get('outcome') == 'would_pending' for r in noise)}", ""]
+              f"- would_pending: {sum(r.get('outcome') == 'would_pending' for r in noise)}",
+              f"- inconclusive: {sum(r.get('outcome') == 'inconclusive' for r in noise)}"
+              " (no baseline)", ""]
     spend = trailing_spend(_read_index(root), _sibling_cost(), today)
     lines += ["## Spend",
               f"- trailing 30d, both repos: ${spend:.2f} vs target ${SPEND_TARGET_USD:.0f} "
