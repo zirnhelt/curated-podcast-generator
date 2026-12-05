@@ -9,11 +9,13 @@ import fnmatch
 import json
 import math
 import urllib.error
+import statistics
 import urllib.request
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 
@@ -343,3 +345,145 @@ def check_revert(
         elif changed[path] != (recorded[path][1], recorded[path][0]):
             reasons.append(f"{path}: not the exact inverse of the recorded change")
     return CheckResult(not reasons, reasons)
+
+
+# --- Evaluation: baseline, after-window, revert decision (pure) -------------
+
+BASELINE_NIGHTS = 7
+BASELINE_MIN_GRADED = 5
+GRADE_FLOOR_DROP = 0.3
+STREAK_REVERT = 3
+KEEP_GRADED = 7
+HEALTH_NIGHTS = 7
+INCONCLUSIVE_DAYS = 10
+HARD_STOP_DAYS = 14  # ponytail: 5-6 graded nights never keep; don't stay pending forever
+COST_RATIO = 1.15
+REPAIR_DELTA_MIN = 60.0
+
+
+@dataclass
+class Night:
+    date: str
+    grade: float | None
+    grader: str | None
+    rubric_hash: str | None
+    failed: bool
+    cost_usd: float | None
+    repair_minutes: float | None
+
+
+@dataclass
+class Baseline:
+    grade_mean: float
+    grade_sd: float
+    failed_nights: int
+    cost_mean: float | None
+    repair_median: float | None
+    grader: str
+    rubric_hash: str
+    dates: list[str]
+
+
+@dataclass
+class Verdict:
+    outcome: Literal["pending", "keep", "revert", "inconclusive"]
+    reason: str
+    after: dict
+
+
+def nights_from(grades: list[dict], review_index: list[dict],
+                source_pref: str = "nightly") -> list[Night]:
+    """One Night per date in the index or grade rows (sorted). Fails closed:
+    a date missing from the index is failed; a date with no source_pref row is ungraded."""
+    by_date: dict[str, dict] = {}
+    for row in grades:
+        if row.get("source") == source_pref and row.get("date"):
+            by_date[row["date"]] = row  # last row wins
+    index = {e["date"]: e for e in review_index if e.get("date")}
+    nights = []
+    for d in sorted(set(by_date) | set(index)):
+        row, entry = by_date.get(d), index.get(d)
+        metrics = (entry or {}).get("metrics") or {}
+        level = ((entry or {}).get("summary") or {}).get("level")
+        nights.append(Night(
+            date=d,
+            grade=row.get("grade") if row else None,
+            grader=row.get("grader") if row else None,
+            rubric_hash=row.get("rubric_hash") if row else None,
+            failed=entry is None or level == "bad",
+            cost_usd=metrics.get("cost_usd"),
+            repair_minutes=metrics.get("repair_minutes"),
+        ))
+    return nights
+
+
+def build_baseline(nights: list[Night], effective_from: str) -> Baseline | None:
+    """Last 7 nights strictly before effective_from; None if < 5 of them graded."""
+    window = sorted((n for n in nights if n.date < effective_from),
+                    key=lambda n: n.date)[-BASELINE_NIGHTS:]
+    graded = [n for n in window if n.grade is not None and n.grader and n.rubric_hash]
+    if len(graded) < BASELINE_MIN_GRADED:
+        return None
+    pair = Counter((n.grader, n.rubric_hash) for n in graded).most_common(1)[0][0]
+    same = [n.grade for n in graded if (n.grader, n.rubric_hash) == pair]
+    costs = [n.cost_usd for n in window if n.cost_usd is not None]
+    repairs = [n.repair_minutes for n in window if n.repair_minutes is not None]
+    return Baseline(
+        grade_mean=statistics.mean(same),
+        grade_sd=statistics.stdev(same) if len(same) > 1 else 0.0,
+        failed_nights=sum(n.failed for n in window),
+        cost_mean=statistics.mean(costs) if costs else None,
+        repair_median=statistics.median(repairs) if repairs else None,
+        grader=pair[0], rubric_hash=pair[1], dates=[n.date for n in window],
+    )
+
+
+def _run_health(baseline: Baseline, window: list[Night]) -> tuple[dict, str | None]:
+    """Compare the first 7 after-nights to the baseline; returns (figures, trigger)."""
+    figs: dict[str, Any] = {"health_nights": len(window)}
+    failed = sum(n.failed for n in window)
+    figs["failed_nights"] = failed
+    costs = [n.cost_usd for n in window if n.cost_usd is not None]
+    repairs = [n.repair_minutes for n in window if n.repair_minutes is not None]
+    figs["cost_mean"] = statistics.mean(costs) if costs else None
+    figs["repair_median"] = statistics.median(repairs) if repairs else None
+    if failed > baseline.failed_nights:
+        return figs, f"failed nights {failed} > baseline {baseline.failed_nights}"
+    if len(costs) >= 2 and baseline.cost_mean is not None:
+        if figs["cost_mean"] >= baseline.cost_mean * COST_RATIO:
+            return figs, (f"mean cost {figs['cost_mean']:.2f} >= "
+                          f"{COST_RATIO}x baseline {baseline.cost_mean:.2f}")
+    if len(repairs) >= 2 and baseline.repair_median is not None:
+        if figs["repair_median"] >= baseline.repair_median + REPAIR_DELTA_MIN:
+            return figs, (f"median repair {figs['repair_median']:.0f} min >= baseline "
+                          f"{baseline.repair_median:.0f} + {REPAIR_DELTA_MIN:.0f}")
+    return figs, None
+
+
+def evaluate(baseline: Baseline, after: list[Night], days_elapsed: int) -> Verdict:
+    bar = baseline.grade_mean - max(baseline.grade_sd, GRADE_FLOOR_DROP)
+    comparable = [n.grade for n in after if n.grade is not None
+                  and n.grader == baseline.grader and n.rubric_hash == baseline.rubric_hash]
+    streak = max_streak = 0
+    for g in comparable:  # ungraded/incomparable nights never reach here
+        streak = streak + 1 if g < bar else 0
+        max_streak = max(max_streak, streak)
+    info: dict[str, Any] = {
+        "graded_count": len(comparable), "streak": streak, "bar": round(bar, 3),
+        "grade_mean": statistics.mean(comparable) if comparable else None,
+    }
+    if max_streak >= STREAK_REVERT:
+        return Verdict("revert", f"{STREAK_REVERT} consecutive episodes below {bar:.2f}", info)
+    if days_elapsed >= HEALTH_NIGHTS:
+        figs, trigger = _run_health(baseline, after[:HEALTH_NIGHTS])
+        info.update(figs)
+        if trigger:
+            return Verdict("revert", f"run health: {trigger}", info)
+    if len(comparable) >= KEEP_GRADED:
+        return Verdict("keep", f"{len(comparable)} graded episodes, no trigger", info)
+    if days_elapsed >= HARD_STOP_DAYS or (
+            days_elapsed >= INCONCLUSIVE_DAYS and len(comparable) < BASELINE_MIN_GRADED):
+        return Verdict("inconclusive",
+                       f"only {len(comparable)} comparable graded episodes after "
+                       f"{days_elapsed} days", info)
+    return Verdict("pending", f"{len(comparable)} graded episodes, day {days_elapsed}", info)
