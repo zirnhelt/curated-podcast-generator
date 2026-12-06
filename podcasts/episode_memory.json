@@ -718,5 +718,25 @@
     "date": "2026-12-05",
     "focus": null,
     "focus_name": null
+  },
+  "2026-12-06": {
+    "timestamp": 1796544956.289747,
+    "topics": [
+      "[news releases] Government of Canada and Lheidli T\u2019enneh Fir",
+      "[Williams Lake Tribune] Quesnel, West Kelowna inaugural coun",
+      "[Williams Lake Tribune] PTSD treatment trial looks for South",
+      "[Quesnel Cariboo Observer] UPDATE: Killer whales remain trap",
+      "[ScienceDaily] An extinct human species survived where scien",
+      "[medicalxpress.com] Irish researchers block clotting protein",
+      "[theguardian.com] Study links climate change to sixfold incr",
+      "[space.com] Lab tests suggest microbial spores could leave d"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact"
+    ],
+    "date": "2026-12-06",
+    "focus": "discovery-health",
+    "focus_name": "Discovery, Health & How Science Works"
   }
 }

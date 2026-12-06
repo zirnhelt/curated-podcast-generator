@@ -45,11 +45,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-18",
-        "clue": "evidence-bar:- \u2014 Accepts 'the transferable part is the method' over headline claims",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-10",
         "clue": "community-trust:+ Nation-set criteria as model for trustworthy restart",
         "occurrences": 1
@@ -115,11 +110,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-30",
-        "clue": "community-trust:~ \u2014 proposes asking organizers for a partial catalogue",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-27",
         "clue": "evidence-bar:x \u2014 concedes monitoring over planting alone matters",
         "occurrences": 1
@@ -172,6 +162,11 @@
       {
         "date": "2026-12-05",
         "clue": "community-trust:x \u2014 concedes worker supports are first agenda item",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-06",
+        "clue": "funding-risk:+ \u2014 insists baseline and gap statements be funded upfront",
         "occurrences": 1
       }
     ],
@@ -289,6 +284,11 @@
       {
         "formed": "2026-09-19",
         "signal": "rural-context:+ \u2014 emphasized unnamed candidates define rural representation more than coverage",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-12-06",
+        "signal": "evidence-bar:- \u2014 accepts preclinical and attribution results as 'useful' early",
         "occurrences": 3
       }
     ]
@@ -434,16 +434,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-05",
-        "clue": "community-trust:~ \u2014 residents' seat before vote, not just after",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-12-03",
-        "clue": "funding-risk:~ \u2014 footprint and pilot costs fall on downstream people",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-02",
         "clue": "funding-risk:x \u2014 concedes volunteer Saturday cost is real",
         "occurrences": 1
@@ -456,6 +446,11 @@
       {
         "date": "2026-12-04",
         "clue": "community-trust:~ Joint timeline only meaningful if residents see raw logs",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-06",
+        "clue": "evidence-bar:+ \u2014 demands ranges and caveats printed beside headline numbers",
         "occurrences": 1
       }
     ],
