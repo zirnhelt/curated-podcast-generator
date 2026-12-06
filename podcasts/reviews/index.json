@@ -1,5 +1,336 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "Episode Review — Science, Wonder & the Natural World, December 6, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-06.html",
+    "content_html": "<p class=\"meta\">Theme: Science, Wonder &amp; the Natural World. Focus: Discovery, Health &amp; How Science Works (week 4 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/47626064519\">47626064519</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>Evolution ledger (shadow mode)</h2>\n<ul><li>No changes proposed or measured this week.</li></ul>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/cold-open-greeting</code> fell back. Search the run log for <code>Degraded 'script/cold-open-greeting'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: the cold open still repeats a greeting from the past week: 'morning from the cariboo where the frost is sitting thick on the fence rails this saturday'</span></li>\n<li><strong><code>script/pronunciation</code> fell back. Search the run log for <code>Degraded 'script/pronunciation'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 name(s) with no entry in config/pronunciations.json: Kw'alaams</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two of nine held stories released, three held on the Wildfire focus</h3>\n<p>The focus routing released 9 held articles and kept 3 back. The 3 held are all targeted at the Wildfire &amp; Climate Resilience focus with a release date of 2026-12-11, which is a future date. They will wait for that focus, not drop. The 9 released were held from earlier dates, from 2026-11-25 through 2026-12-03, and went out on the Discovery, Health &amp; How Science Works focus this cycle.</p>\n<p>The roundup pool kept 18 stories and cut 53 for the airtime budget (NEWS_ROUNDUP_COUNT). The 53 cut are by design and can resurface on a better-matched day. The 4 local stories available all aired, and the roundup opened on local news.</p>\n\n<h3>The script shipped 4,156 words against a 3,400-word target after one expand pass</h3>\n<p>The first draft came in at 3,344 words, under the 3,400 target, and was sent back for one expand pass. The shipped script is 4,156 words. A thin day shipping under target is intended, but here the draft was already short and the expand pass took it well past target. Under the configured rule this is a problem only if it exceeds SHORT_EPISODE_WORDS, which the facts do not show. The script still ran over target, so the expand pass is worth checking against that setting.</p>\n<p>Citation alignment is uneven. 11 of 18 roundup citations matched, while all 4 deep-dive citations matched. The roundup is where the sourcing slipped.</p>\n\n<h3>The cold open repeated a recent greeting and the pipeline asked once more</h3>\n<p>The cold open repeats a greeting from the past week (\"morning from the cariboo where the frost is sitting thick on the fence rails this saturday\"). A second warning flagged a near-identical repeat (\"snow's on the cariboo roofs and it's friday so we're on wildfire and climate resilience\"). The pipeline asked for a rewrite once more. The listener hears the same opening line the week before. The cold-open prompt should track recent greetings and reject any that recur within the week.</p>\n\n<h3>One name had no pronunciation entry and was read unchecked</h3>\n<p>Kw'alaams has no entry in config/pronunciations.json, so it went through without a configured pronunciation. Add the entry before the next cycle that mentions it.</p>\n\n<h3>Three TTS takes came back short and one retry stayed short</h3>\n<p>Three TTS takes came back shorter than their word count predicts. Each was retried once, and one retry was still short. The longer of the two takes was kept for each, so the retry count does not measure segments missing from the episode. The audio ran 26.9 minutes.</p>\n\n<h3>The YouTube upload processed and is public</h3>\n<p>The video is processed and public (video ID YJi6fDSWMQY). The run used the fallback path, and the primary run at 1:05 AM Pacific completed on time.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive hold the plan's shape, but the Cariboo beat is reframed around a generic monitoring-gap argument and the landing is only partly the plan's, with the reviewer question kept open as planned. The biggest gap is the deep dive's extra material on the EU study, hatchery and Europa, which expands well beyond the plan's beats.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>85</td></tr>\n<tr><td>Kept after dedup</td><td>69</td></tr>\n<tr><td>Held / released</td><td>9 released, 3 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:12, local:4, standalone:2</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>1 pattern hit(s), voice ratio 0.92, 4156 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 47% of the words</td></tr>\n<tr><td>Audio</td><td>26.9 min</td></tr>\n<tr><td>Audio size</td><td>24.6 MB</td></tr>\n<tr><td>Citations matched</td><td>11/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>312 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>99,295</td></tr>\n<tr><td>API calls</td><td>153 total: openai-tts 124 · claude 14 · cohere 5 · brave-search 4 · kagi-extract 3 · brave-answers 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.69 at list price: OpenAI TTS $0.387 · Anthropic $0.148 · Brave Answers $0.123 · Brave Search $0.020 · Kagi Extract $0.012 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-06T10:06:16+00:00",
+    "metrics": {
+      "audio_minutes": 26.9,
+      "script_words": 4156,
+      "tell_hits": 1,
+      "roundup_cite_pct": 61.1,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.693
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "2 things to look at before tomorrow's run.",
+      "theme": "Science, Wonder & the Natural World",
+      "kpis": [
+        [
+          "Episode",
+          "26.9 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "4,156",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "11/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.69",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:30 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/cold-open-greeting",
+          "todo": "script/cold-open-greeting fell back.",
+          "evidence": "degrade() row: the cold open still repeats a greeting from the past week: 'morning from the cariboo where the frost is sitting thick on the fence rails this saturday'",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/pronunciation",
+          "todo": "script/pronunciation fell back.",
+          "evidence": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: Kw'alaams",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-11-30",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Visual Arts & Heritage",
+          "week": 3,
+          "of": 5,
+          "next": "Books, Libraries & Podcasting",
+          "event": null
+        },
+        {
+          "date": "2026-12-01",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-02",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Digital Life & Security",
+          "week": 3,
+          "of": 5,
+          "next": "Vehicles & Field Gear",
+          "event": null
+        },
+        {
+          "date": "2026-12-03",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2026-12-04",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2026-12-05",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-06",
+          "day": "Sun",
+          "today": true,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Discovery, Health & How Science Works",
+          "week": 4,
+          "of": 5,
+          "next": "Health, Wellness & Aging",
+          "event": null
+        }
+      ],
+      "anchor": "Who should carry the risk when something goes wrong?",
+      "focus": {
+        "name": "Discovery, Health & How Science Works",
+        "centred": true
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://nautil.us/scientists-freeze-a-ship-into-an-ice-floe-to-find-out-how-life-survives-the-polar-night-1287371/",
+          "title": "[Nautilus] Scientists Freeze a Ship into an Ice Floe to Find Out How Life Survives the Polar Night",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261201200721.htm",
+          "title": "[ScienceDaily] An extinct human species survived where scientists thought it couldn’t",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://phys.org/news/2026-12-wallabies-animals-humans-sea-years.html",
+          "title": "[phys.org] Ice Age seafarers carried wallabies across 100 kilometers to Indonesia",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.science.org/doi/10.1126/science.aee8374",
+          "title": "[science.org] Squid brain growth traced to neuron-producing organs outside the brain",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html",
+          "title": "[phys.org] Bennu asteroid samples reveal phosphoesters formed without life",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/",
+          "title": "[Scientific American] Amateur astronomers and AI spot a potential dwarf planet",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://t3n.de/news/james-webb-schwarze-loecher-galaxie-1776089/",
+          "title": "[t3n.de] Webb data suggest two supermassive black holes orbiting in AzTEC-1",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.discovermagazine.com/madagascar-s-extinct-dwarf-hippos-crossed-250-miles-of-open-ocean-and-they-may-have-floated-the-whole-way-50041",
+          "title": "[discovermagazine.com] Ancient DNA points to one African crossing by Madagascar’s dwarf hippos",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scimex.org/newsfeed/stable-microbes-shifting-ground-where-arctic-methane-will-really-come-from",
+          "title": "[scimex.org] Seven-year Arctic study links methane risk to thawing peatland habitats",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.wired.com/story/scientists-are-getting-closer-to-understanding-the-extreme-resilience-of-tardigrades/",
+          "title": "[WIRED] Scientists Are Getting Closer to Understanding the Extreme Resilience of Tardigrades",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencealert.com/the-mysterious-eye-of-africa-may-have-roots-in-the-breakup-of-a-supercontinent",
+          "title": "[ScienceAlert] The 'Eye of Africa' Secretly Recorded The Breakup of Pangea, Scientists Find",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://nautil.us/earths-water-may-have-formed-in-this-fiery-furnace-1287019/",
+          "title": "[Nautilus] Earth’s Water May Have Formed in This Fiery Furnace",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sci.news/space/hera-crater-asteroid-moonlet-dimorphos-15224.html",
+          "title": "[sci.news] European Hera probe reveals stadium-sized crater from asteroid-deflection test",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencealert.com/weird-pulsar-anomaly-hints-at-a-clump-of-dark-matter-lurking-near-the-sun",
+          "title": "[ScienceAlert] Weird Pulsar Anomaly Hints at a Clump of Dark Matter Lurking Near The Sun",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/astronomers-watch-as-exoworlds-collide/",
+          "title": "[Scientific American] Astronomers watch as exoworlds collide",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Should climate attribution estimates and field monitoring gaps be reported with their uncertainty and limits made visible, and who should verify and carry the cost of those limits?",
+        "riley": "Attribution science now gives measurable, actionable numbers on climate events, and the uncertainty range should be printed beside the headline figure; interrupted field records should be published as gap statements that serve as useful baseline information.",
+        "casey": "Headlines strip out the uncertainty and caveats that matter for decisions, forecasts are being treated as observed facts, and gap statements and claims of research benefit need an independent reader whose name and date appear on the record.",
+        "resolution": "They did not fully agree: Riley accepted that the attribution spread and gap statements need better presentation and a second reader, while Casey accepted that a named, dated reviewer is necessary but questioned whether such readers survive beyond the headlines, leaving enforcement and the year-three check unresolved.",
+        "topics": [
+          "Uncertainty ranges in El Niño attribution and how headlines present them",
+          "EU economic losses from extreme weather and limits of the 2030 projection",
+          "Preclinical findings on von Willebrand factor in triple-negative breast cancer",
+          "Detecting life signatures in Europa analogue experiments and mission design",
+          "Gap statements, reviewer roles and baseline records for interrupted field monitoring projects"
+        ],
+        "sources": [
+          {
+            "title": "Irish researchers block clotting protein to curb breast cancer spread in mice",
+            "url": "https://medicalxpress.com/news/2026-12-blocking-blood-clotting-protein-delay.html"
+          },
+          {
+            "title": "Study links climate change to sixfold increase in record El Niño odds",
+            "url": "https://www.theguardian.com/environment/2026/dec/02/global-heating-makes-current-el-nino-six-times-more-likely-and-more-intense-study-finds"
+          },
+          {
+            "title": "Lab tests suggest microbial spores could leave detectable signals in Europa ice grains",
+            "url": "https://www.space.com/space-exploration/search-for-life/could-there-be-life-on-icy-moons-in-our-solar-system-like-europa"
+          },
+          {
+            "title": "2026 heat, drought and floods cut EU output by €112 billion",
+            "url": "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Science, Wonder & the Natural World",
+    "signals": {
+      "degraded:script/cold-open-greeting": "degrade() row: the cold open still repeats a greeting from the past week: 'morning from the cariboo where the frost is sitting thick on the fence rails this saturday'",
+      "degraded:script/pronunciation": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: Kw'alaams"
+    }
+  },
+  {
     "date": "2026-12-05",
     "title": "Episode Review — Cariboo Local Affairs, December 5, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-05.html",
@@ -8526,147 +8857,5 @@
       "theme": "drift"
     },
     "theme": "Cariboo Local Affairs"
-  },
-  {
-    "date": "2026-11-06",
-    "title": "Episode Review — Cariboo Signals, November 6, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-06.html",
-    "content_html": "<p class=\"meta\">Focus: Wildlife &amp; Conservation (week 2 of 3). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/42185190434\">42185190434</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the day's citations JSON and check which deep-dive sources the script failed to use.</strong><br><span class=\"evidence\">0/1 deep-dive citations matched the script</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Every run finished on its primary schedule</h3>\n<p>The primary run started at 1:05 AM Pacific and finished at 1:34 AM Pacific with no lateness. Both fallback slots also completed successfully, so the scheduler never had to recover from a missed trigger. The episode published on time as designed.</p>\n\n<h3>Three of four fallback-free checks held, but the script stayed short of target</h3>\n<p>The first draft of the script came in at 2729 words against a target of 3400, so it was sent back for one expand pass. The shipped script is 3959 words, which is above target, so the expand pass overshot. The deep dive took 45% of the script's words and drew on one deep-dive source, the Williams Lake Tribune update on a suspected bear attack. Its citation did not match (0 of 1 deep-dive citations), while 11 of 18 roundup citations matched.</p>\n<p>The roundup pool dropped 35 stories to the airtime budget, which is the designed behaviour. The deep-dive citation miss is the one result that needs a check: confirm whether the single source was matched under a different title or URL before trusting the attribution.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>1 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.83, 3959 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 45% of the words</td></tr>\n<tr><td>Audio</td><td>24.1 min</td></tr>\n<tr><td>Audio size</td><td>22.1 MB</td></tr>\n<tr><td>Citations matched</td><td>11/18 roundup, 0/1 deep dive</td></tr>\n<tr><td>Feed</td><td>282 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>80,951</td></tr>\n<tr><td>API calls</td><td>21 total: claude 12 · brave-answers 4 · brave-search 3 · kagi-extract 2</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-06T10:06:00+00:00",
-    "metrics": {
-      "audio_minutes": 24.1,
-      "script_words": 3959,
-      "tell_hits": 0,
-      "roundup_cite_pct": 61.1,
-      "deep_dive_cite_pct": 0.0
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "1 thing to look at before tomorrow's run.",
-      "theme": "",
-      "kpis": [
-        [
-          "Episode",
-          "24.1 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,959",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "11/18 · 0/1",
-          "roundup · deep dive"
-        ],
-        [
-          "Done at",
-          "1:34 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "citations:deep-dive",
-          "todo": "Open the day's citations JSON and check which deep-dive sources the script failed to use.",
-          "evidence": "0/1 deep-dive citations matched the script",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-02",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Writing, Journalism & Podcasting",
-          "week": 4,
-          "of": 4,
-          "next": "Film & Screen",
-          "event": null
-        },
-        {
-          "date": "2026-11-03",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Tourism & the Outdoor Economy",
-          "week": 4,
-          "of": 4,
-          "next": "Agriculture & Ranching",
-          "event": null
-        },
-        {
-          "date": "2026-11-04",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Vehicles & Field Gear",
-          "week": 4,
-          "of": 4,
-          "next": "Maker & Repair",
-          "event": null
-        },
-        {
-          "date": "2026-11-05",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Guardians & Land Stewardship",
-          "week": 4,
-          "of": 4,
-          "next": "Governance, Title & Treaty",
-          "event": null
-        },
-        {
-          "date": "2026-11-06",
-          "day": "Fri",
-          "today": true,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Wildlife & Conservation",
-          "week": 2,
-          "of": 3,
-          "next": "Recreation & Backcountry Access",
-          "event": null
-        },
-        {
-          "date": "2026-11-07",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-08",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Sky & Cosmos",
-          "week": 1,
-          "of": 4,
-          "next": "The Living World",
-          "event": null
-        }
-      ],
-      "anchor": "When is keeping the peace worth more than being right?"
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "kept",
-      "theme": "drift"
-    },
-    "theme": "Wild Spaces & Outdoor Life"
   }
 ]
