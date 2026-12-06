@@ -123,7 +123,8 @@ class _Hub:
 
     def _view(self, n):
         pr = self.prs[n]
-        return dict(pr, head={"sha": f"h{n}"}, labels=[{"name": x} for x in pr["labels"]])
+        return dict(pr, head={"sha": f"h{n}"}, labels=[{"name": x} for x in pr["labels"]],
+                    user={"login": pr.get("author", "github-actions[bot]")})
 
     def __call__(self, method, path, body=None):
         m = re.match(r"repos/o/r/(pulls|issues)/(\d+)(/merge|/labels)?$", path)
@@ -266,6 +267,17 @@ def test_x2_merged_revert_survives_a_lost_ledger_commit(ledger_world, monkeypatc
     assert (row["id"], row["status"], row["outcome"], row["revert_pr"]) == ("chg", "closed", "reverted", 1)
     assert row["blocked_until"] == "2026-12-22"
     assert not [c for c in ledger_world["git"] if c[0] == "revert"] and len(hub.prs) == 1
+
+
+def test_reconcile_ignores_a_marker_in_a_human_pr(ledger_world, monkeypatch):
+    # A PR body is editable text: only the workflow bot's merged PRs rebuild rows,
+    # so a hand-made PR carrying a marker can neither add a row nor close a live one.
+    hub = _hub(ledger_world, monkeypatch)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    hub.prs[entry["pr"]]["author"] = "someone"
+    ev.LEDGER_PATH.unlink()
+    assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
+    assert ev.read_ledger(ev.LEDGER_PATH) == []
 
 
 def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
