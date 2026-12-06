@@ -162,7 +162,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/": {
     "article": {
@@ -205,7 +206,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/": {
     "article": {
@@ -288,7 +290,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://medicalxpress.com/news/2026-11-large-small-waist-sizes-linked.html": {
     "article": {
@@ -327,55 +330,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/": {
-    "article": {
-      "id": "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/",
-      "url": "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/",
-      "title": "[Williams Lake Tribune] PTSD treatment trial looks for South Okanagan residents impacted by wildfire",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F11%2F23%2Fptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIn the wake of the Bald Range wildfire, an international study is seeking volunteers from the South Okanagan for a new treatment method for those dealing with post-traumatic stress disorder. Penticton in the South Okanagan is one of four B.C. communities, alongside Kelowna, Kamloops and North Vancouver, selected to participate in the study. The impacts of the Bald Range wildfire, which saw thousands of people forced out of their homes in the Okanagan, left behind more than physical scars on the region. About 150 structures, including homes and accessory structures, were destroyed within the",
-      "summary": "In the wake of the Bald Range wildfire, an international study is seeking volunteers from the South Okanagan for a new treatment method for those dealing with post-traumatic stress disorder. Penticton in the South Okanagan is one of four B.C. communities, alongside Kelowna, Kamloops and North",
-      "_excerpt": "In the wake of the Bald Range wildfire, an international study is seeking volunteers from the South Okanagan for a new treatment method for those dealing with post-traumatic stress disorder. Penticton in the South Okanagan is one of four B.C. communities, alongside Kelowna, Kamloops and North Vancouver, selected to participate in the study. The impacts of the Bald Range wildfire, which saw thousands of people forced out of their homes in the Okanagan, left behind more than physical scars on the region. About 150 structures, including homes and accessory structures, were destroyed within the Regional District of Okanagan Similkameen and District of Summerland as a result of the fast-moving Aug. 7 blaze. Faulder was particularly hard hit by the fire, as the closest community to the origin point. The cause of the fire remains under investigation. \u201cPTSD touches so many people in our community: first responders, people who\u2019ve survived accidents or violence, families who lost homes to fire. Being part of rigorous, closely supervised research means people in the South Okanagan have a real voice in what the next generation of care looks like,\u201d said Dr. Linda Grasswick, principal investigator for the study in Penticton. Medical Arts Health Research Group is conducting the study under Health Canada and research ethics oversight. The treatment will explore an investigational form of psilocybin, one of the naturally occurring compounds found in many so-called \u201cmagic\u201d mushrooms. Adults living with PTSD in the South Okanagan who would like to learn more can contact the study team confidentially at (888) 490-4320 or visit www.healthresearch.ca. Reaching out does not commit anyone to participate. Those interested will be screened by a doctor to determine whether the study is a safe and appropriate fit. Participants will receive care and support from a dedicated study team throughout, and study-related visits, assessments, and the investigational medication are provided at no cost.",
-      "date_published": "2026-11-24T00:42:06+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 44,
-      "_quality": 70,
-      "_relevance": 40,
-      "_local": 30,
-      "_theme_score": 56,
-      "_theme_score_raw": null,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 52,
-      "_keyword_matches": 1,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": false,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune",
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-11-24T06:08:31.484493+00:00"
-      },
-      "_boosted_score": 44,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-11-28",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "aired_early"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.wired.com/story/the-true-crime-community-is-inspiring-violent-attacks-through-tiktok/": {
     "article": {
@@ -424,7 +380,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.statnews.com/2026/11/19/national-academies-report-proposes-faster-research-retractions/?utm_campaign=rss": {
     "article": {
@@ -464,7 +421,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.cbc.ca/news/canada/british-columbia/bc-storm-nov-12-9.7418790": {
     "article": {
@@ -800,7 +758,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/": {
     "article": {
@@ -838,7 +797,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/": {
     "article": {
@@ -920,7 +880,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/": {
     "article": {
@@ -1006,7 +967,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/": {
     "article": {
@@ -1049,7 +1011,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/": {
     "article": {
@@ -1274,7 +1237,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://blog.adafruit.com/2026/11/24/running-a-pirate-time-radio-station/": {
     "article": {
@@ -1350,7 +1314,8 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-06"
   },
   "https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/": {
     "article": {
@@ -1514,6 +1479,131 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "released",
+    "release_date": "2026-12-06"
+  },
+  "https://www.theglobeandmail.com/canada/british-columbia/article-doerkson-tasks-new-bc-cabinet-to-undo-key-ndp-policies-as-he-sets-out/": {
+    "article": {
+      "id": "https://www.theglobeandmail.com/canada/british-columbia/article-doerkson-tasks-new-bc-cabinet-to-undo-key-ndp-policies-as-he-sets-out/",
+      "url": "https://www.theglobeandmail.com/canada/british-columbia/article-doerkson-tasks-new-bc-cabinet-to-undo-key-ndp-policies-as-he-sets-out/",
+      "title": "[theglobeandmail.com] B.C. premier directs cabinet to reverse Indigenous, climate and drug policies",
+      "content_html": "<img src=\"https://kagiproxy.com/img/LneFR-yB5UtefLDsb8sAHmVB96rw2Meu5hyVYcYcSZLYY0IYbE3IU9CSw5aG7-2NiemXjfRzHqWEfp4295QQjgx-eYmBM5ektdp5g3UXMYsXhNme6Se7VaE0R1JoYVtXIedcyqBlboDevP4-J04Iox0ViIrD3K3r0ElpuIJ4oLi2fSueiNRTGB3A2LqoQWGK3ZnPBNkhCoYqfuXy_tcxzr4WIApZSporj2dQkBCxatPumFm75fJS80gYUxBO6X8eTDBU7lgb2QMmy12k7g\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theglobeandmail.com%2Fcanada%2Fbritish-columbia%2Farticle-doerkson-tasks-new-bc-cabinet-to-undo-key-ndp-policies-as-he-sets-out%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nBritish Columbia Premier Lorne Doerkson has directed his new cabinet to reverse key policies on Indigenous rights, climate action and substance use, while pursuing tax relief and tighter government spending. The government released the mandate letters Tuesday, after Doerkson and his cabinet were sworn in on Friday.\n\nThe government says ministers must focus on affordability, economic growth, health care, community safety and provincial pride, and submit new funding requests to the Treasury Board for an affordability review. The letters also call for an independent review of provincial finances as the government pledges to address a record $13.8-billion deficit.",
+      "summary": "British Columbia Premier Lorne Doerkson has directed his new cabinet to reverse key policies on Indigenous rights, climate action and substance use, while pursuing tax relief and tighter government spending. The government released the mandate letters Tuesday, after Doerkson and his cabinet were",
+      "_excerpt": "British Columbia Premier Lorne Doerkson has directed his new cabinet to reverse key policies on Indigenous rights, climate action and substance use, while pursuing tax relief and tighter government spending. The government released the mandate letters Tuesday, after Doerkson and his cabinet were sworn in on Friday (theglobeandmail.com). The government says ministers must focus on affordability, economic growth, health care, community safety and provincial pride, and submit new funding requests to the Treasury Board for an affordability review (castanet.net, gov.bc.ca). The letters also call for an independent review of provincial finances as the government pledges to address a record $13.8-billion deficit (theglobeandmail.com). Tax changes: Finance Minister Peter Milobar is directed to raise the basic personal tax exemption to $32,000 from $13,216 for the 2027 tax year (theglobeandmail.com). Health guarantee: Health Minister Ryan Peterson is directed to make publicly funded treatment available through another quality provider when medically recommended wait times are exceeded (theglobeandmail.com). School policy: Education Minister Lynne Block is directed to restore letter grades for Grades 4-9 and provincial exams, and repeal the optional SOGI 123 teaching resource (theglobeandmail.com).",
+      "date_published": "2026-11-25T05:32:04+00:00",
+      "authors": [
+        {
+          "name": "theglobeandmail.com",
+          "url": "https://www.theglobeandmail.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 62,
+      "_relevance": 0,
+      "_local": 35,
+      "_theme_score": 66,
+      "_theme_score_raw": 12,
+      "_kite_sources": 4,
+      "_kite_context": "Perspective: Government of British Columbia: The government says every minister must commit to a measurable result and delivery date for the five goals, and ministries must jointly develop commitments that span their responsibilities (gov.bc.ca). (Government of British Columbia)\nPerspective: National Observer columnist: The columnist warns that likely rollbacks to CleanBC, building and vehicle mandates, and industrial carbon pricing could leave B.C. emissions rising again (nationalobserver.com). (Canada's National Observer)\nQuote: \"British Columbians voted for change, and our government is getting to work delivering it.\" (B.C. Premier Lorne Doerkson, Government of British Columbia)\nBackground: A National Observer columnist points to Gordon Campbell's government in 2001, saying it launched a fiscal review that preceded program cuts, privatization and deregulation. The columnist argues that Doerkson's planned fiscal review resembles that approach,",
+      "_composite_podcast": 68,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/LneFR-yB5UtefLDsb8sAHmVB96rw2Meu5hyVYcYcSZLYY0IYbE3IU9CSw5aG7-2NiemXjfRzHqWEfp4295QQjgx-eYmBM5ektdp5g3UXMYsXhNme6Se7VaE0R1JoYVtXIedcyqBlboDevP4-J04Iox0ViIrD3K3r0ElpuIJ4oLi2fSueiNRTGB3A2LqoQWGK3ZnPBNkhCoYqfuXy_tcxzr4WIApZSporj2dQkBCxatPumFm75fJS80gYUxBO6X8eTDBU7lgb2QMmy12k7g",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-04T06:13:10.397312+00:00"
+      },
+      "_boosted_score": 55,
+      "_body": "British Columbia Premier Lorne Doerkson has directed his new cabinet to reverse key policies on Indigenous rights, climate action and substance use, while pursuing tax relief and tighter government spending. The government released the mandate letters Tuesday, after Doerkson and his cabinet were sworn in on Friday (theglobeandmail.com). The government says ministers must focus on affordability, economic growth, health care, community safety and provincial pride, and submit new funding requests to the Treasury Board for an affordability review (castanet.net, gov.bc.ca). The letters also call for an independent review of provincial finances as the government pledges to address a record $13.8-billion deficit (theglobeandmail.com). Tax changes: Finance Minister Peter Milobar is directed to raise the basic personal tax exemption to $32,000 from $13,216 for the 2027 tax year (theglobeandmail.com). Health guarantee: Health Minister Ryan Peterson is directed to make publicly funded treatment available through another quality provider when medically recommended wait times are exceeded (theglobeandmail.com). School policy: Education Minister Lynne Block is directed to restore letter grades for Grades 4-9 and provincial exams, and repeal the optional SOGI 123 teaching resource (theglobeandmail.com)."
+    },
+    "held_date": "2026-12-06",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://www.thehindu.com/sci-tech/energy-and-environment/un-climate-body-sets-out-reforms-after-collapse-of-cop31-talks/article71777407.ece": {
+    "article": {
+      "id": "https://www.thehindu.com/sci-tech/energy-and-environment/un-climate-body-sets-out-reforms-after-collapse-of-cop31-talks/article71777407.ece",
+      "url": "https://www.thehindu.com/sci-tech/energy-and-environment/un-climate-body-sets-out-reforms-after-collapse-of-cop31-talks/article71777407.ece",
+      "title": "[thehindu.com] UN climate body plans reforms after COP31 fails to agree on action",
+      "content_html": "<img src=\"https://kagiproxy.com/img/_yj37Uonpa83Rvcu1XnMjdSI0Jylt6U4sg4HCp748DOOwBT7g27IBkuaE2Bhd2rOqu4KJxb1dy_Nt_R_Zp6Fhe03kC2EJqvu3a74Pu0LdC4or5ArBmcbu_KGaDjnw9tlDMzAJOper365fu4ysWaFvWqBzBZiUPn57zCpoCRNykCt1J5gbeKo8rB2b1nV8JAnfcaKPGDjr2N4ey9zeLLkZKBagnDkelFCVBTNGJZ_VmRR-s3YmO7ahvX2_h18\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.thehindu.com%2Fsci-tech%2Fenergy-and-environment%2Fun-climate-body-sets-out-reforms-after-collapse-of-cop31-talks%2Farticle71777407.ece\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nUN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate more closely with successive summit presidencies, advise them on priorities and negotiating strategies, and expand year-round diplomacy to identify barriers. The summit collapsed after countries split over a draft that omitted a call to transition away from fossil fuels and left adaptation funding unresolved; the European Union and other parties rejected it as too weak.\n\nCheap solar and concern about imported fuels are helping drive clean-energy investment. Renewables generated nearly 34% of global electricity last year, compared with coal\u2019s 33%, according to Ember. About 80 countries also backed a voluntary pledge to raise electricity\u2019s share of global energy consumption from roughly 21% to 35% by 2035. Stiell identified COP32 in Ethiopia as the next test of continuity between climate summits.",
+      "summary": "UN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate",
+      "_excerpt": "UN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate more closely with successive summit presidencies, advise them on priorities and negotiating strategies, and expand year-round diplomacy to identify barriers. The summit collapsed after countries split over a draft that omitted a call to transition away from fossil fuels and left adaptation funding unresolved; the European Union and other parties rejected it as too weak (thehindu.com, eco-business.com). Cheap solar and concern about imported fuels are helping drive clean-energy investment. Renewables generated nearly 34% of global electricity last year, compared with coal\u2019s 33%, according to Ember (pbs.org). About 80 countries also backed a voluntary pledge to raise electricity\u2019s share of global energy consumption from roughly 21% to 35% by 2035 (pbs.org). Stiell identified COP32 in Ethiopia as the next test of continuity between climate summits (eco-business.com). Adaptation funding: Negotiators at COP31 dropped a proposed floor of at least $120 billion a year for adaptation in developing countries, retaining a pledge to triple finance by 2035 without setting a baseline (eco-business.com). Transition mechanism: Countries extended the just-transition work programme for three years and agreed to phase in a mechanism, but removed explicit human-rights references from the decision, Resource Justice Network said (eco-business.com). Clean power costs: Renewables accounted for more than 85% of new global power capacity added last year, and over 90% of new renewable projects generated electricity more cheaply than fossil-fuel alternatives, Stiell said (eco-business.com). Solar demand: Bangkok-area rooftop installer Chaiwat Solar Cell was booked through February, with its owner",
+      "date_published": "2026-12-04T13:56:28+00:00",
+      "authors": [
+        {
+          "name": "thehindu.com",
+          "url": "https://www.thehindu.com"
+        }
+      ],
+      "ai_score": 30,
+      "_quality": 60,
+      "_relevance": 30,
+      "_local": 0,
+      "_theme_score": 70,
+      "_theme_score_raw": 18,
+      "_kite_sources": 6,
+      "_kite_context": "Where: Antalya, T\u00fcrkiye\nPerspective: UN Climate Change: Stiell said the secretariat would focus more on implementing existing commitments and increasingly measure success by changes outside negotiating rooms (thehindu.com). (The Hindu)\nPerspective: Harjeet Singh, climate campaigner: Singh welcomed Stiell\u2019s candid assessment but argued procedural changes would not deliver results without governments\u2019 intent, finance and concrete action (eco-business.com). (Eco-Business)\nPerspective: Simon Pirani: He argued the summit\u2019s collapse reflected structural limits in climate negotiations and criticized reliance on carbon capture and net-zero pathways as substitutes for emissions cuts (links.org.au). (Links International Journal of Socialist Renewal)\nQuote: \"Now is the time to build on what works, while acknowledging that the next phase of global climate cooperation demands a stronger, more strategic and more impactful multilateral process\" (Simon Stiell, executive secretary of UN Climate Change, The Hindu)\nTimeline: 2025: Countries agreed to triple adaptation finance by 2035 at COP30 (eco-business.com)\nTimeline: 20 November 2026: Activists staged a silent protest against a proposed summit text (leparisien.fr)\nTimeline: 22 November 2026: COP31 closed after a record-length summit without an overarching pact (eco-business.com)\nTimeline: 3 December 2026: Simon Stiell outlined changes to the UN climate secretariat\u2019s work (thehindu.com, eco-business.com)",
+      "_composite_podcast": 66,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/_yj37Uonpa83Rvcu1XnMjdSI0Jylt6U4sg4HCp748DOOwBT7g27IBkuaE2Bhd2rOqu4KJxb1dy_Nt_R_Zp6Fhe03kC2EJqvu3a74Pu0LdC4or5ArBmcbu_KGaDjnw9tlDMzAJOper365fu4ysWaFvWqBzBZiUPn57zCpoCRNykCt1J5gbeKo8rB2b1nV8JAnfcaKPGDjr2N4ey9zeLLkZKBagnDkelFCVBTNGJZ_VmRR-s3YmO7ahvX2_h18",
+      "_boosted_score": 30,
+      "_body": "UN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate more closely with successive summit presidencies, advise them on priorities and negotiating strategies, and expand year-round diplomacy to identify barriers. The summit collapsed after countries split over a draft that omitted a call to transition away from fossil fuels and left adaptation funding unresolved; the European Union and other parties rejected it as too weak (thehindu.com, eco-business.com). Cheap solar and concern about imported fuels are helping drive clean-energy investment. Renewables generated nearly 34% of global electricity last year, compared with coal\u2019s 33%, according to Ember (pbs.org). About 80 countries also backed a voluntary pledge to raise electricity\u2019s share of global energy consumption from roughly 21% to 35% by 2035 (pbs.org). Stiell identified COP32 in Ethiopia as the next test of continuity between climate summits (eco-business.com). Adaptation funding: Negotiators at COP31 dropped a proposed floor of at least $120 billion a year for adaptation in developing countries, retaining a pledge to triple finance by 2035 without setting a baseline (eco-business.com). Transition mechanism: Countries extended the just-transition work programme for three years and agreed to phase in a mechanism, but removed explicit human-rights references from the decision, Resource Justice Network said (eco-business.com). Clean power costs: Renewables accounted for more than 85% of new global power capacity added last year, and over 90% of new renewable projects generated electricity more cheaply than fossil-fuel alternatives, Stiell said (eco-business.com). Solar demand: Bangkok-area rooftop installer Chaiwat Solar Cell was booked through February, with its owner"
+    },
+    "held_date": "2026-12-06",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://lethbridgeherald.com/news/national-news/2026/12/04/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/": {
+    "article": {
+      "id": "https://lethbridgeherald.com/news/national-news/2026/12/04/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/",
+      "url": "https://lethbridgeherald.com/news/national-news/2026/12/04/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/",
+      "title": "[lethbridgeherald.com] Carney says Canada will miss 2030 emissions target, shifts climate plan",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Flethbridgeherald.com%2Fnews%2Fnational-news%2F2026%2F12%2F04%2Fclimate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPrime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators. Carney said the country cannot meet its goals by banning gas-powered cars or raising household costs during global price shocks; the agenda emphasizes clean power, energy productivity and technology.\n\nFormer environment ministers Steven Guilbeault and Catherine McKenna criticized the approach, arguing that it relies too heavily on hoped-for emissions reductions and innovation. The government says it remains committed to fighting climate change. Keean Nembhard, a spokesperson for Environment Minister Julie Dabrusin, described the agenda as a foundation for expanding clean power and electricity.",
+      "summary": "Prime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators. Carney said the country cannot meet its goals by banning gas-powered cars or",
+      "_excerpt": "Prime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators (lethbridgeherald.com, thestar.com). Carney said the country cannot meet its goals by banning gas-powered cars or raising household costs during global price shocks; the agenda emphasizes clean power, energy productivity and technology (lethbridgeherald.com). Former environment ministers Steven Guilbeault and Catherine McKenna criticized the approach, arguing that it relies too heavily on hoped-for emissions reductions and innovation. The government says it remains committed to fighting climate change. Keean Nembhard, a spokesperson for Environment Minister Julie Dabrusin, described the agenda as a foundation for expanding clean power and electricity (lethbridgeherald.com, thestar.com). Earlier targets: In 2021, Canada pledged to cut emissions 40% to 45% below 2005 levels by 2030, replacing an earlier 30% reduction target (lethbridgeherald.com, thestar.com). Emissions outlook: Federal projections published a year earlier showed a best-case emissions reduction of 28% by 2030, while the national inventory found reductions had slowed to almost zero in 2024 (lethbridgeherald.com, thestar.com). Public opinion: A Leger survey conducted Nov. 27-29 found just over half of respondents thought Carney was doing a good job on climate, and 41% wanted climate change to remain a federal priority; the poll preceded his announcement (lethbridgeherald.com, thestar.com).",
+      "date_published": "2026-12-04T21:53:50+00:00",
+      "authors": [
+        {
+          "name": "lethbridgeherald.com",
+          "url": "https://lethbridgeherald.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 72,
+      "_relevance": 62,
+      "_local": 15,
+      "_theme_score": 69,
+      "_theme_score_raw": 15,
+      "_kite_sources": 3,
+      "_kite_context": "Perspective: Steven Guilbeault, former environment minister: He said nearly half of the policy rests on hope and argued that the United States under President Donald Trump would outperform Canada on emissions by 2030 (lethbridgeherald.com). (The Canadian Press)\nQuote: \"This plan actually makes it cheaper for oil and gas companies to pollute at the same time that Canadians are paying more for oil and gas to heat their homes and fuel their cars.\" (Catherine McKenna, former environment minister, The Canadian Press)",
+      "_composite_podcast": 66,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 55,
+      "_body": "Prime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators (lethbridgeherald.com, thestar.com). Carney said the country cannot meet its goals by banning gas-powered cars or raising household costs during global price shocks; the agenda emphasizes clean power, energy productivity and technology (lethbridgeherald.com). Former environment ministers Steven Guilbeault and Catherine McKenna criticized the approach, arguing that it relies too heavily on hoped-for emissions reductions and innovation. The government says it remains committed to fighting climate change. Keean Nembhard, a spokesperson for Environment Minister Julie Dabrusin, described the agenda as a foundation for expanding clean power and electricity (lethbridgeherald.com, thestar.com). Earlier targets: In 2021, Canada pledged to cut emissions 40% to 45% below 2005 levels by 2030, replacing an earlier 30% reduction target (lethbridgeherald.com, thestar.com). Emissions outlook: Federal projections published a year earlier showed a best-case emissions reduction of 28% by 2030, while the national inventory found reductions had slowed to almost zero in 2024 (lethbridgeherald.com, thestar.com). Public opinion: A Leger survey conducted Nov. 27-29 found just over half of respondents thought Carney was doing a good job on climate, and 41% wanted climate change to remain a federal priority; the poll preceded his announcement (lethbridgeherald.com, thestar.com)."
+    },
+    "held_date": "2026-12-06",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
     "status": "held"
   }
 }

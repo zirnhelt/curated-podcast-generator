@@ -256,5 +256,26 @@
   },
   "united states": {
     "resolved": false
+  },
+  "oceans": {
+    "resolved": false
+  },
+  "metlakatla": {
+    "resolved": true,
+    "lat": 54.33731,
+    "lon": -130.44405,
+    "admin1": "British Columbia",
+    "territories": [
+      "La̱xyuubm Ts’msyen (Tsimshian)",
+      "Kitsumkalum",
+      "Gitxaała",
+      "Lax Kw’Alaams"
+    ]
+  },
+  "bay cetology": {
+    "resolved": false
+  },
+  "ocean wise": {
+    "resolved": false
   }
 }

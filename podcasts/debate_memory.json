@@ -2512,5 +2512,33 @@
       "Quesnel QRP mill curtailment and the sequencing and funding of the Community Transition process",
       "The Gitxaa\u0142a case, the DRIPA repeal and First Nations consultation before mineral claims are awarded"
     ]
+  },
+  "2026-12-06": {
+    "timestamp": 1796544958.588352,
+    "date": "2026-12-06",
+    "theme": "Science, Wonder & the Natural World",
+    "focus": "discovery-health",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "Should climate attribution estimates and field monitoring gaps be reported with their uncertainty and limits made visible, and who should verify and carry the cost of those limits?",
+    "riley_position": "Attribution science now gives measurable, actionable numbers on climate events, and the uncertainty range should be printed beside the headline figure; interrupted field records should be published as gap statements that serve as useful baseline information.",
+    "riley_key_evidence": [
+      "The El Ni\u00f1o attribution study in Environmental Research Letters estimates human-caused warming made the 2026-27 El Ni\u00f1o about 6.5 times more likely and about 0.61 degrees stronger, with model estimates ranging from 3.2 to 17.8 times",
+      "The EU study in Communications Earth & Environment puts summer losses at \u20ac112 billion (0.66% of EU gross value added), with 718 of 1,104 regions affected",
+      "Triple-negative breast cancer lacks estrogen, progesterone and HER2 receptors, so a route that does not depend on them matters most to patients with the fewest options"
+    ],
+    "casey_position": "Headlines strip out the uncertainty and caveats that matter for decisions, forecasts are being treated as observed facts, and gap statements and claims of research benefit need an independent reader whose name and date appear on the record.",
+    "casey_key_evidence": [
+      "The 3.23 degree El Ni\u00f1o record is a forecast on the relative Oceanic Ni\u00f1o Index, not an observed value, and the event has not peaked",
+      "Maximilian Auffhammer said the EU estimates indicate possible magnitudes rather than precise forecasts, a caveat the headline dropped; the 2030 projection of \u20ac304 billion a year is a long, weak chain",
+      "The RCSI mouse study showed 4.6-fold lower lung tumour burden but is preclinical, and higher protein levels in metastatic patients may be a symptom of advanced disease rather than a cause"
+    ],
+    "resolution": "They did not fully agree: Riley accepted that the attribution spread and gap statements need better presentation and a second reader, while Casey accepted that a named, dated reviewer is necessary but questioned whether such readers survive beyond the headlines, leaving enforcement and the year-three check unresolved.",
+    "topics_covered": [
+      "Uncertainty ranges in El Ni\u00f1o attribution and how headlines present them",
+      "EU economic losses from extreme weather and limits of the 2030 projection",
+      "Preclinical findings on von Willebrand factor in triple-negative breast cancer",
+      "Detecting life signatures in Europa analogue experiments and mission design",
+      "Gap statements, reviewer roles and baseline records for interrupted field monitoring projects"
+    ]
   }
 }
