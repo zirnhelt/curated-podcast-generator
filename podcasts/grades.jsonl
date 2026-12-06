@@ -1,1 +1,2 @@
 {"date": "2026-12-05", "weekday": "Saturday", "theme": "Cariboo Local Affairs", "model": "claude-haiku-5-5", "overall": 4.333, "dims": {"mission": 4, "source_fidelity": 3, "theme_adherence": 5, "rural_lens": 5, "host_differentiation": 5, "show_values": 4}, "n": 2, "pair_diff": -0.1667}
+{"date": "2026-12-06", "weekday": "Sunday", "theme": "Science, Wonder & the Natural World", "model": "claude-haiku-5-5", "overall": 3.833, "dims": {"mission": 4, "source_fidelity": 4, "theme_adherence": 4, "rural_lens": 3, "host_differentiation": 4, "show_values": 4}, "n": 2, "pair_diff": 0.0}
