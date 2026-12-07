@@ -677,7 +677,7 @@ def _entry_marker(entry: dict) -> str:
 
 
 def _marked_entry(body: Optional[str]) -> Optional[dict]:
-    start = (body or "").find(ENTRY_MARK)
+    start = (body or "").rfind(ENTRY_MARK)   # ours is appended last; model text sits before it
     if start < 0:
         return None
     try:
@@ -695,6 +695,9 @@ def reconcile(env: dict, today: date) -> list[dict]:
         return []
     repo = env["repo"]
     current = {str(e.get("id")): e for e in current_entries(read_ledger(LEDGER_PATH))}
+    # A row lost longer ago than a whole window would have been decided already: don't
+    # resurrect old merges as `measuring` (a wiped ledger would re-judge them all).
+    stale = (today - timedelta(days=env["measurement_days"] + MAX_EXTENSION_DAYS)).isoformat()
     added = []
     for pr in gh("GET", f"repos/{repo}/pulls?state=closed&sort=updated&direction=desc&per_page=100") or []:
         labels = {label.get("name") for label in pr.get("labels", [])}
@@ -704,11 +707,15 @@ def reconcile(env: dict, today: date) -> list[dict]:
             continue
         known = current.get(str(entry["id"]))
         why = f"its ledger row was lost; rebuilt from PR #{pr['number']}"
-        if "auto-tune-revert" in labels and known is not None and known.get("status") != "closed":
+        # The body is editable; the head ref of a merged PR is not. Pin the marker's id to it.
+        head = str((pr.get("head") or {}).get("ref") or "")
+        if ("auto-tune-revert" in labels and known is not None and known.get("status") != "closed"
+                and head == revert_branch(known)):
             blocked = date.fromisoformat(pr["merged_at"][:10]) + timedelta(days=env["retry_block_days"])
             row = dict(known, status="closed", outcome="reverted", revert_pr=pr["number"],
                        decided_at=_now_iso(), blocked_until=blocked.isoformat(), reason=f"reverted; {why}")
-        elif "auto-tune" in labels and known is None:
+        elif ("auto-tune" in labels and known is None and head.startswith("auto-tune/")
+              and head == entry.get("branch") and pr["merged_at"][:10] >= stale):
             row = dict(entry, status="measuring", outcome=None, pr=pr["number"], merged_at=pr["merged_at"],
                        merge_sha=pr.get("merge_commit_sha"), reason=f"merged; measuring; {why}")
         else:
@@ -1101,7 +1108,6 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
     today = today or date.today()
     env = load_envelope()
     repo = env["repo"]
-    reconcile(env, today)
     yesterday = today - timedelta(days=1)
     health = read_ledger(HEALTH_PATH)
     if not any(r.get("date") == yesterday.isoformat() for r in health):
@@ -1110,6 +1116,7 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
             row["cost_per_episode"] = day_cost(env, yesterday)
         append_entry(row, HEALTH_PATH)
         health.append(row)
+    reconcile(env, today)   # after the health row: an API blip must not lose the night
     grades = load_grades(env)
     sd = grader_sd(grades)
     entries = current_entries(read_ledger(LEDGER_PATH))

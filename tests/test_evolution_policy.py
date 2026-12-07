@@ -123,7 +123,7 @@ class _Hub:
 
     def _view(self, n):
         pr = self.prs[n]
-        return dict(pr, head={"sha": f"h{n}"}, labels=[{"name": x} for x in pr["labels"]],
+        return dict(pr, head={"sha": f"h{n}", "ref": pr.get("head_ref", "")}, labels=[{"name": x} for x in pr["labels"]],
                     user={"login": pr.get("author", "github-actions[bot]")})
 
     def __call__(self, method, path, body=None):
@@ -131,6 +131,7 @@ class _Hub:
         if method == "POST" and path == "repos/o/r/pulls":
             n = len(self.prs) + 1
             self.prs[n] = {"number": n, "body": body["body"], "draft": body["draft"], "labels": [],
+                           "head_ref": body["head"],
                            "merged_at": None, "merge_commit_sha": None}
             return {"number": n}
         if m and m.group(3) == "/labels":
@@ -280,6 +281,41 @@ def test_reconcile_ignores_a_marker_in_a_human_pr(ledger_world, monkeypatch):
     assert ev.read_ledger(ev.LEDGER_PATH) == []
 
 
+def test_reconcile_ignores_an_edited_bot_revert_pr(ledger_world, monkeypatch):
+    # An edited body on a genuine bot PR: its marker now names a live change, but the
+    # PR's head ref (immutable once merged) belongs to another id, so nothing closes.
+    hub = _hub(ledger_world, monkeypatch)
+    live = {"id": "live", "mode": "live", "knob": "runtime.k", "old": 1, "new": 2, "direction": 1,
+            "signal": "run_health", "status": "measuring", "outcome": None, "pr": 0,
+            "merged_at": "2026-12-07T12:00:00Z", "merge_sha": "m0"}
+    ev.append_entry(live, ev.LEDGER_PATH)
+    hub.prs[1] = {"number": 1, "body": "Reverts #9" + ev._entry_marker(live), "draft": False,
+                  "labels": ["auto-tune-revert"], "head_ref": "auto-tune-revert/2026-11-01-old-1",
+                  "merged_at": "2026-12-07T13:00:00Z", "merge_commit_sha": "r1"}
+    assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
+    assert ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[0]["status"] == "measuring"
+
+
+def test_reconcile_reads_the_last_marker_not_one_in_model_text(ledger_world, monkeypatch):
+    # The hypothesis (model-written) sits before the real marker; a marker inside it loses.
+    hub = _hub(ledger_world, monkeypatch)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    fake = dict(entry, id="phantom", knob="runtime.other")
+    pr = hub.prs[entry["pr"]]
+    pr["body"] = ev._entry_marker(fake) + pr["body"]
+    ev.LEDGER_PATH.unlink()
+    rows = ev.reconcile(ledger_world["env"], LEDGER_DAY)
+    assert [r["id"] for r in rows] == [entry["id"]]
+
+
+def test_reconcile_does_not_resurrect_old_merges(ledger_world, monkeypatch):
+    hub = _hub(ledger_world, monkeypatch)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    hub.prs[entry["pr"]]["merged_at"] = "2026-11-01T12:00:00Z"
+    ev.LEDGER_PATH.unlink()
+    assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
+
+
 def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
     # X3: a stuck revert used to leave the job green for up to six days.
     assert ev.main(["evaluate"]) == 0
@@ -319,6 +355,8 @@ def test_each_command_commits_its_ledger_rows_even_when_it_fails(command):
     assert commit.get("if") == "always()"
     assert commit["uses"] == "./.github/actions/commit-push"
     assert "evolution/ledger.jsonl" in commit["with"]["paths"]
+    if "evaluate" in command:   # evaluate also records the night's run health
+        assert "evolution/health.jsonl" in commit["with"]["paths"]
     assert commit["with"]["branch"] == "main" and commit["with"]["fatal"] == "true"
 
 
