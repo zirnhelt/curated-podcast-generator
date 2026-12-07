@@ -452,6 +452,7 @@ COST_MULTIPLE = 1.15
 MIN_EVIDENCE_NIGHTS = 7         # kept needs this many graded nights and health rows
 MAX_WINDOW_DAYS = 14            # a short window waits for them until this day, then inconclusive
 MIN_BASELINE_GRADES = 5         # comparable graded nights before the merge, else inconclusive
+MIN_BASELINE_HEALTH = 5         # health rows before the merge, else inconclusive
 BASELINE_LOOKBACK_DAYS = 30     # how far back the baseline may reach past excluded days
 
 
@@ -587,13 +588,14 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
                 if enough(merged + timedelta(days=n))), cap)
     after_g = [r for r in after_g if _day(r) <= end]
     after_h = [r for r in health if merged < _day(r) <= min(today, end)]
+    base_h = baseline_window(health, merged, excluded, days, MIN_BASELINE_HEALTH)
 
     if use_grade and len(base_g) >= MIN_BASELINE_GRADES:
         reason = grade_regressed(base_g, after_g, grader_sd)
         if reason:
             return "revert", reason
     if use_health:
-        reason = health_regressed(baseline_window(health, merged, excluded, days), after_h)
+        reason = health_regressed(base_h, after_h)
         if reason:
             return "revert", reason
 
@@ -609,6 +611,8 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
         model, rubric = grader_key(after_g[-1])
         return "inconclusive", (f"baseline has {len(base_g)} graded nights from grader {model} "
                                 f"(rubric {rubric}); {MIN_BASELINE_GRADES} needed")
+    if use_health and len(base_h) < MIN_BASELINE_HEALTH:
+        return "inconclusive", f"baseline has {len(base_h)} health rows; {MIN_BASELINE_HEALTH} needed"
     envelope_conf = [c for c in confounders if c.get("envelope")]
     if envelope_conf:
         return "inconclusive", "another change touched the envelope: " + ", ".join(c.get("sha", "?")[:7] for c in envelope_conf)
@@ -1248,14 +1252,17 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
         days = env["measurement_days"]
         end = min(today, merged + timedelta(days=max(days, MAX_WINDOW_DAYS)))
         base_g, after_g = comparable_grades(grades, merged, end, excluded, days)
-        base = _aggregate(base_g, baseline_window(health, merged, excluded, days))
+        base = _aggregate(base_g, baseline_window(health, merged, excluded, days, MIN_BASELINE_HEALTH))
         after = _aggregate(after_g, [r for r in health if merged < _day(r) <= end])
         row = dict(entry, baseline=base, after=after, confounders=conf, reason=reason,
                    decided_at=_now_iso(), status="closed")
         if verdict == "revert":
             row["blocked_until"] = (today + timedelta(days=env["retry_block_days"])).isoformat()
-            if entry.get("mode") != "live" or env["mode"] != "live":
+            if entry.get("mode") != "live":
                 row["outcome"] = "would_revert"
+            elif env["mode"] != "live":   # merged live, now paused: never release the lock with it on main
+                row.update(outcome="proposal", status="stuck",
+                           reason=f"live change needs revert but mode is {env['mode']}: {reason}")
             else:
                 try:
                     number = open_revert_pr(repo, dict(entry, reason=reason))

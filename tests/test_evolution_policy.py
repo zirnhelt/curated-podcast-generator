@@ -568,9 +568,10 @@ EV_BASE_G = _ev_nights(EV_MERGED - timedelta(days=7), [3.8] * 7)
 EV_BASE_H = _hrows(EV_MERGED - timedelta(days=7), 7)
 
 
-def _verdict(grades=(), health=(), day=7, signal="both", base_g=EV_BASE_G, excluded=None, conf=()):
+def _verdict(grades=(), health=(), day=7, signal="both", base_g=EV_BASE_G, excluded=None, conf=(),
+             base_h=EV_BASE_H):
     entry = {"id": "e", "merged_at": EV_MERGED.isoformat() + "T12:00:00Z", "signal": signal}
-    return _REAL_DECIDE(entry, list(base_g) + list(grades), EV_BASE_H + list(health), 0.1,
+    return _REAL_DECIDE(entry, list(base_g) + list(grades), list(base_h) + list(health), 0.1,
                         EV_MERGED + timedelta(days=day), list(conf), excluded)
 
 
@@ -712,3 +713,28 @@ def test_other_changes_windows_run_to_their_decision_or_day_14():
     out = ev._excluded_days(entries, "me", 7)
     assert date(2026, 11, 12) in out and date(2026, 11, 13) not in out
     assert date(2026, 12, 4) in out and date(2026, 12, 5) not in out and date(2026, 12, 8) not in out
+
+
+def test_a_thin_health_baseline_is_inconclusive_not_kept():
+    # Review I1: with no health baseline the cost and repair checks were off, so a doubled
+    # cost per episode was kept.
+    doubled = [dict(r, cost_per_episode=2.0) for r in _hrows(EV_AFTER, 7)]
+    every = {EV_MERGED - timedelta(days=i) for i in range(0, ev.BASELINE_LOOKBACK_DAYS + 1)}
+    assert _verdict(health=doubled, signal="run_health", excluded=every)[0] == "inconclusive"
+    verdict, reason = _verdict(_ev_nights(EV_AFTER, [3.8] * 7), doubled, base_h=[])
+    assert verdict == "inconclusive" and "health" in reason
+    four = EV_BASE_H[:4]
+    assert _verdict(health=_hrows(EV_AFTER, 7), signal="run_health", base_h=four)[0] == "inconclusive"
+    assert _verdict(health=doubled, signal="run_health", base_h=EV_BASE_H[:5])[0] == "revert"
+
+
+def test_live_change_judged_in_shadow_mode_stays_stuck(ledger_world, monkeypatch):
+    # Review I2: unsetting EVOLUTION_MODE mid-window closed a live change as would_revert,
+    # releasing the lock with the change still on main.
+    today = _inconclusive_change(ledger_world, monkeypatch, "live")
+    ledger_world["env"]["mode"] = "shadow"
+    row = ev.evaluate(today=today)[0]
+    assert (row["status"], row["outcome"]) == ("stuck", "proposal")
+    assert "inconclusive:" in row["reason"] and "mode is shadow" in row["reason"]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == "chg"
+    assert not [c for c in ledger_world["git"] if c[0] == "revert"]
