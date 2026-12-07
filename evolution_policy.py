@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -108,6 +108,17 @@ def _is_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def _finite(value: Any) -> bool:
+    """A real, finite number. NaN and inf slip past every `<`/`>` bound, and a huge
+    int overflows math.isfinite, so all three read as not finite."""
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def check_knob(knob: dict, old: float, new: float) -> list[str]:
     """Violations of one knob's bounds, step and drift budget; empty means in bounds."""
     if knob.get("proposal_only"):
@@ -117,6 +128,8 @@ def check_knob(knob: dict, old: float, new: float) -> list[str]:
         return [f"not a number: {new!r}"]
     if knob.get("type") == "int" and not _is_int(new):
         return [f"expected int, got {new!r}"]
+    if not _finite(new):
+        return [f"not a finite number: {new!r}"]
     if new < knob["min"] - TOLERANCE:
         out.append(f"{new} below min {knob['min']}")
     if new > knob["max"] + TOLERANCE:
@@ -137,8 +150,8 @@ def check_group(group: dict, old: dict[str, float], new: dict[str, float]) -> li
         return [f"members changed: {sorted(set(new) ^ set(members))}"]
     for name, spec in members.items():
         value = new[name]
-        if not isinstance(value, (int, float)) or isinstance(value, bool):
-            out.append(f"{name} not a number")
+        if not _finite(value):
+            out.append(f"{name} not a finite number: {value!r}")
             continue
         if value < spec["min"] - TOLERANCE or value > spec["max"] + TOLERANCE:
             out.append(f"{name}={value} outside [{spec['min']}, {spec['max']}]")
@@ -149,7 +162,7 @@ def check_group(group: dict, old: dict[str, float], new: dict[str, float]) -> li
         floor = group["floors"].get(name)
         if floor is not None and value < floor - TOLERANCE:
             out.append(f"{name}={value} below floor {floor}")
-    total = sum(v for v in new.values() if isinstance(v, (int, float)))
+    total = sum(v for v in new.values() if _finite(v))
     if not math.isclose(total, group.get("sum", 1.0), abs_tol=1e-6):
         out.append(f"members sum to {total:g}, not {group.get('sum', 1.0)}")
     return out
@@ -169,7 +182,19 @@ def json_changes(old_doc: Any, new_doc: Any, prefix: Optional[list[str]] = None)
         return [c for c in json_changes(old_doc, {}, prefix)]
     if old_doc is None and isinstance(new_doc, dict):
         return [c for c in json_changes({}, new_doc, prefix)]
-    return [] if old_doc == new_doc else [(prefix, old_doc, new_doc)]
+    # The type counts too: 2 -> 2.0 is a change (an int knob must reject it), not a no-op.
+    same = old_doc == new_doc and type(old_doc) is type(new_doc)
+    return [] if same else [(prefix, old_doc, new_doc)]
+
+
+class _Unparseable:
+    """One side of a changed .json file that does not parse (branch_diff)."""
+
+    def __repr__(self) -> str:
+        return "<unparseable JSON>"
+
+
+UNPARSEABLE = _Unparseable()
 
 
 def _matches_any(path: str, patterns: list[str]) -> bool:
@@ -209,6 +234,9 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
     for path, (old_doc, new_doc) in file_docs.items():
         if _matches_any(path, env["forbidden_paths"]):
             continue
+        if old_doc is UNPARSEABLE or new_doc is UNPARSEABLE:
+            reasons.append(f"not valid JSON: {path}")
+            continue
         for key_path, old, new in json_changes(old_doc, new_doc):
             name = _owner(env, path, key_path)
             if name is None:
@@ -221,6 +249,8 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
                 knob = env["knobs"][name]
                 touched[name] = (knob.get("baseline") if old is None else old, new)
 
+    if changed_files and not touched and not reasons:
+        reasons.append("no tunable changed")   # a reformat or a key reorder: nothing moved
     if len(touched) > 1:
         reasons.append(f"more than one envelope entry changed: {sorted(touched)}")
 
@@ -236,6 +266,8 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
             signal = knob["signal"]
             reasons += check_knob(knob, old_value, new_value)
             reasons += _cost_reasons(env, knob, old_value, new_value, projected_monthly_usd)
+        if old_value == new_value:   # 300 -> 300.0: the value did not move
+            reasons.append(f"no change: {knob_name} keeps {old_value}")
 
     return {"auto_ok": not reasons, "knob": knob_name, "old": old_value, "new": new_value,
             "signal": signal, "reasons": reasons}
@@ -261,12 +293,12 @@ def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional
     per_unit = knob.get("cost_per_unit_usd_month")
     if per_unit is None:
         return ["cost-bearing knob has no cost estimate"]
-    if not isinstance(old, (int, float)) or not isinstance(new, (int, float)):
-        return []
+    if not _finite(old) or not _finite(new):
+        return []   # check_knob has already rejected the value
     delta = per_unit * (new - old)
     if delta <= 0:
         return []
-    if projected is None:
+    if projected is None or not _finite(projected):
         return ["cost-bearing change with no spend projection"]
     if projected + delta > env["spend_cap_usd"] + TOLERANCE:
         return [f"projected ${projected + delta:.2f}/month exceeds the ${env['spend_cap_usd']:g} cap"]
@@ -721,34 +753,42 @@ def reconcile(env: dict, today: date) -> list[dict]:
 
 # ── Inputs: diffs, spend, health, grades, confounders ────────────────────────
 
-def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[dict, dict]]]:
-    """Changed files on the branch against origin/main, with JSON files parsed both sides."""
+def _parsed(ref: str, path: str) -> Any:
+    """A file's JSON at a ref: {} when absent there, UNPARSEABLE when it does not parse."""
+    try:
+        text = git("show", f"{ref}:{path}")
+    except GitError:
+        return {}
+    try:
+        return json.loads(text)
+    except ValueError:
+        return UNPARSEABLE
+
+
+def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[Any, Any]]]:
+    """Changed files on the branch against origin/main, with JSON files parsed both sides.
+
+    --no-renames lists a rename as a deletion plus an addition: with rename detection
+    `git mv CLAUDE.md notes.json` lists only notes.json and the hard stop never fires."""
     git("fetch", "--quiet", "origin", "main", branch)
-    files = [f for f in git("diff", "--name-only", f"origin/main...origin/{branch}").splitlines() if f]
-    docs: dict[str, tuple[dict, dict]] = {}
-    for path in files:
-        if not path.endswith(".json"):
-            continue
-        try:
-            old = json.loads(git("show", f"origin/main:{path}"))
-        except (GitError, json.JSONDecodeError):
-            old = {}
-        try:
-            new = json.loads(git("show", f"origin/{branch}:{path}"))
-        except (GitError, json.JSONDecodeError):
-            new = {}
-        docs[path] = (old, new)
+    files = [f for f in git("diff", "--name-only", "--no-renames",
+                            f"origin/main...origin/{branch}").splitlines() if f]
+    docs = {p: (_parsed("origin/main", p), _parsed(f"origin/{branch}", p)) for p in files if p.endswith(".json")}
     return files, docs
 
 
+MIN_COST_ROWS = 7   # fewer nights carrying a finite cost: the spend is unknown
+
+
 def _costs(rows: list[dict], days: int = 30) -> Optional[float]:
-    vals = [r["cost_per_episode"] for r in rows[-days:] if isinstance(r.get("cost_per_episode"), (int, float))]
-    return sum(vals) / len(vals) if vals else None
+    vals = [r["cost_per_episode"] for r in rows[-days:] if _finite(r.get("cost_per_episode"))]
+    return sum(vals) / len(vals) if len(vals) >= MIN_COST_ROWS else None
 
 
 def projected_monthly_usd(env: dict) -> Optional[float]:
     """30 x the mean daily cost of both repos (list price, every vendor: a superset of
-    the Anthropic-only cap, so it errs toward proposals). None when either is unknown."""
+    the Anthropic-only cap, so it errs toward proposals). None when either is unknown;
+    `_cost_reasons` then turns every cost-raising change into a proposal."""
     own = _costs(read_ledger(HEALTH_PATH))
     peer_url = env.get("peer_ledger_url", "").replace("ledger.jsonl", "health.jsonl")
     peer_rows = fetch_peer_ledger(peer_url) if peer_url else None

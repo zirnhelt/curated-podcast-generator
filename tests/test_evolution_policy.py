@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.1.0"
+SHARED_MODULE_VERSION = "1.2.0"
 
 
 @pytest.fixture
@@ -332,3 +332,153 @@ def test_no_pytest_before_the_ledger_is_pushed():
     steps = _evolution_steps()
     last_commit = max(i for i, s in enumerate(steps) if s.get("uses") == "./.github/actions/commit-push")
     assert not any("python -m pytest" in s.get("run", "") for s in steps[:last_commit])
+
+
+# ── Validator holes (fix pair 2: podcast audit #8, #1, #2, #24; feed audit 1, 2) ─
+# Identical block in both repos: a synthetic envelope, so the shared validator is
+# pinned wherever the module ships.
+
+VAL_ENV = {
+    "spend_cap_usd": 35.0,
+    "forbidden_paths": ["CLAUDE.md", ".github/**", "*.py"],
+    "knobs": {
+        "c.n": {"file": "c.json", "path": ["n"], "type": "int", "min": 0, "max": 1000, "max_step": 60,
+                "baseline": 300, "drift_budget": 120, "signal": "run_health"},
+        "c.f": {"file": "c.json", "path": ["f"], "type": "float", "min": 0.0, "max": 1.0, "max_step": 0.1,
+                "baseline": 0.5, "drift_budget": 0.2, "signal": "grade"},
+        "c.cost": {"file": "c.json", "path": ["cost"], "type": "int", "min": 0, "max": 20, "max_step": 2,
+                   "baseline": 10, "drift_budget": 4, "signal": "grade", "cost_bearing": True,
+                   "cost_per_unit_usd_month": 0.5},
+    },
+    "groups": {
+        "w": {"file": "w.json", "path": ["w"], "max_step": 0.1, "drift_budget": 0.2, "floors": {},
+              "sum": 1.0, "signal": "grade",
+              "members": {"a": {"min": 0.0, "max": 1.0, "baseline": 0.5},
+                          "b": {"min": 0.0, "max": 1.0, "baseline": 0.5}}},
+    },
+}
+VAL_DOC = {"n": 300, "f": 0.5, "cost": 10}
+
+
+def _val(new, path="c.json", old=None, projected=0.0):
+    old = VAL_DOC if old is None else old
+    return ev.validate_change(VAL_ENV, [path], {path: (old, new)}, projected)
+
+
+def _git(cwd, *args):
+    import subprocess
+    subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+def test_rename_of_a_hard_stop_file_is_rejected(tmp_path, monkeypatch):
+    import os
+    for key, value in {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                       "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                       "GIT_COMMITTER_EMAIL": "t@t"}.items():
+        monkeypatch.setenv(key, value)
+    origin, work = tmp_path / "origin.git", tmp_path / "work"
+    _git(tmp_path, "init", "--quiet", "--bare", "-b", "main", str(origin))
+    _git(tmp_path, "init", "--quiet", "-b", "main", str(work))
+    (work / "CLAUDE.md").write_text("# Rules every session needs\n" * 20)
+    _git(work, "add", "-A")
+    _git(work, "commit", "--quiet", "-m", "base")
+    _git(work, "remote", "add", "origin", str(origin))
+    _git(work, "push", "--quiet", "origin", "main")
+    _git(work, "checkout", "--quiet", "-b", "auto-tune/x")
+    _git(work, "mv", "CLAUDE.md", "notes.json")
+    _git(work, "commit", "--quiet", "-m", "rename")
+    _git(work, "push", "--quiet", "origin", "auto-tune/x")
+    monkeypatch.setattr(ev, "ROOT", work)
+    files, docs = ev.branch_diff("auto-tune/x")
+    assert "CLAUDE.md" in files and "notes.json" in files
+    v = ev.validate_change(VAL_ENV, files, docs, 0.0)
+    assert not v["auto_ok"]
+    assert "forbidden path: CLAUDE.md" in v["reasons"]
+    assert "not valid JSON: notes.json" in v["reasons"]
+
+
+def test_unparseable_json_is_a_reason():
+    v = ev.validate_change(VAL_ENV, ["c.json"], {"c.json": (VAL_DOC, ev.UNPARSEABLE)}, 0.0)
+    assert not v["auto_ok"] and v["reasons"] == ["not valid JSON: c.json"]
+
+
+@pytest.mark.parametrize("new", [dict(VAL_DOC), {"cost": 10, "f": 0.5, "n": 300}])
+def test_reformat_only_is_no_tunable_changed(new):
+    v = _val(new)
+    assert not v["auto_ok"] and v["knob"] is None
+    assert v["reasons"] == ["no tunable changed"]
+
+
+def test_int_to_float_with_the_same_value_is_rejected():
+    v = _val(dict(VAL_DOC, n=300.0))
+    assert not v["auto_ok"] and v["knob"] == "c.n"
+    assert "expected int, got 300.0" in v["reasons"]
+    assert any(r.startswith("no change") for r in v["reasons"])
+
+
+def test_int_knob_given_a_float_step_is_rejected():
+    v = _val(dict(VAL_DOC, n=330.0))
+    assert not v["auto_ok"] and "expected int, got 330.0" in v["reasons"]
+
+
+def test_float_knob_type_flip_is_no_change():
+    v = _val(dict(VAL_DOC, f=1.0), old=dict(VAL_DOC, f=1))
+    assert not v["auto_ok"] and "no change: c.f keeps 1" in v["reasons"]
+
+
+_REAL_VALIDATE = ev.validate_change
+
+
+def test_shadow_never_records_would_merge_for_a_no_op(ledger_world, monkeypatch):
+    monkeypatch.setattr(ev, "validate_change", _REAL_VALIDATE)
+    monkeypatch.setattr(ev, "load_envelope", lambda path=None: dict(VAL_ENV, **LEDGER_ENV))
+    monkeypatch.setattr(ev, "branch_diff", lambda branch: (["c.json"], {"c.json": (VAL_DOC, dict(VAL_DOC))}))
+    entry = ev.propose("auto-tune/x", "h", "grade", today=LEDGER_DAY)
+    assert entry["outcome"] == "proposal" and entry["status"] == "closed"
+    assert entry["reasons"] == ["no tunable changed"]
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf"), 10 ** 400],
+                         ids=["nan", "inf", "-inf", "huge-int"])
+def test_non_finite_knob_value_is_rejected(bad):
+    v = _val(dict(VAL_DOC, f=bad))
+    assert not v["auto_ok"]
+    assert any("finite" in r for r in v["reasons"]), v["reasons"]
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf")])
+def test_non_finite_group_member_is_rejected(bad):
+    old = {"w": {"a": 0.5, "b": 0.5}}
+    v = ev.validate_change(VAL_ENV, ["w.json"], {"w.json": (old, {"w": {"a": bad, "b": 0.5}})}, 0.0)
+    assert not v["auto_ok"]
+    assert any("a not a finite number" in r for r in v["reasons"]), v["reasons"]
+
+
+@pytest.mark.parametrize("projected", [None, float("nan"), float("inf")])
+def test_unknown_or_non_finite_spend_blocks_a_cost_raise(projected):
+    v = _val(dict(VAL_DOC, cost=12), projected=projected)
+    assert not v["auto_ok"]
+    assert v["reasons"] == ["cost-bearing change with no spend projection"]
+    assert _val(dict(VAL_DOC, cost=8), projected=projected)["auto_ok"]   # cutting cost needs no projection
+
+
+def test_spend_needs_seven_finite_cost_rows():
+    rows = [{"cost_per_episode": 1.0}] * 6
+    assert ev._costs(rows) is None
+    assert ev._costs(rows + [{"cost_per_episode": float("nan")}, {"cost_per_episode": None}]) is None
+    assert ev._costs(rows + [{"cost_per_episode": 2.0}, {"cost_per_episode": float("inf")}]) == pytest.approx(8 / 7)
+
+
+def test_spend_projection_is_none_with_a_thin_peer(monkeypatch, tmp_path):
+    monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
+    (tmp_path / "health.jsonl").write_text("".join(json.dumps({"cost_per_episode": 0.5}) + "\n" for _ in range(10)))
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [{"cost_per_episode": 0.1}] * 3)
+    env = {"peer_ledger_url": "https://x/evolution/ledger.jsonl"}
+    assert ev.projected_monthly_usd(env) is None
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [{"cost_per_episode": 0.1}] * 7)
+    assert ev.projected_monthly_usd(env) == pytest.approx(18.0)
+
+
+def test_huge_int_on_a_cost_knob_is_rejected_not_a_crash():
+    v = _val(dict(VAL_DOC, cost=10 ** 400))
+    assert not v["auto_ok"] and v["reasons"] == [f"not a finite number: {10 ** 400!r}"]
