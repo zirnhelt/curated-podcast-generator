@@ -104,7 +104,7 @@ Notes:
   - the sibling search (siblings never have (a), so (c) decides)
   - the high-impact move
   - centring
-- `DEEP_DIVE_COUNT` stays the bar.
+- The bar is `DEEP_DIVE_COUNT` (4) today. The producer's 12-07 note favours a lower minimum for centring the focus. That is a separate, smaller change (a `FOCUS_MIN_MATCHES` constant, the deep dive still filled to 4 from the theme ranking) and can land before this design; the predicate uses whichever bar is current.
 - The cold open's `_focus_hits` keeps counting keywords in the finished script. It reads the script, not the pool, and it works.
 - `_focus_by_rerank` is removed at the switch; (c) takes its place.
 
