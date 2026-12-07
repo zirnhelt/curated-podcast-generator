@@ -325,6 +325,19 @@ def test_reconcile_adds_no_phantom_beside_a_recorded_merge(ledger_world, monkeyp
     assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
 
 
+def test_non_utf8_json_is_unparseable_not_a_crash(monkeypatch):
+    def bad_git(*args):
+        raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+    monkeypatch.setattr(ev, "git", bad_git)
+    assert ev._parsed("HEAD", "config/x.json") is ev.UNPARSEABLE
+
+
+@pytest.mark.parametrize("bad", [10 ** 400, "high", None])
+def test_direction_never_crashes_on_rejected_group_values(bad):
+    # Against a float baseline a huge int overflows; a string or None has no order.
+    assert ev._direction({"old": {"a": 0.5}, "new": {"a": bad}}) == 0
+
+
 def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
     # X3: a stuck revert used to leave the job green for up to six days.
     assert ev.main(["evaluate"]) == 0

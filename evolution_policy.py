@@ -767,6 +767,8 @@ def _parsed(ref: str, path: str) -> Any:
         text = git("show", f"{ref}:{path}")
     except GitError:
         return {}
+    except UnicodeDecodeError:   # not UTF-8 text, so not JSON either
+        return UNPARSEABLE
     try:
         return json.loads(text)
     except ValueError:
@@ -1012,7 +1014,13 @@ def propose_signals(today: Optional[date] = None) -> Optional[dict]:
 # ── Propose ──────────────────────────────────────────────────────────────────
 
 def _direction(verdict: dict) -> int:
-    old, new = verdict.get("old"), verdict.get("new")
+    try:
+        return _direction_of(verdict.get("old"), verdict.get("new"))
+    except (TypeError, ValueError, OverflowError):   # values the validator already rejected
+        return 0
+
+
+def _direction_of(old: Any, new: Any) -> int:
     if isinstance(old, dict) and isinstance(new, dict):
         deltas = {k: new.get(k, 0) - old.get(k, 0) for k in new}
         if not deltas:
