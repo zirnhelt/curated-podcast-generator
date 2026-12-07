@@ -316,6 +316,15 @@ def test_reconcile_does_not_resurrect_old_merges(ledger_world, monkeypatch):
     assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
 
 
+def test_reconcile_adds_no_phantom_beside_a_recorded_merge(ledger_world, monkeypatch):
+    # An edited marker with a new id on a merge the ledger already records adds nothing.
+    hub = _hub(ledger_world, monkeypatch)
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    pr = hub.prs[entry["pr"]]
+    pr["body"] = pr["body"].replace(entry["id"], "phantom")
+    assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
+
+
 def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
     # X3: a stuck revert used to leave the job green for up to six days.
     assert ev.main(["evaluate"]) == 0

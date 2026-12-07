@@ -715,7 +715,8 @@ def reconcile(env: dict, today: date) -> list[dict]:
             row = dict(known, status="closed", outcome="reverted", revert_pr=pr["number"],
                        decided_at=_now_iso(), blocked_until=blocked.isoformat(), reason=f"reverted; {why}")
         elif ("auto-tune" in labels and known is None and head.startswith("auto-tune/")
-              and head == entry.get("branch") and pr["merged_at"][:10] >= stale):
+              and head == entry.get("branch") and pr["merged_at"][:10] >= stale
+              and not any(e.get("pr") == pr["number"] or e.get("branch") == head for e in current.values())):
             row = dict(entry, status="measuring", outcome=None, pr=pr["number"], merged_at=pr["merged_at"],
                        merge_sha=pr.get("merge_commit_sha"), reason=f"merged; measuring; {why}")
         else:
