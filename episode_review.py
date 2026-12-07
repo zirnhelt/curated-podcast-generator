@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import ast
 import glob
+import hashlib
 import json
 import math
 import os
@@ -1675,6 +1676,8 @@ host_differentiation: the two hosts hold distinct views and voices instead of ag
 show_values: fair, curious and respectful; no hype, scolding or false balance.
 
 Grade the script as written. Return only the JSON object."""
+# Written into every grade row: the evaluator compares grades only within one model and rubric.
+GRADER_RUBRIC_HASH = hashlib.sha256(_GRADER_RUBRIC.encode("utf-8")).hexdigest()[:12]
 _GRADE_SCHEMA = {
     "type": "object",
     "properties": {d: {"type": "integer"} for d in GRADE_DIMENSIONS},
@@ -1724,6 +1727,7 @@ def record_grade(date: str, theme: str, grades: list[dict], path: Path | None = 
         "weekday": datetime.strptime(date, "%Y-%m-%d").strftime("%A"),
         "theme": theme,
         "model": GRADER_MODEL,
+        "rubric": GRADER_RUBRIC_HASH,
         "overall": round(first["overall"], 3),
         "dims": {d: first[d] for d in GRADE_DIMENSIONS if d in first},
         "n": len(grades),

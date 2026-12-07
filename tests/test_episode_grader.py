@@ -63,6 +63,14 @@ def test_record_grade_single(tmp_path):
     assert "pair_diff" not in row
 
 
+
+def test_grade_row_carries_the_rubric_hash(tmp_path):
+    # Fix pair 3 (audit #16): grades compare only within one grader model and rubric.
+    import hashlib
+    row = er.record_grade("2026-12-04", "t", [dict(GOOD, overall=4.0)], tmp_path / "grades.jsonl")
+    assert row["rubric"] == hashlib.sha256(er._GRADER_RUBRIC.encode("utf-8")).hexdigest()[:12]
+    assert json.loads((tmp_path / "grades.jsonl").read_text())["rubric"] == row["rubric"]
+
 def test_shadow_grades_twice_and_records_the_pair(tmp_path, monkeypatch):
     monkeypatch.setattr(er, "GRADES_FILE", tmp_path / "grades.jsonl")
     monkeypatch.setattr(er, "evolution_mode", lambda: "shadow")

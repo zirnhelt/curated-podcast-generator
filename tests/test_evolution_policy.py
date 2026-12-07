@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.2.0"
+SHARED_MODULE_VERSION = "1.3.0"
 
 
 @pytest.fixture
@@ -542,3 +542,173 @@ def test_spend_projection_is_none_with_a_thin_peer(monkeypatch, tmp_path):
 def test_huge_int_on_a_cost_knob_is_rejected_not_a_crash():
     v = _val(dict(VAL_DOC, cost=10 ** 400))
     assert not v["auto_ok"] and v["reasons"] == [f"not a finite number: {10 ** 400!r}"]
+
+
+# ── Evaluator evidence (fix pair 3: podcast audit #15, #16, #18, X4; feed 15, 16, 18, 19, E1) ─
+# Identical block in both repos. Keep needs evidence; inconclusive reverts.
+
+EV_MERGED = date(2026, 12, 8)
+EV_AFTER = EV_MERGED + timedelta(days=1)
+EV_GRADER = {"model": "grader-a", "rubric": "r1"}
+_REAL_DECIDE = ev.decide   # ledger_world stubs decide; these tests run the real one
+
+
+def _ev_nights(first, values, **extra):
+    """One grade row per day from `first`; None = no grade that day."""
+    return [dict(EV_GRADER, date=(first + timedelta(days=i)).isoformat(), overall=v, **extra)
+            for i, v in enumerate(values) if v is not None]
+
+
+def _hrows(first, n):
+    return [{"date": (first + timedelta(days=i)).isoformat(), "failed": False, "repair_minutes": None,
+             "cost_per_episode": 1.0} for i in range(n)]
+
+
+EV_BASE_G = _ev_nights(EV_MERGED - timedelta(days=7), [3.8] * 7)
+EV_BASE_H = _hrows(EV_MERGED - timedelta(days=7), 7)
+
+
+def _verdict(grades=(), health=(), day=7, signal="both", base_g=EV_BASE_G, excluded=None, conf=()):
+    entry = {"id": "e", "merged_at": EV_MERGED.isoformat() + "T12:00:00Z", "signal": signal}
+    return _REAL_DECIDE(entry, list(base_g) + list(grades), EV_BASE_H + list(health), 0.1,
+                        EV_MERGED + timedelta(days=day), list(conf), excluded)
+
+
+def test_kept_needs_seven_graded_nights_and_seven_health_rows():
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 7))[0] == "kept"
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 6), _hrows(EV_AFTER, 7))[0] == "continue"
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 6))[0] == "continue"
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), signal="grade")[0] == "kept"
+    # Audit #15 probe G: a run-health change with no health rows was kept.
+    assert _verdict(signal="run_health")[0] == "continue"
+    assert _verdict(signal="run_health", day=14)[0] == "inconclusive"
+
+
+def test_a_short_window_waits_and_keeps_once_the_evidence_is_in():
+    grades = _ev_nights(EV_AFTER, [3.8, None, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8])   # the 7th night is day 8
+    assert _verdict(grades, _hrows(EV_AFTER, 8), day=7)[0] == "continue"
+    assert _verdict(grades, _hrows(EV_AFTER, 8), day=8)[0] == "kept"
+
+
+def test_six_graded_nights_at_day_14_is_inconclusive():
+    grades = _ev_nights(EV_AFTER, [3.8, None] * 6)
+    assert _verdict(grades, _hrows(EV_AFTER, 14), day=13)[0] == "continue"
+    verdict, reason = _verdict(grades, _hrows(EV_AFTER, 14), day=14)
+    assert verdict == "inconclusive" and "6 graded nights" in reason
+
+
+def test_a_regression_still_reverts_before_day_7():
+    assert _verdict(_ev_nights(EV_AFTER, [3.0] * 3), _hrows(EV_AFTER, 3), day=3)[0] == "revert"
+
+
+def test_a_baseline_of_four_comparable_nights_is_inconclusive():
+    thin = _ev_nights(EV_MERGED - timedelta(days=7), [3.8, None, None, 3.8, None, 3.8, 3.8])
+    verdict, reason = _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 7), base_g=thin)
+    assert verdict == "inconclusive" and "baseline" in reason
+    # A collapse with no usable baseline is never kept either (it used to be: no grade revert possible).
+    assert _verdict(_ev_nights(EV_AFTER, [1.0] * 7), _hrows(EV_AFTER, 7), base_g=thin)[0] == "inconclusive"
+    assert _verdict(_ev_nights(EV_AFTER, [1.0] * 7), _hrows(EV_AFTER, 7), base_g=[])[0] == "inconclusive"
+
+
+def test_rows_from_another_model_or_rubric_are_not_counted():
+    mixed = ([dict(r, model="grader-b") for r in EV_BASE_G[:3]]
+             + [dict(r, rubric="r2") for r in EV_BASE_G[3:5]] + EV_BASE_G[5:])
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 7), base_g=mixed)[0] == "inconclusive"
+    # Neither is a night graded by another grader inside the window.
+    after = _ev_nights(EV_AFTER, [3.8] * 6) + _ev_nights(EV_AFTER + timedelta(days=6), [3.8], model="grader-b")
+    assert _verdict(after, _hrows(EV_AFTER, 7))[0] == "continue"
+    # A row without a rubric matches only rows also without one.
+    legacy = [{k: v for k, v in r.items() if k != "rubric"} for r in EV_BASE_G]
+    assert ev.grader_key(legacy[0]) == ("grader-a", None)
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 7), base_g=legacy)[0] == "inconclusive"
+    legacy_after = [{k: v for k, v in r.items() if k != "rubric"} for r in _ev_nights(EV_AFTER, [3.8] * 7)]
+    assert _verdict(legacy_after, _hrows(EV_AFTER, 7), base_g=legacy)[0] == "kept"
+
+
+def test_baseline_window_reaches_past_excluded_days():
+    rows = _ev_nights(EV_MERGED - timedelta(days=20), list(range(1, 21)))   # day -k holds 21 - k
+    window = ev.baseline_window(rows, EV_MERGED, {EV_MERGED - timedelta(days=2)})
+    assert [r["overall"] for r in window] == [13, 14, 15, 16, 17, 18, 20]
+    sparse = _ev_nights(EV_MERGED - timedelta(days=14), [3.8] * 5)          # days -14 .. -10
+    assert len(ev.baseline_window(sparse, EV_MERGED, set(), 7, 5)) == 5
+    too_old = _ev_nights(EV_MERGED - timedelta(days=ev.BASELINE_LOOKBACK_DAYS + 1), [3.8])
+    assert ev.baseline_window(too_old, EV_MERGED, set(), 7, 5) == []
+
+
+def test_probe2_collapse_after_a_back_to_back_change_reverts():
+    # Feed audit E1: merged the day the previous change closed, so its window covers
+    # this baseline. The baseline now reaches past it, and the collapse reverts.
+    excluded = {EV_MERGED - timedelta(days=i) for i in range(0, 9)}
+    older = _ev_nights(EV_MERGED - timedelta(days=16), [3.8] * 7)
+    collapse = _ev_nights(EV_AFTER, [1.3] * 7)
+    assert _verdict(collapse, _hrows(EV_AFTER, 7), base_g=older + EV_BASE_G, excluded=excluded)[0] == "revert"
+    # Nothing comparable within the lookback: inconclusive, never kept.
+    assert _verdict(collapse, _hrows(EV_AFTER, 7), excluded=excluded)[0] == "inconclusive"
+
+
+def _inconclusive_change(world, monkeypatch, mode):
+    world["env"]["mode"] = mode
+    ev.append_entry({"id": "chg", "mode": mode, "knob": "runtime.k", "old": 1, "new": 2, "direction": 1,
+                     "signal": "both", "status": "measuring", "outcome": "would_merge" if mode == "shadow" else None,
+                     "pr": 0, "merged_at": EV_MERGED.isoformat() + "T12:00:00Z", "merge_sha": "m0"},
+                    ev.LEDGER_PATH)
+    grades = EV_BASE_G + _ev_nights(EV_AFTER, [3.8, None] * 6)   # 6 graded nights by day 14
+    monkeypatch.setattr(ev, "load_grades", lambda env: grades)
+    monkeypatch.setattr(ev, "decide", _REAL_DECIDE)
+    ev.HEALTH_PATH.write_text("".join(json.dumps(r) + "\n" for r in EV_BASE_H + _hrows(EV_AFTER, 13)))
+    return EV_MERGED + timedelta(days=14)
+
+
+def test_live_inconclusive_opens_the_revert_and_blocks_the_retry(ledger_world, monkeypatch):
+    world = ledger_world
+    today = _inconclusive_change(world, monkeypatch, "live")
+    hub = _hub(world, monkeypatch)
+    row = ev.evaluate(today=today)[0]
+    assert (row["status"], row["outcome"], row["revert_pr"]) == ("closed", "reverted", 1)
+    assert row["reason"].startswith("inconclusive:")
+    assert row["blocked_until"] == (today + timedelta(days=14)).isoformat()
+    assert ("revert", "--no-edit", "m0") in world["git"]
+    assert "auto-tune-revert" in hub.prs[1]["labels"] and "inconclusive:" in hub.prs[1]["body"]
+
+
+def test_live_inconclusive_whose_revert_fails_keeps_the_lock(ledger_world, monkeypatch):
+    world = ledger_world
+    today = _inconclusive_change(world, monkeypatch, "live")
+    _hub(world, monkeypatch)
+
+    def git(*args):
+        world["git"].append(args)
+        if args[0] == "revert":
+            raise ev.GitError("CONFLICT")
+        return ""
+    monkeypatch.setattr(ev, "git", git)
+    row = ev.evaluate(today=today)[0]
+    assert row["status"] == "stuck" and "inconclusive:" in row["reason"]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == "chg"
+
+
+def test_shadow_inconclusive_is_would_revert(ledger_world, monkeypatch):
+    today = _inconclusive_change(ledger_world, monkeypatch, "shadow")
+    row = ev.evaluate(today=today)[0]
+    assert (row["status"], row["outcome"]) == ("closed", "would_revert")
+    assert row["reason"].startswith("inconclusive:")
+    assert row["blocked_until"] == (today + timedelta(days=14)).isoformat()
+    assert not [c for c in ledger_world["git"] if c[0] == "revert"]
+
+
+def test_one_bad_grade_line_drops_only_that_line(monkeypatch):
+    # Feed audit 19: one bad line used to drop every grade; the peer ledger still fails closed.
+    import io
+    body = b'{"date": "2026-12-01", "overall": 3.8}\nnot json\n{"date": "2026-12-02", "overall": 3.9}\n'
+    monkeypatch.setattr(ev.urllib.request, "urlopen", lambda url, timeout, context: io.BytesIO(body))
+    assert [r["date"] for r in ev.load_grades({"grades_source": "https://x/grades.jsonl"})] == \
+        ["2026-12-01", "2026-12-02"]
+    assert ev.fetch_peer_ledger("https://x/ledger.jsonl") is None
+
+
+def test_other_changes_windows_run_to_their_decision_or_day_14():
+    entries = [{"id": "a", "merged_at": "2026-11-01T12:00:00Z", "decided_at": "2026-11-12T17:00:00Z"},
+               {"id": "b", "merged_at": "2026-11-20T12:00:00Z"}, {"id": "me", "merged_at": "2026-12-08"}]
+    out = ev._excluded_days(entries, "me", 7)
+    assert date(2026, 11, 12) in out and date(2026, 11, 13) not in out
+    assert date(2026, 12, 4) in out and date(2026, 12, 5) not in out and date(2026, 12, 8) not in out

@@ -32,13 +32,14 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -379,8 +380,9 @@ def _holds(entry: dict, peer: bool = False) -> bool:
     return not peer or entry.get("signal") != "run_health"
 
 
-def fetch_peer_ledger(url: str, timeout: float = 10) -> Optional[list[dict]]:
-    """The other repo's ledger, or None on any failure (the caller treats None as locked)."""
+def fetch_peer_ledger(url: str, timeout: float = 10, skip_bad: bool = False) -> Optional[list[dict]]:
+    """The other repo's ledger, or None on any failure (the caller treats None as locked).
+    `skip_bad` drops unreadable lines instead (grades: one bad line must not drop them all)."""
     if not url:
         return None
     try:
@@ -395,6 +397,8 @@ def fetch_peer_ledger(url: str, timeout: float = 10) -> Optional[list[dict]]:
         try:
             row = json.loads(line)
         except json.JSONDecodeError:
+            if skip_bad:
+                continue
             return None   # a half-served file is not evidence the lock is free
         if isinstance(row, dict):
             rows.append(row)
@@ -436,25 +440,66 @@ def retry_blocked(ledger: list[dict], knob: str, direction: int, today: date) ->
 
 
 # ── Evaluator ────────────────────────────────────────────────────────────────
-# Grades are {date, overall}; health rows are {date, failed, repair_minutes,
-# cost_per_episode}. Thresholds are the spec's (design §5).
+# Grades are {date, overall, model, rubric}; health rows are {date, failed,
+# repair_minutes, cost_per_episode}. Thresholds are the spec's (design §5). No keep
+# without evidence: an `inconclusive` change is reverted like a regression.
 
 GRADE_FLOOR_DROP = 0.3          # points on the 1-5 scale
 GRADE_SD_MULTIPLE = 2.0
 CONSECUTIVE = 3
 REPAIR_MULTIPLE = 2.0
 COST_MULTIPLE = 1.15
-MAX_EXTENSION_DAYS = 3          # a sparse window may run to 7 + 3 days
+MIN_EVIDENCE_NIGHTS = 7         # kept needs this many graded nights and health rows
+MAX_WINDOW_DAYS = 14            # a short window waits for them until this day, then inconclusive
+MIN_BASELINE_GRADES = 5         # comparable graded nights before the merge, else inconclusive
+BASELINE_LOOKBACK_DAYS = 30     # how far back the baseline may reach past excluded days
 
 
 def _day(row: dict) -> date:
     return date.fromisoformat(str(row["date"])[:10])
 
 
-def baseline_window(series: list[dict], merged_at: date, excluded: set[date], days: int = 7) -> list[dict]:
-    """The `days` before the merge day, minus days inside another change's window."""
-    start = merged_at - timedelta(days=days)
-    return [r for r in series if start <= _day(r) < merged_at and _day(r) not in excluded]
+def baseline_window(series: list[dict], merged_at: date, excluded: set[date], days: int = 7,
+                    need: int = 0) -> list[dict]:
+    """Rows from the `days` days before the merge that lie outside other changes' windows,
+    reaching further back (at most BASELINE_LOOKBACK_DAYS) until those days hold `need` rows."""
+    by_day: dict[date, list[dict]] = {}
+    for r in series:
+        by_day.setdefault(_day(r), []).append(r)
+    out: list[dict] = []
+    used = 0
+    for back in range(1, BASELINE_LOOKBACK_DAYS + 1):
+        if used >= days and len(out) >= need:
+            break
+        d = merged_at - timedelta(days=back)
+        if d not in excluded:
+            out += by_day.get(d, [])
+            used += 1
+    return sorted(out, key=_day)
+
+
+def grader_key(row: dict) -> tuple:
+    """Grades compare only within one grader: the same `model` and `rubric` (absent matches absent)."""
+    return (row.get("model"), row.get("rubric"))
+
+
+def _graded(rows: list[dict]) -> list[dict]:
+    """One graded row per night (the last written), oldest first."""
+    nights = {_day(r): r for r in rows if _finite(r.get("overall"))}
+    return [nights[d] for d in sorted(nights)]
+
+
+def comparable_grades(grades: list[dict], merged: date, end: date, excluded: set[date],
+                      days: int = 7) -> tuple[list[dict], list[dict]]:
+    """(baseline, after): graded nights from the after window's commonest grader (ties go to
+    the latest); the baseline holds only that grader's nights, reaching back for enough of them."""
+    after = _graded([r for r in grades if merged < _day(r) <= end])
+    if not after:
+        return [], []
+    key = Counter(grader_key(r) for r in reversed(after)).most_common(1)[0][0]
+    same = _graded([r for r in grades if grader_key(r) == key])
+    return (baseline_window(same, merged, excluded, days, MIN_BASELINE_GRADES),
+            [r for r in after if grader_key(r) == key])
 
 
 def _mean(values: list[float]) -> Optional[float]:
@@ -518,41 +563,56 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
            confounders: list[dict], excluded: Optional[set[date]] = None, days: int = 7) -> tuple[str, str]:
     """continue | revert | kept | inconclusive, with the reason.
 
-    A regression reverts even with confounders present (reverting a doubtful change
-    is safe); a clean window with an envelope-touching confounder is inconclusive.
+    A regression reverts at any point, confounders or not (reverting a doubtful change is
+    safe). Keeping needs evidence: MIN_EVIDENCE_NIGHTS graded nights (grade signal) and
+    health rows (health signal), and a baseline of MIN_BASELINE_GRADES nights from the
+    same grader. A short window waits until MAX_WINDOW_DAYS; without the evidence then,
+    or with an envelope-touching confounder, it is inconclusive (the caller reverts it).
     """
     merged = date.fromisoformat(str(entry["merged_at"])[:10])
     excluded = excluded or set()
     signal = entry.get("signal", "both")
     use_grade = signal in GRADE_SIGNALS
     use_health = signal in ("run_health", "both")
-
     elapsed = (today - merged).days
-    graded_days = {_day(r) for r in grades if merged < _day(r) <= today}
-    missing = max(0, min(elapsed, days) - len([d for d in graded_days if d <= merged + timedelta(days=days)]))
-    window = days + (min(missing, MAX_EXTENSION_DAYS) if use_grade else 0)
-    end = merged + timedelta(days=window)
+    cap = merged + timedelta(days=max(days, MAX_WINDOW_DAYS))
+    base_g, after_g = comparable_grades(grades, merged, min(today, cap), excluded, days)
+    health_days = sorted({_day(r) for r in health if merged < _day(r) <= min(today, cap)})
 
-    def after(series: list[dict]) -> list[dict]:
-        return [r for r in series if merged < _day(r) <= min(today, end)]
+    def enough(d: date) -> bool:
+        return ((not use_grade or sum(_day(r) <= d for r in after_g) >= MIN_EVIDENCE_NIGHTS)
+                and (not use_health or sum(x <= d for x in health_days) >= MIN_EVIDENCE_NIGHTS))
+    # The window closes on the first day from `days` on that holds the evidence, else at the cap.
+    end = next((merged + timedelta(days=n) for n in range(days, (cap - merged).days + 1)
+                if enough(merged + timedelta(days=n))), cap)
+    after_g = [r for r in after_g if _day(r) <= end]
+    after_h = [r for r in health if merged < _day(r) <= min(today, end)]
 
-    if use_grade:
-        reason = grade_regressed(baseline_window(grades, merged, excluded, days), after(grades), grader_sd)
+    if use_grade and len(base_g) >= MIN_BASELINE_GRADES:
+        reason = grade_regressed(base_g, after_g, grader_sd)
         if reason:
             return "revert", reason
     if use_health:
-        reason = health_regressed(baseline_window(health, merged, excluded, days), after(health))
+        reason = health_regressed(baseline_window(health, merged, excluded, days), after_h)
         if reason:
             return "revert", reason
 
-    if today < end:
-        return "continue", f"day {elapsed} of {window}"
-    if use_grade and len(after(grades)) < CONSECUTIVE:
-        return "inconclusive", f"only {len(after(grades))} graded episodes in the window"
+    if elapsed < days:
+        return "continue", f"day {elapsed} of {days}"
+    short = ([f"{len(after_g)} graded nights"] if use_grade and len(after_g) < MIN_EVIDENCE_NIGHTS else []) \
+        + ([f"{len(health_days)} health rows"] if use_health and len(health_days) < MIN_EVIDENCE_NIGHTS else [])
+    if short:
+        if today < cap:
+            return "continue", f"day {elapsed}: {' and '.join(short)} of {MIN_EVIDENCE_NIGHTS} needed"
+        return "inconclusive", f"only {' and '.join(short)} by day {elapsed}; {MIN_EVIDENCE_NIGHTS} needed"
+    if use_grade and len(base_g) < MIN_BASELINE_GRADES:
+        model, rubric = grader_key(after_g[-1])
+        return "inconclusive", (f"baseline has {len(base_g)} graded nights from grader {model} "
+                                f"(rubric {rubric}); {MIN_BASELINE_GRADES} needed")
     envelope_conf = [c for c in confounders if c.get("envelope")]
     if envelope_conf:
         return "inconclusive", "another change touched the envelope: " + ", ".join(c.get("sha", "?")[:7] for c in envelope_conf)
-    return "kept", f"no regression over {window} days"
+    return "kept", f"no regression over {(end - merged).days} days"
 
 
 def backtest(change_history: list[dict], health: list[dict]) -> list[dict]:
@@ -729,7 +789,7 @@ def reconcile(env: dict, today: date) -> list[dict]:
     current = {str(e.get("id")): e for e in current_entries(read_ledger(LEDGER_PATH))}
     # A row lost longer ago than a whole window would have been decided already: don't
     # resurrect old merges as `measuring` (a wiped ledger would re-judge them all).
-    stale = (today - timedelta(days=env["measurement_days"] + MAX_EXTENSION_DAYS)).isoformat()
+    stale = (today - timedelta(days=max(env["measurement_days"], MAX_WINDOW_DAYS))).isoformat()
     added = []
     for pr in gh("GET", f"repos/{repo}/pulls?state=closed&sort=updated&direction=desc&per_page=100") or []:
         labels = {label.get("name") for label in pr.get("labels", [])}
@@ -852,7 +912,7 @@ def load_grades(env: dict) -> list[dict]:
     """Per-episode grades: the podcast's podcasts/grades.jsonl (local path or raw URL)."""
     source = env.get("grades_source", "")
     if source.startswith("http"):
-        return fetch_peer_ledger(source) or []
+        return fetch_peer_ledger(source, skip_bad=True) or []
     return read_ledger(ROOT / source) if source else []
 
 
@@ -1143,12 +1203,15 @@ def open_revert_pr(repo: str, entry: dict) -> int:
 
 
 def _excluded_days(entries: list[dict], current_id: str, days: int) -> set[date]:
+    """Every other change's window: merge day to its decision, or to the day-14 cap if undecided."""
     out: set[date] = set()
     for e in entries:
         if e.get("id") == current_id or not e.get("merged_at"):
             continue
         start = date.fromisoformat(str(e["merged_at"])[:10])
-        out |= {start + timedelta(days=i) for i in range(days + 1)}
+        stop = (date.fromisoformat(str(e["decided_at"])[:10]) if e.get("decided_at")
+                else start + timedelta(days=max(days, MAX_WINDOW_DAYS)))
+        out |= {start + timedelta(days=i) for i in range((stop - start).days + 1)}
     return out
 
 
@@ -1180,9 +1243,13 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
         verdict, reason = decide(entry, grades, health, sd, today, conf, excluded, env["measurement_days"])
         if verdict == "continue":
             continue
-        base = _aggregate(baseline_window(grades, merged, excluded), baseline_window(health, merged, excluded))
-        after_rows = [r for r in grades if merged < _day(r) <= today]
-        after = _aggregate(after_rows, [r for r in health if merged < _day(r) <= today])
+        if verdict == "inconclusive":   # no keep without evidence: revert it like a regression
+            verdict, reason = "revert", f"inconclusive: {reason}"
+        days = env["measurement_days"]
+        end = min(today, merged + timedelta(days=max(days, MAX_WINDOW_DAYS)))
+        base_g, after_g = comparable_grades(grades, merged, end, excluded, days)
+        base = _aggregate(base_g, baseline_window(health, merged, excluded, days))
+        after = _aggregate(after_g, [r for r in health if merged < _day(r) <= end])
         row = dict(entry, baseline=base, after=after, confounders=conf, reason=reason,
                    decided_at=_now_iso(), status="closed")
         if verdict == "revert":
@@ -1191,7 +1258,7 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
                 row["outcome"] = "would_revert"
             else:
                 try:
-                    number = open_revert_pr(repo, entry)
+                    number = open_revert_pr(repo, dict(entry, reason=reason))
                     ok, why, _ = _ci_then_merge(repo, number, revert_branch(entry))
                 except (GitError, GhError) as exc:
                     ok, why, number = False, str(exc)[:200], None
