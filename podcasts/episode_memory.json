@@ -1,44 +1,4 @@
 {
-  "2026-11-01": {
-    "timestamp": 1793520966.296985,
-    "topics": [
-      "[Williams Lake Tribune] Pile burning throughout the Chilcoti",
-      "[Williams Lake Tribune] Downtown Trick r Treat returns in Wi",
-      "[My Cariboo Now] Ottawa designates Roberts Bank Terminal 2 e",
-      "[100 Mile Free Press] Traditional salmon fishing documented ",
-      "[Williams Lake Tribune] Cow Moose Sign Project founder honou",
-      "https://www.stuff.co.nz/nz-news/361052613/very-strong-el-nin",
-      "Record-breaking high tides spark chaos \u2013 and kayak commutes ",
-      "Super El Ni\u00f1o could kill 870,000 people around the world, wa"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-01",
-    "focus": "discovery-health",
-    "focus_name": "Discovery, Health & How Science Works"
-  },
-  "2026-11-02": {
-    "timestamp": 1793607355.412404,
-    "topics": [
-      "[My Cariboo Now] Chief Leah Stump seeks fourth term in upcom",
-      "[Quesnel Cariboo Observer] Quesnel\u2019s Ice Breaker Bonspiel, a",
-      "[TechRadar] Australian government introduces Digital Duty of",
-      "[Boing Boing] Glasgow museum pulls its mummies, citing lack ",
-      "The Tyee Podcast: Inside Canada\u2019s AI Data Centre Fervour",
-      "[My Cariboo Now] Williams Lake Councillors give farewells in",
-      "AI",
-      "infrastructure"
-    ],
-    "themes": [
-      "rural development"
-    ],
-    "date": "2026-11-02",
-    "focus": "words-journalism",
-    "focus_name": "Writing, Journalism & Podcasting"
-  },
   "2026-11-03": {
     "timestamp": 1793693720.422926,
     "topics": [
@@ -738,5 +698,25 @@
     "date": "2026-12-06",
     "focus": "discovery-health",
     "focus_name": "Discovery, Health & How Science Works"
+  },
+  "2026-12-07": {
+    "timestamp": 1796631424.437553,
+    "topics": [
+      "[Williams Lake Tribune] LETTER: Friends of Williams Lake Lib",
+      "[IndigiNews] Geraldine Russ brings Haida culture to MasterCh",
+      "[Nieman Storyboard] A voice so strong it doesn\u2019t need a byli",
+      "[FlowingData] Content and creation",
+      "[Nieman Lab] Creator collaborations will price out most of n",
+      "[Hyperallergic] Why Did the US Stop Tracking Its Trillion-Do",
+      "[ABC News] Can Australia's summer music festivals weather th",
+      "[NYT Well] She Put Aging Women\u2019s Bodies on Display. The Art "
+    ],
+    "themes": [
+      "rural development",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-07",
+    "focus": "words-journalism",
+    "focus_name": "Books, Libraries & Podcasting"
   }
 }
