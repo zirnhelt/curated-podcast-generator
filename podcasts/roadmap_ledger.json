@@ -917,8 +917,8 @@
       "title": "Open-Meteo outage left Horsefly with no weather figure and no spoken fallback line.",
       "detail": "On 2026-12-01 Open-Meteo did not answer, so the script used Environment Canada's forecast with Williams Lake leading and Horsefly receiving no figure at all. The weather segment has no path for a community missing from the fallback source, so a Horsefly listener heard no local temperature. The fix direction is a second weather source for the Cariboo communities, or a spoken fallback line when a community has no figure, rather than silently omitting it.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-01",
       "seen": [
         "2026-12-01",
@@ -956,7 +956,22 @@
       "last_seen": "2026-12-06",
       "signal": "degraded:script/cold-open-greeting",
       "signal_seen": "2026-12-06"
+    },
+    {
+      "id": "correction-guard-removes-beats-without-queue",
+      "title": "The correction guard removes correction beats even when no listener correction is queued.",
+      "detail": "On the 2026-12-07 run the script/correction-guard degrade row recorded removal of 1 correction beat with no listener correction queued, so the beat was dropped from the episode with nothing to replace it. The facts do not say why the guard fired without a queued correction, so the cause is not established here. Closing this means checking whether the guard should only strip beats when a matching queued correction exists, and either gating removal on that condition or logging the trigger reason alongside the degrade row.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-07",
+      "seen": [
+        "2026-12-07"
+      ],
+      "signal": "degraded:script/correction-guard",
+      "signal_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
     }
   ],
-  "updated": "2026-12-06"
+  "updated": "2026-12-07"
 }
