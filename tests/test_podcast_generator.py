@@ -8309,15 +8309,33 @@ class TestRecentColdOpens:
         (d / f"podcast_script_{day}_theme.txt").write_text(
             f"# Theme: x\n\n**COLD OPEN**\n**RILEY:** {line}\n\n**WELCOME**\n", encoding="utf-8")
 
-    def test_lists_the_past_week_greeting_and_closer(self, tmp_path, monkeypatch):
+    def test_lists_the_past_week_opening_and_closing_words(self, tmp_path, monkeypatch):
         import podcast_generator as pg
         monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
         self._write(tmp_path, "2026-10-13", "Hey there, welcome in. Today we've got orcas. That and more, coming right up.")
         self._write(tmp_path, "2026-10-01", "Too old. Not listed.")
         self._write(tmp_path, "2026-10-14", "Today itself. Not listed.")
         out = pg._format_recent_cold_opens("2026-10-14")
-        assert "Hey there, welcome in. … That and more, coming right up." in out
+        assert "Openings: Hey there…" in out
+        assert "Closings: …coming right up." in out
         assert "Too old" not in out and "Today itself" not in out
+
+    def test_no_past_sentence_is_listed_whole(self, tmp_path, monkeypatch):
+        """2026-12-06: the teaser repeated Friday's listed greeting word for word, and
+        its retry repeated Saturday's. A fragment names what to avoid; a sentence is
+        something to copy."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        friday = "Snow's on the Cariboo roofs, and it's Friday, so we're on wildfire."
+        saturday = "Morning from the Cariboo, where the frost is sitting thick on the fence rails."
+        self._write(tmp_path, "2026-12-04", f"{friday} Today we've got orcas. Stay with us.")
+        self._write(tmp_path, "2026-12-05", f"{saturday} Today we've got a vote. Stay with us.")
+        out = pg._format_recent_cold_opens("2026-12-06")
+        assert "Snow's on…" in out and "Morning from…" in out
+        assert "Cariboo" not in out and "fence rails" not in out
+        # The listed opening words are the ones the retry checks.
+        recent = pg._recent_cold_open_greetings("2026-12-06")
+        assert pg._repeated_greeting("Morning from the Cariboo, and it's Sunday.", recent)
 
     def test_empty_when_nothing_aired(self, tmp_path, monkeypatch):
         import podcast_generator as pg
@@ -8331,7 +8349,8 @@ class TestRecentColdOpens:
         for day in ("2026-11-27", "2026-11-28", "2026-11-29"):
             self._write(tmp_path, day, "Hey there, good to have you. Today we've got orcas. Stay with us.")
         out = pg._format_recent_cold_opens("2026-11-30")
-        assert out.count("Hey there, good to have you.") == 1
+        assert out.count("Hey there…") == 1
+        assert out.count("…Stay with us.") == 1
 
     def test_a_greeting_repeats_on_its_opening_words_or_whole(self):
         import podcast_generator as pg
