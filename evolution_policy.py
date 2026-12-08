@@ -41,7 +41,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.7.0"
+__version__ = "1.7.1"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -736,9 +736,9 @@ def false_revert_backtest(grades: list[dict], health: list[dict], start: date, t
                           sd: float = 0.3) -> Counter:
     """Spec §9 (feed audit E3): a no-op change "merged" on every night from `start`, judged one
     evaluate day at a time as `evaluate` would. Counts kept / regression / inconclusive /
-    no data / open. Nothing before `start` is read. Windows overlap: not independent samples."""
-    grades = [r for r in grades if _day(r) >= start]
-    health = [r for r in health if _day(r) >= start]
+    no data / open. `start` bounds which windows count; their baselines read earlier rows,
+    as `decide` does in `evaluate` (review-fix7 I1). Confounders are not replayed.
+    Windows overlap: not independent samples."""
     out: Counter = Counter()
     for n in range((today - start).days):
         merged = start + timedelta(days=n)
@@ -1610,7 +1610,7 @@ def _backtest_line(env: dict, ledger: list[dict], start: date, today: date) -> s
         return f"False-revert backtest since {start}: no no-op window has closed yet ({c['open']} open)."
     reverted = c["regression"] + c["inconclusive"]
     return (f"False-revert backtest since {start} ({'grade and run health' if signal == 'both' else 'run health only'}"
-            f", windows overlap): {reverted} of {closed} closed no-op windows would have reverted "
+            f", windows overlap, confounders not replayed): {reverted} of {closed} closed no-op windows would have reverted "
             f"({reverted / closed:.0%}), {c['regression']} on a regression ({c['regression'] / closed:.0%}); "
             f"{c['no data']} no-data windows left out, {c['open']} still open.")
 

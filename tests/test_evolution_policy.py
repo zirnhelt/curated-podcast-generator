@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.7.0"
+SHARED_MODULE_VERSION = "1.7.1"
 
 
 @pytest.fixture
@@ -1419,27 +1419,30 @@ P7_START = date(2026, 12, 1)
 
 def test_the_backtest_replays_no_op_windows():
     # Spec §9 / feed audit E3: with no change applied, how often would the rule revert?
+    # The marker bounds which windows count; baselines read earlier rows, as decide() does
+    # in evaluate (review-fix7 I1).
     s = P7_START
-    health = _p7_health(s, 20, failed={s + timedelta(days=18)})
+    health = _p7_health(s - timedelta(days=7), 27, failed={s + timedelta(days=18)})
     out = ev.false_revert_backtest([], health, s, s + timedelta(days=20), signal="run_health")
-    # m = s..s+4: thin baseline (inconclusive); s+5..s+10 kept before the failed night;
-    # s+11..s+17 see it (regression); s+18, s+19 still open.
-    assert out == {"inconclusive": 5, "kept": 6, "regression": 7, "open": 2}
+    # m = s..s+10 kept before the failed night; s+11..s+17 see it; s+18, s+19 still open.
+    assert out == {"kept": 11, "regression": 7, "open": 2}
 
 
 def test_the_backtest_counts_no_data_apart():
     s = P7_START
-    out = ev.false_revert_backtest([], _p7_health(s, 10), s, s + timedelta(days=22), signal="run_health")
-    assert out == {"inconclusive": 8, "no data": 3, "open": 11}
+    out = ev.false_revert_backtest([], _p7_health(s - timedelta(days=7), 17), s, s + timedelta(days=22),
+                                   signal="run_health")
+    # s..s+2 kept; s+3..s+7 short of evidence by day 14; s+9..s+11 no rows past day 10.
+    assert out == {"kept": 3, "inconclusive": 5, "no data": 3, "open": 11}
 
 
-def test_the_backtest_reads_nothing_before_the_shadow_start():
+def test_clean_health_backtests_to_no_reverts_at_day_15():
+    # Review-fix7 I1: bounding the baselines by the marker made the first windows
+    # inconclusive by construction (62% "false reverts" on clean health at day 15).
     s = P7_START
-    early = _p7_health(s - timedelta(days=6), 6, failed={s - timedelta(days=3)})
-    grades = _ev_nights(s - timedelta(days=6), [1.0] * 6)
-    out = ev.false_revert_backtest(grades, early + _p7_health(s, 20, failed={s + timedelta(days=18)}),
-                                   s, s + timedelta(days=20), signal="run_health")
-    assert out == {"inconclusive": 5, "kept": 6, "regression": 7, "open": 2}
+    out = ev.false_revert_backtest([], _p7_health(s - timedelta(days=10), 25), s, s + timedelta(days=15),
+                                   signal="run_health")
+    assert out == {"kept": 8, "open": 7}   # only windows merged from the marker on count
 
 
 def test_the_summary_counts_the_shadow_week_and_its_false_revert_rate(ledger_world, monkeypatch):
@@ -1471,7 +1474,7 @@ def test_the_summary_counts_the_shadow_week_and_its_false_revert_rate(ledger_wor
     assert "1 would_keep" in text and "1 would_revert (regression)" in text
     assert "1 would_revert (inconclusive)" in text and "1 would_revert (no data)" in text
     assert "runtime.old" not in text   # before the newest shadow_start
-    # The backtest: as above, bounded by the marker (the early rows are clean anyway).
-    assert "12 of 18 closed no-op windows would have reverted (67%)" in text
+    # The backtest: windows from the marker on; baselines read the 5 nights before it.
+    assert "7 of 18 closed no-op windows would have reverted (39%)" in text
     assert "7 on a regression (39%)" in text and "2 still open" in text
     assert "run health only" in text   # no grades since the marker
