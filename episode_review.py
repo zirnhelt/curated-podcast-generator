@@ -109,7 +109,12 @@ def _session() -> requests.Session:
 def fetch_runs(session: requests.Session, date: str) -> list[dict]:
     """Every Daily Podcast Generation run created on `date`, cancelled ones included."""
     url = f"{API_ROOT}/repos/{REPO}/actions/workflows/{WORKFLOW_FILE}/runs"
-    resp = session.get(url, params={"created": date, "per_page": 50}, timeout=30)
+    # A bare date is a UTC day for GitHub; `date` is a Pacific one. The two
+    # differ by seven hours, so the review of the 8th listed the 7th's evening run.
+    start = datetime.strptime(date, "%Y-%m-%d").replace(tzinfo=PACIFIC).astimezone(timezone.utc)
+    end = start + timedelta(days=1, seconds=-1)
+    created = f"{start:%Y-%m-%dT%H:%M:%SZ}..{end:%Y-%m-%dT%H:%M:%SZ}"
+    resp = session.get(url, params={"created": created, "per_page": 50}, timeout=30)
     resp.raise_for_status()
     runs = resp.json().get("workflow_runs", [])
     return sorted(runs, key=lambda r: r.get("created_at", ""))
@@ -180,7 +185,13 @@ def _trigger_label(created: datetime, event: str) -> tuple[str, int | None]:
     """
     minutes = created.hour * 60 + created.minute
     if event == "schedule":
-        return BACKSTOP_LABEL, max(0, minutes - (BACKSTOP_HOUR * 60 + 5))
+        # The tick it answers is the latest 11:05Z at or before it, which is the
+        # previous day's when it fires before 11:05Z. Time of day alone floored
+        # a 13-hour-late tick (00:25Z) to "0 minutes late".
+        tick = created.replace(hour=BACKSTOP_HOUR, minute=5, second=0, microsecond=0)
+        if tick > created:
+            tick -= timedelta(days=1)
+        return BACKSTOP_LABEL, int((created - tick).total_seconds() // 60)
     for hour, label in LADDER_HOURS.items():
         late = minutes - (hour * 60 + 5)
         if 0 <= late <= DISPATCH_WINDOW_MINUTES:

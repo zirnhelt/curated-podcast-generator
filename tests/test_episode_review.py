@@ -102,6 +102,11 @@ class TestTriggerLabels:
         # The GitHub backstop, fired late — 2026-09-03's "291 minutes late".
         ("2026-09-03T15:56:00Z", "schedule", "Backstop (4:05 AM Pacific) — GitHub cron", 291),
         ("2026-09-03T11:05:00Z", "schedule", "Backstop (4:05 AM Pacific) — GitHub cron", 0),
+        # Fired the next UTC day: 2026-12-08's review showed this as 0 minutes late
+        # ("created 5:25 PM Pacific"). It is the 12-07 11:05Z tick, 13h20m late.
+        ("2026-12-08T00:25:41Z", "schedule", "Backstop (4:05 AM Pacific) — GitHub cron", 800),
+        # Before 11:05Z the tick it answers is the previous day's, not an early one.
+        ("2026-12-02T08:42:02Z", "schedule", "Backstop (4:05 AM Pacific) — GitHub cron", 1297),
         # A person, with no schedule to be late for.
         ("2026-09-23T14:42:00Z", "workflow_dispatch", "Manual (workflow_dispatch)", None),
         ("2026-09-23T08:48:00Z", "workflow_dispatch", "Manual (workflow_dispatch)", None),
@@ -136,6 +141,25 @@ class TestTriggerLabels:
         assert (runs[1]["created"], runs[1]["finished"]) == ("3:05 AM Pacific", None)
         assert "Z" not in json.dumps(runs)
         assert "3:05 AM Pacific" in episode_review.render_run_table(runs)
+
+
+class TestRunWindow:
+    def test_the_run_query_spans_the_pacific_day_not_the_utc_day(self):
+        """`created=2026-12-08` is a UTC day: 5 PM Dec 7 to 5 PM Dec 8 Pacific, so the
+        review of the 8th listed the 7th's evening run and missed the 8th's own."""
+        seen = {}
+
+        class Resp:
+            def raise_for_status(self): pass
+            def json(self): return {"workflow_runs": []}
+
+        class Session:
+            def get(self, url, params=None, timeout=None):
+                seen.update(params)
+                return Resp()
+
+        episode_review.fetch_runs(Session(), "2026-12-08")
+        assert seen["created"] == "2026-12-08T07:00:00Z..2026-12-09T06:59:59Z"
 
 
 class TestRendering:

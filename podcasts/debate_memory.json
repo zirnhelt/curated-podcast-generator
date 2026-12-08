@@ -1,73 +1,4 @@
 {
-  "2026-09-07": {
-    "timestamp": 1788769640.191459,
-    "date": "2026-09-07",
-    "theme": "Arts, Culture & Digital Storytelling",
-    "focus": "words-journalism",
-    "anchor": "lost-when-easier",
-    "central_question": "When storytelling tools become easier to use, what institutional knowledge and editorial judgment disappears along with the difficulty, and how do newsrooms maintain that skill?",
-    "riley_position": "AI tools are expanding faster than newsrooms can safely adopt them, but the real crisis isn't whether the tools work today\u2014it's whether the judgment and pattern recognition that experienced editors develop over decades gets deliberately taught to the next generation, or allowed to die with institutional memory.",
-    "riley_key_evidence": [
-      "A sixty-nine-year-old copy editor with fifty years of experience caught a subtle judgment error that no tool would have caught, demonstrating that pattern recognition and contextual judgment develop over time and can't be automated",
-      "The Cowichan Aboriginal title decision coverage showed how faster, cheaper storytelling (without the friction of actual explanation) spreads wrong versions faster than corrections\u2014compression and speed beat nuance",
-      "Microsoft's Copilot logs showed the leading commercial AI tool barely reproduces full sentences from Times journalism, suggesting the underlying skill of original reporting isn't disappearing as fast as feared"
-    ],
-    "casey_position": "Standing outside AI adoption hasn't protected anyone from the legal and financial fights already underway, but running toward it without safeguards has produced substantial errors; the real unresolved problem is how to train the next generation of editors when entry-level tasks that used to teach judgment get handed to machines instead of junior hires.",
-    "casey_key_evidence": [
-      "The BBC tested its own AI tools and found a 'confused cocktail of errors'\u2014wrong facts stitched into plausible copy, misrepresented sourcing, and invented details that sound real",
-      "A fall study found AI assistants misrepresenting news content in a substantial share of test cases, with wrong sourcing, invented details, and stale information presented as current",
-      "Regional papers like the Tribune have thin staffing with no bench of juniors coming up behind experienced editors learning the trade by doing the boring parts of it"
-    ],
-    "resolution": "Riley and Casey identified two separate gaps rather than resolving them: one about whether AI is replacing reporting skill (less dire than feared), and one about institutional knowledge loss when nobody documents or trains the judgment that lives in one person's head and their contact list. They ended by asking listeners directly whether any Cariboo outlet is asking these questions or just adopting cheaper tools and hoping the problem solves itself.",
-    "topics_covered": [
-      "Whether AI tools should replace editorial review processes or be adopted with human filters built in from the start",
-      "How experienced editors catch subtle errors and judgment calls that tools cannot, and whether this skill can be transmitted to the next generation",
-      "The gap between what complex stories actually say (Cowichan title decision) versus how they get simplified and spread faster in compressed form",
-      "The role of institutional knowledge, local context, and community understanding (pow wow protocol) that doesn't exist in AI training data",
-      "The economic pressure on regional newsrooms to cut entry-level positions rather than invest in deliberate apprenticeship training"
-    ],
-    "calls_to_action": [
-      "If you work at a paper, station, or any outlet where words get reviewed before publication, email feedback at cariboo signals dot c-a and tell us how you're training the next person to catch what you catch\u2014this is a direct question to listeners about current practices.",
-      "Go read something with an editor behind it\u2014Casey's closing suggestion to seek out work that has undergone human editorial review.",
-      "Newsrooms should consider building an actual junior position doing editorial tasks a machine could handle, kept on purpose so judgment gets built in a human being over years, rather than just adopting cheaper AI subscriptions.",
-      "Cariboo Chilcotin Partners for Literacy's model of person-to-person teaching should be applied to newsroom judgment training: deliberate apprenticeship built on purpose instead of hoped for by accident.",
-      "Document institutional knowledge\u2014when reporters like the pow wow specialist move on, their understanding of protocol, tone, community context, and contact lists should be recorded formally rather than disappearing with them."
-    ]
-  },
-  "2026-09-08": {
-    "timestamp": 1788856112.396764,
-    "date": "2026-09-08",
-    "theme": "Working Lands & Industry",
-    "focus": "tourism-outdoor-economy",
-    "anchor": "lost-when-easier",
-    "central_question": "Can AI copilots genuinely solve construction's labor shortage, or do they just make fewer workers more productive while obscuring whether local applications actually work?",
-    "riley_position": "AI copilots could provide real value by automating dangerous friction and guiding less experienced workers through tasks, but the actual productivity gains are modest (20-30% industry-wide, not the tripled-output claims in marketing), and nobody has tested whether these tools work on a Cariboo job site before recommending them locally.",
-    "riley_key_evidence": [
-      "Faros AI found real-world improvement around 20-30 percent, nowhere close to tripling despite vendor marketing",
-      "Associated General Contractors' 2024 analysis: 54 percent of contractors report project delays caused by worker shortages, with 1.5-million-home shortfall tied to skilled labor gaps",
-      "Cover crops remain a durable agricultural fix precisely because they don't require connectivity, subscriptions, or platforms\u2014proof that industry solutions don't always need technology"
-    ],
-    "casey_position": "The labor shortage is real, but likely driven by immigration policy and voluntary departures from the trades, not knowledge gaps, so an AI copilot only makes existing workers faster rather than solving the actual crisis; moreover, the apprenticeship model depends on productive friction and judgment that automation skips over, risking the loss of tacit knowledge foremen hold.",
-    "casey_key_evidence": [
-      "Developer favorability toward AI tools dropped from 70% to 60% year over year despite increased use, and engineers are getting fired for not adopting tools fast enough\u2014suggesting productivity numbers reflect coercion, not genuine tool effectiveness",
-      "2025 analysis shows shortage driven by sharp declines in undocumented worker inflows and accelerated voluntary departures, not a skills-transfer problem",
-      "Rural areas lack cellular coverage for precision-ag tools (20-30% without reliable connectivity), and rural residents are twice as likely to lack computers\u2014meaning connectivity-dependent solutions structurally exclude parts of the Cariboo"
-    ],
-    "resolution": "Riley and Casey agreed to disagree on whether friction in apprenticeship is a teaching method or manageable risk, but unified around the central point: neither vendor metrics nor venture-backed promises tell us whether these tools work on actual Cariboo sites, and the only legitimate experiment would be a small-scale local pilot run by a regional trades program or community college, keeping a journeyperson mentor in the room alongside the AI tool to capture what it misses.",
-    "topics_covered": [
-      "Productivity claims versus reality: comparing vendor case studies to independent research on developer gains",
-      "Root causes of construction labor shortage: immigration policy and voluntary departures versus skills gaps",
-      "The role of friction in apprenticeship and tacit knowledge transfer in the trades",
-      "Rural digital infrastructure gaps and why connectivity-dependent tools structurally exclude parts of the Cariboo",
-      "The difference between testing tools at scale in San Francisco versus piloting them locally before broader adoption",
-      "Data ownership and institutional learning: who owns results if a contractor pilots NavigateAI and has to pay for access to their own performance data next season"
-    ],
-    "calls_to_action": [
-      "Run a term-long pilot at a local trades program or community college extension where a handful of apprentices use an AI guidance tool alongside a journeyperson mentor\u2014cheaper than a twenty-five-million-dollar venture bet and keeps experienced judgment in the room while there's still time to learn from it.",
-      "Anyone with experience trying a construction AI tool on a Cariboo job site, thoughts on cover crops versus precision agriculture, or knowledge of a foreman who reads timber stands by walking them should send that information to feedback@cariboosignals.ca so tacit knowledge is captured before it exists only in one person's head.",
-      "A Quesnel contractor or Williams Lake ranch operation could pilot an AI system on a single job at small scale and compare results against how the crew performed without it, generating local numbers instead of relying on vendor metrics."
-    ]
-  },
   "2026-09-09": {
     "timestamp": 1788942274.440186,
     "date": "2026-09-09",
@@ -2511,6 +2442,90 @@
       "RCMP drone use, privacy assessments and retention rules in Williams Lake and Cranbrook",
       "Quesnel QRP mill curtailment and the sequencing and funding of the Community Transition process",
       "The Gitxaa\u0142a case, the DRIPA repeal and First Nations consultation before mineral claims are awarded"
+    ]
+  },
+  "2026-12-06": {
+    "timestamp": 1796544958.588352,
+    "date": "2026-12-06",
+    "theme": "Science, Wonder & the Natural World",
+    "focus": "discovery-health",
+    "anchor": "risk-and-who-carries-it",
+    "central_question": "Should climate attribution estimates and field monitoring gaps be reported with their uncertainty and limits made visible, and who should verify and carry the cost of those limits?",
+    "riley_position": "Attribution science now gives measurable, actionable numbers on climate events, and the uncertainty range should be printed beside the headline figure; interrupted field records should be published as gap statements that serve as useful baseline information.",
+    "riley_key_evidence": [
+      "The El Ni\u00f1o attribution study in Environmental Research Letters estimates human-caused warming made the 2026-27 El Ni\u00f1o about 6.5 times more likely and about 0.61 degrees stronger, with model estimates ranging from 3.2 to 17.8 times",
+      "The EU study in Communications Earth & Environment puts summer losses at \u20ac112 billion (0.66% of EU gross value added), with 718 of 1,104 regions affected",
+      "Triple-negative breast cancer lacks estrogen, progesterone and HER2 receptors, so a route that does not depend on them matters most to patients with the fewest options"
+    ],
+    "casey_position": "Headlines strip out the uncertainty and caveats that matter for decisions, forecasts are being treated as observed facts, and gap statements and claims of research benefit need an independent reader whose name and date appear on the record.",
+    "casey_key_evidence": [
+      "The 3.23 degree El Ni\u00f1o record is a forecast on the relative Oceanic Ni\u00f1o Index, not an observed value, and the event has not peaked",
+      "Maximilian Auffhammer said the EU estimates indicate possible magnitudes rather than precise forecasts, a caveat the headline dropped; the 2030 projection of \u20ac304 billion a year is a long, weak chain",
+      "The RCSI mouse study showed 4.6-fold lower lung tumour burden but is preclinical, and higher protein levels in metastatic patients may be a symptom of advanced disease rather than a cause"
+    ],
+    "resolution": "They did not fully agree: Riley accepted that the attribution spread and gap statements need better presentation and a second reader, while Casey accepted that a named, dated reviewer is necessary but questioned whether such readers survive beyond the headlines, leaving enforcement and the year-three check unresolved.",
+    "topics_covered": [
+      "Uncertainty ranges in El Ni\u00f1o attribution and how headlines present them",
+      "EU economic losses from extreme weather and limits of the 2030 projection",
+      "Preclinical findings on von Willebrand factor in triple-negative breast cancer",
+      "Detecting life signatures in Europa analogue experiments and mission design",
+      "Gap statements, reviewer roles and baseline records for interrupted field monitoring projects"
+    ]
+  },
+  "2026-12-07": {
+    "timestamp": 1796631426.611435,
+    "date": "2026-12-07",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "focus": "words-journalism",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "Who should maintain a local public record of arts and culture work in the Cariboo, and who answers when that record is wrong?",
+    "riley_position": "A public, dated, maker-named ledger should be kept by a trusted institution, starting with the library and a written rule, with correction built in as a design feature rather than a reason to skip the ledger.",
+    "riley_key_evidence": [
+      "The Bureau of Economic Analysis still hosts its 1998 to 2012 arts satellite account, showing the method has a track record.",
+      "The Williams Lake Tribune reports the Friends of the Williams Lake Library gave a $4,000 cheque for child and teen furniture, and the regional library system has branches in Williams Lake, Quesnel and 100 Mile House.",
+      "Pioneer Works apologized for hosting Palantir's party, saying it 'should not have accepted this booking' and 'got this wrong'."
+    ],
+    "casey_position": "Any ledger needs a clear owner and correction route before it is built; the question of who maintains it in year five and who checks entries must be answered first, and sales or official counts are not the same as a record of who made the work.",
+    "casey_key_evidence": [
+      "The U.S. stopped tracking more than 4 percent of economic activity in February 2026, one dollar in every twenty-five, according to Hyperallergic.",
+      "The Fast Company piece shows a false AI accusation spread faster than any correction could follow it.",
+      "Sony removed more than 500 titles from PlayStation libraries, showing platform terms can decide what stays on a list."
+    ],
+    "resolution": "They did not fully agree. Both accepted that the ledger needs a dated, maker-named entry rule and a correction path, and Riley suggested starting with the library and a written rule; Casey remained unconvinced that any of the three candidate keepers (library, independent outlet, or makers) yet has the job, so the question stays open pending the first correction.",
+    "topics_covered": [
+      "Satellite accounts and the loss of official arts economic data",
+      "Institutional trust and accountability after the Pioneer Works and Palantir controversy",
+      "Correction mechanisms and maintenance of public records",
+      "Local cultural record-keeping in the Cariboo through library and community sales",
+      "Platform control over digital works and the case for a local printed or shelf-based index"
+    ]
+  },
+  "2026-12-08": {
+    "timestamp": 1796717700.108984,
+    "date": "2026-12-08",
+    "theme": "Working Lands & Industry",
+    "focus": "agriculture-ranching",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "Should Cariboo producers and mill-town residents bear market and regulatory risk themselves, or can written contracts, price tools, and early consultation shift more of that risk onto the parties who create it?",
+    "riley_position": "Risk can be made calculable and manageable through early pricing, insurance quotes, written grid contracts, and structured consultation, so producers and communities should negotiate written terms before committing.",
+    "riley_key_evidence": [
+      "Larson's fall 2025 scenario of a $203 per head loss when prices fell during a 45-day feeding period, with forward-selling and livestock price insurance as protections",
+      "University of Saskatchewan price-impact study showing V45 calf premiums of US$2.47 to $7.91 per hundredweight",
+      "Quesnel mayor Coralee Oakes: heavy industry including the pulp mill makes up 53 per cent of the city's tax base, and the company letter says the effluent system runs twelve months or until an acceptable alternative"
+    ],
+    "casey_position": "Written terms and price tools are necessary but insufficient, because the people carrying the loss are rarely at the table when the risk-setting decision is made, so consultation with those who bear the loss must come first.",
+    "casey_key_evidence": [
+      "Tim Wray's virtual fencing trial used 65 research-supplied collars, and the article does not say what the collars cost after the trial or who replaces batteries",
+      "Casey notes the insurance premium is never printed beside the loss figure, and that the buyer who sets the premium never sees the producer's ledger",
+      "Quesnel's $150,000 BC Hydro revenue grant loss and Oakes' statement that it is too early to know how many people will be affected, with the decision to curtail made before the community was asked"
+    ],
+    "resolution": "The two agreed that written terms and early involvement both matter and that the rancher's and community's risks should be priced on paper, but disagreed on sequence: Riley would put the written loss scenario first and consultation right behind it, while Casey would put consultation first. They left the order open.",
+    "topics_covered": [
+      "Livestock price insurance, forward-selling, and the premium-versus-loss arithmetic for cow-calf producers",
+      "Grid contracts, the V45 premium study, and who controls the premium when buyers change terms",
+      "Targeted winter feeding, virtual fencing trials, and data ownership clauses",
+      "KSM mine reconsideration, the BHP Foundation First Nations partnership, and the DRIPA repeal debate",
+      "Quesnel's pulp mill curtailment, tax base exposure, and the transition response"
     ]
   }
 }
