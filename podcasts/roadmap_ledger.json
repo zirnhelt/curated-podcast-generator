@@ -971,7 +971,20 @@
       "signal": "degraded:script/correction-guard",
       "signal_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "backstop-cron-created-late-afternoon-not-at-slot",
+      "title": "The GitHub backstop run was created at 5:25 PM Pacific instead of its 4:05 AM cron slot.",
+      "detail": "Run 47953616403 is logged as the 4:05 AM Pacific backstop from GitHub cron, yet its created timestamp is 5:25 PM Pacific and it finished at 5:29 PM Pacific, while its minutes_late is recorded as 0. These cannot all describe the same scheduled slot. The facts do not contain the GitHub cron definition or the Cloudflare scheduler configuration, so the cause is not established. Closing this means reconciling the two schedulers' trigger definitions against the recorded created times and confirming whether the backstop is a real independent safety net.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-08",
+      "seen": [
+        "2026-12-08"
+      ],
+      "last_seen": "2026-12-08"
     }
   ],
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }
