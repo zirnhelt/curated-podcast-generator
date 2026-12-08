@@ -695,17 +695,21 @@ def build_verdict_section(today: date | None = None,
 # punctuation around it. The whole-note match let a reviewer quote one sentence of a
 # two-sentence note into the public report (reviews/review_2026-12-06.md and its issue).
 SCRUB_MIN_WORDS = 5
-_WORD_RE = re.compile(r"[\w]+(?:['’][\w]+)*")
+_MARK = "[producer's note]"
+# Letters and digits only: markdown's underscores (_italic_) are not part of a word.
+_WORD_RE = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")
 
 
 def scrub_note_runs(text: str, notes: list[str], min_words: int = SCRUB_MIN_WORDS) -> str:
     """`text` with every run of `min_words`+ consecutive words from any note blanked.
 
-    Case-insensitive, punctuation-blind; a run needs a word of five letters or more,
-    so a phrase of short common words ("at the end of the") is not a quote. A whole note shorter than `min_words`
-    is blanked where it appears verbatim.
+    Case-insensitive, punctuation-blind; a run needs a word of five letters or
+    more, so a phrase of short common words ("at the end of the") is not a quote.
+    A whole note shorter than `min_words` is blanked where it appears verbatim,
+    after the runs, so it can't split one.
     """
     grams = set()
+    short = []
     for note in notes:
         words = [w.lower().replace("’", "'") for w in _WORD_RE.findall(note)]
         # A run of short common words ("at the end of the") is anybody's phrase.
@@ -713,9 +717,17 @@ def scrub_note_runs(text: str, notes: list[str], min_words: int = SCRUB_MIN_WORD
                                  for i in range(len(words) - min_words + 1))
                      if any(len(w) >= 5 for w in g))
         if 0 < len(words) < min_words and note.strip():
-            text = text.replace(note.strip(), "[producer's note]")
-    if not grams:
-        return text
+            short.append(note.strip())
+    if grams:
+        text = _blank_runs(text, grams, min_words)
+    # Short notes last: blanking one first would split a longer quoted run.
+    for note in short:
+        text = text.replace(note, _MARK)
+    return _collapse_quoted_marks(text)
+
+
+def _blank_runs(text: str, grams: set, min_words: int) -> str:
+    """`text` with every token run that matches a note `min_words`-gram blanked."""
     tokens = [(m.group().lower().replace("’", "'"), m.start(), m.end()) for m in _WORD_RE.finditer(text)]
     hit = [False] * len(tokens)
     for i in range(len(tokens) - min_words + 1):
@@ -729,13 +741,10 @@ def scrub_note_runs(text: str, notes: list[str], min_words: int = SCRUB_MIN_WORD
         j = i
         while j + 1 < len(tokens) and hit[j + 1]:
             j += 1
-        out.append(text[pos:tokens[i][1]] + "[producer's note]")
+        out.append(text[pos:tokens[i][1]] + _MARK)
         pos = tokens[j][2]
         i = j + 1
-    return _collapse_quoted_marks("".join(out) + text[pos:])
-
-
-_MARK = "[producer's note]"
+    return "".join(out) + text[pos:]
 
 
 def _collapse_quoted_marks(text: str) -> str:
@@ -757,9 +766,11 @@ def scrub_notes(report: str, verdicts: dict[str, dict]) -> str:
     """Blank any producer note, or any run of `SCRUB_MIN_WORDS` of its words, the
     reviewer quoted anyway: the report is public."""
     notes = [n for n in (_note(row) for row in verdicts.values()) if n]
-    for note in notes:
-        report = report.replace(note, "[producer's note]")
-    return scrub_note_runs(report, notes)
+    report = scrub_note_runs(report, notes)
+    # A whole note quoted verbatim, after the runs so a short one can't split them.
+    for note in sorted(notes, key=len, reverse=True):
+        report = report.replace(note, _MARK)
+    return _collapse_quoted_marks(report)
 
 
 def save_verdicts(section: str) -> Path:
