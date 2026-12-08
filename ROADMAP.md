@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-23..2026-12-04) — 2 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-11-23..2026-12-06) — 2 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -51,14 +51,15 @@ close one; it comes back only if the reviews raise it 2 more times._
       sources. Checking whether expansion-added claims are attributed to their sources, and
       failing or flagging unattributed ones, would close this. (seen in 3 reviews, latest
       2026-11-29)
-- [ ] **Open-Meteo outage left Horsefly with no weather figure and no spoken fallback line.** On
-      2026-12-01 Open-Meteo did not answer, so the script used Environment Canada's forecast
-      with Williams Lake leading and Horsefly receiving no figure at all. The weather segment
-      has no path for a community missing from the fallback source, so a Horsefly listener heard
-      no local temperature. The fix direction is a second weather source for the Cariboo
-      communities, or a spoken fallback line when a community has no figure, rather than
-      silently omitting it. (signal `degraded:script/weather-fallback`; seen in 2 reviews,
-      latest 2026-12-04)
+- [ ] **The cold open repeated a recent greeting and weather-and-focus opener.** On 2026-12-05
+      the cold open repeated a recent greeting, "snow's on the cariboo roofs and it's friday so
+      we're on wildfire and climate resilience", and the pipeline flagged it and asked once
+      more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of
+      1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's
+      opener. Closing this would mean adding an instruction to the cold-open prompt to avoid
+      reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive
+      episodes. (signal `degraded:script/cold-open-greeting`; seen in 2 reviews, latest
+      2026-12-06)
 
 <!-- reviews:end -->
 
