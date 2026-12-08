@@ -1015,7 +1015,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
     blocked = retry_blocked(own, entry["knob"], direction, today)
     if holder is not None or blocked is not None:
         delete_branch(repo, branch)
-        why = f"lock held by {holder['id']}" if holder else f"retry blocked until {blocked.isoformat()}"
+        why = f"lock held by {holder.get('id') or 'a ledger row with no id'}" if holder else f"retry blocked until {blocked.isoformat()}"
         return finish("skipped", why)
 
     if env["mode"] != "live":
@@ -1174,7 +1174,11 @@ def main(argv: Optional[list[str]] = None) -> int:
     elif args.cmd == "evaluate":
         for row in evaluate():
             print(f"{row['knob']}: {row['outcome']} ({row['reason']})")
-        stuck = [e for e in current_entries(read_ledger(LEDGER_PATH)) if e.get("status") == "stuck"]
+        rows = current_entries(read_ledger(LEDGER_PATH))
+        for e in rows:   # a hand-row typo holds the lock forever while the run stays green
+            if _holds(e) and (not e.get("id") or e.get("status") not in ("measuring", "stuck", "merging")):
+                print(f"::warning::ledger row {e.get('id') or '(no id)'} holds the lock (status {e.get('status')!r})")
+        stuck = [e for e in rows if e.get("status") == "stuck"]
         for e in stuck:   # red run: the change may still be live (runbook: clear it by hand)
             print(f"::error::evolution change {e.get('id')} is stuck: {e.get('reason')}")
         if stuck:

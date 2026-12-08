@@ -248,3 +248,38 @@ def test_pr_body_survives_rows_never_merged():
                {"merged_at": "2026-12-01T12:00:00Z", "old": 1, "new": 2, "outcome": "kept"}]
     body = ev._pr_body("h", "m", dict(LEDGER_VERDICT), history)
     assert "- 2026-12-01 1 → 2: kept" in body and "skipped" in body
+
+
+@pytest.mark.parametrize("own, peer", [
+    ([{"status": "measuring"}], []),                          # own row with no id
+    ([], [{"status": "closed", "signal": "grade"}]),          # peer row with no id
+])
+def test_an_id_less_holder_skips_without_crashing(ledger_world, monkeypatch, own, peer):
+    # Review I2: `holder['id']` raised KeyError, so the caller's commit step never ran.
+    for row in own:
+        ev.append_entry(row, ev.LEDGER_PATH)
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: peer)
+    monkeypatch.setattr(ev, "validate_change", lambda *a: dict(LEDGER_VERDICT, signal="both"))
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert entry["outcome"] == "skipped" and "no id" in entry["reason"]
+
+
+@pytest.mark.parametrize("row", [{"id": "x", "status": "Closed"}, {"status": "closed"}])
+def test_evaluate_warns_about_a_row_that_holds_silently(ledger_world, capsys, row):
+    # A hand-row typo holds the lock forever while the run stays green: name it.
+    ev.append_entry(row, ev.LEDGER_PATH)
+    assert ev.main(["evaluate"]) == 0
+    assert "::warning::" in capsys.readouterr().out
+
+
+def test_a_stuck_night_still_commits_its_evaluation():
+    # Review I1 on gap PR 1: `evaluate` exits 1 while a row is stuck. The night's ledger
+    # and health rows must still reach main; the suite and the proposer must not run.
+    import yaml
+    steps = yaml.safe_load((ROOT / ".github/workflows/evolution.yml").read_text())["jobs"]["evaluate"]["steps"]
+    by_name = {s.get("name", ""): s for s in steps}
+    run = by_name["Evaluate measured changes"]["run"]
+    assert "evaluate || rc=$?" in run and run.index("|| rc=$?") < run.index("git checkout main") < run.index("exit")
+    assert "!cancelled()" in by_name["Commit the evaluation"]["if"]
+    for name in ("Validate before proposing", "Propose from run signals", "Commit the proposal record"):
+        assert "if" not in by_name[name], name   # default success(): skipped after a red evaluate

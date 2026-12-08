@@ -48,19 +48,24 @@ jobs:
 
       # Evaluate first: a revert must not wait on the suite. A revert PR is still
       # merged only when pytest is green on its own head (evolution_policy._ci_then_merge).
+      # Exit 1 means a change is stuck: back on main first, so the commit below still runs.
       - name: Evaluate measured changes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          python evolution_policy.py evaluate
+          rc=0
+          python evolution_policy.py evaluate || rc=$?
           git checkout main
+          exit "$rc"
 
       # Committed before the proposer runs: evaluate records only yesterday, so a
       # health row lost to a failed proposal is never collected again. Fatal, so
-      # the proposer never runs on a night whose evaluation did not reach main.
+      # the proposer never runs on a night whose evaluation did not reach main. Runs
+      # after a red evaluate too (a stuck row); every later step is then skipped.
       - name: Commit the evaluation
+        if: ${{ !cancelled() }}
         uses: ./.github/actions/commit-push
         with:
           message: Evolution ledger - ${{ github.run_id }}
