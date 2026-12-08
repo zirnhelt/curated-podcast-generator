@@ -1055,6 +1055,11 @@ class TestPolishOutcome:
         assert ("Weather Data: Environment and Climate Change Canada "
                 "(Open Government Licence – Canada)<br>") in fallback
         assert "Open-Meteo" not in fallback
+        # 2026-12-05: MET Norway gives Horsefly its figure; its CC BY 4.0 asks the same.
+        both = pg.generate_episode_description([], [], "Theme", weather_used=True,
+                                               weather_source="MET Norway and Environment Canada")
+        assert "MET Norway, the Norwegian Meteorological Institute (CC BY 4.0) and " in both
+        assert "(Open Government Licence – Canada)<br>" in both
 
 
 class TestPolishFallbackBudget:
@@ -5662,6 +5667,15 @@ class TestScriptMetadataHeader:
         assert "# Weather: Environment Canada" in open(path, encoding="utf-8").read()
         meta = read_script_metadata(path)
         assert (meta["weather_used"], meta["weather_source"]) == (True, "Environment Canada")
+
+    def test_both_fallback_providers_cross_the_stage_boundary(self, tmp_path, monkeypatch):
+        import podcast_generator as pg
+
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        path = save_script_to_file("**RILEY:** Hello.\n", "Theme", weather_used=True,
+                                   weather_source="MET Norway and Environment Canada")
+        meta = read_script_metadata(path)
+        assert meta["weather_source"] == "MET Norway and Environment Canada"
 
     def test_a_yes_header_names_no_provider(self, tmp_path):
         # Every script before the fallback says "yes"; its credit is the configured one.

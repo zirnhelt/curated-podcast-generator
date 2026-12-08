@@ -103,7 +103,7 @@ from weekly_anchor import (
 )
 
 # Import weather and ambient audio modules
-from weather import (ECCC_SOURCE, ECCC_WRITTEN_CREDIT, fetch_weather,
+from weather import (ECCC_SOURCE, MET_SOURCE, OPEN_METEO_SOURCE, WRITTEN_CREDITS, fetch_weather,
                      format_weather_for_prompt, weather_slide_data)
 from ambient import get_ambient_transition
 
@@ -10036,8 +10036,9 @@ def generate_episode_description(news_articles, deep_dive_articles, theme_name, 
     review_model_label = _review_credit_label()
     tts_label = get_tts_credit()
     brave_credit = "Web Search: Brave Search API<br>"
-    # The provider that answered tonight: Environment Canada on a fallback night.
-    weather_name = ECCC_WRITTEN_CREDIT if weather_source == ECCC_SOURCE else credits['weather_data']
+    # The providers that answered tonight, licence named: MET Norway and/or
+    # Environment Canada on a fallback night.
+    weather_name = WRITTEN_CREDITS.get(weather_source, credits['weather_data'])
     weather_credit = f"Weather Data: {weather_name}<br>" if weather_used else ""
     cohere_credit = f"Content Enrichment: {credits['content_enrichment']}<br>" if cohere_used else ""
     kagi_credit = f"Page Extraction: {credits['page_extraction']}<br>" if kagi_used else ""
@@ -15678,6 +15679,11 @@ def run_script_stage() -> tuple[str, str] | None:
                     degrade("script/weather-fallback",
                             "Open-Meteo did not answer — Environment Canada's forecast "
                             "stood in (Williams Lake leads; Horsefly gets no figure)")
+                elif weather_data.get("source") != OPEN_METEO_SOURCE:
+                    # Still a fallback night: the review keeps counting the cap.
+                    degrade("script/weather-fallback",
+                            f"Open-Meteo did not answer — {weather_data.get('source')} stood in "
+                            f"({MET_SOURCE} gave Horsefly's figure)")
             else:
                 # fetch_weather() handles its own failure, so the segment sees a
                 # clean run and the report used to say the weather phase was fine

@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -82,6 +82,12 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         "retry_block_days": int(raw.get("retry_block_days", 14)),
         "forbidden_paths": list(raw.get("forbidden_paths") or []),
         "allowed_paths": list(raw.get("allowed_paths") or []),
+        # Where the evaluator and the signal proposer read. Dropped here until 1.0.1:
+        # the podcast's evaluator fell back to the curator's workflow and 404'd.
+        "health_workflow": str(raw.get("health_workflow") or ""),
+        "cost_source": str(raw.get("cost_source") or ""),
+        "grades_source": str(raw.get("grades_source") or ""),
+        "signals_index": str(raw.get("signals_index") or ""),
         "knobs": {},
         "groups": {},
     }
@@ -496,6 +502,9 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
         return "continue", f"day {elapsed} of {window}"
     if use_grade and len(after(grades)) < CONSECUTIVE:
         return "inconclusive", f"only {len(after(grades))} graded episodes in the window"
+    if use_grade and not any(isinstance(r.get("overall"), (int, float))
+                             for r in baseline_window(grades, merged, excluded, days)):
+        return "inconclusive", "no graded episode in the baseline week to compare against"
     envelope_conf = [c for c in confounders if c.get("envelope")]
     if envelope_conf:
         return "inconclusive", "another change touched the envelope: " + ", ".join(c.get("sha", "?")[:7] for c in envelope_conf)
@@ -730,8 +739,21 @@ def load_grades(env: dict) -> list[dict]:
     """Per-episode grades: the podcast's podcasts/grades.jsonl (local path or raw URL)."""
     source = env.get("grades_source", "")
     if source.startswith("http"):
-        return fetch_peer_ledger(source) or []
-    return read_ledger(ROOT / source) if source else []
+        rows = fetch_peer_ledger(source) or []
+    else:
+        rows = read_ledger(ROOT / source) if source else []
+    good = []
+    for r in rows:
+        try:
+            _day(r)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if isinstance(r.get("overall"), (int, float)) and not isinstance(r.get("overall"), bool):
+            good.append(r)
+    if len(good) < len(rows):
+        # One bad producer row must not stop the evaluator, nor pass silently.
+        print(f"⚠️  {len(rows) - len(good)} grade row(s) skipped: no valid date or overall")
+    return good
 
 
 def grader_sd(rows: list[dict]) -> float:
@@ -817,8 +839,16 @@ def current_values(env: dict) -> dict[str, Any]:
     return out
 
 
-def propose_from_signals(index: list[dict], env: dict, values: dict[str, Any]) -> Optional[dict]:
-    """The first mapped knob whose signal fired on 2+ of the last 7 nights, one step up."""
+def propose_from_signals(index: list[dict], env: dict, values: dict[str, Any],
+                         today: Optional[date] = None) -> Optional[dict]:
+    """The first mapped knob whose signal fired on 2+ of the last 7 nights, one step up.
+
+    With `today`, only nights dated in the 7 days ending today count: when reviews
+    stop, the newest index entries are old and must not raise anything.
+    """
+    if today is not None:
+        start = (today - timedelta(days=SIGNAL_NIGHTS - 1)).isoformat()
+        index = [e for e in index if start <= str(e.get("date", ""))[:10] <= today.isoformat()]
     nights = sorted(index, key=lambda e: str(e.get("date", "")), reverse=True)[:SIGNAL_NIGHTS]
     for name, knob in env["knobs"].items():
         rule = knob.get("raise_on")
@@ -872,7 +902,7 @@ def propose_signals(today: Optional[date] = None) -> Optional[dict]:
         index = json.loads((ROOT / source).read_text())
     except (OSError, json.JSONDecodeError):
         return None
-    found = propose_from_signals(index, env, current_values(env))
+    found = propose_from_signals(index, env, current_values(env), today=today)
     if not found:
         return None
     knob = env["knobs"][found["knob"]]
@@ -1027,7 +1057,9 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
     yesterday = today - timedelta(days=1)
     health = read_ledger(HEALTH_PATH)
     if not any(r.get("date") == yesterday.isoformat() for r in health):
-        row = collect_health(repo, yesterday, env.get("health_workflow", "generate-feed.yml"))
+        if not env.get("health_workflow"):
+            raise ValueError("evolution/tunables.yaml names no health_workflow")
+        row = collect_health(repo, yesterday, env["health_workflow"])
         if row.get("cost_per_episode") is None:
             row["cost_per_episode"] = day_cost(env, yesterday)
         append_entry(row, HEALTH_PATH)
