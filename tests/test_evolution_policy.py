@@ -233,7 +233,7 @@ def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
     ev.append_entry({"id": "s", "knob": "runtime.k", "status": "stuck", "outcome": "proposal",
                      "reason": "revert failed (CI failure)", "decided_at": "2026-12-08T00:00:00Z"},
                     ev.LEDGER_PATH)
-    assert ev.main(["evaluate"]) != 0
+    assert ev.main(["evaluate"]) == ev.EXIT_STUCK == 3   # 1 is a crash: nothing published
     assert "::error::evolution change s is stuck" in capsys.readouterr().out
     # The producer clears it with a closed copy of the row (runbook): green again.
     ev.append_entry({"id": "s", "knob": "runtime.k", "status": "closed", "outcome": "reverted",
@@ -311,9 +311,15 @@ def test_the_evaluation_is_committed_only_from_main():
     steps = yaml.safe_load((ROOT / ".github/workflows/evolution.yml").read_text())["jobs"]["evaluate"]["steps"]
     by_name = {s.get("name", ""): s for s in steps}
     evaluate = by_name["Evaluate measured changes"]
-    assert 'git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"' in evaluate["run"]
+    run = evaluate["run"]
+    # CodeRabbit on #430: a failed checkout fails the step; it never exits with evaluate's 0.
+    assert 'git checkout main || { echo "::error::' in run and "exit 1; }" in run
+    assert run.index("git checkout main ||") < run.index('echo "on_main=true"') < run.index('exit "$rc"')
+    # A crash (exit 1) publishes nothing; a finished night (0) or a stuck one (3) does.
+    assert 'case "$rc" in 0|3) echo "completed=true"' in run
     guard = by_name["Refuse to push commits main does not have"]
-    assert guard["if"] == "${{ !cancelled() && steps." + evaluate["id"] + ".outputs.on_main == 'true' }}"
+    assert guard["if"] == ("${{ !cancelled() && steps." + evaluate["id"] + ".outputs.on_main == 'true'"
+                           " && steps." + evaluate["id"] + ".outputs.completed == 'true' }}")
     assert 'test -z "$(git rev-list origin/main..HEAD)"' in guard["run"]   # only ledger files leave
     assert by_name["Commit the evaluation"]["if"] == "${{ !cancelled() && steps." + guard["id"] + ".outcome == 'success' }}"
     names = [s.get("name", "") for s in steps]

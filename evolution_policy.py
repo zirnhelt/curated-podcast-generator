@@ -290,6 +290,9 @@ GRADE_SIGNALS = ("grade", "both")
 # Everything else holds: "measuring", "stuck" (a revert that failed; the change may
 # still be live until the producer clears it), and any status nobody planned for.
 CLOSED_STATUSES = ("closed",)
+# `evaluate` finished but a change is stuck: the workflow still publishes the night's
+# rows and stays red. A crash exits 1 and publishes nothing.
+EXIT_STUCK = 3
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
@@ -1182,7 +1185,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         for e in stuck:   # red run: the change may still be live (runbook: clear it by hand)
             print(f"::error::evolution change {e.get('id')} is stuck: {e.get('reason')}")
         if stuck:
-            return 1
+            return EXIT_STUCK
     else:
         print(summary(args.days))
     return 0

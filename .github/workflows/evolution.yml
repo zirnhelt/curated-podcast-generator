@@ -48,7 +48,7 @@ jobs:
 
       # Evaluate first: a revert must not wait on the suite. A revert PR is still
       # merged only when pytest is green on its own head (evolution_policy._ci_then_merge).
-      # Exit 1 means a change is stuck: back on main first, so the commit below still runs.
+      # Exit 3 means a change is stuck: back on main first, so the commit below still runs.
       - name: Evaluate measured changes
         id: evaluate
         env:
@@ -58,7 +58,9 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           rc=0
           python evolution_policy.py evaluate || rc=$?
-          git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"
+          case "$rc" in 0|3) echo "completed=true" >> "$GITHUB_OUTPUT" ;; esac   # 3: stuck
+          git checkout main || { echo "::error::could not return to main: tonight's ledger rows were not published"; exit 1; }
+          echo "on_main=true" >> "$GITHUB_OUTPUT"
           exit "$rc"
 
       # Committed before the proposer runs: evaluate records only yesterday, so a
@@ -69,7 +71,7 @@ jobs:
       # and HEAD must carry nothing origin/main lacks, so only the ledger files leave.
       - name: Refuse to push commits main does not have
         id: main_only
-        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' }}
+        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.evaluate.outputs.completed == 'true' }}
         run: |
           git fetch --quiet origin main
           test -z "$(git rev-list origin/main..HEAD)"
