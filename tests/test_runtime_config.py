@@ -57,6 +57,10 @@ def _guards_hold(runtime: dict) -> None:
     # The event sweep draws on the deep-dive meter; fact resolution needs 4 calls left (audit #6).
     assert runtime["brave_deep_dive_call_limit"] >= pg.EVENT_RESEARCH_SEARCH_LIMIT + 4
     assert runtime["brave_answers_call_limit"] >= pg.SCRIPT_QUESTION_LIMIT
+    # The election roll call searches every race and candidate on the event meter (review-fix6 I1).
+    events = [t.get("event_focus") for t in config_loader.load_themes_config().values() if isinstance(t, dict)]
+    roll_call = max((len(pg._event_sweep_queries(e)) for e in events if e), default=0)
+    assert roll_call and runtime["brave_event_call_limit"] >= roll_call
 
 
 @pytest.mark.parametrize("name,old,new", _legal_steps(), ids=lambda v: str(v))
@@ -71,15 +75,30 @@ def test_a_legal_step_keeps_the_guards(name, old, new, tmp_path, monkeypatch):
     _guards_hold(runtime)
 
 
+def _corner(knob: dict, side) -> int:
+    """The lowest (side=min) or highest (max) value the envelope can ever reach."""
+    lo = max(knob["min"], knob["baseline"] - knob["drift_budget"])
+    hi = min(knob["max"], knob["baseline"] + knob["drift_budget"])
+    return side(lo, hi)
+
+
 def test_no_reachable_value_breaks_a_guard():
-    # The envelope's floor and ceiling (bounds and drift), not just one step from today.
+    # Every knob at its floor at once, then every knob at its ceiling.
     for side in (min, max):
-        runtime = {}
-        for knob in ENV["knobs"].values():
-            lo = max(knob["min"], knob["baseline"] - knob["drift_budget"])
-            hi = min(knob["max"], knob["baseline"] + knob["drift_budget"])
-            runtime[knob["path"][1]] = side(lo, hi)
-        _guards_hold(runtime)
+        _guards_hold({k["path"][1]: _corner(k, side) for k in ENV["knobs"].values()})
+
+
+@pytest.mark.parametrize("name,side", [(n, s) for n in ENV["knobs"] for s in (min, max)],
+                         ids=lambda v: getattr(v, "__name__", str(v)))
+def test_an_envelope_corner_keeps_the_guards(name, side, tmp_path, monkeypatch):
+    # A run of legal steps can end at a corner, not just one step from today (review-fix6 I1).
+    knob = ENV["knobs"][name]
+    (tmp_path / "podcast.json").write_text((ROOT / "config" / "podcast.json").read_text())
+    value = _corner(knob, side)
+    if value != _runtime()[knob["path"][1]]:
+        ev.apply_knob_text(tmp_path / "podcast.json", list(knob["path"]), value)
+    monkeypatch.setattr(config_loader, "CONFIG_DIR", tmp_path)
+    _guards_hold(config_loader.load_runtime())
 
 
 def test_env_overrides_runtime(monkeypatch):

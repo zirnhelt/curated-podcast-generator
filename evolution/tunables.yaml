@@ -122,7 +122,7 @@ knobs:
     file: config/podcast.json
     path: ["runtime", "brave_event_call_limit"]
     type: int
-    min: 20
+    min: 35          # the election roll call (32 searches on the 2026-09-26 ballot) plus headroom
     max: 60
     max_step: 5
     baseline: 40

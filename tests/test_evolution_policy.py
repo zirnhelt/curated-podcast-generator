@@ -38,6 +38,7 @@ def test_knobs_cover_the_runtime_block_and_it_is_in_bounds(env):
         assert knob["min"] <= knob["baseline"] <= knob["max"], name
         value = runtime[knob["path"][1]]
         assert ev.check_knob(knob, value, value) == [], name
+    assert {k["path"][1] for k in env["knobs"].values()} == set(runtime)   # every runtime key is a knob
 
 
 def test_every_config_file_but_podcast_json_is_forbidden(env):
@@ -76,7 +77,8 @@ def test_brave_raise_needs_a_spend_projection(env):
     doc["runtime"]["brave_search_call_limit"] = 12   # pinned: a legal tune moves the live value
     new = json.loads(json.dumps(doc))
     new["runtime"]["brave_search_call_limit"] = 14
-    assert not ev.validate_change(env, ["config/podcast.json"], {"config/podcast.json": (doc, new)}, None)["auto_ok"]
+    assert ev.validate_change(env, ["config/podcast.json"], {"config/podcast.json": (doc, new)}, None)["reasons"] == [
+        "cost-bearing change with no spend projection"]
     assert ev.validate_change(env, ["config/podcast.json"], {"config/podcast.json": (doc, new)}, 30.0)["auto_ok"]
     assert not ev.validate_change(env, ["config/podcast.json"], {"config/podcast.json": (doc, new)}, 34.8)["auto_ok"]
 
