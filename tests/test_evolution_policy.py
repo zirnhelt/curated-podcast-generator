@@ -131,3 +131,14 @@ def test_evaluation_is_committed_before_the_proposer_runs():
     propose = next(i for i, n in enumerate(names) if "propose" in n.lower() and "Commit" not in n)
     assert commit < propose
     assert "evolution_policy.py evaluate" not in steps[propose].get("run", "")
+
+
+def test_proposer_runs_only_on_a_published_and_tested_revision():
+    import yaml
+    steps = yaml.safe_load((ROOT / ".github/workflows/evolution.yml").read_text())["jobs"]["evaluate"]["steps"]
+    by_name = {s.get("name", ""): s for s in steps}
+    assert by_name["Commit the evaluation"]["with"]["fatal"] == "true"
+    assert "TESTED_SHA" in by_name["Validate before committing"]["run"]
+    propose = by_name["Propose from run signals"]["run"]
+    assert 'git diff --quiet "$TESTED_SHA" HEAD' in propose and "pytest" in propose
+    assert "git pull" not in propose
