@@ -827,11 +827,23 @@ fetched page URLs with a bare `requests.get`; both now go through the guard.
 
 `super-rss-feed` carries the same guard (`sanitize.get_public`) and got the same change.
 
+## Fact questions come from the script, never the prompt's example (2026-12-08, the producer's call on 12-07's note)
+
+`_resolve_script_questions_with_brave` asks Haiku for the script's unanswered factual questions
+as search queries, and its prompt gave one example query about a truck battery's weight. Haiku
+returned that example, or close to it, on 2026-12-03, 12-05 and 12-07, with no such truck in any
+of the three scripts. Each time it spent a Brave lookup (Answers is held to 8 a run) and handed the
+polish an answer about trucks. The example is gone; the prompt asks for queries built from the
+script's own names and terms. In Python, `_question_in_script` keeps a query only when at least
+half its capitalised words, and half its words of four letters or more, appear in the script as
+whole words; a dropped query is printed. Same lesson as the cold open: the model copies its
+instructions' examples. Saves up to one lookup a night; no new call.
+
 ## The weekly review blanks any run of a note's words (2026-12-08, the producer's call)
 
 The weekly script review is public (`reviews/` and its issue), and `scrub_notes` blanked a producer
 note only where the reviewer quoted the whole of it. The reviewer quoted single sentences instead,
-in other case and punctuation, and every weekly report from 2026-10-18 to 12-06 carried parts of the
+in other case, punctuation and markdown, and every weekly report from 2026-10-18 to 12-06 carried parts of the
 producer's notes; the older ones listed every note in a verdict table. `scrub_note_runs` now blanks
 any run of `SCRUB_MIN_WORDS` (5) consecutive words from a note, case- and punctuation-blind, when the
 run holds a word of five letters or more (so "at the end of the" is nobody's quote), and a quotation

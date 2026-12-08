@@ -113,6 +113,25 @@ class TestFocusAwareDeepDive:
         # Only one focus match (<3) — base theme keyword ranking applies
         assert deep_dive[0]["url"] == "u1"
 
+    def test_two_focus_stories_centre_the_deep_dive(self):
+        """2026-12-07: a focus with two strong stories fell back to the plain theme
+        under a minimum of 4. Two now centre it; the theme ranking fills the rest."""
+        articles = [
+            _article("Timber supply review announced", "u1", kw=3, boosted=90),
+            _article("Copper mine exploration drilling expands", "u2", kw=1, boosted=40),
+            _article("Gold mine tailings upgrade approved", "u3", kw=1, boosted=40),
+            _article("Cattle prices hit record", "u4", kw=2, boosted=80),
+            _article("Sawmill reopens after retooling", "u5", kw=1, boosted=70),
+        ]
+        deep_dive, news = pg.select_deep_dive_from_feed(
+            articles, "Working Lands & Industry", count=4, focus=MINING_FOCUS
+        )
+        urls = [a["url"] for a in deep_dive]
+        assert urls[:2] == ["u2", "u3"] or urls[:2] == ["u3", "u2"]
+        assert urls[2:] == ["u1", "u4"]          # the theme ranking, in its order
+        assert all(a["_focus_centred"] for a in deep_dive)
+        assert {a["url"] for a in news} == {"u5"}
+
     def test_no_focus_behaves_as_before(self):
         articles = [
             _article("Timber supply review announced", "u1", kw=3, boosted=90),
