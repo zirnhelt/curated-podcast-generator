@@ -779,7 +779,10 @@ NON_UTF8_PATH = "(a changed path that is not UTF-8)"   # never in the envelope: 
 
 def _mode(ref: str, path: str) -> str:
     """The file's mode at a ref; 000000 when it is not there."""
-    out = git("ls-tree", "-z", ref, "--", path)
+    try:   # literal: a filename is a tree entry, never pathspec magic
+        out = git("--literal-pathspecs", "ls-tree", "-z", ref, "--", path)
+    except GitError:
+        return "unreadable"   # not a plain mode: refused
     return out.split(" ", 1)[0] if out else "000000"
 
 

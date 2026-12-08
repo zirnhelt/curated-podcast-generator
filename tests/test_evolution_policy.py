@@ -652,3 +652,10 @@ def test_a_path_that_is_not_utf8_is_refused_not_a_crash(tmp_path, monkeypatch): 
     (work / os.fsdecode(b"x\xff.json")).write_text("{}")
     v = _push_branch(work)
     assert not v["auto_ok"] and "a changed path is not UTF-8" in v["reasons"], v["reasons"]
+
+
+def test_a_json_filename_with_pathspec_magic_is_read_literally(tmp_path, monkeypatch):   # CodeRabbit on #431
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC})
+    (work / ":(bad.json").write_text("{}")
+    v = _push_branch(work)
+    assert not v["auto_ok"] and "JSON file added or removed outside the envelope: :(bad.json" in v["reasons"], v["reasons"]
