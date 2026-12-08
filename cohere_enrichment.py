@@ -75,7 +75,7 @@ def _cosine(a, b):
     return dot / mag if mag else 0.0
 
 
-def _embed(texts, purpose: str = "embedding"):
+def _embed(texts, purpose: str = "embedding", input_type: str = "search_document"):
     """Embed a list of strings; returns list-of-vectors or None on failure.
 
     Batched at EMBED_BATCH_SIZE, and read from `embeddings.float_`: the SDK
@@ -94,7 +94,7 @@ def _embed(texts, purpose: str = "embedding"):
             resp = client.embed(
                 texts=texts[start:start + EMBED_BATCH_SIZE],
                 model="embed-english-v3.0",
-                input_type="search_document",
+                input_type=input_type,
                 embedding_types=["float"],
             )
             vectors.extend(resp.embeddings.float_)
@@ -174,6 +174,23 @@ def similar_pairs(articles, min_score: float = 0.0, limit: int = 10) -> list:
              for i, x in enumerate(have) for y in have[i + 1:]]
     pairs = [p for p in pairs if p[0] >= min_score]
     return sorted(pairs, key=lambda p: -p[0])[:limit]
+
+
+def embed_queries(texts: list) -> list | None:
+    """Vectors for short query texts (a focus lens, a past question), or None
+    when Cohere is off or the call failed."""
+    if not COHERE_ENABLED or not texts:
+        return None
+    return _embed(list(texts), "focus-fit lenses", input_type="search_query")
+
+
+def vector_for(url):
+    """The vector the clustering pass embedded for `url` this run, or None."""
+    return _vectors.get(url)
+
+
+def cosine(a, b) -> float:
+    return _cosine(a, b)
 
 
 def cluster_articles(articles):

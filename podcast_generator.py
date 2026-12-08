@@ -10695,7 +10695,7 @@ def score_script(script_text):
 
 
 def focus_record(calendar_focus: dict | None, used_focus: dict | None,
-                 deep_dive_articles: list) -> dict | None:
+                 deep_dive_articles: list, fit: dict | None = None) -> dict | None:
     """The focus the run used, the calendar's when the run moved off it, and
     whether it centred the deep dive, for the citations and the review card.
 
@@ -10711,7 +10711,77 @@ def focus_record(calendar_focus: dict | None, used_focus: dict | None,
               "centred": bool(used) and any(a.get('_focus_centred') for a in deep_dive_articles)}
     if calendar != used:
         record["moved_from"] = calendar
+    if fit:
+        record["fit"] = fit
     return record
+
+
+# Focus fit, phase 1 (docs/superpowers/specs/2026-12-07-focus-fit-design.md): shadow
+# only. Every on-charter story's cosine similarity to every focus in the day's cycle,
+# and each focus's to the past FOCUS_FIT_REPEAT_DAYS of deep-dive questions (the
+# no-repeat veto's input), logged and kept in the citations to fit a cutoff from.
+# It decides nothing. The producer set the no-repeat window at 14 days (2026-12-08).
+FOCUS_FIT_REPEAT_DAYS = 14
+FOCUS_FIT_LOG_TOP = 3
+_FOCUS_FIT_STATE: dict = {}
+
+
+def _past_deep_dive_questions(today: date, days: int = FOCUS_FIT_REPEAT_DAYS) -> list[tuple[str, str]]:
+    """(date, question) for each of the past `days` days' planned deep dives, oldest first."""
+    found = []
+    for path in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
+        m = re.match(r"citations_(\d{4}-\d{2}-\d{2})_", os.path.basename(path))
+        if not m or not 0 < (today - date.fromisoformat(m.group(1))).days <= days:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                question = json.load(f)["storyboard"]["deep_dive"]["central_question"].strip()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if question:
+            found.append((m.group(1), question))
+    return sorted(found)
+
+
+def focus_fit_shadow(weekday: int, today: date, pool: list) -> dict | None:
+    """Phase 1 of the focus-fit design: similarities logged, nothing decided.
+
+    One Embed call (`search_query`) for the cycle's lenses and the past questions;
+    the stories' vectors are the clustering pass's. None with no cycle, no Cohere,
+    or no vectors. Stored compactly: each story's url and its scores in cycle order.
+    """
+    cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
+    if not cycle or not pool:
+        return None
+    past = _past_deep_dive_questions(today)
+    vectors = cohere_enrichment.embed_queries(
+        [f"{f.get('name', '')}: {f.get('lens', '')}" for f in cycle] + [q for _, q in past])
+    if not vectors or len(vectors) != len(cycle) + len(past):
+        print("  🔬 Focus fit (shadow): no lens vectors tonight, nothing logged")
+        return None
+    slugs = [f.get('slug', '') for f in cycle]
+    lenses, questions = vectors[:len(cycle)], vectors[len(cycle):]
+    stories = []
+    for a in pool:
+        v = cohere_enrichment.vector_for(a.get('url'))
+        if v is not None:
+            stories.append({"url": a.get('url'), "title": a.get('title', '')[:70],
+                            "scores": [round(cohere_enrichment.cosine(v, lv), 3) for lv in lenses]})
+    repeat = {}
+    for slug, lv in zip(slugs, lenses):
+        best = max(((cohere_enrichment.cosine(lv, qv), d) for (d, _), qv in zip(past, questions)),
+                   default=None)
+        if best:
+            repeat[slug] = {"max": round(best[0], 3), "date": best[1]}
+    for i, f in enumerate(cycle):
+        top = sorted(stories, key=lambda s: -s["scores"][i])[:FOCUS_FIT_LOG_TOP]
+        print(f"  🔬 Focus fit (shadow) {f.get('name')}: "
+              + "; ".join(f"{s['scores'][i]:.2f} {s['title'][:40]}" for s in top)
+              + (f" | nearest past deep dive {repeat[slugs[i]]['max']:.2f} ({repeat[slugs[i]]['date']})"
+                 if slugs[i] in repeat else ""))
+    return {"cycle": slugs,
+            "stories": [{"url": s["url"], "scores": s["scores"]} for s in stories],
+            "repeat": repeat}
 
 
 def generate_citations_file(news_articles, deep_dive_articles, theme_name, script=None, debate_summary=None, psa_info=None, quality=None, brave_used=False, weather_used=False, cohere_used=False, weather_data=None, anchor=None, research=None, kagi_used=False, kagi_news_used=False, storyboard=None, cuts=None, focus=None, storyboard_aired=None):
@@ -15503,6 +15573,14 @@ def run_script_stage() -> tuple[str, str] | None:
                     today_focus, theme_articles, bonus_articles = pick_focus_for_cluster(
                         today_focus, today_weekday, theme_articles, bonus_articles)
 
+                # Focus fit, phase 1: shadow similarities, logged and recorded only.
+                _FOCUS_FIT_STATE.clear()
+                with segment("script/focus-fit-shadow", critical=False):
+                    _FOCUS_FIT_STATE["fit"] = focus_fit_shadow(
+                        today_weekday, pacific_now.date(),
+                        theme_articles + [a for a in bonus_articles
+                                          if (a.get('_theme_score_raw') or 0) >= HOLD_MIN_THEME_RAW])
+
                 # Super-cycle routing: release matured held articles into today's
                 # pool; hold off-theme, non-urgent articles for their focus day;
                 # divert urgent off-theme stories to the bonus bucket + callback ledger.
@@ -16076,7 +16154,8 @@ def run_script_stage() -> tuple[str, str] | None:
                 storyboard=_storyboard_used,
                 storyboard_aired=_storyboard_aired,
                 cuts=episode_cuts(news_articles, deep_dive_articles, _roundup_dropped),
-                focus=focus_record(calendar_focus, today_focus, deep_dive_articles),
+                focus=focus_record(calendar_focus, today_focus, deep_dive_articles,
+                                   fit=_FOCUS_FIT_STATE.get("fit")),
             )
 
         with segment("script/day-specific-inserts", critical=False):
