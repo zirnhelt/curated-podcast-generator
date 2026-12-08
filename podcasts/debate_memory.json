@@ -1,38 +1,4 @@
 {
-  "2026-09-08": {
-    "timestamp": 1788856112.396764,
-    "date": "2026-09-08",
-    "theme": "Working Lands & Industry",
-    "focus": "tourism-outdoor-economy",
-    "anchor": "lost-when-easier",
-    "central_question": "Can AI copilots genuinely solve construction's labor shortage, or do they just make fewer workers more productive while obscuring whether local applications actually work?",
-    "riley_position": "AI copilots could provide real value by automating dangerous friction and guiding less experienced workers through tasks, but the actual productivity gains are modest (20-30% industry-wide, not the tripled-output claims in marketing), and nobody has tested whether these tools work on a Cariboo job site before recommending them locally.",
-    "riley_key_evidence": [
-      "Faros AI found real-world improvement around 20-30 percent, nowhere close to tripling despite vendor marketing",
-      "Associated General Contractors' 2024 analysis: 54 percent of contractors report project delays caused by worker shortages, with 1.5-million-home shortfall tied to skilled labor gaps",
-      "Cover crops remain a durable agricultural fix precisely because they don't require connectivity, subscriptions, or platforms\u2014proof that industry solutions don't always need technology"
-    ],
-    "casey_position": "The labor shortage is real, but likely driven by immigration policy and voluntary departures from the trades, not knowledge gaps, so an AI copilot only makes existing workers faster rather than solving the actual crisis; moreover, the apprenticeship model depends on productive friction and judgment that automation skips over, risking the loss of tacit knowledge foremen hold.",
-    "casey_key_evidence": [
-      "Developer favorability toward AI tools dropped from 70% to 60% year over year despite increased use, and engineers are getting fired for not adopting tools fast enough\u2014suggesting productivity numbers reflect coercion, not genuine tool effectiveness",
-      "2025 analysis shows shortage driven by sharp declines in undocumented worker inflows and accelerated voluntary departures, not a skills-transfer problem",
-      "Rural areas lack cellular coverage for precision-ag tools (20-30% without reliable connectivity), and rural residents are twice as likely to lack computers\u2014meaning connectivity-dependent solutions structurally exclude parts of the Cariboo"
-    ],
-    "resolution": "Riley and Casey agreed to disagree on whether friction in apprenticeship is a teaching method or manageable risk, but unified around the central point: neither vendor metrics nor venture-backed promises tell us whether these tools work on actual Cariboo sites, and the only legitimate experiment would be a small-scale local pilot run by a regional trades program or community college, keeping a journeyperson mentor in the room alongside the AI tool to capture what it misses.",
-    "topics_covered": [
-      "Productivity claims versus reality: comparing vendor case studies to independent research on developer gains",
-      "Root causes of construction labor shortage: immigration policy and voluntary departures versus skills gaps",
-      "The role of friction in apprenticeship and tacit knowledge transfer in the trades",
-      "Rural digital infrastructure gaps and why connectivity-dependent tools structurally exclude parts of the Cariboo",
-      "The difference between testing tools at scale in San Francisco versus piloting them locally before broader adoption",
-      "Data ownership and institutional learning: who owns results if a contractor pilots NavigateAI and has to pay for access to their own performance data next season"
-    ],
-    "calls_to_action": [
-      "Run a term-long pilot at a local trades program or community college extension where a handful of apprentices use an AI guidance tool alongside a journeyperson mentor\u2014cheaper than a twenty-five-million-dollar venture bet and keeps experienced judgment in the room while there's still time to learn from it.",
-      "Anyone with experience trying a construction AI tool on a Cariboo job site, thoughts on cover crops versus precision agriculture, or knowledge of a foreman who reads timber stands by walking them should send that information to feedback@cariboosignals.ca so tacit knowledge is captured before it exists only in one person's head.",
-      "A Quesnel contractor or Williams Lake ranch operation could pilot an AI system on a single job at small scale and compare results against how the crew performed without it, generating local numbers instead of relying on vendor metrics."
-    ]
-  },
   "2026-09-09": {
     "timestamp": 1788942274.440186,
     "date": "2026-09-09",
@@ -2532,6 +2498,34 @@
       "Correction mechanisms and maintenance of public records",
       "Local cultural record-keeping in the Cariboo through library and community sales",
       "Platform control over digital works and the case for a local printed or shelf-based index"
+    ]
+  },
+  "2026-12-08": {
+    "timestamp": 1796717700.108984,
+    "date": "2026-12-08",
+    "theme": "Working Lands & Industry",
+    "focus": "agriculture-ranching",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "Should Cariboo producers and mill-town residents bear market and regulatory risk themselves, or can written contracts, price tools, and early consultation shift more of that risk onto the parties who create it?",
+    "riley_position": "Risk can be made calculable and manageable through early pricing, insurance quotes, written grid contracts, and structured consultation, so producers and communities should negotiate written terms before committing.",
+    "riley_key_evidence": [
+      "Larson's fall 2025 scenario of a $203 per head loss when prices fell during a 45-day feeding period, with forward-selling and livestock price insurance as protections",
+      "University of Saskatchewan price-impact study showing V45 calf premiums of US$2.47 to $7.91 per hundredweight",
+      "Quesnel mayor Coralee Oakes: heavy industry including the pulp mill makes up 53 per cent of the city's tax base, and the company letter says the effluent system runs twelve months or until an acceptable alternative"
+    ],
+    "casey_position": "Written terms and price tools are necessary but insufficient, because the people carrying the loss are rarely at the table when the risk-setting decision is made, so consultation with those who bear the loss must come first.",
+    "casey_key_evidence": [
+      "Tim Wray's virtual fencing trial used 65 research-supplied collars, and the article does not say what the collars cost after the trial or who replaces batteries",
+      "Casey notes the insurance premium is never printed beside the loss figure, and that the buyer who sets the premium never sees the producer's ledger",
+      "Quesnel's $150,000 BC Hydro revenue grant loss and Oakes' statement that it is too early to know how many people will be affected, with the decision to curtail made before the community was asked"
+    ],
+    "resolution": "The two agreed that written terms and early involvement both matter and that the rancher's and community's risks should be priced on paper, but disagreed on sequence: Riley would put the written loss scenario first and consultation right behind it, while Casey would put consultation first. They left the order open.",
+    "topics_covered": [
+      "Livestock price insurance, forward-selling, and the premium-versus-loss arithmetic for cow-calf producers",
+      "Grid contracts, the V45 premium study, and who controls the premium when buyers change terms",
+      "Targeted winter feeding, virtual fencing trials, and data ownership clauses",
+      "KSM mine reconsideration, the BHP Foundation First Nations partnership, and the DRIPA repeal debate",
+      "Quesnel's pulp mill curtailment, tax base exposure, and the transition response"
     ]
   }
 }

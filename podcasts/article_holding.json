@@ -80,47 +80,6 @@
     "target_focus_name": "Health, Wellness & Aging",
     "status": "aired_early"
   },
-  "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/": {
-    "article": {
-      "id": "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/",
-      "url": "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/",
-      "title": "[How-To Geek] Your \u201cpurchased\u201d digital movies can disappear, here's 5 times it\u2019s already happened",
-      "content_html": "<img src=\"https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2026/11/fire-tv-showing-saiki-with-an-upgrade-in-quality.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.howtogeek.com%2Fyour-purchased-digital-movies-can-disappear-5-times-its-already-happened%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nYour digital movie library can vanish overnight, and it's already happened five times.",
-      "summary": "Your digital movie library can vanish overnight, and it's already happened five times.",
-      "_excerpt": "Your digital movie library can vanish overnight, and it's already happened five times.",
-      "date_published": "2026-11-22T18:31:15+00:00",
-      "authors": [
-        {
-          "name": "How-To Geek",
-          "url": "https://www.howtogeek.com"
-        }
-      ],
-      "ai_score": 42,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 14,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2026/11/fire-tv-showing-saiki-with-an-upgrade-in-quality.jpg",
-      "_boosted_score": 42
-    },
-    "held_date": "2026-11-23",
-    "target_date": "2026-12-07",
-    "target_weekday": 0,
-    "target_focus_slug": "words-journalism",
-    "target_focus_name": "Books, Libraries & Podcasting",
-    "status": "released",
-    "release_date": "2026-12-07"
-  },
   "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/": {
     "article": {
       "id": "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/",
@@ -163,7 +122,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.cbc.ca/news/canada/british-columbia/bc-storm-nov-12-9.7418790": {
     "article": {
@@ -333,7 +293,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises": {
     "article": {
@@ -415,7 +376,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.aljazeera.com/video/newsfeed/2026/11/21/gen-z-protests-sweep-europe-over-wars-rising-costs-and-climate?traffic_source=rss": {
     "article": {
@@ -577,7 +539,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill": {
     "article": {
@@ -626,7 +589,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.hobbyfarms.com/wind-chill-livestock/": {
     "article": {
@@ -670,7 +634,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/": {
     "article": {
@@ -715,7 +680,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://blog.adafruit.com/2026/11/24/running-a-pirate-time-radio-station/": {
     "article": {
@@ -1035,6 +1001,83 @@
     "target_weekday": 1,
     "target_focus_slug": "forestry",
     "target_focus_name": "Forestry & Timber",
+    "status": "held"
+  },
+  "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/": {
+    "article": {
+      "id": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
+      "url": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
+      "title": "[My Cariboo Now] DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317921%2Fnews%2Findigenous%2Fdripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"337\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/Pam.jpg?fit=599%2C337&amp;quality=89&amp;ssl=1\" width=\"599\"/>Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province.</p>\n<p>The post <a href=\"https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/\">DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
+      "summary": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province. The post DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says appeared first on My",
+      "_excerpt": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province. The post DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says appeared first on My Cariboo Now .",
+      "date_published": "2026-12-08T03:31:02+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 81,
+      "_quality": 75,
+      "_relevance": 88,
+      "_local": 65,
+      "_theme_score": 93,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 81,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 81,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-08",
+    "target_date": "2026-12-10",
+    "target_weekday": 3,
+    "target_focus_slug": "governance-title",
+    "target_focus_name": "Governance, Title & Treaty",
+    "status": "aired_early"
+  },
+  "https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/": {
+    "article": {
+      "id": "https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/",
+      "url": "https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/",
+      "title": "[APTN News] AFN calls for strengthening of First Nations Clean Water Act",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aptnnews.ca%2Fnational-news%2Fafn-calls-for-strengthening-of-first-nations-clean-water-act%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>The national chief of the Assembly of First Nations says the Carney government\u2019s proposed Bill...</p>\n<p>The post <a href=\"https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/\">AFN calls for strengthening of First Nations Clean Water Act</a> appeared first on <a href=\"https://www.aptnnews.ca\">APTN News</a>.</p>",
+      "summary": "The national chief of the Assembly of First Nations says the Carney government\u2019s proposed Bill... The post AFN calls for strengthening of First Nations Clean Water Act appeared first on APTN News .",
+      "_excerpt": "The national chief of the Assembly of First Nations says the Carney government\u2019s proposed Bill... The post AFN calls for strengthening of First Nations Clean Water Act appeared first on APTN News .",
+      "date_published": "2026-11-24T23:04:46+00:00",
+      "authors": [
+        {
+          "name": "APTN News",
+          "url": "https://www.aptnnews.ca"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 64,
+      "_theme_score_raw": 16,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 50
+    },
+    "held_date": "2026-12-08",
+    "target_date": "2026-12-10",
+    "target_weekday": 3,
+    "target_focus_slug": "governance-title",
+    "target_focus_name": "Governance, Title & Treaty",
     "status": "held"
   }
 }

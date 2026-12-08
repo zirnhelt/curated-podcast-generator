@@ -1,14 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-11-17",
-      "words": 3223,
-      "counts": {
-        "formally": 2,
-        "roughly": 2
-      }
-    },
-    {
       "date": "2026-11-18",
       "words": 3767,
       "counts": {
@@ -149,8 +141,16 @@
       "date": "2026-12-07",
       "words": 3046,
       "counts": {}
+    },
+    {
+      "date": "2026-12-08",
+      "words": 4000,
+      "counts": {
+        "mainly": 2,
+        "nearly": 2
+      }
     }
   ],
   "burned": {},
-  "updated": "2026-12-07"
+  "updated": "2026-12-08"
 }
