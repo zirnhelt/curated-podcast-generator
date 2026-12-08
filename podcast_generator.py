@@ -1707,8 +1707,32 @@ _AUTHOR_META_PATTERNS = [
 ]
 
 
-# The page's structured data: "author": {"name": ...} or "author": [{"name": ...}].
-_AUTHOR_JSONLD_RE = re.compile(r'"author"\s*:\s*[\[{][^\]}]*?"name"\s*:\s*"([^"]+)"', re.S)
+_JSONLD_RE = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
+
+
+def _jsonld_author(html: str) -> str:
+    """The first author name in the page's JSON-LD: `author.name`, or the first of a
+    list of authors. Parsed, so a nested affiliation's name is never read as the
+    writer and escapes decode; "" when no block names one."""
+    def find(node):
+        if isinstance(node, list):
+            return next((n for n in map(find, node) if n), "")
+        if not isinstance(node, dict):
+            return ""
+        author = node.get("author")
+        for a in (author if isinstance(author, list) else [author]):
+            name = a.get("name") if isinstance(a, dict) else a if isinstance(a, str) else ""
+            if isinstance(name, str) and _usable_author(name):
+                return _usable_author(name)
+        return find(node.get("@graph") or [])
+    for block in _JSONLD_RE.findall(html):
+        try:
+            name = find(json.loads(block.strip()))
+        except ValueError:
+            continue
+        if name:
+            return name
+    return ""
 
 
 def _usable_author(name: str) -> str:
@@ -1730,12 +1754,15 @@ def _extract_author_from_html(html):
         m = re.search(pattern, html, re.I | re.S)
         if m and _usable_author(m.group(1)):
             return _usable_author(m.group(1))
-    m = _AUTHOR_JSONLD_RE.search(html)
-    return _usable_author(m.group(1)) if m else ""
+    return _jsonld_author(html)
 
 
 # A letter or opinion piece is somebody's argument: the hosts name whose.
-_WRITER_PIECE_RE = re.compile(r'^\s*(?:\[[^\]]*\]\s*)?(letter|opinion|column|commentary|op-ed)\b', re.I)
+# A label opens the headline ("LETTER:", "Opinion:"), or a named column's does
+# ("Robert Barron column:"); a bare "letter" later in a news headline is not one.
+_WRITER_PIECE_RE = re.compile(
+    r"^\s*(?:\[[^\]]*\]\s*)?(?:(letter|opinion|column|commentary|op-ed)\b"
+    r"|(?:[A-Z][\w'’.-]*\s+){1,3}(column):)", re.I)
 
 
 def _writer_tag(article: dict) -> str:
@@ -1748,12 +1775,14 @@ def _writer_tag(article: dict) -> str:
     if not m:
         return ""
     name = _usable_author(article.get('_article_author', ''))
-    if not name and not article.get('_is_seeded'):
+    if not name and not article.get('_is_seeded') and not article.get('_author_checked'):
+        # Asked once: the listings are rendered several times a run.
         name = _fetch_article_author(article.get('url', ''))
         article['_article_author'] = name
+        article['_author_checked'] = True
     if not name:
         return ""
-    kind = m.group(1).lower()
+    kind = (m.group(1) or m.group(2)).lower()
     return (f" [WRITER: {name}. This is a {kind}: name its writer when you cite it, "
             f"and give them no title or role the source doesn't]")
 
@@ -10013,8 +10042,10 @@ def generate_episode_description(news_articles, deep_dive_articles, theme_name, 
 
     # Enrich cited articles with individual author data (best-effort, feed articles only)
     for article in discussed_all + extra_all:
-        if not article.get('_article_author') and not article.get('_is_seeded'):
+        if (not article.get('_article_author') and not article.get('_is_seeded')
+                and not article.get('_author_checked')):
             article['_article_author'] = _fetch_article_author(article.get('url', ''))
+            article['_author_checked'] = True
 
     def _format_citation(article):
         source_name = article.get('authors', [{}])[0].get('name', 'Unknown Source')
