@@ -1,0 +1,25 @@
+language: "en-US"
+reviews:
+  profile: "chill"
+  high_level_summary_in_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: true
+  tools:
+    ruff:
+      enabled: true
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        - Flag any subprocess calls (e.g., ffmpeg, pydub) that use shell=True or pass unsanitized filenames/titles without argument lists.
+        - Check temporary audio file creation to ensure files are cleaned up via context managers or try/finally blocks so disk space does not leak across runs.
+        - Verify TTS/LLM API calls enforce request timeouts, handle rate limits (HTTP 429) with exponential backoff, and respect character/token chunk limits before synthesis.
+        - Ensure text fed into TTS engines strips raw URLs, markdown artifacts, and unpronounceable HTML tags.
+    - path: "**/*{podcast,rss,feed,xml}*.py"
+      instructions: |
+        - Verify podcast <enclosure> tags include accurate byte length (os.path.getsize), valid MIME type (e.g., audio/mpeg), and publicly reachable URLs.
+        - Check that iTunes namespace tags (itunes:duration, itunes:explicit, itunes:image) are preserved and formatted correctly so Apple Podcasts and Overcast do not reject the feed.
+    - path: ".github/workflows/*.yml"
+      instructions: |
+        - Check that committed audio files or updated podcast XML feeds do not create git merge conflicts or bloat git history unnecessarily.

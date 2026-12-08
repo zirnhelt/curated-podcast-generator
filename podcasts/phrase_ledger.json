@@ -1,33 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-11-15",
-      "words": 4038,
-      "counts": {
-        "partly": 2,
-        "mainly": 2,
-        "roughly": 2,
-        "nearly": 2
-      }
-    },
-    {
-      "date": "2026-11-16",
-      "words": 3541,
-      "counts": {
-        "partly": 3,
-        "mostly": 2,
-        "roughly": 3
-      }
-    },
-    {
-      "date": "2026-11-17",
-      "words": 3223,
-      "counts": {
-        "formally": 2,
-        "roughly": 2
-      }
-    },
-    {
       "date": "2026-11-18",
       "words": 3767,
       "counts": {
@@ -156,8 +129,28 @@
       "counts": {
         "quietly": 2
       }
+    },
+    {
+      "date": "2026-12-06",
+      "words": 4473,
+      "counts": {
+        "usually": 3
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "words": 3046,
+      "counts": {}
+    },
+    {
+      "date": "2026-12-08",
+      "words": 4000,
+      "counts": {
+        "mainly": 2,
+        "nearly": 2
+      }
     }
   ],
   "burned": {},
-  "updated": "2026-12-05"
+  "updated": "2026-12-08"
 }

@@ -25,7 +25,8 @@
     "787d3002",
     "prod1108",
     "67af6461",
-    "7b8084db"
+    "7b8084db",
+    "e17e371e"
   ],
   "proposed": [
     {
@@ -55,6 +56,10 @@
     {
       "note": "Each First Nation or community is the final authority on how its own name is said; never present an AI-derived pronunciation as the community's own word, and say so when no published pronunciation exists, as with Tl'esqox (Toosey).",
       "date": "2026-11-15"
+    },
+    {
+      "note": "Deep dive episodes should be built around the week's stated theme, with stories linked into a coherent, mindful storyline rather than drifting into unrelated topics.",
+      "date": "2026-12-06"
     }
   ]
 }

@@ -1542,6 +1542,38 @@
         "https://en.sedaily.com/world/2026/11/25/us-intelligence-tells-congress-alice-huang-passed",
         "https://www.scientificamerican.com/article/anthropic-mathematician-claims-to-prove-riemann-hypothesis-most-famous-problem-in-all-of-math/"
       ]
+    },
+    "TWiT-1653-899-863909": {
+      "title": "IM 899: They Call Me Baba - Jensen Huang's Testimony at Capitol Hill",
+      "pub_date": "Wed, 02 Dec 2026 20:30:00 PST",
+      "episode_url": "https://twit.tv/shows/intelligent-machines/episodes/899",
+      "harvested_at": "2026-12-06T15:23:36.654071+00:00",
+      "question": "Should the U.S. government tightly regulate or pace frontier AI development now, or would such controls cede advantage to competitors and stifle open-weight innovation?",
+      "perspectives": [
+        "Anthropic's Dario Amodei argues frontier AI must be paced deliberately, given catastrophic-risk concerns and the need for safety testing before scaling.",
+        "Open-weight advocates argue broad access to capable models like Amazon's Ergo democratizes innovation and that restrictions would entrench a few large incumbents."
+      ],
+      "open_questions": [
+        "If Nvidia chips reach Chinese firms through intermediaries like Megaspeed's Alibaba-linked deals, can export controls meaningfully limit AI capability diffusion?",
+        "Does the NSA's push for immediate post-quantum cryptography migration imply a near-term threat timeline that AI developers have not publicly quantified?"
+      ],
+      "topics": [
+        "Nvidia export controls and Jensen Huang's congressional testimony",
+        "Amazon's open-weight Ergo AI model",
+        "Post-quantum cryptography and NSA guidance"
+      ],
+      "discussed_links": [
+        "https://cloud.typography.com/6494954/686486/css/fonts.css",
+        "https://fonts.googleapis.com/css?family=Source+Serif+Pro:400,600",
+        "https://podcasts.apple.com/us/podcast/intelligent-machines-audio/id326120877",
+        "http://pcasts.in/twig",
+        "https://twit.memberful.com/account/feeds?id=9064",
+        "http://davewiner.com/",
+        "https://demo.bonbonweb.org/",
+        "https://www.wired.com/story/amazon-says-its-open-weight-ergo-ai-model-is-the-most-capable-to-date",
+        "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
+        "https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/"
+      ]
     }
   }
 }

@@ -120,6 +120,11 @@
       "keywords": ["environment canada"],
       "name": "Environment and Climate Change Canada",
       "disclosure": "Environment Canada's forecasts stand in for the weather check on nights Open-Meteo does not answer (Open Government Licence – Canada)"
+    },
+    {
+      "keywords": ["met norway", "norwegian meteorological institute"],
+      "name": "MET Norway",
+      "disclosure": "MET Norway's forecasts give Horsefly its weather figure on nights Open-Meteo does not answer (CC BY 4.0)"
     }
   ],
   "bespoke_html": {
