@@ -508,12 +508,14 @@ def test_absent_old_value_without_a_baseline_is_rejected():   # M1
     assert not v["auto_ok"] and "old value not a finite number: None" in v["reasons"], v["reasons"]
 
 
-def test_envelope_requires_a_baseline_for_every_tunable_knob(tmp_path):   # M1
+def test_a_knob_without_a_baseline_is_refused_but_the_envelope_still_loads(tmp_path):   # M1
+    # Refused per knob, never a crash: the evaluator loads this envelope too, and a
+    # producer's config slip must not block the rollback of a live change.
     path = tmp_path / "tunables.yaml"
     path.write_text("knobs:\n  a.b:\n    file: c.json\n    path: [b]\n    type: int\n"
                     "    min: 0\n    max: 9\n    max_step: 1\n")
-    with pytest.raises(ValueError, match="baseline"):
-        ev.load_envelope(path)
+    knob = ev.load_envelope(path)["knobs"]["a.b"]
+    assert ev.check_knob(knob, 1, 2) == ["knob a.b has no finite baseline"]
     path.write_text("knobs:\n  a.b:\n    file: c.json\n    proposal_only: true\n")
     assert ev.load_envelope(path)["knobs"]["a.b"]["proposal_only"]
     assert ev.load_envelope()["knobs"]   # this repo's real tunables.yaml still loads

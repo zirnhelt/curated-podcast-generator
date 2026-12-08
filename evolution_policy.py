@@ -100,7 +100,8 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         if not knob["proposal_only"]:
             knob.setdefault("drift_budget", 2 * knob["max_step"])
             if not _finite(knob.get("baseline")):   # step, drift and cost all measure from it
-                raise ValueError(f"knob {name} has no finite baseline")
+                # refused per knob, not raised: the evaluator loads this too, and must still roll back
+                knob["config_error"] = f"knob {name} has no finite baseline"
         env["knobs"][name] = knob
     for name, spec in (raw.get("groups") or {}).items():
         group = dict(spec)
@@ -134,6 +135,8 @@ def check_knob(knob: dict, old: float, new: float) -> list[str]:
     """Violations of one knob's bounds, step and drift budget; empty means in bounds."""
     if knob.get("proposal_only"):
         return ["proposal_only knob"]
+    if knob.get("config_error"):
+        return [knob["config_error"]]
     out: list[str] = []
     if not isinstance(new, (int, float)) or isinstance(new, bool):
         return [f"not a number: {new!r}"]
