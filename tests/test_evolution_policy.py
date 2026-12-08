@@ -11,7 +11,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.0"
+SHARED_MODULE_VERSION = "1.0.1"
 
 
 @pytest.fixture
@@ -101,3 +101,14 @@ def test_index_entry_keeps_run_signals(tmp_path, monkeypatch):
     er.update_index("2026-12-04", "t", "<p>x</p>", signals={"degraded:script/storyboard-batch": "batch not finished"})
     entry = json.loads((tmp_path / "index.json").read_text())[0]
     assert entry["signals"] == {"degraded:script/storyboard-batch": "batch not finished"}
+
+
+def test_real_envelope_keeps_its_signal_sources():
+    """The evaluator's inputs must survive load_envelope (2026-12-05: they were dropped and
+    the evaluator 404'd every night on the curator's generate-feed.yml)."""
+    real = ev.load_envelope(ev.ENVELOPE_PATH)
+    assert real["health_workflow"] == "daily-podcast.yml"
+    assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
+    assert real["cost_source"] == "review_index"
+    assert real["grades_source"] == "podcasts/grades.jsonl"
+    assert real["signals_index"] == "podcasts/reviews/index.json"
