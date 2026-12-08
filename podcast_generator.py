@@ -1170,7 +1170,8 @@ DEEP_DIVE_COUNT = 4
 # Focus stories (at the charter floor) that centre the deep dive on the week's
 # focus; the theme ranking fills the rest of DEEP_DIVE_COUNT. At 4, a focus with
 # two strong stories fell back to the plain theme (2026-12-07); the producer
-# set it to 2 on 2026-12-08. Borrowing a sibling focus still needs DEEP_DIVE_COUNT.
+# set it to 2 on 2026-12-08. The starved test and cluster borrowing still use
+# DEEP_DIVE_COUNT.
 FOCUS_MIN_MATCHES = 2
 
 # Saturday (Cariboo Local Affairs) runs a deeper, longer episode.

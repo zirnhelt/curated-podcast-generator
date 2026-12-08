@@ -1105,7 +1105,9 @@ floor. On 2026-12-07 Books, Libraries & Podcasting matched 2, the run logged `fo
 the plain theme ranking picked the deep dive. The producer agreed the minimum could come down and
 chose 2. `FOCUS_MIN_MATCHES` (2) matching stories at the charter floor now centre it, and the theme
 ranking (keyword matches first, then the rest, in feed order) fills the deep dive to
-`DEEP_DIVE_COUNT`. The test for a short week that borrows a sibling focus
-(`pick_focus_for_cluster`, `pick_focus_for_pool`) is unchanged at `DEEP_DIVE_COUNT`: a week with two
-or three matches of its own now keeps its focus instead of falling back, and still moves when a
-sibling reaches four and beats it. No API change.
+`DEEP_DIVE_COUNT`. The starved test (fewer than `DEEP_DIVE_COUNT` of
+the week's own matches, in both pickers) is unchanged, and so is cluster borrowing
+(`pick_focus_for_cluster`: a sibling needs `DEEP_DIVE_COUNT` matches and must beat the week's own). A
+week with two or three matches of its own now keeps its focus instead of falling back, unless a
+sibling reaches four and beats it, or a high-impact story moves it (`pick_focus_for_pool`, which
+needs no sibling count). No API change.
