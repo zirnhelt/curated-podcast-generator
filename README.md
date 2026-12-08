@@ -272,7 +272,7 @@ Both are AI hosts. The script avoids personal or family references and keeps the
 | `weekly_anchor.py` | Weekly anchor case schedule (`--preview` shows the schedule without spending) |
 | `standing_notes.py` | Loads `config/standing_notes.txt` into the script and fact-check prompts |
 | `native_land.py` | Territory check for on-air nation names |
-| `weather.py` | Cariboo weather from Open-Meteo (no API key) |
+| `weather.py` | Cariboo weather from Open-Meteo; MET Norway (Horsefly) and Environment Canada stand in when it is capped (no API keys) |
 | `twit_harvest.py` | Harvests the TWiT feeds in `config/twit_sources.json` |
 | `email_ingest.py` | Gmail ingest: classifies feedback, corrections and newsletters |
 | `seed.py` | Bookmark articles or log thoughts for future episodes |

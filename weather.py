@@ -17,10 +17,11 @@ Plus a randomly selected Chilcotin plateau community for regional variety:
   - Alexis Creek, Riske Creek, Hanceville, Tatla Lake, Anahim Lake, or Redstone
 
 Uses the Open-Meteo free API — no API key required. When Open-Meteo does not
-answer for Horsefly, Environment Canada's city-page forecasts stand in
-(`fetch_eccc_weather`): Williams Lake, 100 Mile House and Quesnel. There is no
-Horsefly page there, so on those nights Williams Lake leads and Horsefly gets no
-figure. The result's `source` names the provider, for the credits.
+answer for Horsefly, MET Norway's location forecast gives Horsefly's figure
+(`fetch_met_horsefly`) and Environment Canada's city pages give the region
+(`fetch_eccc_weather`): Williams Lake, 100 Mile House and Quesnel. Only when MET
+Norway fails too does Williams Lake lead, with no Horsefly figure (there is no
+Horsefly city page). The result's `source` names the provider(s), for the credits.
 Returns a plain-English summary suitable for injection into the podcast script prompt.
 """
 
@@ -73,6 +74,24 @@ ECCC_URL = "https://api.weather.gc.ca/collections/citypageweather-realtime/items
 # Williams Lake first: it leads the summary in Horsefly's place.
 ECCC_SITES = (("Williams Lake", "bc-76"), ("100 Mile House", "bc-7"), ("Quesnel", "bc-64"))
 
+# MET Norway (the Norwegian Meteorological Institute) gives Horsefly its figure on a
+# night Open-Meteo turns the runner away (2026-11-21, 12-01, 12-04: one night in five).
+# Free and keyless, under CC BY 4.0, which asks for the source to be named; its terms
+# ask every client to identify itself and a contact in the User-Agent and refuse a
+# generic one, so it names the show and its public site (approved 2026-12-05).
+MET_SOURCE = "MET Norway"
+MET_WRITTEN_CREDIT = "MET Norway, the Norwegian Meteorological Institute (CC BY 4.0)"
+MET_URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+MET_HEADERS = {"User-Agent": "CaribooSignals/1.0 https://podcast.cariboosignals.ca/"}
+# Horsefly from MET Norway, the region from Environment Canada.
+MET_ECCC_SOURCE = f"{MET_SOURCE} and {ECCC_SOURCE}"
+# What the written credits name for each provider; Open-Meteo's comes from config.
+WRITTEN_CREDITS = {
+    ECCC_SOURCE: ECCC_WRITTEN_CREDIT,
+    MET_SOURCE: MET_WRITTEN_CREDIT,
+    MET_ECCC_SOURCE: f"{MET_WRITTEN_CREDIT} and {ECCC_WRITTEN_CREDIT}",
+}
+
 # Open-Meteo is free, keyless and normally answers in well under a second, so a
 # read timeout is a blip rather than a verdict — and there was no retry at all
 # until 2026-09-06, when all five locations timed out inside the same 10 s
@@ -106,6 +125,8 @@ WMO_CODES = {
     65: "heavy rain",
     66: "light freezing rain",
     67: "heavy freezing rain",
+    68: "light sleet",
+    69: "sleet",
     71: "slight snowfall",
     73: "moderate snowfall",
     75: "heavy snowfall",
@@ -126,10 +147,25 @@ DRIVING_IMPACT_CODES = {
     56, 57,         # freezing drizzle
     63, 65,         # moderate/heavy rain
     66, 67,         # freezing rain
+    68, 69,         # sleet (MET Norway only)
     71, 73, 75, 77, # snow
     82,             # violent rain showers
     85, 86,         # snow showers
     95, 96, 99,     # thunderstorms
+}
+
+
+# MET Norway symbol codes (the part before "_day"/"_night"/"_polartwilight") -> the
+# WMO code with the same meaning, so `_describe` and the driving alerts read both
+# providers alike. Every "...thunder" symbol is a thunderstorm (95).
+MET_SYMBOL_CODES = {
+    "clearsky": 0, "fair": 1, "partlycloudy": 2, "cloudy": 3, "fog": 45,
+    "lightrain": 61, "rain": 63, "heavyrain": 65,
+    "lightrainshowers": 80, "rainshowers": 81, "heavyrainshowers": 82,
+    "lightsleet": 68, "sleet": 69, "heavysleet": 69,
+    "lightsleetshowers": 68, "sleetshowers": 69, "heavysleetshowers": 69,
+    "lightsnow": 71, "snow": 73, "heavysnow": 75,
+    "lightsnowshowers": 85, "snowshowers": 85, "heavysnowshowers": 86,
 }
 
 
@@ -138,7 +174,7 @@ def _morning_index(hourly: dict, day: str) -> int:
     return hourly["time"].index(f"{day}T{MORNING_HOUR:02d}:00")
 
 
-def _get_json(url: str, params: dict, label: str) -> Any:
+def _get_json(url: str, params: dict, label: str, headers: dict | None = None) -> Any:
     """GET a JSON body, re-asking once on a transport failure; None when it never comes.
 
     Only a transport-level failure is worth re-asking: a timeout, a dropped
@@ -147,7 +183,7 @@ def _get_json(url: str, params: dict, label: str) -> Any:
     """
     for attempt in range(1, FETCH_ATTEMPTS + 1):
         try:
-            resp = requests.get(url, params=params, timeout=REQUEST_TIMEOUT_S)
+            resp = requests.get(url, params=params, timeout=REQUEST_TIMEOUT_S, headers=headers)
             resp.raise_for_status()
             return resp.json()
         except Exception as e:
@@ -240,34 +276,8 @@ def _precip_phrase(loc: dict) -> str:
     return ""
 
 
-def fetch_weather():
-    """Fetch weather for Cariboo communities and return a regional summary.
-
-    Locations: Horsefly Lake (home), 100 Mile House, Williams Lake, Quesnel,
-    plus a randomly selected Chilcotin plateau community for variety.
-
-    Returns:
-        dict with 'summary' string for the script prompt, raw data per location and
-        'source' (the provider, for the credits). When Horsefly Lake's fetch fails,
-        Environment Canada's forecast (`fetch_eccc_weather`), or None if that fails too.
-    """
-    horsefly = _fetch_location(HORSEFLY_LAT, HORSEFLY_LON)
-    if not horsefly:
-        # Open-Meteo is down or has turned this address away: the other four
-        # would wait out the same timeouts, and without Horsefly nothing airs.
-        return fetch_eccc_weather()
-    hundred_mile = _fetch_location(HUNDRED_MILE_LAT, HUNDRED_MILE_LON)
-    williams = _fetch_location(WILLIAMS_LAKE_LAT, WILLIAMS_LAKE_LON)
-    quesnel = _fetch_location(QUESNEL_LAT, QUESNEL_LON)
-
-    # Pick one Chilcotin plateau community at random
-    chilcotin_town = random.choice(CHILCOTIN_TOWNS)
-    chilcotin = _fetch_location(chilcotin_town["lat"], chilcotin_town["lon"])
-    chilcotin_name = chilcotin_town["name"]
-
-    hf = horsefly
-
-    # Home-base lead: Horsefly Lake's morning outlook, then today's numbers.
+def _horsefly_lead(hf: dict) -> str:
+    """Home-base lead: Horsefly Lake's morning outlook, then today's numbers."""
     summary = (
         f"Out at Horsefly Lake this morning, {_describe(hf['morning_code'])} "
         f"and around {hf['morning_temp']} degrees."
@@ -282,7 +292,35 @@ def fetch_weather():
     if hf["daily_code"] != hf["morning_code"]:
         summary += f" Through the day, {_describe(hf['daily_code'])}."
 
-    summary += _precip_phrase(hf)
+    return summary + _precip_phrase(hf)
+
+
+def fetch_weather():
+    """Fetch weather for Cariboo communities and return a regional summary.
+
+    Locations: Horsefly Lake (home), 100 Mile House, Williams Lake, Quesnel,
+    plus a randomly selected Chilcotin plateau community for variety.
+
+    Returns:
+        dict with 'summary' string for the script prompt, raw data per location and
+        'source' (the provider, for the credits). When Horsefly Lake's fetch fails,
+        the fallback forecast (`fetch_fallback_weather`), or None if that fails too.
+    """
+    horsefly = _fetch_location(HORSEFLY_LAT, HORSEFLY_LON)
+    if not horsefly:
+        # Open-Meteo is down or has turned this address away: the other four
+        # would wait out the same timeouts.
+        return fetch_fallback_weather()
+    hundred_mile = _fetch_location(HUNDRED_MILE_LAT, HUNDRED_MILE_LON)
+    williams = _fetch_location(WILLIAMS_LAKE_LAT, WILLIAMS_LAKE_LON)
+    quesnel = _fetch_location(QUESNEL_LAT, QUESNEL_LON)
+
+    # Pick one Chilcotin plateau community at random
+    chilcotin_town = random.choice(CHILCOTIN_TOWNS)
+    chilcotin = _fetch_location(chilcotin_town["lat"], chilcotin_town["lon"])
+    chilcotin_name = chilcotin_town["name"]
+
+    summary = _horsefly_lead(horsefly)
 
     # Regional snapshot: brief conditions for each Cariboo community,
     # including the random Chilcotin plateau pick
@@ -414,18 +452,36 @@ def _eccc_location(props: dict, today: date) -> dict | None:
     }
 
 
-def fetch_eccc_weather(today: date | None = None) -> dict | None:
+def _eccc_found(today: date) -> dict[str, dict | None]:
+    """Each Environment Canada city page's forecast for today, by town (None where it has none)."""
+    found: dict[str, dict | None] = {}
+    for name, site in ECCC_SITES:
+        data = _get_json(ECCC_URL.format(site=site), {"f": "json", "lang": "en"}, name)
+        props = data.get("properties") if isinstance(data, dict) else None
+        found[name] = _eccc_location(props, today) if isinstance(props, dict) else None
+    return found
+
+
+def _eccc_regional(found: dict[str, dict | None], skip: str = "") -> str:
+    """The regional sweep and the page's alerts, as spoken sentences (may be empty)."""
+    regional = [f"{name} {loc['conditions'].lower() or 'forecast'}, high {loc['high']}"
+                for name, loc in found.items() if loc and name != skip]
+    out = " Across the Cariboo — " + ", ".join(regional) + "." if regional else ""
+    alerts = list(dict.fromkeys(w for loc in found.values() if loc for w in loc["warnings"]))
+    for alert in alerts[:2]:
+        out += f" Environment Canada alert: {_spoken(alert)}"
+    return out
+
+
+def fetch_eccc_weather(today: date | None = None,
+                       found: dict[str, dict | None] | None = None) -> dict | None:
     """Environment Canada's forecast for the Cariboo, or None if Williams Lake has none.
 
     Williams Lake leads in Horsefly's place (there is no Horsefly city page) and
     the summary says so, so no Horsefly figure is ever read on air.
     """
     today = today or datetime.now(ZoneInfo(TIMEZONE)).date()
-    found: dict[str, dict | None] = {}
-    for name, site in ECCC_SITES:
-        data = _get_json(ECCC_URL.format(site=site), {"f": "json", "lang": "en"}, name)
-        props = data.get("properties") if isinstance(data, dict) else None
-        found[name] = _eccc_location(props, today) if isinstance(props, dict) else None
+    found = _eccc_found(today) if found is None else found
     wl = found["Williams Lake"]
     if not wl:
         return None
@@ -434,20 +490,96 @@ def fetch_eccc_weather(today: date | None = None) -> dict | None:
     if wl["morning_temp"] is not None:
         lead += (f": around {wl['morning_temp']} degrees this morning"
                  + (f", {wl['morning_conditions'].lower()}" if wl["morning_conditions"] else ""))
-    summary = f"{lead}. Today: {wl['text']}"
-    regional = [f"{name} {loc['conditions'].lower() or 'forecast'}, high {loc['high']}"
-                for name, loc in found.items() if loc and name != "Williams Lake"]
-    if regional:
-        summary += " Across the Cariboo — " + ", ".join(regional) + "."
-    alerts = list(dict.fromkeys(w for loc in found.values() if loc for w in loc["warnings"]))
-    for alert in alerts[:2]:
-        summary += f" Environment Canada alert: {_spoken(alert)}"
+    summary = f"{lead}. Today: {wl['text']}" + _eccc_regional(found, skip="Williams Lake")
     return {
         "williams_lake": wl,
         "hundred_mile": found.get("100 Mile House"),
         "quesnel": found.get("Quesnel"),
         "summary": summary,
         "source": ECCC_SOURCE,
+    }
+
+
+def _met_code(symbol: Any) -> int | None:
+    """A MET Norway symbol code ("lightsnow_night") as the WMO code it means, or None."""
+    if not isinstance(symbol, str) or not symbol:
+        return None
+    base = symbol.split("_")[0]
+    return 95 if "thunder" in base else MET_SYMBOL_CODES.get(base)
+
+
+def _met_location(data: Any, today: date) -> dict | None:
+    """Horsefly's day from a MET Norway compact forecast, shaped like `_fetch_location`'s.
+
+    The compact forecast is hourly for the first two days. Today's local hours
+    give the high, low, strongest wind and precipitation; the MORNING_HOUR row
+    gives the morning; the day's code is its most severe hour, as Open-Meteo's is.
+    It carries no precipitation odds, so only an amount is ever read.
+    """
+    tz = ZoneInfo(TIMEZONE)
+    hours = []
+    try:
+        for entry in data["properties"]["timeseries"]:
+            at = datetime.fromisoformat(entry["time"].replace("Z", "+00:00")).astimezone(tz)
+            if at.date() != today:
+                continue
+            details = entry["data"]["instant"]["details"]
+            next_hour = entry["data"].get("next_1_hours") or {}
+            hours.append({
+                "hour": at.hour,
+                "temp": float(details["air_temperature"]),
+                "wind": float(details.get("wind_speed") or 0) * 3.6,   # m/s -> km/h
+                "code": _met_code((next_hour.get("summary") or {}).get("symbol_code")),
+                "precip": float((next_hour.get("details") or {}).get("precipitation_amount") or 0),
+            })
+    except (KeyError, TypeError, ValueError) as e:
+        print(f"  Weather parsing failed (MET Norway): {e}")
+        return None
+    morning = next((h for h in hours if h["hour"] == MORNING_HOUR), None)
+    if not morning or morning["code"] is None:
+        return None
+    codes = [h["code"] for h in hours if h["code"] is not None]
+    return {
+        "morning_temp": round(morning["temp"]),
+        "morning_code": morning["code"],
+        "morning_wind": round(morning["wind"]),
+        "high": round(max(h["temp"] for h in hours)),
+        "low": round(min(h["temp"] for h in hours)),
+        "precip": round(sum(h["precip"] for h in hours), 1),
+        "precip_chance": None,
+        "daily_code": max(codes),
+        "max_wind": round(max(h["wind"] for h in hours)),
+    }
+
+
+def fetch_met_horsefly(today: date | None = None) -> dict | None:
+    """Horsefly Lake's forecast for today from MET Norway, or None."""
+    today = today or datetime.now(ZoneInfo(TIMEZONE)).date()
+    data = _get_json(MET_URL, {"lat": HORSEFLY_LAT, "lon": HORSEFLY_LON},
+                     "MET Norway, Horsefly", headers=MET_HEADERS)
+    return _met_location(data, today) if data is not None else None
+
+
+def fetch_fallback_weather(today: date | None = None) -> dict | None:
+    """The forecast on a night Open-Meteo does not answer, or None.
+
+    Horsefly from MET Norway, the region from Environment Canada. Without
+    MET Norway's figure, Environment Canada's forecast alone (Williams Lake leads,
+    Horsefly gets none); without Environment Canada's, Horsefly alone.
+    """
+    today = today or datetime.now(ZoneInfo(TIMEZONE)).date()
+    horsefly = fetch_met_horsefly(today)
+    found = _eccc_found(today)
+    if not horsefly:
+        return fetch_eccc_weather(today, found)
+    regional = _eccc_regional(found)
+    return {
+        "horsefly": horsefly,
+        "williams_lake": found.get("Williams Lake"),
+        "hundred_mile": found.get("100 Mile House"),
+        "quesnel": found.get("Quesnel"),
+        "summary": _horsefly_lead(horsefly) + regional,
+        "source": MET_ECCC_SOURCE if any(found.values()) else MET_SOURCE,
     }
 
 
@@ -465,14 +597,20 @@ def weather_slide_data(weather_data: dict | None) -> dict | None:
         return None
 
     d = weather_data
-    if d.get("source") == ECCC_SOURCE:
+    source = d.get("source")
+    if source in (ECCC_SOURCE, MET_SOURCE, MET_ECCC_SOURCE):
         rows = [{"name": name, "temp": loc["morning_temp"] if loc["morning_temp"] is not None else loc["high"],
                  "conditions": loc["morning_conditions"] or loc["conditions"],
                  "high": loc["high"], "low": "–" if loc["low"] is None else loc["low"]}
                 for name, loc in (("Williams Lake", d.get("williams_lake")),
                                   ("100 Mile House", d.get("hundred_mile")),
                                   ("Quesnel", d.get("quesnel"))) if loc]
-        return {"locations": rows, "source": ECCC_SOURCE} if rows else None
+        hf = d.get("horsefly")
+        if hf:   # MET Norway's Horsefly figure leads, shaped like Open-Meteo's
+            rows.insert(0, {"name": "Horsefly Lake", "temp": hf["morning_temp"],
+                            "conditions": _describe(hf["morning_code"]),
+                            "high": hf["high"], "low": hf["low"]})
+        return {"locations": rows, "source": source} if rows else None
 
     locations = []
     for name, loc in [

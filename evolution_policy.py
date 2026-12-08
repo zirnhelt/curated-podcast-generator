@@ -88,6 +88,12 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         "forbidden_paths": list(raw.get("forbidden_paths") or []),
         "allowed_paths": list(raw.get("allowed_paths") or []),
         "pairs": list(raw.get("pairs") or []),   # [{low, high, strict?}]: knob order the code assumes
+        # Where the evaluator and the signal proposer read. Dropped here until 1.0.1:
+        # the podcast's evaluator fell back to the curator's workflow and 404'd.
+        "health_workflow": str(raw.get("health_workflow") or ""),
+        "cost_source": str(raw.get("cost_source") or ""),
+        "grades_source": str(raw.get("grades_source") or ""),
+        "signals_index": str(raw.get("signals_index") or ""),
         "knobs": {},
         "groups": {},
     }
@@ -1482,9 +1488,11 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
     start = date.fromisoformat(recorded[-1]) + timedelta(days=1) if recorded else yesterday
     day = max(start, yesterday - timedelta(days=BACKFILL_DAYS - 1))
     health_failed = False
+    if not env.get("health_workflow"):
+        raise ValueError("evolution/tunables.yaml names no health_workflow")
     while day <= yesterday:
         try:
-            row = collect_health(repo, day, env.get("health_workflow", "generate-feed.yml"))
+            row = collect_health(repo, day, env["health_workflow"])
         except INPUT_ERRORS as exc:   # stop: a later night recorded past this one would make it a gap
             errors.append(f"health for {day.isoformat()}: {exc}")
             health_failed = True
