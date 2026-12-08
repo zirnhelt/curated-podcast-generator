@@ -826,3 +826,16 @@ cap (`MAX_BODY_BYTES`) is still enforced while reading. `generate_bespoke.py` an
 fetched page URLs with a bare `requests.get`; both now go through the guard.
 
 `super-rss-feed` carries the same guard (`sanitize.get_public`) and got the same change.
+
+## Fact questions come from the script, never the prompt's example (2026-12-08, the producer's call on 12-07's note)
+
+`_resolve_script_questions_with_brave` asks Haiku for the script's unanswered factual questions
+as search queries, and its prompt gave one example query about a truck battery's weight. Haiku
+returned that example, or close to it, on 2026-12-03, 12-05 and 12-07, with no such truck in any
+of the three scripts. Each time it spent a Brave lookup (Answers is held to 8 a run) and handed the
+polish an answer about trucks. The example is gone; the prompt asks for queries built from the
+script's own names and terms. In Python, `_question_in_script` keeps a query only when at least
+half its capitalised words, and half its words of four letters or more, appear in the script as
+whole words; a dropped query is printed. Same lesson as the cold open: the model copies its
+instructions' examples. Saves up to one lookup a night; no new call.
+
