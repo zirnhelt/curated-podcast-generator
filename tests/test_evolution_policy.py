@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.4.0"
+SHARED_MODULE_VERSION = "1.5.0"
 
 
 @pytest.fixture
@@ -109,8 +109,8 @@ def test_index_entry_keeps_run_signals(tmp_path, monkeypatch):
 # shared module's ledger behaviour is pinned wherever the module ships.
 
 LEDGER_DAY = date(2026, 12, 8)
-LEDGER_ENV = {"repo": "o/r", "mode": "shadow", "peer_ledger_url": "", "measurement_days": 7,
-              "retry_block_days": 14}
+LEDGER_ENV = {"repo": "o/r", "peer_repo": "o/p", "mode": "shadow", "peer_ledger_url": "",
+              "measurement_days": 7, "retry_block_days": 14}
 LEDGER_VERDICT = {"auto_ok": True, "knob": "runtime.k", "old": 1, "new": 2, "signal": "run_health",
                   "reasons": []}
 
@@ -137,6 +137,9 @@ class _Hub:
         if m and m.group(3) == "/labels":
             self.prs[int(m.group(2))]["labels"] += body["labels"]
             return {}
+        if method == "PATCH" and m:
+            self.prs[int(m.group(2))]["state"] = body["state"]
+            return {}
         if m and m.group(3) == "/merge":
             n = int(m.group(2))
             self.prs[n].update(merged_at=f"{LEDGER_DAY.isoformat()}T12:00:00Z", merge_commit_sha=f"m{n}")
@@ -146,7 +149,8 @@ class _Hub:
         if method == "GET" and "/check-runs" in path:
             return {"check_runs": [{"name": "pytest", "status": "completed", "conclusion": "success"}]}
         if method == "GET" and path.startswith("repos/o/r/pulls?state=closed"):
-            return [self._view(n) for n in self.prs if self.prs[n]["merged_at"]]
+            return [self._view(n) for n in self.prs
+                    if self.prs[n]["merged_at"] or self.prs[n].get("state") == "closed"]
         if method == "GET" and path.startswith("repos/o/r/pulls?"):
             return []
         return {}
@@ -178,6 +182,12 @@ def _hub(world, monkeypatch):
     hub = _Hub()
     monkeypatch.setattr(ev, "gh", hub)
     return hub
+
+
+def _propose_live(branch="auto-tune/a"):
+    """Live propose is two commands with the workflow's ledger push between them (fix pair 5)."""
+    reserved = ev.propose(branch, "h", "m", today=LEDGER_DAY)
+    return ev.merge_reserved() or reserved
 
 
 def test_same_day_rerun_never_masks_a_measuring_change(ledger_world):
@@ -239,14 +249,14 @@ def test_x2_merged_change_survives_a_lost_ledger_commit(ledger_world, monkeypatc
     # X2 / E4: live merge, then the workflow's commit step fails, so main never gets
     # the row. The next run rebuilds it from the merged PR and the lock holds.
     hub = _hub(ledger_world, monkeypatch)
-    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    entry = _propose_live()
     assert entry["status"] == "measuring" and hub.prs[entry["pr"]]["merged_at"]
     ev.LEDGER_PATH.unlink()
     ev.evaluate(today=LEDGER_DAY)
     rows = ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))
     assert [(r["id"], r["status"], r["merge_sha"]) for r in rows] == [(entry["id"], "measuring", "m1")]
     assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == entry["id"]
-    again = ev.propose("auto-tune/b", "h", "m", today=LEDGER_DAY)
+    again = _propose_live("auto-tune/b")
     assert again["outcome"] == "skipped" and again["id"] != entry["id"]
     assert len(hub.prs) == 1
 
@@ -274,7 +284,7 @@ def test_reconcile_ignores_a_marker_in_a_human_pr(ledger_world, monkeypatch):
     # A PR body is editable text: only the workflow bot's merged PRs rebuild rows,
     # so a hand-made PR carrying a marker can neither add a row nor close a live one.
     hub = _hub(ledger_world, monkeypatch)
-    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    entry = _propose_live()
     hub.prs[entry["pr"]]["author"] = "someone"
     ev.LEDGER_PATH.unlink()
     assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
@@ -299,7 +309,7 @@ def test_reconcile_ignores_an_edited_bot_revert_pr(ledger_world, monkeypatch):
 def test_reconcile_reads_the_last_marker_not_one_in_model_text(ledger_world, monkeypatch):
     # The hypothesis (model-written) sits before the real marker; a marker inside it loses.
     hub = _hub(ledger_world, monkeypatch)
-    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    entry = _propose_live()
     fake = dict(entry, id="phantom", knob="runtime.other")
     pr = hub.prs[entry["pr"]]
     pr["body"] = ev._entry_marker(fake) + pr["body"]
@@ -310,7 +320,7 @@ def test_reconcile_reads_the_last_marker_not_one_in_model_text(ledger_world, mon
 
 def test_reconcile_does_not_resurrect_old_merges(ledger_world, monkeypatch):
     hub = _hub(ledger_world, monkeypatch)
-    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    entry = _propose_live()
     hub.prs[entry["pr"]]["merged_at"] = "2026-11-01T12:00:00Z"
     ev.LEDGER_PATH.unlink()
     assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
@@ -319,7 +329,7 @@ def test_reconcile_does_not_resurrect_old_merges(ledger_world, monkeypatch):
 def test_reconcile_adds_no_phantom_beside_a_recorded_merge(ledger_world, monkeypatch):
     # An edited marker with a new id on a merge the ledger already records adds nothing.
     hub = _hub(ledger_world, monkeypatch)
-    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    entry = _propose_live()
     pr = hub.prs[entry["pr"]]
     pr["body"] = pr["body"].replace(entry["id"], "phantom")
     assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []
@@ -368,7 +378,8 @@ def _evolution_steps():
     return wf["jobs"]["evaluate"]["steps"]
 
 
-@pytest.mark.parametrize("command", ["evolution_policy.py evaluate", "evolution_policy.py propose-signals"])
+@pytest.mark.parametrize("command", ["evolution_policy.py evaluate", "evolution_policy.py propose-signals",
+                                     "evolution_policy.py merge-reserved"])
 def test_each_command_commits_its_ledger_rows_even_when_it_fails(command):
     steps = _evolution_steps()
     i = next(i for i, s in enumerate(steps) if command in s.get("run", ""))
@@ -385,7 +396,17 @@ def test_each_command_commits_its_ledger_rows_even_when_it_fails(command):
 def test_one_evolution_command_per_step():
     for step in _evolution_steps():
         run = step.get("run", "")
-        assert sum(c in run for c in ("policy.py evaluate", "policy.py propose-signals")) <= 1, step["name"]
+        assert sum(c in run for c in ("policy.py evaluate", "policy.py propose-signals",
+                                      "policy.py merge-reserved")) <= 1, step["name"]
+
+
+def test_the_reservation_is_pushed_before_the_merge_step():
+    # Fix pair 5 (audit #12): the `merging` row reaches main before the PR's CI wait.
+    steps = _evolution_steps()
+    propose = next(i for i, s in enumerate(steps) if "propose-signals" in s.get("run", ""))
+    merge = next(i for i, s in enumerate(steps) if "merge-reserved" in s.get("run", ""))
+    assert merge == propose + 2 and steps[propose + 1]["uses"] == "./.github/actions/commit-push"
+    assert "if" not in steps[merge]   # skipped when the reservation never reached main
 
 
 def test_no_pytest_before_the_ledger_is_pushed():
@@ -939,3 +960,163 @@ def test_shadow_start_bounds_the_summary(ledger_world):
     rows = ev.read_ledger(ev.LEDGER_PATH)
     assert ev.lock_holder(rows, rows, "both") is None
     assert ev.main(["start-shadow"]) == 0
+
+
+# ── Lock across the CI wait (fix pair 5: podcast audit #12, #13; feed 12, 13, E2) ─
+# Identical block in both repos. Live propose only reserves (a `merging` row that holds
+# the lock); the workflow pushes it; `merge-reserved` opens the PR, waits for CI,
+# re-reads both ledgers and merges.
+
+def _grade_change(monkeypatch):
+    monkeypatch.setattr(ev, "validate_change", lambda *a: dict(LEDGER_VERDICT, signal="grade"))
+
+
+def test_live_propose_reserves_before_any_pr_or_ci(ledger_world, monkeypatch):
+    hub = _hub(ledger_world, monkeypatch)
+    calls = []
+    monkeypatch.setattr(ev, "gh", lambda m, p, b=None: calls.append(p) or hub(m, p, b))
+    reserved = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert (reserved["status"], reserved["pr"]) == ("merging", None)
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == reserved["id"]
+    assert not hub.prs and not [p for p in calls if "check-runs" in p or "dispatches" in p]
+    seen = []
+    real_wait = ev.wait_for_check
+    monkeypatch.setattr(ev, "wait_for_check", lambda repo, sha, **k: seen.append(
+        ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[-1]["status"]) or real_wait(repo, sha, **k))
+    merged = ev.merge_reserved()
+    assert seen == ["merging"]   # the row the workflow pushed was holding while CI ran
+    assert (merged["id"], merged["status"], merged["pr"], merged["merge_sha"]) == (reserved["id"], "measuring", 1, "m1")
+    assert ev.merge_reserved() is None   # nothing left reserved
+
+
+@pytest.mark.parametrize("peer_at_merge", [[{"id": "p", "status": "merging", "signal": "grade"}], None])
+def test_peer_lock_taken_during_ci_refuses_the_merge(ledger_world, monkeypatch, peer_at_merge):
+    hub = _hub(ledger_world, monkeypatch)
+    _grade_change(monkeypatch)
+    ledger_world["env"]["peer_ledger_url"] = "https://example.invalid/ledger.jsonl"
+    urls = []
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: urls.append(url) or (
+        [] if len(urls) == 1 else peer_at_merge))
+    assert ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)["status"] == "merging"
+    row = ev.merge_reserved()
+    assert (row["status"], row["outcome"], row["pr"]) == ("closed", "proposal", 1)
+    assert row["reason"].startswith("lock taken during CI")
+    assert not hub.prs[1]["merged_at"] and hub.prs[1]["state"] == "closed"
+    assert len(urls) == 2 and urls[1] != urls[0]   # re-read, past any cache
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "grade") is None
+
+
+def test_own_ledger_on_main_taken_during_ci_refuses_the_merge(ledger_world, monkeypatch):
+    hub = _hub(ledger_world, monkeypatch)
+    def git(*args):
+        ledger_world["git"].append(args)
+        return json.dumps({"id": "other", "status": "measuring"}) + "\n" if args[0] == "show" else ""
+    monkeypatch.setattr(ev, "git", git)
+    ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    row = ev.merge_reserved()
+    assert row["reason"].startswith("lock taken during CI") and "other" in row["reason"]
+    assert ("fetch", "--quiet", "origin", "main") in ledger_world["git"] and not hub.prs[1]["merged_at"]
+
+
+def test_an_api_error_after_the_reservation_closes_it(ledger_world, monkeypatch):
+    hub = _hub(ledger_world, monkeypatch)
+    ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    def boom(*a, **k):
+        raise ev.GhError(502, "bad gateway")
+    monkeypatch.setattr(ev, "wait_for_check", boom)
+    row = ev.merge_reserved()
+    assert (row["status"], row["outcome"], row["pr"]) == ("closed", "proposal", 1) and "502" in row["reason"]
+    assert hub.prs[1]["state"] == "closed"
+
+
+def _pr_gh(peer):
+    def gh(method, path, body=None):
+        if path.startswith("repos/o/p/pulls?state=open"):
+            return peer()
+        return [] if "pulls?" in path else {}
+    return gh
+
+
+@pytest.mark.parametrize("mode", ["shadow", "live"])
+def test_an_open_auto_tune_pr_in_the_peer_repo_skips(ledger_world, monkeypatch, mode):
+    ledger_world["env"]["mode"] = mode
+    monkeypatch.setattr(ev, "gh", _pr_gh(lambda: [{"number": 4, "labels": [{"name": "auto-tune"}]}]))
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert (entry["outcome"], entry["reason"]) == ("skipped", "lock held: open auto-tune PR in o/p")
+
+
+@pytest.mark.parametrize("mode", ["shadow", "live"])
+def test_a_failed_pr_query_skips(ledger_world, monkeypatch, mode):
+    ledger_world["env"]["mode"] = mode
+    def down():
+        raise ev.GhError(502, "bad gateway")
+    monkeypatch.setattr(ev, "gh", _pr_gh(down))
+    entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert entry["outcome"] == "skipped" and "o/p" in entry["reason"]
+
+
+def test_a_reservation_left_by_a_crash_holds_and_goes_red(ledger_world, monkeypatch, capsys):
+    _hub(ledger_world, monkeypatch)
+    reserved = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    monkeypatch.setattr(ev, "evaluate", lambda today=None, errors=None, _real=ev.evaluate:
+                        _real(today=LEDGER_DAY, errors=errors))
+    assert ev.main(["evaluate"]) == 0   # fresh: its run may still be waiting on CI
+    old = (ev.datetime.now(ev.timezone.utc) - timedelta(hours=3)).isoformat()
+    ev.append_entry(dict(reserved, proposed_at=old), ev.LEDGER_PATH)
+    assert ev.main(["evaluate"]) == 1
+    assert f"::error::evolution change {reserved['id']} is stuck" in capsys.readouterr().out
+    assert ev.merge_reserved() is None   # a stale reservation is never resumed
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == reserved["id"]
+
+
+@pytest.mark.parametrize("merged", [True, False])
+def test_reconcile_settles_a_reservation_from_its_pr(ledger_world, monkeypatch, merged):
+    hub = _hub(ledger_world, monkeypatch)
+    reserved = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    def died(*a, **k):
+        raise RuntimeError("runner lost")
+    monkeypatch.setattr(ev, "wait_for_check", died)
+    with pytest.raises(RuntimeError):
+        ev.merge_reserved()
+    assert ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[-1]["status"] == "merging"
+    if merged:
+        hub.prs[1].update(merged_at="2026-12-08T12:30:00Z", merge_commit_sha="m1")
+    else:
+        hub.prs[1]["state"] = "closed"
+    rows = ev.reconcile(ledger_world["env"], LEDGER_DAY)
+    assert [(r["id"], r["status"], r["pr"]) for r in rows] == [
+        (reserved["id"], "measuring" if merged else "closed", 1)]
+    if merged:
+        assert rows[0]["merge_sha"] == "m1" and rows[0]["merged_at"] == "2026-12-08T12:30:00Z"
+    assert ev.reconcile(ledger_world["env"], LEDGER_DAY) == []   # settled once
+
+
+def test_peer_windows_are_excluded_from_the_baseline(ledger_world, monkeypatch):
+    seen = []
+    monkeypatch.setattr(ev, "decide", lambda entry, g, h, sd, today, conf, excluded, days:
+                        seen.append(excluded) or ("continue", ""))
+    peer = [{"id": "chg", "status": "closed", "merged_at": "2026-11-15T12:00:00Z",
+             "decided_at": "2026-11-16T17:00:00Z"},   # a peer id equal to ours is still the peer's
+            {"id": "x", "status": "closed", "merged_at": "2026-11-20T12:00:00Z",
+             "decided_at": "2026-11-23T17:00:00Z"},
+            {"id": "y", "status": "measuring", "merged_at": "2026-11-28T12:00:00Z"}]
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: peer)
+    ev.append_entry(_h4_entry("chg", LEDGER_DAY - timedelta(days=3), "both"), ev.LEDGER_PATH)
+    ev.evaluate(today=LEDGER_DAY)
+    assert {date(2026, 11, 15), date(2026, 11, 20), date(2026, 11, 23), date(2026, 11, 28),
+            date(2026, 12, 12)} <= seen[0]
+    assert date(2026, 11, 24) not in seen[0] and date(2026, 12, 13) not in seen[0]
+
+
+def test_an_unreadable_peer_ledger_waits_then_is_inconclusive(ledger_world, monkeypatch):
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: None)
+    ev.append_entry(_h4_entry("chg", LEDGER_DAY - timedelta(days=9), "run_health"), ev.LEDGER_PATH)
+    for verdict in (("kept", "no regression"), ("revert", "health regressed")):
+        monkeypatch.setattr(ev, "decide", lambda *a, _v=verdict, **k: _v)
+        errors = []
+        assert ev.evaluate(today=LEDGER_DAY, errors=errors) == []   # no baseline: no verdict
+        assert any("peer ledger" in e for e in errors)
+    # Past the day-14 cap it is inconclusive, which reverts.
+    row = ev.evaluate(today=LEDGER_DAY + timedelta(days=6), errors=[])[0]
+    assert row["outcome"] == "would_revert" and row["reason"].startswith("inconclusive:")
+    assert "peer ledger" in row["reason"]

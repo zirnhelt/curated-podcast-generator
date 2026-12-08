@@ -16,6 +16,7 @@ mode every step runs except the merge and the revert, which become ledger rows.
 Spec: docs/superpowers/specs/2026-12-04-evolution-policy-design.md (super-rss-feed).
 
     python evolution_policy.py propose --branch auto-tune/2026-12-05-x --hypothesis "…" --metric grade
+    python evolution_policy.py merge-reserved     # live: after the workflow pushed the reservation
     python evolution_policy.py evaluate
     python evolution_policy.py summary --days 7
 """
@@ -39,7 +40,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -314,9 +315,21 @@ def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional
 
 GRADE_SIGNALS = ("grade", "both")
 # The lock fails closed: only these statuses free it, and only on rows with an id.
-# Everything else holds: "measuring", and "stuck" (a revert that failed; the change
-# may still be live until the producer clears it), and any status nobody planned for.
+# Everything else holds: "measuring", "merging" (live: reserved before the PR's CI wait),
+# "stuck" (a revert that failed; the change may still be live until the producer clears
+# it), and any status nobody planned for.
 CLOSED_STATUSES = ("closed",)
+MERGING_STALE = timedelta(hours=2)   # a reservation older than this lost its run: stuck, red
+
+
+def _stale_merging(entry: dict) -> bool:
+    """A `merging` row whose run is over (or whose time can't be read)."""
+    if entry.get("status") != "merging":
+        return False
+    try:
+        return datetime.now(timezone.utc) - _parse_ts(str(entry.get("proposed_at"))) > MERGING_STALE
+    except (ValueError, TypeError):
+        return True
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
@@ -775,8 +788,10 @@ def delete_branch(repo: str, branch: str) -> None:
         pass
 
 
-def _ci_then_merge(repo: str, number: int, branch: str) -> tuple[bool, str, Optional[str]]:
-    """Dispatch tests on the branch, wait for pytest on the PR's head, merge at that head."""
+def _ci_then_merge(repo: str, number: int, branch: str,
+                   recheck: Optional[Any] = None) -> tuple[bool, str, Optional[str]]:
+    """Dispatch tests on the branch, wait for pytest on the PR's head, merge at that head.
+    `recheck()` runs right before the merge; a reason from it refuses the merge."""
     head = gh("GET", f"repos/{repo}/pulls/{number}").get("head", {}).get("sha")
     dispatch_tests(repo, branch)
     conclusion = wait_for_check(repo, head)
@@ -785,6 +800,9 @@ def _ci_then_merge(repo: str, number: int, branch: str) -> tuple[bool, str, Opti
     current = gh("GET", f"repos/{repo}/pulls/{number}").get("head", {}).get("sha")
     if current != head:
         return False, f"head moved from {str(head)[:8]} to {str(current)[:8]} after CI", None
+    taken = recheck() if recheck else None
+    if taken:
+        return False, f"lock taken during CI: {taken}", None
     merge_sha = _merge(repo, number, head)
     if merge_sha is None:
         return False, "merge refused (conflict, moved head or missing label)", None
@@ -816,7 +834,8 @@ def _marked_entry(body: Optional[str]) -> Optional[dict]:
 def reconcile(env: dict, today: date) -> list[dict]:
     """Rebuild the rows a run lost after a live merge or revert (commit step failed,
     runner died): a merged `auto-tune` PR with no row is measuring; a merged
-    `auto-tune-revert` PR whose change still holds is reverted. Live mode only."""
+    `auto-tune-revert` PR whose change still holds is reverted; a `merging` row is
+    measuring once its PR merged, closed once its PR closed unmerged. Live mode only."""
     if env["mode"] != "live":
         return []
     repo = env["repo"]
@@ -829,13 +848,22 @@ def reconcile(env: dict, today: date) -> list[dict]:
         labels = {label.get("name") for label in pr.get("labels", [])}
         entry = _marked_entry(pr.get("body"))
         # Only the workflow's own PRs: a body anyone with write access can edit is not a ledger.
-        if not pr.get("merged_at") or entry is None or (pr.get("user") or {}).get("login") != BOT_LOGIN:
+        if entry is None or (pr.get("user") or {}).get("login") != BOT_LOGIN:
             continue
         known = current.get(str(entry["id"]))
         why = f"its ledger row was lost; rebuilt from PR #{pr['number']}"
         # The body is editable; the head ref of a merged PR is not. Pin the marker's id to it.
         head = str((pr.get("head") or {}).get("ref") or "")
-        if ("auto-tune-revert" in labels and known is not None and known.get("status") != "closed"
+        if (known is not None and known.get("status") == "merging" and "auto-tune" in labels
+                and head == known.get("branch")):   # its merge step died: settle it from the PR
+            row = (dict(known, status="measuring", outcome=None, pr=pr["number"], merged_at=pr["merged_at"],
+                        merge_sha=pr.get("merge_commit_sha"), reason=f"merged; measuring; settled from PR #{pr['number']}")
+                   if pr.get("merged_at") else
+                   dict(known, status="closed", outcome="proposal", pr=pr["number"],
+                        reason=f"PR #{pr['number']} closed unmerged; settled from the PR"))
+        elif not pr.get("merged_at"):
+            continue
+        elif ("auto-tune-revert" in labels and known is not None and known.get("status") != "closed"
                 and head == revert_branch(known)):
             blocked = date.fromisoformat(pr["merged_at"][:10]) + timedelta(days=env["retry_block_days"])
             row = dict(known, status="closed", outcome="reverted", revert_pr=pr["number"],
@@ -1179,30 +1207,100 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
         return finish("proposal", "; ".join(verdict["reasons"]))
 
     holder = lock_holder(own, fetch_peer_ledger(env["peer_ledger_url"]), entry["signal"])
-    if holder is None and env["mode"] == "live":
-        open_prs = gh("GET", f"repos/{repo}/pulls?state=open&per_page=100") or []
-        busy = [p for p in open_prs if {l.get("name") for l in p.get("labels", [])} & MERGEABLE_LABELS]
-        holder = {"id": f"open PR #{busy[0]['number']}"} if busy else None
+    why = f"lock held by {holder['id']}" if holder else _open_auto_tune_pr(env)   # shadow too: as live would
     blocked = retry_blocked(own, entry["knob"], direction, today)
-    if holder is not None or blocked is not None:
+    if why or blocked is not None:
         delete_branch(repo, branch)
-        why = f"lock held by {holder['id']}" if holder else f"retry blocked until {blocked.isoformat()}"
-        return finish("skipped", why)
+        return finish("skipped", why or f"retry blocked until {blocked.isoformat()}")
 
     if env["mode"] != "live":
         delete_branch(repo, branch)   # the change never reaches main in shadow mode
         return finish("would_merge", "inside the envelope; shadow mode records instead of merging",
                       status="measuring", merged_at=_now_iso())
 
-    ensure_labels(repo)
-    number = open_pr(repo, branch, f"auto-tune: {entry['knob']} {entry['old']} → {entry['new']}",
-                     _pr_body(hypothesis, metric, verdict, history) + _entry_marker(entry), "auto-tune")
-    entry["pr"] = number
-    ok, why, merge_sha = _ci_then_merge(repo, number, branch)
-    if not ok:
-        close_pr(repo, number, f"Not merged: {why}. Recorded in the evolution ledger as a proposal.")
-        return finish("proposal", why)
-    return finish(None, "merged; measuring", status="measuring", merged_at=_now_iso(), merge_sha=merge_sha)
+    # Live: hold the lock before the PR's CI wait (audit #12). The workflow pushes this row
+    # to main, then `merge-reserved` opens the PR, waits for CI, re-checks and merges.
+    return finish(None, "reserved; merge-reserved runs CI and merges", status="merging")
+
+
+def _open_auto_tune_pr(env: dict) -> Optional[str]:
+    """Why an open auto-tune PR in either repo holds the lock (audit #13), or None.
+    A failed query holds it too: an unseen PR may be mid-CI."""
+    for repo in (env["repo"], env.get("peer_repo") or ""):
+        try:
+            prs = (gh("GET", f"repos/{repo}/pulls?state=open&per_page=100") or []) if repo else None
+            if not isinstance(prs, list):
+                raise ValueError(f"no PR list for {repo or 'the peer repo (peer_repo unset)'}")
+        except INPUT_ERRORS as exc:
+            return f"lock held: open PR query failed in {repo or 'peer repo'}: {str(exc)[:120]}"
+        if any({l.get("name") for l in p.get("labels", [])} & MERGEABLE_LABELS for p in prs):
+            return f"lock held: open auto-tune PR in {repo}"
+    return None
+
+
+def _lock_taken(env: dict, entry: dict) -> Optional[str]:
+    """Re-read this repo's ledger on main and the peer's, past any cache, right before the
+    merge (audit #12): who holds the lock now, or why it can't be told; None when free."""
+    try:
+        git("fetch", "--quiet", "origin", "main")
+        own = [json.loads(line) for line in git("show", "origin/main:evolution/ledger.jsonl").splitlines()
+               if line.strip()]
+    except (GitError, ValueError) as exc:
+        return f"own ledger unreadable: {str(exc)[:120]}"
+    url = env.get("peer_ledger_url") or ""
+    peer = fetch_peer_ledger(f"{url}{'&' if '?' in url else '?'}fresh={time.time_ns()}" if url else "")
+    if peer is None:
+        return "peer ledger unreadable"
+    others = [r for r in own if isinstance(r, dict) and r.get("id") != entry["id"]]
+    holder = lock_holder(others, peer, entry.get("signal") or "both")
+    return f"held by {holder.get('id')}" if holder else None
+
+
+def merge_reserved() -> Optional[dict]:
+    """Live, after the workflow pushed the reservation: open the PR, wait for CI, re-read both
+    ledgers and merge. Every exit settles the `merging` row; a crash leaves it holding
+    (reconcile settles it from the PR, and `evaluate` goes red once it is stale)."""
+    env = load_envelope()
+    repo = env["repo"]
+    own = read_ledger(LEDGER_PATH)
+    found = next((e for e in current_entries(own) if e.get("status") == "merging" and not e.get("pr")
+                  and not _stale_merging(e)), None)
+    if found is None:
+        return None
+    entry = dict(found)
+    history = [e for e in current_entries(own) if e.get("knob") == entry.get("knob") and e.get("id") != entry["id"]]
+
+    def finish(outcome: Optional[str], reason: str, status: str = "closed", **extra: Any) -> dict:
+        entry.update(outcome=outcome, reason=reason, status=status, **extra)
+        append_entry(entry, LEDGER_PATH)
+        return entry
+
+    if env["mode"] != "live":
+        delete_branch(repo, entry["branch"])
+        return finish("skipped", f"mode is {env['mode']}; the reservation is released")
+    try:
+        ensure_labels(repo)
+        entry["pr"] = open_pr(repo, entry["branch"], f"auto-tune: {entry['knob']} {entry['old']} → {entry['new']}",
+                              _pr_body(entry["hypothesis"], entry["metric"], entry, history) + _entry_marker(entry),
+                              "auto-tune")
+        ok, why, merge_sha = _ci_then_merge(repo, entry["pr"], entry["branch"], lambda: _lock_taken(env, entry))
+    except (*INPUT_ERRORS, GitError) as exc:
+        ok, why, merge_sha = False, f"merge step failed: {str(exc)[:200]}", None
+        if entry.get("pr"):
+            try:
+                pr = gh("GET", f"repos/{repo}/pulls/{entry['pr']}")
+            except INPUT_ERRORS:   # state unknown: keep holding; reconcile settles it from the PR
+                return finish(None, why, status="merging")
+            if pr.get("merged"):
+                ok, merge_sha = True, pr.get("merge_commit_sha")
+    if ok:
+        return finish(None, "merged; measuring", status="measuring", merged_at=_now_iso(), merge_sha=merge_sha)
+    if entry.get("pr"):
+        try:
+            close_pr(repo, entry["pr"], f"Not merged: {why}. Recorded in the evolution ledger as a proposal.")
+        except INPUT_ERRORS:
+            why += "; the PR could not be closed"
+    return finish("proposal", why)
 
 
 # ── Evaluate ─────────────────────────────────────────────────────────────────
@@ -1241,7 +1339,7 @@ def open_revert_pr(repo: str, entry: dict) -> int:
                    "auto-tune-revert")
 
 
-def _excluded_days(entries: list[dict], current_id: str, days: int) -> set[date]:
+def _excluded_days(entries: list[dict], current_id: Optional[str], days: int) -> set[date]:
     """Every other change's window: merge day to its decision, or to the day-14 cap if undecided."""
     out: set[date] = set()
     for e in entries:
@@ -1297,6 +1395,14 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
         grades = []
     sd = grader_sd(grades)
     entries = current_entries(read_ledger(LEDGER_PATH))
+    # The peer's changes move these nights too (feed audit E2): their windows leave the baseline.
+    peer = fetch_peer_ledger(env.get("peer_ledger_url") or "")
+    try:
+        peer_days = _excluded_days(current_entries(peer or []), None, env["measurement_days"])
+    except (ValueError, TypeError):   # a malformed peer date: as unreadable, never a crash
+        peer, peer_days = None, set()
+    if peer is None:
+        errors.append("peer ledger could not be read: no baseline this run")
     closed = []
     for entry in entries:
         if entry.get("status") != "measuring" or not entry.get("merged_at"):
@@ -1309,8 +1415,12 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
         except INPUT_ERRORS as exc:
             errors.append(f"confounders for {entry.get('id')}: {exc}")
             conf = None
-        excluded = _excluded_days(entries, entry["id"], env["measurement_days"])
+        excluded = _excluded_days(entries, entry["id"], env["measurement_days"]) | peer_days
         verdict, reason = decide(entry, grades, health, sd, today, conf or [], excluded, env["measurement_days"])
+        if peer is None and verdict != "continue":   # no baseline: wait, until the day-14 cap is past
+            if today <= merged + timedelta(days=max(env["measurement_days"], MAX_WINDOW_DAYS)):
+                continue
+            verdict, reason = "inconclusive", "the peer ledger could not be read: no baseline"
         # On a day an input it is measured on failed, only a regression may close it: never
         # keep blind, and a fetch failure is not "no data" (review-fix4 I2).
         blind = (conf is None or (grades_failed and entry.get("signal", "both") in GRADE_SIGNALS)
@@ -1403,6 +1513,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--metric", required=True)
     sub.add_parser("evaluate")
     sub.add_parser("propose-signals")
+    sub.add_parser("merge-reserved")
     sub.add_parser("start-shadow")
     s = sub.add_parser("summary")
     s.add_argument("--days", type=int, default=7)
@@ -1414,6 +1525,10 @@ def main(argv: Optional[list[str]] = None) -> int:
         entry = propose_signals()
         print("No run signal calls for a change." if entry is None
               else f"{entry['knob']}: {entry['outcome'] or entry['status']} ({entry['reason']})")
+    elif args.cmd == "merge-reserved":
+        entry = merge_reserved()
+        print("No reserved change." if entry is None
+              else f"{entry['knob']}: {entry['outcome'] or entry['status']} ({entry['reason']})")
     elif args.cmd == "start-shadow":
         row = start_shadow()
         print(f"Shadow report window starts {row['date']}.")
@@ -1421,7 +1536,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         errors: list[str] = []
         for row in evaluate(errors=errors):
             print(f"{row['knob']}: {row['outcome']} ({row['reason']})")
-        stuck = [e for e in current_entries(read_ledger(LEDGER_PATH)) if e.get("status") == "stuck"]
+        stuck = [e for e in current_entries(read_ledger(LEDGER_PATH))
+                 if e.get("status") == "stuck" or _stale_merging(e)]
         for e in stuck:   # red run: the change may still be live (runbook: clear by hand)
             print(f"::error::evolution change {e.get('id')} is stuck: {e.get('reason')}")
         for err in errors:   # red run, after every entry is judged and the ledger written

@@ -87,6 +87,26 @@ jobs:
           branch: main
           fatal: 'true'
 
+      # Live mode: propose only reserved the change (a `merging` row, holding the lock), and
+      # the step above pushed it, so the peer sees the lock during the CI wait (audit #12).
+      # Now open the PR, wait for CI, re-read both ledgers and merge. No `if:`: it never runs
+      # when the reservation did not reach main. Shadow mode: nothing reserved, a no-op.
+      - name: Merge the reserved change
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          trap 'git checkout --quiet main; git reset --quiet' EXIT
+          python evolution_policy.py merge-reserved
+
+      - name: Commit the merge
+        if: always()
+        uses: ./.github/actions/commit-push
+        with:
+          message: Evolution ledger (merge) - ${{ github.run_id }}
+          paths: evolution/ledger.jsonl
+          branch: main
+          fatal: 'true'
+
       - name: Summary
         if: always()
         run: python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
