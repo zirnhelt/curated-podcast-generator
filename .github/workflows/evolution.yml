@@ -46,7 +46,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt pytest
 
-      - name: Evaluate measured changes, then propose from signals
+      # Bot pushes trigger no workflows, so tests.yml never sees these commits.
+      # The suite tests the code, not tonight's rows, so it runs first.
+      - name: Validate before committing
+        run: python -m pytest tests/ -q
+
+      - name: Evaluate measured changes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -54,15 +59,10 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           python evolution_policy.py evaluate
           git checkout main
-          python evolution_policy.py propose-signals
-          git checkout main
-          python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
 
-      # Bot pushes trigger no workflows, so tests.yml never sees this commit.
-      - name: Validate before committing
-        run: python -m pytest tests/ -q
-
-      - name: Commit the ledger and health record
+      # Committed before the proposer runs: evaluate records only yesterday, so a
+      # health row lost to a failed proposal is never collected again.
+      - name: Commit the evaluation
         uses: ./.github/actions/commit-push
         with:
           message: Evolution ledger - ${{ github.run_id }}
@@ -70,3 +70,23 @@ jobs:
             evolution/ledger.jsonl
             evolution/health.jsonl
           branch: main
+
+      - name: Propose from run signals
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git checkout main
+          git pull --quiet --ff-only origin main
+          python evolution_policy.py propose-signals
+          git checkout main
+
+      - name: Commit the proposal record
+        uses: ./.github/actions/commit-push
+        with:
+          message: Evolution proposal - ${{ github.run_id }}
+          paths: evolution/ledger.jsonl
+          branch: main
+
+      - name: Summary
+        if: always()
+        run: python evolution_policy.py summary --days 7 >> "$GITHUB_STEP_SUMMARY"
