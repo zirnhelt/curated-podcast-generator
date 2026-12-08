@@ -792,15 +792,50 @@ def test_a_regression_after_an_early_close_still_reverts_when_evaluate_runs_late
 
 def test_repaired_nights_trip_the_check_against_a_zero_baseline():
     clean = [dict(r, repair_minutes=0.0) for r in EV_BASE_H]
-    # The change makes the first rung fail and a later rung repair it, every night.
-    repaired = [dict(r, repair_minutes=70.0) for r in _hrows(EV_AFTER, 7)]
-    assert ev.health_regressed(clean, repaired) is not None
-    assert _verdict(health=repaired, signal="run_health", base_h=clean)[0] == "revert"
-    # Same repaired share as the baseline: the repair check compares against max(median, 30 min).
-    base = [dict(r, repair_minutes=10.0) for r in EV_BASE_H]
-    assert "repair" in ev.health_regressed(base, repaired)
-    assert ev.health_regressed(base, [dict(r, repair_minutes=50.0) for r in _hrows(EV_AFTER, 7)]) is None
+    after = [dict(r, repair_minutes=0.0) for r in _hrows(EV_AFTER, 7)]
+
+    def repaired(n, minutes=70.0):
+        return [dict(r, repair_minutes=minutes) for r in after[:n]] + after[n:]
+    # One flaky night is not a regression (review-fix4 M1: it cut false would_reverts).
+    assert ev.health_regressed(clean, repaired(1)) is None
+    # The change makes the first rung fail and a later rung repair it: two nights trip it.
+    assert ev.MIN_REPAIRED_NIGHTS == 2
+    assert "repair" in ev.health_regressed(clean, repaired(2))
+    assert _verdict(health=repaired(7), signal="run_health", base_h=clean)[0] == "revert"
+    # Not above the baseline's repaired share: no revert, however slow.
+    base = [dict(r, repair_minutes=70.0) for r in EV_BASE_H[:2]] + clean[2:]
+    assert ev.health_regressed(base, repaired(2, 200.0)) is None
+    # Repair time compares against max(baseline median, 30 min).
+    assert ev.health_regressed(clean, repaired(3, 50.0)) is None
     assert ev.REPAIR_FLOOR_MINUTES == 30
+
+
+def test_a_failure_after_the_nights_success_is_not_a_repair(monkeypatch):
+    # Review-fix4 I1: rung 1 ships, rung 3's review fails, the backstop succeeds.
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: _runs(("success", "08:05", "08:40"), ("success", "09:05", "09:06"),
+                                                         ("failure", "10:05", "10:30"), ("success", "19:00", "19:20")))
+    row = ev.collect_health("o/r", date(2026, 12, 7), "w.yml")
+    assert (row["failed"], row["repair_minutes"]) == (False, 0.0)
+
+
+def test_a_failed_fetch_never_reverts_as_no_data(ledger_world, monkeypatch):
+    # Review-fix4 I2: a grades blip on day 11 must not read as "no grades exist".
+    monkeypatch.setattr(ev, "decide", _REAL_DECIDE)
+    monkeypatch.setattr(ev, "load_grades", lambda env: None)
+    ev.append_entry(_h4_entry("chg", LEDGER_DAY - timedelta(days=11), "grade"), ev.LEDGER_PATH)
+    errors = []
+    assert ev.evaluate(today=LEDGER_DAY, errors=errors) == []
+    assert ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[0]["status"] == "measuring"
+    assert any("grades" in e for e in errors)
+    # A health blip likewise leaves a run-health change measuring.
+    def boom(*a, **k):
+        raise ev.GhError(502, "bad gateway")
+    monkeypatch.setattr(ev, "collect_health", boom)
+    monkeypatch.setattr(ev, "load_grades", lambda env: [])
+    ev.LEDGER_PATH.write_text("")
+    ev.HEALTH_PATH.write_text("")
+    ev.append_entry(_h4_entry("h", LEDGER_DAY - timedelta(days=11), "run_health"), ev.LEDGER_PATH)
+    assert ev.evaluate(today=LEDGER_DAY + timedelta(days=1), errors=[]) == []
 
 
 def test_bools_are_not_numbers():
@@ -840,7 +875,6 @@ def test_an_api_failure_judges_what_it_can_then_goes_red(ledger_world, monkeypat
     def boom(*a, **k):
         raise ev.GhError(502, "bad gateway")
     monkeypatch.setattr(ev, "collect_health", boom)
-    monkeypatch.setattr(ev, "collect_confounders", boom)
     monkeypatch.setattr(ev, "decide", _REAL_DECIDE)
     old = today - timedelta(days=11)
     ev.HEALTH_PATH.write_text("".join(json.dumps(r) + "\n" for r in _hrows(old - timedelta(days=7), 7)))
@@ -848,9 +882,9 @@ def test_an_api_failure_judges_what_it_can_then_goes_red(ledger_world, monkeypat
     ev.append_entry(_h4_entry("nogrades", old, "grade"), ev.LEDGER_PATH)
     errors = []
     rows = {r["id"]: r for r in ev.evaluate(today=today, errors=errors)}
-    assert rows["nodata"]["outcome"] == "would_revert" and rows["nodata"]["reason"].startswith("no data:")
+    # The grade change is judged; the health change waits, since its input failed today (I2).
     assert rows["nogrades"]["outcome"] == "would_revert" and "no data:" in rows["nogrades"]["reason"]
-    assert any("health" in e for e in errors) and any("confounders" in e for e in errors)
+    assert "nodata" not in rows and any("health" in e for e in errors)
     # Day 10 is not yet past: no-data waits.
     assert _verdict(signal="run_health", day=10)[0] == "continue"
 

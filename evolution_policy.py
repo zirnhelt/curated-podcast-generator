@@ -455,6 +455,7 @@ MIN_BASELINE_GRADES = 5         # comparable graded nights before the merge, els
 MIN_BASELINE_HEALTH = 5         # health rows before the merge, else inconclusive
 BASELINE_LOOKBACK_DAYS = 30     # how far back the baseline may reach past excluded days
 REPAIR_FLOOR_MINUTES = 30.0     # the repair check compares against max(baseline median, this)
+MIN_REPAIRED_NIGHTS = 2         # one flaky night a later rung repaired is not a regression
 NO_DATA_DAYS = 10               # past this day with no health (or grade) rows at all: revert, "no data"
 
 
@@ -540,26 +541,28 @@ def grade_regressed(baseline: list[dict], after: list[dict], grader_sd: float) -
 
 
 def _repaired(row: dict) -> bool:
-    return _finite(row.get("repair_minutes")) and row["repair_minutes"] > 0
+    return not row.get("failed") and _finite(row.get("repair_minutes")) and row["repair_minutes"] > 0
 
 
 def health_regressed(baseline: list[dict], after: list[dict]) -> Optional[str]:
-    """A new failed day, a higher share of failed or repaired nights, repair time over 2x
-    max(baseline, 30 min), or 3-day cost over 1.15x baseline."""
+    """A new failed day, a higher failure rate, repaired nights (at least MIN_REPAIRED_NIGHTS,
+    a higher share than the baseline's, repair over 2x max(baseline, 30 min)), or 3-day cost
+    over 1.15x baseline."""
     base_failed = sum(1 for r in baseline if r.get("failed"))
     after_failed = [r for r in after if r.get("failed")]
     if after_failed and base_failed == 0:
         return f"failed run on {_day(after_failed[0]).isoformat()}; the baseline week had none"
-    base_bad = sum(1 for r in baseline if r.get("failed") or _repaired(r))
-    after_bad = [r for r in after if r.get("failed") or _repaired(r)]
-    if after_bad and len(after) >= CONSECUTIVE and baseline \
-            and len(after_bad) / len(after) > base_bad / len(baseline) + TOLERANCE:
-        return f"failed or repaired nights {len(after_bad)}/{len(after)} above baseline {base_bad}/{len(baseline)}"
-    base_repair = max(_median([r["repair_minutes"] for r in baseline if _finite(r.get("repair_minutes"))]) or 0.0,
-                      REPAIR_FLOOR_MINUTES)
-    after_repair = _median([r["repair_minutes"] for r in after if _finite(r.get("repair_minutes"))])
-    if after_repair is not None and after_repair > REPAIR_MULTIPLE * base_repair + TOLERANCE:
-        return f"median repair {after_repair:g} min, over {REPAIR_MULTIPLE:g}x {base_repair:g} (baseline, floor {REPAIR_FLOOR_MINUTES:g})"
+    if after_failed and len(after) >= CONSECUTIVE and baseline \
+            and len(after_failed) / len(after) > base_failed / len(baseline) + TOLERANCE:
+        return f"failure rate {len(after_failed)}/{len(after)} above baseline {base_failed}/{len(baseline)}"
+    base_rep = [r["repair_minutes"] for r in baseline if _repaired(r)]
+    after_rep = [r["repair_minutes"] for r in after if _repaired(r)]
+    floor = max(_median(base_rep) or 0.0, REPAIR_FLOOR_MINUTES)
+    if len(after_rep) >= MIN_REPAIRED_NIGHTS \
+            and len(after_rep) / len(after) > (len(base_rep) / len(baseline) if baseline else 0) + TOLERANCE \
+            and _median(after_rep) > REPAIR_MULTIPLE * floor + TOLERANCE:
+        return (f"{len(after_rep)}/{len(after)} nights repaired by a later rung (baseline {len(base_rep)}/"
+                f"{len(baseline)}), median repair {_median(after_rep):g} min over {REPAIR_MULTIPLE:g}x {floor:g}")
     base_cost = _mean([r["cost_per_episode"] for r in baseline if _finite(r.get("cost_per_episode"))])
     costs = [r for r in sorted(after, key=_day) if _finite(r.get("cost_per_episode"))]
     if base_cost and len(costs) >= CONSECUTIVE:
@@ -909,7 +912,11 @@ def collect_health(repo: str, day: date, workflow: str) -> dict:
     rows = sorted((r for r in runs.get("workflow_runs", []) if r.get("conclusion") not in (None, "skipped", "cancelled")),
                   key=lambda r: r["created_at"])
     successes = [r for r in rows if r.get("conclusion") == "success"]
-    failures = [r for r in rows if r.get("conclusion") != "success"]
+    # Only failures before the night's first success need repairing; a later one (a review
+    # job after the episode shipped) is not a repair (review-fix4 I1).
+    first_ok = _parse_ts(successes[0]["created_at"]) if successes else None
+    failures = [r for r in rows if r.get("conclusion") != "success"
+                and (first_ok is None or _parse_ts(r["created_at"]) < first_ok)]
     repair: Optional[float] = None if failures else 0.0   # a clean night repairs in 0 minutes
     if failures:
         first_fail = _parse_ts(failures[0]["created_at"])
@@ -1266,11 +1273,13 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
     recorded = sorted(str(r.get("date"))[:10] for r in health if str(r.get("date"))[:10] <= yesterday.isoformat())
     start = date.fromisoformat(recorded[-1]) + timedelta(days=1) if recorded else yesterday
     day = max(start, yesterday - timedelta(days=BACKFILL_DAYS - 1))
+    health_failed = False
     while day <= yesterday:
         try:
             row = collect_health(repo, day, env.get("health_workflow", "generate-feed.yml"))
         except INPUT_ERRORS as exc:   # stop: a later night recorded past this one would make it a gap
             errors.append(f"health for {day.isoformat()}: {exc}")
+            health_failed = True
             break
         if row.get("cost_per_episode") is None:
             row["cost_per_episode"] = day_cost(env, day)
@@ -1282,6 +1291,7 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
     except INPUT_ERRORS as exc:
         errors.append(f"reconcile: {exc}")
     grades = load_grades(env)
+    grades_failed = grades is None
     if grades is None:
         errors.append(f"grades could not be read from {env.get('grades_source')}")
         grades = []
@@ -1301,7 +1311,11 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
             conf = None
         excluded = _excluded_days(entries, entry["id"], env["measurement_days"])
         verdict, reason = decide(entry, grades, health, sd, today, conf or [], excluded, env["measurement_days"])
-        if verdict == "continue" or (verdict == "kept" and conf is None):   # never keep blind
+        # On a day an input it is measured on failed, only a regression may close it: never
+        # keep blind, and a fetch failure is not "no data" (review-fix4 I2).
+        blind = (conf is None or (grades_failed and entry.get("signal", "both") in GRADE_SIGNALS)
+                 or (health_failed and entry.get("signal", "both") in ("run_health", "both")))
+        if verdict == "continue" or (blind and (verdict != "revert" or reason.startswith("no data:"))):
             continue
         if verdict == "inconclusive":   # no keep without evidence: revert it like a regression
             verdict, reason = "revert", f"inconclusive: {reason}"

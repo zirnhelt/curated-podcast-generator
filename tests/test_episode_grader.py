@@ -170,3 +170,21 @@ def test_a_night_without_a_grade_is_a_degradation(monkeypatch, capsys):
     facts = {}
     assert er.grade_or_degrade("2026-12-07", "t", "RILEY: hi", object(), facts) == {"overall": 4.0}
     assert facts == {}
+
+
+def test_sunday_summary_starts_at_the_shadow_marker():
+    # Review-fix4 M3: the Sunday summary honours the shadow_start marker.
+    marker = {"id": "shadow_start:2026-12-04", "event": "shadow_start", "status": "closed", "date": "2026-12-04"}
+    html = er.render_ledger_summary([marker], [LEDGER_ROW], "shadow", date(2026, 12, 6))
+    assert "min_claude_score" not in html
+    assert "min_claude_score" in er.render_ledger_summary([], [LEDGER_ROW], "shadow", date(2026, 12, 6))
+
+
+def test_missing_grade_reason_names_the_cause(monkeypatch, capsys):
+    # Review-fix4 M4: no script, or no client, is not "refusal, bad JSON or out of range".
+    facts = {}
+    er.grade_or_degrade("2026-12-07", "t", "", object(), facts)
+    assert "no script" in facts["degradations"][0][1]
+    facts = {}
+    er.grade_or_degrade("2026-12-07", "t", "RILEY: hi", None, facts, client_error="no API key")
+    assert "no API key" in facts["degradations"][0][1]
