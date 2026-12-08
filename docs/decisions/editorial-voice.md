@@ -888,3 +888,17 @@ follows every story; tell what a technical thing does and what it means for some
 own gear before any model number, spec or part name, and give a technical term a few plain words the
 first time. Every fact stays. Both the cached system prompt and the legacy single prompt carry it; the
 polish prompts are unchanged. About 120 tokens in the cached system prompt.
+
+## A letter names its writer (2026-12-08, the producer's call on 12-05's note)
+
+On 2026-12-05 the roundup cited a Williams Lake Tribune letter about a youth mountain-bike
+program as "the writer". The Tribune is scraped, so the item carried no byline, and the page's
+own meta author tag holds the word "none"; its structured data (JSON-LD) names the writer.
+`_extract_author_from_html` now skips an unusable meta value and reads the JSON-LD `author.name`
+next, and `_usable_author` is the one test of a byline (the episode description used the same rule
+inline). A story whose headline marks it a letter, opinion piece, column, commentary or op-ed gets a
+`[WRITER: …]` tag in the roundup and deep-dive listings (`_writer_tag`), with the byline fetched
+from its page when the feed had none: one plain HTTP fetch, no API spend. The tag tells the hosts to
+name the writer and to give no title or role the source doesn't: the page names the writer and
+no role.
+

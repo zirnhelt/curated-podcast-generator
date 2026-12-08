@@ -9536,3 +9536,40 @@ class TestStoryboardBatch:
         assert pg.poll_batch_completion("batch_sb", timeout=30) is None
         assert client.messages.batches.retrieve.call_count == 30 // pg.BATCH_POLL_INTERVAL
         client.messages.batches.cancel.assert_called_once_with("batch_sb")
+
+
+class TestLetterWriter:
+    """2026-12-05: a Tribune letter aired as "the writer". The page's meta author
+    was the word "none"; its structured data named the writer."""
+
+    PAGE = ('<html><head><meta name="author" content="none">'
+            '<script type="application/ld+json">{"@type":"NewsArticle","author":'
+            '{"@type":"Person","name":"Pat Example"},"headline":"x"}</script></head></html>')
+
+    def test_structured_data_names_the_writer_when_the_meta_tag_says_none(self):
+        import podcast_generator as pg
+        assert pg._extract_author_from_html(self.PAGE) == "Pat Example"
+        listed = '{"author":[{"@type":"Person","name":"Sam Two"}]}'
+        assert pg._extract_author_from_html(listed) == "Sam Two"
+        assert pg._extract_author_from_html('<meta name="author" content="none">') == ""
+
+    def test_a_letter_is_tagged_with_its_writer(self, monkeypatch):
+        import podcast_generator as pg
+        fetched = []
+        monkeypatch.setattr(pg, "_fetch_article_author", lambda url: fetched.append(url) or "Pat Example")
+        letter = {"title": "[Williams Lake Tribune] LETTER: How my heart grew this fall",
+                  "url": "https://example.org/letter", "_article_author": "none"}
+        tag = pg._writer_tag(letter)
+        assert "WRITER: Pat Example" in tag and "letter" in tag and "no title or role" in tag
+        assert letter["_article_author"] == "Pat Example" and fetched == ["https://example.org/letter"]
+
+    def test_news_is_not_tagged_and_fetches_nothing(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_fetch_article_author",
+                            lambda url: (_ for _ in ()).throw(AssertionError("fetched")))
+        assert pg._writer_tag({"title": "[Tribune] Council approves budget", "url": "u"}) == ""
+
+    def test_no_name_no_tag(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_fetch_article_author", lambda url: "")
+        assert pg._writer_tag({"title": "OPINION: Roads need work", "url": "u"}) == ""

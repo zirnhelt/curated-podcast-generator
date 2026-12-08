@@ -1707,15 +1707,55 @@ _AUTHOR_META_PATTERNS = [
 ]
 
 
+# The page's structured data: "author": {"name": ...} or "author": [{"name": ...}].
+_AUTHOR_JSONLD_RE = re.compile(r'"author"\s*:\s*[\[{][^\]}]*?"name"\s*:\s*"([^"]+)"', re.S)
+
+
+def _usable_author(name: str) -> str:
+    """A byline that names a person, or "". Feeds and pages put "none" and
+    author-page URLs in the byline field; neither is a name."""
+    name = html_lib.unescape((name or "").strip())
+    if name.lower() in ("", "none", "null", "unknown") or "/" in name or "@" in name:
+        return ""
+    return name[:100]
+
+
 def _extract_author_from_html(html):
-    """Extract author name from HTML meta tags. Returns name string or empty string."""
+    """The author's name from the page's meta tags, else its structured data; "" when neither names one.
+
+    The Williams Lake Tribune's meta author is the word "none" while its JSON-LD
+    names the writer: on 2026-12-05 a letter aired as "the writer" (the producer's note).
+    """
     for pattern in _AUTHOR_META_PATTERNS:
         m = re.search(pattern, html, re.I | re.S)
-        if m:
-            author = m.group(1).strip()
-            if author:
-                return author[:100]
-    return ""
+        if m and _usable_author(m.group(1)):
+            return _usable_author(m.group(1))
+    m = _AUTHOR_JSONLD_RE.search(html)
+    return _usable_author(m.group(1)) if m else ""
+
+
+# A letter or opinion piece is somebody's argument: the hosts name whose.
+_WRITER_PIECE_RE = re.compile(r'^\s*(?:\[[^\]]*\]\s*)?(letter|opinion|column|commentary|op-ed)\b', re.I)
+
+
+def _writer_tag(article: dict) -> str:
+    """A prompt tag naming a letter's or opinion piece's writer, or "".
+
+    Fetches the page's byline (no API spend) when the feed carried none, and keeps
+    it as `_article_author` for the episode description.
+    """
+    m = _WRITER_PIECE_RE.match(article.get('title', ''))
+    if not m:
+        return ""
+    name = _usable_author(article.get('_article_author', ''))
+    if not name and not article.get('_is_seeded'):
+        name = _fetch_article_author(article.get('url', ''))
+        article['_article_author'] = name
+    if not name:
+        return ""
+    kind = m.group(1).lower()
+    return (f" [WRITER: {name}. This is a {kind}: name its writer when you cite it, "
+            f"and give them no title or role the source doesn't]")
 
 
 def _public_http_url(url) -> bool:
@@ -9978,14 +10018,12 @@ def generate_episode_description(news_articles, deep_dive_articles, theme_name, 
 
     def _format_citation(article):
         source_name = article.get('authors', [{}])[0].get('name', 'Unknown Source')
-        author = (article.get('_article_author') or '').strip()
         article_title = article.get('title', 'Untitled')[:60] + ("..." if len(article.get('title', '')) > 60 else "")
         url = article.get('url', '')
         # Feeds put "none" and author-page URLs in the byline field; 68 of ~400 source
         # lines in September's descriptions read "none (Williams Lake Tribune)" or an
         # https:// link as the author. Neither is a name, so neither is shown.
-        if author.lower() in ('none', 'null', 'unknown') or '/' in author or '@' in author:
-            author = ''
+        author = _usable_author(article.get('_article_author') or '')
         # Show author only when it's a distinct name (not the same as the publication)
         if author and author.lower() != source_name.lower():
             attribution = f"{author} ({source_name})"
@@ -11439,7 +11477,8 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
         if body and not via:
             body_line += _kite_context_line(a, ROUNDUP_PROMPT_CONTEXT_CHARS)
         pub_tag = _format_pub_date_tag(a)
-        return f"- [{source}] {title}{theme_tag}{cluster_tag}{held_tag}{recall_tag}{jurisdiction_tag}{pub_tag}\n  {summary}... (Relevance: {score}){body_line}"
+        writer_tag = _writer_tag(a)
+        return f"- [{source}] {title}{theme_tag}{cluster_tag}{held_tag}{recall_tag}{jurisdiction_tag}{writer_tag}{pub_tag}\n  {summary}... (Relevance: {score}){body_line}"
 
     # These headers are curation metadata. They tell the model what order to air
     # stories in — never what to say about them. Naming a block on air, or
@@ -11527,7 +11566,7 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
             body_line += ("\n  SAME STORY as the lead, another outlet's report: tell them as "
                           "one story, credit both outlets and say what this report adds")
         pub_tag = _format_pub_date_tag(a)
-        return f"- [{source}] {title}{jurisdiction_tag}{recall_tag}{pub_tag}\n  {summary}... (AI Score: {score}){body_line}"
+        return f"- [{source}] {title}{jurisdiction_tag}{recall_tag}{_writer_tag(a)}{pub_tag}\n  {summary}... (AI Score: {score}){body_line}"
 
     deep_dive_text = "\n".join([_format_deep_dive_article(a) for a in deep_dive_articles])
 
