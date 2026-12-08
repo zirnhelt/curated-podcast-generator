@@ -1,23 +1,5 @@
 {
   "assigned": {
-    "2026-W41": {
-      "id": "actually-measuring",
-      "question": "What are we actually measuring?",
-      "dimension": "measurement",
-      "premise": "Timber volume is not forest health. Test scores are not learning. Attendance is not participation. Engagement is not attention. Every institution runs on a number that stands in for something it cannot count directly, and over time the proxy quietly becomes the goal. The question is what each of our numbers was originally supposed to be about, and how far it has drifted.",
-      "reading": null,
-      "framings": {
-        "0": "When a festival or gallery grant is judged by ticket counts and tourism dollars, what gets lost that a Williams Lake audience would actually value, and should arts funders keep counting at all?",
-        "1": "Allowable annual cut and cubic metres harvested drive Cariboo forestry policy, yet mill closures continue, so ask what those volumes never captured about fibre quality, jobs, and whether the forest is healthy.",
-        "2": "Spec sheets and star ratings sell the gear, but on a ranch with spotty signal and a tight budget, what should we measure instead to know a gadget or homelab build is worth owning?",
-        "3": "Count of fluent speakers and signed agreements are how language revitalization and governance get reported, so ask what T\u015dilhqot'in, Secw\u00e9pemc, and Dakelh communities would count instead to know their stewardship is working.",
-        "4": "Hectares burned and evacuation numbers define each wildfire season, but what do they hide about backcountry recovery, ranch and trail losses, and who actually carries the cost of a bad year?",
-        "5": "Council and school board reports lean on permits issued, enrolment, and attendance, so ask which local numbers in Williams Lake, Quesnel, or 100 Mile House have drifted furthest from the everyday life they claim to track.",
-        "6": "Species counts, snowpack readings, and salmon returns anchor Cariboo science stories, yet each is a stand-in, so ask what researchers truly cannot count directly and whether we are ever tempted to treat the proxy as the ecosystem."
-      },
-      "assigned_at": "2026-10-05",
-      "origin": "seeded"
-    },
     "2026-W42": {
       "id": "leave-or-stay",
       "question": "Who gets to leave, and who has to stay?",
@@ -161,6 +143,43 @@
       },
       "assigned_at": "2026-11-30",
       "origin": "generated"
+    },
+    "2026-W50": {
+      "id": "ksm-mine-reconsideration",
+      "question": "The KSM mine decision sent back for reconsideration",
+      "subject": "ksm-mine-reconsideration",
+      "premise": "B.C. government must engage in deep consultation with a small northwest First Nation before reconsidering the KSM mine decision, which was sent back. The reconsideration and the outcome of that consultation remain open.",
+      "sources": [
+        {
+          "title": "Decision on KSM mine in B.C.'s northwest sent back for reconsideration",
+          "source": "Vancouver Sun",
+          "url": "https://vancouversun.com/news/local-news/decision-on-ksm-mine-in-bc-s-northwest-sent-back-for-reconsideration",
+          "date": "2026-11-24",
+          "summary": "B.C. government must 'engage in deep consultation' with a small northwest First Nation first before reconsider"
+        },
+        {
+          "title": "BHP Foundation, Canada\u2019s First Nations Major Projects Coalition strike $3.9 million deal",
+          "source": "Mining.com",
+          "url": "https://www.mining.com/bhp-foundation-canadas-first-nations-major-projects-coalition-strike-3-9-million-deal/",
+          "date": "2026-11-24",
+          "summary": "Multi-year partnership aims to strengthen negotiations and structure First Nations involvement in major projec"
+        },
+        {
+          "title": "First Nations leader says he's open to talks with Doerkson, but opposes DRIPA repeal",
+          "source": "Pique Newsmagazine",
+          "url": "https://www.piquenewsmagazine.com/national-news/first-nations-leader-says-hes-open-to-talks-with-doerkson-but-opposes-dripa-repeal-13046656",
+          "date": "2026-11-23",
+          "summary": "VICTORIA \u2014 British Columbia's new Conservative government could face \"dire\" consequences if they repeal the De"
+        }
+      ],
+      "reading": null,
+      "framings": {
+        "1": "Frame the KSM mine's sent-back decision for Cariboo-area mining and ranching listeners, asking how the reconsideration could shape permitting timelines for resource projects across northwest B.C.",
+        "3": "Explain for listeners what 'deep consultation' with a small northwest First Nation means in practice, and how the reconsideration of the KSM mine decision tests Indigenous governance and land stewardship.",
+        "5": "Ask Cariboo residents how the sent-back KSM mine decision, and the open consultation process, could affect local development and community voices in Bella Coola and nearby northwest communities."
+      },
+      "assigned_at": "2026-12-07",
+      "origin": "generated"
     }
   },
   "used": [
@@ -265,91 +284,111 @@
       "dimension": "risk-responsibility",
       "question": "Who should carry the risk when something goes wrong?",
       "week": "2026-W49"
+    },
+    {
+      "id": "ksm-mine-reconsideration",
+      "subject": "ksm-mine-reconsideration",
+      "question": "The KSM mine decision sent back for reconsideration",
+      "urls": [
+        "https://vancouversun.com/news/local-news/decision-on-ksm-mine-in-bc-s-northwest-sent-back-for-reconsideration",
+        "https://www.mining.com/bhp-foundation-canadas-first-nations-major-projects-coalition-strike-3-9-million-deal/",
+        "https://www.piquenewsmagazine.com/national-news/first-nations-leader-says-hes-open-to-talks-with-doerkson-but-opposes-dripa-repeal-13046656"
+      ],
+      "week": "2026-W50"
     }
   ],
   "generated": [
     {
-      "id": "who-counts-as-local",
-      "question": "Who gets to call themselves local?",
-      "dimension": "belonging-membership",
-      "premise": "Small places run on a quiet sorting of who belongs, and the rules are never written down. Length of residence, family name, land ownership, showing up to the work, and simply staying through bad winters all compete as claims. Newcomers often carry the energy and money that keep a town alive, while old-timers carry the history and the right to feel crowded out. It is hard to say whether belonging is something you inherit, something you earn, or something a place decides for itself.",
+      "id": "ksm-mine-reconsideration",
+      "subject": "ksm-mine-reconsideration",
+      "question": "The KSM mine decision sent back for reconsideration",
+      "premise": "B.C. government must engage in deep consultation with a small northwest First Nation before reconsidering the KSM mine decision, which was sent back. The reconsideration and the outcome of that consultation remain open.",
+      "sources": [
+        {
+          "title": "Decision on KSM mine in B.C.'s northwest sent back for reconsideration",
+          "source": "Vancouver Sun",
+          "url": "https://vancouversun.com/news/local-news/decision-on-ksm-mine-in-bc-s-northwest-sent-back-for-reconsideration",
+          "date": "2026-11-24",
+          "summary": "B.C. government must 'engage in deep consultation' with a small northwest First Nation first before reconsider"
+        },
+        {
+          "title": "BHP Foundation, Canada\u2019s First Nations Major Projects Coalition strike $3.9 million deal",
+          "source": "Mining.com",
+          "url": "https://www.mining.com/bhp-foundation-canadas-first-nations-major-projects-coalition-strike-3-9-million-deal/",
+          "date": "2026-11-24",
+          "summary": "Multi-year partnership aims to strengthen negotiations and structure First Nations involvement in major projec"
+        },
+        {
+          "title": "First Nations leader says he's open to talks with Doerkson, but opposes DRIPA repeal",
+          "source": "Pique Newsmagazine",
+          "url": "https://www.piquenewsmagazine.com/national-news/first-nations-leader-says-hes-open-to-talks-with-doerkson-but-opposes-dripa-repeal-13046656",
+          "date": "2026-11-23",
+          "summary": "VICTORIA \u2014 British Columbia's new Conservative government could face \"dire\" consequences if they repeal the De"
+        }
+      ],
+      "generated_at": "2026-12-07",
       "origin": "generated"
     },
     {
-      "id": "keeping-the-peace-or-speaking-up",
-      "question": "When is keeping the peace worth more than being right?",
-      "dimension": "harmony-honesty",
-      "premise": "In a place where you will meet the same people at the post office, the rink, and the funeral for decades, every disagreement carries a long tail. Swallowing a complaint can protect a neighbour, a working relationship, or a fragile committee. It can also let a bad practice, a quiet injustice, or a dangerous shortcut carry on for years. Whether silence is a form of care or a form of cowardice often only becomes clear in hindsight, and sometimes not even then.",
+      "id": "quesnel-pulp-mill-curtailment",
+      "subject": "quesnel-pulp-mill-curtailment",
+      "question": "The Quesnel pulp mill halt and community transition request",
+      "premise": "A Quesnel pulp mill has halted production indefinitely, which Premier-designate Lorne Doerkson called a hard blow to workers. The City of Quesnel has formally requested provincial community transition services, and whether the province responds with support is still pending.",
+      "sources": [
+        {
+          "title": "Doerkson says indefinite halt at pulp mill a 'hard blow' to Quesnel, B.C., workers",
+          "source": "Pique Newsmagazine",
+          "url": "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362",
+          "date": "2026-11-10",
+          "summary": "QUESNEL \u2014 Premier-designate Lorne Doerkson says news that a pulp mill in Quesnel, B.C., is halting production "
+        },
+        {
+          "title": "City of Quesnel requests provincial support following pulp mill curtailment",
+          "source": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com/2026/11/16/city-of-quesnel-requests-provincial-support-following-pulp-mill-curtailment/",
+          "date": "2026-11-17",
+          "summary": "The City of Quesnel is asking the provincial government to provide community transition services following Mil"
+        },
+        {
+          "title": "Quesnel requests Community Transition Services for those impacted by QRP curtailment",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/317438/news/forestry/city-requests-community-transition-services-for-those-impacted-by-qrp-curtailment/",
+          "date": "2026-11-16",
+          "summary": "The City of Quesnel is formally requesting community transition services from the province in the wake of the "
+        }
+      ],
+      "generated_at": "2026-12-07",
       "origin": "generated"
     },
     {
-      "id": "fairness-of-who-gets-help",
-      "question": "Is it fair to help the people who are already helping?",
-      "dimension": "reciprocity-fairness",
-      "premise": "Rural life runs on favours, volunteer hours, and informal credit, and those who give the most tend to be the first called on and the first looked after. That keeps the web of obligation alive and rewards real contribution. It also leaves out the person who is new, shy, sick, or simply unable to give back. We disagree about whether help is a debt repaid or a gift that should reach people regardless of what they have put in.",
-      "origin": "generated"
-    },
-    {
-      "id": "the-right-to-be-left-alone",
-      "question": "How much should neighbours know about each other?",
-      "dimension": "privacy-visibility",
-      "premise": "Everyone notices whose truck is in the yard, whose lights are on late, and whose marriage is struggling. That watchfulness is also what gets a stranded driver found, a failing elder checked on, and a theft noticed. But it is the same attention that fuels gossip, judgment, and the feeling of never being able to start over. Where care ends and surveillance begins depends on who is looking and what they intend to do with what they see.",
-      "origin": "generated"
-    },
-    {
-      "id": "staying-versus-leaving",
-      "question": "Is staying put a virtue or a failure of nerve?",
-      "dimension": "rootedness-mobility",
-      "premise": "Some people stay because the land, the family, and the work are the point, and holding a place together takes someone willing to hold still. Others stay because leaving was frightening, expensive, or never seriously imagined. Those who go often send back money, ideas, and a wider view, though they also take young talent and leave thinner communities behind. It is hard to know from the outside whether a given decision to stay or go is courage, habit, or fear.",
-      "origin": "generated"
-    },
-    {
-      "id": "risk-and-who-carries-it",
-      "question": "Who should carry the risk when something goes wrong?",
-      "dimension": "risk-responsibility",
-      "premise": "Out where help is hours away, a bad road, a late fire season, a failed crop, or a backcountry mistake lands on someone, and the question of who is responsible gets tangled fast. Individuals are expected to look after themselves, yet institutions, employers, landowners, and whole towns end up absorbing the cost. Pushing risk onto the person closest to it preserves freedom and keeps decisions local. Spreading it out is gentler and fairer, but it can make everyone more careless and more dependent. We disagree about where the line sits between your problem and ours.",
-      "origin": "generated"
-    },
-    {
-      "id": "debt-of-the-kind-neighbour",
-      "question": "Do you owe a favour back to someone who never asked?",
-      "dimension": "unsolicited-obligation",
-      "premise": "Plenty of rural life runs on people quietly plowing a driveway, dropping off soup, or lending a trailer without being asked. Those gifts create a sense of owing that nobody priced in and nobody can fully repay. Some people feel bound to return them, others feel that insisting on repayment cheapens the kindness. It is unclear whether an unrequested kindness creates a real debt or only a feeling of one.",
-      "origin": "generated"
-    },
-    {
-      "id": "enough-land",
-      "question": "How much land is enough land to be responsible for?",
-      "dimension": "stewardship-threshold",
-      "premise": "Owning a few acres in some places means owning a forest, a creek, and a set of fences you cannot fully maintain. Stewardship costs time and money that scale with the size of the holding, and at some point the land starts owning you. Others argue that even a small piece of ground can be cared for well, and that bigger is simply harder to be good at. Where the line sits between cared-for and overextended is not settled.",
-      "origin": "generated"
-    },
-    {
-      "id": "the-good-enough-repair",
-      "question": "When is a patch good enough to stop there?",
-      "dimension": "sufficiency-durability",
-      "premise": "A temporary fix, a bit of baling wire or a borrowed part, often holds for years and keeps a machine or a house running when a proper replacement is out of reach. Repair culture prizes this ingenuity, but the same patch can also delay a fix that would have been safer or cheaper in the long run. Deciding when a repair is wise versus stubborn depends on things no one can see in advance. The true threshold of sufficiency stays hard to locate.",
-      "origin": "generated"
-    },
-    {
-      "id": "who-speaks-for-the-quiet-one",
-      "question": "Should the loudest voice at the meeting count for more?",
-      "dimension": "voice-weight",
-      "premise": "Small-town councils, school boards and co-op meetings tend to be shaped by whoever shows up and talks most, usually the same few people who have always had time to attend. Quieter residents, shift workers, or newcomers may hold views that go unheard, yet giving them weight can mean discounting people who have invested years in the work. Fairness in public talk is easy to want and harder to design. Whether speaking up should itself earn influence is not clear.",
-      "origin": "generated"
-    },
-    {
-      "id": "the-season-you-missed",
-      "question": "Is a life measured by what you did or by what you were present for?",
-      "dimension": "presence-achievement",
-      "premise": "A rural year is full of brief windows, the calving, the harvest, the first ice, a neighbour's last summer, and people often miss some of them to earn a living. Work pays the bills and builds something lasting, but it can also mean being elsewhere when the things that matter most happen. Weighing a completed project against a moment you were there for is not something arithmetic resolves. It remains uncertain which kind of account of a life should win.",
-      "origin": "generated"
-    },
-    {
-      "id": "the-useful-stranger",
-      "question": "Should a newcomer's skills count for more than their roots?",
-      "dimension": "contribution-origin",
-      "premise": "Small places often need exactly the skill a newcomer brings, a nurse, a mechanic, a teacher, or a bookkeeper for the local farm, and they struggle to keep people who arrive with those abilities. Yet long-standing families often feel that how a person fits into the place matters more than what they can offer, and that usefulness can be a shortcut past real commitment. Whether a community should judge people by what they add or by how they belong is a genuine tension. Neither measure seems to capture a whole person.",
+      "id": "williams-lake-airport-fuel-upgrade",
+      "subject": "williams-lake-airport-fuel-upgrade",
+      "question": "The Williams Lake airport fuel upgrade funding bid",
+      "premise": "Williams Lake council unanimously approved a provincial funding application to replace aging airport fuel equipment. Whether the province approves the funding and when the replacement proceeds are still open.",
+      "sources": [
+        {
+          "title": "Williams Lake Council approves bid for airport fuel upgrade funding",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/317774/news/municipal-news/city-of-williams-lake/williams-lake-council-approves-bid-for-airport-fuel-upgrade-funding/",
+          "date": "2026-12-03",
+          "summary": "Williams Lake city council unanimously approves a provincial funding application to replace aging fuel equipme"
+        },
+        {
+          "title": "Thousands of flights cancelled, delayed following grounding of all U.S. planes",
+          "source": "Williams Lake Tribune",
+          "url": "https://wltribune.com/2026/11/14/thousands-of-flights-cancelled-delayed-following-grounding-of-all-u-s-planes/",
+          "date": "2026-11-14",
+          "summary": "Thousands of flights cancelled, delayed following grounding of all U.S. planes | Williams Lake Tribune Thousan"
+        },
+        {
+          "title": "How This Year\u2019s Super El Ni\u00f1o Will Worsen Global Hunger",
+          "source": "WIRED",
+          "url": "https://www.wired.com/story/how-this-years-super-el-nino-will-worsen-global-hunger/",
+          "date": "2026-11-22",
+          "summary": "While some regions get wetter, others face massive drought. On top of wars and cuts to foreign aid, the weathe"
+        }
+      ],
+      "generated_at": "2026-12-07",
       "origin": "generated"
     }
   ]
