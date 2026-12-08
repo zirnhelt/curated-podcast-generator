@@ -6233,8 +6233,8 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
             word_count = len(text.split())
             repeated = _repeated_greeting(text, recent_greetings)
             if word_count <= COLD_OPEN_MAX_WORDS and repeated and attempt == 1:
-                # The producer, 2026-11-30: "the greeting is getting more and more curt
-                # and meaningless". One more try, naming the words it repeated.
+                # The producer, 2026-11-30: the greeting had grown short and empty.
+                # One more try, naming the words it repeated.
                 print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
                 content = prompt + COLD_OPEN_FRESH_GREETING.format(
                     opening=_cold_open_greeting(text), past=repeated)
@@ -7233,9 +7233,9 @@ def _show_home_hits(article: dict) -> int:
 
     The geographic theme's `home_places` (Williams Lake, the CRD, SD27, Horsefly...)
     name the places the show is from. `_home_place_hits` reads them on that day only;
-    the roundup's local block reads them every day. The producer's note of 2026-11-17:
-    "Quesnel has been over weighted in the stories for the past few weeks. It's
-    secondary to Williams Lake news." Quesnel had opened the roundup on 11-16 and 11-17.
+    the roundup's local block reads them every day. The producer's note of 2026-11-17
+    found Quesnel over-represented for weeks and Williams Lake the more important
+    news. Quesnel had opened the roundup on 11-16 and 11-17.
     """
     for info in CONFIG['themes'].values():
         if info.get('geographic'):
@@ -7303,7 +7303,7 @@ THEME_BLOCK_MIN_RAW = HOLD_MIN_THEME_RAW
 # A theme story on Repair day needs the upstream charter's "a capable DIYer can
 # follow it" band (55-79): on 2026-12-02 a weak pool put raw 45-52 specialist stories
 # (amateur-radio firmware, an oscilloscope teardown, laser repair of landing gear) at
-# p92+, and the producer heard a roundup too technical for a Cariboo DIYer. Keyed by
+# p92+, and the producer found the roundup too specialist for a handy rural listener. Keyed by
 # theme name (themes.json's Wednesday entry carries the feed's name since 2026-12-04).
 THEME_BLOCK_MIN_RAW_BY_THEME = {"Repair Culture & Practical Tech": 55}
 # Stories one outlet may place in the roundup's theme blocks. On 2026-11-04 (Repair &
@@ -8830,9 +8830,8 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
 
     The deep dive centres on the focus only when `count` theme candidates match it;
     under that it falls back to the plain theme. On 2026-11-16 Film & Screen matched
-    1 story while Small-Town Journalism matched 7, and the producer wrote: "If the
-    stories cluster overwhelmingly around a super cycle theme from a different week,
-    go with that." So when the week's focus has fewer than `count` theme matches,
+    1 story while Small-Town Journalism matched 7, and the producer asked that a
+    pool clustered around another week's focus take that focus instead. So when the week's focus has fewer than `count` theme matches,
     the sibling with the most matches across the day's pool takes the day, provided
     it reaches `count` and beats the week's own focus. Its on-charter bonus matches
     (raw fit >= HOLD_MIN_THEME_RAW) join the theme pool so the deep dive can use
@@ -11371,7 +11370,7 @@ def format_storyboard_for_prompt(plan: dict | None, roundup_articles: list) -> s
     for i, b in enumerate(dd["beats"], 1):
         pushback = b['pushback'].strip()
         if pushback.rstrip('.').lower() in ('none', 'n/a', ''):
-            # The hosts agree here (producer, 2026-11-17/18: "the debate was forced").
+            # The hosts agree here (the producer heard a forced debate, 2026-11-17/18).
             pushback = "none: the hosts agree here; build on it, never stage a disagreement"
         lines += [f"Beat {i}: {b['claim']}",
                   f"  Evidence: {b['evidence']}",

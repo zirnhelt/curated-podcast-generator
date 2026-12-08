@@ -4391,7 +4391,7 @@ class TestAnnotateRoundupBlocks:
         assert ordered[-1]["title"] == "Celebrity fashion week highlights"
 
     def test_williams_lake_leads_the_local_block_on_a_weekday(self):
-        """Episode note 2026-11-17: Quesnel is secondary to Williams Lake news. The
+        """Episode note 2026-11-17: Williams Lake news ranks ahead of Quesnel's. The
         show's home jurisdictions lead the local block every day, not only Saturday."""
         articles = [
             {"title": "[My Cariboo Now] Quesnel asks Cariboo and Prince George mills for jobs",
@@ -7736,7 +7736,7 @@ class TestSparseFilterBudget:
         assert len(kept) == 3 and brave_used
 
     def test_the_review_hears_which_stories_kagi_read(self, monkeypatch):
-        """The producer, 2026-11-18: list for which topics Brave and Kagi were used."""
+        """The producer, 2026-11-18: show what each Brave and Kagi lookup was spent on."""
         import podcast_generator as pg
         monkeypatch.setenv("KAGI_API_KEY", "kagi-key")
         story = "The regional district board voted to fund the new fire hall on Tuesday. " * 10
@@ -8384,7 +8384,7 @@ class TestRecentColdOpens:
         return client
 
     def test_a_repeated_greeting_gets_one_more_try(self, tmp_path, monkeypatch, clean_segments):
-        """The producer, 2026-11-30: "the greeting is getting more and more curt and meaningless"."""
+        """The producer, 2026-11-30: the greeting had grown short and empty."""
         import podcast_generator as pg
         monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
         from datetime import timedelta
@@ -8860,7 +8860,7 @@ class TestCaribooDeepDivePick:
 
     def test_the_storyboard_closes_the_local_block_on_its_junction_and_states_the_cariboo_beat(self):
         """Episode note 2026-11-24: mining, then Remembrance Day, then mining again; and
-        "every deep dive could be linked back to the cariboo lens somehow"."""
+        the producer asked that every deep dive tie back to the Cariboo."""
         import config_loader
         storyboard = config_loader.load_prompts_config()["script_storyboard"]["template"]
         assert "the first one listed leads" in storyboard

@@ -156,8 +156,8 @@ def _monday_focus(slug):
 
 
 class TestStarvedFocusTakesTheCluster:
-    """Episode note 2026-11-16: "If the stories cluster overwhelmingly around a super
-    cycle theme from a different week, go with that. This week could have been journalism"."""
+    """Episode note 2026-11-16: when the pool clusters around another week's focus,
+    take that focus; that week's stories were about journalism."""
 
     def _nov16(self):
         theme = [
@@ -217,8 +217,8 @@ class TestStarvedFocusTakesTheCluster:
         assert moved == {"[Columbia Journalism", "[Nieman Lab] Canada ", "[Committee to Protec"}
         assert [a["title"][:10] for a in bonus_out] == ["[prensa.co"]
 
-    # 2026-11-25: Homestead & Off-Grid Tech matched 0 by keyword; the producer: "Plenty of
-    # articles would have fit the original deep dive super cycle theme."
+    # 2026-11-25: Homestead & Off-Grid Tech matched 0 by keyword, though the producer
+    # saw many stories that fit the week's own focus.
     def _offgrid_pool(self):
         theme = [_story("[Engadget] Which panel type suits a rural roof", raw=40),
                  _story("[Hackaday] A garage door opener that keeps working offline", raw=62),
@@ -2321,7 +2321,7 @@ def _sunday_focus(slug):
 
 
 class TestSkyAndCosmosKeepsItsWeek:
-    """Episode note 2026-11-15: "Deep dive should have focused on the cosmos"."""
+    """Episode note 2026-11-15: the deep dive belonged on the week's cosmos focus."""
 
     # The producer's "should have been the deep dive" calls, plus the story that moved the day.
     COSMOS_STORIES = [

@@ -584,8 +584,8 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   A 31-outlet Euclid data release qualified as high-impact, matched no Sky & Cosmos keyword
   (the list had `telescope` and `spacecraft`, nothing for the universe, galaxies or cosmology),
   and Earth Systems & Climate Science won on bare words its name adds as keywords: `earth`,
-  `systems`, `climate`, `science`. The producer's note: "Deep dive should have focused on the
-  cosmos", with five astronomy stories marked as the deep dive they wanted. Sky & Cosmos gains
+  `systems`, `climate`, `science`. The producer's note (2026-11-15) said the deep dive
+  belonged on the cosmos, with five astronomy stories marked as the deep dive they wanted. Sky & Cosmos gains
   cosmology words (`universe`, `cosmic`, `galaxies`, `astronomer`, `white dwarf`, `asteroid`,
   `orbiter`…; not bare `galaxy`, which is also a phone and a soccer team). The Living World,
   Earth Systems and Discovery set `name_keywords` to their name as a phrase. On that night's
@@ -610,8 +610,8 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   matched 1 story, the deep dive needs 4, so the day fell back to the plain theme. The Cariboo
   bar then aired one Tribune story. Small-Town Journalism, a later week's focus, matched 7
   on-charter stories in the same feed: 3 in the theme bucket, the rest in the bonus bucket,
-  where the deep dive never looks. The producer: "If the stories cluster overwhelmingly around a
-  super cycle theme from a different week, go with that. This week could have been journalism."
+  where the deep dive never looks. The producer (2026-11-16) asked that a pool clustered
+  around another week's focus take that focus; that week's stories were about journalism.
   So when no high-impact story moved the day and the week's focus has fewer than
   `DEEP_DIVE_COUNT` theme matches, the sibling with the most matches across the pool takes the
   day, provided it reaches the count and beats the week's own. A bonus story counts only at raw
@@ -622,7 +622,7 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   calendar is untouched; the cold open and memory record the focus that aired.
 
 - **The week's own focus keeps its bonus matches (2026-11-26, the producer's call on 11-24's
-  note "the deep dive could have stuck to mining").** Tuesday's Mining & Energy had under four
+  note, which wanted the deep dive kept on mining).** Tuesday's Mining & Energy had under four
   theme matches but nine with its on-charter bonus stories (no theme keyword, raw ≥
   `HOLD_MIN_THEME_RAW`). The cluster rule counted those for the week's own focus but only ever
   promoted a sibling's, so Agriculture & Ranching (11 theme matches) took the day and the deep
@@ -632,7 +632,7 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   centre the deep dive.
 
 - **A keyword-starved focus can still be the day's subject (2026-11-26, the producer's call on
-  11-25's note "plenty of articles would have fit").** Wednesday's Homestead & Off-Grid Tech
+  11-25's note, which saw many stories that fit).** Wednesday's Homestead & Off-Grid Tech
   matched 0 by keyword while a home NAS build, a garage-door opener that keeps working offline
   and "Which solar panel type is best for your home?" sat in the bonus stories (p87-98), and the
   keyword list missed solar alone, batteries and home networks. A week still short after its own
@@ -846,8 +846,8 @@ organisation, the region words `cariboo` and `chilcotin` alone excepted. Replaye
 
 ## The charter fit overrules a stray keyword (2026-11-03)
 
-The producer heard "random articles" in the Working Lands roundup and a deep dive that "could have
-leveraged far more content". Both came from keyword-only gates that ignore the theme-fit score the
+The producer heard a Working Lands roundup that seemed random and a deep dive that used little of
+the material on hand. Both came from keyword-only gates that ignore the theme-fit score the
 feed already sends.
 
 - **Roundup.** `_annotate_roundup_blocks` filed a story as `theme` (protected from cuts) on one
@@ -873,7 +873,7 @@ The bare keywords themselves ("resource", "industrial", "mill", "forest", "commo
 ## One outlet doesn't carry the theme; a report shares the lead's headline (2026-11-04)
 
 The producer rated Wednesday's Repair Culture & Practical Tech episode "meh" (roundup, deep dive and
-flow all down): "Far too deep in the gear coverage. Not accessible to most DIYers." Every mechanical
+flow all down): the gear coverage went too deep for most DIYers to follow. Every mechanical
 check passed: no off-charter theme stories, a p100 deep-dive lead with four sources, the plan kept.
 Three causes, two fixed here:
 
@@ -937,8 +937,8 @@ offered reports, under $0.0001.
 
 ## Williams Lake leads the local block every day (2026-11-18)
 
-The producer's note of 2026-11-17: "Quesnel has been over weighted in the stories for the
-past few weeks. It's secondary to Williams Lake news." By headline count it was not:
+The producer's note of 2026-11-17 found Quesnel over-represented for weeks and Williams Lake
+the more important news. By headline count it was not:
 since 10-21 the aired local stories named Williams Lake 30 times and Quesnel 15. Order was
 the problem. Quesnel opened the roundup on 11-16 (its new mayor) and 11-17 (a court case),
 and led that day's cold open and deep dive too (the pulp-mill curtailment). `home_places`
@@ -1018,8 +1018,8 @@ Guardian's California king tides (12 outlets, raw 55) fit no Wild Spaces focus, 
 skipped the starved-week search; the king tides story then had one keyword hit and never reached
 the deep dive, and the producer rated its Pacifica telling "no local hook". On 11-29 ESA's
 BepiColombo at Mercury (14 outlets) fit Sky & Cosmos and took Sunday off Earth Systems & Climate
-Science while eight climate stories sat in the pool ("the original super cycle theme was climate
-change and there are several articles that fit that").
+Science while eight climate stories sat in the pool, which the producer's note pointed out (the week's
+own focus was climate).
 
 A high-impact story now moves the day only when the week is short of its own stories, by
 `pick_focus_for_cluster`'s starved test (`_focus_matches`: theme matches plus on-charter bonus
