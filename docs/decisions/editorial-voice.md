@@ -897,3 +897,15 @@ follows every story; tell what a technical thing does and what it means for some
 own gear before any model number, spec or part name, and give a technical term a few plain words the
 first time. Every fact stays. Both the cached system prompt and the legacy single prompt carry it; the
 polish prompts are unchanged. About 120 tokens in the cached system prompt.
+
+## The deep dive stays concrete to its landing (2026-12-08, the producer's call on 12-05's note)
+
+The 12-05 Saturday deep dive opened on concrete stories (the Williams Lake poverty-reduction forum,
+Quesnel's mill transition table) and spent its last ten or so turns on seats, a named party in an
+approval and who checks a file in year five, none of which the sources raised; it landed on a
+hypothetical, and the producer found the end hard to stay with. The storyboard's `landing` now comes
+back to something concrete from the stories, never a hypothetical the material doesn't contain, and
+both polish prompts carry the same new line (CONCRETE TO THE LANDING): every turn in the last third
+names a person, place, figure or case from the material, and a turn arguing a design or principle with
+none is tied back to the stories or cut. About 60 tokens across the storyboard and polish prompts.
+
