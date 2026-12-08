@@ -190,7 +190,7 @@ Tuning changes inside a defined envelope merge on their own, are measured, and r
 - **Hard stops, always a proposal, never auto-merged:** (1) TRACE enforcement and attribution rules; (2) the show's mission, Casey and Riley's personas and voices, and any prompt text that shapes tone or editorial judgment; (3) new dependencies, new paid APIs, or projected spend above **$35/month**; (4) secrets, workflow permissions, and the evolution machinery itself, including `tunables.yaml` bounds; (5) anything that disables a check or loosens a guardrail.
 - **Cross-repo:** either repo may open a draft PR labelled `cross-repo-proposal` in the other. Never auto-merged.
 - **Approved exceptions:** the roadmap fixer keeps opening and merging `claude/roadmap-*` PRs in `super-rss-feed`; its commits during a measurement window are recorded as confounders.
-- **Shadow first.** `mode: shadow` records `would_merge` / `would_revert` instead of merging or reverting, and grades each episode twice to measure the grader's noise. Only the producer sets `mode: live`.
+- **Shadow first.** `mode: shadow` records `would_merge` / `would_revert` instead of merging or reverting (every shadow outcome is a `would_*`), and grades each episode twice to measure the grader's noise. Only the producer sets `mode: live`.
 
 ## Project Constraints
 

@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.6.0"
+SHARED_MODULE_VERSION = "1.7.0"
 
 
 @pytest.fixture
@@ -222,7 +222,7 @@ def test_same_day_rerun_never_masks_a_measuring_change(ledger_world):
     # X1: the second run's `skipped` row used to share the id and release the lock.
     first = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
     second = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
-    assert first["status"] == "measuring" and second["outcome"] == "skipped"
+    assert first["status"] == "measuring" and second["outcome"] == "would_skip"   # shadow (fix pair 7)
     assert second["id"] != first["id"]
     assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == first["id"]
 
@@ -551,7 +551,7 @@ def test_shadow_never_records_would_merge_for_a_no_op(ledger_world, monkeypatch)
     monkeypatch.setattr(ev, "load_envelope", lambda path=None: dict(VAL_ENV, **LEDGER_ENV))
     monkeypatch.setattr(ev, "branch_diff", lambda branch, remote=True: (["c.json"], {"c.json": (VAL_DOC, dict(VAL_DOC))}))
     entry = ev.propose("auto-tune/x", "h", "grade", today=LEDGER_DAY)
-    assert entry["outcome"] == "proposal" and entry["status"] == "closed"
+    assert entry["outcome"] == "would_propose" and entry["status"] == "closed"   # shadow (fix pair 7)
     assert entry["reasons"] == ["no tunable changed"]
 
 
@@ -1134,7 +1134,8 @@ def test_an_open_auto_tune_pr_in_the_peer_repo_skips(ledger_world, monkeypatch, 
     ledger_world["env"]["mode"] = mode
     monkeypatch.setattr(ev, "gh", _pr_gh(lambda: [{"number": 4, "labels": [{"name": "auto-tune"}]}]))
     entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
-    assert (entry["outcome"], entry["reason"]) == ("skipped", "lock held: open auto-tune PR in o/p")
+    assert (entry["outcome"], entry["reason"]) == ("skipped" if mode == "live" else "would_skip",
+                                                   "lock held: open auto-tune PR in o/p")
 
 
 @pytest.mark.parametrize("mode", ["shadow", "live"])
@@ -1144,7 +1145,7 @@ def test_a_failed_pr_query_skips(ledger_world, monkeypatch, mode):
         raise ev.GhError(502, "bad gateway")
     monkeypatch.setattr(ev, "gh", _pr_gh(down))
     entry = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
-    assert entry["outcome"] == "skipped" and "o/p" in entry["reason"]
+    assert entry["outcome"] == ("skipped" if mode == "live" else "would_skip") and "o/p" in entry["reason"]
 
 
 def test_a_reservation_left_by_a_crash_holds_and_goes_red(ledger_world, monkeypatch, capsys):
@@ -1360,3 +1361,117 @@ def test_the_signal_proposer_pushes_only_in_live_mode(ledger_world, monkeypatch,
     monkeypatch.setattr(ev, "propose", lambda branch, h, m, today=None: {"branch": branch})
     ev.propose_signals(today=LEDGER_DAY)
     assert any(a[0] == "push" for a in ledger_world["git"]) == (mode == "live")
+
+
+# ── Shadow labels and the shadow report (fix pair 7: podcast audit #22; feed 17, E3) ─
+# Identical block in both repos. No shadow row reads as a live outcome, and the
+# summary carries the shadow week's counts and a false-revert backtest.
+
+P7_SHADOW = {"merge": "would_merge", "proposal": "would_propose", "skip": "would_skip",
+             "keep": "would_keep", "revert": "would_revert"}
+P7_LIVE = {"merge": None, "proposal": "proposal", "skip": "skipped", "keep": "kept", "revert": "reverted"}
+
+
+def _p7_measuring(mode, id_="chg", merged=EV_MERGED):
+    return {"id": id_, "mode": mode, "knob": f"runtime.{id_}", "old": 1, "new": 2, "direction": 1,
+            "signal": "run_health", "status": "measuring", "outcome": "would_merge" if mode == "shadow" else None,
+            "pr": 0, "merged_at": merged.isoformat() + "T12:00:00Z", "merge_sha": "m0",
+            "proposed_at": merged.isoformat() + "T06:00:00Z"}
+
+
+def _p7_outcome(world, monkeypatch, mode, kind):
+    world["env"]["mode"] = mode
+    if mode == "live":
+        _hub(world, monkeypatch)
+    if kind == "merge":
+        return _propose_live() if mode == "live" else ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    if kind == "proposal":
+        monkeypatch.setattr(ev, "validate_change",
+                            lambda *a: dict(LEDGER_VERDICT, auto_ok=False, reasons=["too far"]))
+        return ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    if kind == "skip":
+        ev.append_entry(_p7_measuring(mode, "holder"), ev.LEDGER_PATH)
+        return ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    ev.append_entry(_p7_measuring(mode), ev.LEDGER_PATH)
+    verdict = ("kept", "no regression") if kind == "keep" else ("revert", "health regressed")
+    monkeypatch.setattr(ev, "decide", lambda *a, **k: verdict)
+    return ev.evaluate(today=EV_MERGED + timedelta(days=9))[0]
+
+
+@pytest.mark.parametrize("kind", sorted(P7_SHADOW))
+@pytest.mark.parametrize("mode", ["shadow", "live"])
+def test_shadow_rows_read_would_and_live_rows_never_do(ledger_world, monkeypatch, mode, kind):
+    # Feed audit 17: a shadow close was written `kept`, so the shadow week read as live.
+    row = _p7_outcome(ledger_world, monkeypatch, mode, kind)
+    assert row["outcome"] == (P7_SHADOW if mode == "shadow" else P7_LIVE)[kind]
+    for r in ev.read_ledger(ev.LEDGER_PATH):
+        label = str(r.get("outcome") or "")
+        assert label.startswith("would_") == (r.get("mode") == "shadow" and bool(label)), r
+
+
+def _p7_health(start, n, failed=()):
+    return [dict(r, failed=_day in failed) for r, _day in
+            ((r, date.fromisoformat(r["date"])) for r in _hrows(start, n))]
+
+
+P7_START = date(2026, 12, 1)
+
+
+def test_the_backtest_replays_no_op_windows():
+    # Spec §9 / feed audit E3: with no change applied, how often would the rule revert?
+    s = P7_START
+    health = _p7_health(s, 20, failed={s + timedelta(days=18)})
+    out = ev.false_revert_backtest([], health, s, s + timedelta(days=20), signal="run_health")
+    # m = s..s+4: thin baseline (inconclusive); s+5..s+10 kept before the failed night;
+    # s+11..s+17 see it (regression); s+18, s+19 still open.
+    assert out == {"inconclusive": 5, "kept": 6, "regression": 7, "open": 2}
+
+
+def test_the_backtest_counts_no_data_apart():
+    s = P7_START
+    out = ev.false_revert_backtest([], _p7_health(s, 10), s, s + timedelta(days=22), signal="run_health")
+    assert out == {"inconclusive": 8, "no data": 3, "open": 11}
+
+
+def test_the_backtest_reads_nothing_before_the_shadow_start():
+    s = P7_START
+    early = _p7_health(s - timedelta(days=6), 6, failed={s - timedelta(days=3)})
+    grades = _ev_nights(s - timedelta(days=6), [1.0] * 6)
+    out = ev.false_revert_backtest(grades, early + _p7_health(s, 20, failed={s + timedelta(days=18)}),
+                                   s, s + timedelta(days=20), signal="run_health")
+    assert out == {"inconclusive": 5, "kept": 6, "regression": 7, "open": 2}
+
+
+def test_the_summary_counts_the_shadow_week_and_its_false_revert_rate(ledger_world, monkeypatch):
+    monkeypatch.setattr(ev, "decide", _REAL_DECIDE)
+    s = P7_START
+    today = s + timedelta(days=20)
+    ev.HEALTH_PATH.write_text("".join(json.dumps(r) + "\n" for r in
+                                      _p7_health(s - timedelta(days=5), 25, failed={s + timedelta(days=18)})))
+    old = dict(_p7_measuring("shadow", "old", s - timedelta(days=9)), status="closed",
+               outcome="would_revert", reason="health regressed", decided_at=(s - timedelta(days=2)).isoformat())
+    ev.append_entry(old, ev.LEDGER_PATH)
+    ev.start_shadow(today=s)
+
+    def closed(id_, outcome, reason):
+        return dict(_p7_measuring("shadow", id_, today - timedelta(days=9)), status="closed", outcome=outcome,
+                    reason=reason, decided_at=(today - timedelta(days=1)).isoformat() + "T17:00:00Z")
+    for row in (_p7_measuring("shadow", "a", today - timedelta(days=9)),
+                closed("a", "would_keep", "no regression over 7 days"),
+                _p7_measuring("shadow", "b", today - timedelta(days=9)),
+                closed("b", "would_revert", "failed run on 2026-12-19; the baseline week had none"),
+                closed("c", "would_revert", "inconclusive: baseline has 2 health rows"),
+                closed("d", "would_revert", "no data: no health rows in the 11 days since the merge"),
+                dict(_p7_measuring("shadow", "e", today - timedelta(days=2)), status="closed",
+                     outcome="would_skip", reason="lock held by a", merged_at=None)):
+        ev.append_entry(row, ev.LEDGER_PATH)
+    text = ev.summary(days=30, today=today)
+    assert "Proposed since 2026-12-01:" in text
+    assert "4 would_merge" in text and "1 would_skip" in text
+    assert "1 would_keep" in text and "1 would_revert (regression)" in text
+    assert "1 would_revert (inconclusive)" in text and "1 would_revert (no data)" in text
+    assert "runtime.old" not in text   # before the newest shadow_start
+    # The backtest: as above, bounded by the marker (the early rows are clean anyway).
+    assert "12 of 18 closed no-op windows would have reverted (67%)" in text
+    assert "7 on a regression (39%)" in text and "2 still open" in text
+    assert "run health only" in text   # no grades since the marker

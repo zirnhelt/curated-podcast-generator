@@ -41,7 +41,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.6.0"
+__version__ = "1.7.0"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -349,6 +349,17 @@ GRADE_SIGNALS = ("grade", "both")
 CLOSED_STATUSES = ("closed",)
 MERGING_STALE = timedelta(hours=2)   # a reservation older than this lost its run: stuck, red
 MERGING_RELEASE = timedelta(hours=1)   # reconcile frees one this old whose PR never opened
+
+
+# A shadow row never reads as a live outcome (feed audit 17): every outcome a row with
+# `mode: shadow` carries is a would_*. Live rows never carry the prefix.
+SHADOW_LABELS = {"merged": "would_merge", "kept": "would_keep", "reverted": "would_revert",
+                 "proposal": "would_propose", "skipped": "would_skip"}
+
+
+def _labelled(entry: dict, outcome: Optional[str]) -> Optional[str]:
+    """`outcome` as this row's mode records it."""
+    return outcome if entry.get("mode") == "live" else SHADOW_LABELS.get(outcome or "", outcome)
 
 
 def _stale_merging(entry: dict) -> bool:
@@ -710,6 +721,37 @@ def backtest(change_history: list[dict], health: list[dict]) -> list[dict]:
         out.append({"knob": change.get("knob"), "run_date": change["run_date"],
                     "old": change.get("old_value"), "new": change.get("new_value"),
                     "outcome": outcome, "reason": reason})
+    return out
+
+
+def revert_class(reason: Any) -> str:
+    """regression | inconclusive | no data, from a revert's reason."""
+    text = str(reason or "")
+    return "no data" if text.startswith("no data:") else "inconclusive" if text.startswith("inconclusive:") \
+        else "regression"
+
+
+def false_revert_backtest(grades: list[dict], health: list[dict], start: date, today: date,
+                          excluded: frozenset = frozenset(), days: int = 7, signal: str = "both",
+                          sd: float = 0.3) -> Counter:
+    """Spec §9 (feed audit E3): a no-op change "merged" on every night from `start`, judged one
+    evaluate day at a time as `evaluate` would. Counts kept / regression / inconclusive /
+    no data / open. Nothing before `start` is read. Windows overlap: not independent samples."""
+    grades = [r for r in grades if _day(r) >= start]
+    health = [r for r in health if _day(r) >= start]
+    out: Counter = Counter()
+    for n in range((today - start).days):
+        merged = start + timedelta(days=n)
+        if merged in excluded:
+            continue
+        entry = {"id": f"noop:{merged}", "merged_at": merged.isoformat(), "signal": signal}
+        verdict, reason = "continue", ""
+        for d in range(1, (today - merged).days + 1):
+            verdict, reason = decide(entry, grades, health, sd, merged + timedelta(days=d), [], set(excluded), days)
+            if verdict != "continue":
+                break
+        out[{"continue": "open", "kept": "kept", "inconclusive": "inconclusive"}.get(verdict)
+            or revert_class(reason)] += 1
     return out
 
 
@@ -1248,8 +1290,8 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
              "reason": None, "blocked_until": None, "reasons": verdict["reasons"]}
     history = [e for e in current_entries(own) if e.get("knob") == verdict.get("knob")]
 
-    def finish(outcome: str, reason: str, status: str = "closed", **extra: Any) -> dict:
-        entry.update(outcome=outcome, reason=reason, status=status, **extra)
+    def finish(outcome: Optional[str], reason: str, status: str = "closed", **extra: Any) -> dict:
+        entry.update(outcome=_labelled(entry, outcome), reason=reason, status=status, **extra)
         append_entry(entry, LEDGER_PATH)
         return entry
 
@@ -1270,7 +1312,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
 
     if env["mode"] != "live":
         delete_branch(repo, branch)   # the change never reaches main in shadow mode
-        return finish("would_merge", "inside the envelope; shadow mode records instead of merging",
+        return finish("merged", "inside the envelope; shadow mode records instead of merging",
                       status="measuring", merged_at=_now_iso())
 
     # Live: hold the lock before the PR's CI wait (audit #12). The workflow pushes this row
@@ -1510,7 +1552,7 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
         if verdict == "revert":
             row["blocked_until"] = (today + timedelta(days=env["retry_block_days"])).isoformat()
             if entry.get("mode") != "live":
-                row["outcome"] = "would_revert"
+                row["outcome"] = _labelled(entry, "reverted")
             elif env["mode"] != "live":   # merged live, now paused: never release the lock with it on main
                 row.update(outcome="proposal", status="stuck",
                            reason=f"live change needs revert but mode is {env['mode']}: {reason}")
@@ -1526,7 +1568,7 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
                     row.update(outcome="proposal", status="stuck", revert_pr=number,
                                reason=f"revert failed ({why}); the change may still be live: {reason}")
         else:
-            row["outcome"] = verdict
+            row["outcome"] = _labelled(entry, verdict)
         append_entry(row, LEDGER_PATH)
         closed.append(row)
     return closed
@@ -1550,22 +1592,53 @@ def start_shadow(today: Optional[date] = None) -> dict:
     return row
 
 
+def _tally(counts: Counter) -> str:
+    return ", ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "none"
+
+
+def _backtest_line(env: dict, ledger: list[dict], start: date, today: date) -> str:
+    """The false-revert estimate from local rows only (no API call): health.jsonl, the
+    grades evaluate reads, this ledger's live windows left out (the peer's are not)."""
+    grades = load_grades(env) or []
+    signal = "both" if any(_day(r) >= start for r in grades if r.get("date")) else "run_health"
+    live = [e for e in current_entries(ledger) if e.get("mode") == "live"]
+    days = env.get("measurement_days", 7)
+    c = false_revert_backtest(grades, read_ledger(HEALTH_PATH), start, today,
+                              frozenset(_excluded_days(live, None, days)), days, signal, grader_sd(grades))
+    closed = c["kept"] + c["regression"] + c["inconclusive"]
+    if not closed:
+        return f"False-revert backtest since {start}: no no-op window has closed yet ({c['open']} open)."
+    reverted = c["regression"] + c["inconclusive"]
+    return (f"False-revert backtest since {start} ({'grade and run health' if signal == 'both' else 'run health only'}"
+            f", windows overlap): {reverted} of {closed} closed no-op windows would have reverted "
+            f"({reverted / closed:.0%}), {c['regression']} on a regression ({c['regression'] / closed:.0%}); "
+            f"{c['no data']} no-data windows left out, {c['open']} still open.")
+
+
 def summary(days: int = 7, today: Optional[date] = None) -> str:
-    """Markdown: what changed, what was kept or reverted, and anything stuck, from the
-    later of `days` ago and the last shadow_start marker."""
+    """Markdown: what was proposed and decided (would_* in shadow), anything stuck, and a
+    false-revert backtest, from the later of `days` ago and the last shadow_start marker."""
     today = today or date.today()
     ledger = read_ledger(LEDGER_PATH)
     starts = [str(r.get("date"))[:10] for r in ledger if r.get("event") == SHADOW_START]
     since = max([(today - timedelta(days=days)).isoformat()] + starts)
-    when = [(e, str(e.get("decided_at") or e.get("proposed_at") or "")[:10])
-            for e in current_entries(ledger) if not e.get("event")]
+    current = [e for e in current_entries(ledger) if not e.get("event")]
+    when = [(e, str(e.get("decided_at") or e.get("proposed_at") or "")[:10]) for e in current]
     rows = [e for e, w in when if w >= since or _holds(e)]
     env = load_envelope()
     lines = [f"### Evolution ledger: {env['repo']} ({env['mode']} mode), {since} to {today.isoformat()}"]
     if starts:
-        tally = Counter(e.get("outcome") or e.get("status") for e, w in when if w >= since)
-        lines.append(f"Shadow clock started {max(starts)}. Since {since}: "
-                     + (", ".join(f"{n} {k}" for k, n in sorted(tally.items())) or "nothing decided") + ".")
+        lines.append(f"Shadow clock started {max(starts)}.")
+    proposed = Counter(_labelled(e, "merged") if e.get("merged_at") else (e.get("outcome") or e.get("status"))
+                       for e in current if str(e.get("proposed_at") or "")[:10] >= since)
+    decided = Counter(f"{e['outcome']} ({revert_class(e.get('reason'))})"
+                      if e.get("outcome") in ("reverted", "would_revert") else (e.get("outcome") or e.get("status"))
+                      for e in current if e.get("decided_at") and str(e["decided_at"])[:10] >= since)
+    lines.append(f"Proposed since {since}: {_tally(proposed)}. Decided since {since}: {_tally(decided)}.")
+    try:
+        lines.append(_backtest_line(env, ledger, date.fromisoformat(max(starts) if starts else since), today))
+    except (*INPUT_ERRORS, TypeError) as exc:   # the report must not fail the job
+        lines.append(f"False-revert backtest unavailable: {str(exc)[:120]}")
     if not rows:
         lines.append("No changes proposed or measured.")
     for e in rows:
