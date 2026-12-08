@@ -11,7 +11,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.1"
+SHARED_MODULE_VERSION = "1.0.2"
 
 
 @pytest.fixture
@@ -112,3 +112,34 @@ def test_real_envelope_keeps_its_signal_sources():
     assert real["cost_source"] == "review_index"
     assert real["grades_source"] == "podcasts/grades.jsonl"
     assert real["signals_index"] == "podcasts/reviews/index.json"
+
+
+def test_month_old_signals_cannot_raise_a_timeout(env):
+    # Reviews stopped for a month: the newest index entries fired, but they are stale.
+    nights = [{"date": (date(2026, 11, 1) - timedelta(days=i)).isoformat(),
+               "signals": {"degraded:script/storyboard-batch": "degrade() row: batch not finished in 300s"}}
+              for i in range(2)]
+    assert ev.propose_from_signals(nights, env, ev.current_values(env), today=date(2026, 12, 4)) is None
+
+
+def test_evaluation_is_committed_before_the_proposer_runs():
+    # A failed signal proposal must not cost the night's health row (CodeRabbit on #629).
+    import yaml
+    steps = yaml.safe_load((ROOT / ".github/workflows/evolution.yml").read_text())["jobs"]["evaluate"]["steps"]
+    names = [s.get("name", "") for s in steps]
+    commit = next(i for i, n in enumerate(names) if "Commit the evaluation" in n)
+    propose = next(i for i, n in enumerate(names) if "propose" in n.lower() and "Commit" not in n)
+    assert commit < propose
+    assert "evolution_policy.py evaluate" not in steps[propose].get("run", "")
+
+
+def test_rollback_does_not_wait_on_the_suite_but_the_proposer_does():
+    # A red suite on main must not stop a revert (CodeRabbit on #631); it gates the proposer only.
+    import yaml
+    steps = yaml.safe_load((ROOT / ".github/workflows/evolution.yml").read_text())["jobs"]["evaluate"]["steps"]
+    names = [s.get("name", "") for s in steps]
+    order = [names.index(n) for n in ("Evaluate measured changes", "Commit the evaluation",
+                                      "Validate before proposing", "Propose from run signals")]
+    assert order == sorted(order)
+    assert steps[names.index("Commit the evaluation")]["with"]["fatal"] == "true"
+    assert "git pull" not in steps[names.index("Propose from run signals")]["run"]
