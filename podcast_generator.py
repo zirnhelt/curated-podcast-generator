@@ -1758,10 +1758,11 @@ def _extract_author_from_html(html):
 
 
 # A letter or opinion piece is somebody's argument: the hosts name whose.
-# A label opens the headline ("LETTER:", "Opinion:"), or a named column's does
-# ("Robert Barron column:"); a bare "letter" later in a news headline is not one.
+# A label opens the headline, colon and all ("LETTER:", "Opinion:", "Letter to the
+# editor:"), or a named column's does ("Robert Barron column:"). A bare leading word
+# is news: "Opinion polls show a close race", "Letter carrier injured".
 _WRITER_PIECE_RE = re.compile(
-    r"^\s*(?:\[[^\]]*\]\s*)?(?:(letter|opinion|column|commentary|op-ed)\b"
+    r"^\s*(?:\[[^\]]*\]\s*)?(?:(letter|opinion|column|commentary|op-ed)(?: to the editor)?\s*:"
     r"|(?:[A-Z][\w'’.-]*\s+){1,3}(column):)", re.I)
 
 

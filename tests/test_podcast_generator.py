@@ -9586,5 +9586,9 @@ class TestLetterWriter:
         monkeypatch.setattr(pg, "_fetch_article_author", lambda url: "Robert Barron")
         col = {"title": "[Williams Lake Tribune] Robert Barron column: I hope to see Mars", "url": "u"}
         assert "This is a column" in pg._writer_tag(col)
-        news = {"title": "[Tribune] Council letter asks province for road funds", "url": "u"}
-        assert pg._writer_tag(news) == ""
+        for title in ("[Tribune] Council letter asks province for road funds",
+                      "[Tribune] Opinion polls show a close race",
+                      "Letter carrier injured in crash"):
+            assert pg._writer_tag({"title": title, "url": "u"}) == ""
+        assert "This is a letter" in pg._writer_tag(
+            {"title": "Letter to the editor: Fix the Horsefly Road", "url": "u"})
