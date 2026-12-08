@@ -408,6 +408,37 @@ class TestEpisodeCommentary:
         assert "Wrong mayor named" not in public
         assert "Wrong mayor named" not in capsys.readouterr().out
 
+    def test_a_quoted_sentence_of_a_longer_note_is_scrubbed(self):
+        """2026-12-06: the reviewer quoted one sentence of a two-sentence note, in
+        lower case, and the whole-note match let it through to the public report."""
+        verdicts = {"2026-12-05": _commented("2026-12-05", "keep",
+                    note="The greeting keeps getting thinner and emptier. Flow was fine otherwise.")}
+        report = 'Cold open: the producer said ("greeting keeps getting thinner and emptier") today.'
+        out = rs.scrub_notes(report, verdicts)
+        assert "thinner and emptier" not in out and "[producer's note]" in out
+        assert out.startswith("Cold open: the producer said (")
+
+    def test_a_quotation_with_a_blank_in_it_is_blanked_whole(self):
+        notes = ["The greeting keeps getting thinner and emptier every single week now"]
+        out = rs.scrub_note_runs('Cold open ("greeting keeps getting thinner and emptier '
+                                 'every single week") and “thinner and emptier every single”.', notes)
+        assert out == 'Cold open ("[producer\'s note]") and “[producer\'s note]”.'
+
+    def test_markdown_italics_do_not_hide_a_quote(self):
+        notes = ["The greeting keeps getting thinner each week. Flow was fine otherwise."]
+        out = rs.scrub_note_runs("They said _greeting keeps getting thinner each_ week.", notes)
+        assert "thinner" not in out
+
+    def test_a_short_note_does_not_split_a_longer_quote(self):
+        verdicts = {"a": _commented("a", "keep", note="fine"),
+                    "b": _commented("b", "keep", note="The greeting was fine but much thinner today. Flow otherwise worked.")}
+        out = rs.scrub_notes("Quote: The greeting was fine but much thinner today, they said.", verdicts)
+        assert "thinner" not in out and "greeting" not in out
+
+    def test_four_shared_words_are_not_a_quote(self):
+        out = rs.scrub_note_runs("the deep dive was long", ["The deep dive got abstract at the end"])
+        assert out == "the deep dive was long"
+
     def test_the_prompt_tells_the_reviewer_the_report_is_public(self):
         block = rs.listener_notes_block({"2026-10-18": _commented("2026-10-18", "keep", note="n")},
                                         TODAY, days=7)

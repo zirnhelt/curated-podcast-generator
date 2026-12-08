@@ -640,7 +640,7 @@ nightly still picks the review up.
 
 ### The review lists what Brave and Kagi were spent on (2026-11-18)
 
-The producer asked for the episode report to say which topics Brave and Kagi were used for.
+The producer asked for the episode report to show what each Brave and Kagi lookup was spent on.
 The citations JSON already kept the research pass's log (`research.log`: agent searches, the
 election roll call, Answers questions), but the roundup's body research wrote nothing: the
 Kagi Extract reads (`_extract_roundup_stories`) and the Brave title searches
@@ -838,4 +838,17 @@ script's own names and terms. In Python, `_question_in_script` keeps a query onl
 half its capitalised words, and half its words of four letters or more, appear in the script as
 whole words; a dropped query is printed. Same lesson as the cold open: the model copies its
 instructions' examples. Saves up to one lookup a night; no new call.
+
+## The weekly review blanks any run of a note's words (2026-12-08, the producer's call)
+
+The weekly script review is public (`reviews/` and its issue), and `scrub_notes` blanked a producer
+note only where the reviewer quoted the whole of it. The reviewer quoted single sentences instead,
+in other case, punctuation and markdown, and every weekly report from 2026-10-18 to 12-06 carried parts of the
+producer's notes; the older ones listed every note in a verdict table. `scrub_note_runs` now blanks
+any run of `SCRUB_MIN_WORDS` (5) consecutive words from a note, case- and punctuation-blind, when the
+run holds a word of five letters or more (so "at the end of the" is nobody's quote), and a quotation
+left holding a blank becomes the marker alone. The published reports in `reviews/` were rescrubbed
+with the same function against the notes in `curator-data`, and the leftover note fragments in code
+comments, tests, rule files and decision records (about thirty, missed by the 12-05 paraphrase pass)
+were paraphrased with their dates. The issue bodies of past weekly reviews still carry the quotes.
 
