@@ -1072,8 +1072,8 @@ def open_revert_pr(repo: str, entry: dict) -> int:
 def _excluded_days(entries: list[dict], current_id: str, days: int) -> set[date]:
     out: set[date] = set()
     for e in entries:
-        if e.get("id") == current_id or not e.get("merged_at"):
-            continue
+        if not e.get("id") or e.get("id") == current_id or not e.get("merged_at"):
+            continue   # an id-less row is a hand typo, not a measured window; commits still confound
         start = date.fromisoformat(str(e["merged_at"])[:10])
         out |= {start + timedelta(days=i) for i in range(days + 1)}
     return out

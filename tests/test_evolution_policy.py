@@ -324,3 +324,14 @@ def test_the_evaluation_is_committed_only_from_main():
     assert by_name["Commit the evaluation"]["if"] == "${{ !cancelled() && steps." + guard["id"] + ".outcome == 'success' }}"
     names = [s.get("name", "") for s in steps]
     assert names.index("Refuse to push commits main does not have") + 1 == names.index("Commit the evaluation")
+
+
+def test_an_id_less_row_never_shrinks_another_changes_baseline():
+    # CodeRabbit on #634: id-less rows no longer collapse, so an old one with a merge
+    # date must not cut days out of a real change's baseline window.
+    from datetime import date
+    rows = [{"knob": "runtime.k", "status": "closed", "merged_at": "2026-12-01T00:00:00Z"},
+            {"id": "a", "knob": "runtime.j", "status": "measuring", "merged_at": "2026-12-05T00:00:00Z"}]
+    assert ev._excluded_days(rows, "a", 7) == set()
+    rows.append({"id": "b", "knob": "runtime.m", "status": "closed", "merged_at": "2026-12-01T00:00:00Z"})
+    assert date(2026, 12, 1) in ev._excluded_days(rows, "a", 7)
