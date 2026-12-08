@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.0.2"
+__version__ = "1.0.3"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -282,12 +282,17 @@ def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional
 # ── Ledger, lock, retry block ────────────────────────────────────────────────
 # The ledger is append-only: a change is re-appended under the same id each time
 # its status moves (measuring → closed), so the file keeps the whole story and
-# `current_entries` reads the latest row per id.
+# `current_entries` reads the latest row per id. Every proposal gets a fresh id
+# (`new_entry_id`): a re-run's `skipped` row must never land on a live change's id.
 
 GRADE_SIGNALS = ("grade", "both")
-# "stuck": a revert that failed. The change may still be live, so it keeps the lock
-# until the producer clears it.
-HOLDING_STATUSES = ("measuring", "stuck")
+# The lock fails closed: only these statuses free it, and only on rows with an id.
+# Everything else holds: "measuring", "stuck" (a revert that failed; the change may
+# still be live until the producer clears it), and any status nobody planned for.
+CLOSED_STATUSES = ("closed",)
+# `evaluate` finished but a change is stuck: the workflow still publishes the night's
+# rows and stays red. A crash exits 1 and publishes nothing.
+EXIT_STUCK = 3
 
 
 def _atomic_write_text(path: Path, text: str) -> None:
@@ -325,11 +330,36 @@ def append_entry(entry: dict, path: Path = LEDGER_PATH) -> None:
 
 
 def current_entries(rows: list[dict]) -> list[dict]:
-    """The latest row per id, in first-seen order."""
+    """The latest row per id, in first-seen order. Id-less rows never collapse, and a
+    row that frees the lock replaces a holding one only as a decision (`decided_at`):
+    a stray `skipped` row under a live change's id (pre-1.0.3 ids) cannot free it."""
     latest: dict[str, dict] = {}
-    for row in rows:
-        latest[str(row.get("id"))] = row
+    for i, row in enumerate(rows):
+        key = str(row["id"]) if row.get("id") else f"\0row{i}"
+        prev = latest.get(key)
+        if prev is not None and _holds(prev) and not _holds(row) and not row.get("decided_at"):
+            continue
+        latest[key] = row
     return list(latest.values())
+
+
+def new_entry_id(rows: list[dict], today: date, name: str) -> str:
+    """`date:name:n`, unused in this ledger (a second run the same day gets n+1)."""
+    taken = {str(r.get("id")) for r in rows}
+    n = 1
+    while f"{today.isoformat()}:{name}:{n}" in taken:
+        n += 1
+    return f"{today.isoformat()}:{name}:{n}"
+
+
+def _holds(entry: dict, peer: bool = False) -> bool:
+    """Fail closed: a row without an id, or with a status not known to be closed, holds.
+    A peer row holds grade changes unless it says it is run-health only."""
+    if not entry.get("id"):
+        return True
+    if entry.get("status") in CLOSED_STATUSES:
+        return False
+    return not peer or entry.get("signal") != "run_health"
 
 
 def fetch_peer_ledger(url: str, timeout: float = 10) -> Optional[list[dict]]:
@@ -362,14 +392,14 @@ def lock_holder(own: list[dict], peer: Optional[list[dict]], signal: str) -> Opt
     An unreachable peer ledger blocks grade-measured changes.
     """
     for entry in current_entries(own):
-        if entry.get("status") in HOLDING_STATUSES:
+        if _holds(entry):
             return entry
     if signal not in GRADE_SIGNALS:
         return None
     if peer is None:
         return {"id": "peer-unreachable", "reason": "peer ledger could not be read"}
     for entry in current_entries(peer):
-        if entry.get("status") in HOLDING_STATUSES and entry.get("signal") in GRADE_SIGNALS:
+        if _holds(entry, peer=True):
             return entry
     return None
 
@@ -946,7 +976,7 @@ def _pr_body(hypothesis: str, metric: str, verdict: dict, history: list[dict]) -
         lines.append("**Why this is a proposal, not an auto-merge:**\n" + "\n".join(f"- {r}" for r in verdict["reasons"]))
     if history:
         lines.append("**This knob's ledger history:**\n" + "\n".join(
-            f"- {h.get('merged_at', '')[:10]} {h.get('old')} → {h.get('new')}: {h.get('outcome')}" for h in history[-5:]))
+            f"- {str(h.get('merged_at') or '')[:10]} {h.get('old')} → {h.get('new')}: {h.get('outcome')}" for h in history[-5:]))
     return "\n\n".join(lines) + FOOTER
 
 
@@ -959,7 +989,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
     files, docs = branch_diff(branch)
     verdict = validate_change(env, files, docs, projected_monthly_usd(env))
     direction = _direction(verdict)
-    entry = {"id": f"{today.isoformat()}:{verdict.get('knob') or branch}", "repo": repo, "mode": env["mode"],
+    entry = {"id": new_entry_id(own, today, verdict.get("knob") or branch), "repo": repo, "mode": env["mode"],
              "knob": verdict.get("knob"), "old": verdict.get("old"), "new": verdict.get("new"),
              "direction": direction, "signal": verdict.get("signal") or "both", "hypothesis": hypothesis,
              "metric": metric, "expected_direction": metric, "branch": branch, "pr": None,
@@ -988,7 +1018,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
     blocked = retry_blocked(own, entry["knob"], direction, today)
     if holder is not None or blocked is not None:
         delete_branch(repo, branch)
-        why = f"lock held by {holder['id']}" if holder else f"retry blocked until {blocked.isoformat()}"
+        why = f"lock held by {holder.get('id') or 'a ledger row with no id'}" if holder is not None else f"retry blocked until {blocked.isoformat()}"
         return finish("skipped", why)
 
     if env["mode"] != "live":
@@ -1042,8 +1072,8 @@ def open_revert_pr(repo: str, entry: dict) -> int:
 def _excluded_days(entries: list[dict], current_id: str, days: int) -> set[date]:
     out: set[date] = set()
     for e in entries:
-        if e.get("id") == current_id or not e.get("merged_at"):
-            continue
+        if not e.get("id") or e.get("id") == current_id or not e.get("merged_at"):
+            continue   # an id-less row is a hand typo, not a measured window; commits still confound
         start = date.fromisoformat(str(e["merged_at"])[:10])
         out |= {start + timedelta(days=i) for i in range(days + 1)}
     return out
@@ -1069,8 +1099,8 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
     entries = current_entries(read_ledger(LEDGER_PATH))
     closed = []
     for entry in entries:
-        if entry.get("status") != "measuring" or not entry.get("merged_at"):
-            continue
+        if entry.get("status") != "measuring" or not entry.get("merged_at") or not entry.get("id"):
+            continue   # an id-less row still holds the lock; main() warns about it
         merged = date.fromisoformat(str(entry["merged_at"])[:10])
         conf = collect_confounders(repo, datetime.combine(merged, datetime.min.time(), timezone.utc), env,
                                    exclude=tuple(x for x in (entry.get("merge_sha"),) if x))
@@ -1113,7 +1143,7 @@ def summary(days: int = 7, today: Optional[date] = None) -> str:
     since = today - timedelta(days=days)
     rows = [e for e in current_entries(read_ledger(LEDGER_PATH))
             if str(e.get("decided_at") or e.get("proposed_at") or "")[:10] >= since.isoformat()
-            or e.get("status") in HOLDING_STATUSES]
+            or _holds(e)]
     env = load_envelope()
     lines = [f"### Evolution ledger: {env['repo']} ({env['mode']} mode), {since.isoformat()} to {today.isoformat()}"]
     if not rows:
@@ -1147,6 +1177,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     elif args.cmd == "evaluate":
         for row in evaluate():
             print(f"{row['knob']}: {row['outcome']} ({row['reason']})")
+        rows = current_entries(read_ledger(LEDGER_PATH))
+        for e in rows:   # a hand-row typo holds the lock forever while the run stays green
+            if _holds(e) and (not e.get("id") or e.get("status") not in ("measuring", "stuck", "merging")):
+                print(f"::warning::ledger row {e.get('id') or '(no id)'} holds the lock (status {e.get('status')!r})")
+        stuck = [e for e in rows if e.get("status") == "stuck"]
+        for e in stuck:   # red run: the change may still be live (runbook: clear it by hand)
+            print(f"::error::evolution change {e.get('id')} is stuck: {e.get('reason')}")
+        if stuck:
+            return EXIT_STUCK
     else:
         print(summary(args.days))
     return 0
