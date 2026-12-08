@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -82,6 +82,12 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         "retry_block_days": int(raw.get("retry_block_days", 14)),
         "forbidden_paths": list(raw.get("forbidden_paths") or []),
         "allowed_paths": list(raw.get("allowed_paths") or []),
+        # Where the evaluator and the signal proposer read. Dropped here until 1.0.1:
+        # the podcast's evaluator fell back to the curator's workflow and 404'd.
+        "health_workflow": str(raw.get("health_workflow") or ""),
+        "cost_source": str(raw.get("cost_source") or ""),
+        "grades_source": str(raw.get("grades_source") or ""),
+        "signals_index": str(raw.get("signals_index") or ""),
         "knobs": {},
         "groups": {},
     }
@@ -1027,7 +1033,9 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
     yesterday = today - timedelta(days=1)
     health = read_ledger(HEALTH_PATH)
     if not any(r.get("date") == yesterday.isoformat() for r in health):
-        row = collect_health(repo, yesterday, env.get("health_workflow", "generate-feed.yml"))
+        if not env.get("health_workflow"):
+            raise ValueError("evolution/tunables.yaml names no health_workflow")
+        row = collect_health(repo, yesterday, env["health_workflow"])
         if row.get("cost_per_episode") is None:
             row["cost_per_episode"] = day_cost(env, yesterday)
         append_entry(row, HEALTH_PATH)
