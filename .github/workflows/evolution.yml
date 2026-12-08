@@ -46,13 +46,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt pytest
 
-      # Bot pushes trigger no workflows, so tests.yml never sees these commits.
-      # The suite tests the code, not tonight's rows, so it runs first.
-      - name: Validate before committing
-        run: |
-          python -m pytest tests/ -q
-          echo "TESTED_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-
+      # Evaluate first: a revert must not wait on the suite. A revert PR is still
+      # merged only when pytest is green on its own head (evolution_policy._ci_then_merge).
       - name: Evaluate measured changes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -75,16 +70,17 @@ jobs:
           branch: main
           fatal: "true"
 
+      # Bot pushes trigger no workflows, so tests.yml never sees these commits. The
+      # suite runs here, after the commit's rebase, so it tests the revision the
+      # proposer is about to run; a red suite stops the proposer and nothing else.
+      - name: Validate before proposing
+        run: python -m pytest tests/ -q
+
       - name: Propose from run signals
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git checkout main
-          # The commit above rebased onto the latest main. If code or policy moved
-          # since the suite ran, test the revision that is about to run.
-          if ! git diff --quiet "$TESTED_SHA" HEAD -- . ':!evolution/ledger.jsonl' ':!evolution/health.jsonl'; then
-            python -m pytest tests/ -q
-          fi
           python evolution_policy.py propose-signals
           git checkout main
 

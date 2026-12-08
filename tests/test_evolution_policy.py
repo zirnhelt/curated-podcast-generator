@@ -133,12 +133,13 @@ def test_evaluation_is_committed_before_the_proposer_runs():
     assert "evolution_policy.py evaluate" not in steps[propose].get("run", "")
 
 
-def test_proposer_runs_only_on_a_published_and_tested_revision():
+def test_rollback_does_not_wait_on_the_suite_but_the_proposer_does():
+    # A red suite on main must not stop a revert (CodeRabbit on #631); it gates the proposer only.
     import yaml
     steps = yaml.safe_load((ROOT / ".github/workflows/evolution.yml").read_text())["jobs"]["evaluate"]["steps"]
-    by_name = {s.get("name", ""): s for s in steps}
-    assert by_name["Commit the evaluation"]["with"]["fatal"] == "true"
-    assert "TESTED_SHA" in by_name["Validate before committing"]["run"]
-    propose = by_name["Propose from run signals"]["run"]
-    assert 'git diff --quiet "$TESTED_SHA" HEAD' in propose and "pytest" in propose
-    assert "git pull" not in propose
+    names = [s.get("name", "") for s in steps]
+    order = [names.index(n) for n in ("Evaluate measured changes", "Commit the evaluation",
+                                      "Validate before proposing", "Propose from run signals")]
+    assert order == sorted(order)
+    assert steps[names.index("Commit the evaluation")]["with"]["fatal"] == "true"
+    assert "git pull" not in steps[names.index("Propose from run signals")]["run"]
