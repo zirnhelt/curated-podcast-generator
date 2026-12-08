@@ -661,3 +661,13 @@ def test_a_json_filename_with_pathspec_magic_is_read_literally(tmp_path, monkeyp
     (work / ":(bad.json").write_text("{}")
     v = _push_branch(work)
     assert not v["auto_ok"] and "JSON file added or removed outside the envelope: :(bad.json" in v["reasons"], v["reasons"]
+
+
+def test_a_carriage_return_in_a_json_filename_is_kept_not_folded(tmp_path, monkeypatch):   # CodeRabbit on #431
+    # Text-mode capture turned "x\r.json" into "x\n.json": an unchanged file by that
+    # name was read in its place, and the added file rode along with a tunable change.
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC, "x\n.json": {}})
+    (work / "c.json").write_text(json.dumps(dict(VAL_DOC, n=310)))
+    (work / "x\r.json").write_text("{}")
+    v = _push_branch(work)
+    assert not v["auto_ok"] and "JSON file added or removed outside the envelope: x\r.json" in v["reasons"], v["reasons"]

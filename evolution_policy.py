@@ -673,10 +673,13 @@ def gh(method: str, path: str, body: Optional[dict] = None) -> Any:
 
 def git(*args: str) -> str:
     """Run git in the repo root; raise GitError with stderr on failure."""
-    proc = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    # Bytes, decoded strictly: text=True folds "\r" into "\n", so a filename with a
+    # carriage return would read as a different file. Non-UTF-8 raises UnicodeDecodeError.
+    proc = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
     if proc.returncode:
-        raise GitError((proc.stderr or proc.stdout).strip()[:500])
-    return proc.stdout
+        err = proc.stderr or proc.stdout
+        raise GitError(err.decode(errors="replace").strip()[:500])
+    return proc.stdout.decode()
 
 
 def ensure_labels(repo: str) -> None:
