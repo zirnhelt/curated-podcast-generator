@@ -45,11 +45,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-18",
-        "clue": "evidence-bar:- \u2014 Accepts 'the transferable part is the method' over headline claims",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-10",
         "clue": "community-trust:+ Nation-set criteria as model for trustworthy restart",
         "occurrences": 1
@@ -115,11 +110,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-30",
-        "clue": "community-trust:~ \u2014 proposes asking organizers for a partial catalogue",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-27",
         "clue": "evidence-bar:x \u2014 concedes monitoring over planting alone matters",
         "occurrences": 1
@@ -133,16 +123,6 @@
         "date": "2026-12-01",
         "clue": "evidence-bar:+ \u2014 demands published failure counts and trial protocols",
         "occurrences": 1
-      },
-      {
-        "date": "2026-12-03",
-        "clue": "community-trust:+ \u2014 Nation-led risk by choice, decisions in own hands",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-12-05",
-        "clue": "structural-lens:+ \u2014 insists risk owner must be named in approval",
-        "occurrences": 2
       },
       {
         "date": "2026-12-03",
@@ -165,13 +145,18 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-05",
-        "clue": "evidence-bar:~ \u2014 asks for retention rule and flight logs",
-        "occurrences": 1
+        "date": "2026-12-07",
+        "clue": "evidence-bar:~ \u2014 concedes sales count is a floor, not ledger",
+        "occurrences": 2
       },
       {
-        "date": "2026-12-05",
-        "clue": "community-trust:x \u2014 concedes worker supports are first agenda item",
+        "date": "2026-12-08",
+        "clue": "community-trust:x \u2014 concedes early consultation should precede written loss scenario",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-06",
+        "clue": "funding-risk:+ \u2014 insists baseline and gap statements be funded upfront",
         "occurrences": 1
       }
     ],
@@ -290,12 +275,16 @@
         "formed": "2026-09-19",
         "signal": "rural-context:+ \u2014 emphasized unnamed candidates define rural representation more than coverage",
         "occurrences": 3
+      },
+      {
+        "formed": "2026-12-06",
+        "signal": "evidence-bar:- \u2014 accepts preclinical and attribution results as 'useful' early",
+        "occurrences": 3
       }
     ]
   },
   "casey": {
     "consistent_interests": [
-      "[Williams Lake Tribune] Sept. 30 Williams Lake community gat",
       "[Canadian Forest Industries] Community knowledge helps guide",
       "[Wildfire Today] Advancing community wildfire adaptation",
       "[Williams Lake Tribune] New Kamloops facility supports rural",
@@ -304,7 +293,8 @@
       "[100 Mile Free Press] CMHA bringing community together with ",
       "[My Cariboo Now] Quesnel requests Community Transition Servi",
       "[100 Mile Free Press] 100 Mile Ford running community coat d",
-      "[100 Mile Free Press] Up to 70 per cent of Clinton Community"
+      "[100 Mile Free Press] Up to 70 per cent of Clinton Community",
+      "[My Cariboo Now] Quesnel hosts first community transition me"
     ],
     "recurring_questions": [
       "Who benefits from this?",
@@ -327,11 +317,6 @@
         "date": "2026-10-14",
         "clue": "rural-context:x \u2014 concedes stay case depends on community-held skill",
         "occurrences": 1
-      },
-      {
-        "date": "2026-12-03",
-        "clue": "community-trust:x \u2014 concedes Nation-led plant needs owner clarity",
-        "occurrences": 2
       },
       {
         "date": "2026-10-24",
@@ -434,16 +419,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-05",
-        "clue": "community-trust:~ \u2014 residents' seat before vote, not just after",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-12-03",
-        "clue": "funding-risk:~ \u2014 footprint and pilot costs fall on downstream people",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-02",
         "clue": "funding-risk:x \u2014 concedes volunteer Saturday cost is real",
         "occurrences": 1
@@ -456,6 +431,11 @@
       {
         "date": "2026-12-04",
         "clue": "community-trust:~ Joint timeline only meaningful if residents see raw logs",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-08",
+        "clue": "funding-risk:~ \u2014 notes premium depends on buyer grid, not study",
         "occurrences": 1
       }
     ],
