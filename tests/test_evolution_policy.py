@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.5.0"
+SHARED_MODULE_VERSION = "1.6.0"
 
 
 @pytest.fixture
@@ -30,12 +30,14 @@ def test_shadow_by_default(env):
     assert env["peer_ledger_url"].endswith("/super-rss-feed/main/evolution/ledger.jsonl")
 
 
-def test_knob_baselines_match_runtime_block(env):
+def test_knobs_cover_the_runtime_block_and_it_is_in_bounds(env):
+    # Not equal to the baselines: a legal auto-tune moves the block (audit #4).
     runtime = json.loads((ROOT / "config" / "podcast.json").read_text())["runtime"]
     for name, knob in env["knobs"].items():
         assert knob["path"][0] == "runtime", name
-        assert runtime[knob["path"][1]] == knob["baseline"], name
         assert knob["min"] <= knob["baseline"] <= knob["max"], name
+        value = runtime[knob["path"][1]]
+        assert ev.check_knob(knob, value, value) == [], name
 
 
 def test_every_config_file_but_podcast_json_is_forbidden(env):
@@ -60,7 +62,10 @@ def test_trace_and_hosts_cannot_auto_merge(env):
 def test_runtime_timeout_step_auto_ok(env):
     doc = json.loads((ROOT / "config" / "podcast.json").read_text())
     new = json.loads(json.dumps(doc))
-    new["runtime"]["storyboard_batch_timeout_s"] = 420
+    knob = env["knobs"]["runtime.storyboard_batch_timeout_s"]
+    old = doc["runtime"]["storyboard_batch_timeout_s"]
+    new["runtime"]["storyboard_batch_timeout_s"] = next(
+        v for v in (old + knob["max_step"], old - knob["max_step"]) if not ev.check_knob(knob, old, v))
     v = ev.validate_change(env, ["config/podcast.json"], {"config/podcast.json": (doc, new)}, None)
     assert v["auto_ok"], v["reasons"]
     assert v["signal"] == "run_health"
@@ -68,6 +73,7 @@ def test_runtime_timeout_step_auto_ok(env):
 
 def test_brave_raise_needs_a_spend_projection(env):
     doc = json.loads((ROOT / "config" / "podcast.json").read_text())
+    doc["runtime"]["brave_search_call_limit"] = 12   # pinned: a legal tune moves the live value
     new = json.loads(json.dumps(doc))
     new["runtime"]["brave_search_call_limit"] = 14
     assert not ev.validate_change(env, ["config/podcast.json"], {"config/podcast.json": (doc, new)}, None)["auto_ok"]
@@ -92,8 +98,21 @@ def test_signals_proposer_reads_the_review_index_shape(env):
     nights = [{"date": (date(2026, 12, 4) - timedelta(days=i)).isoformat(),
                "signals": {"degraded:script/storyboard-batch": "degrade() row: batch not finished in 300s"}}
               for i in range(2)]
-    out = ev.propose_from_signals(nights, env, ev.current_values(env))
-    assert out["knob"] == "runtime.storyboard_batch_timeout_s" and out["new"] == 420
+    values = ev.current_values(env)
+    knob = env["knobs"]["runtime.storyboard_batch_timeout_s"]
+    old = values["runtime.storyboard_batch_timeout_s"]
+    out = ev.propose_from_signals(nights, env, values)
+    if old >= knob["max"]:
+        assert out is None   # already at the ceiling: nothing to raise
+    else:
+        assert out["knob"] == "runtime.storyboard_batch_timeout_s"
+        assert out["new"] == min(knob["max"], old + knob["max_step"])
+
+
+def test_spend_counts_the_feed_unlogged_allowance(env):
+    # Fix pair 6 (feed audit 25): refresh-hot and weekly-maintenance spend is in neither
+    # health log. Mirrors super-rss-feed's tunables.yaml, so both projections count it.
+    assert env["unlogged_usd_month"] == 1.5
 
 
 def test_index_entry_keeps_run_signals(tmp_path, monkeypatch):
@@ -169,7 +188,7 @@ def ledger_world(monkeypatch, tmp_path):
     monkeypatch.setattr(ev, "LEDGER_PATH", tmp_path / "ledger.jsonl")
     monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
     monkeypatch.setattr(ev, "load_envelope", lambda path=None: state["env"])
-    monkeypatch.setattr(ev, "branch_diff", lambda branch: ([], {}))
+    monkeypatch.setattr(ev, "branch_diff", lambda branch, remote=True: ([], {}))
     monkeypatch.setattr(ev, "projected_monthly_usd", lambda env: 0.0)
     monkeypatch.setattr(ev, "validate_change", lambda *a: dict(LEDGER_VERDICT))
     monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [])
@@ -416,6 +435,14 @@ def test_the_reservation_is_pushed_before_the_merge_step():
     assert "if" not in steps[merge]   # skipped when the reservation never reached main
 
 
+def test_evolution_permissions_read_check_runs():
+    # Fix pair 6 (feed audit 28): wait_for_check reads /commits/{sha}/check-runs.
+    import yaml
+    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "evolution.yml").read_text())
+    assert wf["permissions"] == {"contents": "write", "pull-requests": "write", "actions": "write",
+                                 "checks": "read"}
+
+
 def test_no_pytest_before_the_ledger_is_pushed():
     steps = _evolution_steps()
     last_commit = max(i for i, s in enumerate(steps) if s.get("uses") == "./.github/actions/commit-push")
@@ -520,7 +547,7 @@ _REAL_VALIDATE = ev.validate_change
 def test_shadow_never_records_would_merge_for_a_no_op(ledger_world, monkeypatch):
     monkeypatch.setattr(ev, "validate_change", _REAL_VALIDATE)
     monkeypatch.setattr(ev, "load_envelope", lambda path=None: dict(VAL_ENV, **LEDGER_ENV))
-    monkeypatch.setattr(ev, "branch_diff", lambda branch: (["c.json"], {"c.json": (VAL_DOC, dict(VAL_DOC))}))
+    monkeypatch.setattr(ev, "branch_diff", lambda branch, remote=True: (["c.json"], {"c.json": (VAL_DOC, dict(VAL_DOC))}))
     entry = ev.propose("auto-tune/x", "h", "grade", today=LEDGER_DAY)
     assert entry["outcome"] == "proposal" and entry["status"] == "closed"
     assert entry["reasons"] == ["no tunable changed"]
@@ -1218,3 +1245,116 @@ def test_an_unreadable_peer_ledger_only_warns_when_nothing_is_measured(ledger_wo
     errors = []
     ev.evaluate(today=LEDGER_DAY, errors=errors)
     assert errors == [] and "::warning::" in capsys.readouterr().out
+
+
+# ── Envelope guardrails and spend (fix pair 6: podcast audit #28; feed audit 6, 7, 25, 28) ─
+# Identical block in both repos: synthetic envelopes, so the shared pair check, the
+# unlogged allowance and the shadow branch handling are pinned wherever the module ships.
+
+PAIR_ENV = {
+    "spend_cap_usd": 35.0, "forbidden_paths": [], "groups": {},
+    "knobs": {n: {"file": "l.json", "path": [n], "type": "int", "min": 0, "max": 50, "max_step": 3,
+                  "baseline": b, "drift_budget": 6, "signal": "both"}
+              for n, b in (("lo", 20), ("hi", 25), ("scrub", 13), ("min", 25))},
+    "pairs": [{"low": "lo", "high": "hi"}, {"low": "scrub", "high": "min", "strict": True}],
+}
+PAIR_DOC = {"lo": 23, "hi": 25, "scrub": 13, "min": 22}
+
+
+def _pair(**new):
+    return ev.validate_change(PAIR_ENV, ["l.json"], {"l.json": (PAIR_DOC, dict(PAIR_DOC, **new))}, 0.0)
+
+
+def test_a_step_that_crosses_its_pair_is_a_proposal():
+    assert _pair(lo=25)["auto_ok"]   # equal is fine when the pair is not strict
+    v = _pair(lo=26)
+    assert not v["auto_ok"] and v["reasons"] == ["pair: lo 26 must be <= hi 25"]
+    assert not _pair(hi=22)["auto_ok"]   # the high side moving down crosses too
+    assert _pair(hi=28)["auto_ok"] and _pair(lo=20)["auto_ok"]   # floors still move both ways
+
+
+def test_a_strict_pair_rejects_equal_values():
+    assert _pair(scrub=16)["auto_ok"]
+    old = dict(PAIR_DOC, scrub=19)
+    v = ev.validate_change(PAIR_ENV, ["l.json"], {"l.json": (old, dict(old, min=19))}, 0.0)
+    assert not v["auto_ok"] and v["reasons"] == ["pair: scrub 19 must be < min 19"]
+
+
+def test_a_pair_whose_partner_is_missing_fails_closed():
+    old = {k: v for k, v in PAIR_DOC.items() if k != "hi"}
+    v = ev.validate_change(PAIR_ENV, ["l.json"], {"l.json": (old, dict(old, lo=24))}, 0.0)
+    assert not v["auto_ok"] and v["reasons"] == ["pair: hi unreadable beside lo"]
+
+
+def test_pairs_are_inert_when_absent():
+    env = {k: v for k, v in PAIR_ENV.items() if k != "pairs"}
+    v = ev.validate_change(env, ["l.json"], {"l.json": (PAIR_DOC, dict(PAIR_DOC, lo=26))}, 0.0)
+    assert v["auto_ok"], v["reasons"]
+
+
+def test_envelope_loads_pairs_and_the_unlogged_allowance(tmp_path):
+    (tmp_path / "t.yaml").write_text("unlogged_usd_month: 1.5\npairs:\n  - {low: a, high: b}\n")
+    env = ev.load_envelope(tmp_path / "t.yaml")
+    assert env["unlogged_usd_month"] == 1.5 and env["pairs"] == [{"low": "a", "high": "b"}]
+    (tmp_path / "t.yaml").write_text("mode: shadow\n")
+    env = ev.load_envelope(tmp_path / "t.yaml")
+    assert env["unlogged_usd_month"] == 0.0 and env["pairs"] == []
+
+
+def test_the_projection_adds_the_unlogged_allowance(monkeypatch, tmp_path):
+    monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
+    (tmp_path / "health.jsonl").write_text("".join(json.dumps({"cost_per_episode": 0.5}) + "\n" for _ in range(7)))
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [{"cost_per_episode": 0.1}] * 7)
+    env = {"peer_ledger_url": "https://x/evolution/ledger.jsonl", "unlogged_usd_month": 1.5}
+    assert ev.projected_monthly_usd(env) == pytest.approx(19.5)
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: None)
+    assert ev.projected_monthly_usd(env) is None   # unknown stays unknown, allowance or not
+
+
+@pytest.mark.parametrize("mode", ["shadow", "live"])
+def test_only_live_validates_the_pushed_branch(ledger_world, monkeypatch, mode):
+    seen = []
+    ledger_world["env"]["mode"] = mode
+    monkeypatch.setattr(ev, "branch_diff", lambda branch, remote=True: seen.append(remote) or ([], {}))
+    ev.propose("auto-tune/x", "h", "m", today=LEDGER_DAY)
+    assert seen == [mode == "live"]
+
+
+def test_shadow_branch_diff_reads_the_local_branch(tmp_path, monkeypatch):
+    import os
+    for key, value in {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                       "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                       "GIT_COMMITTER_EMAIL": "t@t"}.items():
+        monkeypatch.setenv(key, value)
+    origin, work = tmp_path / "origin.git", tmp_path / "work"
+    _git(tmp_path, "init", "--quiet", "--bare", "-b", "main", str(origin))
+    _git(tmp_path, "init", "--quiet", "-b", "main", str(work))
+    (work / "c.json").write_text(json.dumps(VAL_DOC))
+    _git(work, "add", "-A")
+    _git(work, "commit", "--quiet", "-m", "base")
+    _git(work, "remote", "add", "origin", str(origin))
+    _git(work, "push", "--quiet", "origin", "main")
+    _git(work, "checkout", "--quiet", "-b", "auto-tune/x")   # never pushed (shadow)
+    (work / "c.json").write_text(json.dumps(dict(VAL_DOC, n=360)))
+    _git(work, "commit", "--quiet", "-am", "tune")
+    _git(work, "checkout", "--quiet", "main")
+    monkeypatch.setattr(ev, "ROOT", work)
+    files, docs = ev.branch_diff("auto-tune/x", remote=False)
+    assert files == ["c.json"] and docs["c.json"][1]["n"] == 360
+    with pytest.raises(ev.GitError):
+        ev.branch_diff("auto-tune/x")   # live reads origin's copy: it must have been pushed
+
+
+@pytest.mark.parametrize("mode", ["shadow", "live"])
+def test_the_signal_proposer_pushes_only_in_live_mode(ledger_world, monkeypatch, tmp_path, mode):
+    knob = {"file": "c.json", "path": ["n"], "type": "int", "min": 0, "max": 1000, "max_step": 60,
+            "baseline": 300, "drift_budget": 120, "signal": "run_health",
+            "raise_on": {"signal": "degraded:x", "evidence": "slow"}}
+    ledger_world["env"].update(mode=mode, signals_index="index.json", knobs={"c.n": knob})
+    (tmp_path / "c.json").write_text(json.dumps({"n": 300}))
+    (tmp_path / "index.json").write_text(json.dumps(
+        [{"date": f"2026-12-0{d}", "signals": {"degraded:x": "slow"}} for d in (6, 7)]))
+    monkeypatch.setattr(ev, "ROOT", tmp_path)
+    monkeypatch.setattr(ev, "propose", lambda branch, h, m, today=None: {"branch": branch})
+    ev.propose_signals(today=LEDGER_DAY)
+    assert any(a[0] == "push" for a in ledger_world["git"]) == (mode == "live")

@@ -41,7 +41,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.5.0"
+__version__ = "1.6.0"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -81,10 +81,13 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         "peer_repo": raw.get("peer_repo", ""),
         "peer_ledger_url": raw.get("peer_ledger_url", ""),
         "spend_cap_usd": float(raw.get("spend_cap_usd", 0)),
+        # Spend neither repo's health log sees (feed refresh-hot, weekly maintenance).
+        "unlogged_usd_month": float(raw.get("unlogged_usd_month", 0)),
         "measurement_days": int(raw.get("measurement_days", 7)),
         "retry_block_days": int(raw.get("retry_block_days", 14)),
         "forbidden_paths": list(raw.get("forbidden_paths") or []),
         "allowed_paths": list(raw.get("allowed_paths") or []),
+        "pairs": list(raw.get("pairs") or []),   # [{low, high, strict?}]: knob order the code assumes
         "knobs": {},
         "groups": {},
     }
@@ -269,6 +272,7 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
             signal = knob["signal"]
             reasons += check_knob(knob, old_value, new_value)
             reasons += _cost_reasons(env, knob, old_value, new_value, projected_monthly_usd)
+            reasons += _pair_reasons(env, knob_name, new_value, file_docs)
         if old_value == new_value:   # 300 -> 300.0: the value did not move
             reasons.append(f"no change: {knob_name} keeps {old_value}")
 
@@ -287,6 +291,29 @@ def _owner(env: dict, path: str, key_path: list[str]) -> Optional[str]:
                 and key_path[-1] in group["members"]:
             return name
     return None
+
+
+def _pair_reasons(env: dict, name: str, value: Any, file_docs: dict[str, tuple[Any, Any]]) -> list[str]:
+    """Each `pairs:` entry naming this knob must hold after the change: low <= high
+    (low < high when strict). A partner not readable in the changed file fails closed."""
+    out: list[str] = []
+    if not _finite(value):
+        return out   # check_knob has already rejected the value
+    for pair in env.get("pairs") or []:
+        low, high = pair.get("low"), pair.get("high")
+        if name not in (low, high):
+            continue
+        other = high if name == low else low
+        knob = env["knobs"].get(other) or {}
+        doc = file_docs.get(knob.get("file", ""), (None, None))[1]
+        partner = _get_path(doc, list(knob.get("path") or [None]))
+        if not _finite(partner):
+            out.append(f"pair: {other} unreadable beside {name}")
+            continue
+        lo, hi = (value, partner) if name == low else (partner, value)
+        if lo > hi or (pair.get("strict") and lo == hi):
+            out.append(f"pair: {low} {lo} must be {'<' if pair.get('strict') else '<='} {high} {hi}")
+    return out
 
 
 def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional[float]) -> list[str]:
@@ -923,15 +950,16 @@ def _parsed(ref: str, path: str) -> Any:
         return UNPARSEABLE
 
 
-def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[Any, Any]]]:
+def branch_diff(branch: str, remote: bool = True) -> tuple[list[str], dict[str, tuple[Any, Any]]]:
     """Changed files on the branch against origin/main, with JSON files parsed both sides.
+    Live reads origin's copy (what would merge); shadow never pushes, so reads the local one.
 
     --no-renames lists a rename as a deletion plus an addition: with rename detection
     `git mv CLAUDE.md notes.json` lists only notes.json and the hard stop never fires."""
-    git("fetch", "--quiet", "origin", "main", branch)
-    files = [f for f in git("diff", "--name-only", "--no-renames",
-                            f"origin/main...origin/{branch}").splitlines() if f]
-    docs = {p: (_parsed("origin/main", p), _parsed(f"origin/{branch}", p)) for p in files if p.endswith(".json")}
+    git("fetch", "--quiet", "origin", "main", *([branch] if remote else []))
+    ref = f"origin/{branch}" if remote else branch
+    files = [f for f in git("diff", "--name-only", "--no-renames", f"origin/main...{ref}").splitlines() if f]
+    docs = {p: (_parsed("origin/main", p), _parsed(ref, p)) for p in files if p.endswith(".json")}
     return files, docs
 
 
@@ -953,7 +981,7 @@ def projected_monthly_usd(env: dict) -> Optional[float]:
     peer = _costs(peer_rows) if peer_rows else None
     if own is None or peer is None:
         return None
-    return 30 * (own + peer)
+    return 30 * (own + peer) + env.get("unlogged_usd_month", 0.0)
 
 
 def _parse_ts(value: str) -> datetime:
@@ -1158,7 +1186,8 @@ def propose_signals(today: Optional[date] = None) -> Optional[dict]:
         apply_knob_text(ROOT / knob["file"], list(knob["path"]), found["new"])
         git("add", knob["file"])
         git("commit", "-m", f"auto-tune: {found['knob']} {found['old']} -> {found['new']}")
-        git("push", "--force-with-lease", "-u", "origin", branch)
+        if env["mode"] == "live":   # shadow validates the local branch: nothing to push
+            git("push", "--force-with-lease", "-u", "origin", branch)
     finally:
         git("checkout", "main")
     return propose(branch, found["hypothesis"], found["metric"], today=today)
@@ -1208,7 +1237,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
     repo = env["repo"]
     reconcile(env, today)
     own = read_ledger(LEDGER_PATH)
-    files, docs = branch_diff(branch)
+    files, docs = branch_diff(branch, remote=env["mode"] == "live")
     verdict = validate_change(env, files, docs, projected_monthly_usd(env))
     direction = _direction(verdict)
     entry = {"id": new_entry_id(own, today, verdict.get("knob") or branch), "repo": repo, "mode": env["mode"],

@@ -20,6 +20,7 @@ permissions:
   contents: write
   pull-requests: write
   actions: write   # dispatch tests.yml on a bot branch (GITHUB_TOKEN pushes trigger nothing)
+  checks: read     # wait_for_check reads the pytest check-run on the PR head
 
 concurrency:
   group: evolution

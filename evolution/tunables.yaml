@@ -11,6 +11,7 @@ repo: zirnhelt/curated-podcast-generator
 peer_repo: zirnhelt/super-rss-feed
 peer_ledger_url: https://raw.githubusercontent.com/zirnhelt/super-rss-feed/main/evolution/ledger.jsonl
 spend_cap_usd: 35          # hard stop 3: both Anthropic keys, per month
+unlogged_usd_month: 1.50   # feed spend in neither health log; mirrors super-rss-feed
 measurement_days: 7
 retry_block_days: 14
 # Where the evaluator and the signal proposer read (spec §5).
@@ -109,7 +110,7 @@ knobs:
     file: config/podcast.json
     path: ["runtime", "brave_deep_dive_call_limit"]
     type: int
-    min: 8
+    min: 16          # = EVENT_RESEARCH_SEARCH_LIMIT (12) + 4: the event sweep shares this meter
     max: 24
     max_step: 2
     baseline: 16

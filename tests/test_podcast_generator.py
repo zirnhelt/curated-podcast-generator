@@ -1691,6 +1691,13 @@ class TestGenerateScriptTruncationGuard:
     """generate_podcast_script must never return a max_tokens-truncated or
     suspiciously short script."""
 
+    @pytest.fixture(autouse=True)
+    def _one_expand_pass(self, monkeypatch):
+        # expand_max_passes is a tunable (1-2): pin the shipped value, or a legal
+        # auto-tune turns these red (audit #5). Tests that need 2 set it themselves.
+        import podcast_generator
+        monkeypatch.setattr(podcast_generator, "EXPAND_MAX_PASSES", 1)
+
     def _run(self, monkeypatch, client):
         import podcast_generator as pg
         monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
