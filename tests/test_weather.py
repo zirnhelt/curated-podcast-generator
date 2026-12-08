@@ -380,8 +380,9 @@ class TestTransientFailureRetry:
 
         assert fetch_weather() is None
         # One call for Horsefly, no retries; without it the other four Open-Meteo
-        # calls are not made, and Environment Canada's three pages are asked once each.
-        assert mock_get.call_count == 4
+        # calls are not made, and MET Norway and Environment Canada's three pages
+        # are asked once each.
+        assert mock_get.call_count == 5
         sleep.assert_not_called()
 
 
@@ -490,13 +491,116 @@ class TestEnvironmentCanadaFallback:
         import requests as _requests
         today = datetime.now(ZoneInfo("America/Vancouver")).date()
         timeout = _requests.exceptions.ReadTimeout("read timeout=10")
-        # Horsefly twice (one retry), then straight to Environment Canada's three pages.
-        mock_get.side_effect = [timeout, timeout] + _pages(*[_city_page(today)] * 3)
+        # Horsefly twice (one retry), MET Norway with nothing usable, then
+        # Environment Canada's three pages.
+        mock_get.side_effect = [timeout, timeout] + _pages({}, *[_city_page(today)] * 3)
         result = fetch_weather()
         assert result["source"] == "Environment Canada"
-        assert mock_get.call_count == 5
+        assert mock_get.call_count == 6
 
     @patch("weather.requests.get")
     def test_open_meteo_nights_say_so(self, mock_get):
         mock_get.side_effect = _make_mock_get(*[_mock_api_response()] * 5).side_effect
         assert fetch_weather()["source"] == "Open-Meteo"
+
+
+# --- MET Norway gives Horsefly its figure (2026-12-05, the producer's call) -------
+# Environment Canada has no Horsefly page, so on 11-21, 12-01 and 12-04 the welcome
+# led with Williams Lake. MET Norway's location forecast covers Horsefly's coordinates.
+
+def _met_forecast(today, morning=-6, symbol="lightsnow_day", wind_ms=2.0, high=-1, low=-11,
+                  precip_hours=3):
+    """A MET Norway compact forecast as the 1 AM run sees it: hourly from last night."""
+    tz = ZoneInfo("America/Vancouver")
+    start = datetime(today.year, today.month, today.day, 0, tzinfo=tz) - timedelta(hours=2)
+    series = []
+    for i in range(30):
+        at = start + timedelta(hours=i)
+        local = at.hour if at.date() == today else None
+        if at.date() != today:
+            temp, code = 99, "rainandthunder"          # outside today, loudly wrong
+        elif local == 8:
+            temp, code = morning, symbol
+        elif local == 14:
+            temp, code = high, "cloudy"
+        elif local == 4:
+            temp, code = low, "cloudy"
+        else:
+            temp, code = (high + low) / 2, "cloudy"
+        series.append({
+            "time": at.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "data": {
+                "instant": {"details": {"air_temperature": temp,
+                                        "wind_speed": wind_ms if local == 8 else 1.0}},
+                "next_1_hours": {"summary": {"symbol_code": code},
+                                 "details": {"precipitation_amount":
+                                             0.5 if local is not None and local < precip_hours else 0.0}},
+            },
+        })
+    return {"properties": {"timeseries": series}}
+
+
+class TestMetNorwayHorsefly:
+    @patch("weather.requests.get")
+    def test_reads_horseflys_morning_and_day(self, mock_get):
+        mock_get.side_effect = _pages(_met_forecast(SATURDAY))
+        hf = weather.fetch_met_horsefly(SATURDAY)
+        assert (hf["morning_temp"], hf["high"], hf["low"]) == (-6, -1, -11)
+        assert hf["morning_code"] == 71 and hf["daily_code"] == 71   # light snow, the day's worst
+        assert hf["morning_wind"] == 7                               # 2 m/s in km/h
+        assert hf["precip"] == 1.5 and hf["precip_chance"] is None
+        call = mock_get.call_args
+        assert call.args[0] == weather.MET_URL
+        assert call.kwargs["params"] == {"lat": 52.35, "lon": -121.40}
+        # MET Norway's terms refuse a generic client: the show names itself.
+        assert "CaribooSignals" in call.kwargs["headers"]["User-Agent"]
+
+    def test_symbol_codes_read_as_wmo(self):
+        assert weather._met_code("clearsky_night") == 0
+        assert weather._met_code("heavysnowshowers_polartwilight") == 86
+        assert weather._met_code("lightsleetshowersandthunder_day") == 95
+        assert weather._met_code("sleet") == 69 and 69 in DRIVING_IMPACT_CODES
+        assert weather._met_code("nonsense") is None and weather._met_code(None) is None
+
+    @patch("weather.requests.get")
+    def test_no_morning_hour_is_none(self, mock_get):
+        # A forecast for another day must not air as today's.
+        mock_get.side_effect = _pages(_met_forecast(SATURDAY + timedelta(days=3)))
+        assert weather.fetch_met_horsefly(SATURDAY) is None
+
+    @patch("weather.requests.get")
+    def test_horsefly_leads_and_environment_canada_gives_the_region(self, mock_get):
+        mock_get.side_effect = _pages(_met_forecast(SATURDAY), *[_city_page(SATURDAY)] * 3)
+        result = weather.fetch_fallback_weather(SATURDAY)
+        assert result["source"] == "MET Norway and Environment Canada"
+        assert result["summary"].startswith("Out at Horsefly Lake this morning, slight snowfall "
+                                            "and around -6 degrees.")
+        assert "Across the Cariboo — Williams Lake chance of flurries, high 0" in result["summary"]
+        assert "100 Mile House" in result["summary"] and "Quesnel" in result["summary"]
+        prompt = format_weather_for_prompt(result)
+        assert "home base at Horsefly Lake" in prompt and "no Horsefly forecast" not in prompt
+        slide = weather_slide_data(result)
+        assert [l["name"] for l in slide["locations"]] == [
+            "Horsefly Lake", "Williams Lake", "100 Mile House", "Quesnel"]
+        assert slide["source"] == "MET Norway and Environment Canada"
+
+    @patch("weather.requests.get")
+    def test_horsefly_alone_when_environment_canada_fails(self, mock_get):
+        mock_get.side_effect = _pages(_met_forecast(SATURDAY), {}, {}, {})
+        result = weather.fetch_fallback_weather(SATURDAY)
+        assert result["source"] == "MET Norway"
+        assert "Across the Cariboo" not in result["summary"]
+
+    @patch("weather.requests.get")
+    def test_environment_canada_alone_when_met_norway_fails(self, mock_get):
+        mock_get.side_effect = _pages({}, *[_city_page(SATURDAY)] * 3)
+        result = weather.fetch_fallback_weather(SATURDAY)
+        assert result["source"] == "Environment Canada"
+        assert "nearest to Horsefly" in result["summary"]
+
+    def test_every_fallback_source_has_a_licensed_credit(self):
+        for source in ("Environment Canada", "MET Norway", "MET Norway and Environment Canada"):
+            assert source in weather.WRITTEN_CREDITS
+        assert "CC BY 4.0" in weather.WRITTEN_CREDITS["MET Norway"]
+        both = weather.WRITTEN_CREDITS["MET Norway and Environment Canada"]
+        assert "CC BY 4.0" in both and "Open Government Licence" in both

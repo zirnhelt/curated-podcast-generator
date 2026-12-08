@@ -772,17 +772,18 @@
       "detail": "The script step degraded with one name lacking a pronunciation entry (Esk'et) on 2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or substituting. The same nation name is expected to recur through the election coverage. Closing this means adding the Esk'et entry to config/pronunciations.json and having the script step fail or flag, rather than pass through, any name with no mapping.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-11-12",
       "seen": [
         "2026-11-12",
         "2026-11-13",
         "2026-11-19",
-        "2026-11-30"
+        "2026-11-30",
+        "2026-12-06"
       ],
       "signal": "degraded:script/pronunciation",
-      "signal_seen": "2026-11-30",
-      "last_seen": "2026-11-30"
+      "signal_seen": "2026-12-06",
+      "last_seen": "2026-12-06"
     },
     {
       "id": "local-story-missed-roundup-despite-theme-availability",
@@ -916,8 +917,8 @@
       "title": "Open-Meteo outage left Horsefly with no weather figure and no spoken fallback line.",
       "detail": "On 2026-12-01 Open-Meteo did not answer, so the script used Environment Canada's forecast with Williams Lake leading and Horsefly receiving no figure at all. The weather segment has no path for a community missing from the fallback source, so a Horsefly listener heard no local temperature. The fix direction is a second weather source for the Cariboo communities, or a spoken fallback line when a community has no figure, rather than silently omitting it.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-01",
       "seen": [
         "2026-12-01",
@@ -945,14 +946,45 @@
       "title": "The cold open repeated a recent greeting and weather-and-focus opener.",
       "detail": "On 2026-12-05 the cold open repeated a recent greeting, \"snow's on the cariboo roofs and it's friday so we're on wildfire and climate resilience\", and the pipeline flagged it and asked once more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of 1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's opener. Closing this would mean adding an instruction to the cold-open prompt to avoid reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive episodes.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-12-05",
       "seen": [
-        "2026-12-05"
+        "2026-12-05",
+        "2026-12-06"
       ],
-      "last_seen": "2026-12-05"
+      "last_seen": "2026-12-06",
+      "signal": "degraded:script/cold-open-greeting",
+      "signal_seen": "2026-12-06"
+    },
+    {
+      "id": "correction-guard-removes-beats-without-queue",
+      "title": "The correction guard removes correction beats even when no listener correction is queued.",
+      "detail": "On the 2026-12-07 run the script/correction-guard degrade row recorded removal of 1 correction beat with no listener correction queued, so the beat was dropped from the episode with nothing to replace it. The facts do not say why the guard fired without a queued correction, so the cause is not established here. Closing this means checking whether the guard should only strip beats when a matching queued correction exists, and either gating removal on that condition or logging the trigger reason alongside the degrade row.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-07",
+      "seen": [
+        "2026-12-07"
+      ],
+      "signal": "degraded:script/correction-guard",
+      "signal_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "backstop-cron-created-late-afternoon-not-at-slot",
+      "title": "The GitHub backstop run was created at 5:25 PM Pacific instead of its 4:05 AM cron slot.",
+      "detail": "Run 47953616403 is logged as the 4:05 AM Pacific backstop from GitHub cron, yet its created timestamp is 5:25 PM Pacific and it finished at 5:29 PM Pacific, while its minutes_late is recorded as 0. These cannot all describe the same scheduled slot. The facts do not contain the GitHub cron definition or the Cloudflare scheduler configuration, so the cause is not established. Closing this means reconciling the two schedulers' trigger definitions against the recorded created times and confirming whether the backstop is a real independent safety net.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-08",
+      "seen": [
+        "2026-12-08"
+      ],
+      "last_seen": "2026-12-08"
     }
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-08"
 }

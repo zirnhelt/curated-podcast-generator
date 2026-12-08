@@ -104,6 +104,19 @@ the script file's `#` header instead, read back by `read_script_metadata`:
   provider rides the header as `# Weather: Environment Canada` (`yes` still means the
   configured Open-Meteo credit), so both credits name it, and the night `degrade()`s as
   `script/weather-fallback`. Only when both providers fail does `script/weather` degrade.
+  **MET Norway gives Horsefly its figure on those nights (2026-12-05, the producer's call).**
+  The cap struck about one night in five (11-21, 12-01, 12-04), and each time the welcome led
+  with Williams Lake. `fetch_fallback_weather` now asks MET Norway's location forecast
+  (`fetch_met_horsefly`: free, keyless, CC BY 4.0) for Horsefly's coordinates first, then
+  Environment Canada's three pages for the region. MET Norway's terms refuse a generic client,
+  so the User-Agent names the show and its public site. Its symbol codes map onto the WMO
+  codes Open-Meteo uses (sleet adds WMO 68/69), so the Horsefly lead, the slide and the
+  driving vocabulary read the same. The compact forecast has no precipitation odds, so only
+  an amount is read. The header carries `# Weather: MET Norway and Environment Canada` (or
+  `MET Norway` when the city pages fail), both credits name each provider with its licence
+  (`WRITTEN_CREDITS`), and the night still `degrade()`s `script/weather-fallback`, so the
+  review keeps counting the cap. Without MET Norway's figure, the Environment Canada night
+  above stands.
 - **`# Anchor:`** — the week's anchor question, which is named on air and appears in the
   episode description. Whitespace-collapsed to one line, since the header parser reads one
   key per line. Scripts predating this header degrade to `None`.

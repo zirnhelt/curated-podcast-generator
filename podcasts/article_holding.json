@@ -80,133 +80,6 @@
     "target_focus_name": "Health, Wellness & Aging",
     "status": "aired_early"
   },
-  "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/": {
-    "article": {
-      "id": "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/",
-      "url": "https://www.howtogeek.com/your-purchased-digital-movies-can-disappear-5-times-its-already-happened/",
-      "title": "[How-To Geek] Your \u201cpurchased\u201d digital movies can disappear, here's 5 times it\u2019s already happened",
-      "content_html": "<img src=\"https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2026/11/fire-tv-showing-saiki-with-an-upgrade-in-quality.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.howtogeek.com%2Fyour-purchased-digital-movies-can-disappear-5-times-its-already-happened%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nYour digital movie library can vanish overnight, and it's already happened five times.",
-      "summary": "Your digital movie library can vanish overnight, and it's already happened five times.",
-      "_excerpt": "Your digital movie library can vanish overnight, and it's already happened five times.",
-      "date_published": "2026-11-22T18:31:15+00:00",
-      "authors": [
-        {
-          "name": "How-To Geek",
-          "url": "https://www.howtogeek.com"
-        }
-      ],
-      "ai_score": 42,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 14,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 56,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2026/11/fire-tv-showing-saiki-with-an-upgrade-in-quality.jpg",
-      "_boosted_score": 42
-    },
-    "held_date": "2026-11-23",
-    "target_date": "2026-12-07",
-    "target_weekday": 0,
-    "target_focus_slug": "words-journalism",
-    "target_focus_name": "Books, Libraries & Podcasting",
-    "status": "held"
-  },
-  "https://www.bmj.com/content/395/bmj-2026-101445/rr": {
-    "article": {
-      "id": "https://www.bmj.com/content/395/bmj-2026-101445/rr",
-      "url": "https://www.bmj.com/content/395/bmj-2026-101445/rr",
-      "title": "[bmj.com] Study finds limited code sharing as medical AI oversight faces scrutiny",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.bmj.com%2Fcontent%2F395%2Fbmj-2026-101445%2Frr\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nResearchers from the Massachusetts Institute of Technology and Dana-Farber Cancer Institute reviewed nearly 4,000 clinical prediction studies and found that only about one in eight reported sharing code. Many public repositories also lacked documentation or files needed to run and check the analyses. The findings are intended to inform a guideline on reusable research code.\n\nA physician writing in The BMJ urged Utah to publish independently assessed counts of missed escalation cases before allowing AI-generated acne prescriptions to be reviewed after issuance rather than before. In South Korea, Doctors for a Fair Society called for scrutiny of possible AI-assisted cheating in a medical-school entrance exam, while the group\u2019s leader cautioned against treating an individual\u2019s high score or educational background as proof of wrongdoing.",
-      "summary": "Researchers from the Massachusetts Institute of Technology and Dana-Farber Cancer Institute reviewed nearly 4,000 clinical prediction studies and found that only about one in eight reported sharing code. Many public repositories also lacked documentation or files needed to run and check the",
-      "_excerpt": "Researchers from the Massachusetts Institute of Technology and Dana-Farber Cancer Institute reviewed nearly 4,000 clinical prediction studies and found that only about one in eight reported sharing code. Many public repositories also lacked documentation or files needed to run and check the analyses. The findings are intended to inform a guideline on reusable research code (lavx.hu). A physician writing in The BMJ urged Utah to publish independently assessed counts of missed escalation cases before allowing AI-generated acne prescriptions to be reviewed after issuance rather than before (bmj.com). In South Korea, Doctors for a Fair Society called for scrutiny of possible AI-assisted cheating in a medical-school entrance exam, while the group\u2019s leader cautioned against treating an individual\u2019s high score or educational background as proof of wrongdoing (kormedi.com). Study sample: Researchers drew from PubMed Central\u2019s open-access collection and included studies that developed, updated or validated prediction models and cited the TRIPOD or TRIPOD+AI reporting checklists (lavx.hu). Safety reporting: Utah\u2019s agreement sets a target of zero material missed escalations and requires audits of encounters the AI did not flag, but does not specify a count or denominator for quarterly public reporting (bmj.com). Exam scrutiny: The Korean group asked the consortium that administers the MDEET medical-school entrance exam for an official response. The test was not among 528 national qualification exams slated for a government-wide investigation (kormedi.com).",
-      "date_published": "2026-11-19T15:12:02+00:00",
-      "authors": [
-        {
-          "name": "bmj.com",
-          "url": "https://www.bmj.com"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 67,
-      "_theme_score_raw": 6,
-      "_kite_sources": 3,
-      "_kite_context": "Perspective: Jidong Peng, physician and BMJ rapid-response author: Peng\u2019s proposed denominator is a representative sample of Stage 1 encounters the AI initially did not flag, while the numerator would include cases meeting a prespecified escalation criterion based on (The BMJ)\nPerspective: Park Ji-yong, head of the Korean group Doctors for a Fair Society: Park argued that raw scores across the full MDEET cohort should be compared with prior years; an unusually high-scoring cohort or historically unprecedented distribution, he said, could (Kormedi)\nPerspective: Tom Pollard, MIT research scientist: Pollard said data and code expose analytical choices, including how researchers handle missing values and prepare datasets, that a methods section alone may not reveal (lavx.hu). (MIT News)\nQuote: \"Good code sharing means giving enough information to understand what the code does and be able to run it to reproduce the results reported in the paper.\" (Thomas Sounack, first author of the study, MIT News)",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-11-24T06:08:31.484493+00:00"
-      },
-      "_boosted_score": 62,
-      "_body": "Researchers from the Massachusetts Institute of Technology and Dana-Farber Cancer Institute reviewed nearly 4,000 clinical prediction studies and found that only about one in eight reported sharing code. Many public repositories also lacked documentation or files needed to run and check the analyses. The findings are intended to inform a guideline on reusable research code (lavx.hu). A physician writing in The BMJ urged Utah to publish independently assessed counts of missed escalation cases before allowing AI-generated acne prescriptions to be reviewed after issuance rather than before (bmj.com). In South Korea, Doctors for a Fair Society called for scrutiny of possible AI-assisted cheating in a medical-school entrance exam, while the group\u2019s leader cautioned against treating an individual\u2019s high score or educational background as proof of wrongdoing (kormedi.com). Study sample: Researchers drew from PubMed Central\u2019s open-access collection and included studies that developed, updated or validated prediction models and cited the TRIPOD or TRIPOD+AI reporting checklists (lavx.hu). Safety reporting: Utah\u2019s agreement sets a target of zero material missed escalations and requires audits of encounters the AI did not flag, but does not specify a count or denominator for quarterly public reporting (bmj.com). Exam scrutiny: The Korean group asked the consortium that administers the MDEET medical-school entrance exam for an official response. The test was not among 528 national qualification exams slated for a government-wide investigation (kormedi.com)."
-    },
-    "held_date": "2026-11-25",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/": {
-    "article": {
-      "id": "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/",
-      "url": "https://www.scientificamerican.com/article/do-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not/",
-      "title": "[Scientific American] Do ice baths help muscles recover after a workout? A new study suggests not",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fdo-ice-baths-help-muscles-recover-after-a-workout-a-new-study-suggests-not%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>\"It isn\u2019t clear that ice baths really are the best way to recover post exercise\"</p>",
-      "summary": "\"It isn\u2019t clear that ice baths really are the best way to recover post exercise\"",
-      "_excerpt": "\"It isn\u2019t clear that ice baths really are the best way to recover post exercise\"",
-      "date_published": "2026-11-14T16:00:00+00:00",
-      "authors": [
-        {
-          "name": "Scientific American",
-          "url": "https://www.scientificamerican.com"
-        }
-      ],
-      "ai_score": 48,
-      "_quality": 75,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 79,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 48,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_boosted_score": 48
-    },
-    "held_date": "2026-11-25",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
   "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/": {
     "article": {
       "id": "https://www.realagriculture.com/2026/11/chasing-300-bushel-corn-crop-stress-and-a-smarter-fertilizer-spend-wheat-petes-word-nov-25/",
@@ -249,222 +122,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
-  },
-  "https://hackaday.com/2026/11/26/when-decoupling-capacitors-go-wrong/": {
-    "article": {
-      "id": "https://hackaday.com/2026/11/26/when-decoupling-capacitors-go-wrong/",
-      "url": "https://hackaday.com/2026/11/26/when-decoupling-capacitors-go-wrong/",
-      "title": "[Hackaday] When Decoupling Capacitors Go Wrong",
-      "content_html": "<img src=\"https://hackaday.com/wp-content/uploads/2026/11/discrete_clock_issue_ben_eater_youtube.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F11%2F26%2Fwhen-decoupling-capacitors-go-wrong%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"462\" src=\"https://hackaday.com/wp-content/uploads/2026/11/discrete_clock_issue_ben_eater_youtube.jpg?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>Popular wisdom holds that decoupling capacitors are good, and thus more decoupling capacitors is better. Unfortunately physics disagrees on that notion, as [Ben Eater] discusses in a recent video, following <a class=\"read-more\" href=\"https://hackaday.com/2026/11/26/when-decoupling-capacitors-go-wrong/\">\u2026read more</a>",
-      "summary": "Popular wisdom holds that decoupling capacitors are good, and thus more decoupling capacitors is better. Unfortunately physics disagrees on that notion, as [Ben Eater] discusses in a recent video, following \u2026read more",
-      "_excerpt": "Popular wisdom holds that decoupling capacitors are good, and thus more decoupling capacitors is better. Unfortunately physics disagrees on that notion, as [Ben Eater] discusses in a recent video, following \u2026read more",
-      "date_published": "2026-11-27T03:00:47+00:00",
-      "authors": [
-        {
-          "name": "Hackaday",
-          "url": "https://hackaday.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 72,
-      "_theme_score_raw": 10,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://hackaday.com/wp-content/uploads/2026/11/discrete_clock_issue_ben_eater_youtube.jpg",
-      "_boosted_score": 60
-    },
-    "held_date": "2026-11-27",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://medicalxpress.com/news/2026-11-large-small-waist-sizes-linked.html": {
-    "article": {
-      "id": "https://medicalxpress.com/news/2026-11-large-small-waist-sizes-linked.html",
-      "url": "https://medicalxpress.com/news/2026-11-large-small-waist-sizes-linked.html",
-      "title": "[medicalxpress.com] Study links very large and small waists to higher death risk",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fmedicalxpress.com%2Fnews%2F2026-11-large-small-waist-sizes-linked.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA study of more than 17 million South Korean adults found that both unusually large and unusually small waist measurements were associated with a higher risk of death across weight and age groups. The lowest observed risk was associated with waist circumferences of 80\u201394 centimeters in men and 75\u201389 centimeters in women. The association between waist circumference and death risk was stronger at older ages, especially among women 75 and older.\n\nResearchers analyzed routine health-check measurements from 2009\u201310 and tracked survival for nearly 14 years, through June 30, 2024. The study was observational and cannot show that waist size causes death. Among people with normal weight or overweight whose waist circumference was high for their body mass index (BMI), reducing waist circumference without necessarily losing weight appeared to offer a greater survival benefit than losing weight while reducing waist circumference, the authors said.",
-      "summary": "A study of more than 17 million South Korean adults found that both unusually large and unusually small waist measurements were associated with a higher risk of death across weight and age groups. The lowest observed risk was associated with waist circumferences of 80\u201394 centimeters in men and",
-      "_excerpt": "A study of more than 17 million South Korean adults found that both unusually large and unusually small waist measurements were associated with a higher risk of death across weight and age groups (medicalxpress.com, elnacional.com.do). The lowest observed risk was associated with waist circumferences of 80\u201394 centimeters in men and 75\u201389 centimeters in women. The association between waist circumference and death risk was stronger at older ages, especially among women 75 and older (medicalxpress.com, elnacional.com.do). Researchers analyzed routine health-check measurements from 2009\u201310 and tracked survival for nearly 14 years, through June 30, 2024. The study was observational and cannot show that waist size causes death. Among people with normal weight or overweight whose waist circumference was high for their body mass index (BMI), reducing waist circumference without necessarily losing weight appeared to offer a greater survival benefit than losing weight while reducing waist circumference, the authors said (medicalxpress.com, elnacional.com.do). Risk increments: Among participants whose waists were at or above the average for their sex, age and BMI, each additional 5 centimeters was associated with a 16% higher death risk in men and 14% in women (medicalxpress.com, elnacional.com.do). Weight-loss findings: Among normal-weight participants with a large waist, neither a 5-centimeter waist reduction nor 8%\u201310% weight loss was generally associated with a lower death risk (medicalxpress.com). Other risk factors: Gastroenterologist Olga Sukhareva said insulin resistance can occur in people with low body weight and cited factors including low muscle mass, inactivity, diet, genetics and polycystic ovary syndrome (rambler.ru).",
-      "date_published": "2026-11-17T23:30:09+00:00",
-      "authors": [
-        {
-          "name": "medicalxpress.com",
-          "url": "https://medicalxpress.com"
-        }
-      ],
-      "ai_score": 33,
-      "_quality": 60,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 72,
-      "_theme_score_raw": 10,
-      "_kite_sources": 3,
-      "_kite_context": "Timeline: 2009-2010: South Korean health checks recorded participants\u2019 waist measurements and BMI (medicalxpress.com, elnacional.com.do)\nTimeline: 30 June 2024: Researchers tracked participants\u2019 survival through this date or until death, whichever came first (medicalxpress.com, elnacional.com.do)\nTimeline: 17 November 2026: Medical Xpress reported the published study\u2019s findings (medicalxpress.com)",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 33,
-      "_body": "A study of more than 17 million South Korean adults found that both unusually large and unusually small waist measurements were associated with a higher risk of death across weight and age groups (medicalxpress.com, elnacional.com.do). The lowest observed risk was associated with waist circumferences of 80\u201394 centimeters in men and 75\u201389 centimeters in women. The association between waist circumference and death risk was stronger at older ages, especially among women 75 and older (medicalxpress.com, elnacional.com.do). Researchers analyzed routine health-check measurements from 2009\u201310 and tracked survival for nearly 14 years, through June 30, 2024. The study was observational and cannot show that waist size causes death. Among people with normal weight or overweight whose waist circumference was high for their body mass index (BMI), reducing waist circumference without necessarily losing weight appeared to offer a greater survival benefit than losing weight while reducing waist circumference, the authors said (medicalxpress.com, elnacional.com.do). Risk increments: Among participants whose waists were at or above the average for their sex, age and BMI, each additional 5 centimeters was associated with a 16% higher death risk in men and 14% in women (medicalxpress.com, elnacional.com.do). Weight-loss findings: Among normal-weight participants with a large waist, neither a 5-centimeter waist reduction nor 8%\u201310% weight loss was generally associated with a lower death risk (medicalxpress.com). Other risk factors: Gastroenterologist Olga Sukhareva said insulin resistance can occur in people with low body weight and cited factors including low muscle mass, inactivity, diet, genetics and polycystic ovary syndrome (rambler.ru)."
-    },
-    "held_date": "2026-11-27",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/": {
-    "article": {
-      "id": "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/",
-      "url": "https://wltribune.com/2026/11/23/ptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire/",
-      "title": "[Williams Lake Tribune] PTSD treatment trial looks for South Okanagan residents impacted by wildfire",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F11%2F23%2Fptsd-treatment-trial-looks-for-south-okanagan-residents-impacted-by-wildfire%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIn the wake of the Bald Range wildfire, an international study is seeking volunteers from the South Okanagan for a new treatment method for those dealing with post-traumatic stress disorder. Penticton in the South Okanagan is one of four B.C. communities, alongside Kelowna, Kamloops and North Vancouver, selected to participate in the study. The impacts of the Bald Range wildfire, which saw thousands of people forced out of their homes in the Okanagan, left behind more than physical scars on the region. About 150 structures, including homes and accessory structures, were destroyed within the",
-      "summary": "In the wake of the Bald Range wildfire, an international study is seeking volunteers from the South Okanagan for a new treatment method for those dealing with post-traumatic stress disorder. Penticton in the South Okanagan is one of four B.C. communities, alongside Kelowna, Kamloops and North",
-      "_excerpt": "In the wake of the Bald Range wildfire, an international study is seeking volunteers from the South Okanagan for a new treatment method for those dealing with post-traumatic stress disorder. Penticton in the South Okanagan is one of four B.C. communities, alongside Kelowna, Kamloops and North Vancouver, selected to participate in the study. The impacts of the Bald Range wildfire, which saw thousands of people forced out of their homes in the Okanagan, left behind more than physical scars on the region. About 150 structures, including homes and accessory structures, were destroyed within the Regional District of Okanagan Similkameen and District of Summerland as a result of the fast-moving Aug. 7 blaze. Faulder was particularly hard hit by the fire, as the closest community to the origin point. The cause of the fire remains under investigation. \u201cPTSD touches so many people in our community: first responders, people who\u2019ve survived accidents or violence, families who lost homes to fire. Being part of rigorous, closely supervised research means people in the South Okanagan have a real voice in what the next generation of care looks like,\u201d said Dr. Linda Grasswick, principal investigator for the study in Penticton. Medical Arts Health Research Group is conducting the study under Health Canada and research ethics oversight. The treatment will explore an investigational form of psilocybin, one of the naturally occurring compounds found in many so-called \u201cmagic\u201d mushrooms. Adults living with PTSD in the South Okanagan who would like to learn more can contact the study team confidentially at (888) 490-4320 or visit www.healthresearch.ca. Reaching out does not commit anyone to participate. Those interested will be screened by a doctor to determine whether the study is a safe and appropriate fit. Participants will receive care and support from a dedicated study team throughout, and study-related visits, assessments, and the investigational medication are provided at no cost.",
-      "date_published": "2026-11-24T00:42:06+00:00",
-      "authors": [
-        {
-          "name": "Williams Lake Tribune",
-          "url": "https://wltribune.com"
-        }
-      ],
-      "ai_score": 44,
-      "_quality": 70,
-      "_relevance": 40,
-      "_local": 30,
-      "_theme_score": 56,
-      "_theme_score_raw": null,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 52,
-      "_keyword_matches": 1,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": false,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Williams Lake Tribune",
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-11-24T06:08:31.484493+00:00"
-      },
-      "_boosted_score": 44,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-11-28",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "aired_early"
-  },
-  "https://www.wired.com/story/the-true-crime-community-is-inspiring-violent-attacks-through-tiktok/": {
-    "article": {
-      "id": "https://www.wired.com/story/the-true-crime-community-is-inspiring-violent-attacks-through-tiktok/",
-      "url": "https://www.wired.com/story/the-true-crime-community-is-inspiring-violent-attacks-through-tiktok/",
-      "title": "[WIRED] The \u2018True Crime Community\u2019 Is Inspiring Violent Attacks Through TikTok",
-      "content_html": "<img src=\"https://media.wired.com/photos/6b05e919e84f380c55f0e941/master/pass/Security_Fans%20of%20School%20Shooters%20Are%20Using%20AI%20to%20Lionize%20Their%20Heroes_v1.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.wired.com%2Fstory%2Fthe-true-crime-community-is-inspiring-violent-attacks-through-tiktok%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAttacks linked to a network of young people obsessed with mass shooters are greatly increasing, research shared with WIRED shows, as the nihilistic group uses TikTok and AI to spread its message.",
-      "summary": "Attacks linked to a network of young people obsessed with mass shooters are greatly increasing, research shared with WIRED shows, as the nihilistic group uses TikTok and AI to spread its message.",
-      "_excerpt": "Attacks linked to a network of young people obsessed with mass shooters are greatly increasing, research shared with WIRED shows, as the nihilistic group uses TikTok and AI to spread its message.",
-      "date_published": "2026-11-25T11:00:00+00:00",
-      "authors": [
-        {
-          "name": "WIRED",
-          "url": "https://www.wired.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 88,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://media.wired.com/photos/6b05e919e84f380c55f0e941/master/pass/Security_Fans%20of%20School%20Shooters%20Are%20Using%20AI%20to%20Lionize%20Their%20Heroes_v1.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-11-29T06:08:06.791603+00:00"
-      },
-      "_boosted_score": 60
-    },
-    "held_date": "2026-11-30",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://www.statnews.com/2026/11/19/national-academies-report-proposes-faster-research-retractions/?utm_campaign=rss": {
-    "article": {
-      "id": "https://www.statnews.com/2026/11/19/national-academies-report-proposes-faster-research-retractions/?utm_campaign=rss",
-      "url": "https://www.statnews.com/2026/11/19/national-academies-report-proposes-faster-research-retractions/?utm_campaign=rss",
-      "title": "[STAT News] National Academies report calls for faster decisions on publication retractions and corrections",
-      "content_html": "<img src=\"https://www.statnews.com/wp-content/uploads/2026/08/AdobeStock_1695109508-645x645.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.statnews.com%2F2026%2F11%2F19%2Fnational-academies-report-proposes-faster-research-retractions%2F%3Futm_campaign%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe National Academies urged the scientific community to respond more aggressively to claims of errors or manipulated data in published research",
-      "summary": "The National Academies urged the scientific community to respond more aggressively to claims of errors or manipulated data in published research",
-      "_excerpt": "The National Academies urged the scientific community to respond more aggressively to claims of errors or manipulated data in published research",
-      "date_published": "2026-11-19T16:00:00+00:00",
-      "authors": [
-        {
-          "name": "STAT News",
-          "url": "https://www.statnews.com"
-        }
-      ],
-      "ai_score": 48,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 48,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 35,
-      "_keyword_matches": 1,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": false,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://www.statnews.com/wp-content/uploads/2026/08/AdobeStock_1695109508-645x645.jpeg",
-      "_boosted_score": 48
-    },
-    "held_date": "2026-11-28",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.cbc.ca/news/canada/british-columbia/bc-storm-nov-12-9.7418790": {
     "article": {
@@ -634,7 +293,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises": {
     "article": {
@@ -716,7 +376,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.aljazeera.com/video/newsfeed/2026/11/21/gen-z-protests-sweep-europe-over-wars-rising-costs-and-climate?traffic_source=rss": {
     "article": {
@@ -755,89 +416,6 @@
     "target_weekday": 4,
     "target_focus_slug": "wildfire-resilience",
     "target_focus_name": "Wildfire & Climate Resilience",
-    "status": "held"
-  },
-  "https://www.sootoday.com/national-news/theres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231": {
-    "article": {
-      "id": "https://www.sootoday.com/national-news/theres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231",
-      "url": "https://www.sootoday.com/national-news/theres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231",
-      "title": "[sootoday.com] Canadian study finds daily cannabis use exceeds daily drinking among adults under 50",
-      "content_html": "<img src=\"https://kagiproxy.com/img/RSLW4ClfeKpw978Q6ViGQFtlV7myuaiuZcnh9RU9jwoUOJxNeHqyqcpCqvIIzS0AAGs0_PM0n80ZJ2drcXVyWQ-Ak4ro6qE9QD4u9AZj2FwSnrsAV2AjrWd3eZG-_44k7vVgsWGhr_xF97ihNacJvLeCAAiYI-6XafRGsUzpqmFvoi3KrGzQdxtjZ9y6xtDid3L6XxuAxWpsoIjkfd2Kdi67JWJeiiPXs0QtbXWiqXpTeuqATfpUG6IQDlvzrXVU6VWwDmwiICmjOls17A\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sootoday.com%2Fnational-news%2Ftheres-been-a-generational-shift-from-daily-drinking-to-daily-cannabis-use-study-13047231\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nDaily cannabis use is more common than daily alcohol consumption among Canadian adults under 50, according to a study published Monday in the Canadian Medical Association Journal. Researchers analyzed responses from 99,920 adults in Statistics Canada\u2019s 2023-24 Canadian Community Health Survey: 5.7% reported daily cannabis use, compared with 5.2% for alcohol and 8.5% for cigarettes.\n\nThe researchers say daily cannabis use is associated with cannabis use disorder, while smoking cannabis poses risks to lung health. About 68% of daily cannabis users reported smoking cannabis, and 41% said they began daily use after legalization. The study relied on self-reported responses and did not distinguish medical from non-medical use.",
-      "summary": "Daily cannabis use is more common than daily alcohol consumption among Canadian adults under 50, according to a study published Monday in the Canadian Medical Association Journal. Researchers analyzed responses from 99,920 adults in Statistics Canada\u2019s 2023-24 Canadian Community Health Survey: 5.7%",
-      "_excerpt": "Daily cannabis use is more common than daily alcohol consumption among Canadian adults under 50, according to a study published Monday in the Canadian Medical Association Journal. Researchers analyzed responses from 99,920 adults in Statistics Canada\u2019s 2023-24 Canadian Community Health Survey: 5.7% reported daily cannabis use, compared with 5.2% for alcohol and 8.5% for cigarettes (sootoday.com, theglobeandmail.com, medicalxpress.com). The researchers say daily cannabis use is associated with cannabis use disorder, while smoking cannabis poses risks to lung health. About 68% of daily cannabis users reported smoking cannabis, and 41% said they began daily use after legalization (sootoday.com, theglobeandmail.com, medicalxpress.com). The study relied on self-reported responses and did not distinguish medical from non-medical use (sootoday.com, winnipegfreepress.com). Age differences: Among 25-to-34-year-olds, daily cannabis use reached 10.8% for men and 6.8% for women; among people 65 and older, daily drinking was more common than daily cannabis use (sootoday.com, theglobeandmail.com). Separate use: Only 11.2% of daily cannabis users also reported daily drinking, and 38.4% also smoked cigarettes daily, according to the study (medicalxpress.com). Suggested measures: The study authors suggested stronger risk communications, marketing and retail restrictions, a higher minimum legal age, and targeted prevention and harm-reduction programs (medicalxpress.com).",
-      "date_published": "2026-11-23T05:01:02+00:00",
-      "authors": [
-        {
-          "name": "sootoday.com",
-          "url": "https://www.sootoday.com"
-        }
-      ],
-      "ai_score": 52,
-      "_quality": 76,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 64,
-      "_theme_score_raw": 8,
-      "_kite_sources": 4,
-      "_kite_context": "Perspective: Andr\u00e9 McDonald, lead study author and postdoctoral fellow at McMaster University's Peter Boris Centre for Addictions Research, said that if current trends continue as younger users age, cannabis could become the predominant substance of choice for middle-aged (The Canadian Press, published by SooToday)\nPerspective: Jibran Khokhar, Canada Research Chair in translational neuropsychopharmacology at Western University, said researchers are still working to determine whether cannabis contributes to mental-health disorders, whether shared vulnerabilities explain both, or (The Canadian Press, published by SooToday)\nPerspective: Daniel Myran, senior study author and research chair at North York General Hospital, said the findings challenge the expectation that a wider range of legal products would move daily users away from smoking and toward edibles (theglobeandmail.com, (The Globe and Mail)\nQuote: \"To me, many of the patterns of cannabis use that are emerging in Canada's mature legal market offer a strong caution to other countries around the world about the potential harms of this approach.\" (Daniel Myran, senior study author and research chair at North York General Hospital, Medical Xpress)\nBackground: Canada legalized non-medical cannabis in 2018. A wider range of products, including vapes, edibles and concentrates, entered the legal market in 2020 (medicalxpress.com).",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/RSLW4ClfeKpw978Q6ViGQFtlV7myuaiuZcnh9RU9jwoUOJxNeHqyqcpCqvIIzS0AAGs0_PM0n80ZJ2drcXVyWQ-Ak4ro6qE9QD4u9AZj2FwSnrsAV2AjrWd3eZG-_44k7vVgsWGhr_xF97ihNacJvLeCAAiYI-6XafRGsUzpqmFvoi3KrGzQdxtjZ9y6xtDid3L6XxuAxWpsoIjkfd2Kdi67JWJeiiPXs0QtbXWiqXpTeuqATfpUG6IQDlvzrXVU6VWwDmwiICmjOls17A",
-      "_cross_theme": {
-        "day": "monday",
-        "label": "Arts, Culture & Digital Storytelling",
-        "shown_at": "2026-11-30T06:06:20.287873+00:00"
-      },
-      "_boosted_score": 52,
-      "_body": "Daily cannabis use is more common than daily alcohol consumption among Canadian adults under 50, according to a study published Monday in the Canadian Medical Association Journal. Researchers analyzed responses from 99,920 adults in Statistics Canada\u2019s 2023-24 Canadian Community Health Survey: 5.7% reported daily cannabis use, compared with 5.2% for alcohol and 8.5% for cigarettes (sootoday.com, theglobeandmail.com, medicalxpress.com). The researchers say daily cannabis use is associated with cannabis use disorder, while smoking cannabis poses risks to lung health. About 68% of daily cannabis users reported smoking cannabis, and 41% said they began daily use after legalization (sootoday.com, theglobeandmail.com, medicalxpress.com). The study relied on self-reported responses and did not distinguish medical from non-medical use (sootoday.com, winnipegfreepress.com). Age differences: Among 25-to-34-year-olds, daily cannabis use reached 10.8% for men and 6.8% for women; among people 65 and older, daily drinking was more common than daily cannabis use (sootoday.com, theglobeandmail.com). Separate use: Only 11.2% of daily cannabis users also reported daily drinking, and 38.4% also smoked cigarettes daily, according to the study (medicalxpress.com). Suggested measures: The study authors suggested stronger risk communications, marketing and retail restrictions, a higher minimum legal age, and targeted prevention and harm-reduction programs (medicalxpress.com)."
-    },
-    "held_date": "2026-12-04",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/": {
-    "article": {
-      "id": "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/",
-      "url": "https://blog.adafruit.com/2026/11/11/training-post-ww2-economies-process-and-quality-control/",
-      "title": "[Adafruit Blog] Training post-WW2 economies process and quality control",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F11%2F11%2Ftraining-post-ww2-economies-process-and-quality-control%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nW. Edwards Deming (1900 to 1993) trained as an electrical engineer, took graduate degrees in mathematics and physics, and built the sampling methods used in the 1940 U.S. Census. He\u2019s better known for what he taught Japanese industry after World War II. Starting in 1950, he trained hundreds of engineers, managers and executives in statistical [\u2026]",
-      "summary": "W. Edwards Deming (1900 to 1993) trained as an electrical engineer, took graduate degrees in mathematics and physics, and built the sampling methods used in the 1940 U.S. Census. He\u2019s better known for what he taught Japanese industry after World War II. Starting in 1950, he trained hundreds of",
-      "_excerpt": "W. Edwards Deming (1900 to 1993) trained as an electrical engineer, took graduate degrees in mathematics and physics, and built the sampling methods used in the 1940 U.S. Census. He\u2019s better known for what he taught Japanese industry after World War II. Starting in 1950, he trained hundreds of engineers, managers and executives in statistical [\u2026]",
-      "date_published": "2026-11-11T14:40:30+00:00",
-      "authors": [
-        {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 69,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 65,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 60
-    },
-    "held_date": "2026-12-01",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   },
   "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/": {
@@ -880,48 +458,6 @@
     "target_focus_name": "Health, Wellness & Aging",
     "status": "held"
   },
-  "https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/": {
-    "article": {
-      "id": "https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/",
-      "url": "https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/",
-      "title": "[Outside Online] New Research Shows Why Running Takes More Energy as We Get Older",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.outsideonline.com%2Fhealth%2Ftraining-performance%2Fhow-aging-affects-running-calf-strength%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<figure><img alt=\"New Research Shows Why Running Takes More Energy as We Get Older\" src=\"https://cdn.outsideonline.com/wp-content/uploads/2026/11/calves-running-aging.jpg?width=1200\"/></figure>\n<p>A new study examines how lower body strength changes in runners as they age. An orthopedist shares how to keep them strong.</p>\n<p>The post <a href=\"https://www.outsideonline.com/health/training-performance/how-aging-affects-running-calf-strength/\">New Research Shows Why Running Takes More Energy as We Get Older</a> appeared first on <a href=\"https://www.outsideonline.com\">Outside Online</a>.</p>",
-      "summary": "A new study examines how lower body strength changes in runners as they age. An orthopedist shares how to keep them strong. The post New Research Shows Why Running Takes More Energy as We Get Older appeared first on Outside Online .",
-      "_excerpt": "A new study examines how lower body strength changes in runners as they age. An orthopedist shares how to keep them strong. The post New Research Shows Why Running Takes More Energy as We Get Older appeared first on Outside Online .",
-      "date_published": "2026-11-19T10:02:04+00:00",
-      "authors": [
-        {
-          "name": "Outside Online",
-          "url": "https://www.outsideonline.com"
-        }
-      ],
-      "ai_score": 37,
-      "_quality": 63,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 38,
-      "_theme_score_raw": 4,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 38,
-      "_keyword_matches": 0,
-      "_category": "wellness",
-      "_source_category": "wellness",
-      "_is_bonus": true,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News+",
-      "_boosted_score": 37
-    },
-    "held_date": "2026-12-01",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
   "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/": {
     "article": {
       "id": "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/",
@@ -960,96 +496,6 @@
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
     "status": "aired_early"
-  },
-  "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world": {
-    "article": {
-      "id": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1047388/a-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world",
-      "title": "[The Verge] Anthropic says its AI hasn\u2019t broken current encryption standards",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fai-artificial-intelligence%2F1047388%2Fa-mystery-cybersecurity-paper-is-sowing-panic-in-the-ai-world\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nEarly Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
-      "summary": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research,",
-      "_excerpt": "Early Sunday morning (or late Saturday night), Anthropic software engineer Steve Weis posted a cryptic message on X: \"Cryptography Incident Review Group,\" followed by a link to a bare-bones website. The site listed \"a group of cryptographers\" from institutions like Stanford, MIT, and IBM Research, whose goal was dealing with advances in the field, including [\u2026]",
-      "date_published": "2026-11-30T23:06:28+00:00",
-      "authors": [
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 83,
-      "_relevance": 80,
-      "_local": 0,
-      "_theme_score": 44,
-      "_theme_score_raw": 5,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 45,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News",
-      "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-03T06:15:00.751369+00:00"
-      },
-      "_boosted_score": 65
-    },
-    "held_date": "2026-12-04",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
-  },
-  "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/": {
-    "article": {
-      "id": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
-      "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/",
-      "title": "[MIT Technology Review] Here\u2019s what you need to know about AI\u2019s potential threat to encryption",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.technologyreview.com%2F2026%2F11%2F30%2F1150115%2Fexplain-ai-potential-threat-encryption%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nMIT Technology Review\u00a0Explains:\u00a0Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next.\u00a0You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
-      "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers",
-      "_excerpt": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what\u2019s coming next. You can read more from the series here. A frontier lab is rumored to be sitting on a mathematical breakthrough that makes factoring large numbers far easier than previously thought. If true, this could have\u2026",
-      "date_published": "2026-11-30T16:40:30+00:00",
-      "authors": [
-        {
-          "name": "MIT Technology Review",
-          "url": "https://www.technologyreview.com"
-        }
-      ],
-      "ai_score": 61,
-      "_quality": 80,
-      "_relevance": 75,
-      "_local": 0,
-      "_theme_score": 41,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 47,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-12-02T06:12:31.481588+00:00"
-      },
-      "_boosted_score": 61
-    },
-    "held_date": "2026-12-03",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
   },
   "https://www.realagriculture.com/2026/12/from-fencing-to-forage-new-program-offers-up-to-25000-for-prairie-livestock-producers/": {
     "article": {
@@ -1093,7 +539,8 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.feedstuffs.com/policy/boozman-rallies-congress-to-finish-farm-bill": {
     "article": {
@@ -1142,14 +589,15 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.hobbyfarms.com/wind-chill-livestock/": {
     "article": {
       "id": "https://www.hobbyfarms.com/wind-chill-livestock/",
       "url": "https://www.hobbyfarms.com/wind-chill-livestock/",
       "title": "[Hobby Farms] Wind Chill: How Winter Wind Affects Livestock",
-      "content_html": "<img src=\"https://img.hobbyfarms.com/wind-chill-scaled.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hobbyfarms.com%2Fwind-chill-livestock%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026]</p>\n<p>The post <a href=\"https://www.hobbyfarms.com/wind-chill-livestock/\">Wind Chill: How Winter Wind Affects Livestock</a> appeared first on <a href=\"https://www.hobbyfarms.com\">Hobby Farms</a>.</p>",
+      "content_html": "<img src=\"https://img.hobbyfarms.com/wind-chill-scaled.jpeg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.hobbyfarms.com%2Fwind-chill-livestock%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026]</p>\n<p>The post <a href=\"https://www.hobbyfarms.com/wind-chill-livestock/\">Wind Chill: How Winter Wind Affects Livestock</a> appeared first on <a href=\"https://www.hobbyfarms.com\">Hobby Farms</a>.</p>",
       "summary": "Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help",
       "_excerpt": "Wind chill affects livestock by increasing the amount of body heat animals lose to the surrounding air. While a thermometer measures actual air temperature, wind makes cold conditions more challenging for chickens, sheep, cattle, goats and horses. Understanding how wind affects livestock can help farmers prepare barns, shelters and windbreaks to protect animals during winter [\u2026] The post Wind Chill: How Winter Wind Affects Livestock appeared first on Hobby Farms .",
       "date_published": "2026-12-02T19:19:16+00:00",
@@ -1163,11 +611,11 @@
       "_quality": 50,
       "_relevance": 75,
       "_local": 30,
-      "_theme_score": 77,
-      "_theme_score_raw": 18,
+      "_theme_score": 68,
+      "_theme_score_raw": 8,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 56,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -1175,25 +623,26 @@
       "_niche": false,
       "image": "https://img.hobbyfarms.com/wind-chill-scaled.jpeg",
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-04T06:13:10.397312+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-06T06:08:13.740310+00:00"
       },
       "_boosted_score": 61
     },
-    "held_date": "2026-12-05",
+    "held_date": "2026-12-07",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/": {
     "article": {
       "id": "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/",
       "url": "https://www.resilience.org/stories/2026-12-01/seed-banks-buffer-central-american-farmers-against-climate-change/",
       "title": "[Resilience.org] Seed banks buffer Central American farmers against climate change",
-      "content_html": "<img src=\"https://www.resilience.org/wp-content/uploads/2026/12/Seed-Banks_1400x840-1024x683.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.resilience.org%2Fstories%2F2026-12-01%2Fseed-banks-buffer-central-american-farmers-against-climate-change%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nHeirloom seeds can bolster the resilience of rural farming communities.",
+      "content_html": "<img src=\"https://www.resilience.org/wp-content/uploads/2026/12/Seed-Banks_1400x840-1024x683.jpg\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.resilience.org%2Fstories%2F2026-12-01%2Fseed-banks-buffer-central-american-farmers-against-climate-change%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nHeirloom seeds can bolster the resilience of rural farming communities.",
       "summary": "Heirloom seeds can bolster the resilience of rural farming communities.",
       "_excerpt": "Heirloom seeds can bolster the resilience of rural farming communities.",
       "date_published": "2026-12-01T08:00:16+00:00",
@@ -1207,11 +656,11 @@
       "_quality": 65,
       "_relevance": 80,
       "_local": 0,
-      "_theme_score": 87,
-      "_theme_score_raw": 24,
+      "_theme_score": 84,
+      "_theme_score_raw": 22,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 60,
+      "_composite_podcast": 53,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -1220,61 +669,19 @@
       "_thin_body": true,
       "image": "https://www.resilience.org/wp-content/uploads/2026/12/Seed-Banks_1400x840-1024x683.jpg",
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-03T06:15:00.751369+00:00"
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-06T06:08:13.740310+00:00"
       },
       "_boosted_score": 61
     },
-    "held_date": "2026-12-04",
+    "held_date": "2026-12-07",
     "target_date": "2026-12-08",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
-    "status": "held"
-  },
-  "https://newatlas.com/physics/physicists-flip-atom-experiment/": {
-    "article": {
-      "id": "https://newatlas.com/physics/physicists-flip-atom-experiment/",
-      "url": "https://newatlas.com/physics/physicists-flip-atom-experiment/",
-      "title": "[New Atlas] Physicists flip an atom's magnetic heart in 'impossible' experiment",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fphysics%2Fphysicists-flip-atom-experiment%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Graphic of nuclear spin\" src=\"https://assets.newatlas.com/dims4/default/e565028/2147483647/strip/true/crop/2000x1500+0+0/resize/1280x960!/format/webp/quality/90/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F11%2Fdd%2Fa3e663404bb3ab4ee8efaf740dcd%2Fnuclear-spin-experiment.jpg\"/><p>A magnetic switch buried deep within an atom\u2019s heart has been flipped in a baffling new experiment, giving physicists both a mystery to solve and potentially a handy new tool in quantum technology.</p><p><a href=\"https://newatlas.com/physics/physicists-flip-atom-experiment/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://refractor.io/physics/\">Physics</a>, <a href=\"https://refractor.io/science/\">Science</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/electrons/\" rel=\"tag\">Electrons</a>, <a href=\"https://newatlas.com/tag/nucleus/\" rel=\"tag\">Nucleus</a>, <a href=\"https://newatlas.com/tag/quantum-mechanics/\" rel=\"tag\">Quantum Mechanics</a>, <a href=\"https://newatlas.com/tag/electromagnetic/\" rel=\"tag\">Electromagnetic</a>, <a href=\"https://newatlas.com/tag/delft-university-of-technology/\" rel=\"tag\">Delft University of Technology</a>, <a href=\"https://newatlas.com/tag/physics/\" rel=\"tag\">Physics</a>, <a href=\"https://newatlas.com/tag/experimental/\" rel=\"tag\">Experimental</a></p></p>",
-      "summary": "A magnetic switch buried deep within an atom\u2019s heart has been flipped in a baffling new experiment, giving physicists both a mystery to solve and potentially a handy new tool in quantum technology. Continue Reading Category: Physics , Science Tags: Electrons , Nucleus , Quantum Mechanics ,",
-      "_excerpt": "A magnetic switch buried deep within an atom\u2019s heart has been flipped in a baffling new experiment, giving physicists both a mystery to solve and potentially a handy new tool in quantum technology. Continue Reading Category: Physics , Science Tags: Electrons , Nucleus , Quantum Mechanics , Electromagnetic , Delft University of Technology , Physics , Experimental",
-      "date_published": "2026-11-20T01:03:00+00:00",
-      "authors": [
-        {
-          "name": "New Atlas",
-          "url": "https://newatlas.com"
-        }
-      ],
-      "ai_score": 28,
-      "_quality": 65,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 41,
-      "_theme_score_raw": 3,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 47,
-      "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
-      "_is_bonus": true,
-      "_niche": false,
-      "_cross_theme": {
-        "day": "tuesday",
-        "label": "Working Lands & Industry",
-        "shown_at": "2026-12-01T06:11:47.927252+00:00"
-      },
-      "_boosted_score": 28
-    },
-    "held_date": "2026-12-03",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-08"
   },
   "https://blog.adafruit.com/2026/11/24/running-a-pirate-time-radio-station/": {
     "article": {
@@ -1312,44 +719,6 @@
     "target_weekday": 2,
     "target_focus_slug": "vehicles-field-gear",
     "target_focus_name": "Vehicles & Field Gear",
-    "status": "held"
-  },
-  "https://www.themarginalian.org/2026/12/01/traversal-blue/": {
-    "article": {
-      "id": "https://www.themarginalian.org/2026/12/01/traversal-blue/",
-      "url": "https://www.themarginalian.org/2026/12/01/traversal-blue/",
-      "title": "[The Marginalian] How Blue Is Blue: The Color of Wonder and the Chemical Code of Creation",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.themarginalian.org%2F2026%2F12%2F01%2Ftraversal-blue%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThis essay is adapted from Traversal. We look at a thing \u2014 a bird, a ball, a planet \u2014 and perceive it to be a certain color. But what we are really seeing is the color that does not inhere in it\u2014the portion of the spectrum it shirks, the wavelength of light it reflects back unabsorbed. Our world appears a swirling miracle of blue, but its blueness is only a perceptual phenomenon arising from how our particular atmosphere, with its particular chemistry and its insentient stubbornness toward a particular portion of the spectrum, absorbs and reflects light. In the living\u2026\u00a0<a class=\"h3 read_on\" href=\"https://www.themarginalian.org/2026/12/01/traversal-blue/\">read\u00a0article</a>",
-      "summary": "This essay is adapted from Traversal. We look at a thing \u2014 a bird, a ball, a planet \u2014 and perceive it to be a certain color. But what we are really seeing is the color that does not inhere in it\u2014the portion of the spectrum it shirks, the wavelength of light it reflects back unabsorbed. Our world",
-      "_excerpt": "This essay is adapted from Traversal. We look at a thing \u2014 a bird, a ball, a planet \u2014 and perceive it to be a certain color. But what we are really seeing is the color that does not inhere in it\u2014the portion of the spectrum it shirks, the wavelength of light it reflects back unabsorbed. Our world appears a swirling miracle of blue, but its blueness is only a perceptual phenomenon arising from how our particular atmosphere, with its particular chemistry and its insentient stubbornness toward a particular portion of the spectrum, absorbs and reflects light. In the living\u2026 read article",
-      "date_published": "2026-12-01T21:31:57+00:00",
-      "authors": [
-        {
-          "name": "The Marginalian",
-          "url": "https://www.themarginalian.org"
-        }
-      ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 75,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 69,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 60
-    },
-    "held_date": "2026-12-04",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   },
   "https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/": {
@@ -1476,44 +845,239 @@
     "target_focus_name": "Wildfire & Climate Resilience",
     "status": "held"
   },
-  "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html": {
+  "https://www.thehindu.com/sci-tech/energy-and-environment/un-climate-body-sets-out-reforms-after-collapse-of-cop31-talks/article71777407.ece": {
     "article": {
-      "id": "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html",
-      "url": "https://www.lemonde.fr/en/environment/article/2026/12/04/europe-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html",
-      "title": "[lemonde.fr] 2026 heat, drought and floods cut EU output by \u20ac112 billion",
-      "content_html": "<img src=\"https://kagiproxy.com/img/8RLcGbOvNqVyllTfTDbiRsOAZhmWozM7RNugz6vvCnVwuT2bRerjKmbv4ouamVoQxavljWTmFdA8qQ6GSVA4m_mhA06gNs-YP3GPqpa3kiG5yXQK_KGZVrrMGVxX9bpv7CmPpH4JoaxAMjxvF-5YMF-A5SKtfyH6IASXlBIuTJmq_suthHvtYIbsUSpkK7U7M6pis2seFfW-Je2wVz2TvjaDk4Fco-0nNBGFS7wzoFmNDLoNPhBFRRtE77qt9H0JfcRQXDQVHcp1cVA\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.lemonde.fr%2Fen%2Fenvironment%2Farticle%2F2026%2F12%2F04%2Feurope-s-hottest-summer-on-record-estimated-to-cost-nearly-112-billion-with-france-hardest-hit_6794779_114.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nHeatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025. Researchers project that the effects of this summer\u2019s weather will persist, with annual output losses reaching \u20ac304 billion by 2030.\n\nExtreme weather affected 718 of the EU\u2019s 1,104 regions, about two-thirds, compared with one-quarter in 2025. Heatwaves reached 630 regions, up from 96. The researchers attribute this year\u2019s losses to heat (\u20ac58 billion), drought (\u20ac50 billion) and flooding (\u20ac4 billion). They say lost productivity, reduced investment and disruptions to economic activity can persist beyond the immediate physical damage.\n\nThe study combined summer weather data with historical relationships between weather and regional economic output to estimate losses against a hypothetical scenario with normal weather. Its authors said the estimates are likely conservative because they exclude wildfires and the combined effects of simultaneous heat and drought. The research appeared in Nature\u2019s journal Communications Earth &amp; Environment.",
-      "summary": "Heatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025.",
-      "_excerpt": "Heatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025. Researchers project that the effects of this summer\u2019s weather will persist, with annual output losses reaching \u20ac304 billion by 2030 (theguardian.com, lemonde.fr, insiderpaper.com). Extreme weather affected 718 of the EU\u2019s 1,104 regions, about two-thirds, compared with one-quarter in 2025. Heatwaves reached 630 regions, up from 96. The researchers attribute this year\u2019s losses to heat (\u20ac58 billion), drought (\u20ac50 billion) and flooding (\u20ac4 billion). They say lost productivity, reduced investment and disruptions to economic activity can persist beyond the immediate physical damage (insiderpaper.com, thejournal.ie, greencentralbanking.com). The study combined summer weather data with historical relationships between weather and regional economic output to estimate losses against a hypothetical scenario with normal weather. Its authors said the estimates are likely conservative because they exclude wildfires and the combined effects of simultaneous heat and drought. The research appeared in Nature\u2019s journal Communications Earth & Environment (theguardian.com, faz.net). National losses: France had the largest estimated 2026 loss at \u20ac29 billion, followed by Germany at \u20ac24 billion, Italy at \u20ac23 billion and Spain at \u20ac16 billion (insiderpaper.com, libertatea.ro). Regional exposure: By 2030, output in the hardest-hit southern and southeastern European economies could be 4% to 6% below a scenario without extreme weather; estimates for specific areas exceed 8% (theguardian.com, ertnews.gr). Food prices: Researchers estimate summer heat could add 0.3 to 0.8 percentage points to euro-area food inflation over the following year, with fresh-food inflation as much as 1.6 points higher in France, Italy",
-      "date_published": "2026-12-04T04:16:19+00:00",
+      "id": "https://www.thehindu.com/sci-tech/energy-and-environment/un-climate-body-sets-out-reforms-after-collapse-of-cop31-talks/article71777407.ece",
+      "url": "https://www.thehindu.com/sci-tech/energy-and-environment/un-climate-body-sets-out-reforms-after-collapse-of-cop31-talks/article71777407.ece",
+      "title": "[thehindu.com] UN climate body plans reforms after COP31 fails to agree on action",
+      "content_html": "<img src=\"https://kagiproxy.com/img/_yj37Uonpa83Rvcu1XnMjdSI0Jylt6U4sg4HCp748DOOwBT7g27IBkuaE2Bhd2rOqu4KJxb1dy_Nt_R_Zp6Fhe03kC2EJqvu3a74Pu0LdC4or5ArBmcbu_KGaDjnw9tlDMzAJOper365fu4ysWaFvWqBzBZiUPn57zCpoCRNykCt1J5gbeKo8rB2b1nV8JAnfcaKPGDjr2N4ey9zeLLkZKBagnDkelFCVBTNGJZ_VmRR-s3YmO7ahvX2_h18\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.thehindu.com%2Fsci-tech%2Fenergy-and-environment%2Fun-climate-body-sets-out-reforms-after-collapse-of-cop31-talks%2Farticle71777407.ece\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nUN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate more closely with successive summit presidencies, advise them on priorities and negotiating strategies, and expand year-round diplomacy to identify barriers. The summit collapsed after countries split over a draft that omitted a call to transition away from fossil fuels and left adaptation funding unresolved; the European Union and other parties rejected it as too weak.\n\nCheap solar and concern about imported fuels are helping drive clean-energy investment. Renewables generated nearly 34% of global electricity last year, compared with coal\u2019s 33%, according to Ember. About 80 countries also backed a voluntary pledge to raise electricity\u2019s share of global energy consumption from roughly 21% to 35% by 2035. Stiell identified COP32 in Ethiopia as the next test of continuity between climate summits.",
+      "summary": "UN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate",
+      "_excerpt": "UN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate more closely with successive summit presidencies, advise them on priorities and negotiating strategies, and expand year-round diplomacy to identify barriers. The summit collapsed after countries split over a draft that omitted a call to transition away from fossil fuels and left adaptation funding unresolved; the European Union and other parties rejected it as too weak (thehindu.com, eco-business.com). Cheap solar and concern about imported fuels are helping drive clean-energy investment. Renewables generated nearly 34% of global electricity last year, compared with coal\u2019s 33%, according to Ember (pbs.org). About 80 countries also backed a voluntary pledge to raise electricity\u2019s share of global energy consumption from roughly 21% to 35% by 2035 (pbs.org). Stiell identified COP32 in Ethiopia as the next test of continuity between climate summits (eco-business.com). Adaptation funding: Negotiators at COP31 dropped a proposed floor of at least $120 billion a year for adaptation in developing countries, retaining a pledge to triple finance by 2035 without setting a baseline (eco-business.com). Transition mechanism: Countries extended the just-transition work programme for three years and agreed to phase in a mechanism, but removed explicit human-rights references from the decision, Resource Justice Network said (eco-business.com). Clean power costs: Renewables accounted for more than 85% of new global power capacity added last year, and over 90% of new renewable projects generated electricity more cheaply than fossil-fuel alternatives, Stiell said (eco-business.com). Solar demand: Bangkok-area rooftop installer Chaiwat Solar Cell was booked through February, with its owner",
+      "date_published": "2026-12-04T13:56:28+00:00",
       "authors": [
         {
-          "name": "lemonde.fr",
-          "url": "https://www.lemonde.fr"
+          "name": "thehindu.com",
+          "url": "https://www.thehindu.com"
         }
       ],
-      "ai_score": 60,
-      "_quality": 0,
-      "_relevance": 0,
+      "ai_score": 30,
+      "_quality": 60,
+      "_relevance": 30,
+      "_local": 0,
+      "_theme_score": 70,
+      "_theme_score_raw": 18,
+      "_kite_sources": 6,
+      "_kite_context": "Where: Antalya, T\u00fcrkiye\nPerspective: UN Climate Change: Stiell said the secretariat would focus more on implementing existing commitments and increasingly measure success by changes outside negotiating rooms (thehindu.com). (The Hindu)\nPerspective: Harjeet Singh, climate campaigner: Singh welcomed Stiell\u2019s candid assessment but argued procedural changes would not deliver results without governments\u2019 intent, finance and concrete action (eco-business.com). (Eco-Business)\nPerspective: Simon Pirani: He argued the summit\u2019s collapse reflected structural limits in climate negotiations and criticized reliance on carbon capture and net-zero pathways as substitutes for emissions cuts (links.org.au). (Links International Journal of Socialist Renewal)\nQuote: \"Now is the time to build on what works, while acknowledging that the next phase of global climate cooperation demands a stronger, more strategic and more impactful multilateral process\" (Simon Stiell, executive secretary of UN Climate Change, The Hindu)\nTimeline: 2025: Countries agreed to triple adaptation finance by 2035 at COP30 (eco-business.com)\nTimeline: 20 November 2026: Activists staged a silent protest against a proposed summit text (leparisien.fr)\nTimeline: 22 November 2026: COP31 closed after a record-length summit without an overarching pact (eco-business.com)\nTimeline: 3 December 2026: Simon Stiell outlined changes to the UN climate secretariat\u2019s work (thehindu.com, eco-business.com)",
+      "_composite_podcast": 66,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/_yj37Uonpa83Rvcu1XnMjdSI0Jylt6U4sg4HCp748DOOwBT7g27IBkuaE2Bhd2rOqu4KJxb1dy_Nt_R_Zp6Fhe03kC2EJqvu3a74Pu0LdC4or5ArBmcbu_KGaDjnw9tlDMzAJOper365fu4ysWaFvWqBzBZiUPn57zCpoCRNykCt1J5gbeKo8rB2b1nV8JAnfcaKPGDjr2N4ey9zeLLkZKBagnDkelFCVBTNGJZ_VmRR-s3YmO7ahvX2_h18",
+      "_boosted_score": 30,
+      "_body": "UN Climate Change, the United Nations body supporting annual climate negotiations, said Dec. 3 it would revise its operations after the COP31 climate summit ended in Antalya without a political deal on faster climate action. Executive Secretary Simon Stiell said the secretariat would coordinate more closely with successive summit presidencies, advise them on priorities and negotiating strategies, and expand year-round diplomacy to identify barriers. The summit collapsed after countries split over a draft that omitted a call to transition away from fossil fuels and left adaptation funding unresolved; the European Union and other parties rejected it as too weak (thehindu.com, eco-business.com). Cheap solar and concern about imported fuels are helping drive clean-energy investment. Renewables generated nearly 34% of global electricity last year, compared with coal\u2019s 33%, according to Ember (pbs.org). About 80 countries also backed a voluntary pledge to raise electricity\u2019s share of global energy consumption from roughly 21% to 35% by 2035 (pbs.org). Stiell identified COP32 in Ethiopia as the next test of continuity between climate summits (eco-business.com). Adaptation funding: Negotiators at COP31 dropped a proposed floor of at least $120 billion a year for adaptation in developing countries, retaining a pledge to triple finance by 2035 without setting a baseline (eco-business.com). Transition mechanism: Countries extended the just-transition work programme for three years and agreed to phase in a mechanism, but removed explicit human-rights references from the decision, Resource Justice Network said (eco-business.com). Clean power costs: Renewables accounted for more than 85% of new global power capacity added last year, and over 90% of new renewable projects generated electricity more cheaply than fossil-fuel alternatives, Stiell said (eco-business.com). Solar demand: Bangkok-area rooftop installer Chaiwat Solar Cell was booked through February, with its owner"
+    },
+    "held_date": "2026-12-06",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://lethbridgeherald.com/news/national-news/2026/12/04/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/": {
+    "article": {
+      "id": "https://lethbridgeherald.com/news/national-news/2026/12/04/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/",
+      "url": "https://lethbridgeherald.com/news/national-news/2026/12/04/climate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault/",
+      "title": "[lethbridgeherald.com] Carney says Canada will miss 2030 emissions target, shifts climate plan",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Flethbridgeherald.com%2Fnews%2Fnational-news%2F2026%2F12%2F04%2Fclimate-plan-based-on-hope-and-a-prayer-former-environment-minister-guilbeault%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPrime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators. Carney said the country cannot meet its goals by banning gas-powered cars or raising household costs during global price shocks; the agenda emphasizes clean power, energy productivity and technology.\n\nFormer environment ministers Steven Guilbeault and Catherine McKenna criticized the approach, arguing that it relies too heavily on hoped-for emissions reductions and innovation. The government says it remains committed to fighting climate change. Keean Nembhard, a spokesperson for Environment Minister Julie Dabrusin, described the agenda as a foundation for expanding clean power and electricity.",
+      "summary": "Prime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators. Carney said the country cannot meet its goals by banning gas-powered cars or",
+      "_excerpt": "Prime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators (lethbridgeherald.com, thestar.com). Carney said the country cannot meet its goals by banning gas-powered cars or raising household costs during global price shocks; the agenda emphasizes clean power, energy productivity and technology (lethbridgeherald.com). Former environment ministers Steven Guilbeault and Catherine McKenna criticized the approach, arguing that it relies too heavily on hoped-for emissions reductions and innovation. The government says it remains committed to fighting climate change. Keean Nembhard, a spokesperson for Environment Minister Julie Dabrusin, described the agenda as a foundation for expanding clean power and electricity (lethbridgeherald.com, thestar.com). Earlier targets: In 2021, Canada pledged to cut emissions 40% to 45% below 2005 levels by 2030, replacing an earlier 30% reduction target (lethbridgeherald.com, thestar.com). Emissions outlook: Federal projections published a year earlier showed a best-case emissions reduction of 28% by 2030, while the national inventory found reductions had slowed to almost zero in 2024 (lethbridgeherald.com, thestar.com). Public opinion: A Leger survey conducted Nov. 27-29 found just over half of respondents thought Carney was doing a good job on climate, and 41% wanted climate change to remain a federal priority; the poll preceded his announcement (lethbridgeherald.com, thestar.com).",
+      "date_published": "2026-12-04T21:53:50+00:00",
+      "authors": [
+        {
+          "name": "lethbridgeherald.com",
+          "url": "https://lethbridgeherald.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 72,
+      "_relevance": 62,
+      "_local": 15,
+      "_theme_score": 69,
+      "_theme_score_raw": 15,
+      "_kite_sources": 3,
+      "_kite_context": "Perspective: Steven Guilbeault, former environment minister: He said nearly half of the policy rests on hope and argued that the United States under President Donald Trump would outperform Canada on emissions by 2030 (lethbridgeherald.com). (The Canadian Press)\nQuote: \"This plan actually makes it cheaper for oil and gas companies to pollute at the same time that Canadians are paying more for oil and gas to heat their homes and fuel their cars.\" (Catherine McKenna, former environment minister, The Canadian Press)",
+      "_composite_podcast": 66,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 55,
+      "_body": "Prime Minister Mark Carney said Canada will miss its 2030 greenhouse-gas target and announced a new Net-Zero Action Agenda, which will track progress toward net-zero emissions by 2050 using year-over-year indicators (lethbridgeherald.com, thestar.com). Carney said the country cannot meet its goals by banning gas-powered cars or raising household costs during global price shocks; the agenda emphasizes clean power, energy productivity and technology (lethbridgeherald.com). Former environment ministers Steven Guilbeault and Catherine McKenna criticized the approach, arguing that it relies too heavily on hoped-for emissions reductions and innovation. The government says it remains committed to fighting climate change. Keean Nembhard, a spokesperson for Environment Minister Julie Dabrusin, described the agenda as a foundation for expanding clean power and electricity (lethbridgeherald.com, thestar.com). Earlier targets: In 2021, Canada pledged to cut emissions 40% to 45% below 2005 levels by 2030, replacing an earlier 30% reduction target (lethbridgeherald.com, thestar.com). Emissions outlook: Federal projections published a year earlier showed a best-case emissions reduction of 28% by 2030, while the national inventory found reductions had slowed to almost zero in 2024 (lethbridgeherald.com, thestar.com). Public opinion: A Leger survey conducted Nov. 27-29 found just over half of respondents thought Carney was doing a good job on climate, and 41% wanted climate change to remain a federal priority; the poll preceded his announcement (lethbridgeherald.com, thestar.com)."
+    },
+    "held_date": "2026-12-06",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://www.livescience.com/space/astronomy/the-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests": {
+    "article": {
+      "id": "https://www.livescience.com/space/astronomy/the-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests",
+      "url": "https://www.livescience.com/space/astronomy/the-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests",
+      "title": "[livescience.com] Webb finds oldest \u201clittle red dot\u201d candidate, 450 million years after Big Bang",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.livescience.com%2Fspace%2Fastronomy%2Fthe-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAstronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind. Researchers confirmed when it existed by analyzing its light.\n\nSome of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed.",
+      "summary": "Astronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind. Researchers confirmed when it existed by analyzing its light. Some of the signal is",
+      "_excerpt": "Astronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind (wired.com). Researchers confirmed when it existed by analyzing its light (wired.com). Some of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed (wired.com). Possible black hole: If the black-hole interpretation holds, CW-LRD-z10 could provide evidence about precursors to the supermassive black holes now found at galaxy centers (wired.com). Competing explanations: Other proposed explanations for little red dots include early stages of galaxy formation, protostars and theoretical \u201cblack hole stars\u201d powered by active black holes inside dense gas cocoons (wired.com, indiavision.com).",
+      "date_published": "2026-12-05T16:30:00+00:00",
+      "authors": [
+        {
+          "name": "livescience.com",
+          "url": "https://www.livescience.com"
+        }
+      ],
+      "ai_score": 39,
+      "_quality": 75,
+      "_relevance": 40,
+      "_local": 0,
+      "_theme_score": 68,
+      "_theme_score_raw": 8,
+      "_kite_sources": 3,
+      "_kite_context": "",
+      "_composite_podcast": 58,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 39,
+      "_body": "Astronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind (wired.com). Researchers confirmed when it existed by analyzing its light (wired.com). Some of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed (wired.com). Possible black hole: If the black-hole interpretation holds, CW-LRD-z10 could provide evidence about precursors to the supermassive black holes now found at galaxy centers (wired.com). Competing explanations: Other proposed explanations for little red dots include early stages of galaxy formation, protostars and theoretical \u201cblack hole stars\u201d powered by active black holes inside dense gas cocoons (wired.com, indiavision.com)."
+    },
+    "held_date": "2026-12-07",
+    "target_date": "2026-12-20",
+    "target_weekday": 6,
+    "target_focus_slug": "sky-cosmos",
+    "target_focus_name": "Sky & Cosmos",
+    "status": "held"
+  },
+  "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out": {
+    "article": {
+      "id": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
+      "url": "https://www.techradar.com/pro/could-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out",
+      "title": "[TechRadar] Could wood replace metal in future spacecraft? Swiss firm is sending four wooden samples to the ISS to find out",
+      "content_html": "<img src=\"https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.techradar.com%2Fpro%2Fcould-wood-replace-metal-in-future-spacecraft-swiss-firm-is-sending-four-wooden-samples-to-the-iss-to-find-out\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSwiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
+      "summary": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
+      "_excerpt": "Swiss researchers are testing four densified wood samples outside the ISS to determine whether timber could replace aluminum in future spacecraft.",
+      "date_published": "2026-12-07T00:05:00+00:00",
+      "authors": [
+        {
+          "name": "TechRadar",
+          "url": "https://www.techradar.com"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 70,
+      "_relevance": 60,
       "_local": 0,
       "_theme_score": 79,
-      "_theme_score_raw": 22,
-      "_kite_sources": 21,
-      "_kite_context": "Perspective: Felix Pretis, University of Oxford climate econometrist: Pretis, who was not involved in the study, said early estimates of heat\u2019s contribution to food prices could feed directly into inflation forecasts and help direct aid to the hardest-hit regions (The Guardian)\nPerspective: Manuel Linsenmeier, Goethe University Frankfurt environmental economist: Linsenmeier described the method as a useful tool for quasi-real-time analysis, while cautioning that existing studies may miss costs because some impact mechanisms remain poorly (Frankfurter Allgemeine Zeitung)\nPerspective: Maximilian Auffhammer, University of California, Berkeley agricultural and resource economist: Auffhammer said the estimates should indicate possible magnitudes and regional differences rather than be treated as precise forecasts for individual economic (Frankfurter Allgemeine Zeitung)\nQuote: \"Extreme heat in the summer is a climate story, it\u2019s a health story, of course, but it\u2019s also a cost-of-living story.\" (Friderike Kuik, lead economist at the European Central Bank, Insider Paper)\nTimeline: 2025: Researchers estimated \u20ac43 billion in EU output losses from summer weather (theguardian.com, insiderpaper.com)\nTimeline: June 2026: The study\u2019s assessment period began for summer weather and economic impacts (lemonde.fr)\nTimeline: 3 December 2026: The study appeared in Communications Earth & Environment (theguardian.com, greencentralbanking.com)",
-      "_composite_podcast": 71,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 50,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/88RKkWhNKYNtB8uLhXN5mU-1920-80.png",
+      "_boosted_score": 50
+    },
+    "held_date": "2026-12-07",
+    "target_date": "2026-12-15",
+    "target_weekday": 1,
+    "target_focus_slug": "forestry",
+    "target_focus_name": "Forestry & Timber",
+    "status": "held"
+  },
+  "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/": {
+    "article": {
+      "id": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
+      "url": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
+      "title": "[My Cariboo Now] DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317921%2Fnews%2Findigenous%2Fdripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"337\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/Pam.jpg?fit=599%2C337&amp;quality=89&amp;ssl=1\" width=\"599\"/>Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province.</p>\n<p>The post <a href=\"https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/\">DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
+      "summary": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province. The post DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says appeared first on My",
+      "_excerpt": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province. The post DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says appeared first on My Cariboo Now .",
+      "date_published": "2026-12-08T03:31:02+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 81,
+      "_quality": 75,
+      "_relevance": 88,
+      "_local": 65,
+      "_theme_score": 93,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 81,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
-      "image": "https://kagiproxy.com/img/8RLcGbOvNqVyllTfTDbiRsOAZhmWozM7RNugz6vvCnVwuT2bRerjKmbv4ouamVoQxavljWTmFdA8qQ6GSVA4m_mhA06gNs-YP3GPqpa3kiG5yXQK_KGZVrrMGVxX9bpv7CmPpH4JoaxAMjxvF-5YMF-A5SKtfyH6IASXlBIuTJmq_suthHvtYIbsUSpkK7U7M6pis2seFfW-Je2wVz2TvjaDk4Fco-0nNBGFS7wzoFmNDLoNPhBFRRtE77qt9H0JfcRQXDQVHcp1cVA",
-      "_boosted_score": 60,
-      "_body": "Heatwaves, droughts and floods across the European Union this summer reduced estimated economic output by \u20ac112 billion in 2026, or 0.66% of EU gross value added, according to a study published Dec. 3. The estimated loss is about 2.5 times the \u20ac43 billion attributed to the summer of 2025. Researchers project that the effects of this summer\u2019s weather will persist, with annual output losses reaching \u20ac304 billion by 2030 (theguardian.com, lemonde.fr, insiderpaper.com). Extreme weather affected 718 of the EU\u2019s 1,104 regions, about two-thirds, compared with one-quarter in 2025. Heatwaves reached 630 regions, up from 96. The researchers attribute this year\u2019s losses to heat (\u20ac58 billion), drought (\u20ac50 billion) and flooding (\u20ac4 billion). They say lost productivity, reduced investment and disruptions to economic activity can persist beyond the immediate physical damage (insiderpaper.com, thejournal.ie, greencentralbanking.com). The study combined summer weather data with historical relationships between weather and regional economic output to estimate losses against a hypothetical scenario with normal weather. Its authors said the estimates are likely conservative because they exclude wildfires and the combined effects of simultaneous heat and drought. The research appeared in Nature\u2019s journal Communications Earth & Environment (theguardian.com, faz.net). National losses: France had the largest estimated 2026 loss at \u20ac29 billion, followed by Germany at \u20ac24 billion, Italy at \u20ac23 billion and Spain at \u20ac16 billion (insiderpaper.com, libertatea.ro). Regional exposure: By 2030, output in the hardest-hit southern and southeastern European economies could be 4% to 6% below a scenario without extreme weather; estimates for specific areas exceed 8% (theguardian.com, ertnews.gr). Food prices: Researchers estimate summer heat could add 0.3 to 0.8 percentage points to euro-area food inflation over the following year, with fresh-food inflation as much as 1.6 points higher in France, Italy"
+      "_boosted_score": 81,
+      "_no_deep_dive": true
     },
-    "held_date": "2026-12-05",
-    "target_date": "2026-12-06",
-    "target_weekday": 6,
-    "target_focus_slug": "discovery-health",
-    "target_focus_name": "Discovery, Health & How Science Works",
+    "held_date": "2026-12-08",
+    "target_date": "2026-12-10",
+    "target_weekday": 3,
+    "target_focus_slug": "governance-title",
+    "target_focus_name": "Governance, Title & Treaty",
+    "status": "aired_early"
+  },
+  "https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/": {
+    "article": {
+      "id": "https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/",
+      "url": "https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/",
+      "title": "[APTN News] AFN calls for strengthening of First Nations Clean Water Act",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aptnnews.ca%2Fnational-news%2Fafn-calls-for-strengthening-of-first-nations-clean-water-act%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>The national chief of the Assembly of First Nations says the Carney government\u2019s proposed Bill...</p>\n<p>The post <a href=\"https://www.aptnnews.ca/national-news/afn-calls-for-strengthening-of-first-nations-clean-water-act/\">AFN calls for strengthening of First Nations Clean Water Act</a> appeared first on <a href=\"https://www.aptnnews.ca\">APTN News</a>.</p>",
+      "summary": "The national chief of the Assembly of First Nations says the Carney government\u2019s proposed Bill... The post AFN calls for strengthening of First Nations Clean Water Act appeared first on APTN News .",
+      "_excerpt": "The national chief of the Assembly of First Nations says the Carney government\u2019s proposed Bill... The post AFN calls for strengthening of First Nations Clean Water Act appeared first on APTN News .",
+      "date_published": "2026-11-24T23:04:46+00:00",
+      "authors": [
+        {
+          "name": "APTN News",
+          "url": "https://www.aptnnews.ca"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 64,
+      "_theme_score_raw": 16,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 60,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 50
+    },
+    "held_date": "2026-12-08",
+    "target_date": "2026-12-10",
+    "target_weekday": 3,
+    "target_focus_slug": "governance-title",
+    "target_focus_name": "Governance, Title & Treaty",
     "status": "held"
   }
 }
