@@ -624,3 +624,31 @@ def test_negative_cost_rows_are_not_spend():   # M7
 def test_a_negative_projection_blocks_a_cost_raise():   # M7
     v = _val(dict(VAL_DOC, cost=12), projected=-1e9)
     assert not v["auto_ok"] and v["reasons"] == ["cost-bearing change with no spend projection"]
+
+
+def test_a_json_file_too_deep_to_compare_is_refused():   # CodeRabbit on #431: never a crash
+    deep: dict = {}
+    for _ in range(5000):
+        deep = {"x": deep}
+    v = ev.validate_change(VAL_ENV, ["c.json"], {"c.json": (VAL_DOC, dict(VAL_DOC, deep=deep))}, 0.0)
+    assert not v["auto_ok"] and "JSON too deeply nested to compare: c.json" in v["reasons"], v["reasons"]
+
+
+def test_modes_are_checked_at_the_refs_the_json_is_read_from(tmp_path, monkeypatch):   # CodeRabbit on #431
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC})
+    _git(work, "checkout", "--quiet", "main")   # main turns c.json executable after the branch point
+    (work / "c.json").chmod(0o755)
+    _git(work, "commit", "--quiet", "-am", "chmod on main")
+    _git(work, "push", "--quiet", "origin", "main")
+    _git(work, "checkout", "--quiet", "auto-tune/x")
+    (work / "c.json").write_text(json.dumps(dict(VAL_DOC, n=330)))
+    v = _push_branch(work)
+    assert not v["auto_ok"] and "file mode 100755: c.json" in v["reasons"], v["reasons"]
+
+
+def test_a_path_that_is_not_utf8_is_refused_not_a_crash(tmp_path, monkeypatch):   # CodeRabbit on #431
+    import os
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC})
+    (work / os.fsdecode(b"x\xff.json")).write_text("{}")
+    v = _push_branch(work)
+    assert not v["auto_ok"] and "a changed path is not UTF-8" in v["reasons"], v["reasons"]

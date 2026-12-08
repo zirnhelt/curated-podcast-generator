@@ -258,7 +258,9 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
     if not changed_files:
         reasons.append("no change")
     for path in changed_files:
-        if _matches_any(path, env["forbidden_paths"]):
+        if path == NON_UTF8_PATH:
+            reasons.append("a changed path is not UTF-8")
+        elif _matches_any(path, env["forbidden_paths"]):
             reasons.append(f"forbidden path: {path}")
         elif path in proposal_only_files:
             reasons.append(f"proposal_only knob: {proposal_only_files[path]}")
@@ -277,7 +279,12 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
                 reasons.append(f"JSON file added or removed outside the envelope: {path}")
                 continue
             old_doc, new_doc = ({} if d is ABSENT else d for d in (old_doc, new_doc))
-        for key_path, old, new in json_changes(old_doc, new_doc):
+        try:
+            changes = json_changes(old_doc, new_doc)
+        except RecursionError:   # parses, but too deep to walk: never a crash, never auto
+            reasons.append(f"JSON too deeply nested to compare: {path}")
+            continue
+        for key_path, old, new in changes:
             name = _owner(env, path, key_path)
             if name is None:
                 reasons.append(f"key not in the envelope: {path}:{'.'.join(key_path)}")
@@ -767,6 +774,13 @@ def _parsed(ref: str, path: str) -> Any:
 
 
 PLAIN_FILE_MODES = ("100644", "000000")   # a regular file, or no file on that side
+NON_UTF8_PATH = "(a changed path that is not UTF-8)"   # never in the envelope: always refused
+
+
+def _mode(ref: str, path: str) -> str:
+    """The file's mode at a ref; 000000 when it is not there."""
+    out = git("ls-tree", "-z", ref, "--", path)
+    return out.split(" ", 1)[0] if out else "000000"
 
 
 def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[Any, Any]]]:
@@ -778,14 +792,20 @@ def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[Any, Any]]]:
     file that is a symlink or executable on either side is refused, not parsed. (Every
     non-JSON path is refused by validate_change already.)"""
     git("fetch", "--quiet", "origin", "main", branch)
-    raw = git("diff", "--raw", "-z", "--no-renames", f"origin/main...origin/{branch}").split("\0")
+    try:
+        raw = git("diff", "--raw", "-z", "--no-renames", f"origin/main...origin/{branch}").split("\0")
+    except UnicodeDecodeError:   # -z prints paths unquoted: refuse the branch, never crash
+        return [NON_UTF8_PATH], {}
     files: list[str] = []
     docs: dict[str, tuple[Any, Any]] = {}
     for meta, path in zip(raw[0::2], raw[1::2]):
         files.append(path)
         if not path.endswith(".json"):
             continue
-        bad = [m for m in meta.lstrip(":").split()[:2] if m not in PLAIN_FILE_MODES]
+        # The diff's old side is the merge base, but the old JSON is read from origin/main:
+        # check the mode at both refs actually read, too.
+        modes = meta.lstrip(":").split()[:2] + [_mode("origin/main", path), _mode(f"origin/{branch}", path)]
+        bad = [m for m in modes if m not in PLAIN_FILE_MODES]
         if bad:
             docs[path] = (_Refused(f"file mode {bad[0]}"),) * 2
         else:
