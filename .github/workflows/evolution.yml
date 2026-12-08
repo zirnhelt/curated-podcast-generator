@@ -50,6 +50,7 @@ jobs:
       # merged only when pytest is green on its own head (evolution_policy._ci_then_merge).
       # Exit 1 means a change is stuck: back on main first, so the commit below still runs.
       - name: Evaluate measured changes
+        id: evaluate
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -57,15 +58,24 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           rc=0
           python evolution_policy.py evaluate || rc=$?
-          git checkout main
+          git checkout main && echo "on_main=true" >> "$GITHUB_OUTPUT"
           exit "$rc"
 
       # Committed before the proposer runs: evaluate records only yesterday, so a
       # health row lost to a failed proposal is never collected again. Fatal, so
       # the proposer never runs on a night whose evaluation did not reach main. Runs
       # after a red evaluate too (a stuck row); every later step is then skipped.
+      # Never off main: a revert branch's commit must not reach main past its CI gate,
+      # and HEAD must carry nothing origin/main lacks, so only the ledger files leave.
+      - name: Refuse to push commits main does not have
+        id: main_only
+        if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' }}
+        run: |
+          git fetch --quiet origin main
+          test -z "$(git rev-list origin/main..HEAD)"
+
       - name: Commit the evaluation
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.main_only.outcome == 'success' }}
         uses: ./.github/actions/commit-push
         with:
           message: Evolution ledger - ${{ github.run_id }}

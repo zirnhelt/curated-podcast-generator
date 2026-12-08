@@ -1015,7 +1015,7 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
     blocked = retry_blocked(own, entry["knob"], direction, today)
     if holder is not None or blocked is not None:
         delete_branch(repo, branch)
-        why = f"lock held by {holder.get('id') or 'a ledger row with no id'}" if holder else f"retry blocked until {blocked.isoformat()}"
+        why = f"lock held by {holder.get('id') or 'a ledger row with no id'}" if holder is not None else f"retry blocked until {blocked.isoformat()}"
         return finish("skipped", why)
 
     if env["mode"] != "live":
@@ -1096,8 +1096,8 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
     entries = current_entries(read_ledger(LEDGER_PATH))
     closed = []
     for entry in entries:
-        if entry.get("status") != "measuring" or not entry.get("merged_at"):
-            continue
+        if entry.get("status") != "measuring" or not entry.get("merged_at") or not entry.get("id"):
+            continue   # an id-less row still holds the lock; main() warns about it
         merged = date.fromisoformat(str(entry["merged_at"])[:10])
         conf = collect_confounders(repo, datetime.combine(merged, datetime.min.time(), timezone.utc), env,
                                    exclude=tuple(x for x in (entry.get("merge_sha"),) if x))
