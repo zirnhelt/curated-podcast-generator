@@ -23,6 +23,7 @@ Spec: docs/superpowers/specs/2026-12-04-evolution-policy-design.md (super-rss-fe
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import math
 import os
@@ -320,6 +321,7 @@ GRADE_SIGNALS = ("grade", "both")
 # it), and any status nobody planned for.
 CLOSED_STATUSES = ("closed",)
 MERGING_STALE = timedelta(hours=2)   # a reservation older than this lost its run: stuck, red
+MERGING_RELEASE = timedelta(hours=1)   # reconcile frees one this old whose PR never opened
 
 
 def _stale_merging(entry: dict) -> bool:
@@ -405,6 +407,11 @@ def fetch_peer_ledger(url: str, timeout: float = 10, skip_bad: bool = False) -> 
             text = resp.read().decode("utf-8")
     except Exception:  # noqa: BLE001 -- network, 404, TLS: all mean "can't tell"
         return None
+    return _parse_ledger(text, skip_bad)
+
+
+def _parse_ledger(text: str, skip_bad: bool = False) -> Optional[list[dict]]:
+    """Ledger rows from JSONL text; None when a line is unreadable (unless `skip_bad`)."""
     rows = []
     for line in text.splitlines():
         try:
@@ -878,6 +885,25 @@ def reconcile(env: dict, today: date) -> list[dict]:
         append_entry(row, LEDGER_PATH)
         current[str(row["id"])] = row
         added.append(row)
+    # A reservation whose PR never opened: evaluate shares the merge's concurrency group, so
+    # its run is over and the change never reached main. Free it; an open PR stays red.
+    owner = repo.split("/")[0]
+    for known in list(current.values()):
+        if known.get("status") != "merging" or known.get("pr") or not known.get("branch"):
+            continue
+        try:
+            if datetime.now(timezone.utc) - _parse_ts(str(known.get("proposed_at"))) < MERGING_RELEASE:
+                continue
+        except (ValueError, TypeError):
+            pass
+        if gh("GET", f"repos/{repo}/pulls?state=all&head={owner}:{known['branch']}"):
+            continue
+        delete_branch(repo, known["branch"])
+        row = dict(known, status="closed", outcome="proposal",
+                   reason="run died before its PR opened; released by reconcile")
+        print(f"::warning::evolution reservation {known.get('id')} released: its PR never opened")
+        append_entry(row, LEDGER_PATH)
+        added.append(row)
     return added
 
 
@@ -1171,7 +1197,7 @@ def _pr_body(hypothesis: str, metric: str, verdict: dict, history: list[dict]) -
         lines.append("**Why this is a proposal, not an auto-merge:**\n" + "\n".join(f"- {r}" for r in verdict["reasons"]))
     if history:
         lines.append("**This knob's ledger history:**\n" + "\n".join(
-            f"- {h.get('merged_at', '')[:10]} {h.get('old')} → {h.get('new')}: {h.get('outcome')}" for h in history[-5:]))
+            f"- {str(h.get('merged_at') or '')[:10]} {h.get('old')} → {h.get('new')}: {h.get('outcome')}" for h in history[-5:]))
     return "\n\n".join(lines) + FOOTER
 
 
@@ -1223,9 +1249,9 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
     return finish(None, "reserved; merge-reserved runs CI and merges", status="merging")
 
 
-def _open_auto_tune_pr(env: dict) -> Optional[str]:
-    """Why an open auto-tune PR in either repo holds the lock (audit #13), or None.
-    A failed query holds it too: an unseen PR may be mid-CI."""
+def _open_auto_tune_pr(env: dict, ignore: Optional[int] = None) -> Optional[str]:
+    """Why an open auto-tune PR in either repo (other than our own `ignore`) holds the lock
+    (audit #13), or None. A failed query holds it too: an unseen PR may be mid-CI."""
     for repo in (env["repo"], env.get("peer_repo") or ""):
         try:
             prs = (gh("GET", f"repos/{repo}/pulls?state=open&per_page=100") or []) if repo else None
@@ -1233,7 +1259,8 @@ def _open_auto_tune_pr(env: dict) -> Optional[str]:
                 raise ValueError(f"no PR list for {repo or 'the peer repo (peer_repo unset)'}")
         except INPUT_ERRORS as exc:
             return f"lock held: open PR query failed in {repo or 'peer repo'}: {str(exc)[:120]}"
-        if any({l.get("name") for l in p.get("labels", [])} & MERGEABLE_LABELS for p in prs):
+        if any({l.get("name") for l in p.get("labels", [])} & MERGEABLE_LABELS
+               for p in prs if not (repo == env["repo"] and p.get("number") == ignore)):
             return f"lock held: open auto-tune PR in {repo}"
     return None
 
@@ -1247,13 +1274,17 @@ def _lock_taken(env: dict, entry: dict) -> Optional[str]:
                if line.strip()]
     except (GitError, ValueError) as exc:
         return f"own ledger unreadable: {str(exc)[:120]}"
-    url = env.get("peer_ledger_url") or ""
-    peer = fetch_peer_ledger(f"{url}{'&' if '?' in url else '?'}fresh={time.time_ns()}" if url else "")
+    # The contents API, not raw: raw's CDN leaves the query string out of its cache key (review-fix5 I1).
+    try:
+        data = gh("GET", f"repos/{env.get('peer_repo')}/contents/evolution/ledger.jsonl?ref=main")
+        peer = _parse_ledger(base64.b64decode(data["content"]).decode("utf-8"))
+    except (*INPUT_ERRORS, TypeError) as exc:
+        return f"peer ledger unreadable: {str(exc)[:120]}"
     if peer is None:
         return "peer ledger unreadable"
     others = [r for r in own if isinstance(r, dict) and r.get("id") != entry["id"]]
     holder = lock_holder(others, peer, entry.get("signal") or "both")
-    return f"held by {holder.get('id')}" if holder else None
+    return f"held by {holder.get('id')}" if holder else _open_auto_tune_pr(env, ignore=entry.get("pr"))
 
 
 def merge_reserved() -> Optional[dict]:
@@ -1284,23 +1315,31 @@ def merge_reserved() -> Optional[dict]:
                               _pr_body(entry["hypothesis"], entry["metric"], entry, history) + _entry_marker(entry),
                               "auto-tune")
         ok, why, merge_sha = _ci_then_merge(repo, entry["pr"], entry["branch"], lambda: _lock_taken(env, entry))
-    except (*INPUT_ERRORS, GitError) as exc:
-        ok, why, merge_sha = False, f"merge step failed: {str(exc)[:200]}", None
+    except Exception as exc:  # noqa: BLE001 -- every exit settles the row (R5.1); a bug re-raises below
+        error = exc
+        ok, why, merge_sha = False, f"merge step failed: {type(exc).__name__}: {str(exc)[:200]}", None
         if entry.get("pr"):
             try:
                 pr = gh("GET", f"repos/{repo}/pulls/{entry['pr']}")
             except INPUT_ERRORS:   # state unknown: keep holding; reconcile settles it from the PR
-                return finish(None, why, status="merging")
+                finish(None, why, status="merging")
+                raise exc
             if pr.get("merged"):
                 ok, merge_sha = True, pr.get("merge_commit_sha")
+    else:
+        error = None
     if ok:
-        return finish(None, "merged; measuring", status="measuring", merged_at=_now_iso(), merge_sha=merge_sha)
-    if entry.get("pr"):
-        try:
-            close_pr(repo, entry["pr"], f"Not merged: {why}. Recorded in the evolution ledger as a proposal.")
-        except INPUT_ERRORS:
-            why += "; the PR could not be closed"
-    return finish("proposal", why)
+        row = finish(None, "merged; measuring", status="measuring", merged_at=_now_iso(), merge_sha=merge_sha)
+    else:
+        if entry.get("pr"):
+            try:
+                close_pr(repo, entry["pr"], f"Not merged: {why}. Recorded in the evolution ledger as a proposal.")
+            except INPUT_ERRORS:
+                why += "; the PR could not be closed"
+        row = finish("proposal", why)
+    if error is not None and not isinstance(error, (*INPUT_ERRORS, GitError)):
+        raise error   # a bug, not an I/O failure: the row is settled, the run goes red
+    return row
 
 
 # ── Evaluate ─────────────────────────────────────────────────────────────────
@@ -1401,8 +1440,11 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
         peer_days = _excluded_days(current_entries(peer or []), None, env["measurement_days"])
     except (ValueError, TypeError):   # a malformed peer date: as unreadable, never a crash
         peer, peer_days = None, set()
-    if peer is None:
-        errors.append("peer ledger could not be read: no baseline this run")
+    if peer is None:   # red only when a change needs the baseline (or holds the lock) today
+        if any(e.get("status") in ("measuring", "merging") for e in entries):
+            errors.append("peer ledger could not be read: no baseline this run")
+        else:
+            print("::warning::evolution peer ledger could not be read; nothing is being measured")
     closed = []
     for entry in entries:
         if entry.get("status") != "measuring" or not entry.get("merged_at"):
@@ -1420,7 +1462,7 @@ def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -
         if peer is None and verdict != "continue":   # no baseline: wait, until the day-14 cap is past
             if today <= merged + timedelta(days=max(env["measurement_days"], MAX_WINDOW_DAYS)):
                 continue
-            verdict, reason = "inconclusive", "the peer ledger could not be read: no baseline"
+            verdict, reason = "inconclusive", f"the peer ledger could not be read: no baseline ({reason})"
         # On a day an input it is measured on failed, only a regression may close it: never
         # keep blind, and a fetch failure is not "no data" (review-fix4 I2).
         blind = (conf is None or (grades_failed and entry.get("signal", "both") in GRADE_SIGNALS)
