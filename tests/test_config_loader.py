@@ -286,6 +286,13 @@ class TestUnaliasedIndigenousNames:
                 "met at Yuneŝit'in and Tl'esqox, and Esk'etemc voted at the Esk'et Gym.")
         assert pg.unaliased_indigenous_names(line) == []
 
+    def test_mikmaw_is_covered_from_the_nova_scotia_guide(self):
+        """2026-12-08: Mi'kmaw aired unmapped. Not a B.C. nation, so not in the BC
+        guide; Nova Scotia's Treaty Education guide gives meeg-gah-maw / meeg-gah-mah."""
+        import podcast_generator as pg
+        line = "**CASEY:** A Mi'kmaw scholar spoke for the Mi'kmaq of Nova Scotia."
+        assert pg.unaliased_indigenous_names(line) == []
+
     def test_a_new_name_is_reported_and_english_is_not(self):
         import podcast_generator as pg
         line = ("**RILEY:** The Lhoosk'uz Dené Nation's chief said it's Riley's call; "
