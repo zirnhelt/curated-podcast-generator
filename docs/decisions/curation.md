@@ -1097,3 +1097,15 @@ repair outlets as source boosts, and a lens for a handy rural household. On 12-0
 keyword hit to Popular Woodworking (raw 58) and to two specialist stories the Repair-day raw floor
 (55) keeps out of the theme block anyway. config/ambient.json's key moved too; its
 `ambient-gadgets.mp3` was never in `ambient/`, so Wednesday still uses the interval music.
+
+## Two focus stories centre the deep dive (2026-12-08, the producer's call on 12-07's note)
+
+A focus centred the deep dive only with `DEEP_DIVE_COUNT` (4) matching stories at the charter
+floor. On 2026-12-07 Books, Libraries & Podcasting matched 2, the run logged `focus_fallback`, and
+the plain theme ranking picked the deep dive. The producer agreed the minimum could come down and
+chose 2. `FOCUS_MIN_MATCHES` (2) matching stories at the charter floor now centre it, and the theme
+ranking (keyword matches first, then the rest, in feed order) fills the deep dive to
+`DEEP_DIVE_COUNT`. The test for a short week that borrows a sibling focus
+(`pick_focus_for_cluster`, `pick_focus_for_pool`) is unchanged at `DEEP_DIVE_COUNT`: a week with two
+or three matches of its own now keeps its focus instead of falling back, and still moves when a
+sibling reaches four and beats it. No API change.
