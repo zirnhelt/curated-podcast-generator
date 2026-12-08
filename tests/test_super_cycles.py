@@ -2371,3 +2371,58 @@ class TestSkyAndCosmosKeepsItsWeek:
         bare = {"earth", "systems", "climate", "science", "living", "world", "works", "health"}
         for focus in load_super_cycles_config()["6"]["cycle"]:
             assert not bare & set(pg._build_focus_keywords(focus)), focus["slug"]
+
+
+class TestFocusFitShadow:
+    """Focus fit phase 1 (approved 2026-12-08): similarities logged and recorded,
+    no decision changed."""
+
+    CYCLE = {"1": {"cycle": [
+        {"slug": "ag", "name": "Agriculture & Ranching", "lens": "farms"},
+        {"slug": "forest", "name": "Forestry & Timber", "lens": "forests"}]}}
+
+    def _setup(self, monkeypatch, tmp_path, vectors):
+        import json
+        import cohere_enrichment as ce
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        monkeypatch.setattr(pg, "load_super_cycles_config", lambda: self.CYCLE)
+        (tmp_path / "citations_2026-12-01_x.json").write_text(json.dumps(
+            {"storyboard": {"deep_dive": {"central_question": "Who pays for the mill closure?"}}}))
+        (tmp_path / "citations_2026-11-01_x.json").write_text(json.dumps(
+            {"storyboard": {"deep_dive": {"central_question": "Too old to count?"}}}))
+        asked = []
+        monkeypatch.setattr(ce, "embed_queries", lambda texts: asked.append(list(texts)) or vectors)
+        story_vectors = {"u1": [1.0, 0.0], "u2": [0.0, 1.0]}
+        monkeypatch.setattr(ce, "vector_for", lambda url: story_vectors.get(url))
+        return asked
+
+    def test_scores_every_story_against_every_focus_and_the_past_fortnight(self, monkeypatch, tmp_path):
+        from datetime import date
+        asked = self._setup(monkeypatch, tmp_path, [[1.0, 0.0], [0.0, 1.0], [0.6, 0.8]])
+        pool = [{"url": "u1", "title": "Cattle prices"}, {"url": "u2", "title": "Sawmill reopens"},
+                {"url": "u3", "title": "Never embedded"}]
+        fit = pg.focus_fit_shadow(1, date(2026, 12, 8), pool)
+        # Two lenses plus the one question inside FOCUS_FIT_REPEAT_DAYS (14).
+        assert asked == [["Agriculture & Ranching: farms", "Forestry & Timber: forests",
+                          "Who pays for the mill closure?"]]
+        assert fit["cycle"] == ["ag", "forest"]
+        assert fit["stories"] == [{"url": "u1", "scores": [1.0, 0.0]},
+                                  {"url": "u2", "scores": [0.0, 1.0]}]
+        assert fit["repeat"] == {"ag": {"max": 0.6, "date": "2026-12-01"},
+                                 "forest": {"max": 0.8, "date": "2026-12-01"}}
+
+    def test_no_vectors_records_nothing(self, monkeypatch, tmp_path):
+        from datetime import date
+        self._setup(monkeypatch, tmp_path, None)
+        assert pg.focus_fit_shadow(1, date(2026, 12, 8), [{"url": "u1"}]) is None
+
+    def test_a_day_without_a_cycle_is_skipped(self, monkeypatch, tmp_path):
+        from datetime import date
+        self._setup(monkeypatch, tmp_path, [[1.0, 0.0]])
+        assert pg.focus_fit_shadow(5, date(2026, 12, 12), [{"url": "u1"}]) is None
+
+    def test_the_record_carries_the_fit(self):
+        fit = {"cycle": ["ag"], "stories": [], "repeat": {}}
+        record = pg.focus_record({"name": "Agriculture & Ranching"}, {"name": "Agriculture & Ranching"},
+                                 [], fit=fit)
+        assert record["fit"] == fit
