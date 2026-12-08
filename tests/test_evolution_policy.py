@@ -11,7 +11,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.2"
+SHARED_MODULE_VERSION = "1.0.3"
 
 
 @pytest.fixture
@@ -143,3 +143,108 @@ def test_rollback_does_not_wait_on_the_suite_but_the_proposer_does():
     assert order == sorted(order)
     assert steps[names.index("Commit the evaluation")]["with"]["fatal"] == "true"
     assert "git pull" not in steps[names.index("Propose from run signals")]["run"]
+
+
+# ── Ledger integrity (gap PR 1: audits X1, #10/f10, X3, rf5-I2) ──────────────
+# Identical block in both repos: a synthetic envelope, no network, so the shared
+# module's ledger behaviour is pinned wherever the module ships.
+
+LEDGER_DAY = date(2026, 12, 8)
+LEDGER_ENV = {"repo": "o/r", "mode": "shadow", "peer_ledger_url": "", "measurement_days": 7,
+              "retry_block_days": 14, "health_workflow": "w"}
+LEDGER_VERDICT = {"auto_ok": True, "knob": "runtime.k", "old": 1, "new": 2, "signal": "run_health",
+                  "reasons": []}
+
+
+@pytest.fixture
+def ledger_world(monkeypatch, tmp_path):
+    state = {"env": dict(LEDGER_ENV)}
+    monkeypatch.setattr(ev, "LEDGER_PATH", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
+    monkeypatch.setattr(ev, "load_envelope", lambda path=None: state["env"])
+    monkeypatch.setattr(ev, "branch_diff", lambda branch: ([], {}))
+    monkeypatch.setattr(ev, "projected_monthly_usd", lambda env: 0.0)
+    monkeypatch.setattr(ev, "validate_change", lambda *a: dict(LEDGER_VERDICT))
+    monkeypatch.setattr(ev, "fetch_peer_ledger", lambda url, timeout=10: [])
+    monkeypatch.setattr(ev, "git", lambda *a: "")
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: {})
+    monkeypatch.setattr(ev, "collect_health", lambda repo, day, wf: {
+        "date": day.isoformat(), "failed": False, "repair_minutes": None, "cost_per_episode": 1.0})
+    monkeypatch.setattr(ev, "load_grades", lambda env: [])
+    monkeypatch.setattr(ev, "collect_confounders", lambda *a, **k: [])
+    monkeypatch.setattr(ev, "decide", lambda *a, **k: ("continue", ""))
+    return state
+
+
+def test_same_day_rerun_never_masks_a_measuring_change(ledger_world):
+    # X1: the second run's `skipped` row used to share the id and release the lock.
+    first = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    second = ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)
+    assert first["status"] == "measuring" and second["outcome"] == "skipped"
+    assert second["id"] != first["id"]
+    assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == first["id"]
+
+
+def test_every_proposal_gets_its_own_id(ledger_world):
+    ids = [ev.propose("auto-tune/a", "h", "m", today=LEDGER_DAY)["id"] for _ in range(3)]
+    assert ids == ["2026-12-08:runtime.k:1", "2026-12-08:runtime.k:2", "2026-12-08:runtime.k:3"]
+
+
+def test_a_stray_row_never_frees_a_holding_id():
+    # A pre-1.0.3 ledger can already hold a `skipped` row under a measuring change's id.
+    rows = [{"id": "d:k", "status": "measuring"}, {"id": "d:k", "status": "closed", "outcome": "skipped"}]
+    assert [e["status"] for e in ev.current_entries(rows)] == ["measuring"]
+    assert ev.lock_holder(rows, [], "run_health")["id"] == "d:k"
+    decided = rows + [{"id": "d:k", "status": "closed", "outcome": "kept", "decided_at": "2026-12-15T00:00:00Z"}]
+    assert ev.current_entries(decided)[0]["outcome"] == "kept"
+    assert ev.lock_holder(decided, [], "run_health") is None
+
+
+@pytest.mark.parametrize("own", [
+    [{"status": "closed"}],                                   # no id
+    [{"status": "measuring"}, {"status": "closed"}],          # id-less rows never collapse
+    [{"id": "a", "status": "merging"}],                       # unknown status
+    [{"id": "a"}],                                            # no status
+])
+def test_lock_fails_closed_on_own_rows(own):
+    assert ev.lock_holder(own, [], "run_health") is not None
+
+
+@pytest.mark.parametrize("peer", [
+    [{"id": "p", "status": "measuring"}],                     # no signal
+    [{"id": "p", "status": "measuring", "signal": "typo"}],   # unknown signal
+    [{"id": "p", "status": "merging", "signal": "grade"}],    # unknown status
+    [{"status": "closed", "signal": "run_health"}],           # no id
+])
+def test_lock_fails_closed_on_peer_rows(peer):
+    assert ev.lock_holder([], peer, "both") is not None
+
+
+def test_lock_free_only_on_known_closed_rows():
+    own = [{"id": "a", "status": "measuring"},
+           {"id": "a", "status": "closed", "outcome": "kept", "decided_at": "2026-12-08T00:00:00Z"}]
+    peer = [{"id": "p", "status": "measuring", "signal": "run_health"}, {"id": "q", "status": "closed"}]
+    assert ev.lock_holder(own, peer, "both") is None
+
+
+def test_evaluate_exits_nonzero_while_a_revert_is_stuck(ledger_world, capsys):
+    # X3: a stuck revert used to leave the job green for up to six days.
+    assert ev.main(["evaluate"]) == 0
+    ev.append_entry({"id": "s", "knob": "runtime.k", "status": "stuck", "outcome": "proposal",
+                     "reason": "revert failed (CI failure)", "decided_at": "2026-12-08T00:00:00Z"},
+                    ev.LEDGER_PATH)
+    assert ev.main(["evaluate"]) != 0
+    assert "::error::evolution change s is stuck" in capsys.readouterr().out
+    # The producer clears it with a closed copy of the row (runbook): green again.
+    ev.append_entry({"id": "s", "knob": "runtime.k", "status": "closed", "outcome": "reverted",
+                     "decided_at": "2026-12-08T00:00:00Z"}, ev.LEDGER_PATH)
+    assert ev.main(["evaluate"]) == 0
+
+
+def test_pr_body_survives_rows_never_merged():
+    # rf5-I2: an earlier skipped/proposal row has merged_at None.
+    history = [{"merged_at": None, "old": 1, "new": 2, "outcome": "skipped"},
+               {"old": 1, "new": 2, "outcome": "proposal"},
+               {"merged_at": "2026-12-01T12:00:00Z", "old": 1, "new": 2, "outcome": "kept"}]
+    body = ev._pr_body("h", "m", dict(LEDGER_VERDICT), history)
+    assert "- 2026-12-01 1 → 2: kept" in body and "skipped" in body
