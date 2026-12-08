@@ -39,7 +39,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -454,6 +454,8 @@ MAX_WINDOW_DAYS = 14            # a short window waits for them until this day, 
 MIN_BASELINE_GRADES = 5         # comparable graded nights before the merge, else inconclusive
 MIN_BASELINE_HEALTH = 5         # health rows before the merge, else inconclusive
 BASELINE_LOOKBACK_DAYS = 30     # how far back the baseline may reach past excluded days
+REPAIR_FLOOR_MINUTES = 30.0     # the repair check compares against max(baseline median, this)
+NO_DATA_DAYS = 10               # past this day with no health (or grade) rows at all: revert, "no data"
 
 
 def _day(row: dict) -> date:
@@ -521,11 +523,11 @@ def grade_regressed(baseline: list[dict], after: list[dict], grader_sd: float) -
     Each episode's reference is the baseline episode on the same weekday when one
     exists (themes rotate by weekday), else the baseline mean.
     """
-    base_mean = _mean([r["overall"] for r in baseline if isinstance(r.get("overall"), (int, float))])
+    base_mean = _mean([r["overall"] for r in baseline if _finite(r.get("overall"))])
     if base_mean is None:
         return None
-    by_weekday = {_day(r).weekday(): r["overall"] for r in baseline if isinstance(r.get("overall"), (int, float))}
-    graded = sorted((r for r in after if isinstance(r.get("overall"), (int, float))), key=_day)
+    by_weekday = {_day(r).weekday(): r["overall"] for r in baseline if _finite(r.get("overall"))}
+    graded = sorted((r for r in after if _finite(r.get("overall"))), key=_day)
     threshold = max(GRADE_FLOOR_DROP, GRADE_SD_MULTIPLE * grader_sd)
     deficits = [by_weekday.get(_day(r).weekday(), base_mean) - r["overall"] for r in graded]
     for i in range(len(deficits) - CONSECUTIVE + 1):
@@ -537,21 +539,29 @@ def grade_regressed(baseline: list[dict], after: list[dict], grader_sd: float) -
     return None
 
 
+def _repaired(row: dict) -> bool:
+    return _finite(row.get("repair_minutes")) and row["repair_minutes"] > 0
+
+
 def health_regressed(baseline: list[dict], after: list[dict]) -> Optional[str]:
-    """A new failed day, repair time over 2x baseline, or 3-day cost over 1.15x baseline."""
+    """A new failed day, a higher share of failed or repaired nights, repair time over 2x
+    max(baseline, 30 min), or 3-day cost over 1.15x baseline."""
     base_failed = sum(1 for r in baseline if r.get("failed"))
     after_failed = [r for r in after if r.get("failed")]
     if after_failed and base_failed == 0:
         return f"failed run on {_day(after_failed[0]).isoformat()}; the baseline week had none"
-    if after_failed and len(after) >= CONSECUTIVE and baseline \
-            and len(after_failed) / len(after) > base_failed / len(baseline) + TOLERANCE:
-        return f"failure rate {len(after_failed)}/{len(after)} above baseline {base_failed}/{len(baseline)}"
-    base_repair = _median([r["repair_minutes"] for r in baseline if isinstance(r.get("repair_minutes"), (int, float))])
-    after_repair = _median([r["repair_minutes"] for r in after if isinstance(r.get("repair_minutes"), (int, float))])
-    if base_repair and after_repair is not None and after_repair > REPAIR_MULTIPLE * base_repair + TOLERANCE:
-        return f"median repair {after_repair:g} min, over {REPAIR_MULTIPLE:g}x baseline {base_repair:g}"
-    base_cost = _mean([r["cost_per_episode"] for r in baseline if isinstance(r.get("cost_per_episode"), (int, float))])
-    costs = [r for r in sorted(after, key=_day) if isinstance(r.get("cost_per_episode"), (int, float))]
+    base_bad = sum(1 for r in baseline if r.get("failed") or _repaired(r))
+    after_bad = [r for r in after if r.get("failed") or _repaired(r)]
+    if after_bad and len(after) >= CONSECUTIVE and baseline \
+            and len(after_bad) / len(after) > base_bad / len(baseline) + TOLERANCE:
+        return f"failed or repaired nights {len(after_bad)}/{len(after)} above baseline {base_bad}/{len(baseline)}"
+    base_repair = max(_median([r["repair_minutes"] for r in baseline if _finite(r.get("repair_minutes"))]) or 0.0,
+                      REPAIR_FLOOR_MINUTES)
+    after_repair = _median([r["repair_minutes"] for r in after if _finite(r.get("repair_minutes"))])
+    if after_repair is not None and after_repair > REPAIR_MULTIPLE * base_repair + TOLERANCE:
+        return f"median repair {after_repair:g} min, over {REPAIR_MULTIPLE:g}x {base_repair:g} (baseline, floor {REPAIR_FLOOR_MINUTES:g})"
+    base_cost = _mean([r["cost_per_episode"] for r in baseline if _finite(r.get("cost_per_episode"))])
+    costs = [r for r in sorted(after, key=_day) if _finite(r.get("cost_per_episode"))]
     if base_cost and len(costs) >= CONSECUTIVE:
         for i in range(len(costs) - CONSECUTIVE + 1):
             window = _mean([r["cost_per_episode"] for r in costs[i:i + CONSECUTIVE]])
@@ -569,6 +579,8 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
     health rows (health signal), and a baseline of MIN_BASELINE_GRADES nights from the
     same grader. A short window waits until MAX_WINDOW_DAYS; without the evidence then,
     or with an envelope-touching confounder, it is inconclusive (the caller reverts it).
+    The window ends yesterday (today's night is not in yet). A night with no health row
+    before the newest one is failed; past NO_DATA_DAYS with no rows at all, "no data" reverts.
     """
     merged = date.fromisoformat(str(entry["merged_at"])[:10])
     excluded = excluded or set()
@@ -577,8 +589,14 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
     use_health = signal in ("run_health", "both")
     elapsed = (today - merged).days
     cap = merged + timedelta(days=max(days, MAX_WINDOW_DAYS))
-    base_g, after_g = comparable_grades(grades, merged, min(today, cap), excluded, days)
-    health_days = sorted({_day(r) for r in health if merged < _day(r) <= min(today, cap)})
+    upto = min(today - timedelta(days=1), cap)
+    base_g, after_g = comparable_grades(grades, merged, upto, excluded, days)
+    real_h = [r for r in health if merged < _day(r) <= upto]
+    health_days = sorted({_day(r) for r in real_h})
+    newest = max((_day(r) for r in health), default=merged)
+    gaps = [{"date": d.isoformat(), "failed": True, "gap": True}
+            for d in (merged + timedelta(days=n) for n in range(1, (min(upto, newest) - merged).days + 1))
+            if d not in health_days]
 
     def enough(d: date) -> bool:
         return ((not use_grade or sum(_day(r) <= d for r in after_g) >= MIN_EVIDENCE_NIGHTS)
@@ -586,8 +604,8 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
     # The window closes on the first day from `days` on that holds the evidence, else at the cap.
     end = next((merged + timedelta(days=n) for n in range(days, (cap - merged).days + 1)
                 if enough(merged + timedelta(days=n))), cap)
-    after_g = [r for r in after_g if _day(r) <= end]
-    after_h = [r for r in health if merged < _day(r) <= min(today, end)]
+    # Regressions are judged on every night up to yesterday, past `end` too (review M3).
+    after_h = sorted(real_h + gaps, key=_day)
     base_h = baseline_window(health, merged, excluded, days, MIN_BASELINE_HEALTH)
 
     if use_grade and len(base_g) >= MIN_BASELINE_GRADES:
@@ -599,12 +617,15 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
         if reason:
             return "revert", reason
 
+    missing = (["health"] if use_health and not real_h else []) + (["grade"] if use_grade and not after_g else [])
+    if elapsed > NO_DATA_DAYS and missing:
+        return "revert", f"no data: no {' or '.join(missing)} rows in the {elapsed} days since the merge"
     if elapsed < days:
         return "continue", f"day {elapsed} of {days}"
     short = ([f"{len(after_g)} graded nights"] if use_grade and len(after_g) < MIN_EVIDENCE_NIGHTS else []) \
         + ([f"{len(health_days)} health rows"] if use_health and len(health_days) < MIN_EVIDENCE_NIGHTS else [])
     if short:
-        if today < cap:
+        if today <= cap:   # the cap night is judged the day after (audit #20)
             return "continue", f"day {elapsed}: {' and '.join(short)} of {MIN_EVIDENCE_NIGHTS} needed"
         return "inconclusive", f"only {' and '.join(short)} by day {elapsed}; {MIN_EVIDENCE_NIGHTS} needed"
     if use_grade and len(base_g) < MIN_BASELINE_GRADES:
@@ -620,15 +641,21 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
 
 
 def backtest(change_history: list[dict], health: list[dict]) -> list[dict]:
-    """Replay past calibration changes against the run-health history (no grades existed)."""
+    """Replay past calibration changes against the run-health history (no grades existed),
+    one evaluate day at a time, as the daily run would have judged them."""
     if not health:
         return []
-    today = max(_day(r) for r in health)
+    last = max(_day(r) for r in health) + timedelta(days=1)   # every recorded night is in
     out = []
     for change in change_history:
         entry = {"id": f"backtest:{change.get('run_date')}:{change.get('knob')}",
                  "merged_at": change["run_date"], "signal": "run_health"}
-        verdict, reason = decide(entry, [], health, 0.0, today, [])
+        day = date.fromisoformat(str(change["run_date"])[:10]) + timedelta(days=1)
+        while True:
+            verdict, reason = decide(entry, [], health, 0.0, day, [])
+            if verdict != "continue" or day >= last:
+                break
+            day += timedelta(days=1)
         outcome = {"revert": "reverted", "continue": "measuring"}.get(verdict, verdict)
         out.append({"knob": change.get("knob"), "run_date": change["run_date"],
                     "old": change.get("old_value"), "new": change.get("new_value"),
@@ -883,13 +910,13 @@ def collect_health(repo: str, day: date, workflow: str) -> dict:
                   key=lambda r: r["created_at"])
     successes = [r for r in rows if r.get("conclusion") == "success"]
     failures = [r for r in rows if r.get("conclusion") != "success"]
-    repair = None
+    repair: Optional[float] = None if failures else 0.0   # a clean night repairs in 0 minutes
     if failures:
         first_fail = _parse_ts(failures[0]["created_at"])
         later = [r for r in successes if _parse_ts(r["created_at"]) > first_fail]
         if later:
             repair = round((_parse_ts(later[0]["updated_at"]) - first_fail).total_seconds() / 60, 1)
-    return {"date": day.isoformat(), "failed": bool(rows) and not successes,
+    return {"date": day.isoformat(), "failed": not successes,   # zero runs is a failed night
             "repair_minutes": repair, "runs": len(rows), "cost_per_episode": None}
 
 
@@ -912,11 +939,12 @@ def day_cost(env: dict, day: date) -> Optional[float]:
     return round(sum(vals), 4) if vals else None
 
 
-def load_grades(env: dict) -> list[dict]:
-    """Per-episode grades: the podcast's podcasts/grades.jsonl (local path or raw URL)."""
+def load_grades(env: dict) -> Optional[list[dict]]:
+    """Per-episode grades: the podcast's podcasts/grades.jsonl (local path or raw URL).
+    None when the URL could not be read."""
     source = env.get("grades_source", "")
     if source.startswith("http"):
-        return fetch_peer_ledger(source, skip_bad=True) or []
+        return fetch_peer_ledger(source, skip_bad=True)
     return read_ledger(ROOT / source) if source else []
 
 
@@ -1173,8 +1201,8 @@ def propose(branch: str, hypothesis: str, metric: str, today: Optional[date] = N
 # ── Evaluate ─────────────────────────────────────────────────────────────────
 
 def _aggregate(grades: list[dict], health: list[dict]) -> dict:
-    g = [r["overall"] for r in grades if isinstance(r.get("overall"), (int, float))]
-    c = [r["cost_per_episode"] for r in health if isinstance(r.get("cost_per_episode"), (int, float))]
+    g = [r["overall"] for r in grades if _finite(r.get("overall"))]
+    c = [r["cost_per_episode"] for r in health if _finite(r.get("cost_per_episode"))]
     return {"grade_mean": round(sum(g) / len(g), 3) if g else None, "grade_n": len(g),
             "failed_days": sum(1 for r in health if r.get("failed")), "health_days": len(health),
             "cost_mean": round(sum(c) / len(c), 4) if c else None}
@@ -1219,21 +1247,44 @@ def _excluded_days(entries: list[dict], current_id: str, days: int) -> set[date]
     return out
 
 
-def evaluate(today: Optional[date] = None) -> list[dict]:
-    """Record yesterday's run health, then judge every change still being measured."""
+BACKFILL_DAYS = 14    # evaluate recovers nights lost to failed runs, this far back
+INPUT_ERRORS = (GhError, OSError, ValueError, KeyError)   # an API, network or payload failure
+
+
+def evaluate(today: Optional[date] = None, errors: Optional[list[str]] = None) -> list[dict]:
+    """Record every night since the last health row, then judge every change being measured.
+
+    An input that fails (runs, reconcile, grades, confounders) goes into `errors` and the
+    judging goes on with the rest; `main` turns any error red after the ledger is written.
+    """
     today = today or date.today()
+    errors = [] if errors is None else errors
     env = load_envelope()
     repo = env["repo"]
     yesterday = today - timedelta(days=1)
     health = read_ledger(HEALTH_PATH)
-    if not any(r.get("date") == yesterday.isoformat() for r in health):
-        row = collect_health(repo, yesterday, env.get("health_workflow", "generate-feed.yml"))
+    recorded = sorted(str(r.get("date"))[:10] for r in health if str(r.get("date"))[:10] <= yesterday.isoformat())
+    start = date.fromisoformat(recorded[-1]) + timedelta(days=1) if recorded else yesterday
+    day = max(start, yesterday - timedelta(days=BACKFILL_DAYS - 1))
+    while day <= yesterday:
+        try:
+            row = collect_health(repo, day, env.get("health_workflow", "generate-feed.yml"))
+        except INPUT_ERRORS as exc:   # stop: a later night recorded past this one would make it a gap
+            errors.append(f"health for {day.isoformat()}: {exc}")
+            break
         if row.get("cost_per_episode") is None:
-            row["cost_per_episode"] = day_cost(env, yesterday)
+            row["cost_per_episode"] = day_cost(env, day)
         append_entry(row, HEALTH_PATH)
         health.append(row)
-    reconcile(env, today)   # after the health row: an API blip must not lose the night
+        day += timedelta(days=1)
+    try:
+        reconcile(env, today)   # after the health rows: an API blip must not lose the night
+    except INPUT_ERRORS as exc:
+        errors.append(f"reconcile: {exc}")
     grades = load_grades(env)
+    if grades is None:
+        errors.append(f"grades could not be read from {env.get('grades_source')}")
+        grades = []
     sd = grader_sd(grades)
     entries = current_entries(read_ledger(LEDGER_PATH))
     closed = []
@@ -1241,16 +1292,21 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
         if entry.get("status") != "measuring" or not entry.get("merged_at"):
             continue
         merged = date.fromisoformat(str(entry["merged_at"])[:10])
-        conf = collect_confounders(repo, datetime.combine(merged, datetime.min.time(), timezone.utc), env,
-                                   exclude=tuple(x for x in (entry.get("merge_sha"),) if x))
+        try:
+            conf: Optional[list[dict]] = collect_confounders(
+                repo, datetime.combine(merged, datetime.min.time(), timezone.utc), env,
+                exclude=tuple(x for x in (entry.get("merge_sha"),) if x))
+        except INPUT_ERRORS as exc:
+            errors.append(f"confounders for {entry.get('id')}: {exc}")
+            conf = None
         excluded = _excluded_days(entries, entry["id"], env["measurement_days"])
-        verdict, reason = decide(entry, grades, health, sd, today, conf, excluded, env["measurement_days"])
-        if verdict == "continue":
+        verdict, reason = decide(entry, grades, health, sd, today, conf or [], excluded, env["measurement_days"])
+        if verdict == "continue" or (verdict == "kept" and conf is None):   # never keep blind
             continue
         if verdict == "inconclusive":   # no keep without evidence: revert it like a regression
             verdict, reason = "revert", f"inconclusive: {reason}"
         days = env["measurement_days"]
-        end = min(today, merged + timedelta(days=max(days, MAX_WINDOW_DAYS)))
+        end = min(yesterday, merged + timedelta(days=max(days, MAX_WINDOW_DAYS)))   # what decide saw
         base_g, after_g = comparable_grades(grades, merged, end, excluded, days)
         base = _aggregate(base_g, baseline_window(health, merged, excluded, days, MIN_BASELINE_HEALTH))
         after = _aggregate(after_g, [r for r in health if merged < _day(r) <= end])
@@ -1283,15 +1339,38 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
 
 # ── Summary and CLI ──────────────────────────────────────────────────────────
 
-def summary(days: int = 7, today: Optional[date] = None) -> str:
-    """Markdown: what changed, what was kept or reverted, and anything stuck."""
+SHADOW_START = "shadow_start"
+
+
+def start_shadow(today: Optional[date] = None) -> dict:
+    """Mark the start of the shadow report window (once per day). A closed row with an
+    id, so it never holds the lock here or as a peer row."""
     today = today or date.today()
-    since = today - timedelta(days=days)
-    rows = [e for e in current_entries(read_ledger(LEDGER_PATH))
-            if str(e.get("decided_at") or e.get("proposed_at") or "")[:10] >= since.isoformat()
-            or _holds(e)]
+    row = {"id": f"{SHADOW_START}:{today.isoformat()}", "event": SHADOW_START, "status": "closed",
+           "date": today.isoformat(), "reason": "the shadow report window starts here"}
+    existing = next((r for r in read_ledger(LEDGER_PATH) if r.get("id") == row["id"]), None)
+    if existing is not None:
+        return existing
+    append_entry(row, LEDGER_PATH)
+    return row
+
+
+def summary(days: int = 7, today: Optional[date] = None) -> str:
+    """Markdown: what changed, what was kept or reverted, and anything stuck, from the
+    later of `days` ago and the last shadow_start marker."""
+    today = today or date.today()
+    ledger = read_ledger(LEDGER_PATH)
+    starts = [str(r.get("date"))[:10] for r in ledger if r.get("event") == SHADOW_START]
+    since = max([(today - timedelta(days=days)).isoformat()] + starts)
+    when = [(e, str(e.get("decided_at") or e.get("proposed_at") or "")[:10])
+            for e in current_entries(ledger) if not e.get("event")]
+    rows = [e for e, w in when if w >= since or _holds(e)]
     env = load_envelope()
-    lines = [f"### Evolution ledger: {env['repo']} ({env['mode']} mode), {since.isoformat()} to {today.isoformat()}"]
+    lines = [f"### Evolution ledger: {env['repo']} ({env['mode']} mode), {since} to {today.isoformat()}"]
+    if starts:
+        tally = Counter(e.get("outcome") or e.get("status") for e, w in when if w >= since)
+        lines.append(f"Shadow clock started {max(starts)}. Since {since}: "
+                     + (", ".join(f"{n} {k}" for k, n in sorted(tally.items())) or "nothing decided") + ".")
     if not rows:
         lines.append("No changes proposed or measured.")
     for e in rows:
@@ -1310,6 +1389,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     p.add_argument("--metric", required=True)
     sub.add_parser("evaluate")
     sub.add_parser("propose-signals")
+    sub.add_parser("start-shadow")
     s = sub.add_parser("summary")
     s.add_argument("--days", type=int, default=7)
     args = parser.parse_args(argv)
@@ -1320,13 +1400,19 @@ def main(argv: Optional[list[str]] = None) -> int:
         entry = propose_signals()
         print("No run signal calls for a change." if entry is None
               else f"{entry['knob']}: {entry['outcome'] or entry['status']} ({entry['reason']})")
+    elif args.cmd == "start-shadow":
+        row = start_shadow()
+        print(f"Shadow report window starts {row['date']}.")
     elif args.cmd == "evaluate":
-        for row in evaluate():
+        errors: list[str] = []
+        for row in evaluate(errors=errors):
             print(f"{row['knob']}: {row['outcome']} ({row['reason']})")
         stuck = [e for e in current_entries(read_ledger(LEDGER_PATH)) if e.get("status") == "stuck"]
         for e in stuck:   # red run: the change may still be live (runbook: clear by hand)
             print(f"::error::evolution change {e.get('id')} is stuck: {e.get('reason')}")
-        if stuck:
+        for err in errors:   # red run, after every entry is judged and the ledger written
+            print(f"::error::evolution input failed: {err}")
+        if stuck or errors:
             return 1
     else:
         print(summary(args.days))

@@ -12,7 +12,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.3.0"
+SHARED_MODULE_VERSION = "1.4.0"
 
 
 @pytest.fixture
@@ -568,7 +568,7 @@ EV_BASE_G = _ev_nights(EV_MERGED - timedelta(days=7), [3.8] * 7)
 EV_BASE_H = _hrows(EV_MERGED - timedelta(days=7), 7)
 
 
-def _verdict(grades=(), health=(), day=7, signal="both", base_g=EV_BASE_G, excluded=None, conf=(),
+def _verdict(grades=(), health=(), day=8, signal="both", base_g=EV_BASE_G, excluded=None, conf=(),
              base_h=EV_BASE_H):
     entry = {"id": "e", "merged_at": EV_MERGED.isoformat() + "T12:00:00Z", "signal": signal}
     return _REAL_DECIDE(entry, list(base_g) + list(grades), list(base_h) + list(health), 0.1,
@@ -582,24 +582,26 @@ def test_kept_needs_seven_graded_nights_and_seven_health_rows():
     assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), signal="grade")[0] == "kept"
     # Audit #15 probe G: a run-health change with no health rows was kept.
     assert _verdict(signal="run_health")[0] == "continue"
-    assert _verdict(signal="run_health", day=14)[0] == "inconclusive"
+    assert _verdict(signal="run_health", day=10)[0] == "continue"
+    verdict, reason = _verdict(signal="run_health", day=11)   # fix pair 4: past day 10, no data reverts
+    assert verdict == "revert" and reason.startswith("no data:")
 
 
 def test_a_short_window_waits_and_keeps_once_the_evidence_is_in():
     grades = _ev_nights(EV_AFTER, [3.8, None, 3.8, 3.8, 3.8, 3.8, 3.8, 3.8])   # the 7th night is day 8
-    assert _verdict(grades, _hrows(EV_AFTER, 8), day=7)[0] == "continue"
-    assert _verdict(grades, _hrows(EV_AFTER, 8), day=8)[0] == "kept"
+    assert _verdict(grades, _hrows(EV_AFTER, 8), day=8)[0] == "continue"
+    assert _verdict(grades, _hrows(EV_AFTER, 8), day=9)[0] == "kept"
 
 
 def test_six_graded_nights_at_day_14_is_inconclusive():
     grades = _ev_nights(EV_AFTER, [3.8, None] * 6)
-    assert _verdict(grades, _hrows(EV_AFTER, 14), day=13)[0] == "continue"
-    verdict, reason = _verdict(grades, _hrows(EV_AFTER, 14), day=14)
+    assert _verdict(grades, _hrows(EV_AFTER, 14), day=14)[0] == "continue"
+    verdict, reason = _verdict(grades, _hrows(EV_AFTER, 14), day=15)
     assert verdict == "inconclusive" and "6 graded nights" in reason
 
 
 def test_a_regression_still_reverts_before_day_7():
-    assert _verdict(_ev_nights(EV_AFTER, [3.0] * 3), _hrows(EV_AFTER, 3), day=3)[0] == "revert"
+    assert _verdict(_ev_nights(EV_AFTER, [3.0] * 3), _hrows(EV_AFTER, 3), day=4)[0] == "revert"
 
 
 def test_a_baseline_of_four_comparable_nights_is_inconclusive():
@@ -657,7 +659,7 @@ def _inconclusive_change(world, monkeypatch, mode):
     monkeypatch.setattr(ev, "load_grades", lambda env: grades)
     monkeypatch.setattr(ev, "decide", _REAL_DECIDE)
     ev.HEALTH_PATH.write_text("".join(json.dumps(r) + "\n" for r in EV_BASE_H + _hrows(EV_AFTER, 13)))
-    return EV_MERGED + timedelta(days=14)
+    return EV_MERGED + timedelta(days=15)   # decided the day after day 14 (fix pair 4)
 
 
 def test_live_inconclusive_opens_the_revert_and_blocks_the_retry(ledger_world, monkeypatch):
@@ -738,3 +740,168 @@ def test_live_change_judged_in_shadow_mode_stays_stuck(ledger_world, monkeypatch
     assert "inconclusive:" in row["reason"] and "mode is shadow" in row["reason"]
     assert ev.lock_holder(ev.read_ledger(ev.LEDGER_PATH), [], "run_health")["id"] == "chg"
     assert not [c for c in ledger_world["git"] if c[0] == "revert"]
+
+
+# ── Run-health data (fix pair 4: podcast audit #16, #19, #20, #21; feed 16, 19, 20, 21, 23) ─
+# Identical block in both repos. A missing night is a failed night, a lost night is
+# backfilled, a repaired night counts, an API failure never hides a change, and the
+# shadow report starts at the producer's marker.
+
+def _runs(*specs):
+    """Fake Actions runs: (conclusion, created HH:MM, updated HH:MM) on 2026-12-07."""
+    return {"workflow_runs": [{"conclusion": c, "created_at": f"2026-12-07T{a}:00Z",
+                               "updated_at": f"2026-12-07T{b}:00Z"} for c, a, b in specs]}
+
+
+def test_zero_runs_is_a_failed_night_and_a_clean_night_repairs_0(monkeypatch):
+    day = date(2026, 12, 7)
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: {"workflow_runs": []})
+    assert ev.collect_health("o/r", day, "w.yml")["failed"] is True
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: _runs(("cancelled", "01:05", "01:06")))
+    assert ev.collect_health("o/r", day, "w.yml")["failed"] is True
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: _runs(("success", "01:05", "01:40")))
+    row = ev.collect_health("o/r", day, "w.yml")
+    assert (row["failed"], row["repair_minutes"]) == (False, 0.0)
+    monkeypatch.setattr(ev, "gh", lambda *a, **k: _runs(("failure", "01:05", "01:30"), ("success", "02:05", "02:40")))
+    row = ev.collect_health("o/r", day, "w.yml")
+    assert (row["failed"], row["repair_minutes"]) == (False, 95.0)
+
+
+def test_a_gap_day_counts_as_failed():
+    after = [r for r in _hrows(EV_AFTER, 7) if r["date"] != (EV_AFTER + timedelta(days=3)).isoformat()]
+    verdict, reason = _verdict(health=after, signal="run_health")
+    assert verdict == "revert" and (EV_AFTER + timedelta(days=3)).isoformat() in reason
+    # Nights after the newest health row are not collected yet: wait, don't fail them.
+    assert _verdict(health=_hrows(EV_AFTER, 5), signal="run_health")[0] == "continue"
+
+
+def test_the_window_ends_yesterday():
+    # Today's night is not in yet: day 7 sees six nights, day 8 decides on seven.
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 7), day=7)[0] == "continue"
+    assert _verdict(_ev_nights(EV_AFTER, [3.8] * 7), _hrows(EV_AFTER, 7), day=8)[0] == "kept"
+    late = _hrows(EV_AFTER, 6) + [dict(_hrows(EV_AFTER, 7)[6], failed=True)]   # night 7 is today
+    assert _verdict(health=late, signal="run_health", day=7)[0] == "continue"
+    assert _verdict(health=late, signal="run_health", day=8)[0] == "revert"
+
+
+def test_a_regression_after_an_early_close_still_reverts_when_evaluate_runs_late():
+    # Review M3: the window closed on day 7 with full evidence; nights 8-10 collapsed.
+    grades = _ev_nights(EV_AFTER, [3.8] * 7 + [1.0] * 3)
+    assert _verdict(grades, _hrows(EV_AFTER, 10), day=11)[0] == "revert"
+
+
+def test_repaired_nights_trip_the_check_against_a_zero_baseline():
+    clean = [dict(r, repair_minutes=0.0) for r in EV_BASE_H]
+    # The change makes the first rung fail and a later rung repair it, every night.
+    repaired = [dict(r, repair_minutes=70.0) for r in _hrows(EV_AFTER, 7)]
+    assert ev.health_regressed(clean, repaired) is not None
+    assert _verdict(health=repaired, signal="run_health", base_h=clean)[0] == "revert"
+    # Same repaired share as the baseline: the repair check compares against max(median, 30 min).
+    base = [dict(r, repair_minutes=10.0) for r in EV_BASE_H]
+    assert "repair" in ev.health_regressed(base, repaired)
+    assert ev.health_regressed(base, [dict(r, repair_minutes=50.0) for r in _hrows(EV_AFTER, 7)]) is None
+    assert ev.REPAIR_FLOOR_MINUTES == 30
+
+
+def test_bools_are_not_numbers():
+    yes = [dict(r, cost_per_episode=True, repair_minutes=True) for r in _hrows(EV_AFTER, 7)]
+    base = [dict(r, cost_per_episode=0.5, repair_minutes=0.0) for r in EV_BASE_H]
+    assert ev.health_regressed(base, yes) is None
+    assert ev._aggregate([{"date": "2026-12-01", "overall": True}], yes)["grade_n"] == 0
+    assert ev._aggregate([], yes)["cost_mean"] is None
+    assert ev.grade_regressed(EV_BASE_G, _ev_nights(EV_AFTER, [False] * 3), 0.1) is None
+
+
+def test_evaluate_backfills_every_missed_night(ledger_world, monkeypatch):
+    today = LEDGER_DAY
+    asked = []
+    monkeypatch.setattr(ev, "collect_health", lambda repo, day, wf: asked.append(day) or {
+        "date": day.isoformat(), "failed": False, "repair_minutes": 0.0, "cost_per_episode": 1.0})
+    ev.HEALTH_PATH.write_text(json.dumps({"date": (today - timedelta(days=4)).isoformat(), "failed": False}) + "\n")
+    ev.evaluate(today=today)
+    assert asked == [today - timedelta(days=n) for n in (3, 2, 1)]
+    assert [r["date"][-2:] for r in ev.read_ledger(ev.HEALTH_PATH)] == ["04", "05", "06", "07"]
+    asked.clear()
+    ev.evaluate(today=today)   # nothing missing: nothing asked
+    assert asked == []
+    ev.HEALTH_PATH.write_text(json.dumps({"date": "2026-10-01", "failed": False}) + "\n")
+    ev.evaluate(today=today)
+    assert len(asked) == ev.BACKFILL_DAYS and asked[-1] == today - timedelta(days=1)
+
+
+def _h4_entry(id_, merged, signal, mode="shadow"):
+    return {"id": id_, "mode": mode, "knob": f"runtime.{id_}", "old": 1, "new": 2, "direction": 1,
+            "signal": signal, "status": "measuring", "outcome": "would_merge", "pr": 0,
+            "merged_at": merged.isoformat() + "T12:00:00Z", "merge_sha": "m0"}
+
+
+def test_an_api_failure_judges_what_it_can_then_goes_red(ledger_world, monkeypatch):
+    today = LEDGER_DAY
+    def boom(*a, **k):
+        raise ev.GhError(502, "bad gateway")
+    monkeypatch.setattr(ev, "collect_health", boom)
+    monkeypatch.setattr(ev, "collect_confounders", boom)
+    monkeypatch.setattr(ev, "decide", _REAL_DECIDE)
+    old = today - timedelta(days=11)
+    ev.HEALTH_PATH.write_text("".join(json.dumps(r) + "\n" for r in _hrows(old - timedelta(days=7), 7)))
+    ev.append_entry(_h4_entry("nodata", old, "run_health"), ev.LEDGER_PATH)
+    ev.append_entry(_h4_entry("nogrades", old, "grade"), ev.LEDGER_PATH)
+    errors = []
+    rows = {r["id"]: r for r in ev.evaluate(today=today, errors=errors)}
+    assert rows["nodata"]["outcome"] == "would_revert" and rows["nodata"]["reason"].startswith("no data:")
+    assert rows["nogrades"]["outcome"] == "would_revert" and "no data:" in rows["nogrades"]["reason"]
+    assert any("health" in e for e in errors) and any("confounders" in e for e in errors)
+    # Day 10 is not yet past: no-data waits.
+    assert _verdict(signal="run_health", day=10)[0] == "continue"
+
+
+def test_main_evaluate_exits_red_after_writing_the_ledger(ledger_world, monkeypatch, capsys):
+    monkeypatch.setattr(ev, "load_grades", lambda env: None)   # the grades source could not be read
+    ev.append_entry(_h4_entry("chg", LEDGER_DAY - timedelta(days=2), "grade"), ev.LEDGER_PATH)
+    monkeypatch.setattr(ev, "evaluate", lambda today=None, errors=None, _real=ev.evaluate:
+                        _real(today=LEDGER_DAY, errors=errors))
+    assert ev.main(["evaluate"]) == 1
+    out = capsys.readouterr().out
+    assert "::error::" in out and "grades" in out
+    assert ev.read_ledger(ev.HEALTH_PATH)   # the night was still recorded
+
+
+def test_reconcile_failure_does_not_stop_the_judging(ledger_world, monkeypatch):
+    ledger_world["env"]["mode"] = "live"
+    def boom(*a, **k):
+        raise ev.GhError(500, "down")
+    monkeypatch.setattr(ev, "gh", boom)
+    errors = []
+    ev.evaluate(today=LEDGER_DAY, errors=errors)
+    assert any("reconcile" in e for e in errors)
+
+
+def test_a_confounder_failure_never_keeps(ledger_world, monkeypatch):
+    def boom(*a, **k):
+        raise ev.GhError(502, "bad gateway")
+    monkeypatch.setattr(ev, "collect_confounders", boom)
+    monkeypatch.setattr(ev, "decide", lambda *a, **k: ("kept", "no regression"))
+    ev.append_entry(_h4_entry("chg", LEDGER_DAY - timedelta(days=9), "run_health"), ev.LEDGER_PATH)
+    errors = []
+    assert ev.evaluate(today=LEDGER_DAY, errors=errors) == []
+    assert ev.current_entries(ev.read_ledger(ev.LEDGER_PATH))[0]["status"] == "measuring" and errors
+
+
+def test_shadow_start_bounds_the_summary(ledger_world):
+    before = dict(_h4_entry("old", LEDGER_DAY - timedelta(days=9), "both"), status="closed",
+                  outcome="would_revert", decided_at=(LEDGER_DAY - timedelta(days=3)).isoformat() + "T17:00:00Z")
+    after = dict(_h4_entry("new", LEDGER_DAY - timedelta(days=1), "both"), status="closed",
+                 outcome="kept", decided_at=(LEDGER_DAY - timedelta(days=1)).isoformat() + "T17:00:00Z")
+    ev.append_entry(before, ev.LEDGER_PATH)
+    first = ev.start_shadow(today=LEDGER_DAY - timedelta(days=2))
+    assert ev.start_shadow(today=LEDGER_DAY - timedelta(days=2)) == first   # idempotent per day
+    assert sum(r.get("event") == "shadow_start" for r in ev.read_ledger(ev.LEDGER_PATH)) == 1
+    ev.append_entry(after, ev.LEDGER_PATH)
+    text = ev.summary(days=7, today=LEDGER_DAY)
+    assert "runtime.new" in text and "runtime.old" not in text
+    assert "1 kept" in text and "would_revert" not in text
+    assert (LEDGER_DAY - timedelta(days=2)).isoformat() in text
+    # The marker never holds the lock, here or as a peer row.
+    rows = ev.read_ledger(ev.LEDGER_PATH)
+    assert ev.lock_holder(rows, rows, "both") is None
+    assert ev.main(["start-shadow"]) == 0

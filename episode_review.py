@@ -1773,6 +1773,20 @@ def grade_and_record(date: str, theme: str, script: str, client) -> dict | None:
     return row
 
 
+def grade_or_degrade(date: str, theme: str, script: str, client, facts: dict) -> dict | None:
+    """Grade the night; with no grade, a degrade() row in the review (the evolution
+    policy's grade signal must never vanish quietly). Never raises."""
+    try:
+        row = grade_and_record(date, theme, script, client)
+        why = "no grade recorded tonight (refusal, bad JSON or out of range)"
+    except Exception as exc:
+        row, why = None, f"no grade recorded tonight ({exc})"
+    if row is None:
+        print(f"::warning::Degraded 'review/grade': {why}")
+        facts.setdefault("degradations", []).append(["review/grade", why])
+    return row
+
+
 def _public_rows(rows: list[dict] | None) -> list[dict]:
     """Ledger rows safe to publish: anything carrying a note or a rating is dropped whole."""
     return [r for r in rows or [] if isinstance(r, dict) and "note" not in r and "rating" not in r]
@@ -2842,13 +2856,14 @@ def main() -> int:
     cells = adherence_cells(facts, fidelity)
     theme = facts.get("theme_feed") or facts.get("theme_configured") or ""
     if not args.no_llm:
-        # The evolution policy's quality signal; a failure records nothing and the review goes on.
+        # The evolution policy's quality signal; no grade is a degradation and the review goes on.
         try:
             import anthropic
-            grade_and_record(date, theme, load_script(date),
-                             anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")))
+            client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
         except Exception as exc:
-            print(f"  ⚠️  Episode grade skipped ({exc})")
+            client = None
+            print(f"  ⚠️  Episode grade client failed ({exc})")
+        grade_or_degrade(date, theme, load_script(date), client, facts)
     title, content, page = build_review(date, runs, facts, narrative,
                                         history=load_index(), ledger=load_ledger(),
                                         fidelity=fidelity, adherence=cells,

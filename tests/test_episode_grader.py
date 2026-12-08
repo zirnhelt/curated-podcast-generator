@@ -63,13 +63,13 @@ def test_record_grade_single(tmp_path):
     assert "pair_diff" not in row
 
 
-
 def test_grade_row_carries_the_rubric_hash(tmp_path):
     # Fix pair 3 (audit #16): grades compare only within one grader model and rubric.
     import hashlib
     row = er.record_grade("2026-12-04", "t", [dict(GOOD, overall=4.0)], tmp_path / "grades.jsonl")
     assert row["rubric"] == hashlib.sha256(er._GRADER_RUBRIC.encode("utf-8")).hexdigest()[:12]
     assert json.loads((tmp_path / "grades.jsonl").read_text())["rubric"] == row["rubric"]
+
 
 def test_shadow_grades_twice_and_records_the_pair(tmp_path, monkeypatch):
     monkeypatch.setattr(er, "GRADES_FILE", tmp_path / "grades.jsonl")
@@ -149,3 +149,24 @@ def test_grader_sd_from_pairs(tmp_path):
 def test_evolution_section_never_breaks_the_review(monkeypatch):
     monkeypatch.setattr(er, "evolution_mode", lambda: (_ for _ in ()).throw(RuntimeError("boom")))
     assert er.evolution_section(date(2026, 12, 6)) == ""
+
+
+def test_a_night_without_a_grade_is_a_degradation(monkeypatch, capsys):
+    # Fix pair 4 (audit #19): a missing grade was a quiet print, so the grade signal
+    # could vanish for a whole window. It now goes through the review's degrade() rows.
+    facts = {}
+    monkeypatch.setattr(er, "grade_and_record", lambda *a: None)
+    assert er.grade_or_degrade("2026-12-07", "t", "RILEY: hi", object(), facts) is None
+    assert "degraded:review/grade" in er.run_signals(facts)
+    assert "::warning::Degraded 'review/grade'" in capsys.readouterr().out
+
+    def boom(*a):
+        raise RuntimeError("api down")
+    monkeypatch.setattr(er, "grade_and_record", boom)
+    facts = {}
+    er.grade_or_degrade("2026-12-07", "t", "RILEY: hi", object(), facts)
+    assert "api down" in er.run_signals(facts)["degraded:review/grade"]
+    monkeypatch.setattr(er, "grade_and_record", lambda *a: {"overall": 4.0})
+    facts = {}
+    assert er.grade_or_degrade("2026-12-07", "t", "RILEY: hi", object(), facts) == {"overall": 4.0}
+    assert facts == {}
