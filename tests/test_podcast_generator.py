@@ -7848,7 +7848,7 @@ class TestScriptQuestionAnswers:
             raise AssertionError("fell back to Search while Answers answered")
         monkeypatch.setattr(pg, "_brave_deep_dive_rate_limit", _no_search)
 
-        out = pg._resolve_script_questions_with_brave("script", "key", object())
+        out = pg._resolve_script_questions_with_brave("A question nobody answered.", "key", object())
         assert asked == queries[:pg.SCRIPT_QUESTION_LIMIT]
         assert out.count("Answer: An answer.") == pg.SCRIPT_QUESTION_LIMIT
 
@@ -7873,6 +7873,38 @@ class TestScriptQuestionAnswers:
         assert [name for name, _ in recorded] == ["script/fact-questions"]
         assert seen["max_tokens"] >= 1000
         assert f"at most {pg.SCRIPT_QUESTION_LIMIT}" in seen["messages"][0]["content"]
+
+    def test_a_question_the_script_never_raised_is_not_looked_up(self, monkeypatch):
+        """2026-12-03, 12-05, 12-07: the prompt's own example query came back with no
+        Tesla in the script, and each night paid for an answer about trucks."""
+        import json
+        import podcast_generator as pg
+
+        script = ("**RILEY:** Art Basel Miami Beach drew a boycott this year. "
+                  "What did the fair cost the artists who stayed?")
+        queries = ["Tesla Semi battery weight kg",
+                   "Art Basel Miami Beach 2025 boycott artists fair cost"]
+        resp = type("R", (), {"usage": None})()
+        monkeypatch.setattr(pg, "api_retry", lambda fn: resp)
+        monkeypatch.setattr(pg, "message_text", lambda r: json.dumps({"queries": queries}))
+        asked = []
+        monkeypatch.setattr(pg, "_brave_summarize", lambda q: asked.append(q) or "An answer.")
+        pg._resolve_script_questions_with_brave(script, "key", object())
+        assert asked == [queries[1]]
+
+    def test_the_detector_prompt_gives_no_example_query(self, monkeypatch):
+        import podcast_generator as pg
+        seen = {}
+
+        class _Client:
+            class messages:
+                @staticmethod
+                def create(**kw):
+                    seen["prompt"] = kw["messages"][0]["content"]
+        monkeypatch.setattr(pg, "api_retry", lambda fn: (fn(), type("R", (), {"usage": None})())[1])
+        monkeypatch.setattr(pg, "message_text", lambda r: '{"queries": []}')
+        pg._resolve_script_questions_with_brave("**RILEY:** Hello.", "key", _Client())
+        assert "Tesla" not in seen["prompt"] and "e.g." not in seen["prompt"].split("SCRIPT:")[0].split("Give at most")[1]
 
     def test_question_limit_fits_the_answers_budget(self):
         import podcast_generator as pg

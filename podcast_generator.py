@@ -4795,6 +4795,39 @@ def _script_question_excerpt(script: str) -> str:
     return (deep + ("\n\n" + rest if rest else ""))[:SCRIPT_QUESTION_SCAN_CHARS]
 
 
+# Words a search query shares with any script: they say nothing about whether the
+# question came from this one.
+_QUESTION_FILLER = frozenset({
+    "what", "when", "where", "which", "does", "much", "many", "cost", "costs", "price",
+    "with", "from", "that", "this", "year", "years", "long", "high", "total",
+})
+
+
+def _question_in_script(query: str, script: str) -> bool:
+    """Whether a detected question is about this script, not copied from elsewhere.
+
+    The detector's prompt gave "Tesla Semi second battery weight kg" as its example
+    query, and Haiku returned it on 2026-12-03, 12-05 and 12-07 with no Tesla in the
+    script: a paid lookup each night, and an answer about trucks handed to the polish.
+    At least half of the query's capitalised words, and half of all its words of four
+    letters or more, must appear in the script as whole words. A query with no such
+    words can't be checked and is kept.
+    """
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z'-]{3,}", query)
+             if w.lower() not in _QUESTION_FILLER]
+    if not words:
+        return True
+    text = script.lower()
+
+    def present(w: str) -> bool:
+        return re.search(rf"(?<![a-z]){re.escape(w.lower())}(?![a-z])", text) is not None
+
+    caps = [w for w in words if w[0].isupper()]
+    if caps and sum(map(present, caps)) * 2 < len(caps):
+        return False
+    return sum(map(present, words)) * 2 >= len(words)
+
+
 def _resolve_script_questions_with_brave(script, brave_key, client):
     """Detect unanswered factual questions in the script and answer them via Brave.
 
@@ -4812,8 +4845,8 @@ def _resolve_script_questions_with_brave(script, brave_key, client):
         "'What does that cost?', 'How far is that?'. Ignore rhetorical questions and questions "
         "that are clearly answered later in the same exchange.\n\n"
         f"Give at most {SCRIPT_QUESTION_LIMIT} concise, web-searchable search queries that "
-        "would find each answer (e.g. \"Tesla Semi second battery weight kg\"), most "
-        "important first. Return an empty list if there are no unanswered factual "
+        "would find each answer, built from the names and terms the script itself uses, "
+        "most important first. Return an empty list if there are no unanswered factual "
         "questions.\n\n"
         f"SCRIPT:\n{_script_question_excerpt(script)}"
     )
@@ -4838,6 +4871,13 @@ def _resolve_script_questions_with_brave(script, brave_key, client):
         import json as _json
         queries = _json.loads(message_text(resp)).get("queries", [])
         if not queries or not isinstance(queries, list):
+            return ""
+        about = [q for q in queries if isinstance(q, str) and _question_in_script(q, script)]
+        for q in queries:
+            if q not in about:
+                print(f"  ⏭️  Question dropped, not about this script: {q!r}")
+        queries = about
+        if not queries:
             return ""
     except Exception as e:
         _abort_if_billing_wall(e)
