@@ -6030,18 +6030,25 @@ def _find_welcome_host(script):
 
 
 COLD_OPEN_LOOKBACK_DAYS = 7
+# The closing words of each past closer the teaser prompt lists (`_format_recent_cold_opens`).
+COLD_OPEN_CLOSER_WORDS = 3
 
 
 def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -> str:
-    """The past week's cold-open greetings and closers, for the teaser prompt.
+    """How the past week's cold opens began and ended, for the teaser prompt.
 
     The prompt once listed example greetings and a closer; the model aired
     "Hey there, welcome in ... That and more, coming right up" five mornings
-    running (2026-10-10 to 10-14). Showing what already aired, rather than
-    examples to copy, is what "vary it" needs. Purely local; "" when none.
+    running (2026-10-10 to 10-14). Listing the past week's whole first and last
+    sentences instead was copied too: 2026-12-06's teaser repeated Friday's
+    greeting word for word and its retry repeated Saturday's, and "Stay with us."
+    closed seven cold opens running. So the list names only each greeting's
+    first `COLD_OPEN_GREETING_WORDS` words (what `_repeated_greeting` checks)
+    and each closer's last `COLD_OPEN_CLOSER_WORDS`: enough to avoid, no
+    sentence to copy. Each fragment once. Purely local; "" when none.
     """
     first = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
-    lines = []
+    openings, closings = [], []
     for path in sorted(PODCASTS_DIR.glob("podcast_script_*.txt"), reverse=True):
         m = re.match(r'podcast_script_(\d{4}-\d{2}-\d{2})_', path.name)
         if not m or not first <= m.group(1) < today:
@@ -6055,13 +6062,22 @@ def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -
         if not cold:
             continue
         sentences = [s for s in re.split(r'(?<=[.!?])\s+', cold.group(1).strip()) if s]
-        if sentences:
-            lines.append(f"- {_clip(sentences[0], 80)} … {_clip(sentences[-1], 80)}")
-    if not lines:
+        if not sentences:
+            continue
+        head = sentences[0].split()[:COLD_OPEN_GREETING_WORDS]
+        openings.append(" ".join(head).rstrip(",;:.!?—-") + "…")
+        if len(sentences) > 1:
+            closings.append("…" + " ".join(sentences[-1].split()[-COLD_OPEN_CLOSER_WORDS:]))
+    if not openings:
         return ""
-    # Each line once: six identical lines read as an example to copy (2026-11-24..30).
-    lines = list(dict.fromkeys(lines))
-    return "RECENT COLD OPENS (greeting … closer):\n" + "\n".join(lines) + "\n\n"
+    # Each fragment once: six identical lines read as an example to copy (2026-11-24..30).
+    openings = list(dict.fromkeys(openings))
+    closings = list(dict.fromkeys(closings))
+    out = ("RECENT COLD OPENS (how this week's began and ended; begin and end another way):\n"
+           "Openings: " + ", ".join(openings) + "\n")
+    if closings:
+        out += "Closings: " + ", ".join(closings) + "\n"
+    return out + "\n"
 
 
 def _cold_open_greeting(text: str) -> str:
