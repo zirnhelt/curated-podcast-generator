@@ -489,3 +489,138 @@ def test_spend_projection_is_none_with_a_thin_peer(monkeypatch, tmp_path):
 def test_huge_int_on_a_cost_knob_is_rejected_not_a_crash():
     v = _val(dict(VAL_DOC, cost=10 ** 400))
     assert not v["auto_ok"] and v["reasons"] == [f"not a finite number: {10 ** 400!r}"]
+
+
+# Review minors on gap PR 3 (review-gap3.md M1-M7).
+
+def test_non_finite_old_value_is_rejected():   # M1
+    v = _val(dict(VAL_DOC, n=310), old=dict(VAL_DOC, n=float("nan")))
+    assert not v["auto_ok"] and any(r.startswith("old value not a finite number") for r in v["reasons"]), v["reasons"]
+    v = _val(dict(VAL_DOC, cost=12), old=dict(VAL_DOC, cost=float("nan")), projected=None)
+    assert not v["auto_ok"] and any(r.startswith("old value not a finite number") for r in v["reasons"]), v["reasons"]
+
+
+def test_absent_old_value_without_a_baseline_is_rejected():   # M1
+    env = {**VAL_ENV, "knobs": dict(VAL_ENV["knobs"], **{"c.nb": {
+        "file": "c.json", "path": ["nb"], "type": "int", "min": 0, "max": 20, "max_step": 2,
+        "drift_budget": 4, "signal": "grade", "cost_bearing": True, "cost_per_unit_usd_month": 0.5}})}
+    v = ev.validate_change(env, ["c.json"], {"c.json": (VAL_DOC, dict(VAL_DOC, nb=20))}, None)
+    assert not v["auto_ok"] and "old value not a finite number: None" in v["reasons"], v["reasons"]
+
+
+def test_envelope_requires_a_baseline_for_every_tunable_knob(tmp_path):   # M1
+    path = tmp_path / "tunables.yaml"
+    path.write_text("knobs:\n  a.b:\n    file: c.json\n    path: [b]\n    type: int\n"
+                    "    min: 0\n    max: 9\n    max_step: 1\n")
+    with pytest.raises(ValueError, match="baseline"):
+        ev.load_envelope(path)
+    path.write_text("knobs:\n  a.b:\n    file: c.json\n    proposal_only: true\n")
+    assert ev.load_envelope(path)["knobs"]["a.b"]["proposal_only"]
+    assert ev.load_envelope()["knobs"]   # this repo's real tunables.yaml still loads
+
+
+def _branch_repo(tmp_path, monkeypatch, base: dict) -> Path:
+    import os
+    for key, value in {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+                       "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                       "GIT_COMMITTER_EMAIL": "t@t"}.items():
+        monkeypatch.setenv(key, value)
+    origin, work = tmp_path / "origin.git", tmp_path / "work"
+    _git(tmp_path, "init", "--quiet", "--bare", "-b", "main", str(origin))
+    _git(tmp_path, "init", "--quiet", "-b", "main", str(work))
+    for name, doc in base.items():
+        (work / name).write_text(json.dumps(doc))
+    _git(work, "add", "-A")
+    _git(work, "commit", "--quiet", "-m", "base")
+    _git(work, "remote", "add", "origin", str(origin))
+    _git(work, "push", "--quiet", "origin", "main")
+    _git(work, "checkout", "--quiet", "-b", "auto-tune/x")
+    monkeypatch.setattr(ev, "ROOT", work)
+    return work
+
+
+def _push_branch(work: Path) -> dict:
+    _git(work, "add", "-A")
+    _git(work, "commit", "--quiet", "-m", "change")
+    _git(work, "push", "--quiet", "origin", "auto-tune/x")
+    files, docs = ev.branch_diff("auto-tune/x")
+    return ev.validate_change(VAL_ENV, files, docs, 0.0)
+
+
+def test_a_symlink_in_place_of_a_json_file_is_rejected(tmp_path, monkeypatch):   # M2
+    import os
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC})
+    (work / "c.json").unlink()
+    os.symlink(json.dumps(dict(VAL_DOC, n=330)), work / "c.json")   # git show prints the target text
+    v = _push_branch(work)
+    assert not v["auto_ok"] and "file mode 120000: c.json" in v["reasons"], v["reasons"]
+
+
+def test_a_mode_change_riding_with_a_knob_change_is_rejected(tmp_path, monkeypatch):   # M2
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC})
+    (work / "c.json").write_text(json.dumps(dict(VAL_DOC, n=330)))
+    (work / "c.json").chmod(0o755)
+    v = _push_branch(work)
+    assert not v["auto_ok"] and "file mode 100755: c.json" in v["reasons"], v["reasons"]
+
+
+def test_an_added_json_file_outside_the_envelope_is_rejected(tmp_path, monkeypatch):   # M3
+    work = _branch_repo(tmp_path, monkeypatch, {"c.json": VAL_DOC, "w.json": {"w": {"a": 0.5, "b": 0.5}}})
+    (work / "c.json").write_text(json.dumps(dict(VAL_DOC, n=330)))
+    (work / "x.json").write_text("{}")
+    v = _push_branch(work)
+    assert not v["auto_ok"] and v["reasons"] == ["JSON file added or removed outside the envelope: x.json"]
+
+
+@pytest.mark.parametrize("docs", [{"x.json": ({}, "ABSENT")}, {"x.json": ("ABSENT", {})},
+                                  {"x.json": ("ABSENT", None)}], ids=["deleted", "added", "added-null"])
+def test_a_json_file_appearing_or_disappearing_is_rejected(docs):   # M3
+    docs = {p: tuple(ev.ABSENT if side == "ABSENT" else side for side in sides) for p, sides in docs.items()}
+    docs["c.json"] = (VAL_DOC, dict(VAL_DOC, n=330))
+    v = ev.validate_change(VAL_ENV, list(docs), docs, 0.0)
+    assert not v["auto_ok"] and v["reasons"] == ["JSON file added or removed outside the envelope: x.json"]
+
+
+def test_an_envelope_file_may_appear_or_disappear():   # M3: the knob checks judge it
+    v = ev.validate_change(VAL_ENV, ["c.json"], {"c.json": (VAL_DOC, ev.ABSENT)}, 0.0)
+    assert not v["auto_ok"] and not any("added or removed" in r for r in v["reasons"])
+    assert any(r.startswith("more than one envelope entry") for r in v["reasons"]), v["reasons"]
+
+
+def test_huge_group_members_never_crash():   # M4
+    out = ev.check_group(VAL_ENV["groups"]["w"], {"a": 0.5, "b": 0.5}, {"a": 10 ** 308, "b": 10 ** 308})
+    assert any("a not a finite number" in r for r in out), out
+
+
+def test_huge_cost_rows_never_crash():   # M4
+    assert ev._costs([{"cost_per_episode": 10 ** 308}] * 6 + [{"cost_per_episode": 1.0}]) is None
+
+
+def test_deeply_nested_json_is_unparseable(monkeypatch):   # M4
+    monkeypatch.setattr(ev, "git", lambda *a: "[" * 100000)
+    assert ev._parsed("origin/main", "c.json") is ev.UNPARSEABLE
+
+
+@pytest.mark.parametrize("old,new", [([1], [1.0]), ([True], [1]), ([{"k": 1}], [{"k": 1.0}])],
+                         ids=["int-float", "bool-int", "nested"])
+def test_type_flips_inside_lists_are_changes(old, new):   # M5
+    assert ev.json_changes({"l": old}, {"l": new}) == [(["l"], old, new)]
+    v = _val(dict(VAL_DOC, n=330, l=new), old=dict(VAL_DOC, l=old))
+    assert not v["auto_ok"] and "key not in the envelope: c.json:l" in v["reasons"], v["reasons"]
+
+
+def test_group_total_counts_only_finite_members():   # M6
+    out = ev.check_group(VAL_ENV["groups"]["w"], {"a": 0.5, "b": 0.5}, {"a": float("nan"), "b": 0.5})
+    assert "members sum to 0.5, not 1.0" in out, out
+
+
+def test_negative_cost_rows_are_not_spend():   # M7
+    good = [{"cost_per_episode": 1.0}] * 7
+    assert ev._costs(good + [{"cost_per_episode": -1.0}] * 3) == pytest.approx(1.0)
+    assert ev._costs(good[:6] + [{"cost_per_episode": -1.0}]) is None
+    assert ev._costs([{"cost_per_episode": 0.0}] * 7) == 0.0
+
+
+def test_a_negative_projection_blocks_a_cost_raise():   # M7
+    v = _val(dict(VAL_DOC, cost=12), projected=-1e9)
+    assert not v["auto_ok"] and v["reasons"] == ["cost-bearing change with no spend projection"]
