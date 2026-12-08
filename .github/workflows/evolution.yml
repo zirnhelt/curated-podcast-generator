@@ -73,7 +73,7 @@ jobs:
         id: main_only
         if: ${{ !cancelled() && steps.evaluate.outputs.on_main == 'true' && steps.evaluate.outputs.completed == 'true' }}
         run: |
-          git fetch --quiet origin main
+          for i in 1 2 3 4; do git fetch --quiet origin main && break; [ "$i" = 4 ] && exit 1; sleep $((i * 10)); done   # transient network
           test -z "$(git rev-list origin/main..HEAD)"
 
       - name: Commit the evaluation

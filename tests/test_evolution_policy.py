@@ -320,7 +320,8 @@ def test_the_evaluation_is_committed_only_from_main():
     guard = by_name["Refuse to push commits main does not have"]
     assert guard["if"] == ("${{ !cancelled() && steps." + evaluate["id"] + ".outputs.on_main == 'true'"
                            " && steps." + evaluate["id"] + ".outputs.completed == 'true' }}")
-    assert 'test -z "$(git rev-list origin/main..HEAD)"' in guard["run"]   # only ledger files leave
+    assert 'test -z "$(git rev-list origin/main..HEAD)"' in guard["run"]
+    assert "for i in 1 2 3 4; do git fetch --quiet origin main && break" in guard["run"]   # CodeRabbit: a transient fetch   # only ledger files leave
     assert by_name["Commit the evaluation"]["if"] == "${{ !cancelled() && steps." + guard["id"] + ".outcome == 'success' }}"
     names = [s.get("name", "") for s in steps]
     assert names.index("Refuse to push commits main does not have") + 1 == names.index("Commit the evaluation")
