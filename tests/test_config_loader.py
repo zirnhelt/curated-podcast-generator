@@ -286,6 +286,17 @@ class TestUnaliasedIndigenousNames:
                 "met at Yuneŝit'in and Tl'esqox, and Esk'etemc voted at the Esk'et Gym.")
         assert pg.unaliased_indigenous_names(line) == []
 
+    def test_kwalaams_is_covered_from_the_bc_guide(self):
+        """2026-12-06: Kw'alaams aired unmapped. The 2018 BC guide gives
+        "Lax Kw'alaams Band: lacks-qwah-lambs"."""
+        import podcast_generator as pg
+        from config_loader import load_pronunciations
+        line = "**RILEY:** Lax Kw'alaams signed it, and Kw'alaams members voted."
+        assert pg.unaliased_indigenous_names(line) == []
+        table = load_pronunciations()
+        assert table["Lax Kw'alaams"] == "Lacks Kwahlams" and table["Kw'alaams"] == "Kwahlams"
+        names = list(table)
+        assert names.index("Lax Kw'alaams") < names.index("Kw'alaams")
     def test_mikmaw_is_covered_from_the_nova_scotia_guide(self):
         """2026-12-08: Mi'kmaw aired unmapped. Not a B.C. nation, so not in the BC
         guide; Nova Scotia's Treaty Education guide gives meeg-gah-maw / meeg-gah-mah."""
