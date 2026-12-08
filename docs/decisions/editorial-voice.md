@@ -880,6 +880,15 @@ greeting whole or on its first two words (`COLD_OPEN_GREETING_WORDS`, so "Hey th
 "Hey there, good to have you") gets one more try naming both, about $0.0009 on Haiku 5.5. A second
 repeat airs and `degrade()`s `script/cold-open-greeting`, so the review sees it.
 
+**The list names words, not sentences (2026-12-06).** Listing the past week's whole first and last
+sentences was copied in turn. On 2026-12-06 the teaser opened with Friday's listed greeting word for
+word; the retry, told which greeting it had repeated, opened with Saturday's, also listed whole, and
+aired with `script/cold-open-greeting` degraded. "Stay with us." had closed seven cold opens running,
+each listed as a line not to reuse. RECENT COLD OPENS now lists each greeting's first two words (the
+`_repeated_greeting` check) and each closer's last three (`COLD_OPEN_CLOSER_WORDS`), each fragment
+once: enough to avoid, no sentence to copy. The Python check is unchanged, and the prompt is a few
+dozen tokens shorter. A repeated closer is still not checked in Python.
+
 ## Technical stories in plain language (2026-12-03, the producer's call)
 
 With the Repair-day floor the producer asked for the deeply technical stories to be told in more

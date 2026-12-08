@@ -1167,6 +1167,12 @@ ROUNDUP_MIN_STORY_WORDS = 70
 # 1,000-1,600 words against its 2,000 floor; a fourth source gives the hosts
 # more to discuss rather than more to say about the same three.
 DEEP_DIVE_COUNT = 4
+# Focus stories (at the charter floor) that centre the deep dive on the week's
+# focus; the theme ranking fills the rest of DEEP_DIVE_COUNT. At 4, a focus with
+# two strong stories fell back to the plain theme (2026-12-07); the producer
+# set it to 2 on 2026-12-08. The starved test and cluster borrowing still use
+# DEEP_DIVE_COUNT.
+FOCUS_MIN_MATCHES = 2
 
 # Saturday (Cariboo Local Affairs) runs a deeper, longer episode.
 SATURDAY_DEEP_DIVE_COUNT = 5   # vs. DEEP_DIVE_COUNT on weekdays
@@ -4865,6 +4871,39 @@ def _script_question_excerpt(script: str) -> str:
     return (deep + ("\n\n" + rest if rest else ""))[:SCRIPT_QUESTION_SCAN_CHARS]
 
 
+# Words a search query shares with any script: they say nothing about whether the
+# question came from this one.
+_QUESTION_FILLER = frozenset({
+    "what", "when", "where", "which", "does", "much", "many", "cost", "costs", "price",
+    "with", "from", "that", "this", "year", "years", "long", "high", "total",
+})
+
+
+def _question_in_script(query: str, script: str) -> bool:
+    """Whether a detected question is about this script, not copied from elsewhere.
+
+    The detector's prompt gave "Tesla Semi second battery weight kg" as its example
+    query, and Haiku returned it on 2026-12-03, 12-05 and 12-07 with no Tesla in the
+    script: a paid lookup each night, and an answer about trucks handed to the polish.
+    At least half of the query's capitalised words, and half of all its words of four
+    letters or more, must appear in the script as whole words. A query with no such
+    words can't be checked and is kept.
+    """
+    words = [w for w in re.findall(r"[A-Za-z][A-Za-z'-]{3,}", query)
+             if w.lower() not in _QUESTION_FILLER]
+    if not words:
+        return True
+    text = script.lower()
+
+    def present(w: str) -> bool:
+        return re.search(rf"(?<![a-z]){re.escape(w.lower())}(?![a-z])", text) is not None
+
+    caps = [w for w in words if w[0].isupper()]
+    if caps and sum(map(present, caps)) * 2 < len(caps):
+        return False
+    return sum(map(present, words)) * 2 >= len(words)
+
+
 def _resolve_script_questions_with_brave(script, brave_key, client):
     """Detect unanswered factual questions in the script and answer them via Brave.
 
@@ -4882,8 +4921,8 @@ def _resolve_script_questions_with_brave(script, brave_key, client):
         "'What does that cost?', 'How far is that?'. Ignore rhetorical questions and questions "
         "that are clearly answered later in the same exchange.\n\n"
         f"Give at most {SCRIPT_QUESTION_LIMIT} concise, web-searchable search queries that "
-        "would find each answer (e.g. \"Tesla Semi second battery weight kg\"), most "
-        "important first. Return an empty list if there are no unanswered factual "
+        "would find each answer, built from the names and terms the script itself uses, "
+        "most important first. Return an empty list if there are no unanswered factual "
         "questions.\n\n"
         f"SCRIPT:\n{_script_question_excerpt(script)}"
     )
@@ -4908,6 +4947,13 @@ def _resolve_script_questions_with_brave(script, brave_key, client):
         import json as _json
         queries = _json.loads(message_text(resp)).get("queries", [])
         if not queries or not isinstance(queries, list):
+            return ""
+        about = [q for q in queries if isinstance(q, str) and _question_in_script(q, script)]
+        for q in queries:
+            if q not in about:
+                print(f"  ⏭️  Question dropped, not about this script: {q!r}")
+        queries = about
+        if not queries:
             return ""
     except Exception as e:
         _abort_if_billing_wall(e)
@@ -6100,18 +6146,25 @@ def _find_welcome_host(script):
 
 
 COLD_OPEN_LOOKBACK_DAYS = 7
+# The closing words of each past closer the teaser prompt lists (`_format_recent_cold_opens`).
+COLD_OPEN_CLOSER_WORDS = 3
 
 
 def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -> str:
-    """The past week's cold-open greetings and closers, for the teaser prompt.
+    """How the past week's cold opens began and ended, for the teaser prompt.
 
     The prompt once listed example greetings and a closer; the model aired
     "Hey there, welcome in ... That and more, coming right up" five mornings
-    running (2026-10-10 to 10-14). Showing what already aired, rather than
-    examples to copy, is what "vary it" needs. Purely local; "" when none.
+    running (2026-10-10 to 10-14). Listing the past week's whole first and last
+    sentences instead was copied too: 2026-12-06's teaser repeated Friday's
+    greeting word for word and its retry repeated Saturday's, and "Stay with us."
+    closed seven cold opens running. So the list names only each greeting's
+    first `COLD_OPEN_GREETING_WORDS` words (what `_repeated_greeting` checks)
+    and each closer's last `COLD_OPEN_CLOSER_WORDS`: enough to avoid, no
+    sentence to copy. Each fragment once. Purely local; "" when none.
     """
     first = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
-    lines = []
+    openings, closings = [], []
     for path in sorted(PODCASTS_DIR.glob("podcast_script_*.txt"), reverse=True):
         m = re.match(r'podcast_script_(\d{4}-\d{2}-\d{2})_', path.name)
         if not m or not first <= m.group(1) < today:
@@ -6125,13 +6178,22 @@ def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -
         if not cold:
             continue
         sentences = [s for s in re.split(r'(?<=[.!?])\s+', cold.group(1).strip()) if s]
-        if sentences:
-            lines.append(f"- {_clip(sentences[0], 80)} … {_clip(sentences[-1], 80)}")
-    if not lines:
+        if not sentences:
+            continue
+        head = sentences[0].split()[:COLD_OPEN_GREETING_WORDS]
+        openings.append(" ".join(head).rstrip(",;:.!?—-") + "…")
+        if len(sentences) > 1:
+            closings.append("…" + " ".join(sentences[-1].split()[-COLD_OPEN_CLOSER_WORDS:]))
+    if not openings:
         return ""
-    # Each line once: six identical lines read as an example to copy (2026-11-24..30).
-    lines = list(dict.fromkeys(lines))
-    return "RECENT COLD OPENS (greeting … closer):\n" + "\n".join(lines) + "\n\n"
+    # Each fragment once: six identical lines read as an example to copy (2026-11-24..30).
+    openings = list(dict.fromkeys(openings))
+    closings = list(dict.fromkeys(closings))
+    out = ("RECENT COLD OPENS (how this week's began and ended; begin and end another way):\n"
+           "Openings: " + ", ".join(openings) + "\n")
+    if closings:
+        out += "Closings: " + ", ".join(closings) + "\n"
+    return out + "\n"
 
 
 def _cold_open_greeting(text: str) -> str:
@@ -9569,17 +9631,23 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
         # 2026-11-23's Visual Arts & Heritage built one on four single-keyword
         # stories led at p51, over 11 stronger on-theme ones.
         focus_fit = [a for a in focus_strong if _clears_charter_floor(a)]
-        if len(focus_fit) >= count:
+        need = min(FOCUS_MIN_MATCHES, count)
+        if len(focus_fit) >= need:
             deep_dive = focus_fit[:count]
+            # The focus leads; the theme ranking fills what it can't.
+            deep_dive += [a for a in strong_match + weak_match
+                          if a not in deep_dive][:count - len(deep_dive)]
             focus_centred = True
-            print(f"  🎯 Focus '{focus['name']}': {len(focus_fit)} matching article(s) — deep dive centered on focus")
-        elif len(focus_strong) >= count:
+            print(f"  🎯 Focus '{focus['name']}': {len(focus_fit)} matching article(s) — deep dive centered on focus"
+                  + (f" ({count - min(len(focus_fit), count)} filled from the theme ranking)"
+                     if len(focus_fit) < count else ""))
+        elif len(focus_strong) >= need:
             print(f"  🎯 focus_fallback: {len(focus_strong)} article(s) matched focus "
                   f"'{focus['name']}', {len(focus_fit)} at or over the "
-                  f"p{DEEP_DIVE_PICK_MIN_PCT} charter floor (<{count}) — using base theme selection")
+                  f"p{DEEP_DIVE_PICK_MIN_PCT} charter floor (<{need}) — using base theme selection")
         else:
             print(f"  🎯 focus_fallback: only {len(focus_strong)} article(s) matched focus "
-                  f"'{focus['name']}' (<{count}) — using base theme selection")
+                  f"'{focus['name']}' (<{need}) — using base theme selection")
 
     rerank_pool = None
     if subject_deep_dive is not None:
