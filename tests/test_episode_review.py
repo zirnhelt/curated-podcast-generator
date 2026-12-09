@@ -1017,7 +1017,7 @@ class TestStoryboardFidelity:
 
 
 def test_the_review_page_lists_research_spend_by_service(tmp_path, monkeypatch):
-    """The producer, 2026-11-18: list for which topics Brave and Kagi were used."""
+    """The producer, 2026-11-18: show what each Brave and Kagi lookup was spent on."""
     import episode_review as er
     log = [{"kind": "agent-search", "query": "Quesnel <mill> closure", "pass": "deep"},
            {"kind": "roll-call", "query": "Williams Lake mayor race", "results": 4},

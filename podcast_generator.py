@@ -1713,15 +1713,85 @@ _AUTHOR_META_PATTERNS = [
 ]
 
 
+_JSONLD_RE = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
+
+
+def _jsonld_author(html: str) -> str:
+    """The first author name in the page's JSON-LD: `author.name`, or the first of a
+    list of authors. Parsed, so a nested affiliation's name is never read as the
+    writer and escapes decode; "" when no block names one."""
+    def find(node):
+        if isinstance(node, list):
+            return next((n for n in map(find, node) if n), "")
+        if not isinstance(node, dict):
+            return ""
+        author = node.get("author")
+        for a in (author if isinstance(author, list) else [author]):
+            name = a.get("name") if isinstance(a, dict) else a if isinstance(a, str) else ""
+            if isinstance(name, str) and _usable_author(name):
+                return _usable_author(name)
+        return find(node.get("@graph") or [])
+    for block in _JSONLD_RE.findall(html):
+        try:
+            name = find(json.loads(block.strip()))
+        except ValueError:
+            continue
+        if name:
+            return name
+    return ""
+
+
+def _usable_author(name: str) -> str:
+    """A byline that names a person, or "". Feeds and pages put "none" and
+    author-page URLs in the byline field; neither is a name."""
+    name = html_lib.unescape((name or "").strip())
+    if name.lower() in ("", "none", "null", "unknown") or "/" in name or "@" in name:
+        return ""
+    return name[:100]
+
+
 def _extract_author_from_html(html):
-    """Extract author name from HTML meta tags. Returns name string or empty string."""
+    """The author's name from the page's meta tags, else its structured data; "" when neither names one.
+
+    The Williams Lake Tribune's meta author is the word "none" while its JSON-LD
+    names the writer: on 2026-12-05 a letter aired as "the writer" (the producer's note).
+    """
     for pattern in _AUTHOR_META_PATTERNS:
         m = re.search(pattern, html, re.I | re.S)
-        if m:
-            author = m.group(1).strip()
-            if author:
-                return author[:100]
-    return ""
+        if m and _usable_author(m.group(1)):
+            return _usable_author(m.group(1))
+    return _jsonld_author(html)
+
+
+# A letter or opinion piece is somebody's argument: the hosts name whose.
+# A label opens the headline, colon and all ("LETTER:", "Opinion:", "Letter to the
+# editor:"), or a named column's does ("Robert Barron column:"). A bare leading word
+# is news: "Opinion polls show a close race", "Letter carrier injured".
+_WRITER_PIECE_RE = re.compile(
+    r"^\s*(?:\[[^\]]*\]\s*)?(?:(letter|opinion|column|commentary|op-ed)(?: to the editor)?\s*:"
+    r"|(?:[A-Z][\w'’.-]*\s+){1,3}(column):)", re.I)
+
+
+def _writer_tag(article: dict) -> str:
+    """A prompt tag naming a letter's or opinion piece's writer, or "".
+
+    Fetches the page's byline (no API spend) when the feed carried none, and keeps
+    it as `_article_author` for the episode description.
+    """
+    m = _WRITER_PIECE_RE.match(article.get('title', ''))
+    if not m:
+        return ""
+    name = _usable_author(article.get('_article_author', ''))
+    if not name and not article.get('_is_seeded') and not article.get('_author_checked'):
+        # Asked once: the listings are rendered several times a run.
+        name = _fetch_article_author(article.get('url', ''))
+        article['_article_author'] = name
+        article['_author_checked'] = True
+    if not name:
+        return ""
+    kind = (m.group(1) or m.group(2)).lower()
+    return (f" [WRITER: {name}. This is a {kind}: name its writer when you cite it, "
+            f"and give them no title or role the source doesn't]")
 
 
 def _public_http_url(url) -> bool:
@@ -6279,8 +6349,8 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
             word_count = len(text.split())
             repeated = _repeated_greeting(text, recent_greetings)
             if word_count <= COLD_OPEN_MAX_WORDS and repeated and attempt == 1:
-                # The producer, 2026-11-30: "the greeting is getting more and more curt
-                # and meaningless". One more try, naming the words it repeated.
+                # The producer, 2026-11-30: the greeting had grown short and empty.
+                # One more try, naming the words it repeated.
                 print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
                 content = prompt + COLD_OPEN_FRESH_GREETING.format(
                     opening=_cold_open_greeting(text), past=repeated)
@@ -7279,9 +7349,9 @@ def _show_home_hits(article: dict) -> int:
 
     The geographic theme's `home_places` (Williams Lake, the CRD, SD27, Horsefly...)
     name the places the show is from. `_home_place_hits` reads them on that day only;
-    the roundup's local block reads them every day. The producer's note of 2026-11-17:
-    "Quesnel has been over weighted in the stories for the past few weeks. It's
-    secondary to Williams Lake news." Quesnel had opened the roundup on 11-16 and 11-17.
+    the roundup's local block reads them every day. The producer's note of 2026-11-17
+    found Quesnel over-represented for weeks and Williams Lake the more important
+    news. Quesnel had opened the roundup on 11-16 and 11-17.
     """
     for info in CONFIG['themes'].values():
         if info.get('geographic'):
@@ -7349,7 +7419,7 @@ THEME_BLOCK_MIN_RAW = HOLD_MIN_THEME_RAW
 # A theme story on Repair day needs the upstream charter's "a capable DIYer can
 # follow it" band (55-79): on 2026-12-02 a weak pool put raw 45-52 specialist stories
 # (amateur-radio firmware, an oscilloscope teardown, laser repair of landing gear) at
-# p92+, and the producer heard a roundup too technical for a Cariboo DIYer. Keyed by
+# p92+, and the producer found the roundup too specialist for a handy rural listener. Keyed by
 # theme name (themes.json's Wednesday entry carries the feed's name since 2026-12-04).
 THEME_BLOCK_MIN_RAW_BY_THEME = {"Repair Culture & Practical Tech": 55}
 # Stories one outlet may place in the roundup's theme blocks. On 2026-11-04 (Repair &
@@ -8876,9 +8946,8 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
 
     The deep dive centres on the focus only when `count` theme candidates match it;
     under that it falls back to the plain theme. On 2026-11-16 Film & Screen matched
-    1 story while Small-Town Journalism matched 7, and the producer wrote: "If the
-    stories cluster overwhelmingly around a super cycle theme from a different week,
-    go with that." So when the week's focus has fewer than `count` theme matches,
+    1 story while Small-Town Journalism matched 7, and the producer asked that a
+    pool clustered around another week's focus take that focus instead. So when the week's focus has fewer than `count` theme matches,
     the sibling with the most matches across the day's pool takes the day, provided
     it reaches `count` and beats the week's own focus. Its on-charter bonus matches
     (raw fit >= HOLD_MIN_THEME_RAW) join the theme pool so the deep dive can use
@@ -10041,19 +10110,19 @@ def generate_episode_description(news_articles, deep_dive_articles, theme_name, 
 
     # Enrich cited articles with individual author data (best-effort, feed articles only)
     for article in discussed_all + extra_all:
-        if not article.get('_article_author') and not article.get('_is_seeded'):
+        if (not article.get('_article_author') and not article.get('_is_seeded')
+                and not article.get('_author_checked')):
             article['_article_author'] = _fetch_article_author(article.get('url', ''))
+            article['_author_checked'] = True
 
     def _format_citation(article):
         source_name = article.get('authors', [{}])[0].get('name', 'Unknown Source')
-        author = (article.get('_article_author') or '').strip()
         article_title = article.get('title', 'Untitled')[:60] + ("..." if len(article.get('title', '')) > 60 else "")
         url = article.get('url', '')
         # Feeds put "none" and author-page URLs in the byline field; 68 of ~400 source
         # lines in September's descriptions read "none (Williams Lake Tribune)" or an
         # https:// link as the author. Neither is a name, so neither is shown.
-        if author.lower() in ('none', 'null', 'unknown') or '/' in author or '@' in author:
-            author = ''
+        author = _usable_author(article.get('_article_author') or '')
         # Show author only when it's a distinct name (not the same as the publication)
         if author and author.lower() != source_name.lower():
             attribution = f"{author} ({source_name})"
@@ -10695,7 +10764,7 @@ def score_script(script_text):
 
 
 def focus_record(calendar_focus: dict | None, used_focus: dict | None,
-                 deep_dive_articles: list) -> dict | None:
+                 deep_dive_articles: list, fit: dict | None = None) -> dict | None:
     """The focus the run used, the calendar's when the run moved off it, and
     whether it centred the deep dive, for the citations and the review card.
 
@@ -10711,7 +10780,77 @@ def focus_record(calendar_focus: dict | None, used_focus: dict | None,
               "centred": bool(used) and any(a.get('_focus_centred') for a in deep_dive_articles)}
     if calendar != used:
         record["moved_from"] = calendar
+    if fit:
+        record["fit"] = fit
     return record
+
+
+# Focus fit, phase 1 (docs/superpowers/specs/2026-12-07-focus-fit-design.md): shadow
+# only. Every on-charter story's cosine similarity to every focus in the day's cycle,
+# and each focus's to the past FOCUS_FIT_REPEAT_DAYS of deep-dive questions (the
+# no-repeat veto's input), logged and kept in the citations to fit a cutoff from.
+# It decides nothing. The producer set the no-repeat window at 14 days (2026-12-08).
+FOCUS_FIT_REPEAT_DAYS = 14
+FOCUS_FIT_LOG_TOP = 3
+_FOCUS_FIT_STATE: dict = {}
+
+
+def _past_deep_dive_questions(today: date, days: int = FOCUS_FIT_REPEAT_DAYS) -> list[tuple[str, str]]:
+    """(date, question) for each of the past `days` days' planned deep dives, oldest first."""
+    found = []
+    for path in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
+        m = re.match(r"citations_(\d{4}-\d{2}-\d{2})_", os.path.basename(path))
+        if not m or not 0 < (today - date.fromisoformat(m.group(1))).days <= days:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                question = json.load(f)["storyboard"]["deep_dive"]["central_question"].strip()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if question:
+            found.append((m.group(1), question))
+    return sorted(found)
+
+
+def focus_fit_shadow(weekday: int, today: date, pool: list) -> dict | None:
+    """Phase 1 of the focus-fit design: similarities logged, nothing decided.
+
+    One Embed call (`search_query`) for the cycle's lenses and the past questions;
+    the stories' vectors are the clustering pass's. None with no cycle, no Cohere,
+    or no vectors. Stored compactly: each story's url and its scores in cycle order.
+    """
+    cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
+    if not cycle or not pool:
+        return None
+    past = _past_deep_dive_questions(today)
+    vectors = cohere_enrichment.embed_queries(
+        [f"{f.get('name', '')}: {f.get('lens', '')}" for f in cycle] + [q for _, q in past])
+    if not vectors or len(vectors) != len(cycle) + len(past):
+        print("  🔬 Focus fit (shadow): no lens vectors tonight, nothing logged")
+        return None
+    slugs = [f.get('slug', '') for f in cycle]
+    lenses, questions = vectors[:len(cycle)], vectors[len(cycle):]
+    stories = []
+    for a in pool:
+        v = cohere_enrichment.vector_for(a.get('url'))
+        if v is not None:
+            stories.append({"url": a.get('url'), "title": a.get('title', '')[:70],
+                            "scores": [round(cohere_enrichment.cosine(v, lv), 3) for lv in lenses]})
+    repeat = {}
+    for slug, lv in zip(slugs, lenses):
+        best = max(((cohere_enrichment.cosine(lv, qv), d) for (d, _), qv in zip(past, questions)),
+                   default=None)
+        if best:
+            repeat[slug] = {"max": round(best[0], 3), "date": best[1]}
+    for i, f in enumerate(cycle):
+        top = sorted(stories, key=lambda s: -s["scores"][i])[:FOCUS_FIT_LOG_TOP]
+        print(f"  🔬 Focus fit (shadow) {f.get('name')}: "
+              + "; ".join(f"{s['scores'][i]:.2f} {s['title'][:40]}" for s in top)
+              + (f" | nearest past deep dive {repeat[slugs[i]]['max']:.2f} ({repeat[slugs[i]]['date']})"
+                 if slugs[i] in repeat else ""))
+    return {"cycle": slugs,
+            "stories": [{"url": s["url"], "scores": s["scores"]} for s in stories],
+            "repeat": repeat}
 
 
 def generate_citations_file(news_articles, deep_dive_articles, theme_name, script=None, debate_summary=None, psa_info=None, quality=None, brave_used=False, weather_used=False, cohere_used=False, weather_data=None, anchor=None, research=None, kagi_used=False, kagi_news_used=False, storyboard=None, cuts=None, focus=None, storyboard_aired=None):
@@ -11423,7 +11562,7 @@ def format_storyboard_for_prompt(plan: dict | None, roundup_articles: list) -> s
     for i, b in enumerate(dd["beats"], 1):
         pushback = b['pushback'].strip()
         if pushback.rstrip('.').lower() in ('none', 'n/a', ''):
-            # The hosts agree here (producer, 2026-11-17/18: "the debate was forced").
+            # The hosts agree here (the producer heard a forced debate, 2026-11-17/18).
             pushback = "none: the hosts agree here; build on it, never stage a disagreement"
         lines += [f"Beat {i}: {b['claim']}",
                   f"  Evidence: {b['evidence']}",
@@ -11507,7 +11646,8 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
         if body and not via:
             body_line += _kite_context_line(a, ROUNDUP_PROMPT_CONTEXT_CHARS)
         pub_tag = _format_pub_date_tag(a)
-        return f"- [{source}] {title}{theme_tag}{cluster_tag}{held_tag}{recall_tag}{jurisdiction_tag}{pub_tag}\n  {summary}... (Relevance: {score}){body_line}"
+        writer_tag = _writer_tag(a)
+        return f"- [{source}] {title}{theme_tag}{cluster_tag}{held_tag}{recall_tag}{jurisdiction_tag}{writer_tag}{pub_tag}\n  {summary}... (Relevance: {score}){body_line}"
 
     # These headers are curation metadata. They tell the model what order to air
     # stories in — never what to say about them. Naming a block on air, or
@@ -11595,7 +11735,7 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
             body_line += ("\n  SAME STORY as the lead, another outlet's report: tell them as "
                           "one story, credit both outlets and say what this report adds")
         pub_tag = _format_pub_date_tag(a)
-        return f"- [{source}] {title}{jurisdiction_tag}{recall_tag}{pub_tag}\n  {summary}... (AI Score: {score}){body_line}"
+        return f"- [{source}] {title}{jurisdiction_tag}{recall_tag}{_writer_tag(a)}{pub_tag}\n  {summary}... (AI Score: {score}){body_line}"
 
     deep_dive_text = "\n".join([_format_deep_dive_article(a) for a in deep_dive_articles])
 
@@ -15503,6 +15643,14 @@ def run_script_stage() -> tuple[str, str] | None:
                     today_focus, theme_articles, bonus_articles = pick_focus_for_cluster(
                         today_focus, today_weekday, theme_articles, bonus_articles)
 
+                # Focus fit, phase 1: shadow similarities, logged and recorded only.
+                _FOCUS_FIT_STATE.clear()
+                with segment("script/focus-fit-shadow", critical=False):
+                    _FOCUS_FIT_STATE["fit"] = focus_fit_shadow(
+                        today_weekday, pacific_now.date(),
+                        theme_articles + [a for a in bonus_articles
+                                          if (a.get('_theme_score_raw') or 0) >= HOLD_MIN_THEME_RAW])
+
                 # Super-cycle routing: release matured held articles into today's
                 # pool; hold off-theme, non-urgent articles for their focus day;
                 # divert urgent off-theme stories to the bonus bucket + callback ledger.
@@ -16076,7 +16224,8 @@ def run_script_stage() -> tuple[str, str] | None:
                 storyboard=_storyboard_used,
                 storyboard_aired=_storyboard_aired,
                 cuts=episode_cuts(news_articles, deep_dive_articles, _roundup_dropped),
-                focus=focus_record(calendar_focus, today_focus, deep_dive_articles),
+                focus=focus_record(calendar_focus, today_focus, deep_dive_articles,
+                                   fit=_FOCUS_FIT_STATE.get("fit")),
             )
 
         with segment("script/day-specific-inserts", critical=False):
