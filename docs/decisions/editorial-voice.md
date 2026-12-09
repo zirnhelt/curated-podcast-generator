@@ -889,6 +889,16 @@ each listed as a line not to reuse. RECENT COLD OPENS now lists each greeting's 
 once: enough to avoid, no sentence to copy. The Python check is unchanged, and the prompt is a few
 dozen tokens shorter. A repeated closer is still not checked in Python.
 
+**Openings are checked, never shown (2026-12-09).** The 12-06 change listed only fragments: each
+past greeting's first two words and each closer's last three. The closers worked; the first night
+ended without the seven-night "Stay with us.". The openings did not: on 2026-12-09 the teaser
+opened on one listed opening ("Snow's on…") and the retry, told which greeting it had repeated, on
+another ("Morning from…"), and `script/cold-open-greeting` degraded again. A listed opening reads
+as a menu, whole or in part. RECENT COLD OPENS now carries the closings only. The Python check
+(`_repeated_greeting`, first two words) is unchanged, and its retry names only the words this
+teaser opened with, never a past greeting, and asks for a greeting built on a detail from today's
+stories rather than the weather or the region's name.
+
 ## Technical stories in plain language (2026-12-03, the producer's call)
 
 With the Repair-day floor the producer asked for the deeply technical stories to be told in more

@@ -6151,20 +6151,20 @@ COLD_OPEN_CLOSER_WORDS = 3
 
 
 def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -> str:
-    """How the past week's cold opens began and ended, for the teaser prompt.
+    """How the past week's cold opens ended, for the teaser prompt.
 
     The prompt once listed example greetings and a closer; the model aired
     "Hey there, welcome in ... That and more, coming right up" five mornings
-    running (2026-10-10 to 10-14). Listing the past week's whole first and last
-    sentences instead was copied too: 2026-12-06's teaser repeated Friday's
-    greeting word for word and its retry repeated Saturday's, and "Stay with us."
-    closed seven cold opens running. So the list names only each greeting's
-    first `COLD_OPEN_GREETING_WORDS` words (what `_repeated_greeting` checks)
-    and each closer's last `COLD_OPEN_CLOSER_WORDS`: enough to avoid, no
-    sentence to copy. Each fragment once. Purely local; "" when none.
+    running (2026-10-10 to 10-14). Listing the past week's whole sentences was
+    copied too (2026-12-06), and so was a list of their opening words: on
+    2026-12-09 the teaser opened on one listed opening and its retry on another.
+    The closing words worked ("Stay with us." had closed seven running, and the
+    first night of the list ended another way), so only those are listed: each
+    closer's last `COLD_OPEN_CLOSER_WORDS`, once. Openings are checked in Python
+    (`_repeated_greeting`), never shown. Purely local; "" when none.
     """
     first = (date.fromisoformat(today) - timedelta(days=days)).isoformat()
-    openings, closings = [], []
+    closings = []
     for path in sorted(PODCASTS_DIR.glob("podcast_script_*.txt"), reverse=True):
         m = re.match(r'podcast_script_(\d{4}-\d{2}-\d{2})_', path.name)
         if not m or not first <= m.group(1) < today:
@@ -6178,22 +6178,14 @@ def _format_recent_cold_opens(today: str, days: int = COLD_OPEN_LOOKBACK_DAYS) -
         if not cold:
             continue
         sentences = [s for s in re.split(r'(?<=[.!?])\s+', cold.group(1).strip()) if s]
-        if not sentences:
-            continue
-        head = sentences[0].split()[:COLD_OPEN_GREETING_WORDS]
-        openings.append(" ".join(head).rstrip(",;:.!?—-") + "…")
         if len(sentences) > 1:
             closings.append("…" + " ".join(sentences[-1].split()[-COLD_OPEN_CLOSER_WORDS:]))
-    if not openings:
+    if not closings:
         return ""
     # Each fragment once: six identical lines read as an example to copy (2026-11-24..30).
-    openings = list(dict.fromkeys(openings))
     closings = list(dict.fromkeys(closings))
-    out = ("RECENT COLD OPENS (how this week's began and ended; begin and end another way):\n"
-           "Openings: " + ", ".join(openings) + "\n")
-    if closings:
-        out += "Closings: " + ", ".join(closings) + "\n"
-    return out + "\n"
+    return ("RECENT COLD OPENS (how this week's ended; end another way):\n"
+            "Closings: " + ", ".join(closings) + "\n\n")
 
 
 def _cold_open_greeting(text: str) -> str:
@@ -6257,8 +6249,11 @@ def _focus_hits(script: str, focus: dict | None) -> int:
 # answer gets a second try (2026-11-21 aired no cold open over a 91-word teaser).
 COLD_OPEN_MAX_WORDS = 90
 COLD_OPEN_SHORTER = "\n\nYour teaser ran {words} words. Write it again in 45-70 words, keeping its hook."
-COLD_OPEN_FRESH_GREETING = ("\n\nYour teaser opened \"{opening}\", and a teaser this week already opened "
-                            "\"{past}\". Write it again with a greeting that starts differently, keeping its hook.")
+# The retry names only what this teaser said, never a past greeting: a quoted one
+# is something to copy (2026-12-09).
+COLD_OPEN_FRESH_GREETING = ("\n\nYour teaser opened \"{opening}\", the way a teaser this week already opened. "
+                            "Write it again with a greeting built on a detail from today's stories rather "
+                            "than the weather or the region's name, keeping its hook.")
 
 
 def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
@@ -6352,8 +6347,7 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
                 # The producer, 2026-11-30: the greeting had grown short and empty.
                 # One more try, naming the words it repeated.
                 print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
-                content = prompt + COLD_OPEN_FRESH_GREETING.format(
-                    opening=_cold_open_greeting(text), past=repeated)
+                content = prompt + COLD_OPEN_FRESH_GREETING.format(opening=_cold_open_greeting(text))
                 continue
             if word_count <= COLD_OPEN_MAX_WORDS:
                 if repeated:
