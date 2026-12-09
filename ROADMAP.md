@@ -41,10 +41,18 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-23..2026-12-06) — 2 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-16..2026-12-09) — 3 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
+- [ ] **Deep dive citations matched at 33% versus roundup at 80%.** On September 13, the roundup
+      section matched 12 of 15 citations (80%), but the deep dive section matched only 1 of 3
+      (33%). The gap suggests a different verification pathway or a shortfall in source
+      retrieval for longer-form segments. The debate question on Roberts Bank Terminal 2
+      proceeded despite this disparity. Audit the deep dive citation matching logic and the
+      Brave API call sequence to confirm whether thin article bodies or budget exhaustion
+      degraded the deep dive's source alignment. (signal `citations:deep-dive`; seen in 2
+      reviews, latest 2026-12-09)
 - [ ] **Deep dive citations matched only 2 of 4 on this run.** citation_alignment shows
       deep_dive_citations_matched 2 of deep_dive_citations_total 4, against 15 of 18 for the
       roundup. The review notes the expand pass may pull claims from outside the four deep dive
@@ -58,8 +66,8 @@ close one; it comes back only if the reviews raise it 2 more times._
       1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's
       opener. Closing this would mean adding an instruction to the cold-open prompt to avoid
       reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive
-      episodes. (signal `degraded:script/cold-open-greeting`; seen in 2 reviews, latest
-      2026-12-06)
+      episodes. (signal `degraded:script/cold-open-greeting`; seen in 3 reviews, latest
+      2026-12-09)
 
 <!-- reviews:end -->
 

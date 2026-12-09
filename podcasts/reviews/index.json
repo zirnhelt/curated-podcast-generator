@@ -1,5 +1,333 @@
 [
   {
+    "date": "2026-12-09",
+    "title": "Episode Review — Repair Culture & Practical Tech, December 9, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-09.html",
+    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Maker &amp; Repair (moved from Vehicles &amp; Field Gear, week 4 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/48257611271\">48257611271</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>3 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the day's citations JSON and check which deep-dive sources the script failed to use.</strong><br><span class=\"evidence\">1/4 deep-dive citations matched the script</span></li>\n<li><strong><code>script/cold-open-greeting</code> fell back. Search the run log for <code>Degraded 'script/cold-open-greeting'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: the cold open still repeats a greeting from the past week: 'morning from the cariboo where the fence posts are wearing a fresh coat of white and sunday is the d</span> <span class=\"recur\">Recurring: on the roadmap, seen 2 nights.</span></li>\n<li><strong><code>script/roundup-echo</code> fell back. Search the run log for <code>Degraded 'script/roundup-echo'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"The developer archived apexcharts-card on December 4th after the charting library's license cha</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Roundup stayed on the Cariboo local story, and the deep dives drifted onto the roundup</h3>\n<p>The roundup pool kept 18 stories (theme 13, local 5), and all 5 local stories aired with the roundup opening on local. That is the intended shape. The cost is that 33 stories were cut from the pool by the airtime budget (NEWS_ROUNDUP_COUNT). The pool is larger than one segment can air by design, so a cut story can resurface on a better-matched day, but tonight's listener heard none of them.</p>\n<p>The deep dives did not hold their own ground. Three deep dive lines still retell the roundup after polish, including the apexcharts-card archive story, and the cold open repeated a greeting from the past week. Citations matched 16 of 18 on the roundup and 1 of 4 on the deep dives, so the deep dive sourcing is the weaker half of the episode.</p>\n<p>Change the deep dive polish pass to strip any sentence whose subject already appeared in the roundup, and tighten the cold-open repeat check so it compares against the prior week's greetings rather than only the immediately preceding one.</p>\n\n<h3>Focus routing held five articles back and released two stale ones</h3>\n<p>The cycle was in week 4 of 5, focus Vehicles &amp; Field Gear. Five articles were held for other focus weeks, and two were released from the hold queue, both dated 2026-12-04. The held five target Health, Wellness &amp; Aging, Sky &amp; Cosmos, Forestry &amp; Timber, and Wildfire &amp; Climate Resilience, with release dates running from 2026-12-11 to 2026-12-20. Two of them are scheduled for 2026-12-13, so that week's health slot is already contested.</p>\n<p>Release order is taking the oldest held items first, which put two December 4 Adafruit posts ahead of the newer health and climate pieces. Consider sorting the release queue by target focus week before age, so a held item lands on its own focus week instead of the next available slot.</p>\n\n<h3>Script came in under target, then cleared after one expand pass</h3>\n<p>The first draft ran 3289 words against a target of 3400 and was sent back for one expand pass. The script that shipped was 3538 words. Only the shipped figure is the episode's length; the first draft shortfall was absorbed by the expand step and does not appear in the output.</p>\n<p>No change is needed unless the thin-day drop begins to exceed SHORT_EPISODE_WORDS, which it did not tonight.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive argues the planned question and stances, but it adds a lot of unplanned material and blurs the planned beat order and the landing. The roundup also drops the planned bridges and adds stories the plan set aside or never listed.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>69</td></tr>\n<tr><td>Kept after dedup</td><td>58</td></tr>\n<tr><td>Held / released</td><td>2 released, 5 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 1.0, 3538 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 50% of the words</td></tr>\n<tr><td>Audio</td><td>21.2 min</td></tr>\n<tr><td>Audio size</td><td>19.4 MB</td></tr>\n<tr><td>Citations matched</td><td>16/18 roundup, 1/4 deep dive</td></tr>\n<tr><td>Feed</td><td>315 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>91,683</td></tr>\n<tr><td>API calls</td><td>129 total: openai-tts 93 · claude 12 · kagi-extract 7 · cohere 7 · brave-search 6 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.14 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.67 at list price: OpenAI TTS $0.304 · Brave Answers $0.164 · Anthropic $0.141 · Brave Search $0.030 · Kagi Extract $0.028 · Cohere $0.005</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-09T10:06:09+00:00",
+    "metrics": {
+      "audio_minutes": 21.2,
+      "script_words": 3538,
+      "tell_hits": 0,
+      "roundup_cite_pct": 88.9,
+      "deep_dive_cite_pct": 25.0,
+      "cost_usd": 0.672
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "3 things to look at before tomorrow's run.",
+      "theme": "Repair Culture & Practical Tech",
+      "kpis": [
+        [
+          "Episode",
+          "21.2 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,538",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "16/18 · 1/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.67",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:27 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "citations:deep-dive",
+          "todo": "Open the day's citations JSON and check which deep-dive sources the script failed to use.",
+          "evidence": "1/4 deep-dive citations matched the script",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/cold-open-greeting",
+          "todo": "script/cold-open-greeting fell back.",
+          "evidence": "degrade() row: the cold open still repeats a greeting from the past week: 'morning from the cariboo where the fence posts are wearing a fresh coat of white and sunday is the d",
+          "minor": false,
+          "nights_seen": 2
+        },
+        {
+          "signal": "degraded:script/roundup-echo",
+          "todo": "script/roundup-echo fell back.",
+          "evidence": "degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"The developer archived apexcharts-card on December 4th after the charting library's license cha",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-07",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Books, Libraries & Podcasting",
+          "week": 4,
+          "of": 5,
+          "next": "Small-Town Journalism",
+          "event": null
+        },
+        {
+          "date": "2026-12-08",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Agriculture & Ranching",
+          "week": 1,
+          "of": 4,
+          "next": "Forestry & Timber",
+          "event": null
+        },
+        {
+          "date": "2026-12-09",
+          "day": "Wed",
+          "today": true,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Vehicles & Field Gear",
+          "week": 4,
+          "of": 5,
+          "next": "Remote Work & Broadband",
+          "event": null
+        },
+        {
+          "date": "2026-12-10",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Governance, Title & Treaty",
+          "week": 1,
+          "of": 4,
+          "next": "Language & Culture",
+          "event": null
+        },
+        {
+          "date": "2026-12-11",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildfire & Climate Resilience",
+          "week": 1,
+          "of": 4,
+          "next": "Wildlife & Conservation",
+          "event": null
+        },
+        {
+          "date": "2026-12-12",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-13",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Health, Wellness & Aging",
+          "week": 5,
+          "of": 5,
+          "next": "Sky & Cosmos",
+          "event": null
+        }
+      ],
+      "anchor": "The KSM mine decision sent back for reconsideration",
+      "focus": {
+        "name": "Maker & Repair",
+        "centred": true,
+        "moved_from": "Vehicles & Field Gear"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+          "title": "[The Verge] Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.ifixit.com/News/120847/announcing-api-upgrades-what-can-you-build-with-ifixit",
+          "title": "Announcement: iFixit API Upgrades and Commercial Licensing",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/07/no-internet-no-problem-lora-for-an-off-grid-alpine-hut/",
+          "title": "[Adafruit Blog] No internet, no problem: LoRa for an off-grid Alpine hut",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
+          "title": "[Bambu Lab Blog] Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.smarthomeassistent.de/apexcharts-card-archiviert/",
+          "title": "[smarthomeassistent.de] Maintenance of Home Assistant card discontinued due to $14,999-per-year OEM license",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.simon42.com/opendisplay-open-home-foundation-e-paper/",
+          "title": "[simon42.com] Open Home Foundation takes over stewardship of the OpenDisplay e-paper standard",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.macrumors.com/2026/11/23/macbook-trackpad-turns-into-a-speaker/",
+          "title": "[macrumors.com] Developer makes MacBook trackpad produce speech through haptic motor",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/12/03/vintage-vfds-meet-vintage-ics-in-modern-clock-build/",
+          "title": "[Hackaday] Vintage VFDs Meet Vintage ICs in Modern Clock Build",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/12/03/a-rocket-boiler-with-an-extra-heat-exchanger/",
+          "title": "[Hackaday] A Rocket Boiler With An Extra Heat Exchanger",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.archdaily.com/1189000/the-cost-of-keeping-adaptive-reuse-and-the-limits-of-refurbishing-a-building",
+          "title": "[ArchDaily] The Cost of Keeping: Adaptive Reuse and the Limits of Refurbishing a Building",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/04/anatomy-of-a-counterfeit-adventures-in-fake-microsd-cards/",
+          "title": "[Adafruit Blog] Anatomy of a counterfeit: adventures in fake microSD cards",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+          "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.techradar.com/pro/ukrainian-engineers-build-drone-batteries-they-claim-can-keep-about-90-of-their-capacity-at-20-c",
+          "title": "[TechRadar] Ukrainian engineers build drone batteries they claim can keep about 90% of their capacity at -20°C",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.cbc.ca/news/business/bell-rogers-telus-fees-9.7438448",
+          "title": "[cbc.ca] CRTC orders Canada’s Big Three to drop cellphone fees by Dec. 27",
+          "source": "",
+          "theme_pct": 90,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/07/examining-a-vintage-ram-chip-i-find-a-counterfeit-with-an-entirely-different-die-inside/",
+          "title": "[Adafruit Blog] Examining a vintage RAM chip, I find a counterfeit with an entirely different die inside",
+          "source": "",
+          "theme_pct": 90,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "When a handy household builds or modifies its own technology, what must be documented so the next person can maintain it, and who is that documentation really for?",
+        "riley": "The next person comes first, and even partial or imperfect records are valuable because they can grow over time; builders should write down tests, dependencies, and risks so a build can be serviced without the original creator.",
+        "casey": "Half-finished or undocumented builds shift costs onto the next owner, and any build that depends on private frameworks, unmaintained licenses, or a single person's knowledge is fragile unless stewardship and accountability are explicitly planned.",
+        "resolution": "Riley and Casey agreed that the builder should write the first draft, a local group should keep a copy, and the record should name every licence and private dependency; they left open who has the right to change the record and who answers when it is wrong.",
+        "topics": [
+          "Documenting DIY wireless and sensor builds (LoRa link, indoor air monitor)",
+          "Dependencies on undocumented frameworks, licenses, and archived software (NO SPEAKER, apexcharts-card)",
+          "Open standards stewardship and volunteer maintenance (OpenDisplay, Open Home Foundation)",
+          "Funding and hosting of shared repair knowledge (iFixit API keys, community budgets)",
+          "Custom and accessibility builds, and local safety inspection of welded devices (fit records, rocket boiler)"
+        ],
+        "sources": [
+          {
+            "title": "From one chair to nine: how 3D printing gave Stormi the freedom to move, turning her mother into a MakeGood ambassador and maker",
+            "url": "https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "drift",
+      "bridges": "drift",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech",
+    "signals": {
+      "degraded:script/roundup-echo": "degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"The developer archived apexcharts-card on December 4th after the charting library's license cha",
+      "degraded:script/cold-open-greeting": "degrade() row: the cold open still repeats a greeting from the past week: 'morning from the cariboo where the fence posts are wearing a fresh coat of white and sunday is the d",
+      "citations:deep-dive": "1/4 deep-dive citations matched the script"
+    }
+  },
+  {
     "date": "2026-12-08",
     "title": "Episode Review — Cariboo Signals, December 8, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-08.html",
@@ -8778,242 +9106,5 @@
       "theme": "drift"
     },
     "theme": "Working Lands & Industry"
-  },
-  {
-    "date": "2026-11-09",
-    "title": "Episode Review — Cariboo Signals, November 9, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-09.html",
-    "content_html": "<p class=\"meta\">Focus: Film &amp; Screen (week 1 of 4).</p>\n\n<div class=\"verdict lvl-bad\"><span class=\"icon\" aria-hidden=\"true\">✕</span><div><strong>No episode</strong>No run produced an episode today.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.</strong><br><span class=\"evidence\">failed: Primary (1:05 AM Pacific) — Cloudflare scheduler, Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Both scheduled runs failed, and the third is the one writing this review</h3>\n<p>The primary run created at <code>1:05 AM Pacific</code> finished at <code>1:19 AM Pacific</code> with a conclusion of failure. The first fallback, created at <code>2:05 AM Pacific</code>, finished at <code>2:07 AM Pacific</code> and also failed. The second fallback, created at <code>3:05 AM Pacific</code>, is the run producing this review, so it has no outcome yet. None of the three started late; all three fired on schedule from the Cloudflare scheduler.</p>\n<p>The gap between the primary and the first fallback is the notable part. The primary ran for 14 minutes before failing, while the fallback ended in two. Whatever broke the primary was not present, or was not reached, in the second attempt. The run logs are the place to find out which step failed in each case; the facts here do not name the failing step.</p>\n\n<h3>The checkout step was the only slow step on record</h3>\n<p>The \"Checkout repository\" step succeeded but took <code>71.0</code> seconds, which is the only step flagged as slow tonight. A checkout that long is unusual for a repository of this kind and is worth comparing against earlier nights. It did not cause a failure, so it is not the explanation for the two failed runs.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Anthropic input tokens</td><td>0</td></tr>\n<tr><td>API calls</td><td>}</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-09T10:08:26+00:00",
-    "metrics": {},
-    "summary": {
-      "level": "bad",
-      "label": "No episode",
-      "summary": "No run produced an episode today.",
-      "theme": "",
-      "kpis": [],
-      "actions": [
-        {
-          "signal": "run-failed",
-          "todo": "Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.",
-          "evidence": "failed: Primary (1:05 AM Pacific) — Cloudflare scheduler, Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-09",
-          "day": "Mon",
-          "today": true,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 4,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-10",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Agriculture & Ranching",
-          "week": 1,
-          "of": 4,
-          "next": "Forestry & Timber",
-          "event": null
-        },
-        {
-          "date": "2026-11-11",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 4,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-12",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Governance, Title & Treaty",
-          "week": 1,
-          "of": 4,
-          "next": "Language & Culture",
-          "event": null
-        },
-        {
-          "date": "2026-11-13",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 3,
-          "next": "Wildfire & Climate Resilience",
-          "event": null
-        },
-        {
-          "date": "2026-11-14",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-15",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 4,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "Is it fair to help the people who are already helping?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://www.aptnnews.ca/national-news/akwesasne-family-carries-on-16th-century-haudenosaunee-tradition/",
-          "title": "[APTN News] Akwesasne family carries on 16th century Haudenosaunee tradition",
-          "source": "",
-          "theme_pct": 100,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.theguardian.com/global-development/2026/nov/09/fashion-lagos-chanel-model-rachel-ojuromi-nigeria-thrift-style",
-          "title": "[The Guardian Global Development] From the streets of Lagos to the Chanel catwalk: how a creative’s thrift-shop style took her to Paris",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hyperallergic.com/a-midterm-election-guide-for-artists-and-arts-workers/",
-          "title": "[Hyperallergic] A Midterm Election Guide for Artists and Arts Workers",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.nytimes.com/2026/11/01/opinion/trump-arch-washington-dc.html",
-          "title": "[NYT Top Stories] The Rise and Fall of the Triumphal Arch",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.openculture.com/2026/11/watch-david-bowie-take-mtv-to-task-for-failing-to-play-music-videos-by-black-artists-1983.html",
-          "title": "[Open Culture] Watch David Bowie Take MTV to Task for Failing to Play Music Videos by Black Artists (1983)",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.theatlantic.com/culture/2026/11/middle-grade-reading-male-protagonists/689285/?utm_source=feed",
-          "title": "[The Atlantic Culture] An Underrated Reason Boys Are Reading Less",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://thetyee.ca/News/2026/11/06/How-Can-We-Save-Local-Journalism/",
-          "title": "[The Tyee] How Can We Save Local Journalism?",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.resilience.org/stories/2026-11-03/live-like-the-weasleys-practicing-craft-in-a-world-of-conspicuous-consumption/",
-          "title": "[Resilience.org] ‘Live like the Weasleys’: Practicing craft in a world of conspicuous consumption",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.resilience.org/stories/2026-11-06/how-seattles-emergency-hubs-build-a-disaster-prepared-community/",
-          "title": "[Resilience.org] How Seattle’s emergency hubs build a disaster-prepared community",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.atlasobscura.com/places/tomba-dei-gigante-s-ena-e-thimes",
-          "title": "[Atlas Obscura] Tomba Dei Gigante S’Ena e Thimes in Dorgali, Italy",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.scientificamerican.com/article/can-the-worlds-religions-survive-the-existence-of-aliens/",
-          "title": "[Scientific American] Can the world’s religions survive the existence of aliens?",
-          "source": "",
-          "theme_pct": 93,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.nytimes.com/2026/10/26/science/space/early-universe-simulation-lumina.html",
-          "title": "[NYT Top Stories] Gaze at the Cosmic Dawn in Dizzying Detail",
-          "source": "",
-          "theme_pct": 93,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.wired.com/story/a-new-uk-ban-sparks-fears-of-unprecedented-sex-censorship/",
-          "title": "[WIRED] A New UK Porn Ban Sparks Fears of Unprecedented Sex Censorship",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://hackaday.com/2026/11/04/beautiful-laser-harp-hides-some-neat-tricks/",
-          "title": "[Hackaday] Beautiful Laser Harp Hides Some Neat Tricks",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.space.com/space-exploration/on-this-day-in-space-november-3-2026",
-          "title": "[space.com] Soviet Union sent Laika into orbit aboard Sputnik 2 with no return plan",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        }
-      ]
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "none",
-      "landing": "loose",
-      "theme": "none"
-    },
-    "theme": "Arts, Culture & Digital Storytelling"
   }
 ]

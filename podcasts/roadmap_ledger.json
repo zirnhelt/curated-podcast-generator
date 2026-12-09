@@ -403,11 +403,10 @@
       "title": "Deep dive citations matched at 33% versus roundup at 80%.",
       "detail": "On September 13, the roundup section matched 12 of 15 citations (80%), but the deep dive section matched only 1 of 3 (33%). The gap suggests a different verification pathway or a shortfall in source retrieval for longer-form segments. The debate question on Roberts Bank Terminal 2 proceeded despite this disparity. Audit the deep dive citation matching logic and the Brave API call sequence to confirm whether thin article bodies or budget exhaustion degraded the deep dive's source alignment.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-08-28",
       "seen": [
-        "2026-10-14",
         "2026-10-16",
         "2026-10-17",
         "2026-10-19",
@@ -416,11 +415,12 @@
         "2026-11-08",
         "2026-11-13",
         "2026-11-14",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-09"
       ],
-      "last_seen": "2026-12-02",
+      "last_seen": "2026-12-09",
       "signal": "citations:deep-dive",
-      "signal_seen": "2026-12-02"
+      "signal_seen": "2026-12-09"
     },
     {
       "id": "roundup-dropped-43-stories",
@@ -854,14 +854,15 @@
       "detail": "On 2026-11-18, three deep dive lines still retold the roundup after polish, including the Arc A750 tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove the overlap, so the same specific figures aired twice in one episode. The deep dive prompt should be tightened so it does not re-explain roundup items, or a check should reject deep dive sentences that repeat a roundup card's specific numbers before the script is accepted.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-11-18",
       "seen": [
-        "2026-11-18"
+        "2026-11-18",
+        "2026-12-09"
       ],
       "signal": "degraded:script/roundup-echo",
-      "signal_seen": "2026-11-18",
-      "last_seen": "2026-11-18"
+      "signal_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
     },
     {
       "id": "deep-dive-non-local-no-cariboo-angle",
@@ -947,15 +948,16 @@
       "detail": "On 2026-12-05 the cold open repeated a recent greeting, \"snow's on the cariboo roofs and it's friday so we're on wildfire and climate resilience\", and the pipeline flagged it and asked once more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of 1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's opener. Closing this would mean adding an instruction to the cold-open prompt to avoid reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive episodes.",
       "source": "review",
       "status": "open",
-      "occurrences": 2,
+      "occurrences": 3,
       "first_seen": "2026-12-05",
       "seen": [
         "2026-12-05",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-09"
       ],
-      "last_seen": "2026-12-06",
+      "last_seen": "2026-12-09",
       "signal": "degraded:script/cold-open-greeting",
-      "signal_seen": "2026-12-06"
+      "signal_seen": "2026-12-09"
     },
     {
       "id": "correction-guard-removes-beats-without-queue",
@@ -986,5 +988,5 @@
       "last_seen": "2026-12-08"
     }
   ],
-  "updated": "2026-12-08"
+  "updated": "2026-12-09"
 }
