@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -99,6 +99,9 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         knob.setdefault("signal", "both")
         if not knob["proposal_only"]:
             knob.setdefault("drift_budget", 2 * knob["max_step"])
+            if not _finite(knob.get("baseline")):   # step, drift and cost all measure from it
+                # refused per knob, not raised: the evaluator loads this too, and must still roll back
+                knob["config_error"] = f"knob {name} has no finite baseline"
         env["knobs"][name] = knob
     for name, spec in (raw.get("groups") or {}).items():
         group = dict(spec)
@@ -114,20 +117,40 @@ def _is_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+MAX_MAGNITUDE = 1e15   # far past any knob or cost; bigger values overflow sums and float maths
+
+
+def _finite(value: Any) -> bool:
+    """A real number of sane size. NaN and inf slip past every `<`/`>` bound, and a huge
+    int overflows sums and math.isfinite, so all three read as not finite."""
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value) and abs(value) < MAX_MAGNITUDE
+    except OverflowError:
+        return False
+
+
 def check_knob(knob: dict, old: float, new: float) -> list[str]:
     """Violations of one knob's bounds, step and drift budget; empty means in bounds."""
     if knob.get("proposal_only"):
         return ["proposal_only knob"]
+    if knob.get("config_error"):
+        return [knob["config_error"]]
     out: list[str] = []
     if not isinstance(new, (int, float)) or isinstance(new, bool):
         return [f"not a number: {new!r}"]
     if knob.get("type") == "int" and not _is_int(new):
         return [f"expected int, got {new!r}"]
+    if not _finite(new):
+        return [f"not a finite number: {new!r}"]
     if new < knob["min"] - TOLERANCE:
         out.append(f"{new} below min {knob['min']}")
     if new > knob["max"] + TOLERANCE:
         out.append(f"{new} above max {knob['max']}")
-    if isinstance(old, (int, float)) and abs(new - old) > knob["max_step"] + TOLERANCE:
+    if not _finite(old):   # after the baseline fallback: no step to measure, so refuse
+        out.append(f"old value not a finite number: {old!r}")
+    elif abs(new - old) > knob["max_step"] + TOLERANCE:
         out.append(f"step {abs(new - old):g} exceeds max_step {knob['max_step']}")
     baseline = knob.get("baseline")
     if isinstance(baseline, (int, float)) and abs(new - baseline) > knob["drift_budget"] + TOLERANCE:
@@ -143,19 +166,22 @@ def check_group(group: dict, old: dict[str, float], new: dict[str, float]) -> li
         return [f"members changed: {sorted(set(new) ^ set(members))}"]
     for name, spec in members.items():
         value = new[name]
-        if not isinstance(value, (int, float)) or isinstance(value, bool):
-            out.append(f"{name} not a number")
+        if not _finite(value):
+            out.append(f"{name} not a finite number: {value!r}")
             continue
         if value < spec["min"] - TOLERANCE or value > spec["max"] + TOLERANCE:
             out.append(f"{name}={value} outside [{spec['min']}, {spec['max']}]")
-        if abs(value - old.get(name, value)) > group["max_step"] + TOLERANCE:
-            out.append(f"{name} step {abs(value - old.get(name, value)):g} exceeds max_step {group['max_step']}")
+        prev = old.get(name, value)
+        if not _finite(prev):
+            out.append(f"{name} old value not a finite number: {prev!r}")
+        elif abs(value - prev) > group["max_step"] + TOLERANCE:
+            out.append(f"{name} step {abs(value - prev):g} exceeds max_step {group['max_step']}")
         if abs(value - spec["baseline"]) > group["drift_budget"] + TOLERANCE:
             out.append(f"{name} drift from baseline {spec['baseline']} exceeds drift_budget {group['drift_budget']}")
         floor = group["floors"].get(name)
         if floor is not None and value < floor - TOLERANCE:
             out.append(f"{name}={value} below floor {floor}")
-    total = sum(v for v in new.values() if isinstance(v, (int, float)))
+    total = sum(v for v in new.values() if _finite(v))
     if not math.isclose(total, group.get("sum", 1.0), abs_tol=1e-6):
         out.append(f"members sum to {total:g}, not {group.get('sum', 1.0)}")
     return out
@@ -175,7 +201,37 @@ def json_changes(old_doc: Any, new_doc: Any, prefix: Optional[list[str]] = None)
         return [c for c in json_changes(old_doc, {}, prefix)]
     if old_doc is None and isinstance(new_doc, dict):
         return [c for c in json_changes({}, new_doc, prefix)]
-    return [] if old_doc == new_doc else [(prefix, old_doc, new_doc)]
+    # The type counts too, inside lists as well: 2 -> 2.0 and [1] -> [1.0] are changes
+    # (an int knob must reject them), not no-ops. Canonical JSON text keeps the types.
+    same = _canonical(old_doc) == _canonical(new_doc)
+    return [] if same else [(prefix, old_doc, new_doc)]
+
+
+def _canonical(doc: Any) -> str:
+    return json.dumps(doc, sort_keys=True, default=repr)
+
+
+class _Refused:
+    """One side of a changed .json file that cannot be judged (branch_diff): the reason."""
+
+    def __init__(self, reason: str) -> None:
+        self.reason = reason
+
+    def __repr__(self) -> str:
+        return f"<{self.reason}>"
+
+
+UNPARSEABLE = _Refused("not valid JSON")
+
+
+class _Absent:
+    """One side of a changed .json file that does not exist at that ref (branch_diff)."""
+
+    def __repr__(self) -> str:
+        return "<absent>"
+
+
+ABSENT = _Absent()
 
 
 def _matches_any(path: str, patterns: list[str]) -> bool:
@@ -191,7 +247,7 @@ def _get_path(doc: Any, path: list[str]) -> Any:
     return doc
 
 
-def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tuple[dict, dict]],
+def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tuple[Any, Any]],
                     projected_monthly_usd: Optional[float]) -> dict:
     """Is this change auto-mergeable? Anything doubtful makes it a proposal.
 
@@ -205,7 +261,9 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
     if not changed_files:
         reasons.append("no change")
     for path in changed_files:
-        if _matches_any(path, env["forbidden_paths"]):
+        if path == NON_UTF8_PATH:
+            reasons.append("a changed path is not UTF-8")
+        elif _matches_any(path, env["forbidden_paths"]):
             reasons.append(f"forbidden path: {path}")
         elif path in proposal_only_files:
             reasons.append(f"proposal_only knob: {proposal_only_files[path]}")
@@ -215,7 +273,21 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
     for path, (old_doc, new_doc) in file_docs.items():
         if _matches_any(path, env["forbidden_paths"]):
             continue
-        for key_path, old, new in json_changes(old_doc, new_doc):
+        refused = [d.reason for d in (old_doc, new_doc) if isinstance(d, _Refused)]
+        if refused:
+            reasons += [f"{r}: {path}" for r in dict.fromkeys(refused)]
+            continue
+        if old_doc is ABSENT or new_doc is ABSENT:
+            if path not in envelope_files(env):   # a {} file appearing or going rides no knob
+                reasons.append(f"JSON file added or removed outside the envelope: {path}")
+                continue
+            old_doc, new_doc = ({} if d is ABSENT else d for d in (old_doc, new_doc))
+        try:
+            changes = json_changes(old_doc, new_doc)
+        except RecursionError:   # parses, but too deep to walk: never a crash, never auto
+            reasons.append(f"JSON too deeply nested to compare: {path}")
+            continue
+        for key_path, old, new in changes:
             name = _owner(env, path, key_path)
             if name is None:
                 reasons.append(f"key not in the envelope: {path}:{'.'.join(key_path)}")
@@ -227,6 +299,8 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
                 knob = env["knobs"][name]
                 touched[name] = (knob.get("baseline") if old is None else old, new)
 
+    if changed_files and not touched and not reasons:
+        reasons.append("no tunable changed")   # a reformat or a key reorder: nothing moved
     if len(touched) > 1:
         reasons.append(f"more than one envelope entry changed: {sorted(touched)}")
 
@@ -242,6 +316,8 @@ def validate_change(env: dict, changed_files: list[str], file_docs: dict[str, tu
             signal = knob["signal"]
             reasons += check_knob(knob, old_value, new_value)
             reasons += _cost_reasons(env, knob, old_value, new_value, projected_monthly_usd)
+        if old_value == new_value:   # 300 -> 300.0: the value did not move
+            reasons.append(f"no change: {knob_name} keeps {old_value}")
 
     return {"auto_ok": not reasons, "knob": knob_name, "old": old_value, "new": new_value,
             "signal": signal, "reasons": reasons}
@@ -267,12 +343,12 @@ def _cost_reasons(env: dict, knob: dict, old: Any, new: Any, projected: Optional
     per_unit = knob.get("cost_per_unit_usd_month")
     if per_unit is None:
         return ["cost-bearing knob has no cost estimate"]
-    if not isinstance(old, (int, float)) or not isinstance(new, (int, float)):
-        return []
+    if not _finite(old) or not _finite(new):
+        return []   # check_knob has already rejected the value
     delta = per_unit * (new - old)
     if delta <= 0:
         return []
-    if projected is None:
+    if projected is None or not _finite(projected) or projected < 0:
         return ["cost-bearing change with no spend projection"]
     if projected + delta > env["spend_cap_usd"] + TOLERANCE:
         return [f"projected ${projected + delta:.2f}/month exceeds the ${env['spend_cap_usd']:g} cap"]
@@ -597,10 +673,13 @@ def gh(method: str, path: str, body: Optional[dict] = None) -> Any:
 
 def git(*args: str) -> str:
     """Run git in the repo root; raise GitError with stderr on failure."""
-    proc = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+    # Bytes, decoded strictly: text=True folds "\r" into "\n", so a filename with a
+    # carriage return would read as a different file. Non-UTF-8 raises UnicodeDecodeError.
+    proc = subprocess.run(["git", *args], cwd=ROOT, capture_output=True)
     if proc.returncode:
-        raise GitError((proc.stderr or proc.stdout).strip()[:500])
-    return proc.stdout
+        err = proc.stderr or proc.stdout
+        raise GitError(err.decode(errors="replace").strip()[:500])
+    return proc.stdout.decode()
 
 
 def ensure_labels(repo: str) -> None:
@@ -688,34 +767,73 @@ FOOTER = "\n\n---\n_Generated by the evolution policy (`evolution_policy.py`)._"
 
 # ── Inputs: diffs, spend, health, grades, confounders ────────────────────────
 
-def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[dict, dict]]]:
-    """Changed files on the branch against origin/main, with JSON files parsed both sides."""
+def _parsed(ref: str, path: str) -> Any:
+    """A file's JSON at a ref: ABSENT when it is not there, UNPARSEABLE when it does not
+    parse (bad JSON, bytes that are not UTF-8: git() raises UnicodeDecodeError, a
+    ValueError; or nesting deep enough to raise RecursionError)."""
+    try:
+        return json.loads(git("show", f"{ref}:{path}"))
+    except GitError:
+        return ABSENT
+    except (ValueError, RecursionError):
+        return UNPARSEABLE
+
+
+PLAIN_FILE_MODES = ("100644", "000000")   # a regular file, or no file on that side
+NON_UTF8_PATH = "(a changed path that is not UTF-8)"   # never in the envelope: always refused
+
+
+def _mode(ref: str, path: str) -> str:
+    """The file's mode at a ref; 000000 when it is not there."""
+    try:   # literal: a filename is a tree entry, never pathspec magic
+        out = git("--literal-pathspecs", "ls-tree", "-z", ref, "--", path)
+    except GitError:
+        return "unreadable"   # not a plain mode: refused
+    return out.split(" ", 1)[0] if out else "000000"
+
+
+def branch_diff(branch: str) -> tuple[list[str], dict[str, tuple[Any, Any]]]:
+    """Changed files on the branch against origin/main, with JSON files parsed both sides.
+
+    --no-renames lists a rename as a deletion plus an addition: with rename detection
+    `git mv CLAUDE.md notes.json` lists only notes.json and the hard stop never fires.
+    --raw gives each side's mode: `git show` prints a symlink's target text, so a JSON
+    file that is a symlink or executable on either side is refused, not parsed. (Every
+    non-JSON path is refused by validate_change already.)"""
     git("fetch", "--quiet", "origin", "main", branch)
-    files = [f for f in git("diff", "--name-only", f"origin/main...origin/{branch}").splitlines() if f]
-    docs: dict[str, tuple[dict, dict]] = {}
-    for path in files:
+    try:
+        raw = git("diff", "--raw", "-z", "--no-renames", f"origin/main...origin/{branch}").split("\0")
+    except UnicodeDecodeError:   # -z prints paths unquoted: refuse the branch, never crash
+        return [NON_UTF8_PATH], {}
+    files: list[str] = []
+    docs: dict[str, tuple[Any, Any]] = {}
+    for meta, path in zip(raw[0::2], raw[1::2]):
+        files.append(path)
         if not path.endswith(".json"):
             continue
-        try:
-            old = json.loads(git("show", f"origin/main:{path}"))
-        except (GitError, json.JSONDecodeError):
-            old = {}
-        try:
-            new = json.loads(git("show", f"origin/{branch}:{path}"))
-        except (GitError, json.JSONDecodeError):
-            new = {}
-        docs[path] = (old, new)
+        # The diff's old side is the merge base, but the old JSON is read from origin/main:
+        # check the mode at both refs actually read, too.
+        modes = meta.lstrip(":").split()[:2] + [_mode("origin/main", path), _mode(f"origin/{branch}", path)]
+        bad = [m for m in modes if m not in PLAIN_FILE_MODES]
+        if bad:
+            docs[path] = (_Refused(f"file mode {bad[0]}"),) * 2
+        else:
+            docs[path] = (_parsed("origin/main", path), _parsed(f"origin/{branch}", path))
     return files, docs
 
 
+MIN_COST_ROWS = 7   # fewer nights carrying a finite, non-negative cost: the spend is unknown
+
+
 def _costs(rows: list[dict], days: int = 30) -> Optional[float]:
-    vals = [r["cost_per_episode"] for r in rows[-days:] if isinstance(r.get("cost_per_episode"), (int, float))]
-    return sum(vals) / len(vals) if vals else None
+    vals = [v for v in (r.get("cost_per_episode") for r in rows[-days:]) if _finite(v) and v >= 0]
+    return sum(vals) / len(vals) if len(vals) >= MIN_COST_ROWS else None
 
 
 def projected_monthly_usd(env: dict) -> Optional[float]:
     """30 x the mean daily cost of both repos (list price, every vendor: a superset of
-    the Anthropic-only cap, so it errs toward proposals). None when either is unknown."""
+    the Anthropic-only cap, so it errs toward proposals). None when either is unknown;
+    `_cost_reasons` then turns every cost-raising change into a proposal."""
     own = _costs(read_ledger(HEALTH_PATH))
     peer_url = env.get("peer_ledger_url", "").replace("ledger.jsonl", "health.jsonl")
     peer_rows = fetch_peer_ledger(peer_url) if peer_url else None
