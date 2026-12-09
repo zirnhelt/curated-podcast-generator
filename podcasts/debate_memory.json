@@ -1,38 +1,4 @@
 {
-  "2026-09-09": {
-    "timestamp": 1788942274.440186,
-    "date": "2026-09-09",
-    "theme": "Repair Culture & Practical Tech",
-    "focus": "vehicles-field-gear",
-    "anchor": "lost-when-easier",
-    "central_question": "Does making repairs easier through technology like 3D printing and diagnostic tools teach the underlying skills, or does it replace the need to learn them?",
-    "riley_position": "Easier repair tools can serve as entry points that drive curiosity and skill-building if paired with proper instruction, and the collapsed cost of experimentation creates genuine opportunities for learning alongside convenience.",
-    "riley_key_evidence": [
-      "Desktop 3D printers now produce PC-ABS parts comparable to industrial systems for field repairs like chainsaw brackets and trail camera housings",
-      "A thermal camera attachment costs about as much as a flashlight and can diagnose electrical faults, putting diagnostic curiosity in hands that never had it before",
-      "School District 27 already teaches trades and outdoor skills alongside Indigenous languages, offering a foundation where 3D modeling and failure testing could become part of the curriculum"
-    ],
-    "casey_position": "Technological convenience often replaces the need to learn underlying skills rather than teach them, and without deliberate instruction in the why alongside the what, tools become mere substitutes that mask deeper knowledge loss.",
-    "casey_key_evidence": [
-      "Independent engineering tests show industrial 3D printers still outperform desktop machines on tensile strength and elongation depending on orientation, limiting when 'close enough' actually works",
-      "A thermal camera showing a hot spot doesn't distinguish between loose connections, failing components, or design flaws that recur\u2014without electrical knowledge underneath, users treat symptoms and declare victory",
-      "Modern vehicles increasingly use software-gated components that dealership tools must authorize, meaning newer fleets won't be user-repairable even with better hardware tools available"
-    ],
-    "resolution": "Riley and Casey agreed that nothing is inherently lost if teaching the 'why' accompanies the 'what,' but they disagreed on the likelihood\u2014Casey remains skeptical that instruction will keep pace with tool adoption, while Riley believes the lower barrier to entry makes curiosity-driven learning more probable.",
-    "topics_covered": [
-      "3D printing capability versus industrial manufacturing tolerances for field repairs",
-      "Diagnostic tools like thermal imaging as entry points versus confidence without underlying knowledge",
-      "Right-to-repair law and manufacturer gatekeeping versus technological capability to fabricate parts",
-      "Software-locked components in vehicles versus older hardware-repairable fleet",
-      "Repair culture knowledge transfer from person to person versus tool-dependent skill erosion"
-    ],
-    "calls_to_action": [
-      "If you're running a shop program or have printed a field part that either held or shattered, share how it went by emailing feedback@cariboosignals.ca",
-      "Send in old tricks from retired technicians that nobody wrote down, along with both successful repairs and failures since those teach more than wins alone",
-      "If you're teaching trades or outdoor skills, consider integrating 3D modeling and load-testing into curriculum so students learn modelling skill that transfers beyond just pressing print",
-      "Test remote road maintenance workflows: evaluate whether a forest service crew could benefit from on-site 3D printing for grader attachments and housings to avoid multi-day downtime"
-    ]
-  },
   "2026-09-10": {
     "timestamp": 1789050881.551982,
     "date": "2026-09-10",
@@ -2526,6 +2492,34 @@
       "Targeted winter feeding, virtual fencing trials, and data ownership clauses",
       "KSM mine reconsideration, the BHP Foundation First Nations partnership, and the DRIPA repeal debate",
       "Quesnel's pulp mill curtailment, tax base exposure, and the transition response"
+    ]
+  },
+  "2026-12-09": {
+    "timestamp": 1796804137.518317,
+    "date": "2026-12-09",
+    "theme": "Repair Culture & Practical Tech",
+    "focus": "maker-repair",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "When a handy household builds or modifies its own technology, what must be documented so the next person can maintain it, and who is that documentation really for?",
+    "riley_position": "The next person comes first, and even partial or imperfect records are valuable because they can grow over time; builders should write down tests, dependencies, and risks so a build can be serviced without the original creator.",
+    "riley_key_evidence": [
+      "The Alpine hut LoRa link uses EBYTE E32 radios with ESP32-C3 boards and sends a ping every five minutes, giving a usable operational record",
+      "The builder used a Python script and a digital elevation model to confirm line of sight before building, a step that is documented and can be copied",
+      "The Home Assistant apexcharts-card was archived on December 4th, with existing installs still running and a named replacement, the Plotly Graph Card"
+    ],
+    "casey_position": "Half-finished or undocumented builds shift costs onto the next owner, and any build that depends on private frameworks, unmaintained licenses, or a single person's knowledge is fragile unless stewardship and accountability are explicitly planned.",
+    "casey_key_evidence": [
+      "The indoor air monitor's build instructions are listed as coming soon, so the code is public but the manual is missing, leaving non-firmware-literate owners without a path",
+      "NO SPEAKER uses an undocumented macOS private framework that a software update could break, and its effect on trackpad life is unmeasured",
+      "iFixit announced API keys and commercial licensing after one AI company hit its servers a million times in a single day, showing that shared repair knowledge faces hosting costs"
+    ],
+    "resolution": "Riley and Casey agreed that the builder should write the first draft, a local group should keep a copy, and the record should name every licence and private dependency; they left open who has the right to change the record and who answers when it is wrong.",
+    "topics_covered": [
+      "Documenting DIY wireless and sensor builds (LoRa link, indoor air monitor)",
+      "Dependencies on undocumented frameworks, licenses, and archived software (NO SPEAKER, apexcharts-card)",
+      "Open standards stewardship and volunteer maintenance (OpenDisplay, Open Home Foundation)",
+      "Funding and hosting of shared repair knowledge (iFixit API keys, community budgets)",
+      "Custom and accessibility builds, and local safety inspection of welded devices (fit records, rocket boiler)"
     ]
   }
 }

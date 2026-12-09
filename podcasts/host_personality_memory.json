@@ -105,9 +105,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-26",
-        "clue": "funding-risk:x \u2014 concedes project-funded negotiator concerns, pushes budgets",
-        "occurrences": 1
+        "date": "2026-12-09",
+        "clue": "funding-risk:x \u2014 concedes hosting costs need a community budget line",
+        "occurrences": 2
       },
       {
         "date": "2026-11-27",
@@ -120,9 +120,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-01",
-        "clue": "evidence-bar:+ \u2014 demands published failure counts and trial protocols",
-        "occurrences": 1
+        "date": "2026-12-09",
+        "clue": "evidence-bar:+ \u2014 insists on testing and documenting before trusting builds",
+        "occurrences": 2
       },
       {
         "date": "2026-12-03",
@@ -157,6 +157,11 @@
       {
         "date": "2026-12-06",
         "clue": "funding-risk:+ \u2014 insists baseline and gap statements be funded upfront",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-09",
+        "clue": "community-trust:~ \u2014 shifts from solo builder to shared local record",
         "occurrences": 1
       }
     ],
@@ -359,11 +364,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-02",
-        "clue": "rural-context:~ \u2014 neighbour with multimeter may be the only reader",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-04",
         "clue": "evidence-bar:+ Demands a delivered part to a rural address first.",
         "occurrences": 1
@@ -409,11 +409,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-24",
-        "clue": "structural-lens:+ \u2014 contracts don't reach input costs or price structure",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-22",
         "clue": "structural-lens:x \u2014 concedes a sooner companion test exists",
         "occurrences": 2
@@ -436,6 +431,11 @@
       {
         "date": "2026-12-08",
         "clue": "funding-risk:~ \u2014 notes premium depends on buyer grid, not study",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-09",
+        "clue": "evidence-bar:- \u2014 softens skepticism after Riley's first-draft-plus-copy proposal",
         "occurrences": 1
       }
     ],
@@ -548,6 +548,11 @@
       {
         "formed": "2026-09-28",
         "signal": "funding-risk:x \u2014 Conceded cost barriers lower than assumed, knowledge gaps real",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-12-09",
+        "signal": "rural-context:~ \u2014 notes Williams Lake inspection gap, unresolved local capacity",
         "occurrences": 3
       }
     ]
