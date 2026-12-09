@@ -25,7 +25,14 @@
     "rest of your night",
     "rest of your evening",
     "good evening",
-    "welcome in"
+    "welcome in",
+    "has the story",
+    "has the report",
+    "carried the report",
+    "carried the story",
+    "the report is from",
+    "the reporting is from",
+    "the story is from"
   ],
   "patterns": {
     "i_want_to_announcements": [
@@ -161,6 +168,13 @@
         "\\bin what we read\\b"
       ],
       "allowance": 0
+    },
+    "outlet_signoff": {
+      "patterns": [
+        "\\b(?:[A-Z][\\w.'&-]*\\s){0,3}[A-Z][\\w.'&-]* reports\\.\\s*$"
+      ],
+      "allowance": 0,
+      "multiline": true
     }
   },
   "ledger": {

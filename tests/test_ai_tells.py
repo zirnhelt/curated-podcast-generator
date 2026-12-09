@@ -386,3 +386,22 @@ class TestVocabularyTicsAreTheVerbNotTheNoun:
     ])
     def test_the_tics_still_count(self, line: str) -> None:
         assert self._hits(line) == 1
+
+
+class TestOutletSignoff:
+    """2026-12-08: five roundup stories ended on a credit sentence of their own
+    ("<outlet> has the story", "The report is from <outlet>") where the week before
+    named the outlet inside the telling."""
+
+    def test_the_signoff_phrases_are_burned_and_found(self):
+        script = _script(
+            ("RILEY", "[pause:1200] Quesnel council voted for the grant. My Cariboo Now has the story."),
+            ("CASEY", "[pause:1200] Soil compaction cuts yields. The report is from agroprofil.pl."))
+        found = {phrase for phrase, _ in pg.find_hard_banned(script)}
+        assert {"has the story", "the report is from"} <= found
+
+    def test_a_bare_outlet_signoff_is_counted(self):
+        script = _script(("CASEY", "[pause:1200] Buyers want regenerative wheat. RealAgriculture reports."),
+                         ("RILEY", "The Tribune reports that council voted yes, so the rink stays open."))
+        hits = pg.score_script(script)["pattern_hits"]
+        assert hits["outlet_signoff"] == 1
