@@ -110,7 +110,7 @@ Notes:
 
 ## No repeat: a borrowed focus can't re-run the week's subject
 
-**The rule.** Before a sibling focus can take the day, by either the starved-week search or the high-impact move, compare its lens vector with each of the past 7 days' deep-dive questions. These are already in each day's citations JSON and read by `week_so_far_block`. A sibling within `FOCUS_SIMILARITY_MIN` of any of them led a deep dive this week, so it is skipped and the next sibling is tried.
+**The rule.** Before a sibling focus can take the day, by either the starved-week search or the high-impact move, compare its lens vector with each of the past 14 days' deep-dive questions (the producer's window, 2026-12-08). These are already in each day's citations JSON and read by `week_so_far_block`. A sibling within `FOCUS_SIMILARITY_MIN` of any of them led a deep dive this week, so it is skipped and the next sibling is tried.
 
 **When every sibling is out.** The week keeps its own focus if that focus has 4 matches. Otherwise `focus_fallback` runs, as today.
 
@@ -138,7 +138,7 @@ Each phase is its own PR. Phases 2 and 3 are proposals for the producer to merge
 ## What would show it worked
 
 - `focus_fallback` nights per week, and borrowed-focus nights per week, both logged, before and after.
-- No borrowed focus whose subject led a deep dive in the past 7 days (the veto log). A miss is a bug.
+- No borrowed focus whose subject led a deep dive in the past 14 days (the veto log). A miss is a bug.
 - The review's `off-theme-deep-dive` and `thin-deep-dive` signals, per weekday.
 - The producer's Flow and deep-dive thumbs on focus-moved nights.
 
@@ -147,8 +147,10 @@ Each phase is its own PR. Phases 2 and 3 are proposals for the producer to merge
 - (a): a few cents a week. (c): about $0.0001 a night. Projected total under $0.25 a month.
 - No new dependency or paid API: Cohere and Haiku are already in both pipelines.
 
-## Open questions for the producer
+## The producer's answers (2026-12-08)
 
-1. **Window.** Seven days for the no-repeat rule (the proposal's), or fourteen?
-2. **Scope.** Should the veto also cover a high-impact story's move when the story itself is new? (Default: yes, a borrowed focus is borrowed either way.)
-3. **Rollout.** Phase 1 can start on approval of this doc. Phase 2 needs a cross-repo PR in `super-rss-feed`. Build it next, or after phase 1's week of logs?
+1. **Window:** 14 days for the no-repeat rule (`FOCUS_FIT_REPEAT_DAYS`).
+2. **Scope:** yes, the veto also covers a high-impact story's move.
+3. **Order:** phase 1 now; the upstream half waits for phase 1's week of logs.
+
+Phase 1 is built: `focus_fit_shadow` runs after the focus pickers and records `episode.focus.fit` in the citations (each story's url and scores in cycle order, and each focus's nearest past deep-dive question within 14 days).

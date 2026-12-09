@@ -4391,7 +4391,7 @@ class TestAnnotateRoundupBlocks:
         assert ordered[-1]["title"] == "Celebrity fashion week highlights"
 
     def test_williams_lake_leads_the_local_block_on_a_weekday(self):
-        """Episode note 2026-11-17: Quesnel is secondary to Williams Lake news. The
+        """Episode note 2026-11-17: Williams Lake news ranks ahead of Quesnel's. The
         show's home jurisdictions lead the local block every day, not only Saturday."""
         articles = [
             {"title": "[My Cariboo Now] Quesnel asks Cariboo and Prince George mills for jobs",
@@ -7736,7 +7736,7 @@ class TestSparseFilterBudget:
         assert len(kept) == 3 and brave_used
 
     def test_the_review_hears_which_stories_kagi_read(self, monkeypatch):
-        """The producer, 2026-11-18: list for which topics Brave and Kagi were used."""
+        """The producer, 2026-11-18: show what each Brave and Kagi lookup was spent on."""
         import podcast_generator as pg
         monkeypatch.setenv("KAGI_API_KEY", "kagi-key")
         story = "The regional district board voted to fund the new fire hall on Tuesday. " * 10
@@ -8416,7 +8416,7 @@ class TestRecentColdOpens:
         return client
 
     def test_a_repeated_greeting_gets_one_more_try(self, tmp_path, monkeypatch, clean_segments):
-        """The producer, 2026-11-30: "the greeting is getting more and more curt and meaningless"."""
+        """The producer, 2026-11-30: the greeting had grown short and empty."""
         import podcast_generator as pg
         monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
         from datetime import timedelta
@@ -8892,7 +8892,7 @@ class TestCaribooDeepDivePick:
 
     def test_the_storyboard_closes_the_local_block_on_its_junction_and_states_the_cariboo_beat(self):
         """Episode note 2026-11-24: mining, then Remembrance Day, then mining again; and
-        "every deep dive could be linked back to the cariboo lens somehow"."""
+        the producer asked that every deep dive tie back to the Cariboo."""
         import config_loader
         storyboard = config_loader.load_prompts_config()["script_storyboard"]["template"]
         assert "the first one listed leads" in storyboard
@@ -9587,3 +9587,59 @@ class TestStoryboardBatch:
         assert pg.poll_batch_completion("batch_sb", timeout=30) is None
         assert client.messages.batches.retrieve.call_count == 30 // pg.BATCH_POLL_INTERVAL
         client.messages.batches.cancel.assert_called_once_with("batch_sb")
+
+
+class TestLetterWriter:
+    """2026-12-05: a Tribune letter aired as "the writer". The page's meta author
+    was the word "none"; its structured data named the writer."""
+
+    PAGE = ('<html><head><meta name="author" content="none">'
+            '<script type="application/ld+json">{"@type":"NewsArticle","author":'
+            '{"@type":"Person","name":"Pat Example"},"headline":"x"}</script></head></html>')
+
+    def test_structured_data_names_the_writer_when_the_meta_tag_says_none(self):
+        import podcast_generator as pg
+        assert pg._extract_author_from_html(self.PAGE) == "Pat Example"
+        ld = '<script type="application/ld+json">{}</script>'
+        listed = ld.format('{"author":[{"@type":"Person","name":"Sam Two"}]}')
+        assert pg._extract_author_from_html(listed) == "Sam Two"
+        nested = ld.format('{"author":{"affiliation":{"name":"Example Association"},'
+                           '"name":"Jos\\u00e9 Example"}}')
+        assert pg._extract_author_from_html(nested) == "José Example"
+        assert pg._extract_author_from_html('<meta name="author" content="none">') == ""
+
+    def test_a_letter_is_tagged_with_its_writer(self, monkeypatch):
+        import podcast_generator as pg
+        fetched = []
+        monkeypatch.setattr(pg, "_fetch_article_author", lambda url: fetched.append(url) or "Pat Example")
+        letter = {"title": "[Williams Lake Tribune] LETTER: How my heart grew this fall",
+                  "url": "https://example.org/letter", "_article_author": "none"}
+        tag = pg._writer_tag(letter)
+        assert "WRITER: Pat Example" in tag and "letter" in tag and "no title or role" in tag
+        assert letter["_article_author"] == "Pat Example" and fetched == ["https://example.org/letter"]
+
+    def test_news_is_not_tagged_and_fetches_nothing(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_fetch_article_author",
+                            lambda url: (_ for _ in ()).throw(AssertionError("fetched")))
+        assert pg._writer_tag({"title": "[Tribune] Council approves budget", "url": "u"}) == ""
+
+    def test_no_name_no_tag_and_the_page_is_asked_once(self, monkeypatch):
+        import podcast_generator as pg
+        asked = []
+        monkeypatch.setattr(pg, "_fetch_article_author", lambda url: asked.append(url) or "")
+        piece = {"title": "OPINION: Roads need work", "url": "u"}
+        assert pg._writer_tag(piece) == "" and pg._writer_tag(piece) == ""
+        assert asked == ["u"]
+
+    def test_a_named_column_is_a_writer_piece_and_a_news_letter_is_not(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_fetch_article_author", lambda url: "Robert Barron")
+        col = {"title": "[Williams Lake Tribune] Robert Barron column: I hope to see Mars", "url": "u"}
+        assert "This is a column" in pg._writer_tag(col)
+        for title in ("[Tribune] Council letter asks province for road funds",
+                      "[Tribune] Opinion polls show a close race",
+                      "Letter carrier injured in crash"):
+            assert pg._writer_tag({"title": title, "url": "u"}) == ""
+        assert "This is a letter" in pg._writer_tag(
+            {"title": "Letter to the editor: Fix the Horsefly Road", "url": "u"})

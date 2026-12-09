@@ -719,11 +719,11 @@ degrade row, and if that row shows up more than a night or two a month, set
 `PODCAST_STORYBOARD_BATCH=0`. A truncated batch plan is not retried (the real-time call would
 truncate the same way) and a declined one falls to the real-time call, which has the refusal retry.
 
-**A pushback is a fact, never a gap (2026-11-09).** The producer heard Casey "arguing just for the sake of arguing" about Remembrance Day. The storyboard had planned every one of his pushbacks on what a one-source services notice did not say ("says nothing about who decided", "the excerpt does not show"). The script and polish prompts ban narrating a source's gaps, the storyboard prompt did not, so polish cut the lines (`source_gap_narration` 0) and left him insinuating with no fact under him. The pushback rule now says it rests on a fact in the material, and that a question the material gives the other host nothing to push on is the wrong question. The same day's standing note keeps Remembrance Day and memorial services out of debate altogether.
+**A pushback is a fact, never a gap (2026-11-09).** The producer heard Casey arguing for argument's sake about Remembrance Day. The storyboard had planned every one of his pushbacks on what a one-source services notice did not say ("says nothing about who decided", "the excerpt does not show"). The script and polish prompts ban narrating a source's gaps, the storyboard prompt did not, so polish cut the lines (`source_gap_narration` 0) and left him insinuating with no fact under him. The pushback rule now says it rests on a fact in the material, and that a question the material gives the other host nothing to push on is the wrong question. The same day's standing note keeps Remembrance Day and memorial services out of debate altogether.
 
 ## The hosts' stances cover land and resource stories (2026-11-03)
 
-The producer heard the deep-dive hosts "take a role reversal of their usual positions" on the
+The producer heard the deep-dive hosts swap their usual positions on the
 northern B.C. tanker ban. The storyboard had assigned the usual stances; the stances themselves were
 the problem. Both `debate_style` lines in `config/hosts.json` were written about technology: Riley's
 "let's figure out how to make it work" landed on repealing a protective rule for a private crude
@@ -794,9 +794,9 @@ again; widen the check then, with the header in hand.
 
 ## The hosts may agree; a reaction rests on the story (2026-11-18)
 
-**Forced debate.** The producer's notes on 2026-11-17 and 11-18: "The deep dive debate felt
-forced. Let's relax the 'sides' if the topic is one the hosts would normally agree on", then
-"Again, the debate was forced." Every layer asked for a fight:
+**Forced debate.** The producer's notes on 2026-11-17 and 11-18 heard the deep-dive debate as
+forced, twice, and asked to relax the sides on a subject both hosts would usually back. Every layer
+asked for a fight:
 - the storyboard required a pushback on every beat and, when the material gave the other
   host nothing to push on, told it to "choose a question it does";
 - the script prompt said "Casey naturally pushes back with concerns and counter-examples";
@@ -821,8 +821,8 @@ a roundup reaction to something the story says.
 
 ## The storyboard groups a topic, not only a subject (2026-11-23)
 
-**Producer's note on 2026-11-22:** "weird jump from fossil to fungus to cactus then back to
-fossils." The storyboard planned the Taung Child fossil, a giant fungus, a cactus drought
+**Producer's note on 2026-11-22:** the roundup jumped from fossils to a fungus to a cactus
+and back to fossils. The storyboard planned the Taung Child fossil, a giant fungus, a cactus drought
 study, then the Homo erectus fossils and a 13-million-year-old camel fossil, every link a
 "clean pivot". The prompt asked for stories on one *subject* (the same product, event,
 organisation or decision) to air together, and three different fossil finds are three
@@ -869,7 +869,7 @@ The line still doesn't carry the deep dive's other sources' scores, so a p65 sec
 (2026-11-27's COP31 draft) grades nothing.
 
 **The greeting says something, and never the same thing (2026-12-01, the producer's call on 11-30's
-note).** "The greeting is getting more and more curt and meaningless." From 11-24 to 11-28 every
+note).** The greeting had grown short and empty. From 11-24 to 11-28 every
 cold open began "Hey there, good to have you", then "Hey there, morning" on 11-29 and 11-30. The
 prompt asked for "a brief, casual greeting — a couple words only" and listed the past week's cold
 opens as ones not to reuse, but with six identical lines the list read as an example to copy (the
@@ -897,6 +897,19 @@ follows every story; tell what a technical thing does and what it means for some
 own gear before any model number, spec or part name, and give a technical term a few plain words the
 first time. Every fact stays. Both the cached system prompt and the legacy single prompt carry it; the
 polish prompts are unchanged. About 120 tokens in the cached system prompt.
+
+## A letter names its writer (2026-12-08, the producer's call on 12-05's note)
+
+On 2026-12-05 the roundup cited a Williams Lake Tribune letter about a youth mountain-bike
+program as "the writer". The Tribune is scraped, so the item carried no byline, and the page's
+own meta author tag holds the word "none"; its structured data (JSON-LD) names the writer.
+`_extract_author_from_html` now skips an unusable meta value and reads the JSON-LD `author.name`
+next, and `_usable_author` is the one test of a byline (the episode description used the same rule
+inline). A story whose headline marks it a letter, opinion piece, column, commentary or op-ed gets a
+`[WRITER: …]` tag in the roundup and deep-dive listings (`_writer_tag`), with the byline fetched
+from its page when the feed had none: one plain HTTP fetch, no API spend. The tag tells the hosts to
+name the writer and to give no title or role the source doesn't: the page names the writer and
+no role.
 
 ## A roundup story gives its point before its hook (2026-12-08, the producer's call on 12-07's note)
 

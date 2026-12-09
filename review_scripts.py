@@ -691,13 +691,86 @@ def build_verdict_section(today: date | None = None,
         return f"## Listener verdicts by polish arm\n\n⚠️ The table could not be built ({type(exc).__name__}).\n"
 
 
+# A run of this many consecutive words from a note is a quote, whatever the case or
+# punctuation around it. The whole-note match let a reviewer quote one sentence of a
+# two-sentence note into the public report (reviews/review_2026-12-06.md and its issue).
+SCRUB_MIN_WORDS = 5
+_MARK = "[producer's note]"
+# Letters and digits only: markdown's underscores (_italic_) are not part of a word.
+_WORD_RE = re.compile(r"[^\W_]+(?:['’][^\W_]+)*")
+
+
+def scrub_note_runs(text: str, notes: list[str], min_words: int = SCRUB_MIN_WORDS) -> str:
+    """`text` with every run of `min_words`+ consecutive words from any note blanked.
+
+    Case-insensitive, punctuation-blind; a run needs a word of five letters or
+    more, so a phrase of short common words ("at the end of the") is not a quote.
+    A whole note shorter than `min_words` is blanked where it appears verbatim,
+    after the runs, so it can't split one.
+    """
+    grams = set()
+    short = []
+    for note in notes:
+        words = [w.lower().replace("’", "'") for w in _WORD_RE.findall(note)]
+        # A run of short common words ("at the end of the") is anybody's phrase.
+        grams.update(g for g in (tuple(words[i:i + min_words])
+                                 for i in range(len(words) - min_words + 1))
+                     if any(len(w) >= 5 for w in g))
+        if 0 < len(words) < min_words and note.strip():
+            short.append(note.strip())
+    if grams:
+        text = _blank_runs(text, grams, min_words)
+    # Short notes last: blanking one first would split a longer quoted run.
+    for note in short:
+        text = text.replace(note, _MARK)
+    return _collapse_quoted_marks(text)
+
+
+def _blank_runs(text: str, grams: set, min_words: int) -> str:
+    """`text` with every token run that matches a note `min_words`-gram blanked."""
+    tokens = [(m.group().lower().replace("’", "'"), m.start(), m.end()) for m in _WORD_RE.finditer(text)]
+    hit = [False] * len(tokens)
+    for i in range(len(tokens) - min_words + 1):
+        if tuple(t[0] for t in tokens[i:i + min_words]) in grams:
+            hit[i:i + min_words] = [True] * min_words
+    out, pos, i = [], 0, 0
+    while i < len(tokens):
+        if not hit[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(tokens) and hit[j + 1]:
+            j += 1
+        out.append(text[pos:tokens[i][1]] + _MARK)
+        pos = tokens[j][2]
+        i = j + 1
+    return "".join(out) + text[pos:]
+
+
+def _collapse_quoted_marks(text: str) -> str:
+    """A quotation that held a blanked run becomes the marker alone, so no stray
+    words of the note survive between two blanks ("Only [mark] of the need")."""
+    text = re.sub(r"“[^”\n]*\[producer's note\][^”\n]*”", f"“{_MARK}”", text)
+    lines = []
+    for line in text.split("\n"):
+        parts = line.split('"')
+        # Odd-numbered parts sit inside straight quotes on this line.
+        for k in range(1, len(parts) - 1, 2):
+            if _MARK in parts[k]:
+                parts[k] = _MARK
+        lines.append('"'.join(parts))
+    return "\n".join(lines)
+
+
 def scrub_notes(report: str, verdicts: dict[str, dict]) -> str:
-    """Blank any producer note the reviewer quoted anyway: the report is public."""
-    for row in verdicts.values():
-        note = _note(row)
-        if note:
-            report = report.replace(note, "[producer's note]")
-    return report
+    """Blank any producer note, or any run of `SCRUB_MIN_WORDS` of its words, the
+    reviewer quoted anyway: the report is public."""
+    notes = [n for n in (_note(row) for row in verdicts.values()) if n]
+    report = scrub_note_runs(report, notes)
+    # A whole note quoted verbatim, after the runs so a short one can't split them.
+    for note in sorted(notes, key=len, reverse=True):
+        report = report.replace(note, _MARK)
+    return _collapse_quoted_marks(report)
 
 
 def save_verdicts(section: str) -> Path:
