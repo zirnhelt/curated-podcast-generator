@@ -1,0 +1,1302 @@
+{
+  "episode": {
+    "date": "2026-12-09",
+    "formatted_date": "Wednesday, December 09, 2026",
+    "theme": "Repair Culture & Practical Tech",
+    "title": "Cariboo Signals - Repair Culture & Practical Tech",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Repair Culture & Practical Tech.</p><p><b>THIS WEEK WE'RE FOLLOWING:</b> The KSM mine decision sent back for reconsideration</p><p><b>NEWS ROUNDUP:</b> We break down Conservation Society once again offering Skates for All in Williams Lake and Staff asked to find cuts to proposed 8% increase to the cost of recreation in the North Cariboo, plus 14 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> When a handy household builds or modifies its own technology, what must be documented so the next person can maintain it, and who is that documentation really for? Topics include: Documenting DIY wireless and sensor builds (LoRa link, indoor air monitor), Dependencies on undocumented frameworks, licenses, and archived software (NO SPEAKER, apexcharts-card), Open standards stewardship and volunteer maintenance (OpenDisplay, Open Home Foundation), Funding and hosting of shared repair knowledge (iFixit API keys, community budgets), Custom and accessibility builds, and local safety inspection of welded devices (fit records, rocket boiler).</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> <a href=\"https://bgcwilliamslake.com\">Boys and Girls Club of Williams Lake</a></p><p><b>Sources discussed:</b></p><ul><li>Ruth Lloyd (Williams Lake Tribune): <a href=\"https://wltribune.com/2026/12/05/conservation-society-once-again-offering-skates-for-all-in-williams-lake/\">[Williams Lake Tribune] Conservation Society once again offe...</a></li><li>George Henderson (My Cariboo Now): <a href=\"https://www.mycariboonow.com/317960/news/municipal-news/staff-asked-to-find-cuts-to-proposed-8-increase-to-the-cost-of-recreation-in-the-north-cariboo/\">[My Cariboo Now] Staff asked to find cuts to proposed 8% inc...</a></li><li>Quesnel Cariboo Observer: <a href=\"https://quesnelobserver.com/2026/12/08/rcmp-illegally-kept-tabs-lacked-training-in-b-c-logging-pipeline-protests-report/\">[Quesnel Cariboo Observer] RCMP illegally kept tabs, lacked ...</a></li><li>Emily Joveski (My Cariboo Now): <a href=\"https://www.mycariboonow.com/317942/news/business/economy/b-c-return-to-office-plan-could-add-20-million-a-year-in-victoria-lease-costs-leaked-note/\">[My Cariboo Now] B.C. return-to-office plan could add $20 mi...</a></li><li>Castanet.net - Canada: <a href=\"https://www.castanet.net/news/Canada/639570/Air-Canada-Amazon-Walmart-among-companies-denying-use-of-surveillance-pricing\">[Castanet.net - Canada] Air Canada, Amazon, Walmart among co...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/07/no-internet-no-problem-lora-for-an-off-grid-alpine-hut/\">[Adafruit Blog] No internet, no problem: LoRa for an off-gri...</a></li><li>Antonio G. Di Benedetto (The Verge): <a href=\"https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review\">[The Verge] Framework’s Laptop 12 is still flawed but it’s m...</a></li><li>Kyle Wiens (iFixit): <a href=\"https://www.ifixit.com/News/120847/announcing-api-upgrades-what-can-you-build-with-ifixit\">Announcement: iFixit API Upgrades and Commercial Licensing</a></li><li>Emerging Tech Lab (Bambu Lab Blog): <a href=\"https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/\">[Bambu Lab Blog] Designing together: how 3D printing turns i...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/\">[Adafruit Blog] A DIY indoor air quality monitor running ESP...</a></li><li>Simon Oberstedt (simon42.com): <a href=\"https://www.simon42.com/opendisplay-open-home-foundation-e-paper/\">[simon42.com] Open Home Foundation takes over stewardship of...</a></li><li>Hartley Charlton (macrumors.com): <a href=\"https://www.macrumors.com/2026/11/23/macbook-trackpad-turns-into-a-speaker/\">[macrumors.com] Developer makes MacBook trackpad produce spe...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/03/a-rocket-boiler-with-an-extra-heat-exchanger/\">[Hackaday] A Rocket Boiler With An Extra Heat Exchanger</a></li><li>Florian Beckmann (smarthomeassistent.de): <a href=\"https://www.smarthomeassistent.de/apexcharts-card-archiviert/\">[smarthomeassistent.de] Maintenance of Home Assistant card d...</a></li><li>Ananya Nayak (ArchDaily): <a href=\"https://www.archdaily.com/1189000/the-cost-of-keeping-adaptive-reuse-and-the-limits-of-refurbishing-a-building\">[ArchDaily] The Cost of Keeping: Adaptive Reuse and the Limi...</a></li><li>Jeff Lagerquist (cbc.ca): <a href=\"https://www.cbc.ca/news/business/bell-rogers-telus-fees-9.7438448\">[cbc.ca] CRTC orders Canada’s Big Three to drop cellphone fe...</a></li><li>MakeGood Design (Bambu Lab Blog): <a href=\"https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/\">[Bambu Lab Blog] From one chair to nine: how 3D printing gav...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Paresh Dave (WIRED): <a href=\"https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/\">[WIRED] The US Needs Rare Earth Minerals. This Startup Has a...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/03/vintage-vfds-meet-vintage-ics-in-modern-clock-build/\">[Hackaday] Vintage VFDs Meet Vintage ICs in Modern Clock Bui...</a></li><li>Megan Milstead (Homebuilding &amp; Renovating): <a href=\"https://www.homebuilding.co.uk/home-improvements/diy-jobs-that-could-invalidate-home-insurance\">[Homebuilding &amp; Renovating] Think twice before you DIY – the...</a></li><li>Hackster News: <a href=\"https://www.hackster.io/news/the-key-to-a-better-workflow-88e286977a44\">[Hackster News] The Key to a Better Workflow</a></li><li>Hackster News: <a href=\"https://www.hackster.io/news/building-a-3d-scanner-on-a-budget-13eb92d622ba\">[Hackster News] Building a 3D Scanner on a Budget - Hackster...</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-5<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>News Summaries: Kagi News (CC BY-NC 4.0)<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-09T01:15:26.560516-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-5",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3538,
+      "voice_ratio_casey_riley": 1.0,
+      "casey_share_deep_dive_pct": 50,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 1,
+        "thats_closer": 6,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 1,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 12,
+        "turns": 83,
+        "avg_turn_words": 41.2,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "ksm-mine-reconsideration",
+      "question": "The KSM mine decision sent back for reconsideration"
+    },
+    "focus": {
+      "name": "Maker & Repair",
+      "centred": true,
+      "moved_from": "Vehicles & Field Gear",
+      "fit": {
+        "cycle": [
+          "maker-repair",
+          "homestead-offgrid",
+          "digital-life-security",
+          "vehicles-field-gear",
+          "remote-work-broadband"
+        ],
+        "stories": [
+          {
+            "url": "https://hackaday.com/2026/12/08/a-proper-esp32-os-from-scratch/",
+            "scores": [
+              0.232,
+              0.261,
+              0.197,
+              0.14,
+              0.165
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/03/vintage-vfds-meet-vintage-ics-in-modern-clock-build/",
+            "scores": [
+              0.242,
+              0.156,
+              0.135,
+              0.136,
+              0.126
+            ]
+          },
+          {
+            "url": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+            "scores": [
+              0.182,
+              0.18,
+              0.117,
+              0.154,
+              0.157
+            ]
+          },
+          {
+            "url": "https://www.smarthomeassistent.de/apexcharts-card-archiviert/",
+            "scores": [
+              0.164,
+              0.233,
+              0.213,
+              0.128,
+              0.139
+            ]
+          },
+          {
+            "url": "https://architizer.com/blog/practice/details/hardel-le-bihan-alun-be-bioclimatic-student-housing/",
+            "scores": [
+              0.241,
+              0.194,
+              0.122,
+              0.163,
+              0.178
+            ]
+          },
+          {
+            "url": "https://www.archdaily.com/1189000/the-cost-of-keeping-adaptive-reuse-and-the-limits-of-refurbishing-a-building",
+            "scores": [
+              0.216,
+              0.171,
+              0.145,
+              0.161,
+              0.154
+            ]
+          },
+          {
+            "url": "https://www.macrumors.com/2026/11/23/macbook-trackpad-turns-into-a-speaker/",
+            "scores": [
+              0.17,
+              0.152,
+              0.075,
+              0.167,
+              0.139
+            ]
+          },
+          {
+            "url": "https://www.sciencedaily.com/releases/2026/12/261207182504.htm",
+            "scores": [
+              0.169,
+              0.126,
+              0.126,
+              0.137,
+              0.078
+            ]
+          },
+          {
+            "url": "https://singularityhub.com/2026/12/08/scientists-fuse-living-brain-cells-with-electronics-to-build-a-new-kind-of-computer/",
+            "scores": [
+              0.174,
+              0.151,
+              0.142,
+              0.069,
+              0.19
+            ]
+          },
+          {
+            "url": "https://www.fightaging.org/archives/2026/11/reviewing-efforts-to-bring-klotho-therapies-to-the-clinic/",
+            "scores": [
+              0.045,
+              0.114,
+              0.066,
+              0.078,
+              0.099
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/pro/ukrainian-engineers-build-drone-batteries-they-claim-can-keep-about-90-of-their-capacity-at-20-c",
+            "scores": [
+              0.23,
+              0.3,
+              0.274,
+              0.226,
+              0.288
+            ]
+          },
+          {
+            "url": "https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/",
+            "scores": [
+              0.205,
+              0.222,
+              0.168,
+              0.248,
+              0.167
+            ]
+          },
+          {
+            "url": "https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/",
+            "scores": [
+              0.34,
+              0.247,
+              0.232,
+              0.231,
+              0.217
+            ]
+          },
+          {
+            "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+            "scores": [
+              0.253,
+              0.244,
+              0.187,
+              0.232,
+              0.21
+            ]
+          },
+          {
+            "url": "https://finchannel.com/russian-attacks-shut-ukraine-energy-facilities-operators-say/143071/russian-invasion-of-ukraine/2026/11/",
+            "scores": [
+              0.107,
+              0.217,
+              0.094,
+              0.141,
+              0.143
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/the-key-to-a-better-workflow-88e286977a44",
+            "scores": [
+              0.292,
+              0.227,
+              0.188,
+              0.197,
+              0.181
+            ]
+          },
+          {
+            "url": "https://www.scimex.org/newsfeed/food-processing-and-packaging-materials-getting-into-our-food-linked-to-multiple-diseases",
+            "scores": [
+              0.125,
+              0.087,
+              0.174,
+              0.094,
+              0.138
+            ]
+          },
+          {
+            "url": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
+            "scores": [
+              0.35,
+              0.286,
+              0.256,
+              0.293,
+              0.287
+            ]
+          },
+          {
+            "url": "https://www.ifixit.com/News/120847/announcing-api-upgrades-what-can-you-build-with-ifixit",
+            "scores": [
+              0.224,
+              0.217,
+              0.183,
+              0.186,
+              0.167
+            ]
+          },
+          {
+            "url": "https://www.northernminer.com/commodities-markets/chinas-minerals-grip-looks-hard-to-break-in-2027/1003898715/",
+            "scores": [
+              0.127,
+              0.126,
+              0.098,
+              0.176,
+              0.12
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/pc-components/dram/electronics-manufacturers-set-up-memory-war-rooms-to-find-lock-in-dram-supplies-amid-worst-shortage-in-history-employees-scour-ebay-contact-hundreds-of-brokers-and-snap-up-even-small-batches-of-just-5-to-12-units",
+            "scores": [
+              0.207,
+              0.181,
+              0.192,
+              0.156,
+              0.177
+            ]
+          },
+          {
+            "url": "https://techcrunch.com/2026/11/29/from-smart-contact-lenses-to-smart-bandages-tech-is-getting-closer-to-the-human-body/",
+            "scores": [
+              0.271,
+              0.239,
+              0.274,
+              0.199,
+              0.271
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/pc-components/ssds/best-buy-accused-of-taking-4tb-samsung-ssd-during-laptop-warranty-repair-customer-files-police-report-over-missing-hardware",
+            "scores": [
+              0.15,
+              0.096,
+              0.105,
+              0.12,
+              0.09
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/11/28/climate/iowa-blast-water-lead-levels.html",
+            "scores": [
+              0.105,
+              0.113,
+              0.138,
+              0.111,
+              0.127
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/11/28/world/europe/ukraine-russia-long-range-strikes.html",
+            "scores": [
+              0.118,
+              0.123,
+              0.141,
+              0.141,
+              0.123
+            ]
+          },
+          {
+            "url": "https://www.thehindu.com/news/international/saudi-arabia-houthis-trade-attacks-on-rival-capitals/article71753601.ece",
+            "scores": [
+              0.018,
+              0.029,
+              0.033,
+              0.054,
+              0.016
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/building-a-3d-scanner-on-a-budget-13eb92d622ba",
+            "scores": [
+              0.215,
+              0.269,
+              0.255,
+              0.16,
+              0.215
+            ]
+          },
+          {
+            "url": "https://www.homebuilding.co.uk/home-improvements/diy-jobs-that-could-invalidate-home-insurance",
+            "scores": [
+              0.273,
+              0.242,
+              0.216,
+              0.13,
+              0.215
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/07/no-internet-no-problem-lora-for-an-off-grid-alpine-hut/",
+            "scores": [
+              0.224,
+              0.474,
+              0.248,
+              0.28,
+              0.337
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/03/a-rocket-boiler-with-an-extra-heat-exchanger/",
+            "scores": [
+              0.21,
+              0.274,
+              0.106,
+              0.183,
+              0.156
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/04/anatomy-of-a-counterfeit-adventures-in-fake-microsd-cards/",
+            "scores": [
+              0.164,
+              0.13,
+              0.209,
+              0.09,
+              0.095
+            ]
+          },
+          {
+            "url": "https://www.cbc.ca/news/business/bell-rogers-telus-fees-9.7438448",
+            "scores": [
+              0.113,
+              0.153,
+              0.181,
+              0.09,
+              0.187
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/07/examining-a-vintage-ram-chip-i-find-a-counterfeit-with-an-entirely-different-die-inside/",
+            "scores": [
+              0.132,
+              0.136,
+              0.193,
+              0.095,
+              0.096
+            ]
+          },
+          {
+            "url": "https://www.simon42.com/opendisplay-open-home-foundation-e-paper/",
+            "scores": [
+              0.095,
+              0.173,
+              0.131,
+              0.047,
+              0.113
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/making-square-waves-with-risc-v-7125b1921797",
+            "scores": [
+              0.203,
+              0.16,
+              0.152,
+              0.106,
+              0.149
+            ]
+          },
+          {
+            "url": "https://www.abc.net.au/news/2026-12-09/government-floats-fuel-efficiency-targets-for-cars-after-2030/107479388",
+            "scores": [
+              0.077,
+              0.133,
+              0.081,
+              0.149,
+              0.101
+            ]
+          },
+          {
+            "url": "https://www.homebuilding.co.uk/rooms/kitchen/installing-kitchen-island-appliances",
+            "scores": [
+              0.226,
+              0.247,
+              0.16,
+              0.166,
+              0.151
+            ]
+          },
+          {
+            "url": "https://www.zdnet.com/tech/how-i-run-two-operating-systems-on-my-windows-pc-including-linux/",
+            "scores": [
+              0.123,
+              0.215,
+              0.135,
+              0.127,
+              0.11
+            ]
+          }
+        ],
+        "repeat": {
+          "maker-repair": {
+            "max": 0.519,
+            "date": "2026-12-02"
+          },
+          "homestead-offgrid": {
+            "max": 0.453,
+            "date": "2026-11-25"
+          },
+          "digital-life-security": {
+            "max": 0.389,
+            "date": "2026-12-01"
+          },
+          "vehicles-field-gear": {
+            "max": 0.416,
+            "date": "2026-11-27"
+          },
+          "remote-work-broadband": {
+            "max": 0.455,
+            "date": "2026-11-25"
+          }
+        }
+      }
+    },
+    "audio_file_size": 20338988,
+    "audio_duration": "21:11"
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[smarthomeassistent.de] Maintenance of Home Assistant card discontinued due to $14,999-per-year OEM license",
+          "url": "https://www.smarthomeassistent.de/apexcharts-card-archiviert/",
+          "source": "smarthomeassistent.de",
+          "author": "Florian Beckmann",
+          "ai_score": 41,
+          "date_published": "2026-12-05T23:02:09+00:00",
+          "summary": "Developer RomRider archived the apexcharts-card chart card for Home Assistant on GitHub on December 4. This ends bug fixes, new features, and support. The reason is a license change for the JavaScript...",
+          "discussed": true,
+          "mention_offset_frac": 0.004
+        },
+        {
+          "title": "[Castanet.net - Canada] Air Canada, Amazon, Walmart among companies denying use of surveillance pricing",
+          "url": "https://www.castanet.net/news/Canada/639570/Air-Canada-Amazon-Walmart-among-companies-denying-use-of-surveillance-pricing",
+          "source": "Castanet.net - Canada",
+          "author": "",
+          "ai_score": 52,
+          "date_published": "2026-11-30T20:35:00+00:00",
+          "summary": "Air Canada, Ticketmaster, Amazon, Walmart and a group representing Canadian retailers all told MPs Monday they don't use surveillance pricing. Representatives of the retailers testified at a meeting o...",
+          "discussed": true,
+          "mention_offset_frac": 0.0288
+        },
+        {
+          "title": "[Williams Lake Tribune] Conservation Society once again offering Skates for All in Williams Lake",
+          "url": "https://wltribune.com/2026/12/05/conservation-society-once-again-offering-skates-for-all-in-williams-lake/",
+          "source": "Williams Lake Tribune",
+          "author": "Ruth Lloyd",
+          "ai_score": 82,
+          "date_published": "2026-12-06T06:03:28.672721+00:00",
+          "summary": "Ruth Lloyd, Program Coordinator for the Cariboo Chilcotin Conservation Society, holds up donated skates to give away at two upcoming events. The great skating season is upon us, and it is time to dust...",
+          "discussed": true,
+          "mention_offset_frac": 0.0301
+        },
+        {
+          "title": "[cbc.ca] CRTC orders Canada’s Big Three to drop cellphone fees by Dec. 27",
+          "url": "https://www.cbc.ca/news/business/bell-rogers-telus-fees-9.7438448",
+          "source": "cbc.ca",
+          "author": "Jeff Lagerquist",
+          "ai_score": 48,
+          "date_published": "2026-11-27T15:21:35+00:00",
+          "summary": "Canada’s telecommunications regulator, the CRTC, has ordered Bell, Rogers and Telus to stop charging specific cellphone setup and provisioning fees by Dec. 27, ruling that the charges violate consumer...",
+          "discussed": true,
+          "mention_offset_frac": 0.0337
+        },
+        {
+          "title": "[My Cariboo Now] Staff asked to find cuts to proposed 8% increase to the cost of recreation in the North Cariboo",
+          "url": "https://www.mycariboonow.com/317960/news/municipal-news/staff-asked-to-find-cuts-to-proposed-8-increase-to-the-cost-of-recreation-in-the-north-cariboo/",
+          "source": "My Cariboo Now",
+          "author": "George Henderson",
+          "ai_score": 80,
+          "date_published": "2026-12-09T04:52:15+00:00",
+          "summary": "Staff has been asked to go back to the drawing board to look at possible cuts to the North Cariboo Recreation and Parks financial plan. The post Staff asked to find cuts to proposed 8% increase to the...",
+          "discussed": true,
+          "mention_offset_frac": 0.0655
+        },
+        {
+          "title": "[ArchDaily] The Cost of Keeping: Adaptive Reuse and the Limits of Refurbishing a Building",
+          "url": "https://www.archdaily.com/1189000/the-cost-of-keeping-adaptive-reuse-and-the-limits-of-refurbishing-a-building",
+          "source": "ArchDaily",
+          "author": "Ananya Nayak",
+          "ai_score": 45,
+          "date_published": "2026-12-07T07:30:00+00:00",
+          "summary": "Architectural ambition is often associated with new programmes, complex systems and material innovation. Some significant design decisions concern what can be retained, repaired or reused . An existin...",
+          "discussed": true,
+          "mention_offset_frac": 0.0762
+        },
+        {
+          "title": "[Quesnel Cariboo Observer] RCMP illegally kept tabs, lacked training in B.C. logging, pipeline protests: Report",
+          "url": "https://quesnelobserver.com/2026/12/08/rcmp-illegally-kept-tabs-lacked-training-in-b-c-logging-pipeline-protests-report/",
+          "source": "Quesnel Cariboo Observer",
+          "author": "",
+          "ai_score": 77,
+          "date_published": "2026-12-08T20:14:59+00:00",
+          "summary": "Commission releases report into RCMP's response to Coastal Gaslink, Fairy Creek, Argenta protests",
+          "discussed": true,
+          "mention_offset_frac": 0.1137
+        },
+        {
+          "title": "[My Cariboo Now] B.C. return-to-office plan could add $20 million a year in Victoria lease costs: leaked note",
+          "url": "https://www.mycariboonow.com/317942/news/business/economy/b-c-return-to-office-plan-could-add-20-million-a-year-in-victoria-lease-costs-leaked-note/",
+          "source": "My Cariboo Now",
+          "author": "Emily Joveski",
+          "ai_score": 55,
+          "date_published": "2026-12-08T18:51:00+00:00",
+          "summary": "The B.C. government’s plan to order all public-sector employees back to the office full-time could cost the province $20 million for leases alone, according to a leaked government briefing note. The p...",
+          "discussed": true,
+          "mention_offset_frac": 0.1394
+        },
+        {
+          "title": "[Adafruit Blog] A DIY indoor air quality monitor running ESPHome",
+          "url": "https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 62,
+          "date_published": "2026-12-03T14:36:37+00:00",
+          "summary": "Salim Benbouziyane has published iaq-monitor on GitHub, a DIY indoor air quality monitor he built for his workshop. It’s based on an ESP32-C6. A Sensirion SEN66 sensor reads dust, CO2, humidity and te...",
+          "discussed": true,
+          "mention_offset_frac": 0.2374
+        },
+        {
+          "title": "[Adafruit Blog] No internet, no problem: LoRa for an off-grid Alpine hut",
+          "url": "https://blog.adafruit.com/2026/12/07/no-internet-no-problem-lora-for-an-off-grid-alpine-hut/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 59,
+          "date_published": "2026-12-07T16:32:12+00:00",
+          "summary": "A family hut in the Austrian Alps runs on solar power, and its owner wanted temperature, solar output and battery readings on a dashboard. The hut is about 3 km from his parents’ house. A Python scrip...",
+          "discussed": true,
+          "mention_offset_frac": 0.294
+        },
+        {
+          "title": "[simon42.com] Open Home Foundation takes over stewardship of the OpenDisplay e-paper standard",
+          "url": "https://www.simon42.com/opendisplay-open-home-foundation-e-paper/",
+          "source": "simon42.com",
+          "author": "Simon Oberstedt",
+          "ai_score": 60,
+          "date_published": "2026-12-04T12:42:00+00:00",
+          "summary": "Developers Jonas Niesner and Gabriel Lackermeier transferred the open OpenDisplay e-paper standard to the Open Home Foundation on December 3, 2026. The foundation, which also oversees Home Assistant, ...",
+          "discussed": true,
+          "mention_offset_frac": 0.4033
+        },
+        {
+          "title": "[macrumors.com] Developer makes MacBook trackpad produce speech through haptic motor",
+          "url": "https://www.macrumors.com/2026/11/23/macbook-trackpad-turns-into-a-speaker/",
+          "source": "macrumors.com",
+          "author": "Hartley Charlton",
+          "ai_score": 61,
+          "date_published": "2026-11-23T17:34:53+00:00",
+          "summary": "Developer Cody Collier has released NO SPEAKER, a free, open-source tool that makes a MacBook’s Force Touch trackpad produce speech, tones and simple music through its haptic motor, even with the lapt...",
+          "discussed": true,
+          "mention_offset_frac": 0.4322
+        },
+        {
+          "title": "Announcement: iFixit API Upgrades and Commercial Licensing",
+          "url": "https://www.ifixit.com/News/120847/announcing-api-upgrades-what-can-you-build-with-ifixit",
+          "source": "iFixit",
+          "author": "Kyle Wiens",
+          "ai_score": 50,
+          "date_published": "2026-12-07T14:21:46+00:00",
+          "summary": "When we launched the iFixit API in 2010, our hope was to get repair manuals out to the garage where the broken lawn mowers were. Today our community has built…",
+          "discussed": true,
+          "mention_offset_frac": 0.5599
+        },
+        {
+          "title": "[The Verge] Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+          "url": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+          "source": "The Verge",
+          "author": "Antonio G. Di Benedetto",
+          "ai_score": 55,
+          "date_published": "2026-12-06T14:00:00+00:00",
+          "summary": "From the modular ports to the easy repairs and upgradeability, using a Framework laptop always feels a little special. But that sense of empowerment you feel can be offset a bit by Windows 11. Windows...",
+          "discussed": true,
+          "mention_offset_frac": 0.601
+        },
+        {
+          "title": "[Hackaday] A Rocket Boiler With An Extra Heat Exchanger",
+          "url": "https://hackaday.com/2026/12/03/a-rocket-boiler-with-an-extra-heat-exchanger/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-04T06:00:55+00:00",
+          "summary": "The rocket stove, designed to burn solid fuel completely and extract heat from secondary combustion in a long flue, is central to many efficient stove and boiler designs. [Bojan Štirb] …read more",
+          "discussed": true,
+          "mention_offset_frac": 0.7526
+        },
+        {
+          "title": "[Bambu Lab Blog] Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
+          "url": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
+          "source": "Bambu Lab Blog",
+          "author": "Emerging Tech Lab",
+          "ai_score": 36,
+          "date_published": "2026-12-07T06:34:24+00:00",
+          "summary": "Custom 3D-printed devices from the Emerging Tech Lab help Elizabeth and Ray cook, hike, and fish again.",
+          "discussed": true,
+          "mention_offset_frac": 0.7992
+        },
+        {
+          "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+          "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+          "source": "WIRED",
+          "author": "Paresh Dave",
+          "ai_score": 65,
+          "date_published": "2026-12-08T11:30:00+00:00",
+          "summary": "Colorado-based Alta says it can reliably turn e-waste into coveted materials for magnets used in everything from consumer gadgets to weapons. Now, it wants to scale up.",
+          "discussed": false
+        },
+        {
+          "title": "[Hackaday] Vintage VFDs Meet Vintage ICs in Modern Clock Build",
+          "url": "https://hackaday.com/2026/12/03/vintage-vfds-meet-vintage-ics-in-modern-clock-build/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-04T00:00:36+00:00",
+          "summary": "Clocks: The Ultimate Hack? That might be debatable, especially depending on who you ask. But when you add VFDs and vintage silicon to the mix? Then it’s time to check …read more",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Repair Culture & Practical Tech",
+      "articles": [
+        {
+          "title": "[Homebuilding & Renovating] Think twice before you DIY – these 7 jobs could invalidate your home insurance",
+          "url": "https://www.homebuilding.co.uk/home-improvements/diy-jobs-that-could-invalidate-home-insurance",
+          "source": "Homebuilding & Renovating",
+          "author": "Megan Milstead",
+          "ai_score": 45,
+          "date_published": "2026-12-05T08:00:00+00:00",
+          "summary": "From electrical wiring to fixing a roof, these are the DIY jobs that could invalidate your home insurance if you're not careful",
+          "discussed": false
+        },
+        {
+          "title": "[Hackster News] The Key to a Better Workflow",
+          "url": "https://www.hackster.io/news/the-key-to-a-better-workflow-88e286977a44",
+          "source": "Hackster News",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-12-02T15:34:45+00:00",
+          "summary": "Low Volt Maker put seven LCDs, six mechanical keys, and an ESP32-S3 to work in a DIY Stream Deck that makes short work of repetitive tasks.",
+          "discussed": false
+        },
+        {
+          "title": "[Hackster News] Building a 3D Scanner on a Budget - Hackster.io",
+          "url": "https://www.hackster.io/news/building-a-3d-scanner-on-a-budget-13eb92d622ba",
+          "source": "Hackster News",
+          "author": "",
+          "ai_score": 42,
+          "date_published": "2026-12-07T06:03:44.939577+00:00",
+          "summary": "The Raspberry Pi serves up a web interface over its own Wi-Fi network, so scans can be initiated from a smartphone.",
+          "discussed": false
+        },
+        {
+          "title": "[Bambu Lab Blog] From one chair to nine: how 3D printing gave Stormi the freedom to move, turning her mother into a MakeGood ambassador and maker",
+          "url": "https://blog.bambulab.com/from-one-chair-to-nine-stormi-makegood/",
+          "source": "Bambu Lab Blog",
+          "author": "MakeGood Design",
+          "ai_score": 60,
+          "date_published": "2026-12-04T07:13:39+00:00",
+          "summary": "A mother's journey from first-time maker to helping families access free, 3D-printed mobility devices for children with disabilities.",
+          "discussed": true
+        }
+      ],
+      "discussion": {
+        "central_question": "When a handy household builds or modifies its own technology, what must be documented so the next person can maintain it, and who is that documentation really for?",
+        "riley_position": "The next person comes first, and even partial or imperfect records are valuable because they can grow over time; builders should write down tests, dependencies, and risks so a build can be serviced without the original creator.",
+        "riley_key_evidence": [
+          "The Alpine hut LoRa link uses EBYTE E32 radios with ESP32-C3 boards and sends a ping every five minutes, giving a usable operational record",
+          "The builder used a Python script and a digital elevation model to confirm line of sight before building, a step that is documented and can be copied",
+          "The Home Assistant apexcharts-card was archived on December 4th, with existing installs still running and a named replacement, the Plotly Graph Card"
+        ],
+        "casey_position": "Half-finished or undocumented builds shift costs onto the next owner, and any build that depends on private frameworks, unmaintained licenses, or a single person's knowledge is fragile unless stewardship and accountability are explicitly planned.",
+        "casey_key_evidence": [
+          "The indoor air monitor's build instructions are listed as coming soon, so the code is public but the manual is missing, leaving non-firmware-literate owners without a path",
+          "NO SPEAKER uses an undocumented macOS private framework that a software update could break, and its effect on trackpad life is unmeasured",
+          "iFixit announced API keys and commercial licensing after one AI company hit its servers a million times in a single day, showing that shared repair knowledge faces hosting costs"
+        ],
+        "resolution": "Riley and Casey agreed that the builder should write the first draft, a local group should keep a copy, and the record should name every licence and private dependency; they left open who has the right to change the record and who answers when it is wrong.",
+        "topics_covered": [
+          "Documenting DIY wireless and sensor builds (LoRa link, indoor air monitor)",
+          "Dependencies on undocumented frameworks, licenses, and archived software (NO SPEAKER, apexcharts-card)",
+          "Open standards stewardship and volunteer maintenance (OpenDisplay, Open Home Foundation)",
+          "Funding and hosting of shared repair knowledge (iFixit API keys, community budgets)",
+          "Custom and accessibility builds, and local safety inspection of welded devices (fit records, rocket boiler)"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": 0,
+          "conditions": "moderate snowfall",
+          "high": 4,
+          "low": -2
+        },
+        {
+          "name": "100 Mile House",
+          "temp": 0,
+          "conditions": "overcast",
+          "high": 3,
+          "low": -2
+        },
+        {
+          "name": "Williams Lake",
+          "temp": 1,
+          "conditions": "overcast",
+          "high": 6,
+          "low": -2
+        },
+        {
+          "name": "Quesnel",
+          "temp": 2,
+          "conditions": "light drizzle",
+          "high": 5,
+          "low": -3
+        },
+        {
+          "name": "Anahim Lake",
+          "temp": -4,
+          "conditions": "slight snowfall",
+          "high": 4,
+          "low": -8
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Boys and Girls Club of Williams Lake",
+      "description": "After-school programs, summer camps, and youth mentorship serving Williams Lake families since 1994 — low-to-no-cost programs open to all kids and teens",
+      "website": "bgcwilliamslake.com",
+      "psa_angle": "",
+      "event_name": ""
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\nRESEARCH QUESTION: Does DIY electrical work actually invalidate UK home insurance, and under what conditions?\n\nFindings: The Homebuilding article's claim has support in UK guidance, but it's conditional. Under Building Regulations Part P, only \"notifiable\" electrical work must be carried out by a registered competent person or notified to Building Control. Guidance from Elec-Mate and Conway says failure to notify can bring enforcement action, complicate a house sale, and leave insurance invalidated. Conway adds that someone not registered with a competent person scheme cannot notify the work themselves. A plumbing and electrical firm's guide (APM) frames the insurance risk specifically around electrical fires where the installation was not Part P compliant. The government's own Part P impact assessment notes that only the jobs judged to carry the greatest electrical safety risk are notifiable, so most small DIY electrical jobs fall outside the rule. Saga's \"9 DIY jobs\" piece makes the same point: notifiable areas need a registered tradesperson. Note that these are mostly trade and insurer-adjacent sources, not insurer policy wording or regulator statements on claim outcomes, so the exact claim-denial mechanics are less verified than the general warning.\nSuggested angle: Riley can argue this is a success story for practical knowledge: the rules are a clear, published line (notifiable vs. not), and a homeowner who knows it can rewire a socket, swap a light, or self-certify where eligible without gambling their cover. Casey can push back that \"could invalidate\" hides a lot of uncertainty: the outcome depends on policy wording, whether the fault actually caused the loss, and whether the work was notified, and most homeowners can't judge that at the moment of a fire. Casey can ask whether repair culture is really being served when the default advice is \"hire a registered tradesperson,\" which prices out many repairs. The tension between empowerment and liability makes a strong episode centerpiece.\n\nRESEARCH QUESTION: What is MakeGood, and how does its model test the repair/open-design theme in accessibility?\n\nFindings: MakeGood is a 501(c)(3) nonprofit (per its own site, makegood.design) that 3D prints free, custom assistive devices for people with disabilities worldwide. Its 3D-Printed Toddler Mobility Trainer is described as a low-cost, open-source device, with files released on MakerWorld. It presented the design at Formnext, and Fast Company reports it won the 2026 Innovation by Design award in accessible design. MakeGood connects families with vetted volunteer makers, and it is co-initiator of the Make for Good: Accessibility Design Contest, which asks designers to use 3D scanning to solve real accessibility needs. The Bambu Lab blog story about Stormi (one chair to nine) shows the model in practice: a mother goes from first-time maker to volunteer ambassador. Bambu Lab's affiliate note (6% of qualifying purchases support accessibility work) is a commercial detail the hosts should flag if they discuss it.\nSuggested angle: Riley can present this as the clearest case for practical tech: open files, consumer printers, and volunteer skill turn a costly clinical product into something a family can reproduce and fit to a growing child. Casey can ask the harder questions the story glosses over: who verifies safety and fit for a child's mobility device, what liability sits with volunteer makers, whether \"free\" depends on a platform ecosystem and a printer that families must own, and whether a hobby-scale model can sustain repair over years as children outgrow devices. This is a good place for the debate to move from \"isn't this wonderful\" to \"who is accountable when it fails.\"\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[My Cariboo Now] Staff asked to find cuts to proposed 8% increase to the cost of recreation in the North Cariboo",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Castanet.net - Canada] Air Canada, Amazon, Walmart among companies denying use of surveillance pricing",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] No internet, no problem: LoRa for an off-grid Alpine hut",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] A DIY indoor air quality monitor running ESPHome",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Hackster News] Making Square Waves with RISC-V",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] Running a pirate time radio station",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Architizer] The Developer Bought the Brick Factory: How a Dakar Project is Changing What Senegal Builds With",
+        "result": "used"
+      },
+      {
+        "kind": "agent-search",
+        "query": "DIY electrical work home insurance invalidated UK Part P notifiable Competent Person Scheme insurers",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "MakeGood 3D printed mobility devices children Make for Good accessibility design contest",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "question",
+        "query": "Adafruit Alpine hut LoRa EBYTE E32 ESP32-C3 solar link"
+      },
+      {
+        "kind": "question",
+        "query": "Salim Benbouziyane iaq-monitor SEN66 ESP32-C6 build instructions"
+      },
+      {
+        "kind": "question",
+        "query": "NO SPEAKER Cody Collier Force Touch trackpad haptic macOS"
+      },
+      {
+        "kind": "question",
+        "query": "Bojan Štirb rocket boiler 4.2 kilowatts oil drum"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A day of local belt-tightening and community sharing at home, with a workbench full of fix-it and build-it stories and a couple of consumer-fee rulings alongside.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "The Cariboo Chilcotin Conservation Society has collected and given away used skates for more than a decade and will pair people with free skates at the Winter Wonderland evenings on Dec. 16 and 18, from 4 to 7 p.m., according to the Williams Lake Tribune.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "The North Cariboo joint planning committee balked at a proposed 8% recreation increase, followed by 4% in each of the next four years, and asked staff to look for cuts, My Cariboo Now reports; Mayor Coralee Oakes cited the lost $200 homeowner grant and the Quesnel River Pulp closure.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "A leaked briefing note released by the B.C. Greens says a full-time return-to-office order could add about $20 million a year in Victoria lease costs, My Cariboo Now reports.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "A civilian review commission found the RCMP's C-IRG operated with 'profoundly insufficient' training, collected personal information unrelated to crime and unlawfully imposed exclusion zones at logging and pipeline protests, the Quesnel Cariboo Observer reports.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "Air Canada, Ticketmaster, Amazon, Walmart and a retailers' group told MPs they do not use surveillance pricing, though Walmart has filed patents that would support it, Castanet reports.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "An Alpine hut owner built a LoRa link of ESP32-C3 boards and E32 radios to send solar and battery readings about 3 km to his parents' house, with no internet needed, Adafruit reports.",
+          "bridge_to_next": "Both are home-built monitors on cheap ESP32 boards: a workshop air-quality monitor next."
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "Salim Benbouziyane published iaq-monitor on GitHub, a workshop air-quality monitor built on an ESP32-C6 with a Sensirion SEN66 sensor that runs ESPHome and Home Assistant, Adafruit reports; build instructions are still to come.",
+          "bridge_to_next": "Home Assistant ties the next three stories together: the open display standard, then a discontinued add-on card."
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "The Open Home Foundation took over stewardship of the open OpenDisplay e-paper standard on Dec. 3, so compatible displays can work without proprietary apps or cloud services, according to simon42.com and other outlets.",
+          "bridge_to_next": "Same Home Assistant world, and the cost of depending on someone else's software: the apexcharts card."
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "The developer archived the apexcharts-card for Home Assistant on Dec. 4 after the charting library's OEM license was set at $14,999 per application per year; existing installs keep working but users must rewrite their YAML to move to a replacement, per smarthomeassistent.de.",
+          "bridge_to_next": "Both are about who keeps repair and build knowledge open, so the iFixit API next."
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "iFixit is adding API keys and commercial licensing because bot traffic from AI tools has driven up its hosting costs, including a million hits in one day from Anthropic.",
+          "bridge_to_next": "Repair knowledge and the tools to use it: the Framework laptop next."
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "The Verge finds Framework's Laptop 12 is still flawed but its modular ports, easy repairs and upgradeability make it more fun, especially with Linux rather than Windows 11.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "Developer Cody Collier's free NO SPEAKER tool makes a MacBook trackpad produce speech through its haptic motor, but it uses a private macOS framework that an update could break, and the effect on trackpad life is unknown, per MacRumors.",
+          "bridge_to_next": "Making things from hardware: next a vintage-parts clock build."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "Joshua Coleman built a clock from four IV-6 vacuum fluorescent tubes and a 1973-era MM5316 chip, supplying the 60 Hz reference from a microcontroller because there is no mains power, Hackaday reports.",
+          "bridge_to_next": "Another hands-on build from old and salvaged parts: the rocket boiler."
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "Bojan Štirb's welded-steel rocket boiler adds a second heat exchanger, measuring 4.2 kW of heating power with a flue outlet at about 50 Celsius, and uses an old oil drum for the outer cover, Hackaday reports.",
+          "bridge_to_next": "Making things to fit the person who uses them: 3D-printed custom aids next."
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "The Emerging Tech Lab co-designs custom 3D-printed devices with Elizabeth, who has an upper-limb difference, so she can cook, use everyday tools and stay active, per the Bambu Lab Blog.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "ArchDaily says deciding what a building can keep, repair or reuse depends on its condition, its proposed use and the resources the work takes, and retaining a frame can still bring substantial new work.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "Colorado startup Alta says its Plant 1 in Boulder turned e-waste into high-purity neodymium-praseodymium and dysprosium oxide powders at semi-commercial scale, WIRED reports.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "The CRTC ordered Bell, Rogers and Telus to stop specific cellphone setup and provisioning fees by Dec. 27, and found Bell's up-to-60-day phone locks violated the Wireless Code, per CBC and other outlets.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Who gets to keep a thing working, whether it's a skate, a home server card or a laptop, when the maker or the licence says otherwise.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When a handy household builds or modifies its own gear instead of buying it, what does it need to write down so the next person can fix it, and who is that written record really for?",
+      "riley_holds": "Riley holds that home-built and adapted gear works when the builder documents it and shares it, as the open projects show, and the paperwork is a fixable habit.",
+      "casey_holds": "Casey holds that a build is only as repairable as the record behind it, and that dependencies like private frameworks, licences, and uncompleted instructions turn a fix into a trap for the next owner.",
+      "beats": [
+        {
+          "claim": "A working home build proves little until someone else can service it; the hut LoRa link and the workshop air monitor show both the promise and the gap.",
+          "evidence": "Adafruit: the Alpine hut link uses an EBYTE E32 module and ESP32-C3, checked with a ping every 5 minutes and a line-of-sight check; Adafruit: iaq-monitor is on GitHub with ESPHome, but build instructions are 'coming soon'.",
+          "pushback": "Casey: published code without build instructions is half a record, and the hut link's reliability was only shown from indoors near windows with cloud cover, not over seasons.",
+          "leads_to_next": "If the record is the repairable part, the next question is what the build depends on that the builder does not control."
+        },
+        {
+          "claim": "Home builds quietly depend on things the owner can't fix, such as private software hooks and licences, and that is where repair breaks.",
+          "evidence": "MacRumors: NO SPEAKER uses a private, undocumented macOS framework, so an update could break it, and effects on trackpad life are unknown; smarthomeassistent.de: apexcharts-card was archived after a $14,999-per-year OEM licence, and users must rewrite their YAML.",
+          "pushback": "Riley: the existing installs keep working and old versions remain downloadable, and a replacement (Plotly Graph Card) exists, so a rewrite is a cost, not a collapse.",
+          "leads_to_next": "If dependencies can be lost, the question becomes who can hold a standard so the record outlives its author."
+        },
+        {
+          "claim": "A standard handed to a steward and open repair knowledge are the best protection against a dependency vanishing, but the steward needs support too.",
+          "evidence": "simon42.com and Hackster: the Open Home Foundation took over OpenDisplay on Dec. 3, with its two developers continuing voluntarily, and the foundation looks after more than 250 projects; iFixit: API keys and commercial licensing are needed because bot traffic, including a million hits in one day from Anthropic, raised hosting costs.",
+          "pushback": "Casey: whether manufacturers will build the standard into more devices remains to be seen per the same coverage, and the iFixit change shows even the biggest repair library has to restrict access to survive.",
+          "leads_to_next": "Open records still matter most for the person the gear is built for, which is where a custom build has to be serviced for years."
+        },
+        {
+          "claim": "Gear made to fit one person is the strongest case for a written record, because the owner and the maker must keep it working together.",
+          "evidence": "Bambu Lab Blog: the Emerging Tech Lab co-designs devices with Elizabeth, who shapes each design with feedback; Bambu Lab Blog: Stormi's mother went from first-time maker to a MakeGood ambassador, helping families get free 3D-printed mobility devices for children.",
+          "pushback": "none",
+          "leads_to_next": "The question then moves to what a rural community can do locally, where shared records and parts are thin."
+        },
+        {
+          "claim": "The sent-back KSM decision is a reminder that a decision made without the people affected has to be redone, as repair work without the user's input does.",
+          "evidence": "Vancouver Sun: the B.C. government must engage in deep consultation with a small northwest First Nation before reconsidering the KSM mine decision, which was sent back; the reconsideration and outcome remain open.",
+          "pushback": "Riley: this is a legal consultation case and not a repair record, so it should be mentioned as status only.",
+          "leads_to_next": "Back to the Cariboo, where the same lesson applies to who sits at the bench."
+        },
+        {
+          "claim": "In the Cariboo a household-level record is the practical form of the lesson, and a shared local bench like the skate giveaway shows the model.",
+          "evidence": "Williams Lake Tribune: the Cariboo Chilcotin Conservation Society has collected and given away used skates for more than a decade, with giveaways at the Dec. 16 and 18 Winter Wonderland evenings; Hackaday: the rocket boiler was built from welded steel and an old oil drum, and the heating figures were measured.",
+          "pushback": "Casey: the skate program reuses a finished item, while a welded boiler or home server needs someone who can check the weld or the wiring, and the Homebuilding article's insurance warning is unreadable in the material so no claim should rest on it.",
+          "leads_to_next": "This sets up the landing on who holds the record for a local build."
+        }
+      ],
+      "set_aside": [
+        "Hackster News: DIY Stream Deck (the content shown is about phishing workflows and does not match the headline)",
+        "Hackster News: Raspberry Pi 3D scanner (only a fragment of content)",
+        "Homebuilding & Renovating: DIY insurance article (content is unreadable)",
+        "WIRED: Alta rare earth from e-waste",
+        "CRTC cellphone fees",
+        "Hackaday VFD clock"
+      ],
+      "cariboo_beat": "Beat 6 brings it home to the Cariboo Chilcotin Conservation Society in Williams Lake, whose used-skate giveaway, reported by the Williams Lake Tribune, is a real local example of shared reuse; the likely effect for rural households is that a local group can hold the shared know-how and parts that remote homes cannot get from a distant shop.",
+      "landing": "Held open: if a Williams Lake household builds something like Joshua Coleman's clock or Bojan Štirb's boiler, should the written record stay with the builder, go to a local group such as the Cariboo Chilcotin Conservation Society, or be kept by both, so the next person can service it when a private hook or a licence like the $14,999 ApexCharts fee changes?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[Williams Lake Tribune] Conservation Society once again offering Skates for All in Williams Lake",
+        "turn": 0,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] Staff asked to find cuts to proposed 8% increase to the cost of recreation in the North Cariboo",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] B.C. return-to-office plan could add $20 million a year in Victoria lease costs: leaked note",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[Quesnel Cariboo Observer] RCMP illegally kept tabs, lacked training in B.C. logging, pipeline protests: Report",
+        "turn": 3,
+        "merged": false
+      },
+      {
+        "title": "[Castanet.net - Canada] Air Canada, Amazon, Walmart among companies denying use of surveillance pricing",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] No internet, no problem: LoRa for an off-grid Alpine hut",
+        "turn": 6,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] A DIY indoor air quality monitor running ESPHome",
+        "turn": 7,
+        "merged": false
+      },
+      {
+        "title": "[simon42.com] Open Home Foundation takes over stewardship of the OpenDisplay e-paper standard",
+        "turn": 8,
+        "merged": false
+      },
+      {
+        "title": "[smarthomeassistent.de] Maintenance of Home Assistant card discontinued due to $14,999-per-year OEM license",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "Announcement: iFixit API Upgrades and Commercial Licensing",
+        "turn": 11,
+        "merged": false
+      },
+      {
+        "title": "[The Verge] Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+        "turn": 13,
+        "merged": false
+      },
+      {
+        "title": "[macrumors.com] Developer makes MacBook trackpad produce speech through haptic motor",
+        "turn": 14,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] Vintage VFDs Meet Vintage ICs in Modern Clock Build",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] A Rocket Boiler With An Extra Heat Exchanger",
+        "turn": 17,
+        "merged": false
+      },
+      {
+        "title": "[Bambu Lab Blog] Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
+        "turn": 19,
+        "merged": false
+      },
+      {
+        "title": "[ArchDaily] The Cost of Keeping: Adaptive Reuse and the Limits of Refurbishing a Building",
+        "turn": 20,
+        "merged": false
+      },
+      {
+        "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+        "turn": 22,
+        "merged": false
+      },
+      {
+        "title": "[cbc.ca] CRTC orders Canada’s Big Three to drop cellphone fees by Dec. 27",
+        "turn": 23,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://www.theverge.com/tech/1050996/framework-laptop-12-fedora-linux-intel-wildcat-lake-8gb-review",
+      "title": "[The Verge] Framework’s Laptop 12 is still flawed but it’s more fun with Linux",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.ifixit.com/News/120847/announcing-api-upgrades-what-can-you-build-with-ifixit",
+      "title": "Announcement: iFixit API Upgrades and Commercial Licensing",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/07/no-internet-no-problem-lora-for-an-off-grid-alpine-hut/",
+      "title": "[Adafruit Blog] No internet, no problem: LoRa for an off-grid Alpine hut",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.bambulab.com/designing-together-how-3d-printing-turns-ideas-into-everyday-solutions-at-the-emerging-tech-lab/",
+      "title": "[Bambu Lab Blog] Designing together: how 3D printing turns ideas into everyday solutions at the Emerging Tech Lab",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.smarthomeassistent.de/apexcharts-card-archiviert/",
+      "title": "[smarthomeassistent.de] Maintenance of Home Assistant card discontinued due to $14,999-per-year OEM license",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.simon42.com/opendisplay-open-home-foundation-e-paper/",
+      "title": "[simon42.com] Open Home Foundation takes over stewardship of the OpenDisplay e-paper standard",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.macrumors.com/2026/11/23/macbook-trackpad-turns-into-a-speaker/",
+      "title": "[macrumors.com] Developer makes MacBook trackpad produce speech through haptic motor",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/03/vintage-vfds-meet-vintage-ics-in-modern-clock-build/",
+      "title": "[Hackaday] Vintage VFDs Meet Vintage ICs in Modern Clock Build",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/03/a-rocket-boiler-with-an-extra-heat-exchanger/",
+      "title": "[Hackaday] A Rocket Boiler With An Extra Heat Exchanger",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.archdaily.com/1189000/the-cost-of-keeping-adaptive-reuse-and-the-limits-of-refurbishing-a-building",
+      "title": "[ArchDaily] The Cost of Keeping: Adaptive Reuse and the Limits of Refurbishing a Building",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/04/anatomy-of-a-counterfeit-adventures-in-fake-microsd-cards/",
+      "title": "[Adafruit Blog] Anatomy of a counterfeit: adventures in fake microSD cards",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+      "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.techradar.com/pro/ukrainian-engineers-build-drone-batteries-they-claim-can-keep-about-90-of-their-capacity-at-20-c",
+      "title": "[TechRadar] Ukrainian engineers build drone batteries they claim can keep about 90% of their capacity at -20°C",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.cbc.ca/news/business/bell-rogers-telus-fees-9.7438448",
+      "title": "[cbc.ca] CRTC orders Canada’s Big Three to drop cellphone fees by Dec. 27",
+      "source": "",
+      "theme_pct": 90,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/07/examining-a-vintage-ram-chip-i-find-a-counterfeit-with-an-entirely-different-die-inside/",
+      "title": "[Adafruit Blog] Examining a vintage RAM chip, I find a counterfeit with an entirely different die inside",
+      "source": "",
+      "theme_pct": 90,
+      "reason": "not picked for the deep dive"
+    }
+  ]
+}

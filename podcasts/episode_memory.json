@@ -1,44 +1,4 @@
 {
-  "2026-11-03": {
-    "timestamp": 1793693720.422926,
-    "topics": [
-      "[100 Mile Free Press] CMHA bringing community together with ",
-      "[Civil Eats] In Puerto Rico, New Farm Models Avoid Imports a",
-      "[Canadian Forest Industries] Why are European log prices sti",
-      "[The Tyee] A BC Firm Aims to Mine in Tatshenshini Park, a Wo",
-      "[Mining.com] Critical minerals getting harder to mine as dep",
-      "[cbc.ca] Liberals defeat Conservative bill to repeal B.C. ta",
-      "AI",
-      "EV"
-    ],
-    "themes": [
-      "rural development",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-03",
-    "focus": "tourism-outdoor-economy",
-    "focus_name": "Tourism & the Outdoor Economy"
-  },
-  "2026-11-04": {
-    "timestamp": 1793780104.515706,
-    "topics": [
-      "[My Cariboo Now] Quesnel\u2019s new Mayor vows to tackle public s",
-      "[My Cariboo Now] First Nations ask court to review Ottawa\u2019s ",
-      "[Williams Lake Tribune] TRAILBLAZER CHRONICLES: Buckles, bik",
-      "[100 Mile Free Press] Walk for Jennifer marks one year anniv",
-      "[Tom's Hardware] Tech sleuth claims to have found the oldest",
-      "[TechRadar] One year after new EU repairability rules came i",
-      "[Neowin] Anduril and Qualcomm want to build an American lapt",
-      "[The Verge] Anduril now says its BlueChip laptop will meet B"
-    ],
-    "themes": [
-      "rural development",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-04",
-    "focus": "vehicles-field-gear",
-    "focus_name": "Vehicles & Field Gear"
-  },
   "2026-11-05": {
     "timestamp": 1793866429.629263,
     "topics": [
@@ -739,5 +699,24 @@
     "date": "2026-12-08",
     "focus": "agriculture-ranching",
     "focus_name": "Agriculture & Ranching"
+  },
+  "2026-12-09": {
+    "timestamp": 1796804134.694434,
+    "topics": [
+      "[Williams Lake Tribune] Conservation Society once again offe",
+      "[My Cariboo Now] Staff asked to find cuts to proposed 8% inc",
+      "[Quesnel Cariboo Observer] RCMP illegally kept tabs, lacked ",
+      "[My Cariboo Now] B.C. return-to-office plan could add $20 mi",
+      "[Castanet.net",
+      "[Homebuilding & Renovating] Think twice before you DIY \u2013 the",
+      "[Hackster News] The Key to a Better Workflow",
+      "[Hackster News] Building a 3D Scanner on a Budget"
+    ],
+    "themes": [
+      "rural development"
+    ],
+    "date": "2026-12-09",
+    "focus": "maker-repair",
+    "focus_name": "Maker & Repair"
   }
 }
