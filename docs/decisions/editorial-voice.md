@@ -922,3 +922,12 @@ both polish prompts carry the same new line (CONCRETE TO THE LANDING): every tur
 names a person, place, figure or case from the material, and a turn arguing a design or principle with
 none is tied back to the stories or cut. About 60 tokens across the storyboard and polish prompts.
 
+## A roundup story gives its point before its hook (2026-12-08, the producer's call on 12-07's note)
+
+On 2026-12-07 the roundup told a Vox piece on why daughters become the default caregivers for
+ageing parents entirely through the comedy sketch that prompted it, and never said why; the reaction
+that followed rested on nothing the story says. The storyboard's per-story `point` is now the piece's
+answer whenever the headline asks a question, and both script prompts (cached system and single)
+carry POINT BEFORE HOOK: the answer comes before the event or anecdote that prompted it, and the
+reaction rests on that answer. About 50 more tokens in the cached system prompt.
+
