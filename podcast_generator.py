@@ -13220,7 +13220,9 @@ def _territory_place_candidates(sentence: str, nation_phrases: set) -> list:
                 continue
             candidate = " ".join(segment)
             segment = []
-            if len(candidate) >= 4 and candidate not in out:
+            # An initialism (RCMP, WLFN) names a body or a people, never a
+            # place: on 2026-12-10 one spent a lookup and the next hit the ceiling.
+            if len(candidate) >= 4 and candidate not in out and not candidate.isupper():
                 out.append(candidate)
     return out
 

@@ -137,6 +137,24 @@ class TestTerritoryClaims:
             "**RILEY:** Whether the Tŝilhqot'in were consulted is unclear.")
         assert "Whether" not in asked
 
+    def test_an_initialism_is_not_a_place(self, monkeypatch):
+        """2026-12-10 spent a lookup on RCMP and hit the ceiling on WLFN."""
+        asked = []
+
+        def _record(place):
+            asked.append(place)
+            return None
+
+        monkeypatch.setattr(native_land, "territories_for_place", _record)
+        pg.check_territory_claims(
+            "**RILEY:** The Tyee reports that the watchdog has blasted the RCMP's "
+            "response at Wet'suwet'en and Fairy Creek.\n"
+            "**CASEY:** On November 19th we talked about the Dipping Road prescribed "
+            "burn near Williams Lake, planned with Williams Lake First Nation, WLFN, "
+            "at the planning table.")
+        assert "RCMP" not in asked and "WLFN" not in asked
+        assert "Fairy Creek" in asked and "Dipping Road" in asked
+
     def test_a_sentence_with_no_nation_costs_no_lookup(self, monkeypatch):
         asked = []
         monkeypatch.setattr(native_land, "territories_for_place",
@@ -269,6 +287,15 @@ class TestLookupBudget:
             if native_land._cache_path().exists() else {}
         assert "castlegar" not in cache
 
+    def test_a_geocoder_blip_is_not_cached(self, monkeypatch):
+        """The geocoder half of the same contract: a failed request is unknown,
+        not 'no such place', and must be asked again tomorrow."""
+        monkeypatch.setattr(native_land, "_get_json", lambda url, params: None)
+        assert native_land.territories_for_place("Vernon") is None
+        cache = json.loads(native_land._cache_path().read_text()) \
+            if native_land._cache_path().exists() else {}
+        assert "vernon" not in cache
+
     def test_the_per_run_ceiling_degrades_rather_than_spending(self, monkeypatch):
         monkeypatch.setattr(native_land, "geocode_place", lambda p: None)
         native_land._lookups_this_run = native_land.MAX_LOOKUPS_PER_RUN
@@ -312,6 +339,15 @@ class TestGeocoding:
     def test_a_bc_place_resolves(self, monkeypatch):
         self._results(monkeypatch, [self._r("Castlegar", "British Columbia", 49.32, -117.66, 8000)])
         assert native_land.geocode_place("Castlegar")["lat"] == 49.32
+
+    def test_the_geocoder_is_asked_for_canada_only(self, monkeypatch):
+        """2026-12-10: worldwide, the top ten Vernons held none in BC, so
+        Vernon (and Nelson, Houston, Hope...) was cached as no place."""
+        asked = []
+        monkeypatch.setattr(native_land, "_get_json",
+                            lambda url, params: asked.append(params) or {"results": []})
+        native_land.geocode_place("Vernon")
+        assert asked[0]["countryCode"] == "CA"
 
     def test_a_same_named_place_outside_bc_is_not_taken(self, monkeypatch):
         """'Lorne' resolved to the Maritimes and was checked against Mi'kma'ki."""
