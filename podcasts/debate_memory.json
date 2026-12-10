@@ -1,32 +1,4 @@
 {
-  "2026-09-10": {
-    "timestamp": 1789050881.551982,
-    "date": "2026-09-10",
-    "theme": "Indigenous Lands & Innovation",
-    "focus": "guardians-stewardship",
-    "anchor": "lost-when-easier",
-    "central_question": "Can Indigenous Nations leverage technology like GPS collars and language apps to strengthen land stewardship and cultural revitalization without creating dependency that undermines traditional knowledge and long-term sustainability?",
-    "riley_position": "Technology tools like GPS collars and language apps extend the capacity of guardians and learners, but only if they're embedded within apprenticeship structures controlled by the Nation itself\u2014the real risk is underfunding the human mentorship side while the flashy tech gets photographed.",
-    "riley_key_evidence": [
-      "GPS collars allow guardians to monitor movement data across entire territories without physical presence, but guardians still hike out to interpret what collar alerts mean",
-      "The 2014 Tsilhqot'in Nation title case won partly because the Nation controlled its own land-use maps showing sustained occupation",
-      "Other guardian programs in Canada have successfully built technology into full-season apprenticeships alongside elders before new hires interpret alerts independently"
-    ],
-    "casey_position": "Technology creates hidden dependencies and risks eroding embodied knowledge\u2014moose tracking skills built over twenty years of walking the ground are different from reading a dashboard, and apps cannot replace fluent speakers teaching language in context around a fire.",
-    "casey_key_evidence": [
-      "A guardian traditionally needed twenty years of walking terrain to learn to read moose sign; a collar alert doesn't teach that ground-reading knowledge to the next generation",
-      "Language apps manage the shortage of fluent speakers but don't solve it; after grant cycles end, the unglamorous direct-teaching work with elders often goes unfunded",
-      "Contracts with technology vendors may set terms for how Indigenous Nations receive their own tracking data back, creating external control over procurement decisions"
-    ],
-    "resolution": "Riley and Casey reached substantial agreement that the actual failure mode is underfunding the human apprenticeship side while technology gets media attention, and they jointly called for Indigenous Nations to publish their actual guardian and language training pipelines on paper so other Nations have reference structures instead of reinventing programs alone.",
-    "topics_covered": [
-      "GPS collar monitoring programs and their relationship to traditional land-reading skills",
-      "Who controls the terms when Indigenous Nations use external technology vendors",
-      "Language revitalization through apps versus direct fluent-speaker immersion",
-      "The Tsilhqot'in Nation title case and the role of Nation-controlled maps in asserting jurisdiction",
-      "Sustainability of Indigenous programs beyond single funding cycles and the importance of designing under Nation jurisdiction rather than external grant conditions"
-    ]
-  },
   "2026-09-11": {
     "timestamp": 1789115262.202533,
     "date": "2026-09-11",
@@ -2520,6 +2492,34 @@
       "Open standards stewardship and volunteer maintenance (OpenDisplay, Open Home Foundation)",
       "Funding and hosting of shared repair knowledge (iFixit API keys, community budgets)",
       "Custom and accessibility builds, and local safety inspection of welded devices (fit records, rocket boiler)"
+    ]
+  },
+  "2026-12-10": {
+    "timestamp": 1796890605.434431,
+    "date": "2026-12-10",
+    "theme": "Indigenous Lands & Innovation",
+    "focus": "governance-title",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "Should federal and provincial bills fast-tracking major project approvals (including C-39 and the KSM reconsideration) be structured so Indigenous consultation and Section 35 rights act as a binding gate or veto, or does speed risk skipping that test?",
+    "riley_position": "Riley argues that deep consultation and Section 35 rights give Nations a meaningful gate in the process, and that a clear, predictable one-year federal clock is needed; delay is a safeguard only when it stops a bad project, so the goal is to write consultation and regional designation rules into statute rather than rely on slogans or litigation.",
+    "riley_key_evidence": [
+      "Pam Palmater says repealing DRIPA would not touch Aboriginal and treaty rights, including title, which cannot be extinguished by statute.",
+      "Eighteen First Nations have filed judicial reviews, showing the court system providing a check on approvals.",
+      "Some modern-treaty communities support C-39, and a Nation with a negotiated treaty can use speed on its own terms."
+    ],
+    "casey_position": "Casey argues that a gate is only as good as who declares consultation complete, that fast timelines and regional designations shift costs and decisions onto Nations without written guarantees, and that consent rejected in committee signals consent is treated as optional.",
+    "casey_key_evidence": [
+      "One critic's analysis of the final C-39 text says it does not guarantee the one-year review, one project, or one permit in law; openParliament argues compressed reviews raise the odds projects proceed without knowing their impacts.",
+      "APTN reports amendments built on free, prior and informed consent, Section 35, and the UN Declaration were defeated in committee.",
+      "The Assembly of First Nations sovereign wealth fund resolution did not get the votes needed at the winter assembly, and the BHP Foundation $3.9 million partnership's multi-year results are not yet reported."
+    ],
+    "resolution": "Riley and Casey did not reach agreement. They converged on the need for a published, contestable record of consultation decisions, a named project before judging a region designation, and a year-three report on the BHP-funded capacity partnership, while disagreeing on whether a consultation gate in statute or a title fight is the better safeguard.",
+    "topics_covered": [
+      "Deep consultation as a gate versus a pause, and who declares it complete",
+      "Section 35 rights, title, and whether the notwithstanding clause or DRIPA repeal reaches them",
+      "C-39's one-year review clock, regional designations, and the consent amendments defeated in committee",
+      "Nation capacity, the sovereign wealth fund vote, and the BHP Foundation partnership",
+      "Cariboo impacts on ranchers and resource households, and the KSM reconsideration as a test"
     ]
   }
 }

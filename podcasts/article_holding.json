@@ -368,84 +368,6 @@
     "target_focus_name": "Health, Wellness & Aging",
     "status": "aired_early"
   },
-  "https://blog.adafruit.com/2026/11/24/running-a-pirate-time-radio-station/": {
-    "article": {
-      "id": "https://blog.adafruit.com/2026/11/24/running-a-pirate-time-radio-station/",
-      "url": "https://blog.adafruit.com/2026/11/24/running-a-pirate-time-radio-station/",
-      "title": "[Adafruit Blog] Running a pirate time radio station",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F11%2F24%2Frunning-a-pirate-time-radio-station%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nJeff Geerling on YouTube has built Pico-WWVB, a tiny 60 kHz time transmitter running on a Raspberry Pi Pico 2 W. Radio-controlled wall clocks, often sold as atomic clocks, set themselves from the WWVB station in Colorado. That signal doesn\u2019t reach everywhere, and indoors it can be weak enough that a clock won\u2019t sync at [\u2026]",
-      "summary": "Jeff Geerling on YouTube has built Pico-WWVB, a tiny 60 kHz time transmitter running on a Raspberry Pi Pico 2 W. Radio-controlled wall clocks, often sold as atomic clocks, set themselves from the WWVB station in Colorado. That signal doesn\u2019t reach everywhere, and indoors it can be weak enough that",
-      "_excerpt": "Jeff Geerling on YouTube has built Pico-WWVB, a tiny 60 kHz time transmitter running on a Raspberry Pi Pico 2 W. Radio-controlled wall clocks, often sold as atomic clocks, set themselves from the WWVB station in Colorado. That signal doesn\u2019t reach everywhere, and indoors it can be weak enough that a clock won\u2019t sync at [\u2026]",
-      "date_published": "2026-11-24T21:19:41+00:00",
-      "authors": [
-        {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
-        }
-      ],
-      "ai_score": 55,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 81,
-      "_theme_score_raw": 16,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 71,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 55
-    },
-    "held_date": "2026-12-04",
-    "target_date": "2026-12-09",
-    "target_weekday": 2,
-    "target_focus_slug": "vehicles-field-gear",
-    "target_focus_name": "Vehicles & Field Gear",
-    "status": "released",
-    "release_date": "2026-12-09"
-  },
-  "https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/": {
-    "article": {
-      "id": "https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/",
-      "url": "https://blog.adafruit.com/2026/12/03/a-diy-indoor-air-quality-monitor-running-esphome/",
-      "title": "[Adafruit Blog] A DIY indoor air quality monitor running ESPHome",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fblog.adafruit.com%2F2026%2F12%2F03%2Fa-diy-indoor-air-quality-monitor-running-esphome%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSalim Benbouziyane has published iaq-monitor on GitHub, a DIY indoor air quality monitor he built for his workshop. It\u2019s based on an ESP32-C6. A Sensirion SEN66 sensor reads dust, CO2, humidity and temperature in one package. The board has a custom e-paper display and a diffused status light that shows the overall air quality score. [\u2026]",
-      "summary": "Salim Benbouziyane has published iaq-monitor on GitHub, a DIY indoor air quality monitor he built for his workshop. It\u2019s based on an ESP32-C6. A Sensirion SEN66 sensor reads dust, CO2, humidity and temperature in one package. The board has a custom e-paper display and a diffused status light that",
-      "_excerpt": "Salim Benbouziyane has published iaq-monitor on GitHub, a DIY indoor air quality monitor he built for his workshop. It\u2019s based on an ESP32-C6. A Sensirion SEN66 sensor reads dust, CO2, humidity and temperature in one package. The board has a custom e-paper display and a diffused status light that shows the overall air quality score. [\u2026]",
-      "date_published": "2026-12-03T14:36:37+00:00",
-      "authors": [
-        {
-          "name": "Adafruit Blog",
-          "url": "https://blog.adafruit.com"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 70,
-      "_relevance": 80,
-      "_local": 0,
-      "_theme_score": 83,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "homelab",
-      "_source_category": "homelab",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 62
-    },
-    "held_date": "2026-12-04",
-    "target_date": "2026-12-09",
-    "target_weekday": 2,
-    "target_focus_slug": "vehicles-field-gear",
-    "target_focus_name": "Vehicles & Field Gear",
-    "status": "released",
-    "release_date": "2026-12-09"
-  },
   "https://www.sciencedaily.com/releases/2026/11/261127203631.htm": {
     "article": {
       "id": "https://www.sciencedaily.com/releases/2026/11/261127203631.htm",
@@ -690,45 +612,6 @@
     "target_focus_name": "Forestry & Timber",
     "status": "held"
   },
-  "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/": {
-    "article": {
-      "id": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
-      "url": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
-      "title": "[My Cariboo Now] DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf3e <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317921%2Fnews%2Findigenous%2Fdripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"337\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/Pam.jpg?fit=599%2C337&amp;quality=89&amp;ssl=1\" width=\"599\"/>Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province.</p>\n<p>The post <a href=\"https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/\">DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
-      "summary": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province. The post DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says appeared first on My",
-      "_excerpt": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Rights of Indigenous Peoples Act, or DRIPA, would only create more uncertainty in the province. The post DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says appeared first on My Cariboo Now .",
-      "date_published": "2026-12-08T03:31:02+00:00",
-      "authors": [
-        {
-          "name": "My Cariboo Now",
-          "url": "https://www.mycariboonow.com"
-        }
-      ],
-      "ai_score": 81,
-      "_quality": 75,
-      "_relevance": 88,
-      "_local": 65,
-      "_theme_score": 93,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 81,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_boosted_score": 81,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-12-08",
-    "target_date": "2026-12-10",
-    "target_weekday": 3,
-    "target_focus_slug": "governance-title",
-    "target_focus_name": "Governance, Title & Treaty",
-    "status": "aired_early"
-  },
   "https://wltribune.com/2026/12/05/conservation-society-once-again-offering-skates-for-all-in-williams-lake/": {
     "article": {
       "id": "https://wltribune.com/2026/12/05/conservation-society-once-again-offering-skates-for-all-in-williams-lake/",
@@ -864,7 +747,7 @@
       "id": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25",
       "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25",
       "title": "[space.com] Falcon 9 launches 11,000 pounds of cargo to International Space Station",
-      "content_html": "<img src=\"https://kagiproxy.com/img/LJZY9E9LwZlOBah-zidW4buWWEilSaswnldcf73taQVbl_mShgE0pAXFzjaJtl86EjQ1bpoHU7ndBGxPGrGOhRTifE1yND8FyAqTE5-i-JyyjsQEyd0OKOUjcmCvkLFN\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.space.com%2Fspace-exploration%2Flaunches-spacecraft%2Fspacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA SpaceX Falcon 9 rocket launched Northrop Grumman\u2019s Cygnus XL cargo spacecraft from Cape Canaveral, Florida, on Nov. 29, carrying about 11,000 pounds of supplies, equipment and research to the International Space Station. The launch began NASA\u2019s 25th Northrop Grumman resupply mission; the spacecraft entered orbit, and the rocket\u2019s booster returned to a landing zone at Cape Canaveral.\n\nThe payload includes experiments on drug delivery for cancer and osteoarthritis, prediction of cancer spread, muscle-loss treatments, radiation sensing and food production for future long-duration missions. NASA scheduled astronauts Jessica Watkins and Luke Delaney to capture the spacecraft using the station\u2019s Canadarm2 robotic arm at about 2:35 a.m. EST on Dec. 1; Cygnus is scheduled to remain docked until May 2027.",
+      "content_html": "<img src=\"https://kagiproxy.com/img/LJZY9E9LwZlOBah-zidW4buWWEilSaswnldcf73taQVbl_mShgE0pAXFzjaJtl86EjQ1bpoHU7ndBGxPGrGOhRTifE1yND8FyAqTE5-i-JyyjsQEyd0OKOUjcmCvkLFN\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.space.com%2Fspace-exploration%2Flaunches-spacecraft%2Fspacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA SpaceX Falcon 9 rocket launched Northrop Grumman\u2019s Cygnus XL cargo spacecraft from Cape Canaveral, Florida, on Nov. 29, carrying about 11,000 pounds of supplies, equipment and research to the International Space Station. The launch began NASA\u2019s 25th Northrop Grumman resupply mission; the spacecraft entered orbit, and the rocket\u2019s booster returned to a landing zone at Cape Canaveral.\n\nThe payload includes experiments on drug delivery for cancer and osteoarthritis, prediction of cancer spread, muscle-loss treatments, radiation sensing and food production for future long-duration missions. NASA scheduled astronauts Jessica Watkins and Luke Delaney to capture the spacecraft using the station\u2019s Canadarm2 robotic arm at about 2:35 a.m. EST on Dec. 1; Cygnus is scheduled to remain docked until May 2027.",
       "summary": "A SpaceX Falcon 9 rocket launched Northrop Grumman\u2019s Cygnus XL cargo spacecraft from Cape Canaveral, Florida, on Nov. 29, carrying about 11,000 pounds of supplies, equipment and research to the International Space Station. The launch began NASA\u2019s 25th Northrop Grumman resupply mission; the",
       "_excerpt": "A SpaceX Falcon 9 rocket launched Northrop Grumman\u2019s Cygnus XL cargo spacecraft from Cape Canaveral, Florida, on Nov. 29, carrying about 11,000 pounds of supplies, equipment and research to the International Space Station (space.com, nasa.gov, columbian.com). The launch began NASA\u2019s 25th Northrop Grumman resupply mission; the spacecraft entered orbit, and the rocket\u2019s booster returned to a landing zone at Cape Canaveral (space.com, nasa.gov). The payload includes experiments on drug delivery for cancer and osteoarthritis, prediction of cancer spread, muscle-loss treatments, radiation sensing and food production for future long-duration missions (nasa.gov, space.com). NASA scheduled astronauts Jessica Watkins and Luke Delaney to capture the spacecraft using the station\u2019s Canadarm2 robotic arm at about 2:35 a.m. EST on Dec. 1; Cygnus is scheduled to remain docked until May 2027 (nasa.gov, space.com). Larger capacity: The Cygnus XL is on its fourth flight and can carry about 30% more cargo than the earlier version (space.com, minutemirror.com.pk). Solar array deployment: Cygnus XL opened its two solar panels after launch as it continued toward the station (tocka.com.mk). Mission namesake: Northrop Grumman named the spacecraft for the late NASA astronaut James \u201cJim\u201d A. Lovell, who flew four missions, including Apollo 8 and Apollo 13 (nasa.gov, space.com).",
       "date_published": "2026-11-29T11:00:00+00:00",
@@ -878,21 +761,26 @@
       "_quality": 40,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 75,
-      "_theme_score_raw": 10,
+      "_theme_score": 5,
+      "_theme_score_raw": 2,
       "_kite_sources": 5,
       "_kite_context": "Where: Cape Canaveral, Florida, United States\nTimeline: 29 November 2026: Falcon 9 launched Cygnus XL from Cape Canaveral (space.com, nasa.gov)\nTimeline: 1 December 2026: NASA scheduled Canadarm2 capture for 2:35 a.m. EST (nasa.gov)\nTimeline: May 2027: Cygnus is scheduled to depart and burn up during re-entry (nasa.gov, space.com)",
-      "_composite_podcast": 64,
+      "_composite_podcast": 19,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
       "_is_bonus": true,
       "_niche": false,
       "image": "https://kagiproxy.com/img/LJZY9E9LwZlOBah-zidW4buWWEilSaswnldcf73taQVbl_mShgE0pAXFzjaJtl86EjQ1bpoHU7ndBGxPGrGOhRTifE1yND8FyAqTE5-i-JyyjsQEyd0OKOUjcmCvkLFN",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-09T06:11:29.842626+00:00"
+      },
       "_boosted_score": 23,
       "_body": "A SpaceX Falcon 9 rocket launched Northrop Grumman\u2019s Cygnus XL cargo spacecraft from Cape Canaveral, Florida, on Nov. 29, carrying about 11,000 pounds of supplies, equipment and research to the International Space Station (space.com, nasa.gov, columbian.com). The launch began NASA\u2019s 25th Northrop Grumman resupply mission; the spacecraft entered orbit, and the rocket\u2019s booster returned to a landing zone at Cape Canaveral (space.com, nasa.gov). The payload includes experiments on drug delivery for cancer and osteoarthritis, prediction of cancer spread, muscle-loss treatments, radiation sensing and food production for future long-duration missions (nasa.gov, space.com). NASA scheduled astronauts Jessica Watkins and Luke Delaney to capture the spacecraft using the station\u2019s Canadarm2 robotic arm at about 2:35 a.m. EST on Dec. 1; Cygnus is scheduled to remain docked until May 2027 (nasa.gov, space.com). Larger capacity: The Cygnus XL is on its fourth flight and can carry about 30% more cargo than the earlier version (space.com, minutemirror.com.pk). Solar array deployment: Cygnus XL opened its two solar panels after launch as it continued toward the station (tocka.com.mk). Mission namesake: Northrop Grumman named the spacecraft for the late NASA astronaut James \u201cJim\u201d A. Lovell, who flew four missions, including Apollo 8 and Apollo 13 (nasa.gov, space.com)."
     },
-    "held_date": "2026-12-09",
+    "held_date": "2026-12-10",
     "target_date": "2026-12-20",
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
@@ -1020,6 +908,378 @@
     "target_weekday": 4,
     "target_focus_slug": "wildfire-resilience",
     "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/": {
+    "article": {
+      "id": "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/",
+      "url": "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/",
+      "title": "[My Cariboo Now] North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F317967%2Fnews%2Frcmp%2Fcrime%2Fnorth-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"272\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/yellow-exclamation-point-450x255-1.jpg?fit=480%2C272&amp;quality=89&amp;ssl=1\" width=\"480\"/>According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations.\u00a0</p>\n<p>The post <a href=\"https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/\">North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities</a> appeared first on <a href=\"https://www.mycariboonow.com\">My Cariboo Now</a>.</p>",
+      "summary": "According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. The post North District RCMP warns of ongoing high-value fraud",
+      "_excerpt": "According to the RCMP, more than $3.5 million has been fraudulently diverted from Indigenous communities in northern B.C. over the past 24 months through complex scams designed to impersonate trusted individuals and organizations. The post North District RCMP warns of ongoing high-value fraud schemes hitting northern Indigenous communities appeared first on My Cariboo Now .",
+      "date_published": "2026-12-09T18:48:59+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 72,
+      "_quality": 65,
+      "_relevance": 70,
+      "_local": 85,
+      "_theme_score": 83,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 81,
+      "_keyword_matches": 1,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": false,
+      "_niche": false,
+      "_boosted_score": 72,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2027-01-06",
+    "target_weekday": 2,
+    "target_focus_slug": "digital-life-security",
+    "target_focus_name": "Digital Life & Security",
+    "status": "aired_early"
+  },
+  "https://www.woodbusiness.ca/community-forests-are-part-of-the-wildfire-solution/": {
+    "article": {
+      "id": "https://www.woodbusiness.ca/community-forests-are-part-of-the-wildfire-solution/",
+      "url": "https://www.woodbusiness.ca/community-forests-are-part-of-the-wildfire-solution/",
+      "title": "[Canadian Forest Industries] Community forests are part of the wildfire solution",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.woodbusiness.ca%2Fcommunity-forests-are-part-of-the-wildfire-solution%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-full size-full wp-post-image\" height=\"1707\" src=\"https://www.woodbusiness.ca/wp-content/uploads/2026/12/Wildfire-risk-reduction-work-in-the-Logan-Lake-Community-Forest-is-critical-especially-with-its-proximity-to-communities-homes-infrastructure-and-transportation-corridors-scaled.jpg\" style=\"height:auto;\" width=\"2560\"/></p>When the Tremont Creek wildfire approached the community of Logan Lake in 2021, firefighters could draw on nearly two decades of wildfire risk reduction work. After British Columbia\u2019s devastating 2003 wildfire season, the community cited reducing wildfire risk as a key reason to pursue a community forest agreement (CFA). In the years after the CFA...",
+      "summary": "When the Tremont Creek wildfire approached the community of Logan Lake in 2021, firefighters could draw on nearly two decades of wildfire risk reduction work. After British Columbia\u2019s devastating 2003 wildfire season, the community cited reducing wildfire risk as a key reason to pursue a community",
+      "_excerpt": "When the Tremont Creek wildfire approached the community of Logan Lake in 2021, firefighters could draw on nearly two decades of wildfire risk reduction work. After British Columbia\u2019s devastating 2003 wildfire season, the community cited reducing wildfire risk as a key reason to pursue a community forest agreement (CFA). In the years after the CFA...",
+      "date_published": "2026-12-03T19:53:46+00:00",
+      "authors": [
+        {
+          "name": "Canadian Forest Industries",
+          "url": "https://www.woodbusiness.ca"
+        }
+      ],
+      "ai_score": 48,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 87,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 74,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-08T06:11:25.289436+00:00"
+      },
+      "_boosted_score": 48
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://www.myeastkootenaynow.com/60113/news/environment/fish-wildlife/evr-defends-water-quality-record-following-watershed-report/": {
+    "article": {
+      "id": "https://www.myeastkootenaynow.com/60113/news/environment/fish-wildlife/evr-defends-water-quality-record-following-watershed-report/",
+      "url": "https://www.myeastkootenaynow.com/60113/news/environment/fish-wildlife/evr-defends-water-quality-record-following-watershed-report/",
+      "title": "[My East Kootenay Now] EVR defends water quality record following watershed report",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.myeastkootenaynow.com%2F60113%2Fnews%2Fenvironment%2Ffish-wildlife%2Fevr-defends-water-quality-record-following-watershed-report%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"392\" src=\"https://i0.wp.com/www.myeastkootenaynow.com/wp-content/uploads/2026/11/Elk-River-Fernie-scaled-e1795631883243.jpg?fit=696%2C392&amp;quality=89&amp;ssl=1\" width=\"696\"/>Elk Valley Resources is defending its water quality record following the release of a new study on pollution in the Elk-Kootenay watershed.</p>\n<p>The post <a href=\"https://www.myeastkootenaynow.com/60113/news/environment/fish-wildlife/evr-defends-water-quality-record-following-watershed-report/\">EVR defends water quality record following watershed report</a> appeared first on <a href=\"https://www.myeastkootenaynow.com\">My East Kootenay Now</a>.</p>",
+      "summary": "Elk Valley Resources is defending its water quality record following the release of a new study on pollution in the Elk-Kootenay watershed. The post EVR defends water quality record following watershed report appeared first on My East Kootenay Now .",
+      "_excerpt": "Elk Valley Resources is defending its water quality record following the release of a new study on pollution in the Elk-Kootenay watershed. The post EVR defends water quality record following watershed report appeared first on My East Kootenay Now .",
+      "date_published": "2026-12-04T17:44:00+00:00",
+      "authors": [
+        {
+          "name": "My East Kootenay Now",
+          "url": "https://www.myeastkootenaynow.com"
+        }
+      ],
+      "ai_score": 57,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 86,
+      "_theme_score_raw": 16,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 74,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 57
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-13",
+    "target_weekday": 6,
+    "target_focus_slug": "health-wellness-aging",
+    "target_focus_name": "Health, Wellness & Aging",
+    "status": "held"
+  },
+  "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/": {
+    "article": {
+      "id": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
+      "url": "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/",
+      "title": "[The Northern Miner] Africa forecast: States raise the price of mining access",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fstates-raise-the-price-of-mining-access%2F1003898754%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/\">Africa forecast: States raise the price of mining access\u00a0</a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
+      "summary": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
+      "_excerpt": "African governments are heading into 2027 demanding larger mine stakes, more local processing and firmer control over mineral exports. Yet their ability to turn that... The post Africa forecast: States raise the price of mining access appeared first on The Northern Miner .",
+      "date_published": "2026-12-08T15:10:36+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 76,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_boosted_score": 65
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-22",
+    "target_weekday": 1,
+    "target_focus_slug": "mining-energy",
+    "target_focus_name": "Mining & Energy",
+    "status": "held"
+  },
+  "https://www.northernminer.com/news/barrick-attack-followed-weeks-of-mounting-threats-to-pakistan-miners/1003898747/": {
+    "article": {
+      "id": "https://www.northernminer.com/news/barrick-attack-followed-weeks-of-mounting-threats-to-pakistan-miners/1003898747/",
+      "url": "https://www.northernminer.com/news/barrick-attack-followed-weeks-of-mounting-threats-to-pakistan-miners/1003898747/",
+      "title": "[The Northern Miner] Barrick attack followed weeks of mounting threats to Pakistan miners",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fbarrick-attack-followed-weeks-of-mounting-threats-to-pakistan-miners%2F1003898747%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>The deadly attack on Barrick Mining\u2019s (TSX: ABX; NYSE: B) Reko Diq copper-gold project in Pakistan followed weeks of increasing violence against the mining industry,...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/barrick-attack-followed-weeks-of-mounting-threats-to-pakistan-miners/1003898747/\">Barrick attack followed weeks of mounting threats to Pakistan miners</a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
+      "summary": "The deadly attack on Barrick Mining\u2019s (TSX: ABX; NYSE: B) Reko Diq copper-gold project in Pakistan followed weeks of increasing violence against the mining industry,... The post Barrick attack followed weeks of mounting threats to Pakistan miners appeared first on The Northern Miner .",
+      "_excerpt": "The deadly attack on Barrick Mining\u2019s (TSX: ABX; NYSE: B) Reko Diq copper-gold project in Pakistan followed weeks of increasing violence against the mining industry,... The post Barrick attack followed weeks of mounting threats to Pakistan miners appeared first on The Northern Miner .",
+      "date_published": "2026-12-07T22:15:00+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 76,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-08T06:11:25.289436+00:00"
+      },
+      "_boosted_score": 65
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-15",
+    "target_weekday": 1,
+    "target_focus_slug": "forestry",
+    "target_focus_name": "Forestry & Timber",
+    "status": "held"
+  },
+  "https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/": {
+    "article": {
+      "id": "https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/",
+      "url": "https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/",
+      "title": "[The Northern Miner] U.S. permitting overhaul eases mine financing risks",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fu-s-permitting-overhaul-eases-mine-financing-risks%2F1003898767%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>New U.S. permitting legislation could make it easier to finance mines and build energy infrastructure, although significant regulatory obstacles remain, analysts say. President Donald Trump...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/u-s-permitting-overhaul-eases-mine-financing-risks/1003898767/\">U.S. permitting overhaul eases mine financing risks</a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
+      "summary": "New U.S. permitting legislation could make it easier to finance mines and build energy infrastructure, although significant regulatory obstacles remain, analysts say. President Donald Trump... The post U.S. permitting overhaul eases mine financing risks appeared first on The Northern Miner .",
+      "_excerpt": "New U.S. permitting legislation could make it easier to finance mines and build energy infrastructure, although significant regulatory obstacles remain, analysts say. President Donald Trump... The post U.S. permitting overhaul eases mine financing risks appeared first on The Northern Miner .",
+      "date_published": "2026-12-08T21:05:42+00:00",
+      "authors": [
+        {
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 76,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 69,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-09T06:11:29.842626+00:00"
+      },
+      "_boosted_score": 63
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-22",
+    "target_weekday": 1,
+    "target_focus_slug": "mining-energy",
+    "target_focus_name": "Mining & Energy",
+    "status": "held"
+  },
+  "https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html": {
+    "article": {
+      "id": "https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html",
+      "url": "https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html",
+      "title": "[news releases] Government of Canada announces over $19.2 million to protect businesses and jobs in B.C.\u2019s forest sector",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.canada.ca%2Fen%2Fpacific-economic-development%2Fnews%2F2026%2F11%2Fgovernment-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPacifiCan to announce investments to protect businesses and jobs in B.C.\u2019s forest sector as the Government of Canada launches a new national initative to help forestry-dependant communities.",
+      "summary": "PacifiCan to announce investments to protect businesses and jobs in B.C.\u2019s forest sector as the Government of Canada launches a new national initative to help forestry-dependant communities.",
+      "_excerpt": "PacifiCan to announce investments to protect businesses and jobs in B.C.\u2019s forest sector as the Government of Canada launches a new national initative to help forestry-dependant communities.",
+      "date_published": "2026-11-27T17:00:03+00:00",
+      "authors": [
+        {
+          "name": "news releases",
+          "url": "https://api.io.canada.ca"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 83,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 56,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "_boosted_score": 50
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-15",
+    "target_weekday": 1,
+    "target_focus_slug": "forestry",
+    "target_focus_name": "Forestry & Timber",
+    "status": "held"
+  },
+  "https://globalnews.ca/news/12174524/summerland-wildfire-victims-receive-christmas-decorations-community-drive/": {
+    "article": {
+      "id": "https://globalnews.ca/news/12174524/summerland-wildfire-victims-receive-christmas-decorations-community-drive/",
+      "url": "https://globalnews.ca/news/12174524/summerland-wildfire-victims-receive-christmas-decorations-community-drive/",
+      "title": "[Global News] Summerland wildfire victims receive Christmas decorations through community drive",
+      "content_html": "<img src=\"https://globalnews.ca/wp-content/uploads/2026/12/1000021944.jpg?quality=65&amp;strip=all\" style=\"width:100%;max-height:300px;object-fit:cover;\"/>\n<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fglobalnews.ca%2Fnews%2F12174524%2Fsummerland-wildfire-victims-receive-christmas-decorations-community-drive%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAngela lost her home inside it when the Bald Range wildfire tore through Faulder in August. That included the Christmas decorations her family had collected over the years",
+      "summary": "Angela lost her home inside it when the Bald Range wildfire tore through Faulder in August. That included the Christmas decorations her family had collected over the years",
+      "_excerpt": "Angela lost her home inside it when the Bald Range wildfire tore through Faulder in August. That included the Christmas decorations her family had collected over the years",
+      "date_published": "2026-12-02T02:06:53+00:00",
+      "authors": [
+        {
+          "name": "Global News",
+          "url": "https://globalnews.ca"
+        }
+      ],
+      "ai_score": 45,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 76,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 52,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://globalnews.ca/wp-content/uploads/2026/12/1000021944.jpg?quality=65&strip=all",
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-07T06:07:35.975078+00:00"
+      },
+      "_boosted_score": 45
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-11",
+    "target_weekday": 4,
+    "target_focus_slug": "wildfire-resilience",
+    "target_focus_name": "Wildfire & Climate Resilience",
+    "status": "held"
+  },
+  "https://mediaindonesia.com/teknologi/959634/nasa-cari-mitra-industri-untuk-bangun-reaktor-nuklir-pertama-di-bulan-pada-2030": {
+    "article": {
+      "id": "https://mediaindonesia.com/teknologi/959634/nasa-cari-mitra-industri-untuk-bangun-reaktor-nuklir-pertama-di-bulan-pada-2030",
+      "url": "https://mediaindonesia.com/teknologi/959634/nasa-cari-mitra-industri-untuk-bangun-reaktor-nuklir-pertama-di-bulan-pada-2030",
+      "title": "[mediaindonesia.com] NASA seeks partners for 20-kilowatt Moon reactor by 2030",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fmediaindonesia.com%2Fteknologi%2F959634%2Fnasa-cari-mitra-industri-untuk-bangun-reaktor-nuklir-pertama-di-bulan-pada-2030\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nNASA has opened a competition for industry partners to design, build and test Lunar Reactor-1, a 20-kilowatt fission system intended to be ready for launch by 2030 and operate on the Moon for at least five years. Proposals are due Dec. 21, and the reactor must meet U.S. Department of Energy safety standards for nuclear operations.\n\nThe system is designed to provide continuous electricity for future lunar habitats, communications, rovers and scientific equipment, including through lunar nights that last about two weeks. NASA revised its solicitation after releasing a draft in August and holding an industry day in September; the agency says it may also commission additional work on other space nuclear power systems.",
+      "summary": "NASA has opened a competition for industry partners to design, build and test Lunar Reactor-1, a 20-kilowatt fission system intended to be ready for launch by 2030 and operate on the Moon for at least five years. Proposals are due Dec. 21, and the reactor must meet U.S. Department of Energy safety",
+      "_excerpt": "NASA has opened a competition for industry partners to design, build and test Lunar Reactor-1, a 20-kilowatt fission system intended to be ready for launch by 2030 and operate on the Moon for at least five years (nasa.gov, casrai.org). Proposals are due Dec. 21, and the reactor must meet U.S. Department of Energy safety standards for nuclear operations (nasa.gov, mediaindonesia.com). The system is designed to provide continuous electricity for future lunar habitats, communications, rovers and scientific equipment, including through lunar nights that last about two weeks (nasa.gov, khan.co.kr). NASA revised its solicitation after releasing a draft in August and holding an industry day in September; the agency says it may also commission additional work on other space nuclear power systems (nasa.gov, casrai.org). Mars mission: NASA\u2019s separate Space Reactor-1 Freedom project is scheduled to launch in 2028, carrying three SkyFall helicopters to Mars and demonstrating nuclear-electric propulsion (nasa.gov, mediaindonesia.com).",
+      "date_published": "2026-11-24T05:30:00+00:00",
+      "authors": [
+        {
+          "name": "mediaindonesia.com",
+          "url": "https://mediaindonesia.com"
+        }
+      ],
+      "ai_score": 36,
+      "_quality": 60,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 5,
+      "_theme_score_raw": 2,
+      "_kite_sources": 8,
+      "_kite_context": "Perspective: Lunar instrument integration: The CASRAI article describes concerns that electromagnetic interference from the power system could affect radio astronomy on the Moon\u2019s far side and that reactor radiation could influence gamma-ray measurements. It identifies (CASRAI)\nQuote: \"A reliable source of safe and abundant energy will be vital to future exploration of the lunar and Martian surface.\" (Brian Giblin, NASA Lunar Reactor-1 program manager, NASA)\nTimeline: September 2026: NASA held an industry day in Cleveland (nasa.gov, mediaindonesia.com)\nTimeline: 23 November 2026: NASA issued the formal partner solicitation for Lunar Reactor-1 (nasa.gov, casrai.org)\nTimeline: 21 December 2026: Proposals for the lunar reactor contract are due (nasa.gov, khan.co.kr)\nTimeline: 2030: NASA aims to have a launch-ready reactor system (nasa.gov, wisevoter.com)\nBackground: NASA\u2019s current procurement builds on earlier technology work. The CASRAI article identifies the agency\u2019s 2018 Kilopower (KRUSTY) test as a prior lunar fission-power program (casrai.org).",
+      "_composite_podcast": 21,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-04T06:13:10.397312+00:00"
+      },
+      "_boosted_score": 36,
+      "_body": "NASA has opened a competition for industry partners to design, build and test Lunar Reactor-1, a 20-kilowatt fission system intended to be ready for launch by 2030 and operate on the Moon for at least five years (nasa.gov, casrai.org). Proposals are due Dec. 21, and the reactor must meet U.S. Department of Energy safety standards for nuclear operations (nasa.gov, mediaindonesia.com). The system is designed to provide continuous electricity for future lunar habitats, communications, rovers and scientific equipment, including through lunar nights that last about two weeks (nasa.gov, khan.co.kr). NASA revised its solicitation after releasing a draft in August and holding an industry day in September; the agency says it may also commission additional work on other space nuclear power systems (nasa.gov, casrai.org). Mars mission: NASA\u2019s separate Space Reactor-1 Freedom project is scheduled to launch in 2028, carrying three SkyFall helicopters to Mars and demonstrating nuclear-electric propulsion (nasa.gov, mediaindonesia.com)."
+    },
+    "held_date": "2026-12-10",
+    "target_date": "2026-12-22",
+    "target_weekday": 1,
+    "target_focus_slug": "mining-energy",
+    "target_focus_name": "Mining & Energy",
     "status": "held"
   }
 }
