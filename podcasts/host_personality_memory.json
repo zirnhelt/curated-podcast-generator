@@ -70,11 +70,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-20",
-        "clue": "funding-risk:~ \u2014 concedes a line can be cut, still wants both",
-        "occurrences": 2
-      },
-      {
         "date": "2026-11-16",
         "clue": "community-trust:+ Values the public, checkable grant process",
         "occurrences": 1
@@ -150,11 +145,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-08",
-        "clue": "community-trust:x \u2014 concedes early consultation should precede written loss scenario",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-06",
         "clue": "funding-risk:+ \u2014 insists baseline and gap statements be funded upfront",
         "occurrences": 1
@@ -162,6 +152,11 @@
       {
         "date": "2026-12-09",
         "clue": "community-trust:~ \u2014 shifts from solo builder to shared local record",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-10",
+        "clue": "structural-lens:+ \u2014 Consultation as gate, Nations' say before decisions",
         "occurrences": 1
       }
     ],
@@ -284,6 +279,11 @@
       {
         "formed": "2026-12-06",
         "signal": "evidence-bar:- \u2014 accepts preclinical and attribution results as 'useful' early",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-12-10",
+        "signal": "funding-risk:~ \u2014 Delay is safeguard when stopping bad projects",
         "occurrences": 3
       }
     ]
@@ -436,6 +436,21 @@
       {
         "date": "2026-12-09",
         "clue": "evidence-bar:- \u2014 softens skepticism after Riley's first-draft-plus-copy proposal",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-10",
+        "clue": "evidence-bar:+ \u2014 Demands written text, not summaries or slogans",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-10",
+        "clue": "community-trust:~ \u2014 Gate needs trustworthy completion-declaring authority",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-10",
+        "clue": "structural-lens:+ \u2014 Regional designation lacks Nation representation mechanism",
         "occurrences": 1
       }
     ],

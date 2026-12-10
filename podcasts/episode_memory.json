@@ -1,26 +1,4 @@
 {
-  "2026-11-05": {
-    "timestamp": 1793866429.629263,
-    "topics": [
-      "[Williams Lake Tribune] Award-winning documentary on 2018 no",
-      "[Canadian Mining Journal] Osisko selects new VP to oversee C",
-      "[Regional News Archives",
-      "[Eagle Feather News] Canada open to Indian Act reform as Ind",
-      "[APTN News] First Nations youth, MP Leah Gazan warn new fede",
-      "[APTN News] St\u2019\u00e1t\u2019imc Chiefs Council challenges Ottawa\u2019s pip",
-      "[Vancouver Sun] B.C. First Nations file court challenge agai",
-      "[My Cariboo Now] First Nations ask court to review Ottawa\u2019s "
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-05",
-    "focus": "guardians-stewardship",
-    "focus_name": "Guardians & Land Stewardship"
-  },
   "2026-11-06": {
     "timestamp": 1793953014.35058,
     "topics": [
@@ -718,5 +696,27 @@
     "date": "2026-12-09",
     "focus": "maker-repair",
     "focus_name": "Maker & Repair"
+  },
+  "2026-12-10": {
+    "timestamp": 1796890603.027135,
+    "topics": [
+      "[My Cariboo Now] B.C. protesters urge senators to reject Bil",
+      "[Quesnel Cariboo Observer] India-born officer finds his call",
+      "[My Cariboo Now] North District RCMP warns of ongoing high-v",
+      "[Castanet.net",
+      "[Castanet.net",
+      "[APTN News] \u2018Touching the edges\u2019: First Nations and advocate",
+      "[Al Jazeera English] Canada\u2019s controversial bill to fast-tra",
+      "[The Maple] The Liberals\u2019 Bill C-39 Will Gut Strike Rights"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-10",
+    "focus": "governance-title",
+    "focus_name": "Governance, Title & Treaty"
   }
 }
