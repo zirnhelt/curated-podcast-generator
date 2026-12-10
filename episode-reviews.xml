@@ -5,7 +5,73 @@
     <link>https://zirnhelt.github.io/curated-podcast-generator</link>
     <description>A daily editorial review of the Cariboo Signals generation run: what it produced, what failed, and what it chose instead.</description>
     <language>en-ca</language>
-    <lastBuildDate>Wed, 09 Dec 2026 10:06:09 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 10:06:15 +0000</lastBuildDate>
+    <item>
+      <title>Episode Review — Indigenous Lands &amp; Innovation, December 10, 2026</title>
+      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-10.html</link>
+      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-10.html</guid>
+      <pubDate>Thu, 10 Dec 2026 10:06:15 +0000</pubDate>
+      <description>&lt;p class="meta"&gt;Theme: Indigenous Lands &amp;amp; Innovation. Focus: Governance, Title &amp;amp; Treaty (week 1 of 4). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/48501342909"&gt;48501342909&lt;/a&gt;.&lt;/p&gt;
+
+&lt;div class="verdict lvl-warn"&gt;&lt;span class="icon" aria-hidden="true"&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;5 things to look at before tomorrow's run.&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class="actions"&gt;
+&lt;li&gt;&lt;strong&gt;Open the day's citations JSON and check which deep-dive sources the script failed to use.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;1/4 deep-dive citations matched the script&lt;/span&gt; &lt;span class="recur"&gt;Recurring: on the roadmap, seen 10 nights.&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-echo&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/roundup-echo'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: 2 deep dive line(s) still retell the roundup after polish, e.g. "The Vancouver Sun piece says constitutional experts read the notwithstanding clause as not reac&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/roundup-order&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/roundup-order'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: 2 story(ies) still aired after a later block after 2 repair passes&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/territory-check&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/territory-check'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: per-run lookup ceiling (8) reached — 'WLFN' not checked&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The script did not keep to its storyboard. Compare the plan below with the script: a dropped beat or a reordered roundup is the script or polish overriding the plan.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;the script left its storyboard: 11/16 roundup pairs aired in the plan's order&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Focus routing held all nine focus-matched stories and released none&lt;/h3&gt;
+&lt;p&gt;The focus cycle was set to week 1 of 4, "Governance, Title &amp; Treaty", but only one article matched that focus, below the two needed, so the pipeline fell back to base theme selection. Nine articles targeted other focuses and were held: five for Mining &amp; Energy, two for Wildfire &amp; Climate Resilience, two for Forestry &amp; Timber, and one for Health, Wellness &amp; Aging. Nothing was released through focus routing tonight. The held items are for other days, and the focus gate did not change what aired.&lt;/p&gt;
+&lt;p&gt;The fallback means the week's focus theme did not get a dedicated night. The four deep dives were drawn from the base theme feed. The focus cycle needs more governance-tagged coverage in the feed, or its minimum-match threshold needs review, before week 1 gets its own episode.&lt;/p&gt;
+
+&lt;h3&gt;Roundup segment ran short of its target while the deep dive was drafted to length&lt;/h3&gt;
+&lt;p&gt;The first script draft came in at 2730 words against a target of 3400, so it was sent back for one expand pass. The shipped script was 3575 words, above target, with Casey carrying 54 percent of the deep-dive words and a voice ratio of 1.11. The roundup pool held 18 stories, 13 from the theme feed and 5 local, and 13 were dropped by the airtime budget, which means the pool is deliberately larger than one segment can air. Of the 18, 17 roundup citations matched their source, against 1 of 4 deep-dive citations.&lt;/p&gt;
+&lt;p&gt;The gap is in the deep dives. Only one of four deep-dive citations matched, and the script still contained two lines that retell roundup stories instead of adding to them. Check the citation matching for deep-dive segments and tighten the deep-dive prompt against restating roundup items.&lt;/p&gt;
+
+&lt;h3&gt;Script went out with two stories aired out of order and an unchecked territory name&lt;/h3&gt;
+&lt;p&gt;After two repair passes, two stories still aired after a later block, and the territory check stopped at its per-run lookup ceiling of 8 before reaching "WLFN". The roundup opened on local news, five local stories were available and seven aired, and no split subjects were recorded. Listeners heard the stories in an order that did not follow the storyboard's block sequence, and the WLFN reference went unverified.&lt;/p&gt;
+&lt;p&gt;Raise the per-run territory lookup ceiling, or have the checker prioritise names that appear in the script over those that are only in the feed, so verification reaches all territory references.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The episode keeps the plan's central question, stances and landing, but drops the Cariboo-specific bridge and the planned pushbacks on several beats, and adds material the plan set aside, including a COP31 and Sayisi Dene detour in the cold open and the Nicaragua story. The deep dive also reaches for a Dipping Road burn and a Friendship Society spotlight that the plan never listed.&lt;/p&gt;
+
+&lt;h3&gt;The day's triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;59&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;43&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 9 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:13, local:5&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 1.11, 3575 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 54% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;21.6 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;19.8 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;17/18 roundup, 1/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;316 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;93,232&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;145 total: openai-tts 106 · claude 17 · cohere 7 · kagi-extract 6 · brave-search 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.21 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.75 at list price: OpenAI TTS $0.313 · Anthropic $0.214 · Brave Answers $0.164 · Brave Search $0.025 · Kagi Extract $0.024 · Cohere $0.005&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+    </item>
     <item>
       <title>Episode Review — Repair Culture &amp; Practical Tech, December 9, 2026</title>
       <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-09.html</link>
@@ -1756,56 +1822,6 @@
 &lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;287 episodes&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;72,629&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;23 total: claude 11 · kagi-extract 5 · brave-answers 4 · brave-search 3&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;</description>
-    </item>
-    <item>
-      <title>Episode Review — Cariboo Signals, November 10, 2026</title>
-      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-10.html</link>
-      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-10.html</guid>
-      <pubDate>Tue, 10 Nov 2026 10:05:59 +0000</pubDate>
-      <description>&lt;p class="meta"&gt;Focus: Agriculture &amp;amp; Ranching (week 1 of 4). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/42779921268"&gt;42779921268&lt;/a&gt;.&lt;/p&gt;
-
-&lt;div class="verdict lvl-good"&gt;&lt;span class="icon" aria-hidden="true"&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
-
-&lt;h2&gt;What to do&lt;/h2&gt;
-&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
-
-&lt;h2&gt;What happened&lt;/h2&gt;
-&lt;h3&gt;Run went through on schedule with no fallbacks needed&lt;/h3&gt;
-&lt;p&gt;The primary run started at 1:05 AM Pacific and finished at 1:32 AM Pacific with no minutes late. Both fallback slots were scheduled at 2:05 AM and 3:05 AM Pacific; the 2:05 AM fallback completed as well. Nothing needed rescue. The third run, at 3:05 AM Pacific, is this review's own run and is still in progress.&lt;/p&gt;
-
-&lt;h3&gt;Script came in under target, then shipped at 3791 words&lt;/h3&gt;
-&lt;p&gt;The first draft was 2825 words against a 3400-word target. It was sent back for one expand pass and shipped at 3791 words, above target. The expand pass overshot rather than landing at the target, so the shipped length is the final number to track, not the first draft.&lt;/p&gt;
-&lt;p&gt;Two deep dives aired, and Casey's share of deep-dive words was 44 percent. Of the roundup citations, 12 of 18 matched. The debate question is about forestry money and restart priority going to incumbent mill operators versus newcomers, and how to reconcile federal and Nation review processes.&lt;/p&gt;
-
-&lt;h3&gt;Roundup dropped 35 stories to the airtime budget&lt;/h3&gt;
-&lt;p&gt;35 stories were cut from the roundup pool by the airtime budget under NEWS_ROUNDUP_COUNT. This is by design: the pool is larger than one segment can air, and a cut story can resurface on a better-matched day. The roundup citation match of 12 of 18 is the figure to watch alongside it, since it describes only the stories that aired.&lt;/p&gt;
-&lt;p&gt;Change NEWS_ROUNDUP_COUNT in the config only if the cut count stays this high across several nights and the stories being dropped are ones the maintainer wants aired.&lt;/p&gt;
-
-&lt;h3&gt;The day's triggers&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;h3&gt;What shipped&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;2 articles&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;1 pattern hit(s), voice ratio 0.81, 3791 words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 44% of the words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;23.5 min&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;21.5 MB&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;12/18 roundup, 2/2 deep dive&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;286 episodes&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;80,236&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;22 total: claude 12 · brave-search 4 · brave-answers 4 · kagi-extract 2&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description>
     </item>
