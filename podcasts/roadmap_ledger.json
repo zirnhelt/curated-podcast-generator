@@ -172,7 +172,7 @@
       "detail": "On 2026-08-29, the script/roundup-order segment failed to sort correctly on the first attempt. After one repair pass, 10 stories still aired after a later block. The pipeline did not retry. This follows the pattern noted in the already-tracked item roundup-citation-alignment-drift-persists, where 3 of 15 stories drifted out of order on a prior run. The repair logic is insufficient; either increase retry attempts on sort failures or add a validation gate that blocks publish if any story lands in the wrong temporal position.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-08-29",
       "seen": [
         "2026-08-29",
@@ -180,11 +180,12 @@
         "2026-10-12",
         "2026-10-16",
         "2026-10-21",
-        "2026-10-22"
+        "2026-10-22",
+        "2026-12-10"
       ],
-      "last_seen": "2026-10-22",
+      "last_seen": "2026-12-10",
       "signal": "degraded:script/roundup-order",
-      "signal_seen": "2026-10-22"
+      "signal_seen": "2026-12-10"
     },
     {
       "id": "gemini-project-spend-cap-blocks-rendering",
@@ -404,10 +405,9 @@
       "detail": "On September 13, the roundup section matched 12 of 15 citations (80%), but the deep dive section matched only 1 of 3 (33%). The gap suggests a different verification pathway or a shortfall in source retrieval for longer-form segments. The debate question on Roberts Bank Terminal 2 proceeded despite this disparity. Audit the deep dive citation matching logic and the Brave API call sequence to confirm whether thin article bodies or budget exhaustion degraded the deep dive's source alignment.",
       "source": "review",
       "status": "open",
-      "occurrences": 2,
+      "occurrences": 3,
       "first_seen": "2026-08-28",
       "seen": [
-        "2026-10-16",
         "2026-10-17",
         "2026-10-19",
         "2026-11-05",
@@ -416,11 +416,12 @@
         "2026-11-13",
         "2026-11-14",
         "2026-12-02",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ],
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-10",
       "signal": "citations:deep-dive",
-      "signal_seen": "2026-12-09"
+      "signal_seen": "2026-12-10"
     },
     {
       "id": "roundup-dropped-43-stories",
@@ -516,10 +517,9 @@
       "detail": "On September 22, the territory-check system flagged two sentences claiming Tsilhqot'in nation in contexts the territory map covers as other nations. The system attempted rewrites and rejected them. The two sentences shipped in the final episode anyway, carrying geographic claims the validation layer could not support. Log which sentences triggered the rewrite rejection, and decide whether to cut them, override the territory map data, or implement a mandatory-cut rule when rewrites fail.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-09-19",
       "seen": [
-        "2026-09-22",
         "2026-09-23",
         "2026-09-26",
         "2026-09-27",
@@ -528,11 +528,12 @@
         "2026-10-03",
         "2026-10-06",
         "2026-10-09",
-        "2026-10-10"
+        "2026-10-10",
+        "2026-12-10"
       ],
-      "last_seen": "2026-10-10",
+      "last_seen": "2026-12-10",
       "signal": "degraded:script/territory-check",
-      "signal_seen": "2026-10-10"
+      "signal_seen": "2026-12-10"
     },
     {
       "id": "fallback-runs-execute-despite-primary-success",
@@ -853,16 +854,17 @@
       "title": "Deep dive lines repeat roundup card figures after the polish pass.",
       "detail": "On 2026-11-18, three deep dive lines still retold the roundup after polish, including the Arc A750 tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove the overlap, so the same specific figures aired twice in one episode. The deep dive prompt should be tightened so it does not re-explain roundup items, or a check should reject deep dive sentences that repeat a roundup card's specific numbers before the script is accepted.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-11-18",
       "seen": [
         "2026-11-18",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-10"
       ],
       "signal": "degraded:script/roundup-echo",
-      "signal_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "signal_seen": "2026-12-10",
+      "last_seen": "2026-12-10"
     },
     {
       "id": "deep-dive-non-local-no-cariboo-angle",
@@ -964,8 +966,8 @@
       "title": "The correction guard removes correction beats even when no listener correction is queued.",
       "detail": "On the 2026-12-07 run the script/correction-guard degrade row recorded removal of 1 correction beat with no listener correction queued, so the beat was dropped from the episode with nothing to replace it. The facts do not say why the guard fired without a queued correction, so the cause is not established here. Closing this means checking whether the guard should only strip beats when a matching queued correction exists, and either gating removal on that condition or logging the trigger reason alongside the degrade row.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-07",
       "seen": [
         "2026-12-07"
@@ -988,5 +990,5 @@
       "last_seen": "2026-12-08"
     }
   ],
-  "updated": "2026-12-09"
+  "updated": "2026-12-10"
 }

@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-16..2026-12-09) — 3 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-17..2026-12-10) — 4 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -51,8 +51,15 @@ close one; it comes back only if the reviews raise it 2 more times._
       retrieval for longer-form segments. The debate question on Roberts Bank Terminal 2
       proceeded despite this disparity. Audit the deep dive citation matching logic and the
       Brave API call sequence to confirm whether thin article bodies or budget exhaustion
-      degraded the deep dive's source alignment. (signal `citations:deep-dive`; seen in 2
-      reviews, latest 2026-12-09)
+      degraded the deep dive's source alignment. (signal `citations:deep-dive`; seen in 3
+      reviews, latest 2026-12-10)
+- [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
+      three deep dive lines still retold the roundup after polish, including the Arc A750
+      tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove
+      the overlap, so the same specific figures aired twice in one episode. The deep dive prompt
+      should be tightened so it does not re-explain roundup items, or a check should reject deep
+      dive sentences that repeat a roundup card's specific numbers before the script is
+      accepted. (signal `degraded:script/roundup-echo`; seen in 2 reviews, latest 2026-12-10)
 - [ ] **Deep dive citations matched only 2 of 4 on this run.** citation_alignment shows
       deep_dive_citations_matched 2 of deep_dive_citations_total 4, against 15 of 18 for the
       roundup. The review notes the expand pass may pull claims from outside the four deep dive

@@ -1,5 +1,348 @@
 [
   {
+    "date": "2026-12-10",
+    "title": "Episode Review — Indigenous Lands & Innovation, December 10, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-10.html",
+    "content_html": "<p class=\"meta\">Theme: Indigenous Lands &amp; Innovation. Focus: Governance, Title &amp; Treaty (week 1 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/48501342909\">48501342909</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>5 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the day's citations JSON and check which deep-dive sources the script failed to use.</strong><br><span class=\"evidence\">1/4 deep-dive citations matched the script</span> <span class=\"recur\">Recurring: on the roadmap, seen 10 nights.</span></li>\n<li><strong><code>script/roundup-echo</code> fell back. Search the run log for <code>Degraded 'script/roundup-echo'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 2 deep dive line(s) still retell the roundup after polish, e.g. \"The Vancouver Sun piece says constitutional experts read the notwithstanding clause as not reac</span></li>\n<li><strong><code>script/roundup-order</code> fell back. Search the run log for <code>Degraded 'script/roundup-order'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 2 story(ies) still aired after a later block after 2 repair passes</span></li>\n<li><strong><code>script/territory-check</code> fell back. Search the run log for <code>Degraded 'script/territory-check'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: per-run lookup ceiling (8) reached — 'WLFN' not checked</span></li>\n<li><strong>The script did not keep to its storyboard. Compare the plan below with the script: a dropped beat or a reordered roundup is the script or polish overriding the plan.</strong><br><span class=\"evidence\">the script left its storyboard: 11/16 roundup pairs aired in the plan's order</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Focus routing held all nine focus-matched stories and released none</h3>\n<p>The focus cycle was set to week 1 of 4, \"Governance, Title & Treaty\", but only one article matched that focus, below the two needed, so the pipeline fell back to base theme selection. Nine articles targeted other focuses and were held: five for Mining & Energy, two for Wildfire & Climate Resilience, two for Forestry & Timber, and one for Health, Wellness & Aging. Nothing was released through focus routing tonight. The held items are for other days, and the focus gate did not change what aired.</p>\n<p>The fallback means the week's focus theme did not get a dedicated night. The four deep dives were drawn from the base theme feed. The focus cycle needs more governance-tagged coverage in the feed, or its minimum-match threshold needs review, before week 1 gets its own episode.</p>\n\n<h3>Roundup segment ran short of its target while the deep dive was drafted to length</h3>\n<p>The first script draft came in at 2730 words against a target of 3400, so it was sent back for one expand pass. The shipped script was 3575 words, above target, with Casey carrying 54 percent of the deep-dive words and a voice ratio of 1.11. The roundup pool held 18 stories, 13 from the theme feed and 5 local, and 13 were dropped by the airtime budget, which means the pool is deliberately larger than one segment can air. Of the 18, 17 roundup citations matched their source, against 1 of 4 deep-dive citations.</p>\n<p>The gap is in the deep dives. Only one of four deep-dive citations matched, and the script still contained two lines that retell roundup stories instead of adding to them. Check the citation matching for deep-dive segments and tighten the deep-dive prompt against restating roundup items.</p>\n\n<h3>Script went out with two stories aired out of order and an unchecked territory name</h3>\n<p>After two repair passes, two stories still aired after a later block, and the territory check stopped at its per-run lookup ceiling of 8 before reaching \"WLFN\". The roundup opened on local news, five local stories were available and seven aired, and no split subjects were recorded. Listeners heard the stories in an order that did not follow the storyboard's block sequence, and the WLFN reference went unverified.</p>\n<p>Raise the per-run territory lookup ceiling, or have the checker prioritise names that appear in the script over those that are only in the feed, so verification reaches all territory references.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode keeps the plan's central question, stances and landing, but drops the Cariboo-specific bridge and the planned pushbacks on several beats, and adds material the plan set aside, including a COP31 and Sayisi Dene detour in the cold open and the Nicaragua story. The deep dive also reaches for a Dipping Road burn and a Friendship Society spotlight that the plan never listed.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>59</td></tr>\n<tr><td>Kept after dedup</td><td>43</td></tr>\n<tr><td>Held / released</td><td>0 released, 9 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 1.11, 3575 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 54% of the words</td></tr>\n<tr><td>Audio</td><td>21.6 min</td></tr>\n<tr><td>Audio size</td><td>19.8 MB</td></tr>\n<tr><td>Citations matched</td><td>17/18 roundup, 1/4 deep dive</td></tr>\n<tr><td>Feed</td><td>316 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>93,232</td></tr>\n<tr><td>API calls</td><td>145 total: openai-tts 106 · claude 17 · cohere 7 · kagi-extract 6 · brave-search 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.21 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.75 at list price: OpenAI TTS $0.313 · Anthropic $0.214 · Brave Answers $0.164 · Brave Search $0.025 · Kagi Extract $0.024 · Cohere $0.005</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-10T10:06:15+00:00",
+    "metrics": {
+      "audio_minutes": 21.6,
+      "script_words": 3575,
+      "tell_hits": 0,
+      "roundup_cite_pct": 94.4,
+      "deep_dive_cite_pct": 25.0,
+      "cost_usd": 0.746
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "5 things to look at before tomorrow's run.",
+      "theme": "Indigenous Lands & Innovation",
+      "kpis": [
+        [
+          "Episode",
+          "21.6 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,575",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "17/18 · 1/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.75",
+          "list price, all services"
+        ],
+        [
+          "Done at",
+          "1:28 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "citations:deep-dive",
+          "todo": "Open the day's citations JSON and check which deep-dive sources the script failed to use.",
+          "evidence": "1/4 deep-dive citations matched the script",
+          "minor": false,
+          "nights_seen": 10
+        },
+        {
+          "signal": "degraded:script/roundup-echo",
+          "todo": "script/roundup-echo fell back.",
+          "evidence": "degrade() row: 2 deep dive line(s) still retell the roundup after polish, e.g. \"The Vancouver Sun piece says constitutional experts read the notwithstanding clause as not reac",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/roundup-order",
+          "todo": "script/roundup-order fell back.",
+          "evidence": "degrade() row: 2 story(ies) still aired after a later block after 2 repair passes",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/territory-check",
+          "todo": "script/territory-check fell back.",
+          "evidence": "degrade() row: per-run lookup ceiling (8) reached — 'WLFN' not checked",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "storyboard-drift",
+          "todo": "The script did not keep to its storyboard. Compare the plan below with the script: a dropped beat or a reordered roundup is the script or polish overriding the plan.",
+          "evidence": "the script left its storyboard: 11/16 roundup pairs aired in the plan's order",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-07",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Books, Libraries & Podcasting",
+          "week": 4,
+          "of": 5,
+          "next": "Small-Town Journalism",
+          "event": null
+        },
+        {
+          "date": "2026-12-08",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Agriculture & Ranching",
+          "week": 1,
+          "of": 4,
+          "next": "Forestry & Timber",
+          "event": null
+        },
+        {
+          "date": "2026-12-09",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Vehicles & Field Gear",
+          "week": 4,
+          "of": 5,
+          "next": "Remote Work & Broadband",
+          "event": null
+        },
+        {
+          "date": "2026-12-10",
+          "day": "Thu",
+          "today": true,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Governance, Title & Treaty",
+          "week": 1,
+          "of": 4,
+          "next": "Language & Culture",
+          "event": null
+        },
+        {
+          "date": "2026-12-11",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildfire & Climate Resilience",
+          "week": 1,
+          "of": 4,
+          "next": "Wildlife & Conservation",
+          "event": null
+        },
+        {
+          "date": "2026-12-12",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-13",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Health, Wellness & Aging",
+          "week": 5,
+          "of": 5,
+          "next": "Sky & Cosmos",
+          "event": null
+        }
+      ],
+      "anchor": "The KSM mine decision sent back for reconsideration",
+      "focus": {
+        "name": "Governance, Title & Treaty",
+        "centred": false
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://wltribune.com/2026/12/04/okeefe-ranch-to-be-transferred-from-city-of-vernon-to-okanagan-indian-band/",
+          "title": "[wltribune.com] Vernon agrees to transfer historic O’Keefe Ranch to Okanagan Indian Band",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/canada-n-l-responsible-for-system-that-led-to-innu-kids-deaths-in-care-inquiry/",
+          "title": "[aptnnews.ca] Inquiry finds federal and Newfoundland and Labrador government failures contributed to six Innu deaths",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/afn-national-chief-calls-on-federal-justice-minister-to-end-judicial-reviews-around-child-welfare/",
+          "title": "[APTN News] AFN national chief calls on federal justice minister to end judicial reviews around child welfare",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thenarwhal.ca/manitoba-hydro-sayisi-dene-first-nation-solar/",
+          "title": "[The Daily Climate] A diesel-dependant First Nation in the North switches on 1,000 solar panels",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/we-need-to-stand-together-youth-led-march-on-parliament-hill-rallies-against-c-39/",
+          "title": "[aptnnews.ca] First Nations-led protests urge Senate to reject Canada's Bill C-39",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/Opinion/2026/12/04/Carney-Liberals-Pass-Bill-C-39/",
+          "title": "[The Tyee] Corporations Win, Nature Loses: Carney’s Liberals Pass Bill C-39",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thenarwhal.ca/indigenous-youth-cop31-bc/",
+          "title": "[The Daily Climate] B.C. First Nations youth reflect on COP31",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://indiginews.com/features/as-cop31-ends-in-failure-attendees-voice-frustration/",
+          "title": "[IndigiNews] As COP31 ends in failure, Indigenous Youth attendees voice frustration",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/News/2026/12/08/Complaints-Watchdog-Blasts-RCMP-Wetsuweten-Fairy-Creek-Response/",
+          "title": "[The Tyee] Complaints Watchdog Blasts RCMP’s Wet’suwet’en and Fairy Creek Response",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/bill-c-39-to-be-voted-on-in-house-of-commons-thursday/",
+          "title": "[APTN News] Government’s bill to speed up projects, remove environmental protections, to come up for vote today",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://eaglefeathernews.com/2026/12/08/canadas-first-female-indigenous-astrophysicist-uncovers-ancient-indigenous-astronomy/",
+          "title": "[Eagle Feather News] Canada’s First Female Indigenous Astrophysicist Uncovers Ancient Indigenous Astronomy",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://globalnews.ca/news/12180213/manitoba-government-to-take-control-of-southern-first-nations-network-of-care/",
+          "title": "[Global News] Manitoba government to take control of Southern First Nations Network of Care",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://vancouversun.com/news/b-c-cant-use-notwithstanding-clause-against-dripa-constitutional-experts-say",
+          "title": "[Vancouver Sun] B.C. can&#039;t use notwithstanding clause against DRIPA, constitutional experts say",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theguardian.com/global-development/2026/dec/09/nicaragua-indigenous-people-flee-violence-mining-logging-daniel-ortega",
+          "title": "[The Guardian Global Development] ‘They want to destroy the forest’: the Nicaraguans exiled by a dictator’s violent gold rush",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aljazeera.com/news/2026/12/9/protests-hit-canada-over-bill-to-speed-major-projects?traffic_source=rss",
+          "title": "[Al Jazeera English] Protests hit Canada over bill to speed major projects",
+          "source": "",
+          "theme_pct": 87,
+          "reason": "over the airtime budget",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Should federal and provincial bills fast-tracking major project approvals (including C-39 and the KSM reconsideration) be structured so Indigenous consultation and Section 35 rights act as a binding gate or veto, or does speed risk skipping that test?",
+        "riley": "Riley argues that deep consultation and Section 35 rights give Nations a meaningful gate in the process, and that a clear, predictable one-year federal clock is needed; delay is a safeguard only when it stops a bad project, so the goal is to write consultation and regional designation rules into statute rather than rely on slogans or litigation.",
+        "casey": "Casey argues that a gate is only as good as who declares consultation complete, that fast timelines and regional designations shift costs and decisions onto Nations without written guarantees, and that consent rejected in committee signals consent is treated as optional.",
+        "resolution": "Riley and Casey did not reach agreement. They converged on the need for a published, contestable record of consultation decisions, a named project before judging a region designation, and a year-three report on the BHP-funded capacity partnership, while disagreeing on whether a consultation gate in statute or a title fight is the better safeguard.",
+        "topics": [
+          "Deep consultation as a gate versus a pause, and who declares it complete",
+          "Section 35 rights, title, and whether the notwithstanding clause or DRIPA repeal reaches them",
+          "C-39's one-year review clock, regional designations, and the consent amendments defeated in committee",
+          "Nation capacity, the sovereign wealth fund vote, and the BHP Foundation partnership",
+          "Cariboo impacts on ranchers and resource households, and the KSM reconsideration as a test"
+        ],
+        "sources": [
+          {
+            "title": "DRIPA repeal won’t erase Aboriginal rights, Pam Palmater says",
+            "url": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Indigenous Lands & Innovation",
+    "signals": {
+      "degraded:script/roundup-echo": "degrade() row: 2 deep dive line(s) still retell the roundup after polish, e.g. \"The Vancouver Sun piece says constitutional experts read the notwithstanding clause as not reac",
+      "degraded:script/roundup-order": "degrade() row: 2 story(ies) still aired after a later block after 2 repair passes",
+      "degraded:script/territory-check": "degrade() row: per-run lookup ceiling (8) reached — 'WLFN' not checked",
+      "citations:deep-dive": "1/4 deep-dive citations matched the script",
+      "storyboard-drift": "the script left its storyboard: 11/16 roundup pairs aired in the plan's order"
+    }
+  },
+  {
     "date": "2026-12-09",
     "title": "Episode Review — Repair Culture & Practical Tech, December 9, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-09.html",
@@ -8850,261 +9193,5 @@
       "theme": "drift"
     },
     "theme": "Repair Culture & Practical Tech"
-  },
-  {
-    "date": "2026-11-10",
-    "title": "Episode Review — Cariboo Signals, November 10, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-10.html",
-    "content_html": "<p class=\"meta\">Focus: Agriculture &amp; Ranching (week 1 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/42779921268\">42779921268</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Run went through on schedule with no fallbacks needed</h3>\n<p>The primary run started at 1:05 AM Pacific and finished at 1:32 AM Pacific with no minutes late. Both fallback slots were scheduled at 2:05 AM and 3:05 AM Pacific; the 2:05 AM fallback completed as well. Nothing needed rescue. The third run, at 3:05 AM Pacific, is this review's own run and is still in progress.</p>\n\n<h3>Script came in under target, then shipped at 3791 words</h3>\n<p>The first draft was 2825 words against a 3400-word target. It was sent back for one expand pass and shipped at 3791 words, above target. The expand pass overshot rather than landing at the target, so the shipped length is the final number to track, not the first draft.</p>\n<p>Two deep dives aired, and Casey's share of deep-dive words was 44 percent. Of the roundup citations, 12 of 18 matched. The debate question is about forestry money and restart priority going to incumbent mill operators versus newcomers, and how to reconcile federal and Nation review processes.</p>\n\n<h3>Roundup dropped 35 stories to the airtime budget</h3>\n<p>35 stories were cut from the roundup pool by the airtime budget under NEWS_ROUNDUP_COUNT. This is by design: the pool is larger than one segment can air, and a cut story can resurface on a better-matched day. The roundup citation match of 12 of 18 is the figure to watch alongside it, since it describes only the stories that aired.</p>\n<p>Change NEWS_ROUNDUP_COUNT in the config only if the cut count stays this high across several nights and the stories being dropped are ones the maintainer wants aired.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>2 articles</td></tr>\n<tr><td>Script</td><td>1 pattern hit(s), voice ratio 0.81, 3791 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 44% of the words</td></tr>\n<tr><td>Audio</td><td>23.5 min</td></tr>\n<tr><td>Audio size</td><td>21.5 MB</td></tr>\n<tr><td>Citations matched</td><td>12/18 roundup, 2/2 deep dive</td></tr>\n<tr><td>Feed</td><td>286 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>80,236</td></tr>\n<tr><td>API calls</td><td>22 total: claude 12 · brave-search 4 · brave-answers 4 · kagi-extract 2</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-10T10:05:59+00:00",
-    "metrics": {
-      "audio_minutes": 23.5,
-      "script_words": 3791,
-      "tell_hits": 1,
-      "roundup_cite_pct": 66.7,
-      "deep_dive_cite_pct": 100.0
-    },
-    "summary": {
-      "level": "good",
-      "label": "Shipped clean",
-      "summary": "Nothing broke and nothing fell back.",
-      "theme": "",
-      "kpis": [
-        [
-          "Episode",
-          "23.5 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,791",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "12/18 · 2/2",
-          "roundup · deep dive"
-        ],
-        [
-          "Done at",
-          "1:32 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [],
-      "cycle": [
-        {
-          "date": "2026-11-09",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 4,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-10",
-          "day": "Tue",
-          "today": true,
-          "theme": "Working Lands & Industry",
-          "focus": "Agriculture & Ranching",
-          "week": 1,
-          "of": 4,
-          "next": "Forestry & Timber",
-          "event": null
-        },
-        {
-          "date": "2026-11-11",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 4,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-12",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Governance, Title & Treaty",
-          "week": 1,
-          "of": 4,
-          "next": "Language & Culture",
-          "event": null
-        },
-        {
-          "date": "2026-11-13",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 3,
-          "next": "Wildfire & Climate Resilience",
-          "event": null
-        },
-        {
-          "date": "2026-11-14",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-15",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 4,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "Is it fair to help the people who are already helping?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://elpais.com/economia/2026-11-06/el-mecanismo-para-retirar-parte-de-la-produccion-de-aceite-satisface-a-los-productores-y-disgusta-a-la-industria-del-envasado.html",
-          "title": "[elpais.com] Spain orders olive mills to store 12% of olive oil output until September 2027",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://meatingplace.com/turkeys-remain-under-hpai-pressure-cases-surge-in-northwest-cattle/",
-          "title": "[meatingplace.com] H5N1 detections hit 40 Washington dairy herds as cases surge",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://agrointel.ro/362463/agri4future-romania-obiectiv-2035-conferinta-nationala-a-clubului-fermierilor-romani-a-reunit-peste-500-de-participanti",
-          "title": "[agrointel.ro] Romanian farmers press for post-2027 EU farm policy and investment",
-          "source": "",
-          "theme_pct": 98,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.woodbusiness.ca/cfo-welcomes-federal-forest-investment-while-calling-for-private-forests-to-be-part-of-the-solution/",
-          "title": "[Canadian Forest Industries] CFO welcomes federal forest investment while calling for private forests to be part of the solution",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/it-takes-more-than-great-genetics-secan-at-50/",
-          "title": "[RealAgriculture] It takes more than great genetics: SeCan at 50",
-          "source": "",
-          "theme_pct": 96,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/fa-rba-ttrad-la-nsamhet-fa-r-lantbruket-inom-mja-lk-gris-och-na-t-fortsatt-tufft-fa-r-va-xtodling",
-          "title": "[dagenslantbruk.se] Swedish farm survey finds smaller dairy producers plan exits",
-          "source": "",
-          "theme_pct": 96,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.farmersweekly.co.nz/technology/ai-cow-monitoring-technology-gains-ground-on-nz-dairy-farms/",
-          "title": "[farmersweekly.co.nz] Farm technology advances in dairy monitoring, milking and livestock drone trials",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/a-ngs-och-betesmarkernas-naturva-rden-a-r-stabila-med-smajpy-skillnader-a-ver-tid",
-          "title": "[dagenslantbruk.se] Farmers urged to tailor grazing to grassland recovery and climate",
-          "source": "",
-          "theme_pct": 95,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.smallfarmcanada.ca/news/pei-farmers-can-dispose-of-old-pesticides-and-livestock-medi/",
-          "title": "[Small Farm Canada] PEI Farmers Can Dispose of Old Pesticides and Livestock Medications for Free",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.americanagnetwork.com/2026/11/03/usda-invests-nearly-4-million-to-expand-kansas-meat-processing-capacity-strengthen-competition-and-support-american-ranchers/",
-          "title": "[americanagnetwork.com] USDA moves nearly $4 million to expand Kansas meat processing",
-          "source": "",
-          "theme_pct": 93,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.farmersweekly.co.nz/lifestyle/rural-lifestyle-leisure/from-celery-to-sunflowers-family-farm-finds-new-ways-to-thrive/",
-          "title": "[farmersweekly.co.nz] Farmers turn to visitor attractions, seed processing and mixed crops for income",
-          "source": "",
-          "theme_pct": 91,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.jeuneafrique.com/1859308/societe/lutte-contre-lorpaillage-illegal-en-guinee-pourquoi-loffensive-de-mamadi-doumbouya-tend-les-relations-avec-laes/",
-          "title": "[jeuneafrique.com] Guinea’s Siguiri gold crackdown sends West African miners into Mali",
-          "source": "",
-          "theme_pct": 91,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://thetyee.ca/News/2026/11/09/Mystery-Vital-Vanishing-Cottonwoods/",
-          "title": "[The Tyee] The Mystery of the Vital, Vanishing Cottonwoods",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://thetyee.ca/News/2026/10/29/What-Will-Happen-BC-Old-Growth-Conservatives/",
-          "title": "[The Tyee] What Will Happen to BC’s Old Growth Under the Conservatives?",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/farmers-plan-integrerar-med-agronod-lantbrukare-kan-ajpyteranva-nda-data-och-fajpy-sa-krare-va-xtskydd",
-          "title": "[dagenslantbruk.se] Swedish farm-data tools target paperwork, crop protection and field work",
-          "source": "",
-          "theme_pct": 89,
-          "aired": true
-        }
-      ]
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "drift"
-    },
-    "theme": "Working Lands & Industry"
   }
 ]
