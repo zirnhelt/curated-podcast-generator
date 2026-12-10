@@ -941,3 +941,15 @@ answer whenever the headline asks a question, and both script prompts (cached sy
 carry POINT BEFORE HOOK: the answer comes before the event or anecdote that prompted it, and the
 reaction rests on that answer. About 50 more tokens in the cached system prompt.
 
+## A story's outlet is credited inside the telling (2026-12-09, the producer's call on 12-08's note)
+
+On 2026-12-08 five roundup stories ended on a credit sentence of their own (the outlet "has the
+story", "carried it", "the report is from" it) where the week before named the outlet once, inside
+the telling; the producer heard the citing grow less subtle. No prompt had changed since 12-04, so
+it was the model's habit. Both script prompts now carry CREDIT INSIDE THE TELLING: name the outlet
+once, where its reporting comes in, inside a sentence that tells the story, never as a closing
+credit. The fixed sign-off forms joined `hard_banned`, so they are listed as burned phrases and any
+that survive are rewritten by the sentence-level scrub (a few hundred Haiku tokens, only on a hit);
+a bare "<outlet> reports." at the end of a turn can't be matched as a phrase, so it is counted as the
+soft pattern `outlet_signoff` (allowance 0) for the review to see.
+
