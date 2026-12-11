@@ -7444,6 +7444,10 @@ _SUBJECT_STOPWORDS = _PRIOR_COVERAGE_STOPWORDS | frozenset({
 })
 
 
+# A federal bill (C-39, S-5); a provincial "Bill 15" is not unique across provinces.
+_BILL_NUMBER_RE = re.compile(r"(?<![\w-])[cs]-\d{1,3}(?![\w-])")
+
+
 def _title_subject_keys(article: dict) -> set:
     """Adjacent content-word pairs in a headline, for same-subject detection.
 
@@ -7451,12 +7455,14 @@ def _title_subject_keys(article: dict) -> set:
     at the top and three at the end: no discipline matched a phone and Cohere's
     0.85 same-story bar separates six angles on one product. Every headline
     shared "iphone duo". Place names are left out — two Williams Lake stories
-    are two stories.
+    are two stories. A federal bill number names one subject on its own
+    ("c-39"): the word split read "Bill C-39" as "c" and "39" and dropped
+    both, and two C-39 stories aired eight stories apart (2026-12-10).
     """
     title = re.sub(r'^\W*\[[^\]]*\]\s*', '', html_lib.unescape(article.get('title', ''))).lower()
+    keys = set(_BILL_NUMBER_RE.findall(title))
     words = re.findall(r"[a-z0-9][a-z0-9'’]*", title)
     places = {p.lower() for p in CONFIG['podcast'].get('local_places', [])}
-    keys = set()
     for a, b in zip(words, words[1:]):
         if (len(a) < 3 or len(b) < 3
                 or a in _SUBJECT_STOPWORDS or b in _SUBJECT_STOPWORDS):
@@ -8232,8 +8238,16 @@ def storyboard_flow(script: str, roundup: list, plan: dict | None) -> dict | Non
     for b in (plan.get("deep_dive") or {}).get("beats") or []:
         words = _significant_words(f"{b.get('claim', '')} {b.get('evidence', '')}")
         aired.append(bool(words) and len(words & dd_words) / len(words) >= STORYBOARD_BEAT_AIRED_OVERLAP)
+    # A folded report "kept" its fold when no turn of its own mentions it, or
+    # the first one is its lead's turn or the next (2026-12-10 aired two folded
+    # APTN reports 10 and 15 turns after their leads, as stories of their own).
+    lead_turn = {a.get("title", ""): p for a, p in zip(roundup, pos) if not a.get("_merged_into")}
+    folded = [(p, lead_turn.get(a["_merged_into"])) for a, p in zip(roundup, pos)
+              if a.get("_merged_into")]
+    kept = sum(1 for p, lead in folded if p is None or lead is None or 0 <= p - lead <= 1)
     return {"in_order": sum(1 for p, q in pairs if p <= q), "pairs": len(pairs),
             "named": named, "bridges": max(len(stories) - 1, 0), "beats": aired,
+            "folds": len(folded), "folds_kept": kept,
             "roundup": [{"title": a.get("title", ""), "turn": p, "merged": bool(a.get("_merged_into"))}
                         for a, p in zip(roundup, pos)]}
 
@@ -8255,7 +8269,8 @@ def storyboard_flow_line(script: str, roundup: list, plan: dict | None,
         return "🧩 Storyboard flow: unplanned"
     return (f"🧩 Storyboard flow: roundup in plan order {flow['in_order']}/{flow['pairs']}, "
             f"bridges named {flow['named']}/{flow['bridges']}; "
-            f"deep dive beats aired {sum(flow['beats'])}/{len(flow['beats'])}")
+            f"deep dive beats aired {sum(flow['beats'])}/{len(flow['beats'])}; "
+            f"folds kept {flow.get('folds_kept', 0)}/{flow.get('folds', 0)}")
 
 
 def check_roundup_order(script: str, ordered_articles: list) -> list:
@@ -11374,6 +11389,7 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
         degrade("script/storyboard",
                 f"deep dive plan has {len(plan['deep_dive']['beats'])} beat(s)")
     _locals_first(plan, roundup_articles)
+    _subjects_together(plan, roundup_articles)
     _unbookend_kicker(plan, roundup_articles)
     return plan
 
@@ -11430,6 +11446,53 @@ def _locals_first(plan: dict, roundup_articles: list) -> None:
     stories[:] = reordered
     print(f"🗂️  Storyboard: non-local stor(ies) {jumped} planned among the local ones; "
           "moved behind them")
+
+
+def _subjects_together(plan: dict, roundup_articles: list) -> None:
+    """Move a story up beside an earlier story on the same subject (`_shares_subject`).
+
+    2026-12-10 planned the two Bill C-39 stories at positions 1 and 9, though
+    the prompt asks for one subject's stories to air together. Runs after
+    `_locals_first`: never into the local block, so a story whose twin is local
+    goes directly after it, and never the kicker (`_unbookend_kicker` moves
+    that). Bridges as there: a story whose next story changed gets a clean
+    pivot, and the twin it now follows says so.
+    """
+    groups, _ = _storyboard_groups(plan, len(roundup_articles))
+    if groups is None:
+        return
+    stories = plan["roundup"]["stories"]
+    members = {id(st): [roundup_articles[i - 1] for i in g] for st, g in zip(stories, groups)}
+    blocks = {id(st): {a.get('_roundup_block') for a in members[id(st)]} for st in stories}
+
+    def shares(s: dict, t: dict) -> bool:
+        return any(_shares_subject(a, b) for a in members[id(s)] for b in members[id(t)])
+
+    n_local = sum(1 for st in stories if 'local' in blocks[id(st)])
+    old_next = {id(st): nxt for st, nxt in zip(stories, stories[1:] + [None])}
+    handoff = stories[-1].get("bridge_to_next", "")
+    order, moved = list(stories), []
+    for st in stories:
+        pos = order.index(st)
+        if blocks[id(st)] & {'local', 'kicker'}:
+            continue
+        twins = [i for i, other in enumerate(order[:pos]) if shares(other, st)]
+        if not twins:
+            continue
+        at = max(twins[-1] + 1, n_local)
+        if at >= pos:
+            continue
+        order.insert(at, order.pop(pos))
+        moved.append(st.get("n"))
+    if not moved:
+        return
+    for st, nxt in zip(order, order[1:] + [None]):
+        if old_next[id(st)] is not nxt:
+            st["bridge_to_next"] = (handoff if nxt is None
+                                    else "same subject, next angle" if shares(st, nxt)
+                                    else "clean pivot")
+    stories[:] = order
+    print(f"🗂️  Storyboard: stor(ies) {moved} moved up beside an earlier story on the same subject")
 
 
 def _unbookend_kicker(plan: dict, roundup_articles: list) -> None:

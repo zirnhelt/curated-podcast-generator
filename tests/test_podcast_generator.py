@@ -8597,6 +8597,17 @@ class TestSameSubjectAndKicker:
         keys = [pg._title_subject_keys({"title": t}) for t in self.IPHONE]
         assert all("iphone duo" in k for k in keys)
 
+    def test_a_federal_bill_number_is_a_subject(self):
+        """2026-12-10: "Bill C-39" split into "c" and "39" and two C-39 stories
+        shared no subject."""
+        import podcast_generator as pg
+        protest = {"title": "[My Cariboo Now] B.C. protesters urge senators to reject Bill C-39"}
+        passage = {"title": "[The Tyee] Corporations Win, Nature Loses: Carney's Liberals Pass Bill C-39"}
+        assert pg._shares_subject(protest, passage)
+        assert not pg._shares_subject({"title": "Senate passes Bill S-5"},
+                                      {"title": "Commons debates Bill C-5"})
+        assert not any("-19" in k for k in pg._title_subject_keys({"title": "COVID-19 cases rise"}))
+
     def test_place_names_and_generic_pairs_are_not_a_subject(self):
         import podcast_generator as pg
         a = {"title": "[Tribune] Williams Lake council approves budget"}
@@ -8758,11 +8769,57 @@ class TestApplyStoryboardOrder:
             pg._locals_first(plan, self._arts())
             assert plan == before
 
+    def test_a_story_on_an_earlier_subject_moves_up_beside_it(self, monkeypatch):
+        import podcast_generator as pg
+        seen = []
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: seen.append(detail))
+        arts = self._arts()
+        plan = self._kicker_plan([1, 2, 3, 4, 5], repeats=0)
+        pg._subjects_together(plan, arts)
+        stories = plan["roundup"]["stories"]
+        assert [s["n"] for s in stories] == [1, 2, 4, 3, 5]
+        assert [s["bridge_to_next"] for s in stories] == [
+            "from 1", "same subject, next angle", "clean pivot", "clean pivot", "handoff"]
+        assert [a["title"] for a in pg.apply_storyboard_order(plan, arts)][1:3] == [
+            "iPhone Duo teardown", "iPhone Duo screens crack"]
+        assert not seen
+
+    def test_a_twin_of_a_local_story_airs_right_after_the_locals(self):
+        # 2026-12-10: the local Bill C-39 protest led, and The Tyee's C-39
+        # piece was planned eight stories later.
+        import podcast_generator as pg
+        arts = [{"title": "[My Cariboo Now] B.C. protesters urge senators to reject Bill C-39",
+                 "_roundup_block": "local"},
+                {"title": "[Quesnel Cariboo Observer] New officer joins Quesnel RCMP",
+                 "_roundup_block": "local"},
+                {"title": "[My Cariboo Now] North District RCMP warns of fraud schemes",
+                 "_roundup_block": "local"},
+                {"title": "[Castanet] AFN chiefs vote down sovereign wealth fund",
+                 "_roundup_block": "theme"},
+                {"title": "[The Tyee] Corporations Win, Nature Loses: Carney's Liberals Pass Bill C-39",
+                 "_roundup_block": "theme"},
+                {"title": "[Eagle Feather News] Astrophysicist uncovers star knowledge",
+                 "_roundup_block": "kicker"}]
+        plan = self._kicker_plan([1, 2, 3, 4, 5, 6], repeats=0)
+        pg._subjects_together(plan, arts)
+        assert [s["n"] for s in plan["roundup"]["stories"]] == [1, 2, 3, 5, 4, 6]
+
+    def test_locals_and_the_kicker_are_never_moved_by_subject(self):
+        import podcast_generator as pg
+        arts = self._arts()
+        arts[3]["_roundup_block"] = "kicker"     # the iPhone twin is the kicker
+        arts[4]["_roundup_block"] = "standalone"
+        plan = self._kicker_plan([1, 2, 3, 5, 4], repeats=0)
+        before = json.loads(json.dumps(plan))
+        pg._subjects_together(plan, arts)
+        assert plan == before
+
     def test_the_storyboard_repairs_the_plan_before_the_prompt_sees_it(self, monkeypatch):
         import podcast_generator as pg
         calls = []
         monkeypatch.setattr(pg, "_locals_first", lambda plan, arts: calls.append("locals"))
         monkeypatch.setattr(pg, "_unbookend_kicker", lambda plan, arts: calls.append("kicker"))
+        monkeypatch.setattr(pg, "_subjects_together", lambda plan, arts: calls.append("subjects"))
         monkeypatch.setattr(pg, "STORYBOARD_BATCH", False)
         plan = {"roundup": {"opening_frame": "f", "stories": [], "handoff": "h"},
                 "deep_dive": {"central_question": "q", "beats": [{"claim": "a"}, {"claim": "b"}]}}
@@ -8771,7 +8828,7 @@ class TestApplyStoryboardOrder:
                             lambda client, **kw: _response("end_turn", [_text_block(json.dumps(plan))]))
         monkeypatch.setattr(pg, "_truncated", lambda r: False)
         pg.storyboard_script([{"title": "s"}], "1. s", "deep", "Theme", "lens", "", "", "Monday")
-        assert calls == ["locals", "kicker"]
+        assert calls == ["locals", "subjects", "kicker"]
 
     def test_folded_story_renders_under_its_lead(self, monkeypatch, tmp_path):
         import podcast_generator as pg
@@ -9231,7 +9288,7 @@ class TestStoryboardFlowLine:
                  {"claim": "Strathcona wants rail to Prince Rupert", "evidence": "250,000 barrels a day"}]
         line = pg.storyboard_flow_line(self.SCRIPT, self.ROUNDUP, self._plan(beats))
         assert line == ("🧩 Storyboard flow: roundup in plan order 2/2, bridges named 1/2; "
-                        "deep dive beats aired 2/2")
+                        "deep dive beats aired 2/2; folds kept 0/0")
         assert "storyboard-drift" not in er.run_signals(
             {"storyboard_flow": er.scan_log(line)["storyboard_flow"]})
 
@@ -9255,6 +9312,19 @@ class TestStoryboardFlowLine:
         assert flow["roundup"][0]["title"] == self.ROUNDUP[2]["title"]
         assert flow["beats"] == [True, False]
         assert flow["roundup"][0]["merged"] is False
+
+    def test_folds_kept_count_a_folded_report_that_aired_apart(self):
+        """2026-12-10 aired two reports the plan had folded into earlier stories
+        as stories of their own, turns later."""
+        import podcast_generator as pg
+        lead = self.ROUNDUP[0]["title"]
+        roundup = [dict(self.ROUNDUP[0]),
+                   dict(self.ROUNDUP[1], _merged_into=lead),   # next turn: kept
+                   dict(self.ROUNDUP[2], _merged_into=lead)]   # two turns on: apart
+        flow = pg.storyboard_flow(self.SCRIPT, roundup, self._plan([]))
+        assert (flow["folds_kept"], flow["folds"]) == (1, 2)
+        assert pg.storyboard_flow_line(self.SCRIPT, roundup, self._plan([]), flow).endswith(
+            "; folds kept 1/2")
 
     def test_flow_payload_unplanned(self):
         import podcast_generator as pg
