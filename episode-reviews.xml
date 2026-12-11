@@ -5,7 +5,53 @@
     <link>https://zirnhelt.github.io/curated-podcast-generator</link>
     <description>A daily editorial review of the Cariboo Signals generation run: what it produced, what failed, and what it chose instead.</description>
     <language>en-ca</language>
-    <lastBuildDate>Thu, 10 Dec 2026 10:06:15 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 10:08:15 +0000</lastBuildDate>
+    <item>
+      <title>Episode Review — Wild Spaces &amp; Outdoor Life, December 11, 2026</title>
+      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-11.html</link>
+      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-11.html</guid>
+      <pubDate>Fri, 11 Dec 2026 10:08:15 +0000</pubDate>
+      <description>&lt;p class="meta"&gt;Theme: Wild Spaces &amp;amp; Outdoor Life. Focus: Wildfire &amp;amp; Climate Resilience (week 1 of 4).&lt;/p&gt;
+
+&lt;div class="verdict lvl-bad"&gt;&lt;span class="icon" aria-hidden="true"&gt;✕&lt;/span&gt;&lt;div&gt;&lt;strong&gt;No episode&lt;/strong&gt;No run produced an episode today.&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class="actions"&gt;
+&lt;li&gt;&lt;strong&gt;Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;failed: Primary (1:05 AM Pacific) — Cloudflare scheduler, Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Both scheduled runs failed, and the third is this review's own run&lt;/h3&gt;
+&lt;p&gt;The primary run created at 1:05 AM Pacific finished at 1:19 AM Pacific with a conclusion of failure. Fallback 1, created at 2:05 AM Pacific, finished at 2:07 AM Pacific, also failed. Fallback 2, created at 3:05 AM Pacific, is the run producing this review and has no conclusion yet. The fallback schedule fired on time both times, so the scheduler is not the cause. The failures are inside the pipeline itself.&lt;/p&gt;
+&lt;p&gt;The facts record no reason for either failure and no step-level error, so the cause cannot be named from this review. The only step flagged as slow is the repository checkout, which succeeded in 65.0 seconds. That is a timing observation, not an explanation of why the runs failed. Open the failed run logs at run ID 48741732197 and run ID 48750802047 to find the failing step.&lt;/p&gt;
+&lt;p&gt;Anthropic input tokens are recorded as 0, and the API calls by service field is empty. Spend is 0.00 USD. Nothing reached the model services, so the failure happened before any paid call was made. Check the earliest failed step in run 48741732197 to see whether it is a configuration or credential problem.&lt;/p&gt;
+
+&lt;h3&gt;Focus cycle is on week 1 of 4, Wildfire &amp; Climate Resilience&lt;/h3&gt;
+&lt;p&gt;The configured theme is Wild Spaces &amp; Outdoor Life. The current focus is Wildfire &amp; Climate Resilience, in week 1 of a 4-week cycle. Under the configuration as given, this focus is meant to shape the episodes this week. Because both scheduled runs failed, no episode carrying this focus was produced tonight, so the focus has not reached listeners yet.&lt;/p&gt;
+&lt;p&gt;Confirm the focus rotation logic in the scheduler configuration before the next run, so that week 1 of the cycle is not consumed by a run that never published.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The episode keeps the plan's central question, stances, and landing, but it drops the planned Pear Lake evacuation pushback and the Cariboo beat is rendered as a local-exposure argument rather than a stated likely effect. Several plan items (Carney target, COP31, Argenta, Squamish) aired in the roundup as planned, while extra material like the 100 Mile House peer group spotlight and Reuters probab&lt;/p&gt;
+
+&lt;h3&gt;The day's triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;failure&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;failure&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;}&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.00 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+    </item>
     <item>
       <title>Episode Review — Indigenous Lands &amp; Innovation, December 10, 2026</title>
       <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-10.html</link>
@@ -1775,53 +1821,6 @@
 &lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;288 episodes&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;80,043&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;30 total: claude 14 · kagi-extract 7 · brave-search 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;</description>
-    </item>
-    <item>
-      <title>Episode Review — Cariboo Signals, November 11, 2026</title>
-      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-11.html</link>
-      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-11.html</guid>
-      <pubDate>Wed, 11 Nov 2026 10:05:58 +0000</pubDate>
-      <description>&lt;p class="meta"&gt;Focus: Maker &amp;amp; Repair (week 1 of 4). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/42984275815"&gt;42984275815&lt;/a&gt;.&lt;/p&gt;
-
-&lt;div class="verdict lvl-good"&gt;&lt;span class="icon" aria-hidden="true"&gt;✓&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped clean&lt;/strong&gt;Nothing broke and nothing fell back.&lt;/div&gt;&lt;/div&gt;
-
-&lt;h2&gt;What to do&lt;/h2&gt;
-&lt;p&gt;Nothing. The run needs no follow-up.&lt;/p&gt;
-
-&lt;h2&gt;What happened&lt;/h2&gt;
-&lt;h3&gt;Two runs timed out and one fallback was needed before the scheduler succeeded&lt;/h3&gt;
-&lt;p&gt;The primary run at 1:05 AM Pacific and the first fallback at 2:05 AM Pacific both completed with a success conclusion, and this review is running on the second fallback at 3:05 AM Pacific. The primary run finished at 1:31 AM Pacific; the first fallback finished at 2:05 AM Pacific with zero minutes late.&lt;/p&gt;
-&lt;p&gt;The scheduler did not require the second fallback to produce the episode. Nothing in the facts says why the earlier triggers were needed, so the cause is not established here. Check the primary and fallback run logs at the URLs in the run record before changing the schedule.&lt;/p&gt;
-
-&lt;h3&gt;The first draft fell short of target and was expanded once&lt;/h3&gt;
-&lt;p&gt;The script's first draft came in at 2,469 words against a target of 3,400. The pipeline sent it back for one expand pass, and the script that shipped was 3,381 words. That leaves it 19 words under target, which the pipeline treats as intended for a thin day. It is a problem only if the word count drops below SHORT_EPISODE_WORDS, which the facts do not report as triggered.&lt;/p&gt;
-&lt;p&gt;The roundup pool still lost 39 stories to the airtime budget. The roundup pool is larger than one segment can air, so this is by design, but the thin first draft and the 39 cut stories together point to a pool that is larger than the target word count can carry. If the expand pass keeps needing to fill gaps, consider raising NEWS_ROUNDUP_COUNT or lowering the airtime budget so the draft meets target without an extra pass.&lt;/p&gt;
-
-&lt;h3&gt;The day's triggers&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;h3&gt;What shipped&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;1 articles&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.82, 3381 words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 46% of the words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;20.3 min&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;18.6 MB&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;17/18 roundup, 1/1 deep dive&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;287 episodes&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;72,629&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;23 total: claude 11 · kagi-extract 5 · brave-answers 4 · brave-search 3&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description>
     </item>

@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-17..2026-12-10) — 4 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-11) — 5 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -53,6 +53,15 @@ close one; it comes back only if the reviews raise it 2 more times._
       Brave API call sequence to confirm whether thin article bodies or budget exhaustion
       degraded the deep dive's source alignment. (signal `citations:deep-dive`; seen in 3
       reviews, latest 2026-12-10)
+- [ ] **Script generation failed in the primary and first fallback run but succeeded in the
+      second fallback.** The Generate episode script step failed after 92 seconds in both the
+      primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run
+      36840498673), causing both runs to conclude as failures. The same step succeeded in
+      Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state
+      what caused the failures or what changed between attempts. Check the error logs from runs
+      36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy
+      timeout or rate limit) or a code issue that the third attempt avoided by accident. (signal
+      `run-failed`; seen in 2 reviews, latest 2026-12-11)
 - [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
       three deep dive lines still retold the roundup after polish, including the Arc A750
       tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove
