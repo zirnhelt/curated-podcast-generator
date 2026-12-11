@@ -810,6 +810,39 @@ class TestMaskedBraces:
         assert facts["spend"][0] == "64,627"
 
 
+class TestFailedRunCause:
+    """2026-12-11: OpenAI's prepaid balance hit zero mid-render on all three
+    rungs. The log said so; the review said the facts recorded no reason."""
+
+    LOG = ("2026-12-11T09:07:30.1Z ❌ Error generating audio with music: Error code: 429 - "
+           "***'error': ***'message': 'You have no credits remaining.', "
+           "'type': 'insufficient_quota'***\n"
+           "2026-12-11T09:07:30.2Z 💳 OpenAI billing quota exceeded — skipping audio generation\n"
+           "2026-12-11T09:07:42.1Z ##[error]Process completed with exit code 79.\n")
+
+    def test_the_exit_code_and_the_credit_wall_are_read(self):
+        facts = episode_review.scan_log(self.LOG)
+        assert facts["exit_code"] == 79
+        assert facts["credit_wall"] == "OpenAI billing quota exceeded"
+
+    def test_run_failed_names_the_cause(self):
+        facts = dict(episode_review.scan_log(self.LOG),
+                     runs=[{"trigger": "Primary", "conclusion": "failure"}])
+        detail = episode_review.run_signals(facts)["run-failed"]
+        assert detail == ("failed: Primary; exit 79: a provider is out of credits; only a "
+                          "top-up restores service (OpenAI billing quota exceeded)")
+
+    def test_an_unknown_exit_adds_nothing(self):
+        facts = {"exit_code": 1, "runs": [{"trigger": "Primary", "conclusion": "failure"}]}
+        assert episode_review.run_signals(facts)["run-failed"] == "failed: Primary"
+
+    def test_the_meanings_track_the_pipeline_codes(self):
+        import podcast_generator as pg
+        codes = {getattr(pg, n) for n in dir(pg) if n.startswith("EXIT_")
+                 and isinstance(getattr(pg, n), int) and 75 <= getattr(pg, n) <= 79}
+        assert set(episode_review.EXIT_MEANINGS) == codes
+
+
 class TestVerdictAndActions:
     RUN_OK = {"trigger": "Primary", "conclusion": "success", "created": "1:05 AM Pacific"}
 
