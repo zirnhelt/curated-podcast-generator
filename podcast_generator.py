@@ -12605,7 +12605,7 @@ def parse_script_into_segments(script):
 # Periods that do not end a sentence: initialisms (B.C., U.S.), titles and
 # a.m./p.m. A real sentence that happens to end on one only loses a split point.
 _ABBREVIATION_END_RE = re.compile(
-    r"(?:\b[A-Z]\.){2,}$|\b(?:St|Dr|Mr|Mrs|Ms|Mt|Ft|No|Jr|Sr|vs|Inc|Ltd|Co)\.$"
+    r"(?:\b[A-Z]\.){2,}$|\b(?:St|Dr|Mr|Mrs|Ms|Mt|Ft|No|Jr|Sr|vs|Inc|Ltd|Co|Cpl|Cst|Sgt)\.$"
     r"|\b(?:a\.m|p\.m|e\.g|i\.e)\.$"
 )
 
