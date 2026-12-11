@@ -825,12 +825,29 @@ class TestFailedRunCause:
         assert facts["exit_code"] == 79
         assert facts["credit_wall"] == "OpenAI billing quota exceeded"
 
-    def test_run_failed_names_the_cause(self):
-        facts = dict(episode_review.scan_log(self.LOG),
-                     runs=[{"trigger": "Primary", "conclusion": "failure"}])
+    RUNS = [{"trigger": "Primary (1:05 AM Pacific) — Cloudflare scheduler", "conclusion": "failure"},
+            {"trigger": "Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler", "conclusion": "failure"}]
+
+    def test_run_failed_names_the_cause_for_the_run_it_read(self):
+        """Only the newest failed run's log is read, so the cause names that run."""
+        facts = dict(episode_review.scan_log(self.LOG), runs=self.RUNS,
+                     log_trigger=self.RUNS[1]["trigger"])
         detail = episode_review.run_signals(facts)["run-failed"]
-        assert detail == ("failed: Primary; exit 79: a provider is out of credits; only a "
-                          "top-up restores service (OpenAI billing quota exceeded)")
+        assert detail.endswith("; Fallback 1 exited 79: a provider is out of credits; only a "
+                               "top-up restores service (OpenAI billing quota exceeded)")
+
+    def test_a_script_stage_wall_reported_as_exit_1_is_still_named(self):
+        """The workflow turns the script stage's 79 into 1; its 🛑 line says why."""
+        log = ("2026-12-11T08:06:01.1Z 🛑 OpenAI TTS: credit balance exhausted.\n"
+               "2026-12-11T08:06:01.2Z    Skipping today's episode: no script, no Brave "
+               "enrichment, no TTS spend.\n"
+               "2026-12-11T08:06:02.0Z ##[error]Process completed with exit code 1.\n")
+        facts = dict(episode_review.scan_log(log), runs=self.RUNS[:1],
+                     log_trigger=self.RUNS[0]["trigger"])
+        assert facts["budget_abort"] == "OpenAI TTS: credit balance exhausted"
+        assert episode_review.run_signals(facts)["run-failed"].endswith(
+            "; Primary stopped at a money wall (OpenAI TTS: credit balance exhausted)")
+        assert "uncaught" not in episode_review._MEANS["exit_code"]
 
     def test_an_unknown_exit_adds_nothing(self):
         facts = {"exit_code": 1, "runs": [{"trigger": "Primary", "conclusion": "failure"}]}
