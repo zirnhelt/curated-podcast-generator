@@ -156,6 +156,17 @@ for the Conservatives". No nation was named. Four faults stacked:
 - **`native_land_cache.json` was never committed**, so "one lookup ever" was one lookup per
   night, and names spent the 8-lookup ceiling before real places were reached. It rides the
   script commit now.
+- **The geocoder was asked worldwide** (2026-12-10). With `count=10` and no country, the ten
+  Vernons that came back were in Texas, Alabama, France and New York, so Vernon, B.C. was
+  cached as no place. Of 45 B.C. towns tried that night, 8 never resolved: Vernon, Nelson,
+  Houston, Hope, Princeton, Clinton, Creston and Sidney, all with the B.C. filter applied to
+  results that held no B.C. town. The query now carries `countryCode=CA` (the B.C. and
+  exact-name checks stay). Of the 97 names then cached as unresolved, only `vernon` resolved
+  under the new query; that entry was dropped so the next mention looks it up again. A
+  geocoder request that fails raises `GeocoderUnavailable` and caches nothing, as a failed
+  Native Land request already did. The same night spent a lookup on "RCMP" and reached the
+  ceiling on "WLFN" (Williams Lake First Nation's initials): an all-capitals candidate is
+  never a place.
 
 The responses were also mojibake ("Miâkmaâki", "KâÃ³moks"): Native Land sends no charset and
 `r.json()` decoded Latin-1, which would make a correct `Tŝilhqot’in` territory unmatchable.

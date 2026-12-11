@@ -145,10 +145,23 @@ def _get_json(url: str, params: Dict):
     return None
 
 
+class GeocoderUnavailable(Exception):
+    """The geocoder could not be asked, so the place is unknown, not unresolved."""
+
+
 def geocode_place(place: str) -> Optional[Dict]:
-    """Resolve a place name to {lat, lon, name, admin1, country}, or None."""
+    """Resolve a place name to {lat, lon, name, admin1, country}, or None.
+
+    Asked for Canada only. Worldwide, the top ten "Vernon"s were in Texas,
+    Alabama, France and New York, and Vernon, BC was not among them, so a BC
+    town that shares its name with bigger places elsewhere (Nelson, Houston,
+    Hope, Princeton, Clinton, Creston, Sidney) came back as no place at all
+    (2026-12-10). Raises GeocoderUnavailable when the request itself failed.
+    """
     data = _get_json(GEOCODE_URL, {"name": place, "count": 10, "language": "en",
-                                   "format": "json"})
+                                   "format": "json", "countryCode": PREFERRED_COUNTRY})
+    if data is None:
+        raise GeocoderUnavailable(place)
     if not data:
         return None
     results = [r for r in (data.get("results") or [])
@@ -239,7 +252,10 @@ def territories_for_place(place: str) -> Optional[List[str]]:
         return None
     _lookups_this_run += 1
 
-    geo = geocode_place(place)
+    try:
+        geo = geocode_place(place)
+    except GeocoderUnavailable:
+        return None  # transport failure — not cached, so it retries tomorrow
     if not geo or geo.get("lat") is None:
         # Not a place, or not a Canadian one. Cached as unresolved so the same
         # capitalized word is not geocoded again every night.
