@@ -1,18 +1,4 @@
 {
-  "2026-09-11": {
-    "timestamp": 1789115262.202533,
-    "date": "2026-09-11",
-    "theme": "Wild Spaces & Outdoor Life",
-    "focus": "recreation-access",
-    "anchor": "lost-when-easier",
-    "central_question": "Deep dive on Wild Spaces & Outdoor Life",
-    "topics_covered": [
-      "fiber",
-      "satellite",
-      "AI",
-      "funding"
-    ]
-  },
   "2026-09-12": {
     "timestamp": 1789201200.62681,
     "date": "2026-09-12",
@@ -2520,6 +2506,34 @@
       "C-39's one-year review clock, regional designations, and the consent amendments defeated in committee",
       "Nation capacity, the sovereign wealth fund vote, and the BHP Foundation partnership",
       "Cariboo impacts on ranchers and resource households, and the KSM reconsideration as a test"
+    ]
+  },
+  "2026-12-11": {
+    "timestamp": 1796977053.211261,
+    "date": "2026-12-11",
+    "theme": "Wild Spaces & Outdoor Life",
+    "focus": "wildfire-resilience",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "Who should hold the duty to have a written evacuation and smoke plan for a Cariboo care home facing wildfire smoke or heat: the facility operator, the health authority, or the community forest and local government?",
+    "riley_position": "The facility operator should own the duty, with community land maps and warnings built into a written plan so the responsibility is named, dated, and shared.",
+    "riley_key_evidence": [
+      "A JAMA Network study of 15,194 U.S. nursing homes found an estimated 91.9 percent had at least one day in 2023 with smoke above the WHO healthy threshold",
+      "Logan Lake's decades of thinning and debris clearing helped crews build fire guards and let air tankers use retardant during the 2021 Tremont Creek fire",
+      "New Zealand committed more than NZD 20 million (about USD 12 million) to El Ni\u00f1o response, and the WMO-reported El Ni\u00f1o forecast gave roughly eight months of lead time with a 90 percent probability"
+    ],
+    "casey_position": "The facility operator should carry the duty with the health authority checking the work, since community forest groups can map fire risk but cannot move residents who need beds.",
+    "casey_key_evidence": [
+      "The nursing-home study found 58.2 percent of facilities hit unhealthy smoke levels on at least one day, and some staff left residents behind",
+      "The UKHSA estimates 5,258 heat-associated deaths in England in summer 2026, the highest since 2016, with a 95 percent range of 4,410 to 6,105",
+      "A survey of 733 Fijian communities found 97 percent faced water shortage or were nearing critical levels, with 92 communities having no supply at all"
+    ],
+    "resolution": "Both agreed the operator should hold the duty, with Riley adding that community maps should be written into the plan so the record is shared; they left open whether community land work can outlast the people who started it and agreed a plan must be tested in a real evacuation before it counts.",
+    "topics_covered": [
+      "Nursing home smoke exposure and evacuation staffing",
+      "UK summer heat deaths and the gap between planning and delivery",
+      "El Ni\u00f1o forecasting lead time and drought response in the Pacific",
+      "Logan Lake community forest and fuel reduction",
+      "Facility-level planning across Williams Lake, Quesnel, and 100 Mile House"
     ]
   }
 }
