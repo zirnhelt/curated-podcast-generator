@@ -1501,3 +1501,35 @@ class TestPlanDiagram:
         monkeypatch.setattr(episode_review, "CITATIONS_GLOB", str(tmp_path / "citations_{date}_*.json"))
         (tmp_path / "citations_2026-11-27_x.json").write_text(json.dumps({"storyboard_aired": self.AIRED}))
         assert episode_review.load_storyboard_aired("2026-11-27") == self.AIRED
+
+
+class TestOpenAIBalance:
+    def _ledger(self, tmp_path, spend=None):
+        p = tmp_path / "openai_balance.json"
+        p.write_text(json.dumps({"start_usd": 9.99, "start_date": "2026-12-11", "spend": spend or {}}))
+        return p
+
+    def test_no_ledger_is_silent(self, tmp_path):
+        assert episode_review.openai_balance("2026-12-11", {}, tmp_path / "none.json") is None
+
+    def test_records_spend_and_counts_episodes_left(self, tmp_path):
+        p = self._ledger(tmp_path, {"2026-12-11": 0.5})
+        out = episode_review.openai_balance(
+            "2026-12-12", {"spend_by_service": {"openai-tts": 0.5}}, p)
+        assert out == [8.99, 17]
+        assert json.loads(p.read_text())["spend"]["2026-12-12"] == 0.5
+
+    def test_failed_render_is_not_a_free_episode(self, tmp_path):
+        p = self._ledger(tmp_path, {"2026-12-11": 0.5})
+        out = episode_review.openai_balance("2026-12-12", {"spend_by_service": {"anthropic": 0.2}}, p)
+        assert out == [9.49, 18]
+        assert "2026-12-12" not in json.loads(p.read_text())["spend"]
+
+    def test_low_balance_raises_the_signal(self):
+        sig = episode_review.run_signals({"openai_balance": [1.2, 2]})
+        assert "openai-balance-low" in sig
+        assert "openai-balance-low" not in episode_review.run_signals({"openai_balance": [8.0, 16]})
+
+    def test_tile_on_the_report(self):
+        tiles = episode_review.kpi_tiles({"openai_balance": [9.68, 31]}, [])
+        assert ("OpenAI TTS left", "~31 episodes", "$9.68 estimated") in tiles
