@@ -628,6 +628,7 @@ def render_numbers_table(facts: dict[str, Any]) -> str:
         row("API calls", "spend", "{1}"),
         row("Anthropic cost", "spend_usd", "${} at list price (estimate)"),
         _cost_by_service_row(facts.get("spend_by_service")),
+        row("OpenAI balance (est.)", "openai_balance", "${:.2f} left, about {} episodes"),
     ]
     rows = [(label, _format_calls(value)) if label == "API calls" else (label, value)
             for label, value in filter(None, rows)]
@@ -669,6 +670,9 @@ _ACTIONS: dict[str, str] = {
                            "script failed to use.",
     "ai-tells-shipped": "Find the phrase in the script. If it recurs, add it to "
                         "<code>config/ai_tells.json</code>.",
+    "openai-balance-low": "Top up OpenAI credits (or turn on auto-recharge), then set "
+                          "<code>start_usd</code> and <code>start_date</code> in "
+                          "<code>podcasts/openai_balance.json</code> to the new balance and today.",
     "voice-ratio": "One host carried the episode. Check the turn split in the script.",
     "storyboard-drift": "The script did not keep to its storyboard. Compare the plan below with the "
                         "script: a dropped beat or a reordered roundup is the script or polish "
@@ -2206,6 +2210,40 @@ def _finding_schema(signals: dict[str, str]) -> dict:
     return schema
 
 
+# The OpenAI prepaid balance is not readable through the API, so it is estimated:
+# the balance at the last top-up minus the TTS spend the review already parses
+# from each night's log. `start_usd`/`start_date` are set by hand after a top-up.
+OPENAI_BALANCE_FILE = Path("podcasts/openai_balance.json")
+OPENAI_LOW_EPISODES = 3  # warn at this many episodes left or fewer
+
+
+def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -> list[float] | None:
+    """[remaining USD, episodes left] after recording the night's TTS spend; None with no ledger.
+
+    A night that spent nothing (a failed render) is not recorded, so it never
+    counts as a free episode in the per-episode average.
+    """
+    path = path or OPENAI_BALANCE_FILE
+    try:
+        ledger = json.loads(path.read_text("utf-8"))
+        start = float(ledger["start_usd"])
+        since = str(ledger["start_date"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    spend: dict[str, float] = dict(ledger.get("spend") or {})
+    tonight = (facts.get("spend_by_service") or {}).get("openai-tts", 0.0)
+    if tonight > 0 and date >= since:
+        spend[date] = round(tonight, 4)
+        atomic_write_json(path, {**ledger, "spend": dict(sorted(spend.items()))})
+    counted = {d: v for d, v in spend.items() if d >= since and v > 0}
+    remaining = start - sum(counted.values())
+    recent = sorted(counted)[-7:]
+    if not recent:
+        return [round(remaining, 2), 0]
+    per_episode = sum(counted[d] for d in recent) / len(recent)
+    return [round(remaining, 2), int(max(remaining, 0) // per_episode)]
+
+
 def run_signals(facts: dict[str, Any]) -> dict[str, str]:
     """Stable key → one line of evidence, for each thing the facts show going wrong.
 
@@ -2239,6 +2277,9 @@ def run_signals(facts: dict[str, Any]) -> dict[str, str]:
         hits = quality[0]
         if hits > AI_TELL_SIGNAL_ABOVE:
             signals["ai-tells-shipped"] = f"{hits} AI-tell pattern hit(s) in the shipped script"
+    bal = facts.get("openai_balance")
+    if isinstance(bal, list) and len(bal) == 2 and bal[1] <= OPENAI_LOW_EPISODES:
+        signals["openai-balance-low"] = f"about {bal[1]} episode(s) of TTS left (${bal[0]:.2f} estimated)"
     share = facts.get("casey_deep_dive_word_pct")
     if isinstance(share, int) and not VOICE_SHARE_BAND[0] <= share <= VOICE_SHARE_BAND[1]:
         signals["voice-ratio"] = f"Casey spoke {share}% of the deep dive's words"
@@ -2843,6 +2884,9 @@ def main() -> int:
         print("❌ Nothing to review — no runs and no log.")
         return 1
 
+    bal = openai_balance(date, facts)
+    if bal:
+        facts["openai_balance"] = bal
     narrative = "" if args.no_llm else generate_narrative(facts)
     fidelity = None if args.no_llm else judge_storyboard_fidelity(load_storyboard(date),
                                                                   load_script(date))

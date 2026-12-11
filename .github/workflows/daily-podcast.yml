@@ -762,6 +762,7 @@ jobs:
             ROADMAP.md
             podcasts/roadmap_ledger.json
             podcasts/grades.jsonl
+            podcasts/openai_balance.json
           branch: main
 
       - name: Stage review for Pages
