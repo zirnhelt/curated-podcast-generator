@@ -1073,6 +1073,9 @@ def kpi_tiles(facts: dict[str, Any], runs: list[dict]) -> list[tuple[str, str, s
         tiles.append(("Citations", f"{cites[0]}/{cites[1]} · {cites[2]}/{cites[3]}", "roundup · deep dive"))
     if facts.get("spend_by_service"):
         tiles.append(("Cost", f"${sum(facts['spend_by_service'].values()):.2f}", "list price, all services"))
+    bal = facts.get("openai_balance")
+    if isinstance(bal, list) and len(bal) == 2:
+        tiles.append(("OpenAI TTS left", f"~{bal[1]} episodes", f"${bal[0]:.2f} estimated"))
     shipped = next((r for r in runs if r.get("conclusion") == "success"), None)
     if shipped and shipped.get("finished"):
         tiles.append(("Done at", shipped["finished"].replace(" Pacific", ""),

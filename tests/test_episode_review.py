@@ -1529,3 +1529,7 @@ class TestOpenAIBalance:
         sig = episode_review.run_signals({"openai_balance": [1.2, 2]})
         assert "openai-balance-low" in sig
         assert "openai-balance-low" not in episode_review.run_signals({"openai_balance": [8.0, 16]})
+
+    def test_tile_on_the_report(self):
+        tiles = episode_review.kpi_tiles({"openai_balance": [9.68, 31]}, [])
+        assert ("OpenAI TTS left", "~31 episodes", "$9.68 estimated") in tiles
