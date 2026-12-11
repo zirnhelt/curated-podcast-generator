@@ -921,6 +921,21 @@ def test_storyboard_drift_signal():
     assert "storyboard-drift" not in er.run_signals({"storyboard_flow": few})
 
 
+def test_folded_report_counts_are_read_and_shown():
+    import episode_review as er
+    facts = er.scan_log("🧩 Storyboard flow: roundup in plan order 11/16, bridges named 5/14; "
+                        "deep dive beats aired 5/5; folds kept 1/3")
+    assert facts["storyboard_flow"] == [11, 16, 5, 14, 5, 5]
+    assert facts["storyboard_folds"] == [1, 3]
+    plan = {"roundup": {"stories": []}, "deep_dive": {}}
+    assert "Folded reports: 1/3 aired with the story" in er.render_plan(plan, facts)
+    # A log from before the count still reads its flow, and shows no fold line.
+    old = er.scan_log("🧩 Storyboard flow: roundup in plan order 9/12, bridges named 4/17; "
+                      "deep dive beats aired 5/5")
+    assert old["storyboard_flow"] == [9, 12, 4, 17, 5, 5] and "storyboard_folds" not in old
+    assert "Folded reports" not in er.render_plan(plan, old)
+
+
 def test_the_review_page_shows_the_plan(tmp_path, monkeypatch):
     import episode_review as er
     plan = {"roundup": {"opening_frame": "Margins day", "handoff": "who carries the cost",

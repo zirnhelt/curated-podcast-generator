@@ -253,6 +253,7 @@ _SINGLE: dict[str, tuple[str, list[type]]] = {
                   r"(local|p\d+|\?), sources (\d+), unused on-theme (\d+)", [int, str, str, int, int]),
     "storyboard_flow": (r"🧩 Storyboard flow: roundup in plan order (\d+)/(\d+), bridges named (\d+)/(\d+); "
                         r"deep dive beats aired (\d+)/(\d+)", [int, int, int, int, int, int]),
+    "storyboard_folds": (r"🧩 Storyboard flow: .*?; folds kept (\d+)/(\d+)", [int, int]),
     "anchor": (r"❓ This week's question: (.+)", [str]),
     "debate_question": (r"Debate question: (.+)", [str]),
     "psa": (r"🏘️  Community Spotlight: (.+)", [str]),
@@ -449,6 +450,7 @@ _FIELDS: dict[str, list[str]] = {
                       "split_subjects", "deep_dive_cariboo"],
     "storyboard_flow": ["roundup_pairs_in_plan_order", "roundup_pairs_placed", "bridges_named",
                         "bridges_total", "deep_dive_beats_aired", "deep_dive_beats_planned"],
+    "storyboard_folds": ["folded_reports_kept_with_their_story", "folded_reports"],
     "theme_fit": ["theme_block_off_charter", "off_charter_titles", "deep_dive_lead_charter",
                   "deep_dive_sources", "unused_on_theme_candidates"],
     "spend": ["anthropic_input_tokens", "api_calls_by_service"],
@@ -1546,6 +1548,10 @@ def render_plan(plan: dict | None, facts: dict[str, Any]) -> str:
         stats = (f"<p class=\"note\">Roundup: {flow[0]}/{flow[1]} adjacent stories aired in the plan's "
                  f"order; {flow[2]}/{flow[3]} bridges name a shared thing (the rest are clean "
                  f"pivots). Deep dive: {flow[4]}/{flow[5]} planned beats aired.</p>")
+    folds = facts.get("storyboard_folds")
+    if isinstance(folds, list) and len(folds) == 2 and folds[1]:
+        stats += (f"<p class=\"note\">Folded reports: {folds[0]}/{folds[1]} aired with the story "
+                  f"the plan folded them into; the rest aired as stories of their own.</p>")
     bridges = "".join(
         f"<li>{escape(st.get('bridge_to_next', ''))}</li>"
         for st in rd.get("stories") or []
