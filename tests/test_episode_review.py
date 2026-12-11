@@ -810,6 +810,56 @@ class TestMaskedBraces:
         assert facts["spend"][0] == "64,627"
 
 
+class TestFailedRunCause:
+    """2026-12-11: OpenAI's prepaid balance hit zero mid-render on all three
+    rungs. The log said so; the review said the facts recorded no reason."""
+
+    LOG = ("2026-12-11T09:07:30.1Z ❌ Error generating audio with music: Error code: 429 - "
+           "***'error': ***'message': 'You have no credits remaining.', "
+           "'type': 'insufficient_quota'***\n"
+           "2026-12-11T09:07:30.2Z 💳 OpenAI billing quota exceeded — skipping audio generation\n"
+           "2026-12-11T09:07:42.1Z ##[error]Process completed with exit code 79.\n")
+
+    def test_the_exit_code_and_the_credit_wall_are_read(self):
+        facts = episode_review.scan_log(self.LOG)
+        assert facts["exit_code"] == 79
+        assert facts["credit_wall"] == "OpenAI billing quota exceeded"
+
+    RUNS = [{"trigger": "Primary (1:05 AM Pacific) — Cloudflare scheduler", "conclusion": "failure"},
+            {"trigger": "Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler", "conclusion": "failure"}]
+
+    def test_run_failed_names_the_cause_for_the_run_it_read(self):
+        """Only the newest failed run's log is read, so the cause names that run."""
+        facts = dict(episode_review.scan_log(self.LOG), runs=self.RUNS,
+                     log_trigger=self.RUNS[1]["trigger"])
+        detail = episode_review.run_signals(facts)["run-failed"]
+        assert detail.endswith("; Fallback 1 exited 79: a provider is out of credits; only a "
+                               "top-up restores service (OpenAI billing quota exceeded)")
+
+    def test_a_script_stage_wall_reported_as_exit_1_is_still_named(self):
+        """The workflow turns the script stage's 79 into 1; its 🛑 line says why."""
+        log = ("2026-12-11T08:06:01.1Z 🛑 OpenAI TTS: credit balance exhausted.\n"
+               "2026-12-11T08:06:01.2Z    Skipping today's episode: no script, no Brave "
+               "enrichment, no TTS spend.\n"
+               "2026-12-11T08:06:02.0Z ##[error]Process completed with exit code 1.\n")
+        facts = dict(episode_review.scan_log(log), runs=self.RUNS[:1],
+                     log_trigger=self.RUNS[0]["trigger"])
+        assert facts["budget_abort"] == "OpenAI TTS: credit balance exhausted"
+        assert episode_review.run_signals(facts)["run-failed"].endswith(
+            "; Primary stopped at a money wall (OpenAI TTS: credit balance exhausted)")
+        assert "uncaught" not in episode_review._MEANS["exit_code"]
+
+    def test_an_unknown_exit_adds_nothing(self):
+        facts = {"exit_code": 1, "runs": [{"trigger": "Primary", "conclusion": "failure"}]}
+        assert episode_review.run_signals(facts)["run-failed"] == "failed: Primary"
+
+    def test_the_meanings_track_the_pipeline_codes(self):
+        import podcast_generator as pg
+        codes = {getattr(pg, n) for n in dir(pg) if n.startswith("EXIT_")
+                 and isinstance(getattr(pg, n), int) and 75 <= getattr(pg, n) <= 79}
+        assert set(episode_review.EXIT_MEANINGS) == codes
+
+
 class TestVerdictAndActions:
     RUN_OK = {"trigger": "Primary", "conclusion": "success", "created": "1:05 AM Pacific"}
 

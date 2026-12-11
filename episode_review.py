@@ -260,6 +260,14 @@ _SINGLE: dict[str, tuple[str, list[type]]] = {
     "audio_mb": (r"File size: ([\d.]+) MB", [float]),
     "rss_episodes": (r"Generated RSS feed with (\d+) episodes", [int]),
     "spend": (r"Anthropic input tokens: ([\d,]+) \| API call counts: (.+)", [str, str]),
+    # Why a failed job stopped: its exit status, and the pipeline's own line when
+    # a provider's credits ran out (2026-12-11: OpenAI hit zero mid-render on all
+    # three rungs, and the review said the facts recorded no reason).
+    "exit_code": (r"##\[error\]Process completed with exit code (\d+)", [int]),
+    "credit_wall": (r"💳 (.+?) — skipping", [str]),
+    # The script stage's own money-wall stop. The workflow turns its exit 79 into
+    # 1, so this line, not the code, is what says why.
+    "budget_abort": (r"(?m)^🛑 ([^:\n]+: .+?)\.?$", [str]),
     "spend_usd": (r"💰 Anthropic est\. \$([\d.]+) at list price", [str]),
     "video": (r"Video rendered: \S+ \(([\d.]+) MB, ([\d.]+) min\)", [float, float]),
     # What the upload step recorded. The ID is the key to asking YouTube how the
@@ -467,7 +475,20 @@ _FIELDS: dict[str, list[str]] = {
 # published as "eight TTS segments failed retry and were skipped … these
 # segments do not appear in the final audio", which is the opposite of what the
 # code does. The behaviour ships with the count.
+# `podcast_generator`'s EXIT_* codes (a test keeps the two in step).
+EXIT_MEANINGS: dict[int, str] = {
+    75: "the Anthropic usage limit was reached; it lifts itself",
+    76: "the upstream feed had no usable articles",
+    77: "the render failed and there is no audio",
+    78: "the audio is safe but a publish surface failed",
+    79: "a provider is out of credits; only a top-up restores service",
+}
+
 _MEANS: dict[str, str] = {
+    "exit_code": ("the exit status of the failed run whose log was read (log_trigger). "
+                  + "; ".join(f"{k}: {v}" for k, v in EXIT_MEANINGS.items())
+                  + ". The script step reports a money wall as 1, so a 1 with budget_abort "
+                  "set is a money wall; for any other code, the log's error lines say why."),
     "tts_short_segments": ("TTS takes that came back shorter than their word count predicts. "
                            "Each is retried once."),
     "tts_retry_failed": ("of those retries, the ones still short. The longer of the two takes is "
@@ -2328,8 +2349,22 @@ def run_signals(facts: dict[str, Any]) -> dict[str, str]:
         signals["youtube-failed"] = f"YouTube {yt[0]}: {yt[1]}"
     failed = [r["trigger"] for r in facts.get("runs", []) if r.get("conclusion") == "failure"]
     if failed:
-        signals["run-failed"] = "failed: " + ", ".join(failed)
+        signals["run-failed"] = "failed: " + ", ".join(failed) + _failure_cause(facts)
     return signals
+
+
+def _failure_cause(facts: dict[str, Any]) -> str:
+    """Why the failed run the review read stopped, named for that run; '' when its log
+    doesn't say. Only one failed run's log is read, so the cause is never pinned on
+    the others."""
+    code = facts.get("exit_code")
+    wall = facts.get("credit_wall") or facts.get("budget_abort")
+    who = (facts.get("log_trigger") or "the run read").split(" (")[0]
+    if code in EXIT_MEANINGS:
+        return f"; {who} exited {code}: {EXIT_MEANINGS[code]}" + (f" ({wall})" if wall else "")
+    if wall:
+        return f"; {who} stopped at a money wall ({wall})"
+    return ""
 
 
 def load_ledger() -> dict:
@@ -2846,6 +2881,7 @@ def main() -> int:
     runs: list[dict] = []
     slow_steps: list[dict] = []
     log = ""
+    generated: dict | None = None
     if args.log:
         log = Path(args.log).read_text("utf-8", errors="replace")
         print(f"  📄 Log from {args.log} ({len(log.splitlines())} lines)")
@@ -2870,6 +2906,8 @@ def main() -> int:
     facts = scan_log(log) if log else {}
     facts["date"] = date
     facts["runs"] = runs
+    if log and generated:
+        facts["log_trigger"] = generated.get("trigger")
     if not args.dry_run:
         yt = check_youtube(facts)
         if yt:
