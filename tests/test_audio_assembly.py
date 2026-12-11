@@ -516,6 +516,16 @@ class TestChunkSeams:
         assert len(chunks) > 1
         assert not any(c.rstrip().endswith("B.C.") for c in chunks)
 
+    def test_split_never_lands_after_a_police_rank(self):
+        # The first piece ends on the rank near the limit, so a split there is
+        # the natural one: only the abbreviation rule keeps the name with it.
+        text = ("The detachment spokesperson who answered questions about the fraud "
+                "schemes this week was Cpl. Jennifer Cooper, who said the schemes "
+                "often start with a phone call to a band office. ") * 3
+        chunks = podcast_generator._split_at_sentences(text, max_chars=120)
+        assert len(chunks) > 1
+        assert not any(c.rstrip().endswith("Cpl.") for c in chunks)
+
     def test_split_still_breaks_at_real_sentence_ends(self):
         text = ("One short sentence here. " * 30).strip()
         chunks = podcast_generator._split_at_sentences(text, max_chars=100)
