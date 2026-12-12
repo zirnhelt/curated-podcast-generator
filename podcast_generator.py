@@ -9922,20 +9922,36 @@ def _deep_dive_subject_match(title: str, turns: list, boilerplate: frozenset) ->
                for _, turn in turns)
 
 
+# Feed source values that name no outlet; the title's [bracket] does.
+_PLACEHOLDER_SOURCES = ("unknown source", "seeded content", "newsletter:")
+# A last word the hosts drop when they name an outlet: "APTN reports", "Al Jazeera says".
+_OUTLET_GENERIC_TAIL = frozenset({"news", "english", "online"})
+
+
 def _outlet_pattern(article: dict) -> "re.Pattern | None":
     """The article's outlet name as a whole phrase ("hackaday's", "per My Cariboo Now").
 
     Whole words at both ends: a prefix match let "BC Gov News" credit any turn that
     said "government". None for a name under 4 letters.
+
+    The short form the hosts say counts too: the name without a generic last word,
+    when what is left is two words or an acronym of 4+ letters ("APTN", "Al Jazeera";
+    never "Global" from Global News). On 2026-12-10 the deep dive credited "APTN"
+    three times for its APTN News source, and the source read as unused. A
+    placeholder source ("Unknown Source") falls back to the title's outlet.
     """
-    name = article.get('source') or ''
-    if not name:
+    name = (article.get('source') or '').strip()
+    if not name or name.lower().startswith(_PLACEHOLDER_SOURCES):
         m = re.match(r'^\s*\[([^\]]+)\]', article.get('title', ''))
         name = m.group(1) if m else ''
     words = re.findall(r"[a-z0-9]+", name.lower())
     if len(''.join(words)) < 4:
         return None
-    return re.compile(r"\b" + r"\W+".join(map(re.escape, words)) + r"\b")
+    forms = [words]
+    short = words[:-1] if len(words) > 1 and words[-1] in _OUTLET_GENERIC_TAIL else []
+    if len(short) > 1 or (len(short) == 1 and len(short[0]) >= 4 and short[0].upper() in name):
+        forms.append(short)
+    return re.compile("|".join(r"\b" + r"\W+".join(map(re.escape, f)) + r"\b" for f in forms))
 
 
 def match_deep_dive_to_script(articles, script):
