@@ -14,7 +14,6 @@ reviews:
   path_filters:
     - "!reviews/**"
     - "!podcasts/**"
-    - "!docs/decisions/**"
     - "!**/*.mp3"
     - "!**/*.png"
     - "!**/*.xml"
