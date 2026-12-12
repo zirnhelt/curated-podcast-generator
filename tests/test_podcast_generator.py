@@ -8804,6 +8804,13 @@ class TestApplyStoryboardOrder:
         pg._subjects_together(plan, arts)
         assert [s["n"] for s in plan["roundup"]["stories"]] == [1, 2, 3, 5, 4, 6]
 
+    def test_an_empty_roundup_plan_is_left_alone(self):
+        """A deep-dive-only night plans no roundup; the pass must not index stories[-1]."""
+        import podcast_generator as pg
+        plan = {"roundup": {"stories": []}}
+        pg._subjects_together(plan, [])
+        assert plan == {"roundup": {"stories": []}}
+
     def test_locals_and_the_kicker_are_never_moved_by_subject(self):
         import podcast_generator as pg
         arts = self._arts()

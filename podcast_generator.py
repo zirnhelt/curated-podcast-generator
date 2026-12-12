@@ -11459,7 +11459,7 @@ def _subjects_together(plan: dict, roundup_articles: list) -> None:
     pivot, and the twin it now follows says so.
     """
     groups, _ = _storyboard_groups(plan, len(roundup_articles))
-    if groups is None:
+    if not groups:  # an invalid plan, or a deep-dive-only one with no roundup
         return
     stories = plan["roundup"]["stories"]
     members = {id(st): [roundup_articles[i - 1] for i in g] for st, g in zip(stories, groups)}
