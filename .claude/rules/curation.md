@@ -49,7 +49,7 @@ paths:
 **News roundup.** The story count comes from airtime (`NEWS_ROUNDUP_COUNT`, ~70 words each), not appetite. A story that can't get its floor is cut, never compressed.
 - `NEWS_ROUNDUP_COUNT` bounds the **whole segment, bonus picks included**. `all_articles` is the curated pool; never concatenate the pre-curation `bonus_articles` back in.
 - Blocks air in order: `local` → `theme` / `theme_adjacent` → discipline groups → `standalone` → `kicker`. No discipline cluster takes more than `ROUNDUP_CLUSTER_MAX` (3) slots outside the arc blocks.
-- The kicker is the wildcard: from the better half of the standalones that share no subject with another roundup story (`_shares_subject`, a headline word pair), the lowest `_theme_score_raw`. None qualifies, no kicker.
+- The kicker is the wildcard: from the better half of the standalones that share no subject with another roundup story (`_shares_subject`, a headline word pair or a federal bill number such as C-39), the lowest `_theme_score_raw`. None qualifies, no kicker.
 - **Niche interests close the roundup about once a week** (`split_niche`, the feed's `_niche`, from `super-rss-feed`'s `source_types.niche`): the strongest one is the kicker (`_niche_closer`) when no niche story closed a roundup in the past 6 days (`niche_closer_due`, read from the citations' `niche` flag); every other niche story stays out of the deep dive and the roundup.
 - `_sequence_roundup` is a chain, not a regroup (the block's lead never moves), and runs at both consumers.
 - `_infer_discipline` counts word-boundary hits, never substrings.
