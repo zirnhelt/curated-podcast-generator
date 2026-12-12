@@ -7,6 +7,7 @@ publishing something false: echoed workflow source must never be read as an
 emitted warning, and a missing line must never raise.
 """
 
+import re
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -1583,3 +1584,43 @@ class TestOpenAIBalance:
     def test_tile_on_the_report(self):
         tiles = episode_review.kpi_tiles({"openai_balance": [9.68, 31]}, [])
         assert ("OpenAI TTS left", "~31 episodes", "$9.68 estimated") in tiles
+
+
+class TestPublishedItemHygiene:
+    """The review item's stats table showed a stray `}` in API calls, and the
+    in-progress "running this review" row reached the published item."""
+
+    @staticmethod
+    def _cell(facts):
+        html = episode_review.render_numbers_table(facts)
+        return re.search(r"<td>API calls</td><td>(.*?)</td>", html).group(1)
+
+    @pytest.mark.parametrize("spend, expected", [
+        (["100", "{'claude': 2, 'brave-search': 3}"], "5 total: brave-search 3 · claude 2"),
+        (["100", "{'claude': 2}}"], "2 total: claude 2"),   # stray brace from log masking
+        (["100", "{}"], "0"),                                # zero count
+        (["100", ""], "0"),
+    ])
+    def test_api_calls_cell_has_no_brace(self, spend, expected):
+        cell = self._cell({"spend": spend})
+        assert cell == expected and "}" not in cell
+
+    def test_missing_count_renders_zero(self):
+        cell = self._cell({"articles_loaded": 12})
+        assert cell == "0"
+
+    def test_finalized_item_never_carries_the_running_row(self, monkeypatch):
+        monkeypatch.setenv("GITHUB_RUN_ID", "42")
+        runs = episode_review.summarize_runs([
+            {"id": 41, "event": "workflow_dispatch", "created_at": "2026-09-23T08:05:05Z",
+             "status": "completed", "conclusion": "success"},
+            {"id": 42, "event": "schedule", "created_at": "2026-09-23T11:40:00Z",
+             "status": "in_progress", "conclusion": None},
+        ])
+        assert runs[1]["status"] == "running this review"  # the live view keeps it
+        _, content, page = episode_review.build_review(
+            "2026-09-23", runs, {"spend": ["1", "{'claude': 1}"]}, "")
+        for html in (content, page):
+            assert "running this review" not in html
+            assert "this review's own run" not in html
+            assert "<td>API calls</td><td>1 total: claude 1</td>" in html
