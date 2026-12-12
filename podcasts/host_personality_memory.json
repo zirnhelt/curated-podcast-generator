@@ -105,9 +105,9 @@
         "occurrences": 2
       },
       {
-        "date": "2026-11-27",
-        "clue": "evidence-bar:x \u2014 concedes monitoring over planting alone matters",
-        "occurrences": 1
+        "date": "2026-12-12",
+        "clue": "evidence-bar:x \u2014 concedes the Lhtako fine's remediation link is unverified",
+        "occurrences": 2
       },
       {
         "date": "2026-12-11",
@@ -123,11 +123,6 @@
         "date": "2026-12-03",
         "clue": "pilot-skepticism:- \u2014 dismisses 'only a pilot' objection as cheap",
         "occurrences": 1
-      },
-      {
-        "date": "2026-12-11",
-        "clue": "structural-lens:~ \u2014 duty must attach to named owner, not technology",
-        "occurrences": 2
       },
       {
         "date": "2026-12-04",
@@ -162,6 +157,11 @@
       {
         "date": "2026-12-11",
         "clue": "community-trust:x \u2014 concedes community maps are inputs, not the plan",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-12",
+        "clue": "community-trust:+ \u2014 insists a named responsible party is worth holding onto",
         "occurrences": 1
       }
     ],
@@ -444,24 +444,14 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-11",
-        "clue": "evidence-bar:+ \u2014 insists on probability, short records, modelled figures",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-12-11",
-        "clue": "community-trust:~ \u2014 accepts Logan Lake land work as partial protection",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-10",
         "clue": "structural-lens:+ \u2014 Regional designation lacks Nation representation mechanism",
         "occurrences": 1
       },
       {
-        "date": "2026-12-11",
-        "clue": "funding-risk:+ \u2014 presses on unfunded filters and replacement dates",
-        "occurrences": 1
+        "date": "2026-12-12",
+        "clue": "funding-risk:+ \u2014 stresses the $800,000 fine doesn't reach affected neighbours",
+        "occurrences": 2
       }
     ],
     "core_memories": [
