@@ -134,11 +134,7 @@ class TestPromptsDoNotTeachTheTic:
                          else host.get(field) or [])
             for m in pattern.finditer(text)
         }
-        # Riley's card predates this check. Changing a host's persona is the
-        # producer's call, proposed 2026-12-11; drop these once it is decided.
-        pending = {f"{card}.{field}: 'genuinely'" for card in ("riley", "bespoke.riley")
-                   for field in ("full_bio", "debate_style")}
-        assert len(cards) == 4 and not offenders - pending, "\n  ".join(sorted(offenders - pending))
+        assert len(cards) == 4 and not offenders, "\n  ".join(sorted(offenders))
 
     def test_bespoke_inherits_the_bans(self):
         """generate_bespoke builds its own prompt and used to inherit nothing."""
