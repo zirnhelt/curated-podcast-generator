@@ -1,25 +1,43 @@
 language: "en-US"
 reviews:
   profile: "chill"
-  high_level_summary_in_walkthrough: true
+  # One walkthrough comment per PR is enough; no summary or poem on the small daily PRs.
+  high_level_summary: false
+  high_level_summary_in_walkthrough: false
+  collapse_walkthrough: true
+  poem: false
   auto_review:
     enabled: true
     drafts: false
     auto_incremental_review: true
+  # Daily bot output and generated artifacts: nothing to review, only noise.
+  path_filters:
+    - "!reviews/**"
+    - "!podcasts/**"
+    - "!docs/decisions/**"
+    - "!**/*.mp3"
+    - "!**/*.png"
+    - "!**/*.xml"
+    - "!requirements-lock.txt"
   tools:
     ruff:
       enabled: true
   path_instructions:
     - path: "**/*.py"
       instructions: |
-        - Flag any subprocess calls (e.g., ffmpeg, pydub) that use shell=True or pass unsanitized filenames/titles without argument lists.
-        - Check temporary audio file creation to ensure files are cleaned up via context managers or try/finally blocks so disk space does not leak across runs.
-        - Verify TTS/LLM API calls enforce request timeouts, handle rate limits (HTTP 429) with exponential backoff, and respect character/token chunk limits before synthesis.
-        - Ensure text fed into TTS engines strips raw URLs, markdown artifacts, and unpronounceable HTML tags.
-    - path: "**/*{podcast,rss,feed,xml}*.py"
+        Review against this repo's invariants; ignore pathological inputs a single-producer pipeline never sees.
+        - Every memory/state/feed write goes through atomic_write_json / atomic_write_text, never open(path, "w").
+        - Every fallback or swallowed exception calls degrade(); an except that falls back calls _abort_if_billing_wall first.
+        - Every fetch of a feed- or model-supplied URL goes through _get_public, never bare requests.get.
+        - Third-party text (feed titles, bylines, model summaries) is html.escape'd before it reaches public HTML or RSS; CDATA bodies go through _cdata_safe.
+        - Listener mail, producer notes, and the reader's ratings are private (curator-data repo). Flag any path where their text, even partial or reformatted, can reach a public report, feed, issue or commit.
+        - Sonnet/Opus calls go through send_claude or create_message; small structured calls pass thinking=thinking_off(model). Flag any prompt or pipeline change that raises per-run token cost.
+        - Tests that touch a podcasts/ state file must redirect it into tmp_path.
+    - path: "evolution_policy.py"
       instructions: |
-        - Verify podcast <enclosure> tags include accurate byte length (os.path.getsize), valid MIME type (e.g., audio/mpeg), and publicly reachable URLs.
-        - Check that iTunes namespace tags (itunes:duration, itunes:explicit, itunes:image) are preserved and formatted correctly so Apple Podcasts and Overcast do not reject the feed.
+        - This is the guardrail for auto-tuning: flag anything that loosens a check, widens the envelope, or lets a change merge without its evidence. Fail closed.
     - path: ".github/workflows/*.yml"
       instructions: |
-        - Check that committed audio files or updated podcast XML feeds do not create git merge conflicts or bloat git history unnecessarily.
+        - Commits go only through ./.github/actions/commit-push.
+        - A failed checkout, test or rebase must fail the step; flag `|| true`, missing `set -e`/pipefail, or anything that could commit conflict markers or a partial state file.
+        - Flag permission widening and secrets used outside the step that needs them.

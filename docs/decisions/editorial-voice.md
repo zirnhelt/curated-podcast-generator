@@ -214,6 +214,8 @@ changed an instruction's meaning) and `tests/test_ai_tells.py` fails if a hard-b
 reappears in prompt prose outside a quoted ban example. **Check the burned list before writing
 prompt copy** — the fastest way to install a new tic is to use it in the instructions.
 
+**The host card teaches it too (2026-12-11, the producer's call on 12-09's note).** Casey's bio and one recurring question carried a fixed wording for the upkeep question, a set number of years out, and the scripts asked it in those words in 12 of 40 episodes (2026-11-06 to 12-07). The bio is in the cached system prompt, so the writer read it every night. Both lines now keep the concern and drop the wording, the wording is `hard_banned` (scrubbed when it airs anyway), and `test_host_cards_use_no_burned_phrase` checks every card's bio, short bio, debate style and questions, bespoke cards included. It found Riley's card using a burned adverb in her bio and debate style; that is listed as pending in the test, because a host's persona is the producer's call.
+
 ### The ledger — the back catalogue as the ban list
 
 `update_phrase_ledger` folds each finished script into a 21-episode window and promotes

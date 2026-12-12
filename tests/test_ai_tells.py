@@ -111,6 +111,35 @@ class TestPromptsDoNotTeachTheTic:
         ]
         assert not offenders, "\n  ".join(offenders)
 
+    def test_host_cards_use_no_burned_phrase(self):
+        """Casey's bio and recurring questions carried one fixed upkeep wording,
+        and it aired in 12 of 40 scripts (2026-11-06..12-07): the writer copies a
+        host card the way it copies a prompt."""
+        import json
+        import re
+        from pathlib import Path
+
+        banned = config_loader.load_ai_tells_config()["hard_banned"]
+        pattern = re.compile("|".join(r"\b" + re.escape(p) + r"\b" for p in banned),
+                             re.IGNORECASE)
+        bespoke = json.loads((Path(config_loader.__file__).parent / "config"
+                              / "bespoke_hosts.json").read_text(encoding="utf-8"))
+        cards = list(config_loader.load_hosts_config().items())
+        cards += [(f"bespoke.{k}", v) for k, v in bespoke["default_bespoke"].items()]
+        offenders = {
+            f"{key}.{field}: {m.group(0).lower()!r}"
+            for key, host in cards
+            for field in ("full_bio", "short_bio", "debate_style", "recurring_questions")
+            for text in ([host.get(field)] if isinstance(host.get(field), str)
+                         else host.get(field) or [])
+            for m in pattern.finditer(text)
+        }
+        # Riley's card predates this check. Changing a host's persona is the
+        # producer's call, proposed 2026-12-11; drop these once it is decided.
+        pending = {f"{card}.{field}: 'genuinely'" for card in ("riley", "bespoke.riley")
+                   for field in ("full_bio", "debate_style")}
+        assert len(cards) == 4 and not offenders - pending, "\n  ".join(sorted(offenders - pending))
+
     def test_bespoke_inherits_the_bans(self):
         """generate_bespoke builds its own prompt and used to inherit nothing."""
         import generate_bespoke

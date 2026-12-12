@@ -261,6 +261,17 @@ class TestPronunciations:
                 assert name not in later, (
                     f"{later!r} contains {name!r} but comes after it, so it can never match")
 
+    def test_ranks_and_the_tribune_address_are_spoken(self):
+        """2026-12-10: "Cpl." was read as its letters and the Tribune's web
+        address was misread."""
+        from config_loader import load_pronunciations
+        line = ("BC RCMP's spokesperson, Cpl. Jennifer Cooper, and Cst. Nihal Singh. "
+                "wltribune.com reports it.")
+        for word, alias in load_pronunciations().items():
+            line = line.replace(word, alias)
+        assert "Corporal Jennifer Cooper" in line and "Constable Nihal Singh" in line
+        assert "double you el Tribune dot com reports" in line
+
     def test_aliases_carry_no_pause_markers(self):
         """OpenAI TTS reads a hyphen as an audible pause."""
         from config_loader import load_pronunciations

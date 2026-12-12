@@ -638,6 +638,10 @@ with the scheduler PAT, the one token with Actions write on both repos. The refr
 nothing. The step is `continue-on-error`: a miss costs only the same-morning copy, because the
 nightly still picks the review up.
 
+### A failed run's review names why it stopped (2026-12-11)
+
+On 2026-12-11 OpenAI's prepaid balance ran out partway through the 08:05 UTC render, after the script stage had committed. The 1-character TTS preflight had passed: a few cents is enough for one character and not for an episode. All three rungs exited 79, and the producer topped up and re-ran by hand at 13:18 UTC. The log said all of it ("💳 OpenAI billing quota exceeded" and "Process completed with exit code 79"), but `scan_log` collected only ⚠️ and `::warning::` lines. The review said the facts recorded no reason and sent the producer to check the credentials and the focus rotation. `scan_log` now reads the job's exit code and the credit-wall line, and the `run-failed` evidence names them ("exit 79: a provider is out of credits; only a top-up restores service (OpenAI billing quota exceeded)"). `EXIT_MEANINGS` mirrors `podcast_generator`'s `EXIT_*` codes, with a test that keeps the two in step. The balance forecast that warns before the wall is #648's `openai-balance-low`.
+
 ### The review lists what Brave and Kagi were spent on (2026-11-18)
 
 The producer asked for the episode report to show what each Brave and Kagi lookup was spent on.

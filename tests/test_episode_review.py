@@ -7,6 +7,7 @@ publishing something false: echoed workflow source must never be read as an
 emitted warning, and a missing line must never raise.
 """
 
+import re
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -810,6 +811,56 @@ class TestMaskedBraces:
         assert facts["spend"][0] == "64,627"
 
 
+class TestFailedRunCause:
+    """2026-12-11: OpenAI's prepaid balance hit zero mid-render on all three
+    rungs. The log said so; the review said the facts recorded no reason."""
+
+    LOG = ("2026-12-11T09:07:30.1Z ❌ Error generating audio with music: Error code: 429 - "
+           "***'error': ***'message': 'You have no credits remaining.', "
+           "'type': 'insufficient_quota'***\n"
+           "2026-12-11T09:07:30.2Z 💳 OpenAI billing quota exceeded — skipping audio generation\n"
+           "2026-12-11T09:07:42.1Z ##[error]Process completed with exit code 79.\n")
+
+    def test_the_exit_code_and_the_credit_wall_are_read(self):
+        facts = episode_review.scan_log(self.LOG)
+        assert facts["exit_code"] == 79
+        assert facts["credit_wall"] == "OpenAI billing quota exceeded"
+
+    RUNS = [{"trigger": "Primary (1:05 AM Pacific) — Cloudflare scheduler", "conclusion": "failure"},
+            {"trigger": "Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler", "conclusion": "failure"}]
+
+    def test_run_failed_names_the_cause_for_the_run_it_read(self):
+        """Only the newest failed run's log is read, so the cause names that run."""
+        facts = dict(episode_review.scan_log(self.LOG), runs=self.RUNS,
+                     log_trigger=self.RUNS[1]["trigger"])
+        detail = episode_review.run_signals(facts)["run-failed"]
+        assert detail.endswith("; Fallback 1 exited 79: a provider is out of credits; only a "
+                               "top-up restores service (OpenAI billing quota exceeded)")
+
+    def test_a_script_stage_wall_reported_as_exit_1_is_still_named(self):
+        """The workflow turns the script stage's 79 into 1; its 🛑 line says why."""
+        log = ("2026-12-11T08:06:01.1Z 🛑 OpenAI TTS: credit balance exhausted.\n"
+               "2026-12-11T08:06:01.2Z    Skipping today's episode: no script, no Brave "
+               "enrichment, no TTS spend.\n"
+               "2026-12-11T08:06:02.0Z ##[error]Process completed with exit code 1.\n")
+        facts = dict(episode_review.scan_log(log), runs=self.RUNS[:1],
+                     log_trigger=self.RUNS[0]["trigger"])
+        assert facts["budget_abort"] == "OpenAI TTS: credit balance exhausted"
+        assert episode_review.run_signals(facts)["run-failed"].endswith(
+            "; Primary stopped at a money wall (OpenAI TTS: credit balance exhausted)")
+        assert "uncaught" not in episode_review._MEANS["exit_code"]
+
+    def test_an_unknown_exit_adds_nothing(self):
+        facts = {"exit_code": 1, "runs": [{"trigger": "Primary", "conclusion": "failure"}]}
+        assert episode_review.run_signals(facts)["run-failed"] == "failed: Primary"
+
+    def test_the_meanings_track_the_pipeline_codes(self):
+        import podcast_generator as pg
+        codes = {getattr(pg, n) for n in dir(pg) if n.startswith("EXIT_")
+                 and isinstance(getattr(pg, n), int) and 75 <= getattr(pg, n) <= 79}
+        assert set(episode_review.EXIT_MEANINGS) == codes
+
+
 class TestVerdictAndActions:
     RUN_OK = {"trigger": "Primary", "conclusion": "success", "created": "1:05 AM Pacific"}
 
@@ -1548,3 +1599,43 @@ class TestOpenAIBalance:
     def test_tile_on_the_report(self):
         tiles = episode_review.kpi_tiles({"openai_balance": [9.68, 31]}, [])
         assert ("OpenAI TTS left", "~31 episodes", "$9.68 estimated") in tiles
+
+
+class TestPublishedItemHygiene:
+    """The review item's stats table showed a stray `}` in API calls, and the
+    in-progress "running this review" row reached the published item."""
+
+    @staticmethod
+    def _cell(facts):
+        html = episode_review.render_numbers_table(facts)
+        return re.search(r"<td>API calls</td><td>(.*?)</td>", html).group(1)
+
+    @pytest.mark.parametrize("spend, expected", [
+        (["100", "{'claude': 2, 'brave-search': 3}"], "5 total: brave-search 3 · claude 2"),
+        (["100", "{'claude': 2}}"], "2 total: claude 2"),   # stray brace from log masking
+        (["100", "{}"], "0"),                                # zero count
+        (["100", ""], "0"),
+    ])
+    def test_api_calls_cell_has_no_brace(self, spend, expected):
+        cell = self._cell({"spend": spend})
+        assert cell == expected and "}" not in cell
+
+    def test_missing_count_renders_zero(self):
+        cell = self._cell({"articles_loaded": 12})
+        assert cell == "0"
+
+    def test_finalized_item_never_carries_the_running_row(self, monkeypatch):
+        monkeypatch.setenv("GITHUB_RUN_ID", "42")
+        runs = episode_review.summarize_runs([
+            {"id": 41, "event": "workflow_dispatch", "created_at": "2026-09-23T08:05:05Z",
+             "status": "completed", "conclusion": "success"},
+            {"id": 42, "event": "schedule", "created_at": "2026-09-23T11:40:00Z",
+             "status": "in_progress", "conclusion": None},
+        ])
+        assert runs[1]["status"] == "running this review"  # the live view keeps it
+        _, content, page = episode_review.build_review(
+            "2026-09-23", runs, {"spend": ["1", "{'claude': 1}"]}, "")
+        for html in (content, page):
+            assert "running this review" not in html
+            assert "this review's own run" not in html
+            assert "<td>API calls</td><td>1 total: claude 1</td>" in html

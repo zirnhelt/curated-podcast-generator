@@ -58,7 +58,7 @@ paths:
 - **A story's outlet is credited inside the telling** (both script prompts' CREDIT INSIDE THE TELLING): never a sign-off sentence; the fixed sign-off forms are `hard_banned` (scrubbed), and a bare "<outlet> reports." is counted as `outlet_signoff` (2026-12-09, the producer's call on 12-08's note).
 - **Technical stories are told in plain language** (roundup and deep dive rules in the script prompt): what the thing does and what it changes for someone who fixes their own gear first, then the detail; a technical term gets a few plain words the first time (the producer, 2026-12-03).
 
-**Host voice cards** (`hosts.json` → `voice_style`): style and perspective from a real writer's prose, rendered under each host's SPEECH rules. Never personal traits, civic positions, examples, or the source's own phrasing; a test runs every line through the tell lists.
+**Host voice cards** (`hosts.json` → `voice_style`): style and perspective from a real writer's prose, rendered under each host's SPEECH rules. Never personal traits, civic positions, examples, or the source's own phrasing; a test runs every line through the tell lists. The rest of a card (bio, questions, debate style) uses no burned phrase either: the writer copied Casey's fixed upkeep question into 12 of 40 scripts (2026-12-11).
 
 **Sunday Meta Moment.** One Haiku call turns the week's commit subjects into a segment.
 - **NONE is a first-class answer.**

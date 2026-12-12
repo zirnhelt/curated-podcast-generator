@@ -2507,5 +2507,33 @@
       "Logan Lake community forest and fuel reduction",
       "Facility-level planning across Williams Lake, Quesnel, and 100 Mile House"
     ]
+  },
+  "2026-12-12": {
+    "timestamp": 1797063398.02352,
+    "date": "2026-12-12",
+    "theme": "Cariboo Local Affairs",
+    "focus": null,
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "When a public or private service changes hands or closes in the Cariboo, who is obligated to tell the affected residents, and when, and who answers for the gap?",
+    "riley_position": "Riley argues that a working replacement and a named, dated notice are sufficient design features, and that rules should require every notice to name who answers for the gap and when that answer ends, with numbers and warnings published before decisions rather than after leaks.",
+    "riley_key_evidence": [
+      "The Lake City post office counter opened December 7th inside Shoppers Drug Mart at 715 Oliver Street, replacing the Prosperity Way outlet that closed in March after its owner resigned as host.",
+      "The CRD's Lexington Water System Boil Water Notice names the regional district as the answering body and is issued at the request of a drinking water officer under provincial law.",
+      "Lhtako Gas pleaded guilty to two of four charges and the court order requires training updates and a distributed report on the case."
+    ],
+    "casey_position": "Casey argues that notices and replacements are only a floor: a service depending on one private owner fails when that owner leaves, public bodies often disclose after the fact, and accountability for the gap is rarely written down, so the rule must specify who takes over when no one can.",
+    "casey_key_evidence": [
+      "The Prosperity Way outlet closed after its owner quit, and Canada Post explained the closure by email after the fact, with a nine-month gap before the new counter.",
+      "Lhtako's leak of about 105,000 litres ran from November 2020 to June 2022, with drinking water advisories following, and the $800,000 fine goes to a government environmental fund rather than to affected neighbours.",
+      "Big Brothers Big Sisters of Williams Lake closes December 31st; its warning reached council as a late agenda item and the letter does not say who serves the youth after closure."
+    ],
+    "resolution": "The two did not fully converge. They agreed that notices should name an answering party and a date, that the KSM consultation must precede reconsideration, and that the Lake City counter is a working outcome, but Casey held that a replacement or notice is not an answer when the operator can walk away, and the question of who takes over after the Big Brothers closure and who receives the Lhtako report remained unresolved.",
+    "topics_covered": [
+      "Canada Post outlet closure and replacement counter in Lake City",
+      "Boil Water Notice accountability for the Lexington Water System",
+      "Premature disclosure of return-to-office costs and the timing of public numbers",
+      "Lhtako Gas fuel leak, court outcome, and the use of the $800,000 fine",
+      "Big Brothers Big Sisters of Williams Lake closure and late council notice"
+    ]
   }
 }
