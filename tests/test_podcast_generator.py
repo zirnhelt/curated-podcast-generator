@@ -8578,6 +8578,37 @@ class TestMatchDeepDiveToScript:
             "cariboo-chilcotin is now")
         assert pg._outlet_pattern({"source": "CBC"}) is None
 
+    def test_the_short_name_the_hosts_say_counts(self):
+        """2026-12-10 named its APTN News source "APTN" three times."""
+        import podcast_generator as pg
+        assert pg._outlet_pattern({"source": "APTN News"}).search("aptn reports that amendments")
+        assert pg._outlet_pattern({"source": "Al Jazeera English"}).search("al jazeera's framing")
+        # A short form that is an ordinary word is never taken.
+        assert not pg._outlet_pattern({"source": "Global News"}).search("a global supply chain")
+        assert not pg._outlet_pattern({"source": "Hackster News"}).search("a hackster build")
+
+    def test_a_placeholder_source_uses_the_title_outlet(self):
+        import podcast_generator as pg
+        mcn = pg._outlet_pattern({"source": "Unknown Source", "title": "[My Cariboo Now] DRIPA"})
+        assert mcn.search("my cariboo now covered the protests")
+        assert not mcn.search("an unknown source said")
+
+    def test_a_short_outlet_name_completes_a_deep_dive_match(self):
+        """2026-10-19 told Al Jazeera's story and named it "Al Jazeera"; the full
+        "Al Jazeera English" never aired, so the turn held two words, not three."""
+        article = {"title": "[Al Jazeera English] India’s crackdown on cockroaches, critics and cameras",
+                   "source": "Al Jazeera English",
+                   "summary": "A government at war with its critics - from young protesters to the media."}
+        script = ("**DEEP DIVE: Arts**\n\n"
+                  "**CASEY:** Al Jazeera's framing is a government at war with its critics. "
+                  "That's the critical reading, and it's what the content creators in the story "
+                  "would say about their own week.\n\n"
+                  # As on 10-19, "government" is said four times, so it is not a rare word.
+                  "**RILEY:** The government calls it public order. The government holds the "
+                  "licences, and the government decides who is detained.\n\n")
+        [(_, discussed)] = match_deep_dive_to_script([article], script)
+        assert discussed is True
+
 
 class TestSameSubjectAndKicker:
     """2026-10-28 aired six iPhone Duo stories as six slots, three first and
