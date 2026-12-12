@@ -199,6 +199,15 @@ def _trigger_label(created: datetime, event: str) -> tuple[str, int | None]:
     return "Manual (workflow_dispatch)", None
 
 
+RUNNING_STATUS = "running this review"
+
+
+def published_runs(runs: list[dict]) -> list[dict]:
+    """Drop the review's own in-progress run: it is only ever "running this
+    review" and never finished, so the published item must not carry it."""
+    return [r for r in runs if r.get("status") != RUNNING_STATUS]
+
+
 def summarize_runs(runs: list[dict]) -> list[dict]:
     """One row per run. The run this review is executing inside is marked as
     such: it is always still going when the review reads it, and unmarked it
@@ -215,7 +224,7 @@ def summarize_runs(runs: list[dict]) -> list[dict]:
             "minutes_late": late,
             "created": _pacific(r["created_at"]),
             "finished": None if is_own else _pacific(r.get("updated_at")),
-            "status": "running this review" if is_own else r.get("status"),
+            "status": RUNNING_STATUS if is_own else r.get("status"),
             "conclusion": r.get("conclusion"),
             "url": r.get("html_url"),
         })
@@ -603,16 +612,20 @@ def render_run_table(runs: list[dict]) -> str:
             f"<tbody>\n{chr(10).join(rows)}\n</tbody>\n</table>")
 
 
-def _format_calls(raw: str) -> str:
-    """`{'brave-search': 48, 'claude': 11}` (a dict repr from the log) -> `59 total: brave-search 48 · claude 11`."""
+def _format_calls(raw: str | None) -> str:
+    """`{'brave-search': 48, 'claude': 11}` (a dict repr from the log) -> `59 total: brave-search 48 · claude 11`.
+
+    Never returns raw log text: a mangled repr (a stray `}` from the runner's
+    masking) is parsed by its pairs, and nothing countable reads `0`.
+    """
     try:
-        counts = ast.literal_eval(raw.strip())
-        if not isinstance(counts, dict) or not counts:
-            return raw
-        parts = sorted(counts.items(), key=lambda kv: -kv[1])
-        return f"{sum(counts.values())} total: " + " · ".join(f"{k} {v}" for k, v in parts)
-    except (ValueError, SyntaxError, TypeError):
-        return raw
+        counts = ast.literal_eval(str(raw or "").strip())
+    except (ValueError, SyntaxError, TypeError, MemoryError):
+        counts = {k: int(v) for k, v in re.findall(r"['\"]([^'\"]+)['\"]\s*:\s*(\d+)", str(raw or ""))}
+    if not isinstance(counts, dict) or not counts:
+        return "0"
+    parts = sorted(counts.items(), key=lambda kv: -kv[1])
+    return f"{sum(counts.values())} total: " + " · ".join(f"{k} {v}" for k, v in parts)
 
 
 def _cost_by_service_row(by_service: dict[str, float] | None) -> tuple[str, str] | None:
@@ -651,8 +664,11 @@ def render_numbers_table(facts: dict[str, Any]) -> str:
         _cost_by_service_row(facts.get("spend_by_service")),
         row("OpenAI balance (est.)", "openai_balance", "${:.2f} left, about {} episodes"),
     ]
+    rows = [row_ for row_ in rows if row_]
+    if rows and "API calls" not in [label for label, _ in rows]:
+        rows.append(("API calls", "0"))  # a missing count reads 0, never a gap
     rows = [(label, _format_calls(value)) if label == "API calls" else (label, value)
-            for label, value in filter(None, rows)]
+            for label, value in rows]
     body = "\n".join(f"<tr><td>{label}</td><td>{escape(str(value))}</td></tr>"
                      for label, value in rows)
     if not body:
@@ -1957,6 +1973,7 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     it carries the verdict, the actions, the prose and the storyboard-fidelity
     line but no charts. `fidelity` is `judge_storyboard_fidelity`'s judgement.
     """
+    runs = published_runs(runs)
     theme = facts.get("theme_feed") or facts.get("theme_configured") or ""
     # The day's theme makes each title distinct: a templated "Cariboo Signals,
     # <date>" title shares its term set with yesterday's, and super-rss-feed's
@@ -2007,6 +2024,7 @@ def review_summary(date: str, runs: list[dict], facts: dict[str, Any],
 
     Plain text only: the reader escapes everything it is given.
     """
+    runs = published_runs(runs)
     signals = run_signals({**facts, "runs": runs})
     level, summary = verdict({**facts, "runs": runs}, signals)
     order = sorted(signals, key=lambda k: (k in _MINOR_SIGNALS, k))
