@@ -1574,6 +1574,38 @@
         "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/",
         "https://www.reuters.com/world/china/megaspeed-records-reveal-13-billion-nvidia-deals-with-alibaba-unit-inspur-linked-2026-12-01/"
       ]
+    },
+    "TWiT-1653-900-863983": {
+      "title": "IM 900: Toobin' It - Meta Glasses in the Wild",
+      "pub_date": "Wed, 09 Dec 2026 19:09:47 PST",
+      "episode_url": "https://twit.tv/shows/intelligent-machines/episodes/900",
+      "harvested_at": "2026-12-13T21:02:05.428783+00:00",
+      "question": "Should governments act now to restrict AI capabilities and encryption research on national security grounds, or does that threaten speech, innovation, and security more than it protects them?",
+      "perspectives": [
+        "Frontier AI risks, including cyberattacks and misuse, justify immediate government intervention, such as NSA involvement and model release limits.",
+        "Restricting encryption research and AI development as national security measures threatens free speech, open research, and ultimately security itself."
+      ],
+      "open_questions": [
+        "Should AI labs like Anthropic and DeepSeek be allowed to self-limit powerful model releases over cyberattack concerns, or should that decision rest with regulators?",
+        "Can Nvidia's China dealings be squared with US export controls, and what accountability should Jensen Huang face after his Senate testimony?"
+      ],
+      "topics": [
+        "Nvidia and Jensen Huang's Senate testimony on China export deals",
+        "NSA and tech company pressure over AI encryption research",
+        "DeepSeek model restrictions citing cyberattack risks"
+      ],
+      "discussed_links": [
+        "https://cloud.typography.com/6494954/686486/css/fonts.css",
+        "https://fonts.googleapis.com/css?family=Source+Serif+Pro:400,600",
+        "https://podcasts.apple.com/us/podcast/intelligent-machines-audio/id326120877",
+        "http://pcasts.in/twig",
+        "https://twit.memberful.com/account/feeds?id=9064",
+        "https://bsky.app/profile/byjacobward.bsky.social",
+        "https://www.axios.com/2026/12/08/nvidia-china-mellanox-deepseek-jensen",
+        "https://www.wsj.com/tech/nvidia-files-its-delayed-quarterly-financial-report-865ca899?mod=hp_lead_pos1",
+        "https://www.wsj.com/tech/ai/nsa-urges-immediate-cryptographic-upgrade-citing-ai-and-quantum-advances-da78cdfc?mod=rss_Technology",
+        "https://www.democracynow.org/2026/12/8/ai_threat_to_encryption_security"
+      ]
     }
   }
 }
