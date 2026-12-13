@@ -163,7 +163,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/": {
     "article": {
@@ -203,7 +204,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://www.mycariboonow.com/317753/news/health-care/city-council-approves-variance-for-new-long-term-care-facility-in-west-quesnel/": {
     "article": {
@@ -412,7 +414,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25": {
     "article": {
@@ -540,7 +543,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/": {
     "article": {
@@ -617,7 +621,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://www.northernminer.com/news/states-raise-the-price-of-mining-access/1003898754/": {
     "article": {
@@ -836,8 +841,8 @@
       "id": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
       "url": "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/",
       "title": "[The Northern Miner] Forecast: S. America puts mining promises to the test",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fsouth-america-puts-mining-promises-to-the-test%2F1003898750%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...</p>\n<p>The post <a href=\"https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/\">Forecast: S. America puts mining promises to the test\u00a0</a> appeared first on <a href=\"https://www.northernminer.com\">The Northern Miner</a>.</p>",
-      "summary": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fsouth-america-puts-mining-promises-to-the-test%2F1003898750%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...</p>",
+      "summary": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised...",
       "_excerpt": "South American governments are offering miners faster permits and investment incentives for 2027, but strained regulators, processing bottlenecks and insecurity threaten to delay the promised... The post Forecast: S. America puts mining promises to the test appeared first on The Northern Miner .",
       "date_published": "2026-12-08T13:00:44+00:00",
       "authors": [
@@ -850,24 +855,25 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 74,
+      "_theme_score": 66,
       "_theme_score_raw": 10,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 68,
+      "_composite_podcast": 62,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
+      "image": null,
       "_cross_theme": {
-        "day": "friday",
-        "label": "Wild Spaces & Outdoor Life",
-        "shown_at": "2026-12-11T03:14:41.389258+00:00"
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-12-12T03:13:45.671774+00:00"
       },
       "_boosted_score": 63
     },
-    "held_date": "2026-12-12",
+    "held_date": "2026-12-13",
     "target_date": "2026-12-22",
     "target_weekday": 1,
     "target_focus_slug": "mining-energy",
@@ -949,7 +955,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/": {
     "article": {
@@ -1145,7 +1152,8 @@
     "target_weekday": 6,
     "target_focus_slug": "health-wellness-aging",
     "target_focus_name": "Health, Wellness & Aging",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-13"
   },
   "https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/": {
     "article": {

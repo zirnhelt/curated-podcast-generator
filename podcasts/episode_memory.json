@@ -1,26 +1,4 @@
 {
-  "2026-11-07": {
-    "timestamp": 1794039469.943765,
-    "topics": [
-      "[Regional News Archives",
-      "[Vancouver Sun] Inside the B.C. election: How the Conservati",
-      "[RealAgriculture] Budget 2026 brings machinery write-offs, b",
-      "[The Tyee] Why 1,200 Miners Are on Strike in BC",
-      "[cisa.gov] U.S. agencies warn hackers are targeting industri",
-      "[Scientific American] These are the doctors and scientists e",
-      "[STAT News] STAT+: Pennsylvania Dutch country, tired of wait",
-      "[Williams Lake Tribune] An address of their own, T\u015dideldel c"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "connectivity"
-    ],
-    "date": "2026-11-07",
-    "focus": null,
-    "focus_name": null
-  },
   "2026-11-08": {
     "timestamp": 1794126094.761574,
     "topics": [
@@ -740,5 +718,24 @@
     "date": "2026-12-12",
     "focus": null,
     "focus_name": null
+  },
+  "2026-12-13": {
+    "timestamp": 1797149978.431561,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake Christmas Wish Breakfa",
+      "[Castanet.net",
+      "[phys.org] Dinosaur tooth chemistry reveals three-level food",
+      "[nezavisne.com] Study identifies cellular and genetic mechan",
+      "[discovermagazine.com] Study maps gene switches behind immor",
+      "[english.elpais.com] Dutch festival study links beer and bed",
+      "[ScienceDaily] Scientists challenge a Nobel Prize-winning th",
+      "[My East Kootenay Now] EVR defends water quality record foll"
+    ],
+    "themes": [
+      "rural development"
+    ],
+    "date": "2026-12-13",
+    "focus": "discovery-health",
+    "focus_name": "Discovery, Health & How Science Works"
   }
 }

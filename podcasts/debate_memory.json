@@ -1,32 +1,4 @@
 {
-  "2026-09-13": {
-    "timestamp": 1789287426.057255,
-    "date": "2026-09-13",
-    "theme": "Science, Wonder & the Natural World",
-    "focus": "sky-cosmos",
-    "anchor": "lost-when-easier",
-    "central_question": "Should major infrastructure projects like the Roberts Bank Terminal 2 expansion be exempt from Species at Risk Act review when designated as projects of national interest, given that federal assessments have already documented harm to endangered salmon and Southern Resident killer whales?",
-    "riley_position": "While exemptions aren't inherently wrong, removing the review requirement also removes the incentive to engineer mitigation solutions, and with critically endangered killer whale populations numbering only a few dozen, there's no margin for error on undocumented risks.",
-    "riley_key_evidence": [
-      "U.S. Marine Mammal Commission formally raised concerns about the project",
-      "Federal environmental assessments already found the terminal infrastructure interferes with Chinook salmon migration",
-      "Southern Resident killer whale population down to a few dozen individuals total"
-    ],
-    "casey_position": "The exemption mechanism essentially allows the government to bypass a documented finding rather than honestly weigh tradeoffs, and applying it where a species-at-risk finding is concrete and close to a critically endangered population represents a dangerous test case.",
-    "casey_key_evidence": [
-      "The exemption is specifically constructed so the federal finding doesn't have to be answered",
-      "Once the exemption applies, legal accountability for checking compliance is removed entirely",
-      "This watershed touches Cariboo Nations upstream who have monitored and depended on these fish for generations"
-    ],
-    "resolution": "They agreed the exemption shouldn't apply where federal assessments already produced specific findings of harm, and suggested monitoring requirements survive the exemption with quarterly public reporting, though Riley acknowledged lacking a clean answer on enforcement mechanisms once the Species at Risk Act's legal teeth are removed.",
-    "topics_covered": [
-      "Roberts Bank Terminal 2 expansion and pipeline corridor impacts",
-      "Chinook salmon migration interference and killer whale food sources",
-      "Legal accountability and enforcement gaps in exemptions",
-      "Watershed interconnections between coastal projects and upstream Indigenous territories",
-      "Mitigation technology versus incentive structures in environmental policy"
-    ]
-  },
   "2026-09-14": {
     "timestamp": 1789374376.657555,
     "date": "2026-09-14",
@@ -2534,6 +2506,34 @@
       "Premature disclosure of return-to-office costs and the timing of public numbers",
       "Lhtako Gas fuel leak, court outcome, and the use of the $800,000 fine",
       "Big Brothers Big Sisters of Williams Lake closure and late council notice"
+    ]
+  },
+  "2026-12-13": {
+    "timestamp": 1797149980.596242,
+    "date": "2026-12-13",
+    "theme": "Science, Wonder & the Natural World",
+    "focus": "discovery-health",
+    "anchor": "ksm-mine-reconsideration",
+    "central_question": "Should a headline-friendly scientific association, or a contested environmental or medical finding, be treated as settled before its measurements, limits, and replication have been checked?",
+    "riley_position": "Riley argues that findings like the beer-mosquito study, the cochlear model challenge, and the Elk Valley selenium report are worth taking seriously and can be checked against raw data, so the correct move is to test predictions and read the primary record rather than dismiss the evidence or rush to action.",
+    "riley_key_evidence": [
+      "The Radboud study at the 2023 Lowlands festival tested 465 people and found about 45 percent more landing attempts for beer drinkers, with sunscreen wearers drawing about half as many.",
+      "The Elk Valley draft from the International Joint Commission's study board ranks selenium first among 27 pollutants, with 59 percent of Elk River measurements exceeding the B.C. guideline.",
+      "Yu Kai Tan's team collected 23 live Caribbean carrier snails off Cura\u00e7ao and showed through simulation that their shell choice was not explained by chance."
+    ],
+    "casey_position": "Casey argues that a headline is a hypothesis that got promoted, and that association studies, single papers, and company or government records all carry limits (sampling density, self-reported data, unclear mechanisms) that must be stated before anyone acts on them.",
+    "casey_key_evidence": [
+      "The mosquito study relied on self-reported beer consumption and a festival setting, and the researchers themselves called the findings associations, not causes.",
+      "The board's totals are weighted toward the Elk subbasin, which supplied 5.2 million of 7.4 million records, so sampling density shapes the watershed-wide headline number.",
+      "Montana Free Press reports 88 percent of selenium readings at four Lake Koocanusa sites from 2019 to 2024 exceeded Montana's standard, and Idaho lists the Kootenai as impaired."
+    ],
+    "resolution": "The speakers agreed that checks should come before decisions and that the mosquito and cochlear findings are narrower than their headlines, but they did not fully settle the Elk Valley dispute; both agreed the monitoring data and who funds and collects it are the decisive open issues.",
+    "topics_covered": [
+      "Mosquito attraction study and the limits of association-based findings",
+      "Cochlear place-coding model and implications for implant design",
+      "Elk Valley selenium report, competing evidence, and binational monitoring",
+      "Deep-sea carrier snail shell-selection behaviour",
+      "Writing and framing scientific findings for public audiences"
     ]
   }
 }

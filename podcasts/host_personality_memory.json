@@ -115,11 +115,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-09",
-        "clue": "evidence-bar:+ \u2014 insists on testing and documenting before trusting builds",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-03",
         "clue": "pilot-skepticism:- \u2014 dismisses 'only a pilot' objection as cheap",
         "occurrences": 1
@@ -162,6 +157,11 @@
       {
         "date": "2026-12-12",
         "clue": "community-trust:+ \u2014 insists a named responsible party is worth holding onto",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-13",
+        "clue": "structural-lens:~ \u2014 KSM and Elk Valley framed as sequencing and yardsticks",
         "occurrences": 1
       }
     ],
@@ -452,6 +452,16 @@
         "date": "2026-12-12",
         "clue": "funding-risk:+ \u2014 stresses the $800,000 fine doesn't reach affected neighbours",
         "occurrences": 2
+      },
+      {
+        "date": "2026-12-13",
+        "clue": "evidence-bar:+ \u2014 pushes single-study caveats and sampling limits repeatedly",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-13",
+        "clue": "community-trust:~ \u2014 questions who keeps monitors running downstream",
+        "occurrences": 1
       }
     ],
     "core_memories": [

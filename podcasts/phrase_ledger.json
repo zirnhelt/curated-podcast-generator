@@ -1,16 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-11-22",
-      "words": 4223,
-      "counts": {
-        "nearly": 5,
-        "mainly": 2,
-        "roughly": 2,
-        "plainly": 2
-      }
-    },
-    {
       "date": "2026-11-23",
       "words": 3262,
       "counts": {
@@ -157,8 +147,20 @@
         "usually": 2,
         "nearly": 2
       }
+    },
+    {
+      "date": "2026-12-13",
+      "words": 3700,
+      "counts": {
+        "really": 2,
+        "usually": 3,
+        "sciencedaily": 3,
+        "nearly": 3,
+        "closely": 2,
+        "differently": 2
+      }
     }
   ],
   "burned": {},
-  "updated": "2026-12-12"
+  "updated": "2026-12-13"
 }
