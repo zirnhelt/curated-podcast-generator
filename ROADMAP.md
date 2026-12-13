@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-11) — 4 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-13) — 4 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -61,7 +61,7 @@ close one; it comes back only if the reviews raise it 2 more times._
       what caused the failures or what changed between attempts. Check the error logs from runs
       36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy
       timeout or rate limit) or a code issue that the third attempt avoided by accident. (signal
-      `run-failed`; seen in 2 reviews, latest 2026-12-11)
+      `run-failed`; seen in 3 reviews, latest 2026-12-13)
 - [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
       three deep dive lines still retold the roundup after polish, including the Arc A750
       tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove

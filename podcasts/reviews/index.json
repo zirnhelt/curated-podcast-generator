@@ -1,5 +1,307 @@
 [
   {
+    "date": "2026-12-13",
+    "title": "Episode Review — Cariboo Signals, December 13, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-13.html",
+    "content_html": "<p class=\"meta\">Focus: Discovery, Health &amp; How Science Works (moved from Health, Wellness &amp; Aging, week 5 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49090665093\">49090665093</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>Evolution ledger (shadow mode)</h2>\n<ul><li>No changes proposed or measured this week.</li></ul>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.</strong><br><span class=\"evidence\">failed: Primary (1:05 AM Pacific) — Cloudflare scheduler</span> <span class=\"recur\">Recurring: on the roadmap, seen 5 nights.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>The primary run failed, and the 2:05 fallback carried the day</h3>\n<p>The primary run, created at <code>1:05 AM Pacific</code> and finished at <code>1:31 AM Pacific</code>, ended in failure. It started on time, with zero minutes late, so the problem was inside the run rather than in the scheduler. The first fallback, created at <code>2:05 AM Pacific</code> and finished at the same minute, completed successfully. The episode went out from that retry, not from the primary.</p>\n<p>The primary's run page is at <code>https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49085187578</code>. Its failure reason is not in the facts available here, so the cause should be read from that log before anything is changed.</p>\n<p>Action: pull the failed step from run <code>49085187578</code> and fix that step before the next night, since the fallback only works while the primary keeps failing on the same run.</p>\n\n<h3>The fallback ran at the same minute it was created</h3>\n<p>Fallback 1 was created at <code>2:05 AM Pacific</code> and finished at <code>2:05 AM Pacific</code>, the same minute. Its run ID is <code>49090665093</code>. That is the shortest span in tonight's run list, and it is the one that produced the successful episode.</p>\n<p>This review's own run, fallback 2 (<code>49096257947</code>, created <code>3:05 AM Pacific</code>), is still in progress, so nothing further can be said about it yet.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode keeps the plan's frame, central question and stances, but several deep-dive beats change: the Elk Valley water report is expanded into a long dispute, and the snail and ear beats are reshaped. The Cariboo beat is handled as a general parallel, which largely holds.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>OpenAI balance (est.)</td><td>$9.39 left, about 31 episodes</td></tr>\n<tr><td>API calls</td><td>0</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-13T10:06:08+00:00",
+    "metrics": {},
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "1 thing to look at before tomorrow's run.",
+      "theme": "",
+      "kpis": [
+        [
+          "OpenAI TTS left",
+          "~31 episodes",
+          "$9.39 estimated"
+        ],
+        [
+          "Done at",
+          "2:05 AM",
+          "Fallback 1 rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "run-failed",
+          "todo": "Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.",
+          "evidence": "failed: Primary (1:05 AM Pacific) — Cloudflare scheduler",
+          "minor": false,
+          "nights_seen": 5
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-07",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Books, Libraries & Podcasting",
+          "week": 4,
+          "of": 5,
+          "next": "Small-Town Journalism",
+          "event": null
+        },
+        {
+          "date": "2026-12-08",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Agriculture & Ranching",
+          "week": 1,
+          "of": 4,
+          "next": "Forestry & Timber",
+          "event": null
+        },
+        {
+          "date": "2026-12-09",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Vehicles & Field Gear",
+          "week": 4,
+          "of": 5,
+          "next": "Remote Work & Broadband",
+          "event": null
+        },
+        {
+          "date": "2026-12-10",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Governance, Title & Treaty",
+          "week": 1,
+          "of": 4,
+          "next": "Language & Culture",
+          "event": null
+        },
+        {
+          "date": "2026-12-11",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildfire & Climate Resilience",
+          "week": 1,
+          "of": 4,
+          "next": "Wildlife & Conservation",
+          "event": null
+        },
+        {
+          "date": "2026-12-12",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-13",
+          "day": "Sun",
+          "today": true,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Health, Wellness & Aging",
+          "week": 5,
+          "of": 5,
+          "next": "Sky & Cosmos",
+          "event": null
+        }
+      ],
+      "anchor": "The KSM mine decision sent back for reconsideration",
+      "focus": {
+        "name": "Discovery, Health & How Science Works",
+        "centred": true,
+        "moved_from": "Health, Wellness & Aging"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.discovermagazine.com/new-snake-species-identified-after-student-noticed-an-odd-specimen-in-a-60-year-old-museum-collection-50085",
+          "title": "[discovermagazine.com] Student identifies Mexican garter snake species in museum collection",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261207182458.htm",
+          "title": "[ScienceDaily] Mysterious snake collected in 1965 turns out to be an entirely new species",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261209060225.htm",
+          "title": "[ScienceDaily] Astronomers discover the first known “disappearing planet”",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencealert.com/a-66-million-year-old-skull-fell-into-a-scientists-hand-it-turned-out-to-be-a-new-species-of-turtle",
+          "title": "[ScienceAlert] A 66-Million-Year-Old Skull Fell Into a Scientist's Hand. It Turned Out to Be a New Species of Turtle.",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aljazeera.com/news/2026/12/8/brazilian-scientists-discover-worlds-largest-tropical-marine-forest?traffic_source=rss",
+          "title": "[Al Jazeera English] Brazilian scientists discover world’s largest tropical marine forest",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.universediscovery.com/james-webb-exomoons-orion-storm-58/",
+          "title": "[Universe Discovery] James Webb May Have Found the First Exomoons: 3 Possible Moons in the Orion Nebula",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.science.org/content/article/small-brains-big-skills-how-human-ancestors-butchered-elephant-nearly-3-million-years",
+          "title": "[science.org] Ethiopian site links 2.6-million-year-old elephant carcass to stone-tool butchery",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.abc.net.au/news/2026-11-25/scientists-issue-great-barrier-reef-coral-bleaching-warning/107412866",
+          "title": "[ABC News] El Niño, climate change create 'unprecedented ocean heat'",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sci.news/paleontology/spinosaurus-intraspecific-combat-15255.html",
+          "title": "[sci.news] Moroccan Spinosaurus jaw reveals repeated face-biting fights between rivals",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://phys.org/news/2026-12-fossil-tooth-enamel-capsule-dinosaur.html",
+          "title": "[phys.org] Dinosaur tooth chemistry reveals three-level food webs and a raptor outlier",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nezavisne.com/zivot-stil/zivotinje/Otkrivena-tajna-besmrtne-meduze-Kako-se-vraca-u-mladost/996617",
+          "title": "[nezavisne.com] Study identifies cellular and genetic mechanisms behind jellyfish rejuvenation",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.discovermagazine.com/cellular-secrets-to-the-immortal-jellyfish-s-ability-to-rejuvenate-itself-unraveled-50105",
+          "title": "[discovermagazine.com] Study maps gene switches behind immortal jellyfish's life-cycle reversal",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://gizmodo.com/a-hedgehog-set-a-distance-record-in-a-single-night-thats-a-problem-2000851815",
+          "title": "[Gizmodo] This Hedgehog Walked a Record Distance in a Single Night. That’s a Problem",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://fossilhuntress.blogspot.com/2026/11/helicoprion-the-shark-that-looked-like-a-buzz-saw.html",
+          "title": "[FOSSIL HUNTRESS] THE SHARK THAT LOOKED LIKE A BUZZ SAW",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/",
+          "title": "[Scientific American] El Niño is causing Earth’s CO2 levels to rise twice as fast",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Should a headline-friendly scientific association, or a contested environmental or medical finding, be treated as settled before its measurements, limits, and replication have been checked?",
+        "riley": "Riley argues that findings like the beer-mosquito study, the cochlear model challenge, and the Elk Valley selenium report are worth taking seriously and can be checked against raw data, so the correct move is to test predictions and read the primary record rather than dismiss the evidence or rush to action.",
+        "casey": "Casey argues that a headline is a hypothesis that got promoted, and that association studies, single papers, and company or government records all carry limits (sampling density, self-reported data, unclear mechanisms) that must be stated before anyone acts on them.",
+        "resolution": "The speakers agreed that checks should come before decisions and that the mosquito and cochlear findings are narrower than their headlines, but they did not fully settle the Elk Valley dispute; both agreed the monitoring data and who funds and collects it are the decisive open issues.",
+        "topics": [
+          "Mosquito attraction study and the limits of association-based findings",
+          "Cochlear place-coding model and implications for implant design",
+          "Elk Valley selenium report, competing evidence, and binational monitoring",
+          "Deep-sea carrier snail shell-selection behaviour",
+          "Writing and framing scientific findings for public audiences"
+        ],
+        "sources": [
+          {
+            "title": "Dutch festival study links beer and bed-sharing to mosquito attraction",
+            "url": "https://english.elpais.com/health/2026-12-10/mosquitoes-prefer-beer-drinkers-and-people-who-share-their-bed.html"
+          },
+          {
+            "title": "Scientists challenge a Nobel Prize-winning theory of how we hear",
+            "url": "https://www.sciencedaily.com/releases/2026/11/261130004227.htm"
+          },
+          {
+            "title": "EVR defends water quality record following watershed report",
+            "url": "https://www.myeastkootenaynow.com/60113/news/environment/fish-wildlife/evr-defends-water-quality-record-following-watershed-report/"
+          },
+          {
+            "title": "Deep-sea snails choose different objects to cement onto their shells",
+            "url": "https://phys.org/news/2026-12-deep-sea-carrier-snails-shell.html"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "none",
+      "landing": "loose",
+      "theme": "none"
+    },
+    "theme": "",
+    "signals": {
+      "run-failed": "failed: Primary (1:05 AM Pacific) — Cloudflare scheduler"
+    }
+  },
+  {
     "date": "2026-12-12",
     "title": "Episode Review — Cariboo Local Affairs, December 12, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-12.html",
@@ -8956,289 +9258,5 @@
       "theme": "kept"
     },
     "theme": "Cariboo Local Affairs"
-  },
-  {
-    "date": "2026-11-13",
-    "title": "Episode Review — Cariboo Signals, November 13, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-13.html",
-    "content_html": "<p class=\"meta\">Focus: Recreation &amp; Backcountry Access (week 3 of 3). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/43390483274\">43390483274</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the day's citations JSON and check which deep-dive sources the script failed to use.</strong><br><span class=\"evidence\">0/1 deep-dive citations matched the script</span></li>\n<li><strong><code>script/pronunciation</code> fell back. Search the run log for <code>Degraded 'script/pronunciation'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 name(s) with no entry in config/pronunciations.json: PÃ¢tur'ajuste</span> <span class=\"recur\">Recurring: pending for the roadmap, seen 1 night.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>One ai-tell pattern hit and one unmapped name fell through pronunciation config</h3>\n<p>The script shipped at 3,248 words against a 3,400-word target. The first draft came in at 2,474 words and went back for one expand pass, so the shortfall is the final shipped length, not a draft problem. Only the length of what shipped matters under <code>SHORT_EPISODE_WORDS</code>.</p>\n<p>The degradation: \"PÃ¢tur'ajuste\" has no entry in <code>config/pronunciations.json</code>, so the name was spoken with default pronunciation. Add the entry for this name and check whether the mojibake in the source spelling comes from the feed or from the script.</p>\n\n<h3>Deep dive ran at 49% of Casey's words and matched zero citations</h3>\n<p>The single deep dive, from The Tyee, carried one citation and it did not match. Roundup citations matched 14 of 18, so the deep dive is the weak point of the citation check. Casey's share of the deep dive was 49 percent of words, and the voice ratio of Casey over Riley is 0.94.</p>\n<p>Check whether the deep-dive citation resolver is looking at the article body or the headline; the unmatched citation is the one to trace first.</p>\n\n<h3>Roundup kept 32 stories out by airtime budget</h3>\n<p>The roundup pool was cut by 32 stories to fit <code>NEWS_ROUNDUP_COUNT</code>. This is by design: the pool is larger than one segment can air, and cut stories can return on a better-matched day. No action needed unless the pool is consistently larger than the budget across many nights.</p>\n\n<h3>One TTS take stayed short after retry</h3>\n<p>One TTS take came back shorter than its word count predicted and was retried once; the retry was still short. The longer of the two takes was kept, so no script content was dropped from the episode.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Deep dive</td><td>1 articles</td></tr>\n<tr><td>Script</td><td>1 pattern hit(s), voice ratio 0.94, 3248 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 49% of the words</td></tr>\n<tr><td>Audio</td><td>19.5 min</td></tr>\n<tr><td>Audio size</td><td>17.9 MB</td></tr>\n<tr><td>Citations matched</td><td>14/18 roundup, 0/1 deep dive</td></tr>\n<tr><td>Feed</td><td>289 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>71,811</td></tr>\n<tr><td>API calls</td><td>21 total: claude 12 · brave-search 4 · brave-answers 4 · kagi-extract 1</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-13T10:05:58+00:00",
-    "metrics": {
-      "audio_minutes": 19.5,
-      "script_words": 3248,
-      "tell_hits": 1,
-      "roundup_cite_pct": 77.8,
-      "deep_dive_cite_pct": 0.0
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "2 things to look at before tomorrow's run.",
-      "theme": "",
-      "kpis": [
-        [
-          "Episode",
-          "19.5 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,248",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "14/18 · 0/1",
-          "roundup · deep dive"
-        ],
-        [
-          "Done at",
-          "1:35 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "citations:deep-dive",
-          "todo": "Open the day's citations JSON and check which deep-dive sources the script failed to use.",
-          "evidence": "0/1 deep-dive citations matched the script",
-          "minor": false,
-          "nights_seen": 0
-        },
-        {
-          "signal": "degraded:script/pronunciation",
-          "todo": "script/pronunciation fell back.",
-          "evidence": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: PÃ¢tur'ajuste",
-          "minor": false,
-          "nights_seen": 1
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-09",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 4,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-10",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Agriculture & Ranching",
-          "week": 1,
-          "of": 4,
-          "next": "Forestry & Timber",
-          "event": null
-        },
-        {
-          "date": "2026-11-11",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 4,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-12",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Governance, Title & Treaty",
-          "week": 1,
-          "of": 4,
-          "next": "Language & Culture",
-          "event": null
-        },
-        {
-          "date": "2026-11-13",
-          "day": "Fri",
-          "today": true,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 3,
-          "next": "Wildfire & Climate Resilience",
-          "event": null
-        },
-        {
-          "date": "2026-11-14",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-15",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 4,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "Is it fair to help the people who are already helping?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://mariaadey.com/2026/11/09/rohr-lake-backpacking-trip/",
-          "title": "[The Road Goes Ever On] Rohr Lake Backpacking Trip",
-          "source": "",
-          "theme_pct": 100,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://cleantechnica.com/2026/11/11/300-glaciers-have-disappeared-from-the-american-west-since-the-mid-20th-century-the-survivors-have-a-few-things-in-common/",
-          "title": "[CleanTechnica] 300 Glaciers Have Disappeared from the American West Since the Mid‑20th Century — the Survivors Have a Few Things in Common",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://indiginews.com/news/youth-lead-rally-against-greenlit-copper-mountain-mine-expansion/",
-          "title": "[IndigiNews] smǝlqmíx Youth lead rally against greenlit Copper Mountain Mine expansion: ‘They don’t care that their decision makes us sick’",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.resilience.org/stories/2026-11-11/myanmars-civil-war-is-threatening-a-major-peatland-discovery/",
-          "title": "[Resilience.org] Myanmar’s civil war is threatening a major peatland discovery",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/a-ngs-och-betesmarkernas-naturva-rden-a-r-stabila-med-smajpy-skillnader-a-ver-tid",
-          "title": "[dagenslantbruk.se] Farmers urged to tailor grazing to grassland recovery and climate",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.outsideonline.com/outdoor-adventure/environment/ai-data-centers-national-parks-map/",
-          "title": "[Outside Online] Is an AI Data Center Coming to a National Park Near You? This New Map Shows Where.",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.outsideonline.com/outdoor-adventure/environment/blackfoot-river-montana-ai-data-center-fight/",
-          "title": "[Outside Online] A River Runs Through It. An AI Data Center Tried to Move In.",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.theglobeandmail.com/canada/british-columbia/article-bc-weather-rain-storms/",
-          "title": "[theglobeandmail.com] B.C. orders Pemberton evacuations as storms flood Vancouver Island",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.nytimes.com/2026/11/08/us/walrus-alaska-rescue.html",
-          "title": "[NYT Top Stories] How an Intern and a Biologist Rescued an Orphaned Walrus in Alaska",
-          "source": "",
-          "theme_pct": 94,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use",
-          "title": "[carbonbrief.org] El Niño-linked fires lift total carbon emissions despite fossil fuel dip",
-          "source": "",
-          "theme_pct": 92,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.latimes.com/world-nation/story/2026-11-02/floods-swamp-arid-southwest-forcing-evacuations-altering-election-day-plans",
-          "title": "[latimes.com] El Niño-linked floods force Southwest evacuations; Arizona declares emergency",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.tygodnik-rolniczy.pl/uprawa/rolnik-rezygnuje-ze-zboz-340-ha-obsieje-roslina-ktora-zostanie-na-polach-przez-20-lat-2693861",
-          "title": "[tygodnik-rolniczy.pl] German farmer plans 340-hectare shift from grain to silphium",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://grist.org/extreme-weather/extreme-flooding-in-the-southwest-foreshadows-a-wild-el-nino-winter/",
-          "title": "[grist.org] El Niño-linked downpours flood Southwest and Florida, killing at least four",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.abc.net.au/news/2026-11-13/salmon-deaths-macquarie-harbour-tasmania-rti/107379706",
-          "title": "[ABC News] Salmon deaths at 'eye-watering' levels in Macquarie Harbour",
-          "source": "",
-          "theme_pct": 91,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.npr.org/2026/10/31/nx-s1-6021471/ex-typhoon-halong-damages-western-alaska-native-villages-kipnuk",
-          "title": "[npr.org] Alaska Native villages remain displaced a year after Typhoon Halong",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "After a megafire leaves burned ground at risk of flooding and landslides, should the burned country be closed until it is mapped, or reopened on posted, conditional, dated and named hazard assessments?",
-        "riley": "Burned country should reopen with posted conditions, since blanket indefinite closure is unworkable for communities and pushes people onto unchecked roads; a hazard report is a tool for staged reopening that should be updated and signed by an accountable authority.",
-        "casey": "Burned country should be treated as hazardous until someone has walked the slope and signed for it, because a reopening without a current reading is a promise made ahead of the evidence and the ground is still moving.",
-        "resolution": "They agreed on the risk and on the need for dated, signed postings and written local knowledge from crews, but did not agree on the default: Riley still favours conditional reopening over closure, while Casey still favours treating burned country as hazardous until verified.",
-        "topics": [
-          "Post-fire flood and landslide risk near Clinton and the Pear Lake wildfire",
-          "Hazard reports, reopening conditions and the default of closure versus conditional access",
-          "Who is accountable for road and creek-bank risk and who funds mitigation on private land",
-          "Burn severity, soil water-repellency and the Land Management Handbook No. 69 method",
-          "Local knowledge, crew reporting and dated, named signage for burned roads"
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "loose",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "drift"
-    },
-    "theme": "Wild Spaces & Outdoor Life"
   }
 ]
