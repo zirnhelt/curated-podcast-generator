@@ -5107,6 +5107,26 @@ class TestCheckRoundupOrder:
         )
         assert check_roundup_order(script, articles) == []
 
+    def test_the_opening_frame_does_not_place_a_today_headline(self):
+        """2026-12-14: the frame said "news today" and "culture", the Graz
+        headline "In Today's Culture Wars" shared both, and the four local
+        stories that opened the show read as aired behind it."""
+        articles = [
+            {"title": "[Williams Lake Tribune] 20th Tuba Christmas concert brightens the night",
+             "authors": [{"name": "Williams Lake Tribune"}], "_roundup_block": "local"},
+            {"title": "[Hyperallergic] In Today’s Culture Wars, Battle Lines Run Through Graz",
+             "authors": [{"name": "Hyperallergic"}], "_roundup_block": "theme"},
+            {"title": "[Hyperallergic] Beverly Buchanan Made Ruins Bloom",
+             "authors": [{"name": "Hyperallergic"}], "_roundup_block": "theme"},
+        ]
+        script = _ROUNDUP_SCRIPT.format(
+            first="Most of the local news today is about people gathering, and the "
+                  "wider news is about who makes culture.",
+            second="The 20th Tuba Christmas concert drew a full house at St. Andrew's.",
+            third="Steirischer Herbst opened its 59th edition in Graz, Austria.",
+        )
+        assert check_roundup_order(script, articles) == []
+
     def test_missing_roundup_section_is_a_no_op(self):
         assert check_roundup_order("**WELCOME**\n\n**CASEY:** Hi.", _order_articles()) == []
 
