@@ -8034,9 +8034,17 @@ def _slice_roundup(script: str) -> tuple:
 # placed every story that names a nation at the first turn naming any nation.
 _FIRST_NATION_RE = re.compile(r"\bfirst\s+nations?\b", re.IGNORECASE)
 
+# The roundup opens on a frame ("Most of today's news is about...") that says
+# "today" every night. A headline with "Today's" in it shared that word and one
+# theme word with the frame: on 2026-12-14 "In Today's Culture Wars..." first
+# aired at the frame turn, ahead of the four local stories that opened the show,
+# and two repair passes chased misorders that weren't there. Over 300 stored
+# episodes, dropping the word moves 3 placements, all three false matches.
+_ROUNDUP_FRAME_WORDS = frozenset({"today", "today's"})
+
 
 def _roundup_match_words(text: str) -> set:
-    return _significant_words(_FIRST_NATION_RE.sub("firstnation", text))
+    return _significant_words(_FIRST_NATION_RE.sub("firstnation", text)) - _ROUNDUP_FRAME_WORDS
 
 
 def _article_first_mention(article: dict, turns: list,

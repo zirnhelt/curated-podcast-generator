@@ -418,6 +418,16 @@ pumpkin-patch story and for an APTN story that never aired: six phantom misorder
 passes (~$0.07), a degrade. Across October's scripts the change moved 28 placements, each
 from a wrong turn (often the roundup's opening preview line) to the story's own.
 
+**"Today" places nothing** (`_ROUNDUP_FRAME_WORDS`). The roundup's opening frame says "today's
+news" every night. On 2026-12-14 the frame said "news today" and "culture", the Hyperallergic
+headline "In Today's Culture Wars, Battle Lines Run Through Graz" shared both, and its own turn
+shared only "Graz": the four local stories that opened the show read as aired behind it, two
+Sonnet passes (~$0.07) changed nothing, and `script/roundup-order` degraded. Over 300 stored
+episodes (6,579 stories) dropping the word moved 3 placements, all three false matches. Skipping
+the frame's first sentence instead moved 65 and lost first stories told in it, so the frame
+stays matchable; a frame that previews a later story in two real words (2026-12-11, "the
+biggest climate story") can still place it early.
+
 **Blocks decide what airs together; `_sequence_roundup` decides the order inside one.** The
 discipline clustering above ran on the tail alone — `local` and `theme` were sorted by
 place-name density and keyword density respectively, neither of which says anything about what
