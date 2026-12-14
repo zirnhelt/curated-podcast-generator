@@ -171,8 +171,8 @@
       "title": "Ten roundup stories remained out of sequence after one correction pass.",
       "detail": "On 2026-08-29, the script/roundup-order segment failed to sort correctly on the first attempt. After one repair pass, 10 stories still aired after a later block. The pipeline did not retry. This follows the pattern noted in the already-tracked item roundup-citation-alignment-drift-persists, where 3 of 15 stories drifted out of order on a prior run. The repair logic is insufficient; either increase retry attempts on sort failures or add a validation gate that blocks publish if any story lands in the wrong temporal position.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-08-29",
       "seen": [
         "2026-08-29",
@@ -181,11 +181,12 @@
         "2026-10-16",
         "2026-10-21",
         "2026-10-22",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-14"
       ],
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-14",
       "signal": "degraded:script/roundup-order",
-      "signal_seen": "2026-12-10"
+      "signal_seen": "2026-12-14"
     },
     {
       "id": "gemini-project-spend-cap-blocks-rendering",
@@ -404,8 +405,8 @@
       "title": "Deep dive citations matched at 33% versus roundup at 80%.",
       "detail": "On September 13, the roundup section matched 12 of 15 citations (80%), but the deep dive section matched only 1 of 3 (33%). The gap suggests a different verification pathway or a shortfall in source retrieval for longer-form segments. The debate question on Roberts Bank Terminal 2 proceeded despite this disparity. Audit the deep dive citation matching logic and the Brave API call sequence to confirm whether thin article bodies or budget exhaustion degraded the deep dive's source alignment.",
       "source": "review",
-      "status": "open",
-      "occurrences": 3,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-08-28",
       "seen": [
         "2026-10-17",
@@ -794,15 +795,16 @@
       "detail": "On 2026-11-14 the Cariboo Local Affairs feed loaded 21 on-theme articles and 1 local story reached the roundup pool, yet 0 local stories aired and the roundup did not open on a local item (roundup_shape: local_stories_aired 0, roundup_opened_local no). The one local story was instead routed to the deep dive, which took the lead subject, while 3 unused on-theme candidates were left over. The facts do not show why the roundup selection passed over the local story, so the fix is to inspect the roundup selection logic so a theme-feed local story is not dropped when the deep dive takes a different subject.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-11-14",
       "seen": [
         "2026-11-14",
-        "2026-11-15"
+        "2026-11-15",
+        "2026-12-14"
       ],
       "signal": "no-local-roundup",
-      "signal_seen": "2026-11-15",
-      "last_seen": "2026-11-15"
+      "signal_seen": "2026-12-14",
+      "last_seen": "2026-12-14"
     },
     {
       "id": "script-parse-failure-drops-music-and-sections",
@@ -856,8 +858,8 @@
       "title": "Deep dive lines repeat roundup card figures after the polish pass.",
       "detail": "On 2026-11-18, three deep dive lines still retold the roundup after polish, including the Arc A750 tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove the overlap, so the same specific figures aired twice in one episode. The deep dive prompt should be tightened so it does not re-explain roundup items, or a check should reject deep dive sentences that repeat a roundup card's specific numbers before the script is accepted.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-11-18",
       "seen": [
         "2026-11-18",
@@ -907,8 +909,8 @@
       "title": "Deep dive citations matched only 2 of 4 on this run.",
       "detail": "citation_alignment shows deep_dive_citations_matched 2 of deep_dive_citations_total 4, against 15 of 18 for the roundup. The review notes the expand pass may pull claims from outside the four deep dive sources. Checking whether expansion-added claims are attributed to their sources, and failing or flagging unattributed ones, would close this.",
       "source": "review",
-      "status": "open",
-      "occurrences": 3,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-11-23",
       "seen": [
         "2026-11-23",
@@ -952,16 +954,17 @@
       "detail": "On 2026-12-05 the cold open repeated a recent greeting, \"snow's on the cariboo roofs and it's friday so we're on wildfire and climate resilience\", and the pipeline flagged it and asked once more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of 1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's opener. Closing this would mean adding an instruction to the cold-open prompt to avoid reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive episodes.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-12-05",
       "seen": [
         "2026-12-05",
         "2026-12-06",
-        "2026-12-09"
+        "2026-12-09",
+        "2026-12-14"
       ],
-      "last_seen": "2026-12-09",
+      "last_seen": "2026-12-14",
       "signal": "degraded:script/cold-open-greeting",
-      "signal_seen": "2026-12-09"
+      "signal_seen": "2026-12-14"
     },
     {
       "id": "correction-guard-removes-beats-without-queue",
@@ -1005,5 +1008,5 @@
       "last_seen": "2026-12-12"
     }
   ],
-  "updated": "2026-12-13"
+  "updated": "2026-12-14"
 }

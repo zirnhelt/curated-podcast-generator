@@ -41,18 +41,19 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-13) — 4 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-08-29..2026-12-14) — 2 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **Deep dive citations matched at 33% versus roundup at 80%.** On September 13, the roundup
-      section matched 12 of 15 citations (80%), but the deep dive section matched only 1 of 3
-      (33%). The gap suggests a different verification pathway or a shortfall in source
-      retrieval for longer-form segments. The debate question on Roberts Bank Terminal 2
-      proceeded despite this disparity. Audit the deep dive citation matching logic and the
-      Brave API call sequence to confirm whether thin article bodies or budget exhaustion
-      degraded the deep dive's source alignment. (signal `citations:deep-dive`; seen in 3
-      reviews, latest 2026-12-10)
+- [ ] **Ten roundup stories remained out of sequence after one correction pass.** On 2026-08-29,
+      the script/roundup-order segment failed to sort correctly on the first attempt. After one
+      repair pass, 10 stories still aired after a later block. The pipeline did not retry. This
+      follows the pattern noted in the already-tracked item
+      roundup-citation-alignment-drift-persists, where 3 of 15 stories drifted out of order on a
+      prior run. The repair logic is insufficient; either increase retry attempts on sort
+      failures or add a validation gate that blocks publish if any story lands in the wrong
+      temporal position. (signal `degraded:script/roundup-order`; seen in 2 reviews, latest
+      2026-12-14)
 - [ ] **Script generation failed in the primary and first fallback run but succeeded in the
       second fallback.** The Generate episode script step failed after 92 seconds in both the
       primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run
@@ -62,19 +63,6 @@ close one; it comes back only if the reviews raise it 2 more times._
       36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy
       timeout or rate limit) or a code issue that the third attempt avoided by accident. (signal
       `run-failed`; seen in 3 reviews, latest 2026-12-13)
-- [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
-      three deep dive lines still retold the roundup after polish, including the Arc A750
-      tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove
-      the overlap, so the same specific figures aired twice in one episode. The deep dive prompt
-      should be tightened so it does not re-explain roundup items, or a check should reject deep
-      dive sentences that repeat a roundup card's specific numbers before the script is
-      accepted. (signal `degraded:script/roundup-echo`; seen in 2 reviews, latest 2026-12-10)
-- [ ] **Deep dive citations matched only 2 of 4 on this run.** citation_alignment shows
-      deep_dive_citations_matched 2 of deep_dive_citations_total 4, against 15 of 18 for the
-      roundup. The review notes the expand pass may pull claims from outside the four deep dive
-      sources. Checking whether expansion-added claims are attributed to their sources, and
-      failing or flagging unattributed ones, would close this. (seen in 3 reviews, latest
-      2026-11-29)
 
 <!-- reviews:end -->
 
