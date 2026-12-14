@@ -365,7 +365,12 @@ list") had been in the prompt the whole time.
   this is looking for. Sentence-initial words, possessives and
   quoted asides are excluded — verified against the four aired segments, which flag only
   the fabrications. This is the phrase-ledger trade: measure the output instead of
-  lengthening the ban.
+  lengthening the ban. The segment's own name, which the prompt hands the model, is not a
+  name either: on 2026-12-13 the retry said "Meta Moment" in a week no commit named it, the
+  guard dropped the segment and the Sunday run went red. The phrase only; "Meta" alone is
+  still a company. That retry also said "Norwegian" for the week's MET Norway commit, which
+  the guard still refuses: a demonym is not the word the list holds, and widening the match
+  to stems is a looser guard, the producer's call.
 - **Every Sunday without the segment `degrade()`s under `script/meta-moment`** — a guard
   drop *and* a NONE. A quiet week is a legitimate answer and not an error, but it is still a
   Sunday that aired without its Sunday segment, and until 2026-09-06 the only trace of that
