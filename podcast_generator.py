@@ -13516,6 +13516,11 @@ def _meta_moment_unknown_names(dialogue: str, changelog: str) -> list:
     """
     allowed = _meta_moment_allowed_words(changelog)
     body = re.sub(r"\*\*[A-Za-z]+:\*\*", "", dialogue).replace("\u2019", "'")
+    # The prompt calls the segment 'Meta Moment', so a host naming it invents
+    # nothing: on 2026-12-13 the retry said it in a week with no commit naming
+    # it, and the Sunday shipped without the segment. The phrase only; "Meta"
+    # on its own is still a company the week's list has to name.
+    body = re.sub(r"\bmeta moment\b", "segment", body, flags=re.IGNORECASE)
 
     def unnamed(token: str) -> bool:
         # "Casey's" is Casey; "I", and any other lone letter, is not a name.

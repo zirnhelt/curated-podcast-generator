@@ -3937,6 +3937,20 @@ class TestMetaMomentUnknownNames:
             self._CHANGELOG,
         ) == []
 
+    def test_the_segments_own_name_is_not_a_name(self):
+        """2026-12-13: the prompt calls it the 'Meta Moment', the retry said so,
+        no commit that week named it, and the guard dropped the segment."""
+        assert _meta_moment_unknown_names(
+            "**RILEY:** Time for our Meta Moment, and the outro music overlaps now.",
+            self._CHANGELOG,
+        ) == []
+
+    def test_meta_alone_is_still_a_company(self):
+        assert _meta_moment_unknown_names(
+            "**CASEY:** We moved the captions off Meta this week.",
+            self._CHANGELOG,
+        ) == ["Meta"]
+
 
 class TestGenerateMetaMomentText:
     _CHANGELOG = "- Rework welcome intro order\n- Beef up meta moment"
