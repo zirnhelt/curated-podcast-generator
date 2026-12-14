@@ -1,23 +1,5 @@
 {
   "assigned": {
-    "2026-W42": {
-      "id": "leave-or-stay",
-      "question": "Who gets to leave, and who has to stay?",
-      "dimension": "mobility-belonging",
-      "premise": "Movement is unevenly distributed. Some people leave for school and choose whether to return; some commute two weeks in, two weeks out; some are evacuated and come back to nothing; some cannot leave because of family, a mortgage, a herd, or a territory that is the whole point. The question is how a place should think about the people who go, the people who arrive, and the people for whom leaving was never really an option.",
-      "reading": null,
-      "framings": {
-        "0": "Frame Monday's arts stories around the festival organizer who books touring acts and the local painter who stayed, asking whether a creative economy in a small Cariboo town should be judged by the talent it exports or the audiences it keeps at home.",
-        "1": "Frame Tuesday's working-lands coverage around the ranch or sawmill that automates with remote monitoring, asking whether new tech keeps young workers in the Cariboo or simply lets fewer people run the operation while the rest commute out.",
-        "2": "Frame Wednesday's gear coverage around the homelab built by a rural resident for remote work or a small business, asking whether self-reliant tech gives isolated households a real reason to stay or just a costly way to stay connected to elsewhere.",
-        "3": "Frame Thursday's Indigenous lands coverage around a T\u015dilhqot'in or Secw\u00e9pemc youth returning from the city to teach language through a digital archive, asking whether return on cultural terms is a form of leaving or a form of staying faithful.",
-        "4": "Frame Friday's wild spaces coverage around the wildfire evacuee who came back to a burned homestead and the crews now using drones to map the backcountry, asking who bears the cost when a landscape's recovery depends on people who cannot afford to leave.",
-        "5": "Frame Saturday's local affairs coverage around a Williams Lake council vote on a housing or school closure, asking whether decisions made for families who must stay should weigh more heavily than the views of residents who can simply move away.",
-        "6": "Frame Sunday's science coverage around a research team tracking caribou or salmon across the Chilcotin, asking whether the animals and ecosystems that cannot leave should shape civic life in the Cariboo as much as the people who choose to go."
-      },
-      "assigned_at": "2026-10-12",
-      "origin": "seeded"
-    },
     "2026-W43": {
       "id": "trust-built-or-inherited",
       "question": "Is trust something you build, or something you inherit?",
@@ -180,6 +162,42 @@
       },
       "assigned_at": "2026-12-07",
       "origin": "generated"
+    },
+    "2026-W51": {
+      "id": "quesnel-pulp-mill-curtailment",
+      "question": "The Quesnel pulp mill halt and community transition request",
+      "subject": "quesnel-pulp-mill-curtailment",
+      "premise": "A Quesnel pulp mill has halted production indefinitely, which Premier-designate Lorne Doerkson called a hard blow to workers. The City of Quesnel has formally requested provincial community transition services, and whether the province responds with support is still pending.",
+      "sources": [
+        {
+          "title": "Doerkson says indefinite halt at pulp mill a 'hard blow' to Quesnel, B.C., workers",
+          "source": "Pique Newsmagazine",
+          "url": "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362",
+          "date": "2026-11-10",
+          "summary": "QUESNEL \u2014 Premier-designate Lorne Doerkson says news that a pulp mill in Quesnel, B.C., is halting production "
+        },
+        {
+          "title": "City of Quesnel requests provincial support following pulp mill curtailment",
+          "source": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com/2026/11/16/city-of-quesnel-requests-provincial-support-following-pulp-mill-curtailment/",
+          "date": "2026-11-17",
+          "summary": "The City of Quesnel is asking the provincial government to provide community transition services following Mil"
+        },
+        {
+          "title": "Quesnel requests Community Transition Services for those impacted by QRP curtailment",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/317438/news/forestry/city-requests-community-transition-services-for-those-impacted-by-qrp-curtailment/",
+          "date": "2026-11-16",
+          "summary": "The City of Quesnel is formally requesting community transition services from the province in the wake of the "
+        }
+      ],
+      "reading": null,
+      "framings": {
+        "1": "Frame the Quesnel pulp mill halt as a test of Cariboo forestry's long-term industrial base: what indefinite curtailment means for mill workers and the wider fibre supply chain.",
+        "5": "Tell listeners how Quesnel's formal request for community transition services would reach local households, and what the city council has asked the province to provide while the answer is pending."
+      },
+      "assigned_at": "2026-12-14",
+      "origin": "generated"
     }
   },
   "used": [
@@ -295,6 +313,17 @@
         "https://www.piquenewsmagazine.com/national-news/first-nations-leader-says-hes-open-to-talks-with-doerkson-but-opposes-dripa-repeal-13046656"
       ],
       "week": "2026-W50"
+    },
+    {
+      "id": "quesnel-pulp-mill-curtailment",
+      "subject": "quesnel-pulp-mill-curtailment",
+      "question": "The Quesnel pulp mill halt and community transition request",
+      "urls": [
+        "https://quesnelobserver.com/2026/11/16/city-of-quesnel-requests-provincial-support-following-pulp-mill-curtailment/",
+        "https://www.mycariboonow.com/317438/news/forestry/city-requests-community-transition-services-for-those-impacted-by-qrp-curtailment/",
+        "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362"
+      ],
+      "week": "2026-W51"
     }
   ],
   "generated": [

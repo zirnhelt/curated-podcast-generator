@@ -1,36 +1,4 @@
 {
-  "2026-09-14": {
-    "timestamp": 1789374376.657555,
-    "date": "2026-09-14",
-    "theme": "Arts, Culture & Digital Storytelling",
-    "focus": "film-screen",
-    "anchor": "worth-saving",
-    "central_question": "Who decides what stories get told and preserved in local communities, and how can digital tools democratize both the creation and archiving of cultural memory?",
-    "riley_position": "Digital tools have become cheap and accessible enough that hobbyist makers and small communities can now create, preserve, and revive cultural artifacts without institutional gatekeepers, though the motivation to do unglamorous archival work still lags behind creation.",
-    "riley_key_evidence": [
-      "Someone built a machine to perforate sprocket holes for film cartridges, demonstrating how accessible tools enable revival of abandoned manufacturing processes",
-      "Kodak film sales rose 20 percent over the past year, with reintroduced discontinued stocks, signaling audiences choosing slower media deliberately",
-      "Williams Lake First Nation and Xat\u015b\u016bll First Nation run ongoing language and cultural documentation as institutional responsibility, providing a working model for systematic preservation"
-    ],
-    "casey_position": "While digital democratization is real, it doesn't solve the fundamental problem of unglamorous archival work lacking built-in audiences and motivation; institutional assignment and deliberate structural responsibility are necessary for what actually survives.",
-    "casey_key_evidence": [
-      "Nobody live-streams a file transfer\u2014digitizing old reels has no feedback loop like new creation does, making it unlikely to happen without explicit assignment",
-      "Twenty-five years after 9/11, what survives is whoever wrote their own memory down and kept files findable, not assigned institutional work",
-      "A parade film society posting to Facebook has no governance structure around what gets recorded and preserved long-term"
-    ],
-    "resolution": "They agreed that the real solution isn't a new app or grant cycle, but a small unglamorous step: one community organization assigning one person the deliberate job of capturing, labeling, and archiving local cultural material for one season, borrowing the discipline of First Nations documentation work without requiring its sovereignty framework.",
-    "topics_covered": [
-      "The mythology of technology inspiration versus actual R&D timelines (Star Trek and the cellphone)",
-      "Analog revival and film resurgence as aesthetic response to digital fatigue",
-      "Accessibility of digital tools versus motivation to do preservation versus creation work",
-      "Governance and consent in cultural documentation versus informal community archiving",
-      "First Nations language and ceremony documentation as institutional model for preservation"
-    ],
-    "calls_to_action": [
-      "One community organization\u2014a festival society, local museum board, or Performances in the Park operator\u2014should name one specific person whose job for one season is to capture local events, label the footage properly, and store it somewhere that survives a phone upgrade cycle.",
-      "If your community group is already doing systematic cultural preservation or archival work, or if any details in this segment were incorrect, write feedback to feedback at cariboo signals dot c-a."
-    ]
-  },
   "2026-09-15": {
     "timestamp": 1789460835.36962,
     "date": "2026-09-15",
@@ -2534,6 +2502,34 @@
       "Elk Valley selenium report, competing evidence, and binational monitoring",
       "Deep-sea carrier snail shell-selection behaviour",
       "Writing and framing scientific findings for public audiences"
+    ]
+  },
+  "2026-12-14": {
+    "timestamp": 1797236125.262152,
+    "date": "2026-12-14",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "focus": "small-town-journalism",
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "When AI summaries and shaky trust erode readership, what does a small community like Quesnel lose if no reporter covers council, and can the public record survive that loss?",
+    "riley_position": "Riley argues that the record can be preserved through counting bot traffic, setting licence terms, and distributing archive copies outside the originating outlet, so local journalism's value can be protected even as the traffic model weakens.",
+    "riley_key_evidence": [
+      "TollBit's network saw one AI bot visit for every 31 human visits by end of 2025, up from one in 200 at the start of that year",
+      "Pew study cited by Nieman Lab: Google users who saw an AI summary clicked through on 8 percent of visits versus 15 percent without one",
+      "RIMA was designated an 'undesirable organization' in Russia, with its own statement and Kronika's site dating the designation to November 12th, and CPJ's statement following on December 8th"
+    ],
+    "casey_position": "Casey argues that the economic model is broken because AI summaries capture the value without paying for it, that trust and reporter presence are hard to replicate, and that any preservation copy only works if someone is funded and accountable to run it.",
+    "casey_key_evidence": [
+      "Thomson Reuters' Steve Hasker, quoted in Columbia Journalism Review's The Trust Trap, said tech companies are extremely good at not paying for content while keeping the value",
+      "Human Rights Watch briefing paper dated August 24th reports 124 organizations designated in Russia between July 2025 and July 2026, versus 68 in the same period a year earlier",
+      "Nieman Lab's Pew figures show clickthrough falling from 15 percent to 8 percent when an AI summary appears, and Casey notes a reporter at a council meeting costs a day of someone's time that no summary pays for"
+    ],
+    "resolution": "They agreed on the gap: the sources are silent on who would pay for AI access and who would hold and run an archive copy, so that cost is unbudgeted. They did not agree on whether the model is viable, with Riley seeing levers and Casey seeing a weak position. They converged on testing a small custody experiment, where an outlet gives its council coverage to a second party and checks later whether it can be retrieved.",
+    "topics_covered": [
+      "AI summaries and reduced clickthrough to news sites",
+      "Bot traffic measurement, licensing terms, and whether publishers can charge for AI access",
+      "Trust as an asset built by reporters' presence at council meetings and source relationships",
+      "Archive survival and legal risk under Russia's undesirable-organization designations",
+      "Custody of local council records and the unbudgeted cost of a second holder"
     ]
   }
 }

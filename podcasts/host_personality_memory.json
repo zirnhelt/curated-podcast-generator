@@ -155,14 +155,14 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-12",
-        "clue": "community-trust:+ \u2014 insists a named responsible party is worth holding onto",
-        "occurrences": 1
+        "date": "2026-12-14",
+        "clue": "community-trust:+ \u2014 insists custody and copies matter for local record",
+        "occurrences": 2
       },
       {
-        "date": "2026-12-13",
-        "clue": "structural-lens:~ \u2014 KSM and Elk Valley framed as sequencing and yardsticks",
-        "occurrences": 1
+        "date": "2026-12-14",
+        "clue": "structural-lens:~ \u2014 frames copy-holding as the survival mechanism for archives",
+        "occurrences": 2
       }
     ],
     "core_memories": [
@@ -295,7 +295,6 @@
   },
   "casey": {
     "consistent_interests": [
-      "[Canadian Forest Industries] Community knowledge helps guide",
       "[Wildfire Today] Advancing community wildfire adaptation",
       "[Williams Lake Tribune] New Kamloops facility supports rural",
       "[My Cariboo Now] The Quesnel Community Foundation\u2019s annual g",
@@ -304,7 +303,8 @@
       "[My Cariboo Now] Quesnel requests Community Transition Servi",
       "[100 Mile Free Press] 100 Mile Ford running community coat d",
       "[100 Mile Free Press] Up to 70 per cent of Clinton Community",
-      "[My Cariboo Now] Quesnel hosts first community transition me"
+      "[My Cariboo Now] Quesnel hosts first community transition me",
+      "[100 Mile Free Press] Community invited to tropical themed C"
     ],
     "recurring_questions": [
       "Who benefits from this?",
@@ -449,11 +449,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-12",
-        "clue": "funding-risk:+ \u2014 stresses the $800,000 fine doesn't reach affected neighbours",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-13",
         "clue": "evidence-bar:+ \u2014 pushes single-study caveats and sampling limits repeatedly",
         "occurrences": 1
@@ -461,6 +456,11 @@
       {
         "date": "2026-12-13",
         "clue": "community-trust:~ \u2014 questions who keeps monitors running downstream",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-14",
+        "clue": "evidence-bar:x \u2014 concedes the custody question needs answering before picking a holder",
         "occurrences": 1
       }
     ],

@@ -1,24 +1,4 @@
 {
-  "2026-11-08": {
-    "timestamp": 1794126094.761574,
-    "topics": [
-      "[Williams Lake Tribune] 2026-2030 Williams Lake city council",
-      "[My Cariboo Now] B.C\u2019s forestry leaders welcome federal fund",
-      "[My Cariboo Now] Former firefighter helps bus crash victims ",
-      "[New Atlas] Incredible discovery of fossilized blood cells i",
-      "[sciencedaily.com] Researchers identify heme in 115-million-",
-      "[Williams Lake Tribune] Operation Red Nose ready to provide ",
-      "AI",
-      "EV"
-    ],
-    "themes": [
-      "rural development",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-08",
-    "focus": "sky-cosmos",
-    "focus_name": "Sky & Cosmos"
-  },
   "2026-11-09": {
     "timestamp": 1794212260.992736,
     "topics": [
@@ -737,5 +717,26 @@
     "date": "2026-12-13",
     "focus": "discovery-health",
     "focus_name": "Discovery, Health & How Science Works"
+  },
+  "2026-12-14": {
+    "timestamp": 1797236122.83936,
+    "topics": [
+      "[Williams Lake Tribune] 20th Tuba Christmas and Friends Conc",
+      "[100 Mile Free Press] Community invited to tropical themed C",
+      "[100 Mile Free Press] 100 Mile Nordics look to diversify and",
+      "[Castanet.net",
+      "[NYT Top Stories] The Enduring Pop Culture Life of \u2018American",
+      "[Committee to Protect Journalists] Russia designates Kronika",
+      "[Columbia Journalism Review] How We Earn Trust",
+      "[Columbia Journalism Review] The Trust Trap"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-14",
+    "focus": "small-town-journalism",
+    "focus_name": "Small-Town Journalism"
   }
 }
