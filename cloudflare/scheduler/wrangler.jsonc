@@ -11,16 +11,16 @@
 
   "observability": { "enabled": true },
 
-  // Workers Free allows 5 Cron Triggers per ACCOUNT. All 5 are spent here.
+  // Workers Free allows 5 Cron Triggers per ACCOUNT; the limit counts
+  // expressions, not firings, so each ladder is one expression and the Worker
+  // picks the rung by hour. 3 of 5 used.
   // Every entry must have a matching key in SCHEDULE in src/index.ts —
   // wrangler replaces the deployed crons wholesale with this array.
   "triggers": {
     "crons": [
-      "0 6 * * *",
-      "0 7 * * *",
-      "5 8 * * *",
-      "5 9 * * *",
-      "5 10 * * *"
+      "0 6,7 * * *",
+      "5 8,9,10 * * *",
+      "41 * * * *"
     ]
   }
 }

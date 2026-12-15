@@ -8,9 +8,12 @@ The pipeline runs on GitHub Actions; the *trigger* comes from Cloudflare. GitHub
 cron is best-effort — it delays scheduled workflows under load and drops the tick
 outright once the delay passes the next window — and a trigger arriving after the
 6:30 AM Pacific listener wakeup has missed the day. So the 1:05 / 2:05 / 3:05 AM
-Pacific ladder is now five Cron Triggers on a Worker (`cloudflare/scheduler/`,
+Pacific ladder is now Cron Triggers on a Worker (`cloudflare/scheduler/`,
 shared with `super-rss-feed`) that `workflow_dispatch` the workflow with a
-`run_slot` input.
+`run_slot` input. Since 2026-12-15 each ladder is one trigger listing its hours
+(`5 8,9,10 * * *`), the rung picked by the scheduled hour: the free plan's limit is
+five *expressions*, and folding the ladders freed room for super-rss-feed's hourly
+hot refresh, which GitHub's cron ran two or three times a day out of twelve.
 
 Only the trigger moved. Workers cannot host the pipeline — 128 MB, no
 subprocesses, no ffmpeg, and audio assembly alone peaks at 300–600 MB.
@@ -42,7 +45,7 @@ carried. The producer approved recording which of them they open (Proposals tab,
 public URL, and the scheduler is cron-only with `workers_dev: false` on purpose: a bug
 or a bad deploy there skips the show. So the clicks live in their own Worker,
 `cloudflare/clicks/`, deployed by **Actions → Deploy Cloudflare Clicks**, with no
-triggers (the free plan's five crons are all the scheduler's).
+triggers (the free plan's five crons belong to the scheduler).
 
 It stores the article URL, the Kagi category, the digest date and the time; nothing
 about the reader's device. A link is followed only with a valid signature (HMAC with
