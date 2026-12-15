@@ -19,6 +19,7 @@ import threading
 import time
 import xml.sax.saxutils as saxutils
 import html as html_lib
+from collections.abc import Callable
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -8957,8 +8958,81 @@ def _focus_by_rerank(focus: dict, pool: list, count: int) -> list:
     return hits
 
 
+# A focus can name the upstream category feed its stories live in
+# (`supplement_feed` in super_cycles.json). On 2026-12-13 Health, Wellness & Aging,
+# Sunday's focus one week in five, matched 0 stories in the science pool while
+# super-rss-feed's wellness feed carried that week's dementia, Alzheimer's and
+# caregiving stories: Sunday ranks on the science charter, so none reached the day
+# (the producer's call on 12-13's note, 2026-12-15).
+FOCUS_SUPPLEMENT_DAYS = 7
+FOCUS_SUPPLEMENT_EXCLUDED_TYPES = frozenset({"opinion"})
+
+
+def fetch_focus_supplement(focus: dict | None, known_urls: set, weekday: int,
+                           count: int = DEEP_DIVE_COUNT) -> list:
+    """Up to `count` focus-keyword stories from the category feed *focus* names, best
+    upstream score first; [] when it names none or the feed can't be read (degraded).
+
+    One GET of a static page on the feed's own site, no API spend. A story carries the
+    article's own link (`id`), never the feed's click-tracking `url`; one aired in the
+    past week, already in today's pool or older than `FOCUS_SUPPLEMENT_DAYS` is
+    skipped. Unscored for the day's charter, they keep the keyword test, as every
+    unscored article does.
+    """
+    name = (focus or {}).get('supplement_feed')
+    if not name:
+        return []
+    feed_url = f"{SUPER_RSS_BASE_URL}/feed-{name}.json"
+    try:
+        response = requests.get(feed_url, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+        items = data.get('items') if isinstance(data, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("no items list")
+    except (requests.exceptions.RequestException, ValueError) as e:
+        degrade("script/focus-supplement",
+                f"{feed_url} unreadable ({type(e).__name__}); "
+                f"{focus.get('name')} is judged on the day's pool alone")
+        return []
+    cutoff = (get_pacific_now().date() - timedelta(days=FOCUS_SUPPLEMENT_DAYS)).isoformat()
+    aired = {c.get('url') for c in load_recent_citations()}
+    kws = _build_focus_keywords(focus)
+    found = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        link = str(item.get('id') or item.get('external_url') or '')
+        # The day feed never carries opinion (super-rss-feed's excluded_content
+        # content_types); a category feed does, typed by `_content_type`.
+        if (not _public_http_url(link) or link in known_urls or link in aired
+                or str(item.get('date_published', ''))[:10] < cutoff
+                or str(item.get('_content_type') or '').lower() in FOCUS_SUPPLEMENT_EXCLUDED_TYPES):
+            continue
+        body = str(item.get('content_html') or item.get('content_text') or '')
+        text = re.sub(r'\s+', ' ', html_lib.unescape(re.sub(r'<[^>]+>', ' ', body))).strip()
+        score = item.get('_score') or 0
+        # A category feed marks free copies with a leading symbol (🔓); a day feed doesn't.
+        title = re.sub(r'^\W+(?=\[)', '', str(item.get('title') or ''))
+        # Citations and episode notes read authors[0]: never hand them an empty list.
+        outlet = re.match(r'\[([^\]]+)\]', title)
+        authors = [a for a in item.get('authors') or [] if isinstance(a, dict)] if isinstance(item.get('authors'), list) else []
+        authors = authors or [{'name': outlet.group(1) if outlet else urlparse(link).netloc}]
+        story = {'title': title, 'url': link, 'summary': text[:600],
+                 '_excerpt': text[:2000], 'date_published': item.get('date_published', ''),
+                 'authors': authors, 'ai_score': score,
+                 '_boosted_score': score, '_keyword_matches': 0, '_is_bonus': False,
+                 '_focus_supplement': name}
+        if _focus_hit_count(story, kws):
+            found.append(story)
+    found = apply_bad_news_filter(apply_blocklist(found), weekday)
+    found.sort(key=lambda a: a.get('ai_score') or 0, reverse=True)
+    return found[:count]
+
+
 def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: list,
-                           bonus_articles: list, count: int = DEEP_DIVE_COUNT
+                           bonus_articles: list, count: int = DEEP_DIVE_COUNT,
+                           supplement: Callable[[dict], list] | None = None
                            ) -> tuple[dict | None, list, list]:
     """Return (focus, theme_articles, bonus_articles) once a starved week has looked
     for the sibling focus the day's pool is about.
@@ -8979,6 +9053,10 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
     ever joined the pool. A week whose theme and on-charter bonus matches reach
     `count` is not starved: it keeps its focus and its bonus matches join the
     theme pool.
+
+    A week still short first reads the category feed its focus names, if any
+    (`supplement`, `fetch_focus_supplement`): with those stories it reaches `count`,
+    it keeps the focus and they join the theme pool (2026-12-15).
 
     A week still short asks Cohere whether the on-charter pool is about its focus
     anyway (`_focus_by_rerank`, the producer's call on 2026-11-25's note): `count`
@@ -9002,6 +9080,13 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
         print(f"🎯 Focus {focus.get('name')} keeps the day: {len(own_theme)} theme match(es) "
               f"and {len(own_bonus)} on-charter bonus stor(ies), which join the theme pool")
         return (focus, theme_articles + own_bonus,
+                [a for a in bonus_articles if id(a) not in moved])
+    extra = supplement(focus) if supplement and focus.get('supplement_feed') else []
+    if extra and len(own_theme) + len(own_bonus) + len(extra) >= count:
+        moved = {id(a) for a in own_bonus}
+        print(f"🎯 Focus {focus.get('name')} keeps the day with {len(extra)} stor(ies) from the "
+              f"{focus['supplement_feed']} feed: " + "; ".join(a['title'][:45] for a in extra))
+        return (focus, theme_articles + own_bonus + extra,
                 [a for a in bonus_articles if id(a) not in moved])
     pool = [a for a in theme_articles if candidate(a) and _clears_charter_floor(a)] + [
         a for a in bonus_articles if candidate(a) and _clears_charter_floor(a)
@@ -15729,9 +15814,12 @@ def run_script_stage() -> tuple[str, str] | None:
                           f"{(picked_focus or {}).get('name', today_theme + ' (no focus)')}")
                     today_focus = picked_focus
                 else:
-                    # A starved week takes the sibling focus the pool clusters around.
+                    # A starved week reads its focus's own category feed, then takes
+                    # the sibling focus the pool clusters around.
+                    pool_urls = {a.get('url', '') for a in theme_articles + bonus_articles}
                     today_focus, theme_articles, bonus_articles = pick_focus_for_cluster(
-                        today_focus, today_weekday, theme_articles, bonus_articles)
+                        today_focus, today_weekday, theme_articles, bonus_articles,
+                        supplement=lambda f: fetch_focus_supplement(f, pool_urls, today_weekday))
 
                 # Focus fit, phase 1: shadow similarities, logged and recorded only.
                 _FOCUS_FIT_STATE.clear()
