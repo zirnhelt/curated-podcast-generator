@@ -1006,7 +1006,20 @@
         "2026-12-12"
       ],
       "last_seen": "2026-12-12"
+    },
+    {
+      "id": "script-expansion-short-of-target-after-single-pass",
+      "title": "The script shipped 120 words under its 3400-word target after a single expand pass.",
+      "detail": "The first draft came in at 2725 words against a 3400-word target and was sent back for one expand pass, which shipped at 3280 words. The gap of 120 words is inside what the facts call intended for a thin day, but the expand step has no second length check to confirm the target was reached. Closing this means deciding whether the target is a floor or a guide, and if a floor, adding a bounded second expand pass or a length check that fails the expansion when it lands below SHORT_EPISODE_WORDS.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-15",
+      "seen": [
+        "2026-12-15"
+      ],
+      "last_seen": "2026-12-15"
     }
   ],
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }
