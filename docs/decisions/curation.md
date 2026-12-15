@@ -670,7 +670,10 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   click Worker's redirect). If they bring the week to `DEEP_DIVE_COUNT` it keeps its focus and
   they join the theme pool, unscored for the day's charter like any unscored story; otherwise
   the rerank and sibling search run as before. An unreadable feed `degrade()`s
-  `script/focus-supplement`. Replayed against the live wellness feed on 12-15: 4 stories
+  `script/focus-supplement`. A category feed carries opinion pieces (`_content_type`), which the
+  day feed never does (super-rss-feed's `excluded_content.content_types`), so they are skipped
+  (`FOCUS_SUPPLEMENT_EXCLUDED_TYPES`); a story without authors gets its title's outlet, because
+  citations read `authors[0]` (CodeRabbit on #664). Replayed against the live wellness feed on 12-15: 4 stories
   (Being Patient twice, imt.ie, NYT Top Stories). Only Health, Wellness & Aging names a feed. The
   high-impact move (`pick_focus_for_pool`) still uses the day pool's starved test.
 

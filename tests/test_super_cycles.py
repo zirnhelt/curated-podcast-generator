@@ -395,6 +395,23 @@ class TestStarvedFocusReadsItsFeed:
         assert out[0]["title"].startswith("[imt.ie]")
         assert out[0]["_focus_supplement"] == "wellness" and not out[0]["_is_bonus"]
 
+    def test_opinion_and_bare_items_are_handled(self, monkeypatch):
+        """CodeRabbit on #664: the category feed types opinion pieces, which never
+        reach the day feed, and citations read authors[0]."""
+        when = pg.get_pacific_now().date().isoformat() + "T15:00:00+00:00"
+        items = [{"id": "https://example.org/op", "title": "[Globe] Dementia care is failing us",
+                  "date_published": when, "_content_type": "opinion", "authors": [{"name": "Globe"}]},
+                 {"id": "https://example.org/bare", "title": "\U0001f513 [Being Patient] Dementia caregivers",
+                  "date_published": when, "content_html": None},
+                 {"id": "https://example.org/odd", "title": None, "date_published": when,
+                  "content_html": "<p>Dementia research.</p>", "authors": ["not a dict"]}]
+        self._serve(monkeypatch, items, [])
+        monkeypatch.setattr(pg, "load_recent_citations", lambda days=8: [])
+        out = pg.fetch_focus_supplement(_sunday_focus("health-wellness-aging"), set(), 6)
+        assert [a["url"] for a in out] == ["https://example.org/bare", "https://example.org/odd"]
+        assert out[0]["authors"] == [{"name": "Being Patient"}]
+        assert out[1]["authors"] == [{"name": "example.org"}] and out[1]["title"] == ""
+
     def test_no_feed_named_fetches_nothing(self, monkeypatch):
         monkeypatch.setattr(pg.requests, "get", lambda *a, **k: pytest.fail("fetched"))
         assert pg.fetch_focus_supplement(_monday_focus("film-screen"), set(), 0) == []

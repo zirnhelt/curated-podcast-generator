@@ -8963,6 +8963,7 @@ def _focus_by_rerank(focus: dict, pool: list, count: int) -> list:
 # caregiving stories: Sunday ranks on the science charter, so none reached the day
 # (the producer's call on 12-13's note, 2026-12-15).
 FOCUS_SUPPLEMENT_DAYS = 7
+FOCUS_SUPPLEMENT_EXCLUDED_TYPES = frozenset({"opinion"})
 
 
 def fetch_focus_supplement(focus: dict | None, known_urls: set, weekday: int,
@@ -8999,18 +9000,25 @@ def fetch_focus_supplement(focus: dict | None, known_urls: set, weekday: int,
     for item in items:
         if not isinstance(item, dict):
             continue
-        link = item.get('id') or item.get('external_url') or ''
+        link = str(item.get('id') or item.get('external_url') or '')
+        # The day feed never carries opinion (super-rss-feed's excluded_content
+        # content_types); a category feed does, typed by `_content_type`.
         if (not _public_http_url(link) or link in known_urls or link in aired
-                or str(item.get('date_published', ''))[:10] < cutoff):
+                or str(item.get('date_published', ''))[:10] < cutoff
+                or str(item.get('_content_type') or '').lower() in FOCUS_SUPPLEMENT_EXCLUDED_TYPES):
             continue
-        body = item.get('content_html') or item.get('content_text') or ''
+        body = str(item.get('content_html') or item.get('content_text') or '')
         text = re.sub(r'\s+', ' ', html_lib.unescape(re.sub(r'<[^>]+>', ' ', body))).strip()
         score = item.get('_score') or 0
         # A category feed marks free copies with a leading symbol (🔓); a day feed doesn't.
-        title = re.sub(r'^\W+(?=\[)', '', item.get('title', ''))
+        title = re.sub(r'^\W+(?=\[)', '', str(item.get('title') or ''))
+        # Citations and episode notes read authors[0]: never hand them an empty list.
+        outlet = re.match(r'\[([^\]]+)\]', title)
+        authors = [a for a in item.get('authors') or [] if isinstance(a, dict)] if isinstance(item.get('authors'), list) else []
+        authors = authors or [{'name': outlet.group(1) if outlet else urlparse(link).netloc}]
         story = {'title': title, 'url': link, 'summary': text[:600],
                  '_excerpt': text[:2000], 'date_published': item.get('date_published', ''),
-                 'authors': item.get('authors') or [], 'ai_score': score,
+                 'authors': authors, 'ai_score': score,
                  '_boosted_score': score, '_keyword_matches': 0, '_is_bonus': False,
                  '_focus_supplement': name}
         if _focus_hit_count(story, kws):
