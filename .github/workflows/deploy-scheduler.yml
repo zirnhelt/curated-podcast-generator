@@ -52,6 +52,13 @@ jobs:
       - name: Build (no upload)
         run: npx wrangler deploy --dry-run --outdir /tmp/scheduler-build
 
+      # A ladder is one cron for several hours, so the post-deploy check (cron vs
+      # SCHEDULE key) cannot see a missing rung. Fire the built bundle once for
+      # every hour of every cron, fetch mocked, and fail unless each firing
+      # dispatches exactly one workflow — before anything reaches Cloudflare.
+      - name: Route every firing through the built Worker
+        run: node scripts/check-routes.mjs /tmp/scheduler-build/index.js
+
       # An expired or under-scoped PAT presents exactly like the outage this
       # Worker exists to prevent: nothing starts at 1 AM and nothing says why.
       # Verify it here, where a failure is a red workflow someone is watching,
@@ -87,6 +94,7 @@ jobs:
           echo "Probing the workflows the Worker dispatches:"
           check "zirnhelt/curated-podcast-generator" "daily-podcast.yml"
           check "zirnhelt/super-rss-feed"            "generate-feed.yml"
+          check "zirnhelt/super-rss-feed"            "refresh-hot.yml"
           exit "$fail"
 
       # Gated so an ordinary redeploy does not rewrite a working credential.

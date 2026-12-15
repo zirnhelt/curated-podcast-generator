@@ -72,7 +72,10 @@ list, not a new trigger.
 **`wrangler.jsonc` and the `SCHEDULE` table in `src/index.ts` must be edited
 together.** Wrangler replaces the deployed crons wholesale with the `crons`
 array, and a cron with no `SCHEDULE` entry, or a ladder hour with no rung, fires
-into a logged configuration error rather than a dispatch.
+into a logged configuration error rather than a dispatch. The deploy workflow runs
+`scripts/check-routes.mjs` on the built bundle before uploading: it fires every
+hour of every cron with `fetch` mocked and fails unless each one dispatches
+exactly one workflow.
 
 ## Both schedulers still exist
 
