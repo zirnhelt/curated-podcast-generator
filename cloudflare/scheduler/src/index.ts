@@ -16,11 +16,14 @@
  * failure mode when the two drift is a silently skipped day: the exact outcome
  * this migration exists to prevent. What it saves is ~20 s of a free runner.
  *
- * Workers Free allows 5 Cron Triggers per account and all 5 are spent here, on
- * the two ladders where a late trigger costs the day. Every other cron in both
- * repos (cleanup-branches, harvest-twit, ingest-emails, periodic-review,
- * weekly-maintenance) stays on GitHub's scheduler, where arriving an hour late
- * costs nothing. Adding a sixth needs Workers Paid.
+ * Workers Free allows 5 Cron Triggers per account. The limit counts cron
+ * expressions, not firings, so each ladder is ONE expression listing its hours
+ * (`0 6,7 * * *`) and the rung is picked by the hour it was scheduled for. That
+ * leaves room for the feed's hourly hot refresh, which GitHub's cron was
+ * dropping to two or three runs a day out of twelve (Nov–Dec 2026). Every other
+ * cron in both repos (cleanup-branches, harvest-twit, ingest-emails,
+ * periodic-review, weekly-maintenance) stays on GitHub's scheduler, where
+ * arriving an hour late costs nothing. Two triggers are still free.
  */
 
 export interface Env {
@@ -45,8 +48,10 @@ interface Slot {
   /** Git ref to dispatch against. */
   ref: string;
   /** Passed as the workflow's `run_slot` input, which replaces the
-   *  `github.event.schedule` string the workflows used to branch on. */
-  runSlot: string;
+   *  `github.event.schedule` string the workflows used to branch on. Omitted
+   *  for a workflow that declares no inputs: GitHub answers 422 to an input
+   *  the workflow does not declare. */
+  runSlot?: string;
   /** Human label for logs and for the alert issue. */
   label: string;
   /** True on the last rung of a ladder: nothing follows it but the GitHub
@@ -59,64 +64,102 @@ const PODCAST_REPO = 'zirnhelt/curated-podcast-generator';
 const FEED_REPO = 'zirnhelt/super-rss-feed';
 
 /**
+ * A ladder: one cron expression that fires at several hours, each hour its own
+ * rung. Keyed by the UTC hour of `controller.scheduledTime`.
+ */
+type Ladder = Record<number, Slot>;
+
+/**
  * Keyed by the exact cron expression in wrangler.jsonc — `controller.cron`
  * returns that string verbatim. The two must be edited together; a cron with no
- * entry here is logged as a configuration error rather than silently ignored.
+ * entry here, or a ladder hour with no rung, is logged as a configuration error
+ * rather than silently ignored. deploy-scheduler.yml reads the quoted keys and
+ * the first `label` after each, so keep that shape.
  *
  * Ordering is causal, not cosmetic: super-rss-feed publishes the scored article
  * pool that the podcast reads at 08:05 UTC, so its ladder runs first.
  */
-const SCHEDULE: Record<string, Slot> = {
-  // 06:00 UTC — 11:00 PM Pacific the previous evening. Moved from 04:00 (9 PM)
-  // because evening news missed the run: the 2026-10-17 municipal election
-  // results were out by 9 PM and reached neither the feed nor the next episode.
-  // The run takes ~10 minutes, so 07:00 still has an hour of slack behind it.
-  '0 6 * * *': {
-    repo: FEED_REPO,
-    workflow: 'generate-feed.yml',
-    ref: 'main',
-    runSlot: '1',
-    label: 'RSS feed — primary (06:00 UTC)',
-    alertOnFailure: false,
-  },
-  // 07:00 UTC — backup tick. The workflow's own preflight stands it down if
-  // 06:00 already covered the day, so a double dispatch costs ~20 s, not spend.
-  // A failed 06:00 run still finishes here by ~07:10, ahead of the podcast's 08:05.
-  '0 7 * * *': {
-    repo: FEED_REPO,
-    workflow: 'generate-feed.yml',
-    ref: 'main',
-    runSlot: '2',
-    label: 'RSS feed — backup (07:00 UTC)',
-    alertOnFailure: true,
+const SCHEDULE: Record<string, Slot | Ladder> = {
+  // RSS feed ladder.
+  '0 6,7 * * *': {
+    // 06:00 UTC — 11:00 PM Pacific the previous evening. Moved from 04:00 (9 PM)
+    // because evening news missed the run: the 2026-10-17 municipal election
+    // results were out by 9 PM and reached neither the feed nor the next episode.
+    // The run takes ~10 minutes, so 07:00 still has an hour of slack behind it.
+    6: {
+      repo: FEED_REPO,
+      workflow: 'generate-feed.yml',
+      ref: 'main',
+      runSlot: '1',
+      label: 'RSS feed — primary (06:00 UTC)',
+      alertOnFailure: false,
+    },
+    // 07:00 UTC — backup tick. The workflow's own preflight stands it down if
+    // 06:00 already covered the day, so a double dispatch costs ~20 s, not spend.
+    // A failed 06:00 run still finishes here by ~07:10, ahead of the podcast's 08:05.
+    7: {
+      repo: FEED_REPO,
+      workflow: 'generate-feed.yml',
+      ref: 'main',
+      runSlot: '2',
+      label: 'RSS feed — backup (07:00 UTC)',
+      alertOnFailure: true,
+    },
   },
 
-  // BC is permanent UTC-7; these three never shift.
-  '5 8 * * *': {
-    repo: PODCAST_REPO,
-    workflow: 'daily-podcast.yml',
-    ref: 'main',
-    runSlot: '1',
-    label: 'Daily podcast — primary (1:05 AM Pacific)',
-    alertOnFailure: false,
+  // Podcast ladder. BC is permanent UTC-7; these three never shift.
+  '5 8,9,10 * * *': {
+    8: {
+      repo: PODCAST_REPO,
+      workflow: 'daily-podcast.yml',
+      ref: 'main',
+      runSlot: '1',
+      label: 'Daily podcast — primary (1:05 AM Pacific)',
+      alertOnFailure: false,
+    },
+    9: {
+      repo: PODCAST_REPO,
+      workflow: 'daily-podcast.yml',
+      ref: 'main',
+      runSlot: '2',
+      label: 'Daily podcast — fallback 1 (2:05 AM Pacific)',
+      alertOnFailure: false,
+    },
+    10: {
+      repo: PODCAST_REPO,
+      workflow: 'daily-podcast.yml',
+      ref: 'main',
+      runSlot: '3',
+      label: 'Daily podcast — fallback 2 (3:05 AM Pacific)',
+      alertOnFailure: true,
+    },
   },
-  '5 9 * * *': {
-    repo: PODCAST_REPO,
-    workflow: 'daily-podcast.yml',
+
+  // Hourly hot refresh: splices clear winners into feed-local and feed-news
+  // between nightlies (super-rss-feed `refresh_hot_feeds()`). Not a ladder and
+  // never alerts: the next hour retries, and a lapsed PAT is already reported
+  // by the 07:00 rung. The workflow stands itself down while the nightly runs.
+  // :41 keeps clear of every ladder minute.
+  '41 * * * *': {
+    repo: FEED_REPO,
+    workflow: 'refresh-hot.yml',
     ref: 'main',
-    runSlot: '2',
-    label: 'Daily podcast — fallback 1 (2:05 AM Pacific)',
+    label: 'RSS feed — hourly hot refresh',
     alertOnFailure: false,
-  },
-  '5 10 * * *': {
-    repo: PODCAST_REPO,
-    workflow: 'daily-podcast.yml',
-    ref: 'main',
-    runSlot: '3',
-    label: 'Daily podcast — fallback 2 (3:05 AM Pacific)',
-    alertOnFailure: true,
   },
 };
+
+function isSlot(entry: Slot | Ladder): entry is Slot {
+  return typeof (entry as Slot).repo === 'string';
+}
+
+/** The slot a firing routes to, or undefined when the config has drifted. */
+function resolveSlot(cron: string, scheduledTime: number): Slot | undefined {
+  const entry = SCHEDULE[cron];
+  if (!entry) return undefined;
+  if (isSlot(entry)) return entry;
+  return entry[new Date(scheduledTime).getUTCHours()];
+}
 
 const API = 'https://api.github.com';
 const USER_AGENT = 'cariboo-signals-scheduler';
@@ -150,7 +193,8 @@ function githubHeaders(token: string): Record<string, string> {
  */
 async function dispatch(slot: Slot, env: Env): Promise<void> {
   const url = `${API}/repos/${slot.repo}/actions/workflows/${slot.workflow}/dispatches`;
-  const body = JSON.stringify({ ref: slot.ref, inputs: { run_slot: slot.runSlot } });
+  const inputs = slot.runSlot === undefined ? {} : { run_slot: slot.runSlot };
+  const body = JSON.stringify({ ref: slot.ref, inputs });
 
   let last = '';
 
@@ -173,7 +217,7 @@ async function dispatch(slot: Slot, env: Env): Promise<void> {
     if (response.status === 204) {
       console.log(
         `${slot.label}: dispatched ${slot.workflow} on ${slot.repo}@${slot.ref} ` +
-          `(run_slot=${slot.runSlot}, attempt ${attempt})`,
+          `(run_slot=${slot.runSlot ?? 'none'}, attempt ${attempt})`,
       );
       return;
     }
@@ -210,7 +254,7 @@ async function raiseAlert(slot: Slot, reason: string, env: Env): Promise<void> {
   const body = [
     `The Cloudflare scheduler could not start \`${slot.workflow}\`.`,
     '',
-    `- **Slot:** ${slot.label} (\`run_slot=${slot.runSlot}\`)`,
+    `- **Slot:** ${slot.label} (\`run_slot=${slot.runSlot ?? 'none'}\`)`,
     `- **Target:** \`${slot.repo}\` @ \`${slot.ref}\``,
     `- **Last error:** \`${reason}\``,
     '',
@@ -254,11 +298,12 @@ async function raiseAlert(slot: Slot, reason: string, env: Env): Promise<void> {
 
 export default {
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
-    const slot = SCHEDULE[controller.cron];
+    const slot = resolveSlot(controller.cron, controller.scheduledTime);
 
     if (!slot) {
+      const hour = new Date(controller.scheduledTime).getUTCHours();
       console.error(
-        `No slot registered for cron "${controller.cron}". ` +
+        `No slot registered for cron "${controller.cron}" at ${hour}:xx UTC. ` +
           'The crons in wrangler.jsonc and the SCHEDULE table have drifted apart.',
       );
       return;

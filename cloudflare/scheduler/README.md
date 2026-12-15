@@ -29,16 +29,26 @@ save is about 20 seconds of a free runner.
 
 ## The schedule
 
-Workers Free allows **5 Cron Triggers per account**, and all five are spent here,
-on the two ladders where a late trigger costs the day.
+Workers Free allows **5 Cron Triggers per account**. The limit counts cron
+*expressions*, not firings, so each ladder is one expression listing its hours
+and the Worker picks the rung from the hour of `controller.scheduledTime`
+(`resolveSlot`). Three of five are used.
 
-| Cron (UTC) | Repo | Workflow | `run_slot` | Alerts |
-|---|---|---|---|---|
-| `0 6 * * *` | super-rss-feed | `generate-feed.yml` | 1 | — |
-| `0 7 * * *` | super-rss-feed | `generate-feed.yml` | 2 | yes |
-| `5 8 * * *` | curated-podcast-generator | `daily-podcast.yml` | 1 | — |
-| `5 9 * * *` | curated-podcast-generator | `daily-podcast.yml` | 2 | — |
-| `5 10 * * *` | curated-podcast-generator | `daily-podcast.yml` | 3 | yes |
+| Cron (UTC) | Hour | Repo | Workflow | `run_slot` | Alerts |
+|---|---|---|---|---|---|
+| `0 6,7 * * *` | 06 | super-rss-feed | `generate-feed.yml` | 1 | — |
+| | 07 | super-rss-feed | `generate-feed.yml` | 2 | yes |
+| `5 8,9,10 * * *` | 08 | curated-podcast-generator | `daily-podcast.yml` | 1 | — |
+| | 09 | curated-podcast-generator | `daily-podcast.yml` | 2 | — |
+| | 10 | curated-podcast-generator | `daily-podcast.yml` | 3 | yes |
+| `41 * * * *` | every | super-rss-feed | `refresh-hot.yml` | (none) | — |
+
+The hourly hot refresh moved here on 2026-12-15. On GitHub's cron it was meant to
+run every two hours and ran two or three times a day (Nov–Dec 2026), so news that
+broke after the nightly usually waited until the next one. It sends no `run_slot`
+(the workflow declares no inputs, and GitHub answers 422 to an undeclared one)
+and never alerts: the next hour retries, and a lapsed PAT is already reported by
+the 07:00 rung. The workflow stands itself down while the nightly is running.
 
 Ordering is causal: super-rss-feed publishes the scored article pool the podcast
 reads at 08:05 UTC, so its ladder runs first. BC is permanent UTC-7, so none of
@@ -56,12 +66,16 @@ first run failed and the second ships the day", which no scheduler fixes.
 
 Everything else stays on GitHub's cron — `cleanup-branches`, `harvest-twit`,
 `ingest-emails`, `periodic-review`, `weekly-maintenance` — because arriving an
-hour late costs those nothing. A sixth trigger needs Workers Paid.
+hour late costs those nothing. A new ladder rung goes into its ladder's hour
+list, not a new trigger.
 
 **`wrangler.jsonc` and the `SCHEDULE` table in `src/index.ts` must be edited
 together.** Wrangler replaces the deployed crons wholesale with the `crons`
-array, and a cron with no `SCHEDULE` entry fires into a logged configuration
-error rather than a dispatch.
+array, and a cron with no `SCHEDULE` entry, or a ladder hour with no rung, fires
+into a logged configuration error rather than a dispatch. The deploy workflow runs
+`scripts/check-routes.mjs` on the built bundle before uploading: it fires every
+hour of every cron with `fetch` mocked and fails unless each one dispatches
+exactly one workflow.
 
 ## Both schedulers still exist
 
