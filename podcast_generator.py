@@ -6250,10 +6250,12 @@ def _focus_hits(script: str, focus: dict | None) -> int:
 COLD_OPEN_MAX_WORDS = 90
 COLD_OPEN_SHORTER = "\n\nYour teaser ran {words} words. Write it again in 45-70 words, keeping its hook."
 # The retry names only what this teaser said, never a past greeting: a quoted one
-# is something to copy (2026-12-09).
+# is something to copy (2026-12-09). It restates the length and asks for one detail:
+# on 2026-12-12 "a detail from today's stories" came back as 84 words of them.
 COLD_OPEN_FRESH_GREETING = ("\n\nYour teaser opened \"{opening}\", the way a teaser this week already opened. "
-                            "Write it again with a greeting built on a detail from today's stories rather "
-                            "than the weather or the region's name, keeping its hook.")
+                            "Write it again in 45-70 words, with a greeting built on one detail from today's "
+                            "stories rather than the weather or the region's name, keeping its hook. One "
+                            "detail, not a list: name the story or two as briefly as before.")
 
 
 def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,

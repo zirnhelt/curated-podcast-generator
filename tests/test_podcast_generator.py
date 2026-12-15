@@ -8480,6 +8480,24 @@ class TestRecentColdOpens:
         assert any(r["name"] == "script/cold-open-greeting" and r["status"] == "degraded"
                    for r in clean_segments)
 
+    def test_the_greeting_retry_keeps_the_length_and_one_detail(self, tmp_path, monkeypatch,
+                                                                clean_segments):
+        """2026-12-12: asked for "a detail from today's stories" with no length,
+        the retry came back at 84 words walking through three stories."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        from datetime import timedelta
+        yesterday = (pg.get_pacific_now().date() - timedelta(days=1)).isoformat()
+        self._write(tmp_path, yesterday, "Hey there, good to have you. Today we've got orcas. Stay with us.")
+        client = self._teasers(monkeypatch, "**RILEY:** Hey there, morning. Today we've got moose.",
+                               "**RILEY:** First snow on the Horsefly road. Today we've got moose.")
+        with segment("script/cold-open", critical=False):
+            pg.generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+        retry = client.messages.create.call_args_list[1].kwargs["messages"][0]["content"]
+        assert retry.endswith(pg.COLD_OPEN_FRESH_GREETING.format(opening="hey there morning"))
+        assert "45-70 words" in pg.COLD_OPEN_FRESH_GREETING
+        assert "one detail" in pg.COLD_OPEN_FRESH_GREETING and "not a list" in pg.COLD_OPEN_FRESH_GREETING
+
     def test_the_prompt_asks_for_a_greeting_with_something_in_it(self):
         import config_loader
         template = config_loader.load_prompts_config()["cold_open_generation"]["template"]
