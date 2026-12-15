@@ -255,6 +255,94 @@ class TestNoRepetition:
 # Citation digest and pool top-up
 # ---------------------------------------------------------------------------
 
+class TestRanking:
+    def test_local_case_beats_a_fresher_far_off_one(self):
+        """W50 aired a northwest-BC mine ahead of the Quesnel mill on list order."""
+        far = _case("ksm", date_="2026-08-14")
+        far["sources"][0]["title"] = "KSM mine decision sent back"
+        near = _case("mill", date_="2026-08-01")
+        near["sources"][0]["title"] = "Quesnel pulp mill halts"
+        assert wa._pick([far, near], [], "2026-W34")["id"] == "id-mill"
+
+    def test_freshest_wins_between_two_local_cases(self):
+        older = _case("a", date_="2026-08-01")
+        newer = _case("b", date_="2026-08-12")
+        for c in (older, newer):
+            c["sources"][0]["title"] = "Williams Lake council vote"
+        assert wa._pick([older, newer], [], "2026-W34")["id"] == "id-b"
+
+    def test_pin_still_beats_ranking(self):
+        local = _case("local")
+        local["sources"][0]["title"] = "Horsefly bridge"
+        pinned = _case("pinned", pin_week="2026-W34")
+        assert wa._pick([local, pinned], [], "2026-W34")["id"] == "id-pinned"
+
+
+class TestRefreshSources:
+    def _mill(self):
+        case = _case("mill", subject="quesnel-pulp-mill-curtailment", date_="2026-07-20")
+        case["sources"][0]["title"] = "Quesnel pulp mill halts"
+        return case
+
+    def _cite(self, day, title, url):
+        _write_citations(day, deep=[url])
+        path = next(wa.PODCASTS_DIR.glob(f"citations_{day}_*.json"))
+        body = json.loads(path.read_text())
+        body["segments"]["deep_dive"]["articles"][0]["title"] = title
+        path.write_text(json.dumps(body))
+
+    def test_newer_coverage_of_the_subject_joins_newest_first(self):
+        self._cite("2026-08-14", "Quesnel asks province for help after pulp mill closure", "https://new")
+        sources = wa._refresh_sources(self._mill(), date(2026, 8, 17))
+        assert [s["url"] for s in sources] == ["https://new", "https://x.test/mill"]
+
+    def test_lower_roundup_stories_are_scanned_too(self):
+        """The $50K Quesnel story sat past the top-up digest's two leads on Dec 8."""
+        _write_citations("2026-08-14", roundup=[("https://r0", True), ("https://r1", True),
+                                                ("https://deep-in-roundup", True)])
+        path = next(wa.PODCASTS_DIR.glob("citations_2026-08-14_*.json"))
+        body = json.loads(path.read_text())
+        body["segments"]["news_roundup"]["articles"][2]["title"] = "Council backs funding amid pulp mill curtailment"
+        body["segments"]["news_roundup"]["articles"][2]["summary"] = "Quesnel council voted."
+        path.write_text(json.dumps(body))
+        urls = [s["url"] for s in wa._refresh_sources(self._mill(), date(2026, 8, 17))]
+        assert "https://deep-in-roundup" in urls
+
+    def test_mid_week_coverage_reaches_later_days(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-10"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        monday = wa.select_anchor(date(2026, 8, 17), client=None)
+        self._cite("2026-08-18", "Quesnel pulp mill buyer named", "https://tuesday")
+        thursday = wa.select_anchor(date(2026, 8, 20), client=None)
+        assert monday["id"] == thursday["id"]
+        assert thursday["sources"][0]["url"] == "https://tuesday"
+        # Not written back: the pinned record stays what Monday chose.
+        assert "https://tuesday" not in str(wa.load_anchor_state()["assigned"])
+
+    def test_shared_place_name_alone_does_not_match(self):
+        """'Williams Lake' must not pull council news into an airport case."""
+        case = _case("air", subject="williams-lake-airport-fuel-upgrade")
+        self._cite("2026-08-14", "Williams Lake council approves budget", "https://council")
+        assert wa._refresh_sources(case, date(2026, 8, 17)) == case["sources"]
+
+    def test_refresh_is_capped(self):
+        for i, day in enumerate(["2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14"]):
+            self._cite(day, f"Quesnel pulp mill update {i}", f"https://u{i}")
+        sources = wa._refresh_sources(self._mill(), date(2026, 8, 17))
+        assert len(sources) == wa.CASE_MAX_SOURCES
+        assert sources[0]["url"] == "https://u4"
+
+    def test_selected_record_carries_refreshed_sources(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-01"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        self._cite("2026-08-14", "Quesnel pulp mill transition letter", "https://new")
+        anchor = wa.select_anchor(date(2026, 8, 17), client=None)
+        assert anchor["sources"][0]["url"] == "https://new"
+        assert "https://new" in wa.load_anchor_state()["used"][-1]["urls"]
+
+
 class TestDigest:
     def test_digest_reads_recent_citations_only(self):
         _write_citations("2026-08-14", deep=["https://a"], roundup=[("https://b", True)])
@@ -330,6 +418,13 @@ class TestTopUp:
         fresh = wa.top_up_pool(FakeClient(body), used=[], today=date(2026, 8, 17))
         assert [e["id"] for e in fresh] == ["ok"]
         assert len(fresh[0]["sources"]) == 2
+
+    def test_boolean_source_index_is_rejected(self):
+        _write_citations("2026-08-14", deep=["https://a", "https://b", "https://c"])
+        body = json.dumps({"cases": [{"id": "g", "subject": "s", "question": "Q", "premise": "",
+                                      "source_indexes": [True, 2, 0]}]})
+        fresh = wa.top_up_pool(FakeClient(body), used=[], today=date(2026, 8, 17))
+        assert [s["url"] for s in fresh[0]["sources"]] == ["https://c", "https://a"]
 
     def test_malformed_generated_entries_are_dropped(self):
         _write_citations("2026-08-14", deep=["https://a", "https://b"])
@@ -453,7 +548,25 @@ class TestPromptSurface:
         """You couldn't tell W33-W48 had a theme: the old block hid it."""
         block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
         assert "same short name every day" in block
-        assert "ONE sourced line" in block
+        assert "ONE sourced, dated line" in block
+
+    def test_block_forbids_present_tense_status_from_aged_sources(self):
+        """W50 said 'still open' six days running off one Nov 24 story."""
+        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
+        assert "never say the case is still open" in block
+        assert "unless one of today's articles says so" in block
+
+    def test_framings_prompt_bars_unsourced_names(self):
+        """W50's Saturday angle invented 'Bella Coola' for a northwest mine."""
+        from config_loader import load_prompts_config
+        t = load_prompts_config()["weekly_anchor"]["framings"]["template"]
+        assert "plausibly" not in t
+        assert "Never name a place, person, Nation or organisation the sources don't name" in t
+
+    def test_top_up_asks_for_a_short_on_air_name(self):
+        from config_loader import load_prompts_config
+        t = load_prompts_config()["weekly_anchor"]["pool_top_up"]["template"]
+        assert "at most five words" in t
 
     def test_block_keeps_the_no_manufactured_bridge_rule(self):
         block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")

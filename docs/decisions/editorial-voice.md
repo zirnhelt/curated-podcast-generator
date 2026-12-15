@@ -65,6 +65,20 @@ The branch was written on 11-26 by another session for a W49 start, deleted, and
 It merged for W50 rather than mid-W49: W49's question was already pinned, and the case prompt would
 have handled an abstract question with no sources for five episodes.
 
+**First two weeks (W50 KSM mine, W51 Quesnel pulp mill), fixed 12-15.** The thread was audible: KSM
+came up all seven W50 days, every time naming the Vancouver Sun. Four faults showed. (1) The hosts said
+the consultation "is still open" six days running off one Nov 24 story, a present-tense claim an
+aged source can't carry; the status line is now dated. (2) KSM, a northwest-BC mine with no new
+coverage all week, aired ahead of the Quesnel mill because the top-up listed it first; `_pick` now
+ranks local first, then freshest. (3) Sources froze at generation, so the Quesnel case kept its
+November stories after the Dec 8 episode covered the $50K council vote; sources now refresh from
+every discussed citation whose title and summary carry most of the subject slug's words (60%,
+at least two, so "Williams Lake" alone never matches), at pick time and on each later run. (4) The
+framing prompt's "or what ordinary news could plausibly add" let W50's Saturday angle invent
+"Bella Coola" for a mine nowhere near it; it didn't air only by luck, and the clause is gone. The
+on-air name is capped at five words: the nine-word "KSM mine decision sent back for
+reconsideration" was recited verbatim like a segment title.
+
 ## Naming a nation on air (`native_land.py`, `config/indigenous_nations.json`)
 
 On 2026-09-18 the Wild Spaces episode ran its deep dive on a BC Wildfire Service

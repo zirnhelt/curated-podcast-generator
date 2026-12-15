@@ -19,7 +19,7 @@ All content lives in `config/` JSON files, loaded through LRU-cached loaders. No
 | `hosts.json` | Riley & Casey — bios, voices, personalities, debate stances |
 | `themes.json` | 7 daily themes, keywords, lenses, `event_focus` (the election) |
 | `super_cycles.json` | Multi-week focus rotations within each daily theme |
-| `weekly_anchors.json` | Seeded pool of weekly anchor questions |
+| `weekly_anchors.json` | Optional pinned running cases (each needs `subject` + `sources`); cases are normally generated from citations into `podcasts/weekly_anchor_state.json` |
 | `ai_tells.json` | Hard-banned phrases, `score_script` pattern families, phrase-ledger tuning, rhythm budget |
 | `prompts.json` | All Claude prompt templates |
 | `pronunciations.json` | Name → spoken alias, applied in order before synthesis; a longer name must precede any name it contains |
