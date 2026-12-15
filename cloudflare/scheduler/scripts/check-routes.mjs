@@ -59,5 +59,7 @@ for (const cron of crons) {
     );
   }
 }
-if (crons.length === 0) failed++;
+// `"crons": []` is the documented rollback (README, "Rolling back"): nothing to
+// route, and blocking it here would leave the old triggers firing.
+if (crons.length === 0) process.stdout.write('no crons configured — rollback deploy, nothing to route\n');
 process.exit(failed ? 1 : 0);
