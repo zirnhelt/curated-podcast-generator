@@ -79,6 +79,13 @@ framing prompt's "or what ordinary news could plausibly add" let W50's Saturday 
 on-air name is capped at five words: the nine-word "KSM mine decision sent back for
 reconsideration" was recited verbatim like a segment title.
 
+CodeRabbit's review of that fix (#662) found six gaps in the refresh's bookkeeping, fixed in a follow-up:
+a refreshed case could take a story another case had used, and later-day additions never reached the
+no-repeat ledger; deep-dive articles the script never discussed were admitted; a missing publication
+date fell back to the episode date, which the new dated line would credit to the outlet; and the
+framings were written against the pre-refresh sources, which the cap could then push out. Now the
+case's own sources always stay and at most two newer stories join.
+
 ## Naming a nation on air (`native_land.py`, `config/indigenous_nations.json`)
 
 On 2026-09-18 the Wild Spaces episode ran its deep dive on a BC Wildfire Service

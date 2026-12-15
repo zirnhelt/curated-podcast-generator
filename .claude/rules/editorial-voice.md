@@ -27,7 +27,8 @@ paths:
 - It is pinned in `weekly_anchor_state.json` on the week's first run; every later run reads it back.
 - Cases are built from the last `DIGEST_WEEKS` (8) weeks of citations (`citation_digest`, `top_up_pool`): the model names stories by index and the sources are copied from the digest, never model-written. Only an entry with sources is eligible.
 - No repetition by `subject` or by a shared source URL; a case is stale 8 weeks after its newest source or 6 weeks in the pool.
-- `_pick` ranks local cases (a source names a `local_places` entry) first, then the freshest; model order is not a ranking. Sources refresh from newer citations on the subject at pick time and on every later run that week.
+- `_pick` ranks local cases (a source names a `local_places` entry) first, then the freshest; model order is not a ranking. Sources refresh from newer discussed citations on the subject at pick time and on every later run that week: the case's own sources stay (its framings were written against them), at most `CASE_REFRESH_EXTRA` (2) join, never another case's URL, and the additions enter the no-repeat ledger.
+- A source's `date` is the outlet's publication date or empty, never the episode date (that's `cited`); the status line credits `date` to the outlet.
 - The daily status line is dated ("as of Nov 24, the Vancouver Sun reported"); never a present-tense "still open" from an aged source. Framings name no place, person or Nation the sources don't.
 - It frames, never selects.
 - Every mention is sourced. A day whose material misses the case gives it one sourced status line, never a manufactured bridge; that rule is load-bearing, and tested.
