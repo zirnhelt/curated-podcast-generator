@@ -923,6 +923,14 @@ as a menu, whole or in part. RECENT COLD OPENS now carries the closings only. Th
 teaser opened with, never a past greeting, and asks for a greeting built on a detail from today's
 stories rather than the weather or the region's name.
 
+**The greeting retry keeps the length and one detail (2026-12-15, the producer's call on 12-12's
+note).** On 2026-12-12 the first teaser reopened 12-07's greeting, and the retry, asked for "a
+detail from today's stories" with no length, came back at 84 words (from about 60) that walked
+through three stories' details before the deep-dive question; it aired, under the 90-word cap.
+The same retry fired on 12-14. The retry note (`COLD_OPEN_FRESH_GREETING`) now restates 45-70
+words and asks for one detail as the greeting, not a list, with the story or two named as briefly
+as before. No new call; the cap is unchanged.
+
 ## Technical stories in plain language (2026-12-03, the producer's call)
 
 With the Repair-day floor the producer asked for the deeply technical stories to be told in more
