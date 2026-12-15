@@ -27,6 +27,7 @@ The podcast generator fetches from `https://zirnhelt.github.io/super-rss-feed/`:
 | `feed-homelab.json` | Homelab articles |
 | `feed-news.json` | General news articles |
 | `feed-science.json` | Science articles |
+| `feed-wellness.json` | Wellness articles: read only when Health, Wellness & Aging is starved (`supplement_feed`) |
 | `feed-scifi.json` | Sci-fi articles |
 
 These URLs are configured via `SUPER_RSS_BASE_URL` in `podcast_generator.py`.

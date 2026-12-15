@@ -304,6 +304,111 @@ class TestStarvedFocusTakesTheCluster:
         assert pg.pick_focus_for_cluster(None, 5, [], []) == (None, [], [])
 
 
+def _sunday_focus(slug):
+    d = date(2026, 12, 13)
+    for _ in range(8):
+        f = get_focus_for_day(6, d)
+        if f["slug"] == slug:
+            return f
+        d += timedelta(days=7)
+    raise AssertionError(slug)
+
+
+class TestStarvedFocusReadsItsFeed:
+    """Episode note 2026-12-13: Health, Wellness & Aging matched nothing in Sunday's
+    science pool while the wellness feed carried that week's dementia stories."""
+
+    _SCIENCE = [_story("[ScienceDaily] Physicists detect a new exciton state"),
+                _story("[phys.org] Deep-sea snails choose what to cement onto their shells"),
+                _story("[Cell] The immortal jellyfish maps its way back to a polyp")]
+
+    @staticmethod
+    def _feed_story(title):
+        return {"title": title, "url": title, "summary": "", "_keyword_matches": 0,
+                "_is_bonus": False, "_focus_supplement": "wellness"}
+
+    def test_the_focus_keeps_the_day_with_its_feed_s_stories(self, monkeypatch):
+        cal = _sunday_focus("health-wellness-aging")
+        assert cal["supplement_feed"] == "wellness"
+        monkeypatch.setattr(pg.cohere_enrichment, "rerank_scored",
+                            lambda *a, **k: pytest.fail("rerank before the free feed"))
+        extra = [self._feed_story(t) for t in (
+            "[Being Patient] What dementia caregivers should know about agitation",
+            "[imt.ie] MRI models map brain aging and dementia risk",
+            "[Being Patient] ApoE4, the Alzheimer's gene: what carriers should know",
+            "[mainichi.jp] Brain age and heatstroke history linked to Alzheimer's")]
+        asked = []
+        focus, theme_out, bonus_out = pg.pick_focus_for_cluster(
+            cal, 6, list(self._SCIENCE), [], supplement=lambda f: asked.append(f) or extra)
+        assert focus is cal and asked == [cal]
+        assert theme_out[-4:] == extra and bonus_out == []
+
+    def test_too_few_from_the_feed_leave_the_week_starved(self, monkeypatch):
+        cal = _sunday_focus("health-wellness-aging")
+        monkeypatch.setattr(pg.cohere_enrichment, "rerank_scored", lambda *a, **k: [])
+        extra = [self._feed_story("[Being Patient] What dementia caregivers should know")]
+        focus, theme_out, _ = pg.pick_focus_for_cluster(
+            cal, 6, list(self._SCIENCE), [], supplement=lambda f: extra)
+        assert focus is cal and theme_out == self._SCIENCE
+
+    def test_a_focus_naming_no_feed_never_asks(self):
+        cal = _monday_focus("film-screen")
+        assert "supplement_feed" not in cal
+        pg.pick_focus_for_cluster(cal, 0, [], [], supplement=lambda f: pytest.fail("asked"))
+
+    @staticmethod
+    def _serve(monkeypatch, items, seen):
+        class _Resp:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {"items": items}
+
+        def get(url, timeout=None):
+            seen.append(url)
+            return _Resp()
+        monkeypatch.setattr(pg.requests, "get", get)
+
+    def test_the_feed_gives_fresh_unaired_focus_stories_with_their_own_links(self, monkeypatch):
+        today = pg.get_pacific_now().date()
+        recent, old = today.isoformat() + "T15:00:00+00:00", (today - timedelta(days=20)).isoformat()
+
+        def item(slug, title, when=recent, body="<p>Researchers mapped brain aging.</p>"):
+            return {"id": f"https://example.org/{slug}", "title": title, "date_published": when,
+                    "url": f"https://clicks.example.workers.dev/go?u={slug}", "content_html": body,
+                    "authors": [{"name": "Example"}], "_score": 40}
+        items = [item("mri", "\U0001f513 [imt.ie] MRI models map brain aging and dementia risk"),
+                 item("aired", "[Being Patient] Dementia caregivers and agitation"),
+                 item("old", "[STAT] An Alzheimer's drug fails", when=old),
+                 item("pool", "[NYT Well] Dementia risk and sleep"),
+                 item("pillow", "[Ideal Home] Is a cooling pillow worth it?", body="<p>Comfort.</p>")]
+        seen = []
+        self._serve(monkeypatch, items, seen)
+        monkeypatch.setattr(pg, "load_recent_citations",
+                            lambda days=8: [{"url": "https://example.org/aired"}])
+        out = pg.fetch_focus_supplement(_sunday_focus("health-wellness-aging"),
+                                        {"https://example.org/pool"}, 6)
+        assert seen == [f"{pg.SUPER_RSS_BASE_URL}/feed-wellness.json"]
+        assert [a["url"] for a in out] == ["https://example.org/mri"]
+        assert out[0]["summary"] == "Researchers mapped brain aging."
+        assert out[0]["title"].startswith("[imt.ie]")
+        assert out[0]["_focus_supplement"] == "wellness" and not out[0]["_is_bonus"]
+
+    def test_no_feed_named_fetches_nothing(self, monkeypatch):
+        monkeypatch.setattr(pg.requests, "get", lambda *a, **k: pytest.fail("fetched"))
+        assert pg.fetch_focus_supplement(_monday_focus("film-screen"), set(), 0) == []
+
+    def test_an_unreadable_feed_degrades(self, monkeypatch):
+        def down(*a, **k):
+            raise pg.requests.ConnectionError("no route")
+        monkeypatch.setattr(pg.requests, "get", down)
+        rows = []
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: rows.append(name))
+        assert pg.fetch_focus_supplement(_sunday_focus("health-wellness-aging"), set(), 6) == []
+        assert rows == ["script/focus-supplement"]
+
+
 # ---------------------------------------------------------------------------
 # Article holding & aired-early ledger
 # ---------------------------------------------------------------------------

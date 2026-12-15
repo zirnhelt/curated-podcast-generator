@@ -656,6 +656,24 @@ Each daily theme (except Saturday, deliberately uncycled) rotates through a mult
   replaces the deep-dive rerank on a day it centres the focus, and adds one ($0.002) on a
   keyword-starved day it doesn't, about $0.03 a month.
 
+- **A starved focus reads its own category feed first (2026-12-15, the producer's call on
+  12-13's note).** Sunday 12-13's scheduled focus, Health, Wellness & Aging (one week in five),
+  matched 0 stories in the science pool, Cohere scored every candidate under 0.04 against the
+  0.30 cutoff, and the day moved to Discovery, Health & How Science Works. Upstream's
+  `feed-wellness.json` carried that week's dementia, Alzheimer's and caregiving stories, but
+  Sunday's pool ranks on the science charter, so none reached it. A focus may now name the
+  category feed its stories live in (`supplement_feed`); a week still short after its own bonus
+  matches reads that feed once (`fetch_focus_supplement`, a static page, no API) before the
+  Cohere rerank. Up to `DEEP_DIVE_COUNT` focus-keyword stories from the past
+  `FOCUS_SUPPLEMENT_DAYS` (7), never aired in the past week or already in the pool, best
+  upstream `_score` first, carry the article's own link (the category feed's `url` is the
+  click Worker's redirect). If they bring the week to `DEEP_DIVE_COUNT` it keeps its focus and
+  they join the theme pool, unscored for the day's charter like any unscored story; otherwise
+  the rerank and sibling search run as before. An unreadable feed `degrade()`s
+  `script/focus-supplement`. Replayed against the live wellness feed on 12-15: 4 stories
+  (Being Patient twice, imt.ie, NYT Top Stories). Only Health, Wellness & Aging names a feed. The
+  high-impact move (`pick_focus_for_pool`) still uses the day pool's starved test.
+
 - **A weak focus doesn't centre the deep dive (2026-11-24, the producer's call on 11-23's
   note).** Monday's week focus (Music & Live Performance) matched one story, so the cluster
   pick moved the day to Visual Arts & Heritage, which matched five, each on a single keyword.
