@@ -110,11 +110,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-11",
-        "clue": "tech-optimism:+ \u2014 pushes sensors and maps as actionable tools",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-03",
         "clue": "pilot-skepticism:- \u2014 dismisses 'only a pilot' objection as cheap",
         "occurrences": 1
@@ -128,11 +123,6 @@
         "date": "2026-12-04",
         "clue": "evidence-bar:+ Insists review publish timeline fields and dated decisions",
         "occurrences": 1
-      },
-      {
-        "date": "2026-12-07",
-        "clue": "evidence-bar:~ \u2014 concedes sales count is a floor, not ledger",
-        "occurrences": 2
       },
       {
         "date": "2026-12-06",
@@ -449,9 +439,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-13",
-        "clue": "evidence-bar:+ \u2014 pushes single-study caveats and sampling limits repeatedly",
-        "occurrences": 1
+        "date": "2026-12-15",
+        "clue": "evidence-bar:+ \u2014 insists on ownership and checkable records before trusting",
+        "occurrences": 2
       },
       {
         "date": "2026-12-13",
@@ -461,6 +451,11 @@
       {
         "date": "2026-12-14",
         "clue": "evidence-bar:x \u2014 concedes the custody question needs answering before picking a holder",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-15",
+        "clue": "structural-lens:~ \u2014 fibre supply and buyers matter more than tariffs",
         "occurrences": 1
       }
     ],

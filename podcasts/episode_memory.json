@@ -1,46 +1,4 @@
 {
-  "2026-11-09": {
-    "timestamp": 1794212260.992736,
-    "topics": [
-      "[My Cariboo Now] Temporary shutdown at Quesnel River Pulp wi",
-      "[My Cariboo Now] BC Hydro crews making progress on restoring",
-      "[nikkei.com] Indian publishers challenge data law over journ",
-      "[The Tyee] How Can We Save Local Journalism?",
-      "[Open Culture] Watch David Bowie Take MTV to Task for Failin",
-      "[100 Mile Free Press] Remembrance Day services of the South ",
-      "AI",
-      "infrastructure"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact"
-    ],
-    "date": "2026-11-09",
-    "focus": "film-screen",
-    "focus_name": "Film & Screen"
-  },
-  "2026-11-10": {
-    "timestamp": 1794298510.505787,
-    "topics": [
-      "[Williams Lake Tribune] Millar Western to indefinitely curta",
-      "[Williams Lake Tribune] All-Ways Travels earns Williams Lake",
-      "[My Cariboo Now] Anonymous donor challenges Quesnel and area",
-      "[My Cariboo Now] What\u2019s in the federal budget for B.C.?",
-      "[Quesnel Cariboo Observer] Quesnel\u2019s new mayor and council g",
-      "[T\u015dilhqot\u2019in National Government] \u201cOur Laws for Our Lands\u201d: ",
-      "[My Cariboo Now] B.C\u2019s forestry leaders welcome federal fund",
-      "AI"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-10",
-    "focus": "agriculture-ranching",
-    "focus_name": "Agriculture & Ranching"
-  },
   "2026-11-11": {
     "timestamp": 1794384821.870459,
     "topics": [
@@ -738,5 +696,24 @@
     "date": "2026-12-14",
     "focus": "small-town-journalism",
     "focus_name": "Small-Town Journalism"
+  },
+  "2026-12-15": {
+    "timestamp": 1797322670.886851,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake seeks permit to remove",
+      "[100 Mile Free Press] Greenbelt Commissioner, pickleball pre",
+      "[Quesnel Cariboo Observer] Quesnel council approves $200K Fi",
+      "[CFJC Today Kamloops] Contract talks between USW 7619, Teck ",
+      "[100 Mile Free Press] Memo identifies properties at risk aft",
+      "[Canadian Forest Industries] From guesswork to precision: Ho",
+      "[Canadian Forest Industries] Look to industry: Forestry cont",
+      "[My Cariboo Now] Federal Government responds to criticism ov"
+    ],
+    "themes": [
+      "rural development"
+    ],
+    "date": "2026-12-15",
+    "focus": "forestry",
+    "focus_name": "Forestry & Timber"
   }
 }

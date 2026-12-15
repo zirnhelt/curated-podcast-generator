@@ -1,14 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-11-24",
-      "words": 4061,
-      "counts": {
-        "partly": 2,
-        "usually": 2
-      }
-    },
-    {
       "date": "2026-11-25",
       "words": 3255,
       "counts": {
@@ -160,8 +152,15 @@
         "archdaily": 2,
         "publicly": 2
       }
+    },
+    {
+      "date": "2026-12-15",
+      "words": 3280,
+      "counts": {
+        "nearly": 3
+      }
     }
   ],
   "burned": {},
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }

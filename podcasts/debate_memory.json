@@ -1,37 +1,4 @@
 {
-  "2026-09-15": {
-    "timestamp": 1789460835.36962,
-    "date": "2026-09-15",
-    "theme": "Working Lands & Industry",
-    "focus": "agriculture-ranching",
-    "anchor": "worth-saving",
-    "central_question": "When government or market programs are written to support ranching, forestry, or Indigenous land operations, who actually holds decision-making power in setting the criteria, and who is left implementing rules written elsewhere?",
-    "riley_position": "Riley argues that the core issue is governance structure\u2014whether the pen writing eligibility rules sits with local stakeholders or distant federal agencies\u2014and that regional trusts and Nation-owned ventures demonstrate that local ownership of program design produces better operational fit than top-down federal approaches.",
-    "riley_key_evidence": [
-      "Columbia Basin Trust running solar and crop-diversification programs with local producers represented on the board, producing support that fits actual operations",
-      "Central Chilcotin Rehabilitation operating as a Nation-owned joint venture across T\u015dideldel, Tl'etinqox, and Yunesit'in territories for multiple fire seasons, proving the model holds under real operating pressure",
-      "USDA Ranchers First Initiative receiving cautious R-CALF endorsement as 'important steps' rather than a full fix, showing the diagnosis is correct but implementation remains flawed"
-    ],
-    "casey_position": "Casey contends that programs written by distant agencies inevitably fail because the paperwork reflects the bureaucracy's audit requirements, not ground-level operational realities, and that even when Indigenous communities have legal standing to object, they lack leverage to negotiate terms before contracts are already signed.",
-    "casey_key_evidence": [
-      "FSA loan requirements ask for cash-flow proformas that don't match how cattle operations' income actually arrives through a calendar year, making the forms incompatible with ranching economics",
-      "Biota carbon contracts in Pando, Bolivia signed rapidly with local communities before those communities understood what they were valuing or what rights they were signing away, and objections after signing cannot unwind already-inked terms",
-      "Rancher quoted in RealAgriculture called the Ranchers First Initiative 'a nice fluff piece' despite R-CALF's cautious support, showing the underlying diagnosis is correct but the treatment remains useless on actual balance sheets"
-    ],
-    "resolution": "Riley and Casey agreed that the structural difference that matters is ownership sitting inside the community doing the labor versus distant entities writing terms, and they left open the question of whether local governance models scale to national-level problems like rebuilding the U.S. cattle herd. They agreed that regional scale may be both the strength and the limit of community-controlled program design.",
-    "topics_covered": [
-      "Who writes eligibility criteria for agricultural support programs and how that shapes which producers can access them",
-      "Comparison of federal top-down programs versus regional trust-based governance structures in agriculture",
-      "Carbon credit deals in Indigenous territories and the difference between legal standing to object versus leverage to negotiate before signing",
-      "Central Chilcotin Rehabilitation as a working model of Nation-owned resource management and business operation",
-      "The paperwork design gap between federal loan requirements and actual ranching cash-flow calendars"
-    ],
-    "calls_to_action": [
-      "A Cariboo producer association could push to review loan criteria or cost-share terms before they are finalized, not after they have been printed, using Columbia Basin Trust's structure as a template for what that review could look like locally.",
-      "Whoever drafts carbon offset language for Cariboo forest tenures should ask upfront who in the room actually understands the contract and who just showed up needing the cheque that week, following the lesson from Pando, Bolivia.",
-      "Send stories to cariboo signals dot c-a about who is actually writing the rules for working lands programs locally\u2014a producer association, a Nation-led venture, anyone with a seat at the table when terms get set."
-    ]
-  },
   "2026-09-16": {
     "timestamp": 1789550860.842415,
     "date": "2026-09-16",
@@ -2530,6 +2497,34 @@
       "Trust as an asset built by reporters' presence at council meetings and source relationships",
       "Archive survival and legal risk under Russia's undesirable-organization designations",
       "Custody of local council records and the unbudgeted cost of a second holder"
+    ]
+  },
+  "2026-12-15": {
+    "timestamp": 1797322673.250788,
+    "date": "2026-12-15",
+    "theme": "Working Lands & Industry",
+    "focus": "forestry",
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "Who should hold and control production records (such as telematics logs) in a mill town like Quesnel, and who decides when a contractor's record and the mill's weigh record disagree?",
+    "riley_position": "Telematics gives contractors their own timestamped record of what they cut and hauled, which creates a checkable second document that can show fibre availability, expose discrepancies, and support transition, mitigation, and accountability claims. A contractor-held copy is where to start.",
+    "riley_key_evidence": [
+      "Millar Western halted its Quesnel River Pulp mill indefinitely, with CBC putting the direct job count at about 90, and received a $100 million Large Enterprise Tariff Loan in July before the November 9 indefinite curtailment",
+      "Canadian Forest Industries describes telematics as giving a view from first cut to final load, letting contractors hold their own count before the truck reaches the scale",
+      "Quesnel's council-approved FireSmart application is up to $200,000 for about 50 Wildfire Mitigation Strategy assessments, and a Ministry of Forests memo rates properties near Clinton at Moderate to Very High risk after the fire"
+    ],
+    "casey_position": "A contractor's log only matters if someone checks it against the mill's record and has authority to resolve disagreements; ownership of the data, the lack of buyers, fibre supply constraints, and unmeasured mitigation hours mean the record alone does not produce leverage or decide outcomes.",
+    "casey_key_evidence": [
+      "The piece does not say who owns the data once collected; if the mill's software holds the log, the contractor's copy is just a screenshot",
+      "West Fraser's 100 Mile House sawmill (165 jobs) and the Drax pellet mill in Williams Lake were among three major B.C. operations that closed in 2025, and B.C. harvest runs below the allowable cut",
+      "Sources do not show that mitigation contracts pay enough hours to replace mill contracts, and the federal answer routes transition through Service Canada and the Community Transition Table without naming Quesnel's seat"
+    ],
+    "resolution": "They did not fully agree. Riley conceded that a buyer problem limits leverage and that the record cannot settle budgets; Casey conceded that a public body keeping harvest records could be a useful tiebreaker worth checking first. The open question of who holds the record and who decides disputes was left unresolved.",
+    "topics_covered": [
+      "Telematics and contractor-held production records versus the mill's weigh record",
+      "Millar Western's Quesnel mill halt, the $100 million federal loan, and job-retention conditions",
+      "Fibre supply, the gap below allowable cut, and 2025 mill closures in 100 Mile House and Williams Lake",
+      "Wildfire mitigation work and FireSmart funding as an alternative to mill contract hours",
+      "Community transition services and the pending city request to the province"
     ]
   }
 }
