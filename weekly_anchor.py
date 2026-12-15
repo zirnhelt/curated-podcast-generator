@@ -41,6 +41,7 @@ from config_loader import (
     atomic_write_json,
     SONNET_MODEL,
     json_output_config,
+    load_podcast_config,
     load_prompts_config,
     load_themes_config,
     load_weekly_anchors_config,
@@ -188,6 +189,18 @@ def _source_urls(c: dict) -> set:
     return {s.get("url") for s in c.get("sources", []) if s.get("url")}
 
 
+def _newest_source(c: dict) -> date | None:
+    dates = [d for d in (_parse_date(s.get("date")) for s in c.get("sources", [])) if d]
+    return max(dates) if dates else None
+
+
+def _is_local_case(c: dict) -> bool:
+    """True when any source names a place in config/podcast.json `local_places`."""
+    places = [p.lower() for p in load_podcast_config().get("local_places", [])]
+    text = " ".join(f"{s.get('title', '')} {s.get('summary', '')}" for s in c.get("sources", [])).lower()
+    return any(re.search(rf"\b{re.escape(p)}\b", text) for p in places)
+
+
 def _eligible(candidates: list, used: list, now_week: str) -> list:
     """Cases that are fresh and repeat nothing already followed, in pool order."""
     used_ids = {u.get("id") for u in used}
@@ -200,8 +213,7 @@ def _eligible(candidates: list, used: list, now_week: str) -> list:
             continue
         if _source_urls(c) & used_urls:
             continue
-        dates = [d for d in (_parse_date(s.get("date")) for s in c["sources"]) if d]
-        if dates and _older_than(max(dates), start, CASE_SOURCE_MAX_AGE_WEEKS):
+        if _older_than(_newest_source(c), start, CASE_SOURCE_MAX_AGE_WEEKS):
             continue
         if _older_than(_parse_date(c.get("generated_at")), start, CASE_POOL_MAX_AGE_WEEKS):
             continue
@@ -223,7 +235,45 @@ def _pick(candidates: list, used: list, week: str):
         c for c in eligible
         if not c.get("pin_week") or _weeks_between(c["pin_week"], week) >= 0
     ]
+    # Local before far-off, then freshest. The model's list order is not a
+    # ranking: W50 aired a northwest-BC mine ahead of the Quesnel mill because
+    # the top-up happened to list it first. Freshness only breaks ties — every
+    # eligible case is already inside CASE_SOURCE_MAX_AGE_WEEKS.
+    available.sort(key=lambda c: (not _is_local_case(c),
+                                  -(_newest_source(c) or date.min).toordinal()))
     return available[0] if available else None
+
+
+def _subject_tokens(c: dict) -> list:
+    return [t for t in re.split(r"[^a-z0-9]+", str(c.get("subject", "")).lower()) if len(t) >= 3]
+
+
+def _refresh_sources(case: dict, today: date) -> list:
+    """The case's sources plus newer cited stories on the same subject, newest first.
+
+    Sources are frozen when a case is generated, so without this a case picked
+    weeks later airs a month-old status while the show has already covered what
+    happened since (W51: the Quesnel case kept its November stories after the
+    Dec 8 episode covered the transition letter). A cited story joins when its
+    title and summary carry most of the subject slug's words — at least two, and
+    60% of them — so "Williams Lake" alone never pulls a story into an airport
+    case. It scans every discussed story, not just the top-up digest's leads.
+    """
+    sources = list(case.get("sources", []))
+    tokens = _subject_tokens(case)
+    if len(tokens) < 2:
+        return sources
+    need = max(2, -(-len(tokens) * 3 // 5))
+    have = {s.get("url") for s in sources}
+    for art in citation_digest(today, roundup_per_day=None, cap=None):
+        text = f"{art['title']} {art['summary']}".lower()
+        if art["url"] in have:
+            continue
+        if sum(1 for t in tokens if re.search(rf"\b{t}\b", text)) >= need:
+            sources.append(art)
+            have.add(art["url"])
+    sources.sort(key=lambda s: _parse_date(s.get("date")) or date.min, reverse=True)
+    return sources[:CASE_MAX_SOURCES]
 
 
 def _call_claude(client, prompt: str, max_tokens: int, schema: dict, log_usage=None):
@@ -326,7 +376,8 @@ def _clean(text) -> str:
     return " ".join(html.unescape(str(text or "")).split())
 
 
-def citation_digest(today: date) -> list[dict]:
+def citation_digest(today: date, roundup_per_day: int | None = DIGEST_ROUNDUP_PER_DAY,
+                    cap: int | None = DIGEST_CAP) -> list[dict]:
     """Stories the show cited in the last DIGEST_WEEKS, newest first, deduped by URL.
 
     Local and free: this is what a top-up builds cases from, and what each
@@ -348,7 +399,7 @@ def citation_digest(today: date) -> list[dict]:
             picks = list((segments.get("deep_dive") or {}).get("articles") or [])
             discussed = [a for a in (segments.get("news_roundup") or {}).get("articles") or []
                          if a.get("discussed", True)]
-            picks += discussed[:DIGEST_ROUNDUP_PER_DAY]
+            picks += discussed[:roundup_per_day]
         except (OSError, ValueError, AttributeError):
             continue
         for art in picks:
@@ -365,7 +416,7 @@ def citation_digest(today: date) -> list[dict]:
                 "date": published.isoformat(),
                 "summary": _clean(art.get("summary", ""))[:DIGEST_SUMMARY_CHARS],
             })
-            if len(digest) >= DIGEST_CAP:
+            if cap is not None and len(digest) >= cap:
                 return digest
     return digest
 
@@ -439,7 +490,7 @@ def top_up_pool(client, used: list, count: int = TOP_UP_COUNT, log_usage=None,
             continue
         indexes = []
         for i in entry.get("source_indexes") or []:
-            if isinstance(i, int) and 0 <= i < len(digest) and i not in indexes:
+            if type(i) is int and 0 <= i < len(digest) and i not in indexes:
                 indexes.append(i)
         if len(indexes) < CASE_MIN_SOURCES:
             continue
@@ -468,7 +519,9 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
 
     existing = state.get("assigned", {}).get(week)
     if existing:
-        return existing
+        # The pin fixes the case, not its status: a mid-week story on the case
+        # reaches the next day's sources. Local and free, so not persisted.
+        return dict(existing, sources=_refresh_sources(existing, d))
 
     candidates = _pool(state)
     chosen = _pick(candidates, state.get("used", []), week)
@@ -495,7 +548,7 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
         "question": chosen["question"],
         "subject": chosen.get("subject", ""),
         "premise": chosen.get("premise", ""),
-        "sources": chosen.get("sources", []),
+        "sources": _refresh_sources(chosen, d),
         "reading": chosen.get("reading"),
         "framings": generate_framings(chosen, client, log_usage=log_usage),
         "assigned_at": d.isoformat(),
