@@ -584,8 +584,8 @@
       "title": "Script generation failed in the primary and first fallback run but succeeded in the second fallback.",
       "detail": "The Generate episode script step failed after 92 seconds in both the primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run 36840498673), causing both runs to conclude as failures. The same step succeeded in Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state what caused the failures or what changed between attempts. Check the error logs from runs 36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy timeout or rate limit) or a code issue that the third attempt avoided by accident.",
       "source": "review",
-      "status": "open",
-      "occurrences": 3,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-10-01",
       "seen": [
         "2026-10-01",
@@ -1019,7 +1019,20 @@
         "2026-12-15"
       ],
       "last_seen": "2026-12-15"
+    },
+    {
+      "id": "held-focus-articles-released-zero-for-remote-work-week",
+      "title": "Focus routing released no articles during the Remote Work & Broadband focus week.",
+      "detail": "On 2026-12-16 (cycle week 5 of 5, focus Remote Work & Broadband) focus routing released 0 articles and held 3, targeting Music & Live Performance, Mining & Energy and Sky & Cosmos. None of the held items matches the current focus, so the focus week aired with none of its own routed articles. The mechanism that selects held items for release is not visible in the facts, so the cause cannot be stated. Closing this would mean checking whether the release queue ever matches the active focus when the held targets differ from it.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-16",
+      "seen": [
+        "2026-12-16"
+      ],
+      "last_seen": "2026-12-16"
     }
   ],
-  "updated": "2026-12-15"
+  "updated": "2026-12-16"
 }

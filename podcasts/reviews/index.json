@@ -1,5 +1,324 @@
 [
   {
+    "date": "2026-12-16",
+    "title": "Episode Review — Repair Culture & Practical Tech, December 16, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-16.html",
+    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Maker &amp; Repair (moved from Remote Work &amp; Broadband, week 5 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/49749789673\">49749789673</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Primary run failed to produce an episode; the 2:05 fallback rendered the whole show</h3>\n<p>The primary run at 1:05 AM Pacific finished at 1:34 AM Pacific with status completed and conclusion success, and the scheduler's first fallback at 2:05 AM Pacific also completed with conclusion success. The log trigger for this review is the primary run, so the episode-level detail below comes from that log.</p>\n<p>The published audio is 19.7 minutes long with a script of 3222 words. The first script draft came in at 2723 words against a target of 3400, and was sent back for one expand pass. Casey carried 40% of deep-dive words and the Casey-to-Riley voice ratio is 0.7.</p>\n\n<h3>Roundup cut 32 stories and a 2723-word first draft was under target</h3>\n<p>The roundup pool kept 18 stories, 15 from the theme feed and 3 local, and the airtime budget (NEWS_ROUNDUP_COUNT) dropped 32. The pool is designed to be larger than one segment can air, so the cut stories can return on a better-matched day. The local stories were all aired and the roundup opened on local. Citation alignment is 12 matched out of 18 roundup citations and 4 out of 4 deep-dive citations.</p>\n<p>The first draft shipped under target and the expand pass brought it to 3222 words, below the 3400 target. The shipped script is the one that counts, and a thin day below target is intended unless it falls under SHORT_EPISODE_WORDS.</p>\n\n<h3>Four TTS takes came back short and one retry stayed short</h3>\n<p>Three TTS takes came back shorter than their word counts predicted and each was retried once. One retry stayed short, and the longer of the two takes was kept for that segment. This is a count of retries, not of lost audio; the kept takes are the ones in the episode.</p>\n<p>The debate question for this episode is whether a bench-sized tool or a lawful exemption makes owners more capable of repair, or whether software lock and vendor control still decide who can fix what. The deep dive leads with p92, and all four deep-dive sources are on theme.</p>\n\n<h3>Three held focus articles were not released</h3>\n<p>Focus routing released 0 articles and held 3, against a current focus of Remote Work & Broadband in cycle week 5 of 5. The held items target Music & Live Performance, Mining & Energy, and Sky & Cosmos, with release dates 2026-12-28, 2026-12-22 and 2026-12-20. None of the held items is a Remote Work & Broadband story, so the focus week went out without any of its own routed articles.</p>\n<p>The theme feed loaded 20 on-theme articles and the bonus feeds loaded 49. Off-charter titles in the theme block number 0, and 21 on-theme candidates went unused.</p>\n\n<h3>YouTube video processed and public; spend was $0.14</h3>\n<p>The video uploaded for this run is processed and public, with YouTube reporting state ok. Total spend is $0.14, with OpenAI TTS the largest line at $0.2822 across 85 calls, and the OpenAI balance is listed as 8.56 of 30.</p>\n\n<p><strong>Script vs. storyboard: kept.</strong> The script follows the storyboard closely in roundup order, deep-dive question, stances and landing. The main gap is that the Cariboo beat airs as a lengthy Quesnel mill and literacy tangent, while the Yaskawa and Philips cases are fleshed out beyond the plan.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>69</td></tr>\n<tr><td>Kept after dedup</td><td>58</td></tr>\n<tr><td>Held / released</td><td>0 released, 3 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:15, local:3</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.7, 3222 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 40% of the words</td></tr>\n<tr><td>Audio</td><td>19.7 min</td></tr>\n<tr><td>Audio size</td><td>18.1 MB</td></tr>\n<tr><td>Citations matched</td><td>12/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>322 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>78,469</td></tr>\n<tr><td>API calls</td><td>123 total: openai-tts 85 · claude 12 · brave-search 8 · kagi-extract 7 · cohere 7 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.14 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.282 · Brave Answers $0.164 · Anthropic $0.139 · Brave Search $0.040 · Kagi Extract $0.028 · Cohere $0.005</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$8.56 left, about 30 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-16T10:06:18+00:00",
+    "metrics": {
+      "audio_minutes": 19.7,
+      "script_words": 3222,
+      "tell_hits": 0,
+      "roundup_cite_pct": 66.7,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.658
+    },
+    "summary": {
+      "level": "good",
+      "label": "Shipped clean",
+      "summary": "Nothing broke and nothing fell back.",
+      "theme": "Repair Culture & Practical Tech",
+      "kpis": [
+        [
+          "Episode",
+          "19.7 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,222",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "12/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.66",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~30 episodes",
+          "$8.56 estimated"
+        ],
+        [
+          "Done at",
+          "1:34 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [],
+      "cycle": [
+        {
+          "date": "2026-12-14",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Small-Town Journalism",
+          "week": 5,
+          "of": 5,
+          "next": "Film & Screen",
+          "event": null
+        },
+        {
+          "date": "2026-12-15",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Forestry & Timber",
+          "week": 2,
+          "of": 4,
+          "next": "Mining & Energy",
+          "event": null
+        },
+        {
+          "date": "2026-12-16",
+          "day": "Wed",
+          "today": true,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Remote Work & Broadband",
+          "week": 5,
+          "of": 5,
+          "next": "Maker & Repair",
+          "event": null
+        },
+        {
+          "date": "2026-12-17",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Language & Culture",
+          "week": 2,
+          "of": 4,
+          "next": "Economic Development",
+          "event": null
+        },
+        {
+          "date": "2026-12-18",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildlife & Conservation",
+          "week": 2,
+          "of": 4,
+          "next": "Recreation & Backcountry Access",
+          "event": null
+        },
+        {
+          "date": "2026-12-19",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-20",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Sky & Cosmos",
+          "week": 1,
+          "of": 5,
+          "next": "The Living World",
+          "event": null
+        }
+      ],
+      "anchor": "The Quesnel pulp mill halt and community transition request",
+      "focus": {
+        "name": "Maker & Repair",
+        "centred": true,
+        "moved_from": "Remote Work & Broadband"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.ifixit.com/News/121204/philips-wants-this-ultrasound-manual-off-ifixit-were-keeping-it-up",
+          "title": "Philips Wants This Ultrasound Manual Off iFixit. We’re Keeping It Up.",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.youtube.com/watch?v=XNUdgJ55X6I",
+          "title": "[iFixit] We Took Apart Snap’s AR Glasses. Here’s What Broke.",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.tomshardware.com/pc-components/ssds/electronics-whiz-stranded-by-proprietary-sony-ssd-built-their-own-open-source-replacement-drive-design-shared-on-github-sony-vaio-p-series-umpc-lives-again",
+          "title": "[Tom's Hardware] Electronics whiz stranded by proprietary Sony SSD, so they built their own",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.hackster.io/news/building-an-ssd-from-scratch-ed33d93e7be1",
+          "title": "[Hackster News] Building an SSD From Scratch",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+          "title": "[Tom's Hardware] Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.engadget.com/2340436/ssd-speeds-drop-big-transfers-how-to-fix/",
+          "title": "[Engadget] Why your SSD speeds may drop during big file transfers (and how to improve it)",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/",
+          "title": "[Hackaday] OpenSCAD Generates a Printable Pet Palace",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://solar.lowtechmagazine.com/",
+          "title": "[Low-tech Magazine] LOW←TECH MAGAZINE",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
+          "title": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
+          "title": "[Adafruit Blog] I made my own perfect alarm clock by hacking an Echo Show 5",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/",
+          "title": "[Hackaday] Reviving a Mini Laptop with a Custom SSD",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/",
+          "title": "[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.tomshardware.com/3d-printing/3d-scanning/enthusiast-builds-open-source-photogrammetry-3d-scanner-using-lego-and-an-esp32-microcontroller-handles-servo-motors-to-manipulate-subject-automatically-captures-images-on-smartphone-via-bluetooth",
+          "title": "[Tom's Hardware] Enthusiast builds open-source photogrammetry 3D scanner using Lego and an ESP32",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/12/13/restoring-a-philips-pm-4422-microcomputer-development-system/",
+          "title": "[Hackaday] Restoring a Philips PM 4422 Microcomputer Development System",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://lxer.com/module/newswire/ext_link.php?rid=370159",
+          "title": "[lxer.com] OpenMouse brings gaming mouse configuration to Linux",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Does a bench-sized tool or a lawful exemption actually make owners more capable of repair, or does the software lock and vendor control still decide who can fix what?",
+        "riley": "Owners should be able to restore locked industrial equipment and print their own parts, and a universal repair exemption would end the vendor-controlled bottleneck; Riley argues that unlocking should sit with the owner, with the maker named on the process.",
+        "casey": "Casey argues that the tools and files don't close the skill and support gaps, that locks on industrial controllers serve a real safety function, and that without a maintained service path and a clear holder of the key, repair remains dependent on vendors.",
+        "resolution": "The two agreed that the lock question remains open and that the risk of untested printed parts falls on the household, with attribution and honest notes as the shared norm. Casey pressed on who maintains the unlock after the support window closes, and Riley conceded the broad exemption may be refused, leaving the petition record as the path forward.",
+        "topics": [
+          "DMCA Section 1201 and the Yaskawa DX200 passcode lock",
+          "Affordability and support gaps for the SnowPod metal printer",
+          "Copyright Office exemption process and precedents",
+          "Philips service manual takedown and the Vaio SSD repair",
+          "Rural Cariboo access to repair and parts"
+        ],
+        "sources": [
+          {
+            "title": "SnowPod Makes True Metal 3D Printing (Relatively) Accessible",
+            "url": "https://www.hackster.io/news/snowpod-makes-true-metal-3d-printing-relatively-accessible-ecaeed4dfd03"
+          },
+          {
+            "title": "You can now 3D-print stainless steel straight from your desk",
+            "url": "https://newatlas.com/3d-printing/3d-metal-printer-snowpod-snowx/"
+          },
+          {
+            "title": "Inventor rides DIY electric hoverboard over city and through river canyons",
+            "url": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/"
+          },
+          {
+            "title": "iFixit Asks the Copyright Office for One Repair Exemption to Rule Them All",
+            "url": "https://www.ifixit.com/News/121370/ifixit-asks-the-copyright-office-for-one-repair-exemption-to-rule-them-all"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "kept",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech",
+    "signals": {}
+  },
+  {
     "date": "2026-12-15",
     "title": "Episode Review — Working Lands & Industry, December 15, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-15.html",
@@ -9065,294 +9384,5 @@
       "theme": "kept"
     },
     "theme": "Working Lands & Industry"
-  },
-  {
-    "date": "2026-11-16",
-    "title": "Episode Review — Arts, Culture & Digital Storytelling, November 16, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-16.html",
-    "content_html": "<p class=\"meta\">Theme: Arts, Culture &amp; Digital Storytelling. Focus: Film &amp; Screen (week 1 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/43828479597\">43828479597</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>The deep dive ran on one source with on-theme candidates unused. Read the Cariboo pick line in the run log and the candidates it passed over.</strong><br><span class=\"evidence\">the deep dive aired on one source while 12 on-theme candidate(s) went unused</span> <span class=\"recur\">Recurring: pending for the roadmap, seen 1 night.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Focus routing held four articles and released none</h3>\n<p>The Film &amp; Screen focus cycle matched only 1 article, below the minimum of 4, so the pipeline fell back to base theme selection: \"only 1 article(s) matched focus 'Film &amp; Screen' (&lt;4) — using base theme selection.\" The episode therefore aired the normal Arts, Culture &amp; Digital Storytelling mix instead of the focus block. Meanwhile four articles were held for other focuses (The Living World, and three for Maker &amp; Repair), and none were released tonight. Held items include the Nautilus piece for 2026-11-22 and three Tom's Hardware and Engadget pieces for 2026-11-18, so the Maker &amp; Repair backlog is now waiting on that day.</p>\n<p>The cycle is not failing, but it is starved for focus-matched content on this theme feed. Check whether the Film &amp; Screen keyword set is narrow enough to miss screen coverage the feed actually carries.</p>\n\n<h3>Roundup kept 18 stories and aired 2 locals; 29 were cut for airtime</h3>\n<p>The roundup pool held 18 stories (16 theme, 2 local), and the airtime budget cut 29 more from the pool. The pool is meant to be larger than one segment can air, so the cuts are by design, and cut stories can resurface on a better-matched day. Of 3 local stories available, 2 aired, and the roundup opened on local. The deep dive was the Williams Lake Tribune piece on public art funding, so the local thread ran through both segments.</p>\n<p>The script shipped at 3541 words against a first draft of 2686 and a target of 3400, after one expand pass. Under target was not the problem here; the first draft came in thin and was expanded to meet the target.</p>\n\n<h3>Two TTS takes came back short and were retried once</h3>\n<p>Two text-to-speech segments returned shorter than their word counts predicted. Each was retried once, and the facts do not record whether the retries came back at full length, so the audio result is unknown from this run. Check the rendered audio at the flagged points before assuming the retry fixed them.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>78</td></tr>\n<tr><td>Kept after dedup</td><td>54</td></tr>\n<tr><td>Held / released</td><td>0 released, 4 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:16, local:2</td></tr>\n<tr><td>Deep dive</td><td>1 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.74, 3541 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 44% of the words</td></tr>\n<tr><td>Audio</td><td>20.9 min</td></tr>\n<tr><td>Audio size</td><td>19.1 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 1/1 deep dive</td></tr>\n<tr><td>Feed</td><td>292 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>75,752</td></tr>\n<tr><td>API calls</td><td>129 total: openai-tts 100 · claude 14 · kagi-extract 5 · cohere 5 · brave-answers 4 · brave-search 1</td></tr>\n<tr><td>Anthropic cost</td><td>$0.21 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.71 at list price: OpenAI TTS $0.300 · Anthropic $0.214 · Brave Answers $0.164 · Kagi Extract $0.020 · Brave Search $0.005 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-16T10:05:57+00:00",
-    "metrics": {
-      "audio_minutes": 20.9,
-      "script_words": 3541,
-      "tell_hits": 0,
-      "roundup_cite_pct": 83.3,
-      "deep_dive_cite_pct": 100.0,
-      "cost_usd": 0.706
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "1 thing to look at before tomorrow's run.",
-      "theme": "Arts, Culture & Digital Storytelling",
-      "kpis": [
-        [
-          "Episode",
-          "20.9 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,541",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "15/18 · 1/1",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.71",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:37 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "thin-deep-dive",
-          "todo": "The deep dive ran on one source with on-theme candidates unused. Read the Cariboo pick line in the run log and the candidates it passed over.",
-          "evidence": "the deep dive aired on one source while 12 on-theme candidate(s) went unused",
-          "minor": false,
-          "nights_seen": 1
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-16",
-          "day": "Mon",
-          "today": true,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 5,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-17",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Forestry & Timber",
-          "week": 2,
-          "of": 4,
-          "next": "Mining & Energy",
-          "event": null
-        },
-        {
-          "date": "2026-11-18",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 5,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-19",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Language & Culture",
-          "week": 2,
-          "of": 4,
-          "next": "Economic Development",
-          "event": null
-        },
-        {
-          "date": "2026-11-20",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Wildlife & Conservation",
-          "week": 2,
-          "of": 4,
-          "next": "Recreation & Backcountry Access",
-          "event": null
-        },
-        {
-          "date": "2026-11-21",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-22",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 5,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "How much should neighbours know about each other?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://publicdomainreview.org/essay/soldiers-of-misfortune",
-          "title": "[The Public Domain Review] Soldiers of Misfortune: The Drawings of Urs Graf the Elder",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hyperallergic.com/piecing-together-romare-beardens-life/",
-          "title": "[Hyperallergic] Piecing Together Romare Bearden’s Life",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.countrylife.co.uk/culture/art-exhibitions/how-london-made-peggy-guggenheim-one-of-the-worlds-great-artistic-patrons",
-          "title": "[Country Life] How London made Peggy Guggenheim one of the world's great artistic patrons",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.niemanlab.org/2026/11/some-local-news-outlets-are-losing-physical-newsrooms/",
-          "title": "[Nieman Lab] Some local news outlets are losing physical newsrooms",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hyperallergic.com/mamdani-begins-reconstruction-of-historic-chinatown-building-decimated-in-2020-fire/",
-          "title": "[Hyperallergic] Mamdani Begins Reconstruction of Historic Chinatown Building Decimated in 2020 Fire",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.openculture.com/2026/11/when-charles-dickens-and-edgar-allan-poe-met.html",
-          "title": "[Open Culture] When Charles Dickens Met Edgar Allan Poe",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hyperallergic.com/betsy-james-wyeths-placemaking-prowess/",
-          "title": "[Hyperallergic] Betsy James Wyeth’s Placemaking Prowess",
-          "source": "",
-          "theme_pct": 95,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.businessinsider.com/higher-earning-creators-face-more-ai-pressure-2026-11",
-          "title": "[Business Insider] For creators, higher incomes mean more pressure to use AI",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.cjr.org/the-interview/mississippi-free-press-using-journalism-to-make-democracy-work-a-little-better-ashton-pittman-midterms-hyde-smith-colom.php",
-          "title": "[Columbia Journalism Review] The Mississippi Free Press Is Using Journalism to ‘Make Democracy Work a Little Better’",
-          "source": "",
-          "theme_pct": 93,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.niemanlab.org/2026/11/student-journalists-are-reporting-more-local-news-for-real-audiences-their-professors-are-exhausted/",
-          "title": "[Nieman Lab] Student journalists are reporting more local news for real audiences. Their professors are exhausted.",
-          "source": "",
-          "theme_pct": 93,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://thetyee.ca/News/2026/11/11/Vancouver-Aquatic-Centre-Demolition-Back-On/",
-          "title": "[The Tyee] The Vancouver Aquatic Centre Demolition Is Back On",
-          "source": "",
-          "theme_pct": 93,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.wired.com/story/authors-can-defend-against-ai-allegations-with-paper-trail-tools/",
-          "title": "[WIRED] Authors Can Defend Against AI Allegations With ‘Paper Trail’ Tools. Is It Enough?",
-          "source": "",
-          "theme_pct": 93,
-          "aired": true
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.theatlantic.com/books/2026/11/ai-literary-scams-amazon/689391/?utm_source=feed",
-          "title": "[The Atlantic] AI Is Destroying the Trust Between Writers and Readers",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.404media.co/reverse-engineer-anything-ai-companies-crack-down-on-the-coolest-thing-people-were-doing-with-ai/",
-          "title": "[404 Media] 'Reverse Engineer Anything': AI Companies Crack Down on the Coolest Thing People Were Doing With AI",
-          "source": "",
-          "theme_pct": 90,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.nytimes.com/2026/11/12/world/asia/yamamoto-pearl-harbor-plane-bougainville-tourism.html",
-          "title": "[NYT Top Stories] Tourists Brave a Muddy Jungle Trek to See a Famed World War II Wreck",
-          "source": "",
-          "theme_pct": 90,
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "Who sets the frame for publicly funded murals in Williams Lake, and who is accountable for how a continuing mural series reads and is maintained?",
-        "riley": "Grant-funded murals are real paid commissions that give emerging artists strong public exposure, and the program is checkable even if imperfect; the real need is for transparent rules rather than dismissing the work.",
-        "casey": "The selection process, brief, funding breakdown, and maintenance responsibility are unpublished, so the series lacks an accountable named person and the town cannot yet confirm the artists had free creative choice.",
-        "resolution": "They did not fully agree; Riley accepted the need to publish the series rules and ask sponsors about fee breakdowns and upkeep, while Casey held that the work is a real step forward but not yet settled until a named person answers for the series.",
-        "topics": [
-          "Grant funding, sponsorship, and whether the $5,000 fees are truly paid commissions",
-          "Who sets the subject, selection criteria, and sequencing of a mural series",
-          "Comparison with the Mulberry Street Percent for Art model in New York",
-          "Public unveilings, reach of the artwork, and the role of artist statements",
-          "Long-term maintenance, upkeep responsibility, and accountability for the series"
-        ],
-        "sources": [
-          {
-            "title": "$10,000 in public art funding supports two Williams Lake artists",
-            "url": "https://wltribune.com/2026/11/15/10000-in-public-art-funding-supports-two-williams-lake-artists/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "drift"
-    },
-    "theme": "Arts, Culture & Digital Storytelling"
   }
 ]
