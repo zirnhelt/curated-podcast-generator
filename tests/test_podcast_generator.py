@@ -6246,6 +6246,33 @@ class TestScriptStageAnthropicFallbacksHonourBillingWall:
         assert clean_segments[-1]["status"] == "degraded"
         assert "95 on the retry" in clean_segments[-1]["error"]
 
+    def test_a_long_first_draft_gets_the_shorter_try(self, monkeypatch, clean_segments):
+        """2026-12-15: 83 words aired against a 45-70 prompt; nothing asked again under 90."""
+        client = self._teasers(monkeypatch, "**RILEY:** Morning. " + "word " * 81,
+                               "**RILEY:** Morning. Short and sweet.")
+        with segment("script/cold-open", critical=False):
+            result = generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+        assert result.startswith("**COLD OPEN**\n**RILEY:** Morning. Short and sweet.")
+        retry = client.messages.create.call_args_list[1].kwargs["messages"][0]["content"]
+        assert "Your teaser ran 82 words" in retry
+        assert clean_segments[-1]["status"] != "degraded"
+
+    def test_a_retry_no_shorter_leaves_the_first_draft(self, monkeypatch, clean_segments):
+        first = "**RILEY:** Morning. " + "word " * 79
+        for second in ("**RILEY:** Morning. " + "word " * 85, "**RILEY:** Morning. " + "word " * 95):
+            self._teasers(monkeypatch, first, second)
+            with segment("script/cold-open", critical=False):
+                result = generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+            assert result.startswith("**COLD OPEN**\n**RILEY:** Morning. word")
+            assert len(result.split("\n")[1].split()) == 81  # tag + 80 words: the first draft
+            assert clean_segments[-1]["status"] != "degraded"
+
+    def test_a_teaser_in_range_is_asked_once(self, monkeypatch, clean_segments):
+        client = self._teasers(monkeypatch, "**RILEY:** Morning. " + "word " * 73)
+        with segment("script/cold-open", critical=False):
+            generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+        assert client.messages.create.call_count == 1
+
     def test_an_unusable_cold_open_degrades(self, monkeypatch, clean_segments):
         self._teasers(monkeypatch, "Here is a teaser without a host tag.")
         with segment("script/cold-open", critical=False):

@@ -6249,6 +6249,9 @@ def _focus_hits(script: str, focus: dict | None) -> int:
 # A teaser over this many words is not aired. The prompt asks for 45-70; one long
 # answer gets a second try (2026-11-21 aired no cold open over a 91-word teaser).
 COLD_OPEN_MAX_WORDS = 90
+# Over this, a first draft gets the same shorter try and stays as the fallback: the
+# prompt asks for 45-70, and 81, 84 and 83 words aired on 2026-12-09, -12 and -15.
+COLD_OPEN_RETRY_ABOVE_WORDS = 75
 COLD_OPEN_SHORTER = "\n\nYour teaser ran {words} words. Write it again in 45-70 words, keeping its hook."
 # The retry names only what this teaser said, never a past greeting: a quoted one
 # is something to copy (2026-12-09). It restates the length and asks for one detail:
@@ -6322,6 +6325,15 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
 
     content = prompt
     recent_greetings = _recent_cold_open_greetings(today.date().isoformat())
+    fallback = None  # a long first draft within the cap, aired if the retry is no better
+
+    def aired(host: str, text: str, word_count: int, repeated: str | None) -> str:
+        if repeated:
+            degrade("script/cold-open-greeting",
+                    f"the cold open still repeats a greeting from the past week: {repeated!r}")
+        print(f"  🎙️  Generated cold open ({word_count} words)")
+        return f"**COLD OPEN**\n**{host}:** {text}\n\n{script}"
+
     try:
         # Every way out without a teaser degrade()s: the 91-word drop on
         # 2026-11-21 printed one stdout line and the review never saw it.
@@ -6352,12 +6364,16 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
                 print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
                 content = prompt + COLD_OPEN_FRESH_GREETING.format(opening=_cold_open_greeting(text))
                 continue
+            if attempt == 1 and COLD_OPEN_RETRY_ABOVE_WORDS < word_count <= COLD_OPEN_MAX_WORDS:
+                print(f"  ⚠️  Cold open long ({word_count} words) — asking once for a shorter one")
+                fallback = (host, text, word_count, repeated)
+                content = prompt + COLD_OPEN_SHORTER.format(words=word_count)
+                continue
+            if fallback and (word_count > COLD_OPEN_MAX_WORDS or word_count > fallback[2]):
+                print(f"  ⚠️  Shorter try ran {word_count} words — the first draft airs")
+                return aired(*fallback)
             if word_count <= COLD_OPEN_MAX_WORDS:
-                if repeated:
-                    degrade("script/cold-open-greeting",
-                            f"the cold open still repeats a greeting from the past week: {repeated!r}")
-                print(f"  🎙️  Generated cold open ({word_count} words)")
-                return f"**COLD OPEN**\n**{host}:** {text}\n\n{script}"
+                return aired(host, text, word_count, repeated)
             print(f"  ⚠️  Cold open too long ({word_count} words)"
                   + (" — asking once for a shorter one" if attempt == 1 else " again — skipping cold open"))
             content = prompt + COLD_OPEN_SHORTER.format(words=word_count)
