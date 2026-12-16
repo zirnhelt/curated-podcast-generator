@@ -1,24 +1,4 @@
 {
-  "2026-11-11": {
-    "timestamp": 1794384821.870459,
-    "topics": [
-      "[Williams Lake Tribune] Williams Lake Library begins a new c",
-      "[My Cariboo Now] Final vote count for snap election hands B.",
-      "[My Cariboo Now] Watermain breaks in West Quesnel",
-      "[100 Mile Free Press] FORSTER: Ladies of the Cariboo Lakes i",
-      "[Williams Lake Tribune] Alberta First Nation sues B.C. over ",
-      "[Android Authority] Should you repair your phone or replace ",
-      "AI",
-      "innovation"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption"
-    ],
-    "date": "2026-11-11",
-    "focus": "maker-repair",
-    "focus_name": "Maker & Repair"
-  },
   "2026-11-12": {
     "timestamp": 1794471502.008691,
     "topics": [
@@ -715,5 +695,25 @@
     "date": "2026-12-15",
     "focus": "forestry",
     "focus_name": "Forestry & Timber"
+  },
+  "2026-12-16": {
+    "timestamp": 1797409201.211132,
+    "topics": [
+      "[100 Mile Free Press] Longtime community planner honoured by",
+      "[My Cariboo Now] Edmonton man wanted on warrants in four pro",
+      "[Castanet.net",
+      "[france24.com] Damascus families rebuild war-damaged homes a",
+      "[Low-tech Magazine] LOW\u2190TECH MAGAZINE",
+      "[Hackster News] SnowPod Makes True Metal 3D Printing (Relati",
+      "[New Atlas] You can now 3D-print stainless steel straight fr",
+      "[New Atlas] Inventor rides DIY electric hoverboard over city"
+    ],
+    "themes": [
+      "rural development",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-16",
+    "focus": "maker-repair",
+    "focus_name": "Maker & Repair"
   }
 }

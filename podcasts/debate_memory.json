@@ -1,37 +1,4 @@
 {
-  "2026-09-16": {
-    "timestamp": 1789550860.842415,
-    "date": "2026-09-16",
-    "theme": "Repair Culture & Practical Tech",
-    "focus": "maker-repair",
-    "anchor": "worth-saving",
-    "central_question": "Who should decide whether a piece of technology is worth repairing and keeping alive \u2014 manufacturers, hobbyists with skills and tools, or communities with concrete local needs?",
-    "riley_position": "Both hobbyist repair efforts and manufacturer-supported initiatives like Philips' open-source parts, along with platforms like Valve's Steam Frame CAD files, demonstrate that companies can voluntarily hand repair and modification decisions back to users, and communities have untapped leverage to document and preserve locally important equipment.",
-    "riley_key_evidence": [
-      "XDA Developers member 3D-printed a custom fan duct that reduced GPU temperatures by several degrees with no manufacturer involvement",
-      "Philips launched an initiative offering open-source, 3D-printable replacement parts for consumer products to prevent entire units from being discarded",
-      "Valve's Steam Frame headset includes published CAD files specifically to enable user modding and accessory design"
-    ],
-    "casey_position": "The current system leaves preservation decisions entirely to either corporate gatekeeping (what companies quietly stop supporting) or random luck based on whether one obsessive person happens to care enough to fix something, with no formal institutional process ensuring the things that actually matter most are the ones being saved.",
-    "casey_key_evidence": [
-      "FireWire DV tape format only survives because a small community of hobbyists refused to let it die, not because any standards body certified it worth preserving",
-      "Google's Gemini Device Help and John Deere's dealer-only diagnostics both represent corporate control over repair decisions, with users learning dependency rather than self-sufficiency",
-      "Most manufacturers keep repair manuals proprietary specifically to ensure the 'is this worth fixing' decision never leaves the building"
-    ],
-    "resolution": "Riley and Casey agreed that no formal institutional process currently exists to decide which technologies deserve preservation, and that the Cariboo region specifically has untapped leverage to build a community inventory of what's actually worth keeping running locally \u2014 a concrete project a school shop class or Community Futures-backed business could start on a spreadsheet without waiting for grants or legal filings.",
-    "topics_covered": [
-      "Hobbyist versus manufacturer-led repair and modification",
-      "The role of luck and individual obsession in tech preservation versus systematic institutional decision-making",
-      "Corporate gatekeeping through proprietary connectors, software locks, and dealer-only access versus open-source hardware initiatives",
-      "AI-mediated repair as corporate convenience creating long-term user dependency",
-      "Regional and community leverage points for formal documentation of what technologies matter locally"
-    ],
-    "calls_to_action": [
-      "A community group or school shop class could build a repair inventory documenting what equipment is actually still functional in the region, what's being locked by software rather than hardware failure, and where those categories diverge \u2014 starting on a spreadsheet next month without funding applications.",
-      "A regional district or producer association could file a formal exemption request with the Copyright Board documenting real harm from locked equipment to force legal clarity on the right to repair.",
-      "If anyone has a piece of gear that outlived its manufacturer's support window and kept running anyway, or observes gaps in local repair capacity, send documentation to feedback at cariboosignals dot ca to build the community record."
-    ]
-  },
   "2026-09-17": {
     "timestamp": 1789633445.853698,
     "date": "2026-09-17",
@@ -2525,6 +2492,34 @@
       "Fibre supply, the gap below allowable cut, and 2025 mill closures in 100 Mile House and Williams Lake",
       "Wildfire mitigation work and FireSmart funding as an alternative to mill contract hours",
       "Community transition services and the pending city request to the province"
+    ]
+  },
+  "2026-12-16": {
+    "timestamp": 1797409203.772502,
+    "date": "2026-12-16",
+    "theme": "Repair Culture & Practical Tech",
+    "focus": "maker-repair",
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "Does a bench-sized tool or a lawful exemption actually make owners more capable of repair, or does the software lock and vendor control still decide who can fix what?",
+    "riley_position": "Owners should be able to restore locked industrial equipment and print their own parts, and a universal repair exemption would end the vendor-controlled bottleneck; Riley argues that unlocking should sit with the owner, with the maker named on the process.",
+    "riley_key_evidence": [
+      "iFixit documented locks on 44 industrial products from 24 manufacturers, including a Siemens mill and an HP 5890 gas chromatograph",
+      "The Yaskawa DX200 restore requires a one-time passcode emailed per controller serial number, and a factory can keep a spare board and backup on hand",
+      "Dosdude1 adapted a proprietary Vaio SSD to a smaller board and published the design on GitHub, and SnowX's SnowPod is priced near $5,300 at launch"
+    ],
+    "casey_position": "Casey argues that the tools and files don't close the skill and support gaps, that locks on industrial controllers serve a real safety function, and that without a maintained service path and a clear holder of the key, repair remains dependent on vendors.",
+    "casey_key_evidence": [
+      "The SnowPod's Kickstarter is a pre-retail offer with no published service manual or track record, and the total with nitrogen generator approaches $5,900 before powder and safety costs",
+      "The Copyright Office declined a broad commercial and industrial exemption in 2024 and rejected a general repair rule in 2021, and exemptions must be renewed every three years",
+      "Barcet notes many printed variations are untested, and the hoverboard builder warned against recreating the equipment shown, so a file does not equal a tested part"
+    ],
+    "resolution": "The two agreed that the lock question remains open and that the risk of untested printed parts falls on the household, with attribution and honest notes as the shared norm. Casey pressed on who maintains the unlock after the support window closes, and Riley conceded the broad exemption may be refused, leaving the petition record as the path forward.",
+    "topics_covered": [
+      "DMCA Section 1201 and the Yaskawa DX200 passcode lock",
+      "Affordability and support gaps for the SnowPod metal printer",
+      "Copyright Office exemption process and precedents",
+      "Philips service manual takedown and the Vaio SSD repair",
+      "Rural Cariboo access to repair and parts"
     ]
   }
 }

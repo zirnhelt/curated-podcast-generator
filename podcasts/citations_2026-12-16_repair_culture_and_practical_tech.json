@@ -1,0 +1,1303 @@
+{
+  "episode": {
+    "date": "2026-12-16",
+    "formatted_date": "Wednesday, December 16, 2026",
+    "theme": "Repair Culture & Practical Tech",
+    "title": "Cariboo Signals - Repair Culture & Practical Tech",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Repair Culture & Practical Tech.</p><p><b>THIS WEEK WE'RE FOLLOWING:</b> The Quesnel pulp mill halt and community transition request</p><p><b>NEWS ROUNDUP:</b> We break down Longtime community planner honoured by District of 100 Mile House and Edmonton man wanted on warrants in four provinces, including one in Quesnel, plus 10 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> Does a bench-sized tool or a lawful exemption actually make owners more capable of repair, or does the software lock and vendor control still decide who can fix what? Topics include: DMCA Section 1201 and the Yaskawa DX200 passcode lock, Affordability and support gaps for the SnowPod metal printer, Copyright Office exemption process and precedents, Philips service manual takedown and the Vaio SSD repair, Rural Cariboo access to repair and parts.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> <a href=\"https://literacyquesnel.ca\">Literacy Quesnel Society</a></p><p><b>Sources discussed:</b></p><ul><li>Patrick Davies (100 Mile Free Press): <a href=\"https://100milefreepress.net/2026/12/15/longtime-community-planner-honoured-by-district-of-100-mile-house/\">[100 Mile Free Press] Longtime community planner honoured by...</a></li><li>Teryn Midzain (My Cariboo Now): <a href=\"https://www.mycariboonow.com/318086/news/rcmp/edmonton-man-wanted-on-warrants-in-four-provinces-including-one-in-quesnel/\">[My Cariboo Now] Edmonton man wanted on warrants in four pro...</a></li><li>Castanet.net - Canada: <a href=\"https://www.castanet.net/news/Canada/638597/Ottawa-says-it-lost-2M-from-emergency-drug-stockpile-after-freezer-malfunction\">[Castanet.net - Canada] Ottawa says it lost $2M from emergen...</a></li><li>france24.com: <a href=\"https://www.france24.com/en/middle-east/20261208-two-years-after-assad-fall-syrians-face-rebuilding-challenges\">[france24.com] Damascus families rebuild war-damaged homes a...</a></li><li>Kris De Decker (Low-tech Magazine): <a href=\"https://solar.lowtechmagazine.com/\">[Low-tech Magazine] LOW←TECH MAGAZINE</a></li><li>David Hilton (Homebuilding &amp; Renovating): <a href=\"https://www.homebuilding.co.uk/heating/what-is-a-heat-battery\">[Homebuilding &amp; Renovating] Could a heat battery provide a b...</a></li><li>Mark Tyson (Tom's Hardware): <a href=\"https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts\">[Tom's Hardware] Japanese rail company reveals 3D-printed ea...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/\">[Adafruit Blog] I made my own perfect alarm clock by hacking...</a></li><li>iFixit: <a href=\"https://www.youtube.com/watch?v=XNUdgJ55X6I\">[iFixit] We Took Apart Snap’s AR Glasses. Here’s What Broke.</a></li><li>Mark Tyson (Tom's Hardware): <a href=\"https://www.tomshardware.com/pc-components/ssds/electronics-whiz-stranded-by-proprietary-sony-ssd-built-their-own-open-source-replacement-drive-design-shared-on-github-sony-vaio-p-series-umpc-lives-again\">[Tom's Hardware] Electronics whiz stranded by proprietary So...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/\">[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/\">[Hackaday] Reviving a Mini Laptop with a Custom SSD</a></li><li>Hackster News: <a href=\"https://www.hackster.io/news/snowpod-makes-true-metal-3d-printing-relatively-accessible-ecaeed4dfd03\">[Hackster News] SnowPod Makes True Metal 3D Printing (Relati...</a></li><li>New Atlas: <a href=\"https://newatlas.com/3d-printing/3d-metal-printer-snowpod-snowx/\">[New Atlas] You can now 3D-print stainless steel straight fr...</a></li><li>New Atlas: <a href=\"https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/\">[New Atlas] Inventor rides DIY electric hoverboard over city...</a></li><li>Kyle Wiens (iFixit): <a href=\"https://www.ifixit.com/News/121370/ifixit-asks-the-copyright-office-for-one-repair-exemption-to-rule-them-all\">iFixit Asks the Copyright Office for One Repair Exemption to...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Elizabeth Chamberlain (iFixit): <a href=\"https://www.ifixit.com/News/121204/philips-wants-this-ultrasound-manual-off-ifixit-were-keeping-it-up\">Philips Wants This Ultrasound Manual Off iFixit. We’re Keepi...</a></li><li>Calvin Wankhede (Engadget): <a href=\"https://www.engadget.com/2340436/ssd-speeds-drop-big-transfers-how-to-fix/\">[Engadget] Why your SSD speeds may drop during big file tran...</a></li><li>NYT Business: <a href=\"https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html\">[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/\">[Hackaday] OpenSCAD Generates a Printable Pet Palace</a></li><li>Hackster News: <a href=\"https://www.hackster.io/news/building-an-ssd-from-scratch-ed33d93e7be1\">[Hackster News] Building an SSD From Scratch</a></li><li>Paulus Schoutsen (Home Assistant): <a href=\"https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/\">[Home Assistant] Securing a bright future for WLED</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-5<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>News Summaries: Kagi News (CC BY-NC 4.0)<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-16T01:19:57.430311-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-5",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3222,
+      "voice_ratio_casey_riley": 0.7,
+      "casey_share_deep_dive_pct": 40,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 0,
+        "thats_closer": 2,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 0,
+        "outlet_signoff": 0,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.3,
+        "short_turns": 15,
+        "turns": 74,
+        "avg_turn_words": 42.1,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "quesnel-pulp-mill-curtailment",
+      "question": "The Quesnel pulp mill halt and community transition request"
+    },
+    "focus": {
+      "name": "Maker & Repair",
+      "centred": true,
+      "moved_from": "Remote Work & Broadband",
+      "fit": {
+        "cycle": [
+          "maker-repair",
+          "homestead-offgrid",
+          "digital-life-security",
+          "vehicles-field-gear",
+          "remote-work-broadband"
+        ],
+        "stories": [
+          {
+            "url": "https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/",
+            "scores": [
+              0.186,
+              0.218,
+              0.157,
+              0.197,
+              0.141
+            ]
+          },
+          {
+            "url": "https://www.france24.com/en/middle-east/20261208-two-years-after-assad-fall-syrians-face-rebuilding-challenges",
+            "scores": [
+              0.257,
+              0.158,
+              0.169,
+              0.142,
+              0.189
+            ]
+          },
+          {
+            "url": "https://newatlas.com/3d-printing/3d-metal-printer-snowpod-snowx/",
+            "scores": [
+              0.291,
+              0.126,
+              0.118,
+              0.178,
+              0.143
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/09/st-said-no-so-a-team-wrote-open-source-st-link-compatible-firmware/",
+            "scores": [
+              0.145,
+              0.2,
+              0.133,
+              0.105,
+              0.162
+            ]
+          },
+          {
+            "url": "https://lxer.com/module/newswire/ext_link.php?rid=370159",
+            "scores": [
+              0.132,
+              0.141,
+              0.058,
+              0.101,
+              0.074
+            ]
+          },
+          {
+            "url": "https://www.sciencedaily.com/releases/2026/12/261209060230.htm",
+            "scores": [
+              0.273,
+              0.101,
+              0.104,
+              0.138,
+              0.104
+            ]
+          },
+          {
+            "url": "https://www.ifixit.com/News/121204/philips-wants-this-ultrasound-manual-off-ifixit-were-keeping-it-up",
+            "scores": [
+              0.107,
+              0.087,
+              0.069,
+              0.159,
+              0.058
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+            "scores": [
+              0.143,
+              0.127,
+              0.078,
+              0.18,
+              0.13
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/snowpod-makes-true-metal-3d-printing-relatively-accessible-ecaeed4dfd03",
+            "scores": [
+              0.284,
+              0.164,
+              0.154,
+              0.271,
+              0.156
+            ]
+          },
+          {
+            "url": "https://www.ifixit.com/News/121370/ifixit-asks-the-copyright-office-for-one-repair-exemption-to-rule-them-all",
+            "scores": [
+              0.321,
+              0.169,
+              0.152,
+              0.244,
+              0.129
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/pc-components/ssds/electronics-whiz-stranded-by-proprietary-sony-ssd-built-their-own-open-source-replacement-drive-design-shared-on-github-sony-vaio-p-series-umpc-lives-again",
+            "scores": [
+              0.279,
+              0.242,
+              0.151,
+              0.179,
+              0.162
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/3d-printing/3d-scanning/enthusiast-builds-open-source-photogrammetry-3d-scanner-using-lego-and-an-esp32-microcontroller-handles-servo-motors-to-manipulate-subject-automatically-captures-images-on-smartphone-via-bluetooth",
+            "scores": [
+              0.224,
+              0.203,
+              0.146,
+              0.163,
+              0.101
+            ]
+          },
+          {
+            "url": "https://www.howtogeek.com/microsoft-windows-11-future-updates-refuse-to-boot-without-uefi/",
+            "scores": [
+              0.094,
+              0.164,
+              0.124,
+              0.05,
+              0.143
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/televisions/lg-tvs-may-use-custom-code-to-improve-results-of-independent-benchmarks-specific-code-was-found-in-tvs-software-and-it-appears-to-game-measurements-for-better-test-results",
+            "scores": [
+              0.17,
+              0.179,
+              0.194,
+              0.145,
+              0.194
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/ai-platforms-assistants/now-that-we-have-this-framework-we-can-apply-it-to-many-other-questions-scientists-used-a-new-ai-tool-to-map-how-brain-cancer-cells-dodge-treatment-and-found-a-molecular-switch-that-locks-them-in-place",
+            "scores": [
+              0.134,
+              0.137,
+              0.197,
+              0.11,
+              0.113
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/10/business/economy/economic-data-modernize.html",
+            "scores": [
+              0.191,
+              0.202,
+              0.194,
+              0.17,
+              0.235
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/09/technology/nvidia-risks-business-filing.html",
+            "scores": [
+              0.202,
+              0.148,
+              0.257,
+              0.142,
+              0.173
+            ]
+          },
+          {
+            "url": "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/",
+            "scores": [
+              0.064,
+              0.129,
+              0.071,
+              0.122,
+              0.067
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/",
+            "scores": [
+              0.216,
+              0.235,
+              0.154,
+              0.167,
+              0.136
+            ]
+          },
+          {
+            "url": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
+            "scores": [
+              0.273,
+              0.234,
+              0.178,
+              0.204,
+              0.22
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/",
+            "scores": [
+              0.18,
+              0.148,
+              0.071,
+              0.118,
+              0.076
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/13/restoring-a-philips-pm-4422-microcomputer-development-system/",
+            "scores": [
+              0.238,
+              0.179,
+              0.163,
+              0.15,
+              0.152
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
+            "scores": [
+              0.24,
+              0.203,
+              0.179,
+              0.092,
+              0.159
+            ]
+          },
+          {
+            "url": "https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/",
+            "scores": [
+              0.248,
+              0.258,
+              0.201,
+              0.143,
+              0.228
+            ]
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=XNUdgJ55X6I",
+            "scores": [
+              0.265,
+              0.144,
+              0.18,
+              0.193,
+              0.135
+            ]
+          },
+          {
+            "url": "https://solar.lowtechmagazine.com/",
+            "scores": [
+              0.214,
+              0.197,
+              0.122,
+              0.17,
+              0.145
+            ]
+          },
+          {
+            "url": "https://forum.bambulab.com/t/lines-appear-in-print-on-outer-walls/264372#post_1",
+            "scores": [
+              0.14,
+              0.099,
+              0.074,
+              0.139,
+              0.079
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/building-an-ssd-from-scratch-ed33d93e7be1",
+            "scores": [
+              0.277,
+              0.198,
+              0.132,
+              0.161,
+              0.169
+            ]
+          },
+          {
+            "url": "https://www.engadget.com/2340436/ssd-speeds-drop-big-transfers-how-to-fix/",
+            "scores": [
+              0.086,
+              0.147,
+              0.122,
+              0.174,
+              0.185
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
+            "scores": [
+              0.168,
+              0.136,
+              0.175,
+              0.123,
+              0.13
+            ]
+          },
+          {
+            "url": "https://forum.bambulab.com/t/prepare-for-a-model-crackdown/264013#post_13",
+            "scores": [
+              0.203,
+              0.133,
+              0.158,
+              0.175,
+              0.091
+            ]
+          },
+          {
+            "url": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
+            "scores": [
+              0.15,
+              0.206,
+              0.088,
+              0.158,
+              0.096
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/10/business/airbus-320-new-zealand-engines.html",
+            "scores": [
+              0.126,
+              0.144,
+              0.105,
+              0.142,
+              0.089
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/pro/nvidia-and-amd-gpus-can-now-share-memory-inside-one-pc-thanks-to-an-open-source-hack-but-the-real-gains-are-narrower-than-they-look",
+            "scores": [
+              0.115,
+              0.133,
+              0.079,
+              0.074,
+              0.091
+            ]
+          },
+          {
+            "url": "https://www.xda-developers.com/my-cpu-wasnt-hitting-advertised-boost-clock-and-fix-didnt-cost-me-a-dime/",
+            "scores": [
+              0.148,
+              0.114,
+              0.15,
+              0.117,
+              0.15
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/going-off-grid-with-an-atari-st-288427bc1fee",
+            "scores": [
+              0.246,
+              0.409,
+              0.255,
+              0.221,
+              0.262
+            ]
+          },
+          {
+            "url": "https://www.engadget.com/2338468/how-computers-keep-getting-faster/",
+            "scores": [
+              0.245,
+              0.253,
+              0.252,
+              0.228,
+              0.274
+            ]
+          }
+        ],
+        "repeat": {
+          "maker-repair": {
+            "max": 0.593,
+            "date": "2026-12-09"
+          },
+          "homestead-offgrid": {
+            "max": 0.374,
+            "date": "2026-12-09"
+          },
+          "digital-life-security": {
+            "max": 0.375,
+            "date": "2026-12-14"
+          },
+          "vehicles-field-gear": {
+            "max": 0.393,
+            "date": "2026-12-09"
+          },
+          "remote-work-broadband": {
+            "max": 0.399,
+            "date": "2026-12-14"
+          }
+        }
+      }
+    }
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[100 Mile Free Press] Longtime community planner honoured by District of 100 Mile House",
+          "url": "https://100milefreepress.net/2026/12/15/longtime-community-planner-honoured-by-district-of-100-mile-house/",
+          "source": "100 Mile Free Press",
+          "author": "Patrick Davies",
+          "ai_score": 74,
+          "date_published": "2026-12-16T04:42:09.533069+00:00",
+          "summary": "Briefs from the District of 100 Mile House's regular council meeting on Tuesday, Dec. 8",
+          "discussed": true,
+          "mention_offset_frac": 0.015
+        },
+        {
+          "title": "[Tom's Hardware] Electronics whiz stranded by proprietary Sony SSD, so they built their own",
+          "url": "https://www.tomshardware.com/pc-components/ssds/electronics-whiz-stranded-by-proprietary-sony-ssd-built-their-own-open-source-replacement-drive-design-shared-on-github-sony-vaio-p-series-umpc-lives-again",
+          "source": "Tom's Hardware",
+          "author": "Mark Tyson",
+          "ai_score": 44,
+          "date_published": "2026-12-13T14:55:00+00:00",
+          "summary": "Electronics wizard Dosdude1 gave a retrolicious Sony Vaio P-Series UMPC a new lease of life after its SSD failed and has shared the custom replacement drive design on GitHub.",
+          "discussed": true,
+          "mention_offset_frac": 0.0836
+        },
+        {
+          "title": "[My Cariboo Now] Edmonton man wanted on warrants in four provinces, including one in Quesnel",
+          "url": "https://www.mycariboonow.com/318086/news/rcmp/edmonton-man-wanted-on-warrants-in-four-provinces-including-one-in-quesnel/",
+          "source": "My Cariboo Now",
+          "author": "Teryn Midzain",
+          "ai_score": 42,
+          "date_published": "2026-12-15T16:01:33+00:00",
+          "summary": "An Edmonton man wanted on outstanding warrants in four provinces, including Quesnel, is facing charges after alleged gift-card fraud in Manitoba.",
+          "discussed": true,
+          "mention_offset_frac": 0.0961
+        },
+        {
+          "title": "[france24.com] Damascus families rebuild war-damaged homes as Syrians mark anniversary",
+          "url": "https://www.france24.com/en/middle-east/20261208-two-years-after-assad-fall-syrians-face-rebuilding-challenges",
+          "source": "france24.com",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-12-08T07:28:42+00:00",
+          "summary": "Residents of Damascus’s devastated Kaboun district are repairing their homes themselves. Plumber Ragheb Abou Adan said he earns about $25 a week, borrowed money for $3,000 in repairs and sleeps in a h...",
+          "discussed": true,
+          "mention_offset_frac": 0.153
+        },
+        {
+          "title": "[Castanet.net - Canada] Ottawa says it lost $2M from emergency drug stockpile after freezer malfunction",
+          "url": "https://www.castanet.net/news/Canada/638597/Ottawa-says-it-lost-2M-from-emergency-drug-stockpile-after-freezer-malfunction",
+          "source": "Castanet.net - Canada",
+          "author": "",
+          "ai_score": 41,
+          "date_published": "2026-11-21T13:46:00+00:00",
+          "summary": "The Public Health Agency of Canada has reported losing another $2 million in pharmaceuticals from the national emergency stockpile because of the mechanical failure of a freezer. The figure is in the ...",
+          "discussed": true,
+          "mention_offset_frac": 0.1896
+        },
+        {
+          "title": "[Hackster News] Building an SSD From Scratch",
+          "url": "https://www.hackster.io/news/building-an-ssd-from-scratch-ed33d93e7be1",
+          "source": "Hackster News",
+          "author": "",
+          "ai_score": 43,
+          "date_published": "2026-12-12T22:53:13+00:00",
+          "summary": "A dead SSD was no match for Dosdude1, who built a custom replacement with twice the capacity for his Sony VAIO P laptop.",
+          "discussed": false
+        },
+        {
+          "title": "[Low-tech Magazine] LOW←TECH MAGAZINE",
+          "url": "https://solar.lowtechmagazine.com/",
+          "source": "Low-tech Magazine",
+          "author": "Kris De Decker",
+          "ai_score": 29,
+          "date_published": "2026-12-14T01:35:36.613514+00:00",
+          "summary": "Low-tech Magazine: The Uncompressed Book Series Low-tech Magazine’s original book series is available again, redesigned and based on the edits made for the compressed edition. March 30, 2026 ... This ...",
+          "discussed": true,
+          "mention_offset_frac": 0.3407
+        },
+        {
+          "title": "Philips Wants This Ultrasound Manual Off iFixit. We’re Keeping It Up.",
+          "url": "https://www.ifixit.com/News/121204/philips-wants-this-ultrasound-manual-off-ifixit-were-keeping-it-up",
+          "source": "iFixit",
+          "author": "Elizabeth Chamberlain",
+          "ai_score": 65,
+          "date_published": "2026-12-10T22:43:59+00:00",
+          "summary": "How do you move the cursor on a machine that lets a cardiologist see inside an artery? With a trackball. And if the one on the Philips Volcano s5i starts…",
+          "discussed": false
+        },
+        {
+          "title": "[Homebuilding & Renovating] Could a heat battery provide a better way to heat your hot water? Our energy expert weighs up the pros and cons",
+          "url": "https://www.homebuilding.co.uk/heating/what-is-a-heat-battery",
+          "source": "Homebuilding & Renovating",
+          "author": "David Hilton",
+          "ai_score": 50,
+          "date_published": "2026-12-10T07:00:00+00:00",
+          "summary": "Not to be confused with solar batteries, heat batteries store heat for generating hot water. Energy expert David Hilton explains the technology, how it works and whether it could suit your home",
+          "discussed": true,
+          "mention_offset_frac": 0.4326
+        },
+        {
+          "title": "[Tom's Hardware] Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
+          "url": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+          "source": "Tom's Hardware",
+          "author": "Mark Tyson",
+          "ai_score": 38,
+          "date_published": "2026-12-10T13:53:31+00:00",
+          "summary": "A group of Japanese companies have developed what they claim to be the world’s first 3D printed railway platform.",
+          "discussed": true,
+          "mention_offset_frac": 0.5187
+        },
+        {
+          "title": "[Hackaday] Reviving a Mini Laptop with a Custom SSD",
+          "url": "https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 47,
+          "date_published": "2026-12-13T09:00:18+00:00",
+          "summary": "The Sony Vaio P-series mini laptops were impressive computers for their time: lightweight, small enough to fit in a pocket, with a high-resolution display and a sturdier build than most …read more",
+          "discussed": true,
+          "mention_offset_frac": 0.5525
+        },
+        {
+          "title": "[Adafruit Blog] I made my own perfect alarm clock by hacking an Echo Show 5",
+          "url": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 58,
+          "date_published": "2026-12-09T22:05:41+00:00",
+          "summary": "Mike Kasberg turned an Amazon Echo Show 5 from his closet into a bedside alarm clock running his own software. He rooted it with amonet and installed LineageOS 18.1, so the device accepts normal Andro...",
+          "discussed": true,
+          "mention_offset_frac": 0.6548
+        },
+        {
+          "title": "[iFixit] We Took Apart Snap’s AR Glasses. Here’s What Broke.",
+          "url": "https://www.youtube.com/watch?v=XNUdgJ55X6I",
+          "source": "iFixit",
+          "author": "",
+          "ai_score": 48,
+          "date_published": "2026-12-15T01:10:59+00:00",
+          "summary": "",
+          "discussed": true,
+          "mention_offset_frac": 0.7043
+        },
+        {
+          "title": "[Engadget] Why your SSD speeds may drop during big file transfers (and how to improve it)",
+          "url": "https://www.engadget.com/2340436/ssd-speeds-drop-big-transfers-how-to-fix/",
+          "source": "Engadget",
+          "author": "Calvin Wankhede",
+          "ai_score": 60,
+          "date_published": "2026-12-16T01:00:00+00:00",
+          "summary": "SSDs are massively faster than HDDs - but not always by the same amount. Almost all SSDs will slow down partway through a large file transfer; here's why.",
+          "discussed": false
+        },
+        {
+          "title": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
+          "url": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
+          "source": "NYT Business",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-09T16:08:11+00:00",
+          "summary": "The company announced it would revive its line of microfilm as concern over cyberattacks and data loss have prompted renewed interest in analog records.",
+          "discussed": false
+        },
+        {
+          "title": "[Hackaday] OpenSCAD Generates a Printable Pet Palace",
+          "url": "https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 48,
+          "date_published": "2026-12-13T18:00:37+00:00",
+          "summary": "We know OpenSCAD isn’t for everyone. Expressing complex 3D designs with code is an acquired taste, to say the least. But if it clicks for you, OpenSCAD is an incredibly …read more",
+          "discussed": false
+        },
+        {
+          "title": "[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi",
+          "url": "https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-12-09T22:01:54+00:00",
+          "summary": "GitHub user mmoroca’s Bare Metal DOS (BM-DOS) turns a Raspberry Pi into a vintage PC. It’s built on a port of DOSBox-core, a version of the DOSBox emulator. The emulator runs directly on the hardware ...",
+          "discussed": true
+        },
+        {
+          "title": "[Home Assistant] Securing a bright future for WLED",
+          "url": "https://www.openhomefoundation.org/blog/securing-a-bright-future-for-wled/",
+          "source": "Home Assistant",
+          "author": "Paulus Schoutsen",
+          "ai_score": 45,
+          "date_published": "2026-12-15T00:00:01+00:00",
+          "summary": "When Christian Schwinne wanted to control his LED strips from his phone back in 2016, he couldn’t find the software to do it, so he built it himself. It’s a story that strikes a chord with me. A few y...",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Repair Culture & Practical Tech",
+      "articles": [
+        {
+          "title": "[Hackster News] SnowPod Makes True Metal 3D Printing (Relatively) Accessible",
+          "url": "https://www.hackster.io/news/snowpod-makes-true-metal-3d-printing-relatively-accessible-ecaeed4dfd03",
+          "source": "Hackster News",
+          "author": "",
+          "ai_score": 47,
+          "date_published": "2026-12-11T21:46:25+00:00",
+          "summary": "SnowPod, currently on Kickstarter, is the first metal 3D printer I’ve seen that us lowly hobbyists could potentially afford.",
+          "discussed": true
+        },
+        {
+          "title": "[New Atlas] You can now 3D-print stainless steel straight from your desk",
+          "url": "https://newatlas.com/3d-printing/3d-metal-printer-snowpod-snowx/",
+          "source": "New Atlas",
+          "author": "",
+          "ai_score": 33,
+          "date_published": "2026-12-15T19:15:53+00:00",
+          "summary": "3D printers for makers and DIY enthusiasts have come a long way over the years, and we're about to see the next chapter unfold: 3D metal printers that fit on your workbench. Continue Reading Category:...",
+          "discussed": true
+        },
+        {
+          "title": "[New Atlas] Inventor rides DIY electric hoverboard over city and through river canyons",
+          "url": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
+          "source": "New Atlas",
+          "author": "",
+          "ai_score": 38,
+          "date_published": "2026-12-13T22:03:00+00:00",
+          "summary": "A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Provin...",
+          "discussed": true
+        },
+        {
+          "title": "iFixit Asks the Copyright Office for One Repair Exemption to Rule Them All",
+          "url": "https://www.ifixit.com/News/121370/ifixit-asks-the-copyright-office-for-one-repair-exemption-to-rule-them-all",
+          "source": "iFixit",
+          "author": "Kyle Wiens",
+          "ai_score": 50,
+          "date_published": "2026-12-15T00:52:22+00:00",
+          "summary": "What do 3D printed rocket parts, EV battery chassis, and custom golf club heads have in common? They’re made with robots run by a Yaskawa DX200 robot controller. Thousands of…",
+          "discussed": true
+        }
+      ],
+      "discussion": {
+        "central_question": "Does a bench-sized tool or a lawful exemption actually make owners more capable of repair, or does the software lock and vendor control still decide who can fix what?",
+        "riley_position": "Owners should be able to restore locked industrial equipment and print their own parts, and a universal repair exemption would end the vendor-controlled bottleneck; Riley argues that unlocking should sit with the owner, with the maker named on the process.",
+        "riley_key_evidence": [
+          "iFixit documented locks on 44 industrial products from 24 manufacturers, including a Siemens mill and an HP 5890 gas chromatograph",
+          "The Yaskawa DX200 restore requires a one-time passcode emailed per controller serial number, and a factory can keep a spare board and backup on hand",
+          "Dosdude1 adapted a proprietary Vaio SSD to a smaller board and published the design on GitHub, and SnowX's SnowPod is priced near $5,300 at launch"
+        ],
+        "casey_position": "Casey argues that the tools and files don't close the skill and support gaps, that locks on industrial controllers serve a real safety function, and that without a maintained service path and a clear holder of the key, repair remains dependent on vendors.",
+        "casey_key_evidence": [
+          "The SnowPod's Kickstarter is a pre-retail offer with no published service manual or track record, and the total with nitrogen generator approaches $5,900 before powder and safety costs",
+          "The Copyright Office declined a broad commercial and industrial exemption in 2024 and rejected a general repair rule in 2021, and exemptions must be renewed every three years",
+          "Barcet notes many printed variations are untested, and the hoverboard builder warned against recreating the equipment shown, so a file does not equal a tested part"
+        ],
+        "resolution": "The two agreed that the lock question remains open and that the risk of untested printed parts falls on the household, with attribution and honest notes as the shared norm. Casey pressed on who maintains the unlock after the support window closes, and Riley conceded the broad exemption may be refused, leaving the petition record as the path forward.",
+        "topics_covered": [
+          "DMCA Section 1201 and the Yaskawa DX200 passcode lock",
+          "Affordability and support gaps for the SnowPod metal printer",
+          "Copyright Office exemption process and precedents",
+          "Philips service manual takedown and the Vaio SSD repair",
+          "Rural Cariboo access to repair and parts"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": -4,
+          "conditions": "foggy",
+          "high": 1,
+          "low": -10
+        },
+        {
+          "name": "100 Mile House",
+          "temp": -4,
+          "conditions": "moderate snowfall",
+          "high": 0,
+          "low": -8
+        },
+        {
+          "name": "Williams Lake",
+          "temp": -2,
+          "conditions": "slight snowfall",
+          "high": 2,
+          "low": -10
+        },
+        {
+          "name": "Quesnel",
+          "temp": -3,
+          "conditions": "overcast",
+          "high": 2,
+          "low": -8
+        },
+        {
+          "name": "Riske Creek",
+          "temp": -8,
+          "conditions": "slight snowfall",
+          "high": -2,
+          "low": -10
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Literacy Quesnel Society",
+      "description": "Adult literacy, digital literacy, and one-on-one tutoring in Quesnel — including an Indigenous stream and an English conversation circle for newcomers",
+      "website": "literacyquesnel.ca",
+      "psa_angle": "",
+      "event_name": ""
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\nRESEARCH QUESTION: Is iFixit's proposed universal industrial repair exemption (Yaskawa DX200 case) a realistic policy move, and how does it fit the history of DMCA Section 1201 repair fights?\n\nFindings: iFixit's December 2026 post (Kyle Wiens) says the DX200 robot controller is used in thousands of plants. A factory can keep a spare board and a full backup, but restoring the controller still requires a one-time passcode emailed by Yaskawa for that serial number. Bypassing that check can violate DMCA Section 1201, even for a lawful repair. iFixit, The Repair Association, and Public Knowledge, with the Bull Moose Project, petitioned for one exemption covering every lawfully acquired machine. Wiens documented locks on 44 industrial products from 24 manufacturers. The post cites examples including a Siemens mill that checks a memory card's serial number and an HP 5890 gas chromatograph whose lab lost recording ability after a PC hard drive failed. The Copyright Office's public petition filings for this cycle are on copyright.gov (the 2027 triennial). The post also notes precedent: exemptions were won for cell phones, tractors, and home appliances, and in the 2024 round for retail food-prep equipment (the McDonald's/Taylor soft-serve case). The Office declined a broader commercial/industrial exemption in 2024 and in 2021 rejected a general repair rule. Process: the Register recommends and the Librarian of Congress decides. Exemptions are temporary and must be renewed every three years.\nSuggested angle: Riley can argue this is the most practical form of repair culture: a factory's downtime is measured in dollars, and a one-time-passcode gate turns a spare board into a dead part if the vendor disappears. Casey should press on the limits. Every past exemption was granted machine category by category, and the Office has twice refused the sweeping rule. Casey can also raise the security trade-off: locks on industrial controllers exist partly to prevent unauthorized software changes on equipment that runs physical processes. Note that the exemption covers only lawfully acquired machines and bypassing locks, not sharing firmware. Good debate question: does a universal exemption make repair easier, or does it just move the fight to the category-by-category process?\n\nRESEARCH QUESTION: Is the SnowPod a realistic affordable desktop metal printer for hobbyists, and what are the trade-offs?\n\nFindings: Multiple outlets (3D Printing Industry, All3DP, Fabbaloo, 3DPrinting.com) report SnowX launched the SnowPod on Kickstarter on December 8, 2026. Launch pricing starts at $5,299 (some outlets cite $4,999 early-bird), against a planned retail price of $9,299 (some cite $9,999). The companion nitrogen generator brings the total to about $5,899. The machine uses laser powder bed fusion with a 200 W fiber laser and about a 40 µm spot. Materials are 316L and 17-4PH stainless steel. Cobalt-chrome is reserved for dental professionals. The system uses sealed powder and a reusable powder system. The New Atlas article describes an A3-sized footprint. Coverage describes it as a \"desktop\" metal printer, but it is still a powder-handling, inert-gas, laser system. The price is also well above typical hobby FDM machines, which is why \"relatively accessible\" is the right framing.\nSuggested angle: Riley can use this as a case of the repair and making ecosystem moving downward, with small shops and hobbyists gaining capabilities once limited to industrial plants. Casey can point out that $5,299 plus a nitrogen generator, powder, and safety setup is not hobbyist money, and that Kickstarter pricing is a pre-retail offer, not a shipped track record. Casey can also note the link to the iFixit story: a metal printer with sealed cartridges and software-locked powder is itself a repairability question. Who can service the laser, the powder system, or the firmware once the company changes direction? Riley would answer that open printing and reusable powder point the other way.\n\nNote: I could not load the All3DP page in full, so the material spec and pricing details come from the search snippets and other outlets listed above. Kickstarter funding status was not verified.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[Castanet.net - Canada] Ottawa says it lost $2M from emergency drug stockpile after freezer malfunction",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] I made my own perfect alarm clock by hacking an Echo Show 5",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[iFixit] We Took Apart Snap’s AR Glasses. Here’s What Broke.",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Hackster News] Building an SSD From Scratch",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[XDA Developers] My CPU wasn't hitting its advertised boost clock, and the fix didn't cost me a dime",
+        "result": "used"
+      },
+      {
+        "kind": "body-search",
+        "story": "[Castanet.net - Canada] Ottawa says it lost $2M from emergency drug stockpile after freezer malfunction",
+        "result": "used (via thestar.com)"
+      },
+      {
+        "kind": "body-search",
+        "story": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
+        "result": "used (via businesstimes.com.sg)"
+      },
+      {
+        "kind": "body-search",
+        "story": "[Adafruit Blog] I made my own perfect alarm clock by hacking an Echo Show 5",
+        "result": "used (via mikekasberg.com)"
+      },
+      {
+        "kind": "body-search",
+        "story": "[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi",
+        "result": "used (via troniczenergy.co.ke)"
+      },
+      {
+        "kind": "agent-search",
+        "query": "iFixit Copyright Office petition exemption Yaskawa DX200 robot controller repair",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "SnowPod SnowX metal 3D printer Kickstarter price specs",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "page",
+        "url": "https://www.ifixit.com/News/121370/ifixit-asks-the-copyright-office-for-one-repair-exemption-to-rule-them-all"
+      },
+      {
+        "kind": "page",
+        "url": "https://all3dp.com/4/snowx-snowpod-desktop-metal-3d-printer-hits-kickstarter-at-5299-316l-steel-prints-for-cents-on-the-dollar/"
+      },
+      {
+        "kind": "question",
+        "query": "SnowX SnowPod metal printer Kickstarter funded"
+      },
+      {
+        "kind": "question",
+        "query": "SnowX SnowPod retail price nitrogen generator"
+      },
+      {
+        "kind": "question",
+        "query": "Yaskawa DX200 controller restore one-time passcode email serial number"
+      },
+      {
+        "kind": "question",
+        "query": "Philips Volcano s5i service manual page 119 takedown Amazon Web Services"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A day of local notes and fix-it stories, from a retiring planner in 100 Mile House to people building replacement parts for machines the makers stopped serving.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "The District of 100 Mile House honoured outgoing economic development and planning director Joanne Doddridge, the first person to hold the community planner job, with a special retirement bylaw at her final council meeting on Tuesday, Dec. 8.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "My Cariboo Now reports Dauphin RCMP identified Edmonton man Adam Weed in gift-card fraud at two Manitoba stores, and he has eight other outstanding warrants across four provinces, including one in Quesnel.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "Castanet reports the Public Health Agency of Canada lost another $2 million in stockpiled drugs after a freezer's mechanical failure, following a $20 million write-off a year earlier, and says it has new measures to prevent a repeat.",
+          "bridge_to_next": "Equipment that breaks and the question of who can fix it leads into people repairing their own homes in Damascus."
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "France24 reports residents of Damascus's Kaboun district are repairing their homes themselves, with one plumber borrowing $3,000 on about $25 a week, while in Jobar over 90% of the district is destroyed and residents dispute a redevelopment plan that would leave them 35% ownership.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "Low-tech Magazine's newest book collects twenty articles and guides from 2022 to 2026, including how to build a solar-powered heat cube, cooker and coffee maker and a 12V resistance heating element.",
+          "bridge_to_next": "Heating and hot water: from a self-built solar heat store to a heat battery for the home."
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "Homebuilding & Renovating's energy expert explains that heat batteries store heat for making hot water and are not the same as solar batteries; the article text was garbled, so only the headline framing is established.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "iFixit says a firm acting for Philips sent a copyright takedown to its web host over a Volcano s5i ultrasound service manual, and iFixit filed a counter-notice with EFF's help and will keep the manual up.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "Tom's Hardware reports a group of Japanese companies developed what they claim is the world's first 3D-printed earthquake-resistant railway platform; the article text was garbled, so little more is established.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "Engadget explains that SSDs slow during large transfers because drives store multiple bits per cell (MLC, TLC, QLC), which puts more strain on the controller.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "Kodak announced on Dec. 8 it will revive microfilm for records preservation, citing cyberattacks as a key motivator and renewed interest in analogue records.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "Mike Kasberg turned an Echo Show 5 into a bedside alarm clock by rooting it with amonet and installing LineageOS 18.1, writing the software with Claude.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "iFixit took apart Snap's Specs AR glasses and found the stem batteries need controlled heat, a sharp knife and prying to reach, less easy than on Chinese Rokid and Quark glasses.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 13,
+          "merge_with": [
+            15,
+            17
+          ],
+          "point": "Dosdude1's Sony Vaio P laptop had a failed proprietary SSD, so he built his own replacement board, adapting his design to the smaller board with six layers, doubling capacity to 128 GB per Hackster, and sharing the design on GitHub; Tom's Hardware, Hackster News and Hackaday all covered it.",
+          "bridge_to_next": "Both are makers building their own parts with code and printers: Dosdude1's board leads to OpenSCAD."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "Hackaday shows Nicolas Barcet's OpenSCAD printable cat cottage, which scales to the cushion size and splits into pieces to fit the printer bed, though he notes not every variation has been printed and tested.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "A GitHub project, Bare Metal DOS, turns a Raspberry Pi 3 or newer into a vintage DOS PC that boots about as fast as a 486DX2, via a prebuilt microSD image.",
+          "bridge_to_next": "Open hobbyist software projects and who looks after them leads to WLED."
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "WLED creator Christian Schwinne donated the LED-control project, with millions of downloads, to the Open Home Foundation instead of selling it, and has joined to work on it full time, per Home Assistant's post on Dec. 15.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Repairing and building your own gear runs into locked manuals and software locks, so who is allowed to open the thing you own?",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When the only thing stopping a repair is a software lock or a legal threat rather than a missing part, does a workbench-scale tool like a desktop metal printer make an owner more capable, or does the lock still decide who gets to fix and make things?",
+      "riley_holds": "Cheap, capable tools like a desktop metal printer widen what a handy household can make, and fights like iFixit's push the legal door open.",
+      "casey_holds": "Owning a tool does not help when a passcode or a copyright claim sits between you and the repair, and hobby-priced machines come with risks and unproven claims.",
+      "beats": [
+        {
+          "claim": "Tools are getting within reach of home workshops: a metal printer that sits on a bench.",
+          "evidence": "New Atlas says SnowX's SnowPod has a footprint about the size of an A3 sheet, uses a 200-W fiber laser to melt metal powder from a cartridge layer by layer, and will support stainless steel and cobalt chromium; Hackster News calls it the first metal 3D printer hobbyists could potentially afford.",
+          "pushback": "Hackster says it is currently on Kickstarter and New Atlas says it is upcoming, so nobody has run one, and a part printed on it has no track record.",
+          "leads_to_next": "If the making tool is real but unproven, the question is what happens when the part is not the barrier at all."
+        },
+        {
+          "claim": "For many repairs the part is the easy bit; the lock is the hard bit.",
+          "evidence": "iFixit says a Yaskawa DX200 robot controller board swap still needs a one-time passcode emailed by Yaskawa for that serial number, and bypassing it can violate Section 1201 of the DMCA even in a lawful repair.",
+          "pushback": "none",
+          "leads_to_next": "Is this only an industrial problem, or does the same lock reach hospital and household gear?"
+        },
+        {
+          "claim": "The same pattern covers service manuals: access to information is contested.",
+          "evidence": "iFixit reports that a firm acting for Philips sent a copyright takedown to Amazon Web Services over the Volcano s5i ultrasound manual, which suggests checking a loose USB cable on page 119, and iFixit filed a counter-notice with EFF's help.",
+          "pushback": "Casey notes a takedown notice and a counter-notice are just the start of a dispute; the iFixit post does not say how it ends, so the manual's availability is not settled.",
+          "leads_to_next": "If manuals and parts can be fought over, what do owners do when a maker's part simply is not available?"
+        },
+        {
+          "claim": "When no part exists, a skilled owner can make one, and sharing the design is what lets others repeat it.",
+          "evidence": "Hackaday and Hackster report Dosdude1 built a six-layer replacement SSD board for a Sony Vaio P with a proprietary SSD, doubled the capacity, and shared the design on GitHub; Tom's Hardware framed him as stranded by the proprietary drive.",
+          "pushback": "Casey says it took an electronics specialist who had an existing SSD design to adapt, so it is not a path most households can follow; Hackaday notes the smaller board forced six layers and extra routing work.",
+          "leads_to_next": "If making your own part takes rare skill, the question becomes whether cheap tools shrink the skill gap or only the cost gap."
+        },
+        {
+          "claim": "Cheaper tools shift cost but not risk or skill.",
+          "evidence": "New Atlas's hoverboard builder Song Xingyu warns 'Do not attempt to recreate the equipment or flights shown' because of serious risks; Hackaday's cat cottage designer notes not all OpenSCAD variations were printed and tested.",
+          "pushback": "Riley says both builders say so openly, and an honest note about what is untested is what a repair record should contain.",
+          "leads_to_next": "That puts the weight on what a rural household does with a printer or bench when the legal and information locks are still there."
+        },
+        {
+          "claim": "For a rural household, the practical gain is making wear parts locally, while locks like passcodes remain the real limit.",
+          "evidence": "The material shows a bench-sized metal printer (New Atlas), a passcode-locked controller (iFixit) and a home-built SSD board (Hackaday) as the range from tool to lock.",
+          "pushback": "Casey says a Cariboo household is far from a service shop, so waiting on an emailed passcode or a vendor costs more here, which is a reason to treat the lock as the main issue.",
+          "leads_to_next": "This sets up the landing on who should hold the unlock, the maker or the owner."
+        }
+      ],
+      "set_aside": [
+        "Snap Specs teardown and AR glasses batteries",
+        "Echo Show 5 alarm clock hack",
+        "Bare Metal DOS on Raspberry Pi",
+        "WLED donated to Open Home Foundation"
+      ],
+      "cariboo_beat": "The final beat: a Cariboo ranch or shop household far from a service centre waits longest when a repair needs a vendor's emailed passcode or a printed part; the iFixit Yaskawa example is industrial, so for Cariboo this is a likely effect, and the Quesnel pulp mill halt and community transition request can get one sourced line, such as the Pique Newsmagazine report on Nov. 10 that Premier-designate Lorne Doerkson called the halt a hard blow to workers.",
+      "landing": "Held open: should a maker be required to give owners a way to unlock a repair themselves, as the Yaskawa DX200 passcode case shows, or is a lawful exemption for each case, as iFixit asks the Copyright Office, enough?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[100 Mile Free Press] Longtime community planner honoured by District of 100 Mile House",
+        "turn": 0,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] Edmonton man wanted on warrants in four provinces, including one in Quesnel",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[Castanet.net - Canada] Ottawa says it lost $2M from emergency drug stockpile after freezer malfunction",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[france24.com] Damascus families rebuild war-damaged homes as Syrians mark anniversary",
+        "turn": 4,
+        "merged": false
+      },
+      {
+        "title": "[Low-tech Magazine] LOW←TECH MAGAZINE",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[Homebuilding & Renovating] Could a heat battery provide a better way to heat your hot water? Our energy expert weighs up the pros and cons",
+        "turn": 6,
+        "merged": false
+      },
+      {
+        "title": "Philips Wants This Ultrasound Manual Off iFixit. We’re Keeping It Up.",
+        "turn": 7,
+        "merged": false
+      },
+      {
+        "title": "[Tom's Hardware] Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
+        "turn": 9,
+        "merged": false
+      },
+      {
+        "title": "[Engadget] Why your SSD speeds may drop during big file transfers (and how to improve it)",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
+        "turn": 12,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] I made my own perfect alarm clock by hacking an Echo Show 5",
+        "turn": 13,
+        "merged": false
+      },
+      {
+        "title": "[iFixit] We Took Apart Snap’s AR Glasses. Here’s What Broke.",
+        "turn": 15,
+        "merged": false
+      },
+      {
+        "title": "[Tom's Hardware] Electronics whiz stranded by proprietary Sony SSD, so they built their own",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[Hackster News] Building an SSD From Scratch",
+        "turn": 16,
+        "merged": true
+      },
+      {
+        "title": "[Hackaday] Reviving a Mini Laptop with a Custom SSD",
+        "turn": 16,
+        "merged": true
+      },
+      {
+        "title": "[Hackaday] OpenSCAD Generates a Printable Pet Palace",
+        "turn": 18,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[Home Assistant] Securing a bright future for WLED",
+        "turn": 21,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://www.ifixit.com/News/121204/philips-wants-this-ultrasound-manual-off-ifixit-were-keeping-it-up",
+      "title": "Philips Wants This Ultrasound Manual Off iFixit. We’re Keeping It Up.",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.youtube.com/watch?v=XNUdgJ55X6I",
+      "title": "[iFixit] We Took Apart Snap’s AR Glasses. Here’s What Broke.",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.tomshardware.com/pc-components/ssds/electronics-whiz-stranded-by-proprietary-sony-ssd-built-their-own-open-source-replacement-drive-design-shared-on-github-sony-vaio-p-series-umpc-lives-again",
+      "title": "[Tom's Hardware] Electronics whiz stranded by proprietary Sony SSD, so they built their own",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.hackster.io/news/building-an-ssd-from-scratch-ed33d93e7be1",
+      "title": "[Hackster News] Building an SSD From Scratch",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+      "title": "[Tom's Hardware] Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.engadget.com/2340436/ssd-speeds-drop-big-transfers-how-to-fix/",
+      "title": "[Engadget] Why your SSD speeds may drop during big file transfers (and how to improve it)",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/13/openscad-generates-a-printable-pet-palace/",
+      "title": "[Hackaday] OpenSCAD Generates a Printable Pet Palace",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://solar.lowtechmagazine.com/",
+      "title": "[Low-tech Magazine] LOW←TECH MAGAZINE",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
+      "title": "[NYT Business] Amid Digital Wariness, Kodak Bets on Bringing Back Microfilm",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/09/i-made-my-own-perfect-alarm-clock-by-hacking-an-echo-show-5/",
+      "title": "[Adafruit Blog] I made my own perfect alarm clock by hacking an Echo Show 5",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/13/reviving-a-mini-laptop-with-a-custom-ssd/",
+      "title": "[Hackaday] Reviving a Mini Laptop with a Custom SSD",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/",
+      "title": "[Adafruit Blog] MS-DOS, without the bloat, on Raspberry Pi",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.tomshardware.com/3d-printing/3d-scanning/enthusiast-builds-open-source-photogrammetry-3d-scanner-using-lego-and-an-esp32-microcontroller-handles-servo-motors-to-manipulate-subject-automatically-captures-images-on-smartphone-via-bluetooth",
+      "title": "[Tom's Hardware] Enthusiast builds open-source photogrammetry 3D scanner using Lego and an ESP32",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/13/restoring-a-philips-pm-4422-microcomputer-development-system/",
+      "title": "[Hackaday] Restoring a Philips PM 4422 Microcomputer Development System",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://lxer.com/module/newswire/ext_link.php?rid=370159",
+      "title": "[lxer.com] OpenMouse brings gaming mouse configuration to Linux",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "not picked for the deep dive"
+    }
+  ]
+}
