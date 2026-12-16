@@ -958,8 +958,9 @@ The 12-15 cold open ran 83 words on its first draft, with no greeting retry: the
 aired on 12-09, 12-12 and 12-15 (3 mornings in 8). A first draft over
 `COLD_OPEN_RETRY_ABOVE_WORDS` (75) now gets the existing `COLD_OPEN_SHORTER` note once and is kept
 as the fallback: the retry airs when it fits the cap and is no longer than the first draft,
-otherwise the first draft airs as it would have before. A repeated greeting still takes the one
-retry first. The 90-word drop is unchanged. Cost: one Haiku call (~$0.001) on about 3 mornings in
+otherwise the first draft airs as it would have before; a retry that comes back unusable or
+fails airs the first draft too and `degrade()`s `script/cold-open` (CodeRabbit on #667). A
+repeated greeting still takes the one retry first. The 90-word drop is unchanged. Cost: one Haiku call (~$0.001) on about 3 mornings in
 8, about $0.01 a month.
 
 ## Technical stories in plain language (2026-12-03, the producer's call)

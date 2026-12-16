@@ -6352,6 +6352,11 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
             teaser = message_text(response).strip()
             m = re.match(r'\*{0,2}(RILEY|CASEY):\*{0,2}\s*(.+)', teaser, re.DOTALL)
             if not m or not m.group(2).strip():
+                if fallback:
+                    print("  ⚠️  Shorter try came back unusable — the first draft airs")
+                    degrade("script/cold-open", f"the shorter try came back unusable; the "
+                                                f"{fallback[2]}-word first draft aired")
+                    return aired(*fallback)
                 print("  ⚠️  Cold open generation returned unusable output — skipping cold open")
                 degrade("script/cold-open", "cold open came back unusable, episode ships with none")
                 return script
@@ -6382,6 +6387,11 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
         return script
     except Exception as e:
         _abort_if_billing_wall(e)
+        if fallback:
+            print(f"  ⚠️  Shorter try failed ({e}) — the first draft airs")
+            degrade("script/cold-open", f"the shorter try failed ({type(e).__name__}); the "
+                                        f"{fallback[2]}-word first draft aired")
+            return aired(*fallback)
         print(f"  ⚠️  Cold open generation failed, skipping: {e}")
         degrade("script/cold-open", f"cold open generation failed, episode ships with none: {e}")
         return script
