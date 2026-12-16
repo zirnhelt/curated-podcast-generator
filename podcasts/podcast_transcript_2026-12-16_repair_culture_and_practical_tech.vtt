@@ -1,0 +1,226 @@
+WEBVTT
+
+00:00:00.597 --> 00:00:25.005
+<v Riley>Morning, and it's Wednesday, so we're deep in Maker and Repair this week. Today we've got a $5,299 desktop metal printer on Kickstarter, a Yaskawa robot controller that won't restore without an emailed passcode, and a Vaio laptop revived with a home-built SSD. Plus the Philips ultrasound manual fight and the Cariboo question of who holds the key to your own machine. Stick with us.
+
+00:00:38.480 --> 00:00:58.992
+<v Riley>Welcome to Cariboo Signals, an AI-generated review of the latest tech news and ideas that impact our rural communities — I'm Riley. It's Wednesday, December 16th, 2026. Today's theme is Repair Culture &amp; Practical Tech. Reaching you from the heart of the Cariboo, the homeland of the Secwépemc, Tŝilhqot'in, and Dakelh nations.
+
+00:00:59.992 --> 00:01:24.536
+<v Casey>And I'm Casey. Today's about things that break, the people who fix them, and the locks that sometimes stand in the way. Quick weather check: Horsefly Lake is foggy at around minus four this morning, with a high of 1 and slight snow through the day. 100 Mile House is around minus four with moderate snowfall, Williams Lake minus two with slight snow, Quesnel minus three under overcast, and Riske Creek minus eight with slight snow.
+
+00:01:24.736 --> 00:01:25.832
+<v Riley>Starting with the news.
+
+00:01:26.932 --> 00:02:12.650
+<v Riley>Most of today's local news is close to home, and the rest is about machines and who gets to fix them. The District of 100 Mile House honoured Joanne Doddridge at her final council meeting on Tuesday, December 8th. She was the first person to hold the community planner job, and she was retiring as director of economic development and planning. Mayor David Jurek read a special bylaw in her honour, and council adopted it on the spot. The 100 Mile Free Press reports Jurek then presented her with a certificate of appreciation, and she was visibly moved. Her career covered official community plans and zoning bylaws, the rules that decide what gets built where in a town of about 1,900 people.
+
+00:02:14.110 --> 00:02:52.860
+<v Casey>Dauphin RCMP have identified 42-year-old Adam Weed of Edmonton in two gift-card incidents, at stores in Dauphin and Gilbert Plains, Manitoba. Police say he allegedly presented what appeared to be a government credit card, then manipulated the store's handheld debit machine so the purchases looked approved. The transactions went undetected until he had left. He is charged with impersonating a peace officer and unauthorized use of credit card data. My Cariboo Now reports he has eight other outstanding warrants across four provinces, one of them in Quesnel. The rest are in Manitoba, Saskatchewan and Alberta, and relate to fraud offences and failures to comply with court orders.
+
+00:02:54.308 --> 00:03:26.946
+<v Riley>The Public Health Agency of Canada has reported losing another $2 million in pharmaceuticals from the national emergency stockpile. A mechanical failure in a freezer let part of a stockpiled drug treatment warm outside its required range. Castanet, drawing on thestar.com's coverage, says the figure appears in the federal public accounts published earlier this fall. It follows a $20 million write-off a year earlier, after another freezer malfunction. The agency says it has put new measures in place to prevent a recurrence.
+
+00:03:27.396 --> 00:03:31.004
+<v Casey>Two freezers, two write-offs, and both show up on the public accounts.
+
+00:03:32.658 --> 00:04:13.632
+<v Casey>Some families can't wait for a maintenance plan. In Damascus, residents of the Kaboun district are repairing their homes themselves. France24 reports that plumber Ragheb Abou Adan earns about $25 a week, borrowed $3,000 for repairs, and sleeps in a house without proper doors or finished walls. In nearby Jobar, more than 90 percent of the district is destroyed. Residents are disputing a redevelopment proposal that would leave them with 35 percent ownership. The coverage lands on the second anniversary of opposition forces toppling Bashar al-Assad. Tens of thousands of Syrians marked the day in Damascus and other cities, and President Ahmad al-Sharaa called for building institutions and reconstruction.
+
+00:04:15.097 --> 00:04:47.959
+<v Riley>Low-tech Magazine's newest book collects twenty articles and guides published between 2022 and 2026. The guides include how to build a small solar-powered cooker, an energy-efficient coffee maker, and a heat cube that keeps its warmth for hours after sunset. Another manual covers a 12-volt electric resistance heating element for a self-made heater or cooker. The book also includes a balcony awning that provides shade and cooling with little time or money. For a reader who would rather build than buy, it's a shelf of plans.
+
+00:04:49.410 --> 00:05:03.818
+<v Casey>Homebuilding &amp; Renovating's energy expert, David Hilton, explains that heat batteries store heat to make hot water. He separates them from solar batteries, which store electricity. His piece sets out the pros and cons for a home deciding how to heat its water.
+
+00:05:05.286 --> 00:05:34.278
+<v Riley>iFixit says a firm acting for Philips sent a copyright takedown notice to Amazon Web Services, its web host, over a PDF of the service manual for a Philips Volcano s5i ultrasound. Page 119 of that manual suggests checking for a loose USB cable when the trackball acts up. iFixit filed a counter-notice, and the Electronic Frontier Foundation wrote to Philips's representative explaining why the manual can be shared. iFixit says it will keep the manual up.
+
+00:05:34.728 --> 00:05:39.688
+<v Casey>A loose USB cable is the cheapest repair in the building, and it's on page 119.
+
+00:05:41.094 --> 00:05:57.270
+<v Riley>A group of Japanese companies says it has developed what it calls the world's first 3D-printed earthquake-resistant railway platform. Tom's Hardware reports the claim. The headline describes a new structure built by printing, not a repair to an existing one.
+
+00:05:58.725 --> 00:06:24.109
+<v Casey>Engadget explains why solid-state drives slow down partway through a large file transfer. An SSD stores data as electrical charge trapped in NAND memory cells, with no spinning disk. To fit more data on the same chips, manufacturers store more bits in each cell: two in MLC drives, three in TLC, four in QLC. Higher density is good for buyers, but it puts more strain on the storage controller, the part that routes incoming data to the right cells.
+
+00:06:24.559 --> 00:06:26.871
+<v Riley>So the speed on the box is the best case.
+
+00:06:28.466 --> 00:06:50.322
+<v Casey>Kodak says it will revive microfilm for records preservation. The company announced the move on Tuesday, December 8th, and cited cyberattacks as a key motivator. NYT Business reports renewed interest in analogue records as concern over data security grows. Microfilm is a strip of film holding tiny images that you read through a viewer. There's no login and no network connection.
+
+00:06:51.899 --> 00:07:14.035
+<v Riley>Mike Kasberg rooted an Amazon Echo Show 5, which gives him full administrator control of the device. He installed LineageOS 18.1, an alternative version of Android, and turned the device into a bedside alarm clock running his own software. He wrote that software with Claude, an AI model. Adafruit Blog reports the device now accepts ordinary Android apps.
+
+00:07:14.485 --> 00:07:17.349
+<v Casey>Full control of the device. Whose device is it after that?
+
+00:07:18.989 --> 00:07:44.965
+<v Casey>iFixit took apart Snap's Specs AR glasses. Each arm holds a battery, and reaching one took controlled heat, a sharp knife, and a fair amount of prying to split the seam. iFixit's CT scan had suggested relatively easy access, but the post says the Specs are still harder to open than the Rokid and Quark AR glasses from China. iFixit's goal in a teardown is to judge how long a device will last, and batteries are the first thing it checks on portable electronics.
+
+00:07:46.535 --> 00:08:19.981
+<v Riley>Dosdude1, an electronics maker on YouTube, had a Sony Vaio P mini laptop whose solid-state drive failed. The later model used a 64 GB SSD in a proprietary shape, and the machine showed a blue screen when it tried to boot Windows. Other operating systems failed with disk errors. Rather than hunt for a replacement, he built a new SSD board to fit the Vaio's smaller board. The new board needed six layers and gave twice the original capacity. He shared the design on GitHub. Tom's Hardware, Hackster News and Hackaday all covered the build.
+
+00:08:20.430 --> 00:08:23.830
+<v Casey>A proprietary part means one company decides who gets a spare.
+
+00:08:25.316 --> 00:08:47.868
+<v Riley>Hackaday covers a printable cat cottage designed by Nicolas Barcet in OpenSCAD, a program where you describe 3D shapes in code. The design scales to whatever cushion goes inside and splits itself into pieces that fit a printer bed. There are freestanding versions and versions that mount to a tree or fence. Barcet notes that not every variation has been printed and tested.
+
+00:08:49.398 --> 00:09:12.382
+<v Casey>GitHub user mmoroca built Bare Metal DOS, which turns a Raspberry Pi 3 or newer into a vintage DOS PC. It runs on a port of the DOSBox-core emulator and boots about as fast as a 486DX2. Pressing F2 or Delete opens a setup screen modeled on vintage PC BIOS menus. Several Pis can run Doom together over a network, and a prebuilt disk image flashes to a microSD card. Adafruit Blog covered it.
+
+00:09:12.832 --> 00:09:16.264
+<v Riley>One image file and one microSD card. That's a low barrier.
+
+00:09:17.755 --> 00:09:44.131
+<v Casey>Christian Schwinne started WLED in 2016 to control his LED strips from his phone. It now has millions of downloads. Rather than sell it, he donated the project to the Open Home Foundation and joined the foundation to work on it full time, according to a Home Assistant post dated Tuesday, December 15th. Home Assistant says the donation starts a new chapter for the project. That raises the question behind today's theme. Who gets to open the thing you own?
+
+00:09:45.231 --> 00:10:08.527
+<v Riley>Before we get to that, a local group doing practical work. Literacy Quesnel Society offers adult literacy and digital literacy support in Quesnel, with one-on-one tutoring, an Indigenous stream, and an English conversation circle for newcomers. If you've been putting off a form, or a device that won't cooperate, a tutor is a good place to start. You'll find them at literacyquesnel.ca.
+
+00:10:09.202 --> 00:10:14.138
+<v Casey>Digital skills are most of what a manual asks of you now, so that's a useful place to start.
+
+00:10:14.238 --> 00:10:16.558
+<v Casey>Now the question we spent the most time on today.
+
+00:10:17.658 --> 00:10:49.872
+<v Riley>When the only thing stopping a repair is a software lock or a legal threat, does a bench-sized tool make an owner more capable? Or does the lock still decide who fixes what? Start with the tool. New Atlas says SnowX's SnowPod has about the footprint of an A3 sheet. A 200-watt fiber laser melts metal powder one layer at a time, in 316L and 17-4PH stainless steel, with cobalt-chrome reserved for dental professionals. The laser's spot is about 40 micrometres across, which is fine enough for small parts.
+
+00:10:50.540 --> 00:11:02.932
+<v Casey>Hackster News calls it the first metal printer hobbyists could potentially afford. It's on Kickstarter, and nobody quoted has run one. Delivery is estimated for July 2027, pending certification and mass production.
+
+00:11:03.547 --> 00:11:31.715
+<v Riley>Launch pricing starts at $5,299, and some outlets cite $4,999 for early backers. The planned retail price is $9,299. Add the nitrogen generator and the total is near $5,900. That's a shop tool. A small fabrication shop could justify it on a handful of jobs. And backers have responded: the campaign has passed $10.7 million from 1,689 backers against a goal of about $100,000.
+
+00:11:32.390 --> 00:11:44.718
+<v Casey>Five thousand dollars before the powder, the nitrogen, and whatever a shop needs to handle metal dust safely. A Kickstarter price is a pre-retail offer. It isn't a track record. Who services the laser once the company moves on?
+
+00:11:45.006 --> 00:11:56.470
+<v Riley>Nobody has published a service manual for it in these outlets. The sealed powder cartridge is one more thing to check, and reusable powder points the other way from a locked consumable.
+
+00:11:57.136 --> 00:12:01.552
+<v Casey>Same problem as the lock, one floor up. Nobody has published the service path yet.
+
+00:12:02.141 --> 00:12:26.957
+<v Riley>The lock side is iFixit's case on the Yaskawa DX200 robot controller. Thousands of plants run that machine. A factory can keep a spare board and a full backup, but restoring the controller still needs a one-time passcode that Yaskawa emails for that controller's serial number. Bypassing that check can violate Section 1201 of the Digital Millennium Copyright Act, even during a lawful repair.
+
+00:12:27.468 --> 00:12:41.228
+<v Casey>Section 1201 bans getting around the digital lock, whatever the repair is for. So the spare board sits on a shelf, and the email is the bottleneck. What happens when the person who handles those emails gets sick? Or Yaskawa goes under?
+
+00:12:41.496 --> 00:13:11.296
+<v Riley>That's iFixit's argument. With The Repair Association and Public Knowledge, with the Bull Moose Project, they asked the Copyright Office for one exemption covering every lawfully acquired machine. The post documents locks on 44 industrial products from 24 manufacturers. One example is a Siemens mill that checks a memory card's serial number. Another is an HP 5890 gas chromatograph whose lab lost the ability to record results after a PC hard drive failed.
+
+00:13:11.855 --> 00:13:30.255
+<v Casey>Every exemption so far has come one category at a time. Cell phones, tractors, home appliances, and in the 2024 round, retail food-prep equipment, the McDonald's soft-serve case. The Office declined a broad commercial and industrial exemption in 2024, and in 2021 it rejected a general repair rule.
+
+00:13:30.931 --> 00:13:46.395
+<v Riley>The Register recommends, and the Librarian of Congress decides. Exemptions are temporary and have to be renewed every three years. The public petition filings for the 2027 cycle are on copyright dot gov, so the requests are on the record.
+
+00:13:46.940 --> 00:13:58.932
+<v Casey>Locks on industrial controllers exist partly to stop unauthorized software changes on machines that run physical processes. A robot arm isn't a phone. I'd want that check to exist, and I'd want to know who holds the key.
+
+00:13:59.578 --> 00:14:10.738
+<v Riley>The exemption covers lawfully acquired machines and bypassing the lock. It doesn't cover sharing firmware. The security check stays in place. The owner gets to restore a board they paid for.
+
+00:14:11.051 --> 00:14:14.075
+<v Casey>Vendors will say the passcode is a safety control. Is it?
+
+00:14:14.360 --> 00:14:28.936
+<v Riley>It protects the machine from a bad software change. A restore is not a software change in that sense. It puts back the controller the factory already owns. The exemption asks for the restore, not for permission to rewrite the program.
+
+00:14:29.511 --> 00:14:37.551
+<v Casey>Fine. The other objection is that iFixit wrote the petition and wrote the count of 44 locks. That's an advocate's list, not a neutral census.
+
+00:14:38.112 --> 00:14:49.608
+<v Riley>It's checkable. Any one of those 44 can be disputed with a serial number and a documented restore process. A list you can test beats a vendor's assurance that its lock is for safety.
+
+00:14:50.248 --> 00:14:57.792
+<v Casey>Then the real question is whether a universal exemption makes repair easier, or whether the fight moves into the next category process.
+
+00:14:58.474 --> 00:15:13.842
+<v Riley>A universal exemption ends the category queue. A factory's downtime is measured in dollars, and every week a machine waits on an email is a week of lost output. A passcode gate turns a spare board into a dead part the day the vendor stops answering.
+
+00:15:14.380 --> 00:15:24.084
+<v Casey>And if the vendor doesn't go under, it still holds the email. The Office has twice refused the broad version. Your universal rule may be a request the Librarian won't grant.
+
+00:15:24.646 --> 00:15:34.550
+<v Riley>Every category win started as a petition, and the petitions are public. The record builds one case at a time, and the refusals become the next petition's evidence.
+
+00:15:34.905 --> 00:15:37.889
+<v Casey>A record is a record. The board still wants the passcode.
+
+00:15:38.413 --> 00:15:53.093
+<v Riley>Same pattern with manuals, like the Philips ultrasound we covered up top. iFixit's post says a hospital can own the whole ultrasound and still wait on a service call for a loose USB cable. The cheap fix sits in a PDF that lawyers are now arguing over.
+
+00:15:53.727 --> 00:16:00.623
+<v Casey>A takedown and a counter-notice start a dispute. The post doesn't say how this one ends. I wouldn't call that manual settled.
+
+00:16:01.165 --> 00:16:08.365
+<v Riley>iFixit says it isn't taking the manual down. That copy is available today, and the people who need it can use it while the lawyers argue.
+
+00:16:08.655 --> 00:16:12.223
+<v Casey>And sometimes the manual says replace the board, and the board is gone.
+
+00:16:12.828 --> 00:16:25.908
+<v Riley>That's the Vaio. A proprietary SSD failed, and nothing on the market fit. Dosdude1 designed his own drive for the smaller board, needed six layers to route it, and doubled the storage. He put the design on GitHub.
+
+00:16:26.476 --> 00:16:30.876
+<v Casey>He's an electronics specialist. Most households don't have a six-layer board in the drawer.
+
+00:16:31.553 --> 00:16:38.137
+<v Riley>Nobody's suggesting a kitchen-table SSD. The file matters. The next person starts from a design instead of from zero.
+
+00:16:38.770 --> 00:16:44.570
+<v Casey>A file closes the skill gap a little. Cheap tools shrink the cost gap. The skill gap stays where it was.
+
+00:16:45.231 --> 00:16:56.751
+<v Riley>Partly. The cat cottage is the other half. OpenSCAD lets someone write a design once, scale it to a cushion, and split it to fit a printer bed. That's a learnable skill, and the file can be shared.
+
+00:16:57.298 --> 00:17:09.066
+<v Casey>Barcet flagged untested variations himself, and a file that exists isn't a part that's been loaded. The hoverboard builder in New Atlas said it plainer: "Do not attempt to recreate the equipment or flights shown."
+
+00:17:09.674 --> 00:17:16.818
+<v Riley>Both of them said so out loud. Most builds don't. An honest note about what's untested belongs with every shared design.
+
+00:17:17.443 --> 00:17:21.635
+<v Casey>A note doesn't hold a bracket up. Who's under the shelf when the untested part fails?
+
+00:17:21.908 --> 00:17:29.812
+<v Riley>The person who printed it. A printer moves that risk onto the household. It's real, and the owner weighs it with the tool in hand.
+
+00:17:30.441 --> 00:17:36.601
+<v Casey>So the owner carries the risk, and the file-sharer carries the attribution. Nobody's written that into a contract.
+
+00:17:37.136 --> 00:17:47.568
+<v Riley>For a Cariboo household, the practical gain is wear parts. A clip, a knob, a bracket on a feed bin, a gate latch. You make it locally, test it, and the trip to town gets shorter.
+
+00:17:48.092 --> 00:18:03.100
+<v Casey>Far from a service shop, you're waiting on a vendor and a courier. A printed part saves that wait only if the file exists, the machine runs, and nobody holds a passcode over it. Put a locked controller in a shop in Williams Lake and the fix runs through a vendor's inbox.
+
+00:18:03.662 --> 00:18:15.790
+<v Riley>Which is why the lock matters more out here than the printer does. Reading a manual with someone and knowing what a passcode is for is a skill. Literacy Quesnel Society teaches a version of that in Quesnel.
+
+00:18:16.442 --> 00:18:32.946
+<v Casey>Different kind of stuck, same town. On Monday we gave the Quesnel pulp mill halt and Premier-designate Lorne Doerkson's "hard blow" remark, per Pique Newsmagazine. My Cariboo Now reported on November 16th that the City of Quesnel formally asked the province for community transition services.
+
+00:18:33.282 --> 00:18:36.778
+<v Riley>A printer doesn't reopen a mill. A bench tool doesn't fix that.
+
+00:18:37.138 --> 00:18:40.034
+<v Casey>No argument from me. The lock question is still ours.
+
+00:18:40.558 --> 00:18:53.638
+<v Riley>Should a maker have to give owners a way to unlock a repair, the way the Yaskawa case shows? Or is a lawful exemption for each case enough? I'd put the unlock with the owner, and the maker's name on the process.
+
+00:18:54.185 --> 00:19:06.705
+<v Casey>And I'd ask who keeps that unlock working when the support window closes. An exemption expires every three years. A passcode can expire the day an email address does. Write to feedback at cariboo signals dot c-a with your answer.
+
+00:19:07.047 --> 00:19:09.911
+<v Riley>Test the bracket before you hang it. Enjoy your Wednesday.
+
+00:19:10.511 --> 00:19:29.239
+<v Riley>Cariboo Signals is produced by Erich Zirnhelt — scripts by Claude, today's voices by OpenAI TTS, theme by Suno. Weather data from Open-Meteo. Today's episode included additional web research via Brave Search and Kagi. Automated with GitHub Actions, hosted on Cloudflare Pages. Find us at cariboo signals dot c-a.
