@@ -278,10 +278,14 @@ def _refresh_sources(case: dict, today: date, exclude_urls=frozenset()) -> list:
         return sources
     need = max(2, -(-len(tokens) * 3 // 5))
     have = {s.get("url") for s in sources} | set(exclude_urls)
+    # Only coverage newer than what the case already has: an older story on
+    # the subject is background, not a status update (W51 would otherwise have
+    # gained a Nov 9 story that predates all three of its own sources).
+    newest = _newest_source(case) or date.min
     added = []
     for art in citation_digest(today, roundup_per_day=None, cap=None):
         text = f"{art['title']} {art['summary']}".lower()
-        if art["url"] in have:
+        if art["url"] in have or (_source_date(art) or date.min) <= newest:
             continue
         if sum(1 for t in tokens if re.search(rf"\b{t}\b", text)) >= need:
             added.append(art)
@@ -553,7 +557,14 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
         new_urls = {s.get("url") for s in sources if s.get("url")}
         if entry is not None and not new_urls <= set(entry.get("urls", [])):
             entry["urls"] = sorted(new_urls | set(entry.get("urls", [])))
-            save_anchor_state(state)
+            # The ledger update is bookkeeping; a failed write must not cost
+            # the day its already-pinned case.
+            try:
+                save_anchor_state(state)
+            except OSError as exc:
+                _degradations.append(
+                    f"could not record {week}'s refreshed source URLs ({exc}) — "
+                    "case airs, no-repeat ledger misses them")
         return dict(existing, sources=sources)
 
     candidates = _pool(state)

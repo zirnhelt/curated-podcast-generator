@@ -333,6 +333,30 @@ class TestRefreshSources:
         urls = [s["url"] for s in wa._refresh_sources(self._mill(), date(2026, 8, 17))]
         assert urls == ["https://u4", "https://u3", "https://x.test/mill"]
 
+    def test_refresh_skips_coverage_older_than_the_case(self):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-12"
+        self._cite("2026-08-10", "Quesnel pulp mill curtailment announced", "https://older")
+        self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://newer")
+        urls = [s["url"] for s in wa._refresh_sources(mill, date(2026, 8, 17))]
+        assert urls == ["https://newer", "https://x.test/mill"]
+
+    def test_failed_ledger_save_still_returns_the_case(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-10"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        wa.select_anchor(date(2026, 8, 17), client=None)
+        self._cite("2026-08-18", "Quesnel pulp mill buyer named", "https://tuesday")
+
+        def _boom(state):
+            raise OSError("disk full")
+
+        monkeypatch.setattr(wa, "save_anchor_state", _boom)
+        anchor = wa.select_anchor(date(2026, 8, 20), client=None)
+        assert anchor["id"] == "id-mill"
+        assert anchor["sources"][0]["url"] == "https://tuesday"
+        assert any("refreshed source URLs" in d for d in wa.drain_degradations())
+
     def test_refresh_skips_other_cases_stories(self):
         self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://used-elsewhere")
         sources = wa._refresh_sources(self._mill(), date(2026, 8, 17),
