@@ -1639,3 +1639,56 @@ class TestPublishedItemHygiene:
             assert "running this review" not in html
             assert "this review's own run" not in html
             assert "<td>API calls</td><td>1 total: claude 1</td>" in html
+
+
+class TestBilledCost:
+    """The billed-cost feed (API-cost-manager) reads per-service cost and calls off the index."""
+
+    LOG = ('💰 Spend by service: {"input_tokens": 10, "calls": {"claude": 2, "brave-search": 3}, '
+           '"usd": {"anthropic": 0.5, "brave-search": 0.015}}\n')
+
+    def test_metrics_keep_cost_by_service(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(episode_review, "INDEX_FILE", tmp_path / "index.json")
+        facts = episode_review.scan_log(self.LOG)
+        index = episode_review.update_index("2026-10-20", "T", "<p></p>",
+                                            episode_review.index_metrics(facts))
+        m = index[0]["metrics"]
+        assert m["cost_by_service"] == {"anthropic": 0.5, "brave-search": 0.015}
+        assert m["calls_by_service"] == {"claude": 2, "brave-search": 3}
+        assert m["cost_usd"] == 0.515
+
+    CAL = {"as_of": "2026-12-13", "window_days": 28, "providers": {
+        "podcast": {
+            "openai": {"ratio": 1.4, "billed_usd": 1.4, "estimated_usd": 1.0, "days": 20,
+                       "status": "ok", "drift": True, "applied": True},
+            "all": {"ratio": 1.02, "billed_usd": 5.1, "estimated_usd": 5.0, "days": 20,
+                    "status": "ok", "drift": False, "applied": True}},
+        "curator": {
+            "kagi<x>": {"ratio": 0.5, "billed_usd": 0.1, "estimated_usd": 0.2, "days": 9,
+                        "status": "ok", "drift": True, "applied": True}}}}
+
+    def _write(self, tmp_path, monkeypatch, cal):
+        monkeypatch.setenv("CURATOR_DATA_DIR", str(tmp_path))
+        if cal is not None:
+            (tmp_path / "costs").mkdir()
+            (tmp_path / "costs" / "calibration.json").write_text(json.dumps(cal))
+
+    def test_cost_section_sunday_lists_drift(self, tmp_path, monkeypatch):
+        from datetime import date
+        self._write(tmp_path, monkeypatch, self.CAL)
+        html = episode_review.cost_section(date(2026, 12, 13))
+        assert "<h2>Billed vs estimated</h2>" in html
+        assert "_OPENAI_TTS_USD_PER_M_CHARS" in html
+        assert "FLAT_COST_PER_CALL" in html
+        assert "kagi&lt;x&gt;" in html and "kagi<x>" not in html
+        assert html.count("<li>") == 3
+
+    def test_cost_section_weekday_is_empty(self, tmp_path, monkeypatch):
+        from datetime import date
+        self._write(tmp_path, monkeypatch, self.CAL)
+        assert episode_review.cost_section(date(2026, 12, 14)) == ""
+
+    def test_cost_section_missing_file_says_no_data(self, tmp_path, monkeypatch):
+        from datetime import date
+        self._write(tmp_path, monkeypatch, None)
+        assert "No billed data yet" in episode_review.cost_section(date(2026, 12, 13))
