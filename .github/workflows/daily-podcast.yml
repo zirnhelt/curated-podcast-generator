@@ -727,6 +727,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
+      # Sunday's billed-vs-estimated section reads costs/calibration.json there
+      # (API-cost-manager writes it). Without it the section says no data yet.
+      - name: Checkout curator-data
+        continue-on-error: true
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: zirnhelt/curator-data
+          token: ${{ secrets.CURATOR_DATA_TOKEN }}
+          path: _data
+
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
@@ -744,6 +754,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          CURATOR_DATA_DIR: ${{ github.workspace }}/_data
         # --skip-if-reviewed: on a night rung 3 ran, the backstop has nothing to add.
         run: python episode_review.py --skip-if-reviewed
 

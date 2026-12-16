@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.0.4"
+__version__ = "1.0.5"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -86,6 +86,8 @@ def load_envelope(path: Path = ENVELOPE_PATH) -> dict:
         # the podcast's evaluator fell back to the curator's workflow and 404'd.
         "health_workflow": str(raw.get("health_workflow") or ""),
         "cost_source": str(raw.get("cost_source") or ""),
+        # With cost_source "billed", where the plain estimate comes from (1.0.5).
+        "estimate_source": str(raw.get("estimate_source") or ""),
         "grades_source": str(raw.get("grades_source") or ""),
         "signals_index": str(raw.get("signals_index") or ""),
         "knobs": {},
@@ -563,6 +565,10 @@ def health_regressed(baseline: list[dict], after: list[dict]) -> Optional[str]:
     after_repair = _median([r["repair_minutes"] for r in after if isinstance(r.get("repair_minutes"), (int, float))])
     if base_repair and after_repair is not None and after_repair > REPAIR_MULTIPLE * base_repair + TOLERANCE:
         return f"median repair {after_repair:g} min, over {REPAIR_MULTIPLE:g}x baseline {base_repair:g}"
+    costed = [r for r in baseline + after if isinstance(r.get("cost_per_episode"), (int, float))]
+    bases = {r.get("cost_basis") or "estimate" for r in costed}
+    if {"billed", "estimate"} <= bases:
+        return None   # a window that mixes billed with plain estimates is not judged on cost
     base_cost = _mean([r["cost_per_episode"] for r in baseline if isinstance(r.get("cost_per_episode"), (int, float))])
     costs = [r for r in sorted(after, key=_day) if isinstance(r.get("cost_per_episode"), (int, float))]
     if base_cost and len(costs) >= CONSECUTIVE:
@@ -864,9 +870,8 @@ def collect_health(repo: str, day: date, workflow: str) -> dict:
             "repair_minutes": repair, "runs": len(rows), "cost_per_episode": None}
 
 
-def day_cost(env: dict, day: date) -> Optional[float]:
+def _estimate_cost(source: str, day: date) -> Optional[float]:
     """The day's spend at list price, from the repo's own records."""
-    source = env.get("cost_source")
     try:
         if source == "calibration_stats":
             runs = json.loads((ROOT / "calibration_stats_cache.json").read_text())
@@ -877,10 +882,84 @@ def day_cost(env: dict, day: date) -> Optional[float]:
             vals = [e.get("metrics", {}).get("cost_usd") for e in index if e.get("date") == day.isoformat()]
         else:
             return None
-    except (OSError, json.JSONDecodeError):
+    except (OSError, json.JSONDecodeError, AttributeError, TypeError):
         return None
     vals = [v for v in vals if isinstance(v, (int, float))]
     return round(sum(vals), 4) if vals else None
+
+
+# Billed cost (1.0.5): API-cost-manager turns the providers' console exports into
+# costs/billed_daily.json and costs/calibration.json in the private curator-data repo,
+# checked out at $CURATOR_DATA_DIR. Missing or malformed, every reader falls back to the
+# estimate: billed data must never cost a run.
+REPO_NAMES = {"zirnhelt/curated-podcast-generator": "podcast", "zirnhelt/super-rss-feed": "curator"}
+CALIBRATION_MAX_AGE_DAYS = 21
+COST_REFRESH_DAYS = 35
+
+
+def load_billed(env: dict) -> tuple[dict[date, float], Optional[float], Optional[date]]:
+    """This repo's billed USD per day, its applied all-provider ratio, and the ratio's as_of."""
+    repo = REPO_NAMES.get(env.get("repo", ""))
+    root = os.environ.get("CURATOR_DATA_DIR")
+    if not repo or not root:
+        return {}, None, None
+    costs = Path(root) / "costs"
+    billed: dict[date, float] = {}
+    try:
+        for row in json.loads((costs / "billed_daily.json").read_text()):
+            if row.get("repo") == repo and _finite(row.get("billed_usd")):
+                d = date.fromisoformat(str(row["date"])[:10])
+                billed[d] = billed.get(d, 0.0) + float(row["billed_usd"])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        billed = {}
+    ratio, as_of = None, None
+    try:
+        cal = json.loads((costs / "calibration.json").read_text())
+        entry = cal["providers"][repo]["all"]
+        if entry.get("applied") and _finite(entry.get("ratio")) and entry["ratio"] > 0:
+            ratio, as_of = float(entry["ratio"]), date.fromisoformat(str(cal["as_of"])[:10])
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        pass
+    return billed, ratio, as_of
+
+
+def day_cost_basis(env: dict, day: date) -> tuple[Optional[float], str]:
+    """The day's cost and its basis: billed | calibrated | estimate | none."""
+    source = env.get("cost_source")
+    estimate = _estimate_cost(env.get("estimate_source") if source == "billed" else source, day)
+    if source == "billed":
+        billed, ratio, as_of = load_billed(env)
+        if day in billed:
+            return round(billed[day], 4), "billed"
+        if estimate is not None and ratio and as_of and abs((day - as_of).days) <= CALIBRATION_MAX_AGE_DAYS:
+            return round(estimate * ratio, 4), "calibrated"
+    return (estimate, "estimate") if estimate is not None else (None, "none")
+
+
+def day_cost(env: dict, day: date) -> Optional[float]:
+    """The day's spend: billed first under cost_source "billed", else the list-price estimate."""
+    return day_cost_basis(env, day)[0]
+
+
+def refresh_costs(env: dict, health: list[dict], today: date, days: int = COST_REFRESH_DAYS) -> bool:
+    """Re-cost the last `days` health rows once billed data lands. True when any row changed."""
+    if env.get("cost_source") != "billed":
+        return False
+    changed = False
+    for row in health:
+        try:
+            day = date.fromisoformat(str(row.get("date", ""))[:10])
+        except ValueError:
+            continue
+        if not today - timedelta(days=days) <= day < today:
+            continue
+        cost, basis = day_cost_basis(env, day)
+        if cost is None:
+            continue
+        if row.get("cost_per_episode") != cost or row.get("cost_basis") != basis:
+            row["cost_per_episode"], row["cost_basis"] = cost, basis
+            changed = True
+    return changed
 
 
 def load_grades(env: dict) -> list[dict]:
@@ -1209,9 +1288,12 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
             raise ValueError("evolution/tunables.yaml names no health_workflow")
         row = collect_health(repo, yesterday, env["health_workflow"])
         if row.get("cost_per_episode") is None:
-            row["cost_per_episode"] = day_cost(env, yesterday)
+            row["cost_per_episode"], row["cost_basis"] = day_cost_basis(env, yesterday)
         append_entry(row, HEALTH_PATH)
         health.append(row)
+    if refresh_costs(env, health, today):
+        _atomic_write_text(HEALTH_PATH, "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n"
+                                                for r in health))
     grades = load_grades(env)
     sd = grader_sd(grades)
     entries = current_entries(read_ledger(LEDGER_PATH))

@@ -373,6 +373,7 @@ def _sum_spend(clean: str, facts: dict[str, Any]) -> None:
     facts["spend"] = [f"{tokens:,}", str(calls)]
     facts["spend_usd"] = f"{usd.get('anthropic', 0.0):.2f}"
     facts["spend_by_service"] = {k: round(v, 4) for k, v in usd.items()}
+    facts["calls_by_service"] = calls
 
 
 def scan_log(text: str) -> dict[str, Any]:
@@ -1887,6 +1888,61 @@ def evolution_section(today: Any) -> str:
         return ""
 
 
+# Where to look when billed and estimated part: the constant each estimate is priced from.
+_PRICE_CONSTANTS = {
+    ("podcast", "anthropic"): "podcast_generator._CLAUDE_PRICES",
+    ("podcast", "openai"): "podcast_generator._OPENAI_TTS_USD_PER_M_CHARS",
+    ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT",
+    ("podcast", "kagi"): "podcast_generator._FLAT_USD_PER_UNIT",
+    ("curator", "anthropic"): "super-rss-feed api_usage.HAIKU_PRICING",
+}
+
+
+def cost_section(today: Any) -> str:
+    """Sundays: billed vs estimated per repo and provider, from the private calibration file.
+
+    "" on weekdays and on any failure: it must not cost the review.
+    """
+    try:
+        if today.weekday() != 6:
+            return ""
+        path = Path(os.getenv("CURATOR_DATA_DIR", "_data")) / "costs" / "calibration.json"
+        if not path.exists():
+            return "<h2>Billed vs estimated</h2>\n<p>No billed data yet.</p>"
+        cal = json.loads(path.read_text(encoding="utf-8"))
+        items = []
+        for repo, providers in sorted((cal.get("providers") or {}).items()):
+            for provider, r in sorted(providers.items()):
+                ratio = r.get("ratio")
+                line = (f"{escape(repo)} · {escape(provider)}: billed ${float(r.get('billed_usd') or 0):.2f}"
+                        f" vs estimated ${float(r.get('estimated_usd') or 0):.2f}"
+                        f" over {int(r.get('days') or 0)} days"
+                        + (f", ratio {float(ratio):.2f}" if ratio is not None else "")
+                        + f" ({escape(str(r.get('status', '')))})")
+                if r.get("drift") and provider != "all":
+                    const = _PRICE_CONSTANTS.get(
+                        (repo, provider),
+                        "super-rss-feed api_usage.FLAT_COST_PER_CALL" if repo == "curator" else "")
+                    line += " — <strong>drift</strong>" + (f": check <code>{escape(const)}</code>" if const else "")
+                items.append(f"<li>{line}</li>")
+        as_of = escape(str(cal.get("as_of", "")))
+        return (f"<h2>Billed vs estimated</h2>\n<p>Provider exports to {as_of}.</p>\n"
+                f"<ul>{''.join(items)}</ul>")
+    except Exception as exc:
+        print(f"  ⚠️  Billed-cost section skipped ({exc})")
+        return ""
+
+
+def index_metrics(facts: dict[str, Any]) -> dict[str, Any]:
+    """review_metrics plus per-service cost and calls: API-cost-manager prices estimates from these."""
+    m: dict[str, Any] = dict(review_metrics(facts))
+    if facts.get("spend_by_service"):
+        m["cost_by_service"] = dict(facts["spend_by_service"])
+    if facts.get("calls_by_service"):
+        m["calls_by_service"] = dict(facts["calls_by_service"])
+    return m
+
+
 def _fidelity_lede(judged: dict) -> str:
     return (f"<p><strong>Script vs. storyboard: {escape(str(judged.get('verdict', '')))}.</strong> "
             f"{escape(str(judged.get('summary', ''))[:400])}</p>")
@@ -2078,7 +2134,7 @@ def load_index() -> list[dict]:
 
 
 def update_index(date: str, title: str, content: str,
-                 metrics: dict[str, float] | None = None,
+                 metrics: dict[str, Any] | None = None,
                  summary: dict[str, Any] | None = None,
                  adherence: dict[str, str] | None = None,
                  theme: str = "",
@@ -2969,12 +3025,13 @@ def main() -> int:
                                         history=load_index(), ledger=load_ledger(),
                                         fidelity=fidelity, adherence=cells,
                                         evolution=evolution_section(
-                                            datetime.strptime(date, "%Y-%m-%d").date()))
+                                            datetime.strptime(date, "%Y-%m-%d").date())
+                                        + cost_section(datetime.strptime(date, "%Y-%m-%d").date()))
 
     REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
     page_path = REVIEWS_DIR / f"episode-review-{date}.html"
     atomic_write_text(page_path, page)
-    index = update_index(date, title, content, review_metrics(facts),
+    index = update_index(date, title, content, index_metrics(facts),
                          review_summary(date, runs, facts, load_ledger()),
                          adherence=cells,
                          theme=theme,

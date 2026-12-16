@@ -24,6 +24,7 @@ The general rules are in the root CLAUDE.md under API Cost Discipline.
 - **A budget over `STREAM_ABOVE_MAX_TOKENS` (16000) streams**, forced in `send_claude`: the SDK refuses a non-streaming call it estimates at over 10 minutes (~21K on Sonnet) before sending it. The storyboard's 32000 died that way on 2026-11-01.
 - **The storyboard goes through the Batch API** (`_storyboard_via_batch`, half price) and waits `STORYBOARD_BATCH_TIMEOUT` (300 s) before planning in real time; every such fallback `degrade()`s as `script/storyboard-batch`. `PODCAST_STORYBOARD_BATCH=0` turns it off.
 - **A refusal is retried once on the model it replaced** (`send_claude`, `_REFUSAL_FALLBACK`) and always `degrade()`s as `claude/refusal`. Every Sonnet or Opus call goes through `send_claude` or `create_message`, never a bare `client.messages.create`.
+- **Billed beats estimated** (2026-12-16): `API-cost-manager` turns the providers' console exports into `curator-data/costs/` (`billed_daily.json`, `calibration.json`). `evolution_policy.day_cost` uses billed, then estimate × the repo's "all" ratio, then the plain estimate; the Sunday review's "Billed vs estimated" names the price constant to check on drift. Keep `metrics.cost_by_service` / `calls_by_service` in the review index: the estimates are read from them ([operations.md](../../docs/decisions/operations.md)).
 
 **Anthropic prices** (USD per million tokens, first-party API, checked 2026-11-21 at platform.claude.com/docs/en/about-claude/pricing; refresh from that page before any cost decision):
 

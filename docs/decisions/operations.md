@@ -859,3 +859,11 @@ with the same function against the notes in `curator-data`, and the leftover not
 comments, tests, rule files and decision records (about thirty, missed by the 12-05 paraphrase pass)
 were paraphrased with their dates. The issue bodies of past weekly reviews still carry the quotes.
 
+
+## Billed cost beats the estimate (2026-12-16)
+
+Every cost figure here was list price × counted calls: `_CLAUDE_PRICES`, `_OPENAI_TTS_USD_PER_M_CHARS` and `_FLAT_USD_PER_UNIT`. The providers' own exports disagreed in both directions. Brave Answers billed $5.94 for 115 requests in November ($0.0517 each, not the $0.041 here), and Kagi billed far less than the curator's per-call price. The $35/month cap covers every vendor, so the evolution policy's cost-per-episode signal was measuring our price table, not our spend.
+
+A scheduled Claude task now downloads each console's CSV export weekly and pushes it to `zirnhelt/API-cost-manager/exports/<date>/`. That repo attributes each key's spend to a repo (shared Brave Search and Cohere keys split by each repo's counted calls that day) and writes `costs/billed_daily.json` and `costs/calibration.json` to `curator-data`. It reads this repo's estimates from `podcasts/reviews/index.json`, so the index keeps `cost_by_service` and `calls_by_service`.
+
+`evolution_policy` (1.0.5) prices each day billed first. A day the exports don't cover yet uses estimate × the repo's 28-day "all" ratio when that ratio is in [0.25, 4] and under 21 days old, otherwise the plain estimate. Billed figures rewrite the last 35 days of `health.jsonl`. A window that mixes billed and estimated days is not judged on cost, because the change would be the basis switching, not the spend. Design: `zirnhelt/API-cost-manager` `docs/superpowers/specs/2026-12-15-billed-cost-feed-design.md`.
