@@ -75,6 +75,9 @@ DIGEST_CAP = 120
 DIGEST_SUMMARY_CHARS = 110
 CASE_MIN_SOURCES = 2
 CASE_MAX_SOURCES = 4
+# Newer coverage a refresh may add on top of the sources the framings were
+# written against; those are always kept, so a framing never loses its evidence.
+CASE_REFRESH_EXTRA = 2
 
 # Retention. `assigned` only needs to outlive a re-render; `used` is the
 # no-repeat ledger and is a few hundred bytes a year.
@@ -189,8 +192,13 @@ def _source_urls(c: dict) -> set:
     return {s.get("url") for s in c.get("sources", []) if s.get("url")}
 
 
+def _source_date(s: dict) -> date | None:
+    """Publication date when known, else the date the show cited it."""
+    return _parse_date(s.get("date")) or _parse_date(s.get("cited"))
+
+
 def _newest_source(c: dict) -> date | None:
-    dates = [d for d in (_parse_date(s.get("date")) for s in c.get("sources", [])) if d]
+    dates = [d for d in (_source_date(s) for s in c.get("sources", [])) if d]
     return max(dates) if dates else None
 
 
@@ -248,7 +256,7 @@ def _subject_tokens(c: dict) -> list:
     return [t for t in re.split(r"[^a-z0-9]+", str(c.get("subject", "")).lower()) if len(t) >= 3]
 
 
-def _refresh_sources(case: dict, today: date) -> list:
+def _refresh_sources(case: dict, today: date, exclude_urls=frozenset()) -> list:
     """The case's sources plus newer cited stories on the same subject, newest first.
 
     Sources are frozen when a case is generated, so without this a case picked
@@ -258,22 +266,37 @@ def _refresh_sources(case: dict, today: date) -> list:
     title and summary carry most of the subject slug's words — at least two, and
     60% of them — so "Williams Lake" alone never pulls a story into an airport
     case. It scans every discussed story, not just the top-up digest's leads.
+
+    The case's own sources are always kept (the framings were written against
+    them) and at most CASE_REFRESH_EXTRA newer stories join. `exclude_urls` are
+    other cases' stories: the no-repeat rule covers what a case airs, not just
+    what it was generated with.
     """
     sources = list(case.get("sources", []))
     tokens = _subject_tokens(case)
     if len(tokens) < 2:
         return sources
     need = max(2, -(-len(tokens) * 3 // 5))
-    have = {s.get("url") for s in sources}
+    have = {s.get("url") for s in sources} | set(exclude_urls)
+    # Only coverage newer than what the case already has: an older story on
+    # the subject is background, not a status update (W51 would otherwise have
+    # gained a Nov 9 story that predates all three of its own sources).
+    newest = _newest_source(case) or date.min
+    added = []
     for art in citation_digest(today, roundup_per_day=None, cap=None):
         text = f"{art['title']} {art['summary']}".lower()
-        if art["url"] in have:
+        if art["url"] in have or (_source_date(art) or date.min) <= newest:
             continue
         if sum(1 for t in tokens if re.search(rf"\b{t}\b", text)) >= need:
-            sources.append(art)
+            added.append(art)
             have.add(art["url"])
-    sources.sort(key=lambda s: _parse_date(s.get("date")) or date.min, reverse=True)
-    return sources[:CASE_MAX_SOURCES]
+    newest_first = lambda s: _source_date(s) or date.min
+    added.sort(key=newest_first, reverse=True)
+    return sorted(sources + added[:CASE_REFRESH_EXTRA], key=newest_first, reverse=True)
+
+
+def _other_case_urls(used: list, case_id: str) -> set:
+    return {url for u in used if u.get("id") != case_id for url in u.get("urls", [])}
 
 
 def _call_claude(client, prompt: str, max_tokens: int, schema: dict, log_usage=None):
@@ -323,7 +346,8 @@ def _themes_block() -> str:
 def _sources_block(anchor: dict) -> str:
     """The case's sources, one line each, for the framing and on-air prompts."""
     return "\n".join(
-        f"- {src.get('title', '')} ({src.get('source', '')}, {src.get('date', '')}): "
+        f"- {src.get('title', '')} ({src.get('source', '')}, "
+        f"{src.get('date') or 'publication date unknown'}): "
         f"{src.get('summary', '')}"
         for src in anchor.get("sources", [])
     )
@@ -396,7 +420,8 @@ def citation_digest(today: date, roundup_per_day: int | None = DIGEST_ROUNDUP_PE
         try:
             with open(path, "r", encoding="utf-8") as f:
                 segments = json.load(f).get("segments") or {}
-            picks = list((segments.get("deep_dive") or {}).get("articles") or [])
+            picks = [a for a in (segments.get("deep_dive") or {}).get("articles") or []
+                     if a.get("discussed", True)]
             discussed = [a for a in (segments.get("news_roundup") or {}).get("articles") or []
                          if a.get("discussed", True)]
             picks += discussed[:roundup_per_day]
@@ -407,13 +432,16 @@ def citation_digest(today: date, roundup_per_day: int | None = DIGEST_ROUNDUP_PE
             if not url or url in seen or not art.get("title"):
                 continue
             seen.add(url)
-            published = _parse_date(art.get("date_published")) or file_date
+            published = _parse_date(art.get("date_published"))
             digest.append({
                 # Titles arrive as "[Outlet] Headline"; the outlet has its own field.
                 "title": re.sub(r"^\[[^\]]*\]\s*", "", _clean(art["title"])),
                 "source": _clean(art.get("source", "")),
                 "url": str(url),
-                "date": published.isoformat(),
+                # `date` is the outlet's publication date or empty: the on-air
+                # status line credits it to the outlet. `cited` is the episode.
+                "date": published.isoformat() if published else "",
+                "cited": file_date.isoformat(),
                 "summary": _clean(art.get("summary", ""))[:DIGEST_SUMMARY_CHARS],
             })
             if cap is not None and len(digest) >= cap:
@@ -441,7 +469,7 @@ def top_up_pool(client, used: list, count: int = TOP_UP_COUNT, log_usage=None,
         return []
 
     digest_block = "\n".join(
-        f"[{i}] {a['date']} · {a['source']} · {a['title']} — {a['summary']}"
+        f"[{i}] {a['date'] or 'undated'} · {a['source']} · {a['title']} — {a['summary']}"
         for i, a in enumerate(digest)
     )
     used_block = "\n".join(
@@ -520,8 +548,24 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
     existing = state.get("assigned", {}).get(week)
     if existing:
         # The pin fixes the case, not its status: a mid-week story on the case
-        # reaches the next day's sources. Local and free, so not persisted.
-        return dict(existing, sources=_refresh_sources(existing, d))
+        # reaches the next day's sources. The record stays as Monday pinned it;
+        # the URLs it gains go into the no-repeat ledger.
+        used = state.get("used", [])
+        sources = _refresh_sources(existing, d, _other_case_urls(used, existing.get("id")))
+        entry = next((u for u in used if u.get("id") == existing.get("id")
+                      and u.get("week") == week), None)
+        new_urls = {s.get("url") for s in sources if s.get("url")}
+        if entry is not None and not new_urls <= set(entry.get("urls", [])):
+            entry["urls"] = sorted(new_urls | set(entry.get("urls", [])))
+            # The ledger update is bookkeeping; a failed write must not cost
+            # the day its already-pinned case.
+            try:
+                save_anchor_state(state)
+            except OSError as exc:
+                _degradations.append(
+                    f"could not record {week}'s refreshed source URLs ({exc}) — "
+                    "case airs, no-repeat ledger misses them")
+        return dict(existing, sources=sources)
 
     candidates = _pool(state)
     chosen = _pick(candidates, state.get("used", []), week)
@@ -543,14 +587,18 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
         save_anchor_state(_prune(state, week))
         return None
 
+    # One refreshed snapshot for both the record and the framings, so every
+    # stored framing was written against sources the record still carries.
+    framed = dict(chosen, sources=_refresh_sources(
+        chosen, d, _other_case_urls(state.get("used", []), chosen.get("id"))))
     record = {
         "id": chosen["id"],
         "question": chosen["question"],
         "subject": chosen.get("subject", ""),
         "premise": chosen.get("premise", ""),
-        "sources": _refresh_sources(chosen, d),
+        "sources": framed["sources"],
         "reading": chosen.get("reading"),
-        "framings": generate_framings(chosen, client, log_usage=log_usage),
+        "framings": generate_framings(framed, client, log_usage=log_usage),
         "assigned_at": d.isoformat(),
         "origin": chosen.get("origin", "seeded"),
     }

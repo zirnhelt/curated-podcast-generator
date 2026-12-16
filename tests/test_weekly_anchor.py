@@ -326,12 +326,71 @@ class TestRefreshSources:
         self._cite("2026-08-14", "Williams Lake council approves budget", "https://council")
         assert wa._refresh_sources(case, date(2026, 8, 17)) == case["sources"]
 
-    def test_refresh_is_capped(self):
+    def test_refresh_keeps_own_sources_and_caps_additions(self):
+        """A stored framing must not lose the evidence it was written against."""
         for i, day in enumerate(["2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14"]):
             self._cite(day, f"Quesnel pulp mill update {i}", f"https://u{i}")
-        sources = wa._refresh_sources(self._mill(), date(2026, 8, 17))
-        assert len(sources) == wa.CASE_MAX_SOURCES
-        assert sources[0]["url"] == "https://u4"
+        urls = [s["url"] for s in wa._refresh_sources(self._mill(), date(2026, 8, 17))]
+        assert urls == ["https://u4", "https://u3", "https://x.test/mill"]
+
+    def test_refresh_skips_coverage_older_than_the_case(self):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-12"
+        self._cite("2026-08-10", "Quesnel pulp mill curtailment announced", "https://older")
+        self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://newer")
+        urls = [s["url"] for s in wa._refresh_sources(mill, date(2026, 8, 17))]
+        assert urls == ["https://newer", "https://x.test/mill"]
+
+    def test_failed_ledger_save_still_returns_the_case(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-10"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        wa.select_anchor(date(2026, 8, 17), client=None)
+        self._cite("2026-08-18", "Quesnel pulp mill buyer named", "https://tuesday")
+
+        def _boom(state):
+            raise OSError("disk full")
+
+        monkeypatch.setattr(wa, "save_anchor_state", _boom)
+        anchor = wa.select_anchor(date(2026, 8, 20), client=None)
+        assert anchor["id"] == "id-mill"
+        assert anchor["sources"][0]["url"] == "https://tuesday"
+        assert any("refreshed source URLs" in d for d in wa.drain_degradations())
+
+    def test_refresh_skips_other_cases_stories(self):
+        self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://used-elsewhere")
+        sources = wa._refresh_sources(self._mill(), date(2026, 8, 17),
+                                      exclude_urls={"https://used-elsewhere"})
+        assert "https://used-elsewhere" not in [s["url"] for s in sources]
+
+    def test_selection_excludes_stories_used_by_earlier_cases(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-10"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        state = wa.load_anchor_state()
+        state["used"].append({"id": "old", "subject": "old", "urls": ["https://taken"], "week": "2026-W30"})
+        wa.save_anchor_state(state)
+        self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://taken")
+        anchor = wa.select_anchor(date(2026, 8, 17), client=None)
+        assert "https://taken" not in [s["url"] for s in anchor["sources"]]
+
+    def test_framings_are_written_against_the_refreshed_sources(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-10"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://new")
+        client = FakeClient(FRAMINGS_JSON)
+        wa.select_anchor(date(2026, 8, 17), client=client)
+        assert "Quesnel pulp mill buyer named" in client.last_kwargs["messages"][0]["content"]
+
+    def test_mid_week_additions_reach_the_no_repeat_ledger(self, monkeypatch):
+        mill = self._mill()
+        mill["sources"][0]["date"] = "2026-08-10"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
+        wa.select_anchor(date(2026, 8, 17), client=None)
+        self._cite("2026-08-18", "Quesnel pulp mill buyer named", "https://tuesday")
+        wa.select_anchor(date(2026, 8, 20), client=None)
+        assert "https://tuesday" in wa.load_anchor_state()["used"][-1]["urls"]
 
     def test_selected_record_carries_refreshed_sources(self, monkeypatch):
         mill = self._mill()
@@ -367,6 +426,31 @@ class TestDigest:
         body["segments"]["deep_dive"]["articles"][0]["title"] = "[Vancouver Sun] B.C.&#039;s mine"
         path.write_text(json.dumps(body))
         assert wa.citation_digest(date(2026, 8, 17))[0]["title"] == "B.C.'s mine"
+
+    def test_digest_skips_undiscussed_deep_dive_articles(self):
+        _write_citations("2026-08-14", deep=["https://kept", "https://cut"])
+        path = next(wa.PODCASTS_DIR.glob("citations_*.json"))
+        body = json.loads(path.read_text())
+        body["segments"]["deep_dive"]["articles"][1]["discussed"] = False
+        path.write_text(json.dumps(body))
+        assert [a["url"] for a in wa.citation_digest(date(2026, 8, 17))] == ["https://kept"]
+
+    def test_missing_publication_date_is_not_replaced_by_the_episode_date(self):
+        """The dated status line credits `date` to the outlet."""
+        _write_citations("2026-08-14", deep=["https://a"])
+        path = next(wa.PODCASTS_DIR.glob("citations_*.json"))
+        body = json.loads(path.read_text())
+        body["segments"]["deep_dive"]["articles"][0]["date_published"] = ""
+        path.write_text(json.dumps(body))
+        art = wa.citation_digest(date(2026, 8, 17))[0]
+        assert art["date"] == "" and art["cited"] == "2026-08-14"
+        block = wa.format_anchor_for_prompt({"question": "Q", "sources": [art]}, 1, "X")
+        assert "publication date unknown" in block
+
+    def test_undated_source_still_counts_as_fresh_by_cited_date(self):
+        case = _case("u", date_="")
+        case["sources"][0]["cited"] = "2026-08-14"
+        assert wa._newest_source(case) == date(2026, 8, 14)
 
     def test_digest_skips_malformed_files(self):
         wa.PODCASTS_DIR.mkdir(parents=True, exist_ok=True)
