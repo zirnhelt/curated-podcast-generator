@@ -15,7 +15,8 @@ measurement_days: 7
 retry_block_days: 14
 # Where the evaluator and the signal proposer read (spec §5).
 health_workflow: daily-podcast.yml
-cost_source: review_index                 # metrics.cost_usd per night, every vendor
+cost_source: billed                       # billed (curator-data costs/), else estimate x ratio, else estimate
+estimate_source: review_index             # metrics.cost_usd per night, every vendor, list price
 grades_source: podcasts/grades.jsonl
 signals_index: podcasts/reviews/index.json
 

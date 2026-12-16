@@ -11,7 +11,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.4"
+SHARED_MODULE_VERSION = "1.0.5"
 
 
 @pytest.fixture
@@ -109,7 +109,7 @@ def test_real_envelope_keeps_its_signal_sources():
     real = ev.load_envelope(ev.ENVELOPE_PATH)
     assert real["health_workflow"] == "daily-podcast.yml"
     assert (ev.ROOT / ".github" / "workflows" / real["health_workflow"]).exists()
-    assert real["cost_source"] == "review_index"
+    assert real["cost_source"] == "billed" and real["estimate_source"] == "review_index"
     assert real["grades_source"] == "podcasts/grades.jsonl"
     assert real["signals_index"] == "podcasts/reviews/index.json"
 
@@ -671,3 +671,172 @@ def test_a_carriage_return_in_a_json_filename_is_kept_not_folded(tmp_path, monke
     (work / "x\r.json").write_text("{}")
     v = _push_branch(work)
     assert not v["auto_ok"] and "JSON file added or removed outside the envelope: x\r.json" in v["reasons"], v["reasons"]
+
+
+# --- billed-first cost (policy 1.0.5) -------------------------------------------------
+
+BILLED_ENV = {"repo": "zirnhelt/curated-podcast-generator", "cost_source": "billed",
+              "estimate_source": "review_index"}
+DAY = date(2026, 12, 10)
+
+
+@pytest.fixture
+def cost_world(monkeypatch, tmp_path):
+    """A fake repo root with a review index, and a curator-data checkout with costs/."""
+    root, data = tmp_path / "repo", tmp_path / "data"
+    (root / "podcasts" / "reviews").mkdir(parents=True)
+    (data / "costs").mkdir(parents=True)
+    monkeypatch.setattr(ev, "ROOT", root)
+    monkeypatch.setattr(ev, "HEALTH_PATH", tmp_path / "health.jsonl")
+    monkeypatch.setenv("CURATOR_DATA_DIR", str(data))
+
+    def write(index=None, billed=None, calibration=None):
+        if index is not None:
+            (root / "podcasts/reviews/index.json").write_text(json.dumps(index))
+        if billed is not None:
+            (data / "costs/billed_daily.json").write_text(json.dumps(billed))
+        if calibration is not None:
+            (data / "costs/calibration.json").write_text(json.dumps(calibration))
+    return write
+
+
+def _cal(as_of, ratio=1.1, applied=True):
+    return {"as_of": as_of.isoformat(), "window_days": 28,
+            "providers": {"podcast": {"all": {"ratio": ratio, "applied": applied, "days": 9}}}}
+
+
+def _billed(day, usd, repo="podcast", provider="openai"):
+    return {"date": day.isoformat(), "repo": repo, "provider": provider, "billed_usd": usd, "estimated_usd": None}
+
+
+def test_day_cost_prefers_billed(cost_world):
+    cost_world(index=[{"date": DAY.isoformat(), "metrics": {"cost_usd": 0.64}}],
+               billed=[_billed(DAY, 0.40), _billed(DAY, 0.30, provider="anthropic"),
+                       _billed(DAY, 9.0, repo="curator")],
+               calibration=_cal(DAY))
+    assert ev.day_cost_basis(BILLED_ENV, DAY) == (pytest.approx(0.70), "billed")
+    assert ev.day_cost(BILLED_ENV, DAY) == pytest.approx(0.70)
+
+
+def test_day_cost_calibrates_recent_day(cost_world):
+    later = DAY + timedelta(days=3)
+    cost_world(index=[{"date": later.isoformat(), "metrics": {"cost_usd": 0.60}}],
+               billed=[_billed(DAY, 0.70)], calibration=_cal(DAY, ratio=1.05))
+    assert ev.day_cost_basis(BILLED_ENV, later) == (pytest.approx(0.63), "calibrated")
+
+
+def test_unapplied_ratio_leaves_the_estimate(cost_world):
+    later = DAY + timedelta(days=3)
+    cost_world(index=[{"date": later.isoformat(), "metrics": {"cost_usd": 0.60}}],
+               billed=[], calibration=_cal(DAY, ratio=6.0, applied=False))
+    assert ev.day_cost_basis(BILLED_ENV, later) == (pytest.approx(0.60), "estimate")
+
+
+def test_day_cost_falls_back_without_data_dir(cost_world, monkeypatch):
+    cost_world(index=[{"date": DAY.isoformat(), "metrics": {"cost_usd": 0.64}}])
+    monkeypatch.delenv("CURATOR_DATA_DIR")
+    assert ev.day_cost_basis(BILLED_ENV, DAY) == (pytest.approx(0.64), "estimate")
+
+
+def test_malformed_costs_fall_back(cost_world, tmp_path):
+    cost_world(index=[{"date": DAY.isoformat(), "metrics": {"cost_usd": 0.64}}])
+    (tmp_path / "data/costs/billed_daily.json").write_text("{not json")
+    (tmp_path / "data/costs/calibration.json").write_text("[]")
+    assert ev.day_cost_basis(BILLED_ENV, DAY) == (pytest.approx(0.64), "estimate")
+
+
+def test_stale_calibration_is_ignored(cost_world):
+    later = DAY + timedelta(days=22)
+    cost_world(index=[{"date": later.isoformat(), "metrics": {"cost_usd": 0.60}}],
+               billed=[], calibration=_cal(DAY))
+    assert ev.day_cost_basis(BILLED_ENV, later) == (pytest.approx(0.60), "estimate")
+
+
+def test_billed_day_without_an_estimate_still_counts(cost_world):
+    cost_world(index=[], billed=[_billed(DAY, 0.5)], calibration=_cal(DAY))
+    assert ev.day_cost_basis(BILLED_ENV, DAY) == (pytest.approx(0.5), "billed")
+
+
+def test_no_data_at_all_is_none(cost_world):
+    cost_world(index=[])
+    assert ev.day_cost_basis(BILLED_ENV, DAY) == (None, "none")
+
+
+def test_old_cost_sources_still_work(cost_world):
+    cost_world(index=[{"date": DAY.isoformat(), "metrics": {"cost_usd": 0.64}}], billed=[_billed(DAY, 0.7)])
+    env = {"repo": BILLED_ENV["repo"], "cost_source": "review_index"}
+    assert ev.day_cost(env, DAY) == pytest.approx(0.64)
+
+
+def test_refresh_costs_rewrites_past_rows(cost_world):
+    cost_world(index=[{"date": DAY.isoformat(), "metrics": {"cost_usd": 0.64}}],
+               billed=[_billed(DAY, 0.70)], calibration=_cal(DAY))
+    health = [{"date": DAY.isoformat(), "cost_per_episode": 0.64}]
+    assert ev.refresh_costs(BILLED_ENV, health, DAY + timedelta(days=5)) is True
+    assert health[0]["cost_per_episode"] == pytest.approx(0.70) and health[0]["cost_basis"] == "billed"
+    assert ev.refresh_costs(BILLED_ENV, health, DAY + timedelta(days=5)) is False
+
+
+def test_refresh_costs_keeps_rows_outside_the_window(cost_world):
+    cost_world(index=[], billed=[_billed(DAY, 0.70)], calibration=_cal(DAY))
+    health = [{"date": DAY.isoformat(), "cost_per_episode": 0.64}]
+    assert ev.refresh_costs(BILLED_ENV, health, DAY + timedelta(days=36)) is False
+    assert health[0] == {"date": DAY.isoformat(), "cost_per_episode": 0.64}
+
+
+def test_refresh_costs_is_off_for_estimate_sources(cost_world):
+    cost_world(index=[], billed=[_billed(DAY, 0.70)])
+    health = [{"date": DAY.isoformat(), "cost_per_episode": 0.64}]
+    assert ev.refresh_costs({"repo": BILLED_ENV["repo"], "cost_source": "review_index"}, health,
+                            DAY + timedelta(days=2)) is False
+
+
+def test_evaluate_rewrites_health_when_billed_arrives(cost_world, monkeypatch):
+    cost_world(index=[], billed=[_billed(DAY, 0.70)], calibration=_cal(DAY))
+    ev.HEALTH_PATH.write_text(json.dumps({"date": DAY.isoformat(), "cost_per_episode": 0.64}) + "\n")
+    env = dict(LEDGER_ENV, **BILLED_ENV, health_workflow="daily-podcast.yml", measurement_days=7)
+    monkeypatch.setattr(ev, "load_envelope", lambda path=None: env)
+    monkeypatch.setattr(ev, "collect_health", lambda repo, day, wf: {"date": day.isoformat(), "failed": False,
+                                                                     "repair_minutes": None, "cost_per_episode": None})
+    monkeypatch.setattr(ev, "load_grades", lambda env: [])
+    monkeypatch.setattr(ev, "LEDGER_PATH", ev.HEALTH_PATH.parent / "ledger.jsonl")
+    ev.evaluate(today=DAY + timedelta(days=5))
+    rows = ev.read_ledger(ev.HEALTH_PATH)
+    first = [r for r in rows if r["date"] == DAY.isoformat()][0]
+    assert first["cost_per_episode"] == pytest.approx(0.70) and first["cost_basis"] == "billed"
+    assert [r["date"] for r in rows].count((DAY + timedelta(days=4)).isoformat()) == 1
+
+
+def _rows(start, n, cost, basis):
+    return [{"date": (start + timedelta(days=i)).isoformat(), "failed": False, "repair_minutes": None,
+             "cost_per_episode": cost, **({"cost_basis": basis} if basis else {})} for i in range(n)]
+
+
+def test_mixed_basis_window_skips_cost_rollback():
+    baseline = _rows(DAY, 7, 0.6, None)
+    after = _rows(DAY + timedelta(days=7), 3, 1.8, "billed")
+    assert ev.health_regressed(baseline, after) is None
+
+
+def test_same_basis_window_still_judges_cost():
+    baseline = _rows(DAY, 7, 0.6, "billed")
+    after = _rows(DAY + timedelta(days=7), 3, 1.8, "billed")
+    assert "cost per episode" in (ev.health_regressed(baseline, after) or "")
+
+
+def test_calibrated_rows_compare_with_either_basis():
+    baseline = _rows(DAY, 7, 0.6, "billed")
+    after = _rows(DAY + timedelta(days=7), 3, 1.8, "calibrated")
+    assert "cost per episode" in (ev.health_regressed(baseline, after) or "")
+
+
+def test_envelope_carries_estimate_source(tmp_path):
+    path = tmp_path / "t.yaml"
+    path.write_text("cost_source: billed\nestimate_source: review_index\n")
+    env = ev.load_envelope(path)
+    assert env["cost_source"] == "billed" and env["estimate_source"] == "review_index"
+
+
+def test_this_repos_envelope_is_billed_first():
+    env = ev.load_envelope(ev.ENVELOPE_PATH)
+    assert env["cost_source"] == "billed" and env["estimate_source"] in ("review_index", "calibration_stats")
