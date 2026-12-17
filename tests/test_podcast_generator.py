@@ -9391,6 +9391,22 @@ class TestEpisodeCuts:
         assert [(c["url"], c["reason"]) for c in cuts] == [
             ("https://x", "over the 3-story cap for one subject area")]
 
+    def test_a_story_that_aired_under_another_copy_is_not_a_cut(self):
+        # 2026-12-17: the card listed stories as skipped whose topic had aired under
+        # another outlet's copy. Covered means not skipped.
+        import podcast_generator as pg
+        roundup = [{"title": "[My Cariboo Now] B.C. protesters urge senators to reject Bill C-39",
+                    "url": "https://a", "_topic_cluster": "cluster-1"}]
+        deep = [{"title": "[Tyee] Gas station fined for gasoline leak", "url": "https://d"}]
+        dropped = [{"title": "[Al Jazeera] Protests hit Canada over bill to speed projects",
+                    "url": "https://b", "_topic_cluster": "cluster-1", "_theme_score": 90},
+                   {"title": "[APTN] Senators delay C-39 vote", "url": "https://c", "_theme_score": 80},
+                   {"title": "[Pique] Quesnel gas station fined", "url": "https://e", "_theme_score": 70},
+                   {"title": "[Hackaday] Lego photogrammetry scanner", "url": "https://f",
+                    "_theme_score": 60}]
+        cuts = pg.episode_cuts(roundup, deep, dropped)
+        assert [c["url"] for c in cuts] == ["https://f"]
+
     def test_capped(self):
         import podcast_generator as pg
         dropped = [{"title": str(i), "url": f"https://{i}", "_theme_score": i} for i in range(40)]

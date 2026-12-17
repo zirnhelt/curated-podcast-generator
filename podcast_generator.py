@@ -7464,6 +7464,8 @@ _GENERIC_SUBJECT_PAIRS = frozenset({
     'first nation', 'first nations', 'climate change', 'united states',
     'artificial intelligence', 'british columbia', 'new york', 'last year',
     'this year', 'next year', 'per cent',
+    # "66-Million-Year-Old Skull" and a 2.6-million-year-old elephant are two stories.
+    'million year', 'billion year', 'year old',
 })
 # Plus the short function words `_PRIOR_COVERAGE_STOPWORDS` leaves to its length cut.
 _SUBJECT_STOPWORDS = _PRIOR_COVERAGE_STOPWORDS | frozenset({
@@ -8177,6 +8179,15 @@ def _unused_on_theme(roundup: list, deep_dive: list, dropped: list) -> list:
 EPISODE_CUTS_MAX = 15
 
 
+def _story_aired(article: dict, on_air: list) -> bool:
+    """Whether another aired article told this one's story: the same Cohere cluster
+    (`_topic_cluster`) or the same headline subject (`_shares_subject`)."""
+    cluster = article.get('_topic_cluster')
+    return any(b.get('url') != article.get('url')
+               and ((cluster and b.get('_topic_cluster') == cluster) or _shares_subject(article, b))
+               for b in on_air)
+
+
 def episode_cuts(roundup: list, deep_dive: list, dropped: list) -> list[dict]:
     """The articles the run passed over, for the reader to second-guess.
 
@@ -8184,8 +8195,9 @@ def episode_cuts(roundup: list, deep_dive: list, dropped: list) -> list[dict]:
     carried them). `roundup`: stories cut from the pool, each with the `reason` the roundup
     curation gave (`_cut_reason`). A story that aired earlier in the week (`_recalled_from`:
     Saturday's week recall, an election recall) is not a cut the reader can second-guess,
-    so it gets no row (the producer, 2026-11-21). Pure Python over the run's own lists:
-    no spend.
+    so it gets no row (the producer, 2026-11-21). Nor is a story whose topic aired under
+    another outlet's copy (`_story_aired`): the card listed the duplicate as skipped
+    (the producer, 2026-12-17). Pure Python over the run's own lists: no spend.
     """
     def row(a: dict, kind: str, aired: bool = False) -> dict:
         if kind == "deep_dive":
@@ -8198,10 +8210,12 @@ def episode_cuts(roundup: list, deep_dive: list, dropped: list) -> list[dict]:
                 "reason": reason, **({"aired": True} if aired else {})}
 
     aired_urls = {a.get('url') for a in roundup}
-    passed = _unused_on_theme(roundup, deep_dive, dropped)
-    seen = {a.get('url') for a in passed}
+    on_air = list(roundup) + list(deep_dive)
+    unused = _unused_on_theme(roundup, deep_dive, dropped)
+    seen = {a.get('url') for a in unused}
+    passed = [a for a in unused if a.get('url') in aired_urls or not _story_aired(a, on_air)]
     cut = [a for a in dropped if a.get('url') and a.get('url') not in seen
-           and not a.get('_recalled_from')]
+           and not a.get('_recalled_from') and not _story_aired(a, on_air)]
     rank = lambda a: -(a.get('_theme_score') or 0)  # noqa: E731
     rows = ([row(a, "deep_dive", a.get('url') in aired_urls) for a in sorted(passed, key=rank)]
             + [row(a, "roundup") for a in sorted(cut, key=rank)])
