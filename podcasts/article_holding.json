@@ -4,7 +4,7 @@
       "id": "https://www.livescience.com/space/astronomy/the-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests",
       "url": "https://www.livescience.com/space/astronomy/the-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests",
       "title": "[livescience.com] Webb finds oldest \u201clittle red dot\u201d candidate, 450 million years after Big Bang",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.livescience.com%2Fspace%2Fastronomy%2Fthe-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAstronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind. Researchers confirmed when it existed by analyzing its light.\n\nSome of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.livescience.com%2Fspace%2Fastronomy%2Fthe-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAstronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind. Researchers confirmed when it existed by analyzing its light.\n\nSome of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed.",
       "summary": "Astronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind. Researchers confirmed when it existed by analyzing its light. Some of the signal is",
       "_excerpt": "Astronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind (wired.com). Researchers confirmed when it existed by analyzing its light (wired.com). Some of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed (wired.com). Possible black hole: If the black-hole interpretation holds, CW-LRD-z10 could provide evidence about precursors to the supermassive black holes now found at galaxy centers (wired.com). Competing explanations: Other proposed explanations for little red dots include early stages of galaxy formation, protostars and theoretical \u201cblack hole stars\u201d powered by active black holes inside dense gas cocoons (wired.com, indiavision.com).",
       "date_published": "2026-12-05T16:30:00+00:00",
@@ -16,22 +16,28 @@
       ],
       "ai_score": 39,
       "_quality": 75,
-      "_relevance": 40,
+      "_relevance": 0,
       "_local": 0,
-      "_theme_score": 68,
-      "_theme_score_raw": 8,
+      "_theme_score": 5,
+      "_theme_score_raw": 2,
       "_kite_sources": 3,
       "_kite_context": "",
-      "_composite_podcast": 58,
+      "_composite_podcast": 22,
       "_keyword_matches": 0,
       "_category": "science",
       "_source_category": "science",
       "_is_bonus": true,
       "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-13T01:54:05.905858+00:00"
+      },
       "_boosted_score": 39,
       "_body": "Astronomers using the James Webb Space Telescope have identified CW-LRD-z10, a candidate \u201clittle red dot\u201d that existed about 450 million years after the Big Bang, making it the oldest known candidate of its kind (wired.com). Researchers confirmed when it existed by analyzing its light (wired.com). Some of the signal is consistent with a black hole rapidly consuming surrounding matter, but researchers have not established what the object is. Little red dots are unusually bright and dense but emit almost no X-rays, and their nature remains disputed (wired.com). Possible black hole: If the black-hole interpretation holds, CW-LRD-z10 could provide evidence about precursors to the supermassive black holes now found at galaxy centers (wired.com). Competing explanations: Other proposed explanations for little red dots include early stages of galaxy formation, protostars and theoretical \u201cblack hole stars\u201d powered by active black holes inside dense gas cocoons (wired.com, indiavision.com)."
     },
-    "held_date": "2026-12-07",
+    "held_date": "2026-12-17",
     "target_date": "2026-12-20",
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
@@ -506,7 +512,7 @@
       "id": "https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/",
       "url": "https://www.reuters.com/business/perplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30/",
       "title": "[reuters.com] Perplexity sued over Comet browser\u2019s alleged tracking after opt-out",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.reuters.com%2Fbusiness%2Fperplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nTwo Comet browser users filed a proposed class-action lawsuit against Perplexity AI in federal court in San Francisco on Nov. 27, alleging the browser sent their browsing data to the company after they disabled its history-access setting. The complaint says the transmissions continued even when users had not opened Comet\u2019s AI Assistant and accuses the company of violating federal and California privacy laws. The allegations have not been proven in court.\n\nThe plaintiffs say Comet\u2019s Chromium-based extensions transmitted complete web addresses, which can contain search terms and other information revealing what users are researching. They argue the setting gave users the impression that their browsing data would remain private but did not stop the alleged transmissions.\n\nThe suit seeks an injunction, damages and deletion of data allegedly collected unlawfully; a court has not certified the proposed class. A Perplexity spokesperson said the company was reviewing the complaint and would respond in court. A procedural deadline to file a consent or declination in the case is Dec. 11, 2026.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.reuters.com%2Fbusiness%2Fperplexity-ais-comet-browser-snoops-users-who-shut-off-tracking-feature-lawsuit-2026-11-30%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nTwo Comet browser users filed a proposed class-action lawsuit against Perplexity AI in federal court in San Francisco on Nov. 27, alleging the browser sent their browsing data to the company after they disabled its history-access setting. The complaint says the transmissions continued even when users had not opened Comet\u2019s AI Assistant and accuses the company of violating federal and California privacy laws. The allegations have not been proven in court.\n\nThe plaintiffs say Comet\u2019s Chromium-based extensions transmitted complete web addresses, which can contain search terms and other information revealing what users are researching. They argue the setting gave users the impression that their browsing data would remain private but did not stop the alleged transmissions.\n\nThe suit seeks an injunction, damages and deletion of data allegedly collected unlawfully; a court has not certified the proposed class. A Perplexity spokesperson said the company was reviewing the complaint and would respond in court. A procedural deadline to file a consent or declination in the case is Dec. 11, 2026.",
       "summary": "Two Comet browser users filed a proposed class-action lawsuit against Perplexity AI in federal court in San Francisco on Nov. 27, alleging the browser sent their browsing data to the company after they disabled its history-access setting. The complaint says the transmissions continued even when",
       "_excerpt": "Two Comet browser users filed a proposed class-action lawsuit against Perplexity AI in federal court in San Francisco on Nov. 27, alleging the browser sent their browsing data to the company after they disabled its history-access setting (reuters.com, medianama.com). The complaint says the transmissions continued even when users had not opened Comet\u2019s AI Assistant and accuses the company of violating federal and California privacy laws (reuters.com, biggo.com). The allegations have not been proven in court. The plaintiffs say Comet\u2019s Chromium-based extensions transmitted complete web addresses, which can contain search terms and other information revealing what users are researching (medianama.com, engadget.com). They argue the setting gave users the impression that their browsing data would remain private but did not stop the alleged transmissions (medianama.com). The suit seeks an injunction, damages and deletion of data allegedly collected unlawfully; a court has not certified the proposed class (medianama.com, superpowerdaily.com). A Perplexity spokesperson said the company was reviewing the complaint and would respond in court (reuters.com). A procedural deadline to file a consent or declination in the case is Dec. 11, 2026 (hoodline.com). Plaintiffs\u2019 browsing: Sean Libiran says he used Comet for online banking, medical research and adult entertainment; Megan Martin says she researched child-custody legal strategies and medical conditions (reuters.com, medianama.com). Potential damages: The complaint seeks statutory damages of $5,000 per alleged violation under one California privacy law, as well as other damages and legal costs; it does not specify a total (medianama.com). Class scope: The proposed nationwide group covers U.S. Comet users who disabled the Browsing History Access Setting and browsed without opening the AI Assistant. The plaintiffs also seek a California subclass (medianama.com, superpowerdaily.com). Privacy notice: Perplexity\u2019s notice says",
       "date_published": "2026-12-01T03:56:51+00:00",
@@ -520,20 +526,26 @@
       "_quality": 62,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 53,
-      "_theme_score_raw": 5,
+      "_theme_score": 61,
+      "_theme_score_raw": 4,
       "_kite_sources": 16,
       "_kite_context": "Where: San Francisco, CA, United States\nTimeline: October 2025: Perplexity made Comet generally available at no cost (pymnts.com)\nTimeline: February 2026: Libiran installed Comet and disabled its history-access setting (medianama.com)\nTimeline: April 2026: Martin installed Comet and also disabled the setting (medianama.com)\nTimeline: 27 November 2026: Libiran and Martin filed their proposed class action (medianama.com, superpowerdaily.com)\nBackground: In September 2025, a federal jury in San Francisco ordered Google to pay $425.7 million over claims that it collected browsing data from users who had disabled a tracking feature; Google appealed the verdict (reuters.com, biggo.com). The Perplexity complaint",
-      "_composite_podcast": 47,
+      "_composite_podcast": 57,
       "_keyword_matches": 0,
       "_category": "ai-tech",
       "_source_category": "ai-tech",
       "_is_bonus": true,
       "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-14T01:40:08.321032+00:00"
+      },
       "_boosted_score": 50,
       "_body": "Two Comet browser users filed a proposed class-action lawsuit against Perplexity AI in federal court in San Francisco on Nov. 27, alleging the browser sent their browsing data to the company after they disabled its history-access setting (reuters.com, medianama.com). The complaint says the transmissions continued even when users had not opened Comet\u2019s AI Assistant and accuses the company of violating federal and California privacy laws (reuters.com, biggo.com). The allegations have not been proven in court. The plaintiffs say Comet\u2019s Chromium-based extensions transmitted complete web addresses, which can contain search terms and other information revealing what users are researching (medianama.com, engadget.com). They argue the setting gave users the impression that their browsing data would remain private but did not stop the alleged transmissions (medianama.com). The suit seeks an injunction, damages and deletion of data allegedly collected unlawfully; a court has not certified the proposed class (medianama.com, superpowerdaily.com). A Perplexity spokesperson said the company was reviewing the complaint and would respond in court (reuters.com). A procedural deadline to file a consent or declination in the case is Dec. 11, 2026 (hoodline.com). Plaintiffs\u2019 browsing: Sean Libiran says he used Comet for online banking, medical research and adult entertainment; Megan Martin says she researched child-custody legal strategies and medical conditions (reuters.com, medianama.com). Potential damages: The complaint seeks statutory damages of $5,000 per alleged violation under one California privacy law, as well as other damages and legal costs; it does not specify a total (medianama.com). Class scope: The proposed nationwide group covers U.S. Comet users who disabled the Browsing History Access Setting and browsed without opening the AI Assistant. The plaintiffs also seek a California subclass (medianama.com, superpowerdaily.com). Privacy notice: Perplexity\u2019s notice says"
     },
-    "held_date": "2026-12-11",
+    "held_date": "2026-12-17",
     "target_date": "2026-12-20",
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
@@ -626,91 +638,8 @@
     "target_weekday": 3,
     "target_focus_slug": "language-culture",
     "target_focus_name": "Language & Culture",
-    "status": "held"
-  },
-  "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/": {
-    "article": {
-      "id": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
-      "url": "https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/",
-      "title": "[New Atlas] Inventor rides DIY electric hoverboard over city and through river canyons",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fengineering%2Finventor-marvel-hoverboard-china-song-xingyu%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Song soars over Badong County, China\" src=\"https://assets.newatlas.com/dims4/default/079cd23/2147483647/strip/true/crop/1842x1196+0+0/resize/1440x935!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F2a%2Fcb%2Feb5aea6e4de6b012bb85b91222ca%2Fscreenshot-2026-12-10-at-11-58-22-pm.png\"/><p>A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Province, China.</p><p><a href=\"https://newatlas.com/engineering/inventor-marvel-hoverboard-china-song-xingyu/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/china/\" rel=\"tag\">China</a>, <a href=\"https://newatlas.com/tag/flight/\" rel=\"tag\">Flight</a>, <a href=\"https://newatlas.com/tag/ai-agent/\" rel=\"tag\">AI agent</a>, <a href=\"https://newatlas.com/tag/young-inventors/\" rel=\"tag\">Young Inventors</a>, <a href=\"https://newatlas.com/tag/hoverboard/\" rel=\"tag\">Hoverboard</a></p></p>",
-      "summary": "A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Province, China. Continue Reading Category: Engineering Tags: China , Flight , AI agent , Young Inventors",
-      "_excerpt": "A 26-year-old self-taught inventor has built a Marvel-inspired electric hoverboard and successfully \"surfed\" it over his home town of Badong County and the famous Yangtze River in western Hubei Province, China. Continue Reading Category: Engineering Tags: China , Flight , AI agent , Young Inventors , Hoverboard",
-      "date_published": "2026-12-13T22:03:00+00:00",
-      "authors": [
-        {
-          "name": "New Atlas",
-          "url": "https://newatlas.com"
-        }
-      ],
-      "ai_score": 38,
-      "_quality": 55,
-      "_relevance": 45,
-      "_local": 0,
-      "_theme_score": 78,
-      "_theme_score_raw": 12,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 66,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_boosted_score": 38
-    },
-    "held_date": "2026-12-14",
-    "target_date": "2026-12-23",
-    "target_weekday": 2,
-    "target_focus_slug": "maker-repair",
-    "target_focus_name": "Maker & Repair",
-    "status": "held"
-  },
-  "https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39": {
-    "article": {
-      "id": "https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39",
-      "url": "https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39",
-      "title": "[Castanet.net - Canada] Liberals limit debate on controversial major projects legislation C-39",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F639571%2FLiberals-limit-debate-on-controversial-major-projects-legislation-C-39\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation.\n\nGovernment House leader Steven MacKinnon introduced a motion Monday to limit debate on Bill C-39 to n...",
-      "summary": "The Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation. Government House leader Steven MacKinnon introduced a motion Monday to limit debate on Bill C-39 to n...",
-      "_excerpt": "The Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation. Government House leader Steven MacKinnon introduced a motion Monday to limit debate on Bill C-39 to n...",
-      "date_published": "2026-11-30T20:33:00+00:00",
-      "authors": [
-        {
-          "name": "Castanet.net - Canada",
-          "url": "https://castanet.net"
-        }
-      ],
-      "ai_score": 50,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 54,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 53,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.castanet.net/content/2026/11/9743e95ed48c9ab8da5a819b2b14ed5e688c4de62095994b52a172b8315c3e80.jpg",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-13T01:54:05.905858+00:00"
-      },
-      "_boosted_score": 50,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-12-14",
-    "target_date": "2026-12-17",
-    "target_weekday": 3,
-    "target_focus_slug": "language-culture",
-    "target_focus_name": "Language & Culture",
-    "status": "aired_early"
+    "status": "released",
+    "release_date": "2026-12-17"
   },
   "https://www.dezeen.com/2026/12/14/pes-architects-music-centre-fuuga/": {
     "article": {
@@ -791,49 +720,48 @@
     "target_focus_name": "Mining & Energy",
     "status": "held"
   },
-  "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html": {
+  "https://www.northernminer.com/news/argentina-raises-mining-fees-33-for-2027/1003903411/": {
     "article": {
-      "id": "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html",
-      "url": "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html",
-      "title": "[phys.org] Bennu asteroid samples reveal phosphoesters formed without life",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-phosphorus-compounds-bennu-samples-hint.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAn international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms.\n\nThe researchers propose that phosphate-rich water interacted with organic compounds in Bennu\u2019s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting\u2014but not proving\u2014that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu.",
-      "summary": "An international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell",
-      "_excerpt": "An international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms (nature.com, nhk.or.jp, globo.com). The researchers propose that phosphate-rich water interacted with organic compounds in Bennu\u2019s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting\u2014but not proving\u2014that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu (phys.org, theconversation.com, globo.com). Sample distribution: The phosphate-rich mottled material contained more phosphoesters than unsorted aggregate; the grain richest in phosphoesters was also richest in minerals associated with evaporation (nature.com, theconversation.com). Contamination checks: The team found no detectable phosphoesters in procedural blanks and used a meteorite extraction control to test whether the compounds formed during sample processing (nature.com). Lab conditions: Adding urea to the heated phosphate-and-methanol mixture increased methyl phosphate production, suggesting nitrogen compounds may influence the reaction (theconversation.com). Chemical scope: The study also detected three alkyl phosphonates, alongside the methyl and ethyl phosphoesters, in Bennu extracts (nature.com).",
-      "date_published": "2026-12-03T00:10:01+00:00",
+      "id": "https://www.northernminer.com/news/argentina-raises-mining-fees-33-for-2027/1003903411/",
+      "url": "https://www.northernminer.com/news/argentina-raises-mining-fees-33-for-2027/1003903411/",
+      "title": "[The Northern Miner] Argentina raises mining fees 33% for 2027",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.northernminer.com%2Fnews%2Fargentina-raises-mining-fees-33-for-2027%2F1003903411%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Argentina is raising mining concession and exploration permit fees by 33% for next year, increasing the cost of acquiring and maintaining mineral rights as the...</p>",
+      "summary": "Argentina is raising mining concession and exploration permit fees by 33% for next year, increasing the cost of acquiring and maintaining mineral rights as the...",
+      "_excerpt": "Argentina is raising mining concession and exploration permit fees by 33% for next year, increasing the cost of acquiring and maintaining mineral rights as the... The post Argentina raises mining fees 33% for 2027 appeared first on The Northern Miner .",
+      "date_published": "2026-12-14T21:10:00+00:00",
       "authors": [
         {
-          "name": "phys.org",
-          "url": "https://phys.org"
+          "name": "The Northern Miner",
+          "url": "https://www.northernminer.com"
         }
       ],
-      "ai_score": 49,
-      "_quality": 80,
+      "ai_score": 60,
+      "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 10,
-      "_theme_score_raw": 2,
-      "_kite_sources": 10,
-      "_kite_context": "Perspective: Valentine Megevand and Sylvain Bernard, researchers at France\u2019s National Museum of Natural History, highlighted open questions in their analysis about why phosphoester abundance varies among grains and what role minerals play at submicrometre scales (The Conversation)\nTimeline: 2018: The spacecraft reached Bennu after two years of travel (lavanguardia.com)\nTimeline: 2020: OSIRIS-REx collected material from Bennu after surveying the asteroid (lavanguardia.com)\nTimeline: 2023: The mission capsule returned Bennu samples to Earth (globo.com, lavanguardia.com)\nTimeline: 2 December 2026: The phosphoester findings appeared in Nature (nature.com, globo.com)\nBackground: Before this study, researchers had not observed phosphoesters\u2014compounds with a carbon\u2013oxygen\u2013phosphorus bond\u2014in extraterrestrial material, although they had reported alkyl phosphonates in the Murchison meteorite (nature.com). The Bennu team also found",
-      "_composite_podcast": 28,
+      "_theme_score": 70,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 64,
       "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "image": null,
       "_cross_theme": {
-        "day": "thursday",
-        "label": "Indigenous Lands & Innovation",
-        "shown_at": "2026-12-10T00:47:38.740785+00:00"
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-15T06:13:13.704889+00:00"
       },
-      "_boosted_score": 49,
-      "_body": "An international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms (nature.com, nhk.or.jp, globo.com). The researchers propose that phosphate-rich water interacted with organic compounds in Bennu\u2019s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting\u2014but not proving\u2014that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu (phys.org, theconversation.com, globo.com). Sample distribution: The phosphate-rich mottled material contained more phosphoesters than unsorted aggregate; the grain richest in phosphoesters was also richest in minerals associated with evaporation (nature.com, theconversation.com). Contamination checks: The team found no detectable phosphoesters in procedural blanks and used a meteorite extraction control to test whether the compounds formed during sample processing (nature.com). Lab conditions: Adding urea to the heated phosphate-and-methanol mixture increased methyl phosphate production, suggesting nitrogen compounds may influence the reaction (theconversation.com). Chemical scope: The study also detected three alkyl phosphonates, alongside the methyl and ethyl phosphoesters, in Bennu extracts (nature.com)."
+      "_boosted_score": 60
     },
-    "held_date": "2026-12-16",
-    "target_date": "2026-12-20",
-    "target_weekday": 6,
-    "target_focus_slug": "sky-cosmos",
-    "target_focus_name": "Sky & Cosmos",
+    "held_date": "2026-12-17",
+    "target_date": "2026-12-22",
+    "target_weekday": 1,
+    "target_focus_slug": "mining-energy",
+    "target_focus_name": "Mining & Energy",
     "status": "held"
   }
 }

@@ -1,38 +1,4 @@
 {
-  "2026-09-17": {
-    "timestamp": 1789633445.853698,
-    "date": "2026-09-17",
-    "theme": "Indigenous Lands & Innovation",
-    "focus": "governance-title",
-    "anchor": "worth-saving",
-    "central_question": "When new laws, technologies, and infrastructure are built to serve Indigenous communities, who actually holds operational control and answers to the people living with the outcomes?",
-    "riley_position": "Indigenous communities have gained legal recognition and jurisdiction through bills like C-92 and emerging governance models, and new structures being drafted from scratch offer an opportunity to build co-governance in from the start rather than retrofitting it later.",
-    "riley_key_evidence": [
-      "Bill C-92 affirms the inherent right of Indigenous communities to run their own child and family services since January 1st, 2020, and changes what a Nation can demand at the funding table",
-      "The B.C. Rail Corridor Alliance is being formed now without inherited constraints, meaning founding documents can be written to include First Nations governance from the beginning",
-      "A solar-powered desalination system with mineral recovery creates a revenue line that makes it structurally different from failed pilots by giving the system a reason to keep running"
-    ],
-    "casey_position": "Legal recognition and technology are meaningless without the funded operational capacity to sustain them; the real problem is accountability structures that answer to ministries and funders rather than to the Indigenous communities living with the results.",
-    "casey_key_evidence": [
-      "In the Northwest Territories, 98 percent of children in government care are Indigenous five years after C-92 passed, yet two T\u0142\u0131\u0328ch\u01eb teenagers ended up in a Yellowknife shelter dormitory instead of community kinship care",
-      "H2O Innovation and University of Regina researchers have built water treatment systems for years, but the bottleneck is funding for a technician who stays in year six, not the technology itself",
-      "First Nations governance partners are not visibly named in published B.C. Rail Corridor Alliance materials, and consultation slots differ fundamentally from decision-making seats when money is at stake"
-    ],
-    "resolution": "Riley and Casey agreed that the core design question is who holds operational control and who the operator answers to when something breaks, and they both committed to asking verifiable questions\u2014caseworker names, technician presence, formal Alliance seats\u2014rather than accepting procedural claims at face value.",
-    "topics_covered": [
-      "Child welfare jurisdiction and Bill C-92 implementation gaps in the Northwest Territories",
-      "Co-governance structure design for the B.C. Rail Corridor Alliance and the timing advantage of new organizations",
-      "Solar desalination technology with mineral recovery as a revenue-generating model for coastal First Nations water systems",
-      "The difference between legal jurisdiction on paper and funded operational capacity on the ground",
-      "Accountability mechanisms and who answers to whom in policy implementation"
-    ],
-    "calls_to_action": [
-      "If you have information about whether the T\u0142\u0131\u0328ch\u01eb Government runs its own child and family services agency or whether a coordination agreement is in force, send it to feedback at cariboosignals.ca",
-      "Listeners with ten spare minutes can contact their band office or a local reporter to verify whether First Nations hold formal seats on the B.C. Rail Corridor Alliance",
-      "Attend or follow the next B.C. Rail Corridor Alliance meeting or UBCM session to ask on the record whether nations along the corridor hold a standing seat, formal consultation slot, or nothing yet",
-      "Keep windows shut and questions loud about prescribed burns happening west of Williams Lake as early as tomorrow"
-    ]
-  },
   "2026-09-18": {
     "timestamp": 1789719595.867741,
     "date": "2026-09-18",
@@ -2520,6 +2486,34 @@
       "Copyright Office exemption process and precedents",
       "Philips service manual takedown and the Vaio SSD repair",
       "Rural Cariboo access to repair and parts"
+    ]
+  },
+  "2026-12-17": {
+    "timestamp": 1797495494.266743,
+    "date": "2026-12-17",
+    "theme": "Indigenous Lands & Innovation",
+    "focus": "language-culture",
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "Does a nation gain more power by building its own channels (data, land title, protocols, equity) or by asking for a seat at federal and provincial tables?",
+    "riley_position": "Nations should build their own channels, such as land title, data control, and written protocols, because the government can change rules without them and the seat is not reliably offered; a nation's own documented choices are a form of power the statute does not control.",
+    "riley_key_evidence": [
+      "Twenty B.C. directives limiting how provincial lawyers argue First Nations cases since 2022 were rescinded in a single announcement",
+      "C-39 passed the Senate 58 to 21 with four abstentions, unchanged despite the Indigenous Peoples committee's objection",
+      "Sturgeon Lake Cree Nation is taking the Wonder Valley water licence to court in February, arguing Alberta owed a duty to consult"
+    ],
+    "casey_position": "Asking for a seat has a track record and building separate channels is untested; without funding, staffing, and binding legal recognition, nations' own channels remain requests that governments can override.",
+    "casey_key_evidence": [
+      "Robert Phillips says no one from the new B.C. government consulted provincial First Nations leaders before the directives were rescinded",
+      "The government had not defined 'national interest' under C-39, which lets Cabinet designate whole regions",
+      "The Lhtako Gas spill cost almost $6 million in response, with Indigenous Services Canada paying most of it"
+    ],
+    "resolution": "They did not fully resolve the question; Riley argued the nations should write and hold their own records and protocols, while Casey accepted that such records are a real step but not a legal one, and they agreed the key open issue is what law would make a nation's protocol binding on the province.",
+    "topics_covered": [
+      "Rescinded B.C. directives on First Nations litigation and the process gap",
+      "Federal C-39 fast-track bill, national interest designation, and consultation",
+      "Data sovereignty, water licensing, and the University of Washington data template",
+      "Tsilhqot'in climate partnerships and the binding force of nation protocols",
+      "Pisim equity proposals and the Quesnel Lhtako Gas spill case"
     ]
   }
 }
