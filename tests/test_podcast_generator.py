@@ -5141,6 +5141,27 @@ class TestCheckRoundupOrder:
         )
         assert check_roundup_order(script, articles) == []
 
+    def test_the_theme_name_does_not_place_a_headline(self):
+        """2026-12-17 (Indigenous Lands & Innovation): a Paul Martin headline that
+        never aired shared "Paul" (a judge) and "Indigenous" with the first local
+        turn, and the local stories after it read as aired behind it."""
+        articles = [
+            {"title": "[Williams Lake Tribune] First Nation-owned Quesnel gas station fined $800k",
+             "authors": [{"name": "Williams Lake Tribune"}], "_roundup_block": "local"},
+            {"title": "[100 Mile Free Press] Milder South Cariboo winters result in weaker ice",
+             "authors": [{"name": "100 Mile Free Press"}], "_roundup_block": "local"},
+            {"title": "[thestar.com] Canadian leaders detail Paul Martin's Indigenous legacy in new tributes",
+             "authors": [{"name": "thestar.com"}], "_roundup_block": "theme"},
+        ]
+        script = _ROUNDUP_SCRIPT.format(
+            first="Starting in Quesnel, a fine for a gasoline leak. Judge Paul Dohm accepted "
+                  "the penalty, and Indigenous Services Canada is paying for the cleanup.",
+            second="100 Mile Free Press reports search and rescue is warning about weak ice.",
+            third="Ottawa passed its major projects bill on Wednesday.",
+        )
+        assert check_roundup_order(script, articles)  # the old matcher's phantom
+        assert check_roundup_order(script, articles, theme="Indigenous Lands & Innovation") == []
+
     def test_missing_roundup_section_is_a_no_op(self):
         assert check_roundup_order("**WELCOME**\n\n**CASEY:** Hi.", _order_articles()) == []
 
@@ -5250,7 +5271,7 @@ class TestRepairRoundupUntilOrdered:
         checks = iter([[{"title": "x"}], []])
         monkeypatch.setattr(pg, "repair_roundup_order",
                             lambda s, a, v=None: calls.append(v) or s + "!")
-        monkeypatch.setattr(pg, "check_roundup_order", lambda s, a: next(checks))
+        monkeypatch.setattr(pg, "check_roundup_order", lambda s, a, theme="": next(checks))
         out, left = repair_roundup_until_ordered("s", [], [{"title": "first"}])
         assert calls == [None, [{"title": "x"}]]
         assert out == "s!!" and left == []
@@ -5260,7 +5281,7 @@ class TestRepairRoundupUntilOrdered:
         calls = []
         monkeypatch.setattr(pg, "repair_roundup_order",
                             lambda s, a, v=None: calls.append(v) or s)
-        monkeypatch.setattr(pg, "check_roundup_order", lambda s, a: [])
+        monkeypatch.setattr(pg, "check_roundup_order", lambda s, a, theme="": [])
         assert repair_roundup_until_ordered("s", [], [{"title": "t"}]) == ("s", [])
         assert calls == [None]
 
@@ -5269,9 +5290,18 @@ class TestRepairRoundupUntilOrdered:
         calls = []
         monkeypatch.setattr(pg, "repair_roundup_order",
                             lambda s, a, v=None: calls.append(v) or s)
-        monkeypatch.setattr(pg, "check_roundup_order", lambda s, a: [{"title": "t"}])
+        monkeypatch.setattr(pg, "check_roundup_order", lambda s, a, theme="": [{"title": "t"}])
         _, left = repair_roundup_until_ordered("s", [], [{"title": "t"}])
         assert len(calls) == pg.ROUNDUP_REPAIR_PASSES and left == [{"title": "t"}]
+
+    def test_each_recheck_drops_the_theme_words(self, monkeypatch):
+        import podcast_generator as pg
+        seen = []
+        monkeypatch.setattr(pg, "repair_roundup_order", lambda s, a, v=None: s)
+        monkeypatch.setattr(pg, "check_roundup_order",
+                            lambda s, a, theme="": seen.append(theme) or [])
+        repair_roundup_until_ordered("s", [], [{"title": "t"}], theme="Indigenous Lands & Innovation")
+        assert seen == ["Indigenous Lands & Innovation"]
 
 
 class TestStripUnsourcedCorrection:

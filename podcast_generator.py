@@ -8071,13 +8071,21 @@ _FIRST_NATION_RE = re.compile(r"\bfirst\s+nations?\b", re.IGNORECASE)
 # episodes, dropping the word moves 3 placements, all three false matches.
 _ROUNDUP_FRAME_WORDS = frozenset({"today", "today's"})
 
+# The day's theme name is the same kind of word: the frame and every theme story
+# say it. On 2026-12-17 (Indigenous Lands & Innovation) a headline about Paul
+# Martin's Indigenous legacy, never aired, shared "Paul" (the judge in that turn)
+# and "Indigenous" with the first local turn: eight phantom misorders, one Sonnet
+# pass that rewrote the roundup, a second truncated, and a degrade. Over 303
+# stored episodes dropping the theme's words moved 9 placements, 7 off a wrong
+# turn and 2 off the story's own (a theme word plus one rare word).
+
 
 def _roundup_match_words(text: str) -> set:
     return _significant_words(_FIRST_NATION_RE.sub("firstnation", text)) - _ROUNDUP_FRAME_WORDS
 
 
 def _article_first_mention(article: dict, turns: list,
-                           match_source: bool = True) -> int | None:
+                           match_source: bool = True, theme: str = "") -> int | None:
     """Index of the roundup turn that covers this article, or None.
 
     Matches on the outlet name (its first turn) or on the turn sharing the most
@@ -8090,10 +8098,11 @@ def _article_first_mention(article: dict, turns: list,
     2026-10-21 the Hackaday kicker, aired last, "first aired" at the earlier
     Hackaday solar-cell turn, and two reorder passes chased a misorder that
     wasn't there.
+    `theme` is the day's theme name, whose words place nothing (see above).
     """
     source = _article_source_name(article).lower() if match_source else ""
     title = re.sub(r'^\W*\[[^\]]*\]\s*', '', article.get('title', ''))
-    title_words = _roundup_match_words(title)
+    title_words = _roundup_match_words(title) - _roundup_match_words(theme)
     by_source = None
     if source and len(source) > 3:
         by_source = next((i for i, t in enumerate(turns) if source in t.lower()), None)
@@ -8125,7 +8134,7 @@ def _deep_dive_names_cariboo(script: str) -> bool:
 
 
 def roundup_shape_line(script: str, roundup: list, deep_dive: list,
-                       local_available: int) -> str:
+                       local_available: int, theme: str = "") -> str:
     """One log line the episode review reads its shape signals from.
 
     Taken from the script as it aired (first mention of each story), not from
@@ -8139,7 +8148,8 @@ def roundup_shape_line(script: str, roundup: list, deep_dive: list,
     placed = sorted(
         ((pos, a) for a in roundup
          if (pos := _article_first_mention(
-             a, turns, match_source=outlets[_article_source_name(a).lower()] == 1)) is not None),
+             a, turns, match_source=outlets[_article_source_name(a).lower()] == 1,
+             theme=theme)) is not None),
         key=lambda pair: pair[0])
     aired_local = sum(1 for a in roundup if a.get('_roundup_block') == 'local')
     opened_local = bool(placed) and (placed[0][1].get('_roundup_block') == 'local'
@@ -8250,7 +8260,8 @@ def _deep_dive_body(script: str) -> str:
     return "\n".join(lines[start + 1:end])
 
 
-def storyboard_flow(script: str, roundup: list, plan: dict | None) -> dict | None:
+def storyboard_flow(script: str, roundup: list, plan: dict | None,
+                    theme: str = "") -> dict | None:
     """How the aired script kept to its storyboard; None without a plan.
 
     `roundup` is the applied plan order. Each entry's `turn` is the roundup turn
@@ -8264,7 +8275,8 @@ def storyboard_flow(script: str, roundup: list, plan: dict | None) -> dict | Non
     turns = [l for l in (body or "").splitlines() if _SPEAKER_TURN_RE.match(l.strip())]
     outlets = Counter(_article_source_name(a).lower() for a in roundup)
     pos = [_article_first_mention(a, turns,
-                                  match_source=outlets[_article_source_name(a).lower()] == 1)
+                                  match_source=outlets[_article_source_name(a).lower()] == 1,
+                                  theme=theme)
            for a in roundup]
     pairs = [(p, q) for p, q in zip(pos, pos[1:]) if p is not None and q is not None]
     stories = (plan.get("roundup") or {}).get("stories") or []
@@ -8310,7 +8322,7 @@ def storyboard_flow_line(script: str, roundup: list, plan: dict | None,
             f"folds kept {flow.get('folds_kept', 0)}/{flow.get('folds', 0)}")
 
 
-def check_roundup_order(script: str, ordered_articles: list) -> list:
+def check_roundup_order(script: str, ordered_articles: list, theme: str = "") -> list:
     """Find stories the script aired after a story from a later block.
 
     The block order handed to the prompt is advisory to a model that has its own
@@ -8340,7 +8352,8 @@ def check_roundup_order(script: str, ordered_articles: list) -> list:
         # the kicker to air late. Skipping them used to hide a bonus story that
         # opened the show ahead of the local block.
         pos = _article_first_mention(
-            a, turns, match_source=outlets[_article_source_name(a).lower()] == 1)
+            a, turns, match_source=outlets[_article_source_name(a).lower()] == 1,
+            theme=theme)
         if pos is not None:
             placed.append((pos, a))
 
@@ -8456,13 +8469,13 @@ def repair_roundup_order(script: str, ordered_articles: list,
 
 
 def repair_roundup_until_ordered(script: str, ordered_articles: list,
-                                 violations: list) -> tuple[str, list]:
+                                 violations: list, theme: str = "") -> tuple[str, list]:
     """Up to ROUNDUP_REPAIR_PASSES reorder calls; returns the script and what is
     still out of order. The first pass gets the plain prompt; later passes name
     the stories the last one left behind (2026-10-12: one pass, 2 → 2)."""
     for n in range(ROUNDUP_REPAIR_PASSES):
         script = repair_roundup_order(script, ordered_articles, violations if n else None)
-        violations = check_roundup_order(script, ordered_articles)
+        violations = check_roundup_order(script, ordered_articles, theme=theme)
         if not violations:
             break
     return script, violations
@@ -16313,7 +16326,7 @@ def run_script_stage() -> tuple[str, str] | None:
             # The prompt hands the model a fixed block order; it has been seen
             # resequencing anyway. Repair before the cold open so the teaser
             # describes the episode that actually airs.
-            _violations = check_roundup_order(script, news_articles)
+            _violations = check_roundup_order(script, news_articles, theme=today_theme)
             if _violations:
                 _worst = _violations[0]
                 print(f"🔀 Roundup out of order — {len(_violations)} story(ies) "
@@ -16322,7 +16335,7 @@ def run_script_stage() -> tuple[str, str] | None:
                       f"behind a rank-{_worst['blocked_by_rank']} story at turn "
                       f"{_worst['blocked_by_position']}; repairing...")
                 script, _violations = repair_roundup_until_ordered(
-                    script, news_articles, _violations)
+                    script, news_articles, _violations, theme=today_theme)
                 if _violations:
                     degrade("script/roundup-order",
                             f"{len(_violations)} story(ies) still aired after a later "
@@ -16332,9 +16345,11 @@ def run_script_stage() -> tuple[str, str] | None:
 
         _storyboard_aired = None  # the fallback; set before the block
         with segment("script/roundup-shape", critical=False):
-            print(roundup_shape_line(script, news_articles, deep_dive_articles, local_available))
+            print(roundup_shape_line(script, news_articles, deep_dive_articles, local_available,
+                                     theme=today_theme))
             print(theme_fit_line(news_articles, deep_dive_articles, _roundup_dropped))
-            _flow = storyboard_flow(script, _storyboard_roundup or news_articles, _storyboard_used)
+            _flow = storyboard_flow(script, _storyboard_roundup or news_articles, _storyboard_used,
+                                    theme=today_theme)
             print(storyboard_flow_line(script, [], None, flow=_flow))
             # A rejected plan aired the draft order: drawing that as "the plan" would
             # misplace every bridge after a fold, so the page shows no diagram.
