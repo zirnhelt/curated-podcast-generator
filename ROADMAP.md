@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-08-29..2026-12-14) — 1 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-08-29..2026-12-17) — 1 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -52,8 +52,8 @@ close one; it comes back only if the reviews raise it 2 more times._
       roundup-citation-alignment-drift-persists, where 3 of 15 stories drifted out of order on a
       prior run. The repair logic is insufficient; either increase retry attempts on sort
       failures or add a validation gate that blocks publish if any story lands in the wrong
-      temporal position. (signal `degraded:script/roundup-order`; seen in 2 reviews, latest
-      2026-12-14)
+      temporal position. (signal `degraded:script/roundup-order`; seen in 3 reviews, latest
+      2026-12-17)
 
 <!-- reviews:end -->
 

@@ -1,5 +1,357 @@
 [
   {
+    "date": "2026-12-17",
+    "title": "Episode Review — Indigenous Lands & Innovation, December 17, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-17.html",
+    "content_html": "<p class=\"meta\">Theme: Indigenous Lands &amp; Innovation. Focus: Language &amp; Culture (week 2 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/50006608232\">50006608232</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>3 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/roundup-echo</code> fell back. Search the run log for <code>Degraded 'script/roundup-echo'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"Phillips says nobody consulted provincial First Nations leaders first.\"</span></li>\n<li><strong><code>script/roundup-order</code> fell back. Search the run log for <code>Degraded 'script/roundup-order'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 9 story(ies) still aired after a later block after 2 repair passes</span> <span class=\"recur\">Recurring: on the roadmap, seen 8 nights.</span></li>\n<li><strong>Investigate.</strong><br><span class=\"evidence\">one subject aired in separate places: c-39, major projects, projects bill</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Focus fallback routed no stories and held three</h3>\n<p>The focus schedule asked for <code>Language &amp; Culture</code> this week, but only 1 article matched that focus, below the minimum of 2. The pipeline dropped the focus and used the base theme selection, so the episode ran on <code>Indigenous Lands &amp; Innovation</code> as configured. Focus routing released 0 articles and held 3, all for other focuses: 1 for <code>Mining &amp; Energy</code> and 2 for <code>Sky &amp; Cosmos</code>. Those three held stories are queued against future release dates, so the listener loses nothing tonight, but the Language &amp; Culture week produced no focused episode content.</p>\n<p>Consider lowering the minimum match threshold for this focus, or sourcing more articles for it before its cycle week, if a focus week is meant to change the episode.</p>\n\n<h3>Roundup and deep dive repeat each other and run out of order</h3>\n<p>The roundup pool kept 18 stories and the airtime budget cut 27 from the pool. The roundup opened on local stories, aired 10 locals against 9 available, and its three subjects were <code>c-39</code>, major projects and the projects bill. The deep dive covered the Cariboo, and its four sources are the same Bill C-39 coverage the roundup had just aired.</p>\n<p>Two checks failed after two repair passes. Three deep dive lines still retell the roundup, for example \"Phillips says nobody consulted provincial First Nations leaders first.\" Nine stories also still aired after a later block. The listener heard the same Bill C-39 facts twice, and the roundup's order did not match the storyboard's flow. Only 1 of 13 bridges between segments was named, and 14 roundup pairs were placed in plan order out of 17.</p>\n<p>The roundup and deep dive should draw on different subjects, or the deep dive prompt should be told which facts the roundup already covered, so it skips them. The roundup reorder step should also be retried or its output checked when it hits the token limit.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan closely, but the Cariboo beat's timing is muddled and the script adds the Quesnel pulp mill and Okanagan points the plan set aside or did not plan. The biggest gap is that the Tŝilhqot'in protocol beat is argued with a heavier counterweight than planned, shifting its weight.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>63</td></tr>\n<tr><td>Kept after dedup</td><td>52</td></tr>\n<tr><td>Held / released</td><td>0 released, 3 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:9, local:7, standalone:2</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.87, 3372 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 46% of the words</td></tr>\n<tr><td>Audio</td><td>21.4 min</td></tr>\n<tr><td>Audio size</td><td>19.6 MB</td></tr>\n<tr><td>Citations matched</td><td>13/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>323 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>90,948</td></tr>\n<tr><td>API calls</td><td>134 total: openai-tts 96 · claude 15 · cohere 7 · brave-search 6 · kagi-extract 6 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.23 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.75 at list price: OpenAI TTS $0.305 · Anthropic $0.226 · Brave Answers $0.164 · Brave Search $0.030 · Kagi Extract $0.024 · Cohere $0.005</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$8.26 left, about 28 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-17T10:06:11+00:00",
+    "metrics": {
+      "audio_minutes": 21.4,
+      "script_words": 3372,
+      "tell_hits": 0,
+      "roundup_cite_pct": 72.2,
+      "deep_dive_cite_pct": 50.0,
+      "cost_usd": 0.754,
+      "cost_by_service": {
+        "anthropic": 0.226,
+        "brave-search": 0.03,
+        "kagi-extract": 0.024,
+        "brave-answers": 0.164,
+        "cohere": 0.005,
+        "openai-tts": 0.305
+      },
+      "calls_by_service": {
+        "claude": 15,
+        "brave-search": 6,
+        "kagi-extract": 6,
+        "brave-answers": 4,
+        "cohere": 7,
+        "openai-tts": 96
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "3 things to look at before tomorrow's run.",
+      "theme": "Indigenous Lands & Innovation",
+      "kpis": [
+        [
+          "Episode",
+          "21.4 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,372",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "13/18 · 2/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.75",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~28 episodes",
+          "$8.26 estimated"
+        ],
+        [
+          "Done at",
+          "1:31 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/roundup-echo",
+          "todo": "script/roundup-echo fell back.",
+          "evidence": "degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"Phillips says nobody consulted provincial First Nations leaders first.\"",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/roundup-order",
+          "todo": "script/roundup-order fell back.",
+          "evidence": "degrade() row: 9 story(ies) still aired after a later block after 2 repair passes",
+          "minor": false,
+          "nights_seen": 8
+        },
+        {
+          "signal": "split-topic",
+          "todo": "Investigate.",
+          "evidence": "one subject aired in separate places: c-39, major projects, projects bill",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-14",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Small-Town Journalism",
+          "week": 5,
+          "of": 5,
+          "next": "Film & Screen",
+          "event": null
+        },
+        {
+          "date": "2026-12-15",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Forestry & Timber",
+          "week": 2,
+          "of": 4,
+          "next": "Mining & Energy",
+          "event": null
+        },
+        {
+          "date": "2026-12-16",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Remote Work & Broadband",
+          "week": 5,
+          "of": 5,
+          "next": "Maker & Repair",
+          "event": null
+        },
+        {
+          "date": "2026-12-17",
+          "day": "Thu",
+          "today": true,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Language & Culture",
+          "week": 2,
+          "of": 4,
+          "next": "Economic Development",
+          "event": null
+        },
+        {
+          "date": "2026-12-18",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildlife & Conservation",
+          "week": 2,
+          "of": 4,
+          "next": "Recreation & Backcountry Access",
+          "event": null
+        },
+        {
+          "date": "2026-12-19",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-20",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Sky & Cosmos",
+          "week": 1,
+          "of": 5,
+          "next": "The Living World",
+          "event": null
+        }
+      ],
+      "anchor": "The Quesnel pulp mill halt and community transition request",
+      "focus": {
+        "name": "Language & Culture",
+        "centred": false
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://newsriver.animikii.com/archive/absolutely-no-indigenous-consultation-on-bill-c-22/",
+          "title": "[Animikii News River] \"Absolutely no Indigenous consultation\" on Bill C-22",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://eaglefeathernews.com/2026/12/16/plan-aims-to-bring-natural-gas-to-21-saskatchewan-first-nations-without-service/",
+          "title": "[Eagle Feather News] Plan aims to bring natural gas to 21 Saskatchewan First Nations without service",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://globalnews.ca/news/12193714/bc-government-legal-policy-first-nations-lawsuits/",
+          "title": "[globalnews.ca] B.C. restores legal arguments in First Nations cases, including title claims",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/infocus/infocus-can-canada-end-homelessness-in-10-years/",
+          "title": "[APTN News] InFocus: Can Canada end homelessness in 10 years?",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/no-nation-building-without-first-nations-bill-c-39-becomes-law-as-leaders-denounce-permanent-powers/",
+          "title": "[APTN News] ‘No nation-building without First Nations’: Bill C-39 becomes law as leaders denounce permanent powers",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.canada.ca/en/crown-indigenous-relations-northern-affairs/news/2026/12/yukon-first-nations-government-of-yukon-and-government-of-canada-leaders-meet-for-the-intergovernmental-forum.html",
+          "title": "[news releases] Yukon First Nations, Government of Yukon, and Government of Canada leaders meet for the Intergovernmental Forum",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.smallfarmcanada.ca/news/growing-indigenous-food-and-farming-projects-in-ontario/",
+          "title": "[Small Farm Canada] Growing Food, Businesses and Opportunity in Northern Ontario",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://indiginews.com/news/okanagan-lake-sees-historic-lows-as-drought-looms/",
+          "title": "[IndigiNews] kɬúsx̌nítkʷ (Okanagan Lake) sees historic lows, as another year of drought looms",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theguardian.com/global-development/2026/dec/15/the-killings-began-in-guatemalas-rural-areas-now-the-whole-country-is-paying-for-ignoring-them",
+          "title": "[The Guardian Global Development] The killings began in Guatemala’s rural areas. Now the whole country is paying for ignoring them",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/some-senators-say-theyll-vote-against-major-projects-bill-c-39-if-its-not-amended/",
+          "title": "[APTN News] Some senators say they’ll vote against major projects Bill C-39 if it’s not amended",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://vancouversun.com/news/b-c-group-puts-constitutional-challenge-of-dripa-on-hold-for-6-months/",
+          "title": "[Vancouver Sun] B.C. group puts constitutional challenge of DRIPA on hold for six months",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theguardian.com/global-development/2026/dec/10/mining-the-holy-mountain-ecuadorians-fight-to-save-their-sacred-lands",
+          "title": "[The Guardian Global Development] Mining the holy mountain: Ecuadorians fight to save their sacred lands",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.thestar.com/news/canada/senators-pay-tribute-to-the-late-paul-martin/article_9b676b7d-d6d6-55d2-bd47-e3966c6c43dd.html",
+          "title": "[thestar.com] Canadian leaders detail Paul Martin's Indigenous legacy in new tributes",
+          "source": "",
+          "theme_pct": 90,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://atmos.earth/climate-solutions/solar-powered-canoes-amazon",
+          "title": "[The Daily Climate] The world's first solar river",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.elnacional.com/2026/12/mineria-ilegal-desplaza-al-narcotrafico-como-fuente-principal-de-financiamiento-de-grupos-armados-en-colombia-y-venezuela-segun-ong/",
+          "title": "[elnacional.com] Reports document illegal mining and armed networks in Latin America",
+          "source": "",
+          "theme_pct": 88,
+          "reason": "made room for a B.C. story",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Does a nation gain more power by building its own channels (data, land title, protocols, equity) or by asking for a seat at federal and provincial tables?",
+        "riley": "Nations should build their own channels, such as land title, data control, and written protocols, because the government can change rules without them and the seat is not reliably offered; a nation's own documented choices are a form of power the statute does not control.",
+        "casey": "Asking for a seat has a track record and building separate channels is untested; without funding, staffing, and binding legal recognition, nations' own channels remain requests that governments can override.",
+        "resolution": "They did not fully resolve the question; Riley argued the nations should write and hold their own records and protocols, while Casey accepted that such records are a real step but not a legal one, and they agreed the key open issue is what law would make a nation's protocol binding on the province.",
+        "topics": [
+          "Rescinded B.C. directives on First Nations litigation and the process gap",
+          "Federal C-39 fast-track bill, national interest designation, and consultation",
+          "Data sovereignty, water licensing, and the University of Washington data template",
+          "Tsilhqot'in climate partnerships and the binding force of nation protocols",
+          "Pisim equity proposals and the Quesnel Lhtako Gas spill case"
+        ],
+        "sources": [
+          {
+            "title": "Tŝilhqot’in Nation Partners with Peruvian Indigenous Community to fight climate change, protect water and continue Nation’s international solidarity and advocacy work",
+            "url": "https://tsilhqotin.ca/tsilhqotin-nation-partners-with-peruvian-indigenous-community-to-fight-climate-change-protect-water-and-continue-nations-international-solidarity-and-advocacy-work/"
+          },
+          {
+            "title": "Xeni Gwet’in chief asks Senate to slow down Bill C-39",
+            "url": "https://wltribune.com/2026/12/15/xeni-gwetin-chief-asks-senate-to-slow-down-bill-c-39-2/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Indigenous Lands & Innovation",
+    "signals": {
+      "degraded:script/roundup-echo": "degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"Phillips says nobody consulted provincial First Nations leaders first.\"",
+      "degraded:script/roundup-order": "degrade() row: 9 story(ies) still aired after a later block after 2 repair passes",
+      "split-topic": "one subject aired in separate places: c-39, major projects, projects bill"
+    }
+  },
+  {
     "date": "2026-12-16",
     "title": "Episode Review — Repair Culture & Practical Tech, December 16, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-16.html",
@@ -9091,298 +9443,5 @@
       "theme": "kept"
     },
     "theme": "Repair Culture & Practical Tech"
-  },
-  {
-    "date": "2026-11-17",
-    "title": "Episode Review — Working Lands & Industry, November 17, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-17.html",
-    "content_html": "<p class=\"meta\">Theme: Working Lands &amp; Industry. Focus: Forestry &amp; Timber (week 2 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/44043764969\">44043764969</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">one subject aired in separate places: farmers weigh</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Four held articles never aired on their focus day</h3>\n<p>Focus routing released 0 articles and held 4. Two were held for \"The Living World\" and two for \"Maker & Repair\", with target release dates of 2026-11-18 and 2026-11-22. None of the four reached an episode on this run. They remain in the queue for their focus days, so the cost to listeners tonight was zero stories from those focus slots, and the cost to the cycle is that the Maker & Repair and Living World weeks will carry a smaller pool than the schedule assumes.</p>\n<p>The forestry focus week (cycle week 2 of 4) released nothing from the focus routing itself, so the theme and local material carried the whole episode. Check whether the routing should release a minimum count when the focus day is not the current one.</p>\n\n<h3>Eighteen roundup stories kept, twenty-three cut, two deep dives</h3>\n<p>The roundup pool held 18 stories: 15 theme and 3 local. The airtime budget (NEWS_ROUNDUP_COUNT) dropped 23 from the pool, so the aired segment covered a fraction of what was curated. By design, the cut stories stay eligible for a later day. The deep dive pair was the Quesnel curtailment coverage, with the lead set to local under the Cariboo heading, which is where the debate question on who counts as affected by the curtailment came from.</p>\n<p>Of 5 local stories available, 3 aired, and the roundup opened on local material. Citation alignment in the roundup matched 11 of 18, while both deep-dive citations matched. The gap in the roundup is the one to watch: 7 unmatched citations in a segment of 15 planned pairs means some spoken claims are not tied to a source the listener can find.</p>\n<p>Change: review the roundup citation matching in the script-assembly step, since 11 of 18 is the weakest number on the page.</p>\n\n<h3>The first draft came in 753 words short and the expand pass fixed it</h3>\n<p>The first draft ran 2547 words against a target of 3400. It was sent back for one expand pass and shipped at 3223 words, which is still under target. Under the rule that a thin day is intended and only matters against SHORT_EPISODE_WORDS, this run is acceptable, but the gap shows the pool was not deep enough to fill the target without the expand pass. Casey's share of the deep-dive words was 48%, and the Casey-to-Riley voice ratio was 0.92, so the two voices stayed close to balanced.</p>\n<p>Two TTS takes came back shorter than their word count predicted. Each was retried once, and both retries stayed short. The longer take of each was kept, so no words were dropped from the audio, though the two takes may have been clipped at the source.</p>\n<p>Change: if the expand pass is the regular fix for thin days, raise the default pool size so the first draft reaches target without a second pass.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>64</td></tr>\n<tr><td>Kept after dedup</td><td>47</td></tr>\n<tr><td>Held / released</td><td>0 released, 4 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:15, local:3</td></tr>\n<tr><td>Deep dive</td><td>2 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.92, 3223 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 48% of the words</td></tr>\n<tr><td>Audio</td><td>19.6 min</td></tr>\n<tr><td>Audio size</td><td>18.0 MB</td></tr>\n<tr><td>Citations matched</td><td>11/18 roundup, 2/2 deep dive</td></tr>\n<tr><td>Feed</td><td>293 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>74,710</td></tr>\n<tr><td>API calls</td><td>126 total: openai-tts 95 · claude 12 · kagi-extract 6 · cohere 5 · brave-search 4 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.13 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.62 at list price: OpenAI TTS $0.277 · Brave Answers $0.164 · Anthropic $0.134 · Kagi Extract $0.024 · Brave Search $0.020 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-17T10:06:02+00:00",
-    "metrics": {
-      "audio_minutes": 19.6,
-      "script_words": 3223,
-      "tell_hits": 0,
-      "roundup_cite_pct": 61.1,
-      "deep_dive_cite_pct": 100.0,
-      "cost_usd": 0.621
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "1 thing to look at before tomorrow's run.",
-      "theme": "Working Lands & Industry",
-      "kpis": [
-        [
-          "Episode",
-          "19.6 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,223",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "11/18 · 2/2",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.62",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:29 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "split-topic",
-          "todo": "Investigate.",
-          "evidence": "one subject aired in separate places: farmers weigh",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-16",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 5,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-17",
-          "day": "Tue",
-          "today": true,
-          "theme": "Working Lands & Industry",
-          "focus": "Forestry & Timber",
-          "week": 2,
-          "of": 4,
-          "next": "Mining & Energy",
-          "event": null
-        },
-        {
-          "date": "2026-11-18",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 5,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-19",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Language & Culture",
-          "week": 2,
-          "of": 4,
-          "next": "Economic Development",
-          "event": null
-        },
-        {
-          "date": "2026-11-20",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Wildlife & Conservation",
-          "week": 2,
-          "of": 4,
-          "next": "Recreation & Backcountry Access",
-          "event": null
-        },
-        {
-          "date": "2026-11-21",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-22",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 5,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "How much should neighbours know about each other?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://vancouversun.com/news/local-news/federal-budgets-6-5-billion-commitment-to-forestry-comes-at-critical-time",
-          "title": "[Vancouver Sun] Federal budget&#039;s $6.5 billion commitment to forestry comes at &#039;critical time&#039;",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/fa-ltrapporten-ha-ga-ska-rdar-och-lajpyga-priser-va-cker-tankar-kring-uta-kad-lagring",
-          "title": "[dagenslantbruk.se] Swedish farmers weigh more grain storage after large 2025 harvest",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/sta-rre-gajpyrdar-va-xlar-upp-mindre-mja-lkfa-retag-planerar-att-la-gga-ner",
-          "title": "[dagenslantbruk.se] Larger Swedish dairy farms plan expansion as smaller farms consider closure",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.woodbusiness.ca/soft-demand-continues-despite-lower-prices-on-some-lumber-items/",
-          "title": "[Canadian Forest Industries] Soft demand continues despite lower prices on some lumber items",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/testing-the-potential-of-multi-species-cover-crops-in-potato-rotations-farming-forward/",
-          "title": "[RealAgriculture] Testing the potential of multi-species cover crops in potato rotations | Farming Forward",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://forestnet.com/kmc-max-unveils-first-machine-at-uruforest-prepares-for-operations-in-brazil/",
-          "title": "[Logging and Sawmilling Journal] KMC MAX Unveils First Machine at Uruforest, Prepares for Operations in Brazil - Forestnet",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/canadian-farmer-sentiment-shows-resilient-long-term-outlook-amid-input-cost-worries/",
-          "title": "[RealAgriculture] Canadian farmer sentiment shows resilient long-term outlook amid input cost worries",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.northernminer.com/news/resource-review-video-industry-needs-workers-power-cmi-says/1003897833/",
-          "title": "[The Northern Miner] Resource Review video: Industry needs workers, power, CIM says",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.dagenslantbruk.se/konjunkturen-pekar-brant-nerajpyt-i-lantbrukets-mat-och-energiproduktion",
-          "title": "[dagenslantbruk.se] Swedish farm confidence hits record low as costs squeeze producers",
-          "source": "",
-          "theme_pct": 95,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.farmanddairy.com/columns/corn-residue-grazing-save-winter-hay-with-post-harvest-field-forage/936719.html",
-          "title": "[farmanddairy.com] Farmers weigh grazing and feed-loss trade-offs for winter livestock",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.proplanta.de/agrar-nachrichten/agrarwirtschaft/macht-ki-im-stall-die-tierhaltung-besser_article1794462440.html",
-          "title": "[proplanta.de] EuroTier showcases AI cattle monitors as farmers weigh costs and welfare",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/canola-needs-a-stronger-demand-signal-within-the-cfr-says-copa/",
-          "title": "[RealAgriculture] Canola needs a stronger demand signal within the CFR, says COPA",
-          "source": "",
-          "theme_pct": 93,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.smallfarmcanada.ca/news/growing-barley-for-a-small-brewery/",
-          "title": "[Small Farm Canada] From Field to Tap: Growing Barley for a Small Brewery",
-          "source": "",
-          "theme_pct": 93,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.americanagnetwork.com/2026/11/10/usda-trims-corn-yield-stocks-in-november-wasde/",
-          "title": "[americanagnetwork.com] USDA cuts corn yield, tightens soybean stocks, lifts grain prices",
-          "source": "",
-          "theme_pct": 90,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.smallfarmcanada.ca/news/six-changes-could-help-alberta-farms-grow-agritourism/",
-          "title": "[Small Farm Canada] Six Changes Could Help Alberta Farms Grow Agritourism",
-          "source": "",
-          "theme_pct": 90,
-          "aired": true
-        }
-      ],
-      "deep_dive": {
-        "question": "Who should count as affected by the Quesnel River Pulp mill curtailment, and how should the affected circle be defined and supported?",
-        "riley": "The city's wide list of affected groups is the right starting point, the province's transition toolkit and the company's financial supports are real resources, and the missing piece is a published rule tying them together.",
-        "casey": "The affected circle is wider than the 90 payroll workers, the criteria and reviewers for who qualifies are unpublished, and the 'closure' versus 'curtailment' distinction may decide eligibility for transition support.",
-        "resolution": "They agreed that a published set of criteria should come first and that an outside reader is useful, but did not resolve who the outside reader would be or whether curtailment counts as closure under provincial rules; they left those as open questions for written answers from the ministry and the city.",
-        "topics": [
-          "Defining the affected circle beyond payroll workers",
-          "Curtailment versus closure and its effect on contracts and eligibility",
-          "Quesnel's tax-base dependence on heavy industry and council incentives",
-          "Provincial transition supports and the Community Transition Services eligibility question",
-          "Need for published criteria and an independent reviewer for the affected list"
-        ],
-        "sources": [
-          {
-            "title": "City of Quesnel requests provincial support following pulp mill curtailment",
-            "url": "https://quesnelobserver.com/2026/11/16/city-of-quesnel-requests-provincial-support-following-pulp-mill-curtailment/"
-          },
-          {
-            "title": "Quesnel requests Community Transition Services for those impacted by QRP curtailment",
-            "url": "https://www.mycariboonow.com/317438/news/forestry/city-requests-community-transition-services-for-those-impacted-by-qrp-curtailment/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "kept",
-      "theme": "kept"
-    },
-    "theme": "Working Lands & Industry"
   }
 ]
