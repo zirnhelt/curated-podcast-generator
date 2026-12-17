@@ -9407,6 +9407,25 @@ class TestEpisodeCuts:
         cuts = pg.episode_cuts(roundup, deep, dropped)
         assert [c["url"] for c in cuts] == ["https://f"]
 
+    def test_only_a_story_the_script_discusses_covers_a_cut(self):
+        # A picked C-39 story the script never told doesn't make a cut C-39 story covered.
+        import podcast_generator as pg
+        roundup = [{"title": "[APTN] Senators delay C-39 vote", "url": "https://a"},
+                   {"title": "[Hackaday] Lego photogrammetry scanner rig", "url": "https://h"}]
+        dropped = [{"title": "[Tyee] C-39 passes the Senate", "url": "https://b", "_theme_score": 50},
+                   {"title": "[Make] Photogrammetry scanner rig in Lego", "url": "https://c",
+                    "_theme_score": 40}]
+        script = ("**NEWS ROUNDUP**\n"
+                  "**RILEY:** Hackaday has a Lego photogrammetry scanner rig this week.\n")
+        cuts = pg.episode_cuts(roundup, [], dropped, script)
+        assert [c["url"] for c in cuts] == ["https://b"]
+
+    def test_a_released_article_drops_its_old_cluster_label(self):
+        import podcast_generator as pg
+        a = pg._relabel_for_day({"title": "Held story", "_topic_cluster": "cluster-1"},
+                                "Working Lands & Industry")
+        assert "_topic_cluster" not in a
+
     def test_capped(self):
         import podcast_generator as pg
         dropped = [{"title": str(i), "url": f"https://{i}", "_theme_score": i} for i in range(40)]

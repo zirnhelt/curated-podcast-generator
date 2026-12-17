@@ -5779,6 +5779,9 @@ def _relabel_for_day(article: dict, theme_name: str) -> dict:
     article['_is_bonus'] = article['_keyword_matches'] == 0
     article.pop('_theme_score', None)
     article.pop('_theme_score_raw', None)
+    # A cluster label numbers one run's clustering ("cluster-1" restarts every call):
+    # carried into today's run it names an unrelated story of today's.
+    article.pop('_topic_cluster', None)
     return article
 
 
@@ -8188,7 +8191,8 @@ def _story_aired(article: dict, on_air: list) -> bool:
                for b in on_air)
 
 
-def episode_cuts(roundup: list, deep_dive: list, dropped: list) -> list[dict]:
+def episode_cuts(roundup: list, deep_dive: list, dropped: list,
+                 script: str | None = None) -> list[dict]:
     """The articles the run passed over, for the reader to second-guess.
 
     `deep_dive`: on-theme candidates the deep dive did not use (`aired` when the roundup
@@ -8197,7 +8201,8 @@ def episode_cuts(roundup: list, deep_dive: list, dropped: list) -> list[dict]:
     Saturday's week recall, an election recall) is not a cut the reader can second-guess,
     so it gets no row (the producer, 2026-11-21). Nor is a story whose topic aired under
     another outlet's copy (`_story_aired`): the card listed the duplicate as skipped
-    (the producer, 2026-12-17). Pure Python over the run's own lists: no spend.
+    (the producer, 2026-12-17). With `script`, only articles the script discusses
+    count as aired for that test. Pure Python over the run's own lists: no spend.
     """
     def row(a: dict, kind: str, aired: bool = False) -> dict:
         if kind == "deep_dive":
@@ -8210,7 +8215,8 @@ def episode_cuts(roundup: list, deep_dive: list, dropped: list) -> list[dict]:
                 "reason": reason, **({"aired": True} if aired else {})}
 
     aired_urls = {a.get('url') for a in roundup}
-    on_air = list(roundup) + list(deep_dive)
+    on_air = ([a for a, said in match_articles_to_script(roundup, script) if said]
+              + [a for a, said in match_deep_dive_to_script(deep_dive, script) if said])
     unused = _unused_on_theme(roundup, deep_dive, dropped)
     seen = {a.get('url') for a in unused}
     passed = [a for a in unused if a.get('url') in aired_urls or not _story_aired(a, on_air)]
@@ -16441,7 +16447,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 research={"block": brave_context, "log": list(_RESEARCH_LOG)},
                 storyboard=_storyboard_used,
                 storyboard_aired=_storyboard_aired,
-                cuts=episode_cuts(news_articles, deep_dive_articles, _roundup_dropped),
+                cuts=episode_cuts(news_articles, deep_dive_articles, _roundup_dropped, script),
                 focus=focus_record(calendar_focus, today_focus, deep_dive_articles,
                                    fit=_FOCUS_FIT_STATE.get("fit")),
             )
