@@ -428,6 +428,20 @@ the frame's first sentence instead moved 65 and lost first stories told in it, s
 stays matchable; a frame that previews a later story in two real words (2026-12-11, "the
 biggest climate story") can still place it early.
 
+**The theme's own name places nothing either** (`theme=` on `_article_first_mention` and its
+three callers). On a themed day the frame and every theme story say the theme's words. On
+2026-12-17 (Indigenous Lands & Innovation) a Toronto Star headline on Paul Martin's Indigenous
+legacy, which never aired, shared "Paul" (the judge in the first local story) and "Indigenous"
+with that turn. The local stories after it read as aired behind a theme story: eight phantom
+misorders, one Sonnet pass that rewrote the roundup's bridges, a second truncated, and a
+degrade. Over 303 stored episodes (6,633 stories) dropping the theme's words moved 9
+placements: 7 off a wrong turn (one onto the story's own) and 2 off the story's own turn, where
+the headline shared one theme word and one rare word ("outages" + "tech", "advocates" +
+"indigenous"). The alternatives measured worse: discounting any word in a quarter of the turns
+lost 3 real placements to fix 10, a proximity window or whole-name matching moved 60+, and
+dropping a two-word match whose turn another story already claims moved 169. A false placement
+rewrites the roundup; a lost one only goes unchecked, so the trade stands.
+
 **Blocks decide what airs together; `_sequence_roundup` decides the order inside one.** The
 discipline clustering above ran on the tail alone — `local` and `theme` were sorted by
 place-name density and keyword density respectively, neither of which says anything about what
