@@ -963,6 +963,15 @@ fails airs the first draft too and `degrade()`s `script/cold-open` (CodeRabbit o
 repeated greeting still takes the one retry first. The 90-word drop is unchanged. Cost: one Haiku call (~$0.001) on about 3 mornings in
 8, about $0.01 a month.
 
+**A repeated greeting takes the retry at any length (2026-12-18).** "Takes the one retry first"
+held only up to the 90-word cap: a draft over it went straight to the length branch. On 12-18 the
+first draft ran 98 words, so the retry was the plain `COLD_OPEN_SHORTER` note, which says nothing
+about the greeting, and the 81-word answer opened "Good to have you on a crisp Friday morning",
+the 12-14 greeting's first words: it aired and `script/cold-open-greeting` degraded. The greeting
+note (`COLD_OPEN_FRESH_GREETING`) already restates 45-70 words, so one retry now asks for both. A
+retry still over the cap drops the cold open and `degrade()`s `script/cold-open`, as before. No new
+call.
+
 ## Technical stories in plain language (2026-12-03, the producer's call)
 
 With the Repair-day floor the producer asked for the deeply technical stories to be told in more
