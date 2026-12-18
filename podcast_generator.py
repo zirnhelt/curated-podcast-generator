@@ -6366,9 +6366,12 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
             host, text = m.group(1), ' '.join(m.group(2).split())
             word_count = len(text.split())
             repeated = _repeated_greeting(text, recent_greetings)
-            if word_count <= COLD_OPEN_MAX_WORDS and repeated and attempt == 1:
+            if repeated and attempt == 1:
                 # The producer, 2026-11-30: the greeting had grown short and empty.
-                # One more try, naming the words it repeated.
+                # One more try, naming the words it repeated. A draft over the cap
+                # takes this try too: it restates 45-70 words, and on 2026-12-18 a
+                # 98-word draft got the plain shorter try instead, and that came back
+                # with the repeated greeting, which aired.
                 print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
                 content = prompt + COLD_OPEN_FRESH_GREETING.format(opening=_cold_open_greeting(text))
                 continue

@@ -8575,6 +8575,25 @@ class TestRecentColdOpens:
         assert "45-70 words" in pg.COLD_OPEN_FRESH_GREETING
         assert "one detail" in pg.COLD_OPEN_FRESH_GREETING and "not a list" in pg.COLD_OPEN_FRESH_GREETING
 
+    def test_a_long_draft_that_repeats_a_greeting_gets_the_greeting_try(self, tmp_path, monkeypatch,
+                                                                         clean_segments):
+        """2026-12-18: a 98-word draft took the plain shorter try, and the shorter
+        draft kept the repeated greeting, which aired with a degrade."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        from datetime import timedelta
+        yesterday = (pg.get_pacific_now().date() - timedelta(days=1)).isoformat()
+        self._write(tmp_path, yesterday, "Hey there, good to have you. Today we've got orcas. Stay with us.")
+        long_draft = "**RILEY:** Hey there, morning. " + "Moose on the road today. " * 20
+        client = self._teasers(monkeypatch, long_draft,
+                               "**RILEY:** First snow on the Horsefly road. Today we've got moose.")
+        with segment("script/cold-open", critical=False):
+            result = pg.generate_cold_open(_WELCOME_SCRIPT, "Gear, Gadgets & Practical Tech")
+        retry = client.messages.create.call_args_list[1].kwargs["messages"][0]["content"]
+        assert retry.endswith(pg.COLD_OPEN_FRESH_GREETING.format(opening="hey there morning"))
+        assert result.startswith("**COLD OPEN**\n**RILEY:** First snow on the Horsefly road.")
+        assert all(r["status"] != "degraded" for r in clean_segments)
+
     def test_the_prompt_asks_for_a_greeting_with_something_in_it(self):
         import config_loader
         template = config_loader.load_prompts_config()["cold_open_generation"]["template"]
