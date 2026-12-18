@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-08-29..2026-12-17) — 1 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-08-29..2026-12-18) — 2 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -54,6 +54,15 @@ close one; it comes back only if the reviews raise it 2 more times._
       failures or add a validation gate that blocks publish if any story lands in the wrong
       temporal position. (signal `degraded:script/roundup-order`; seen in 3 reviews, latest
       2026-12-17)
+- [ ] **The cold open repeated a recent greeting and weather-and-focus opener.** On 2026-12-05
+      the cold open repeated a recent greeting, "snow's on the cariboo roofs and it's friday so
+      we're on wildfire and climate resilience", and the pipeline flagged it and asked once
+      more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of
+      1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's
+      opener. Closing this would mean adding an instruction to the cold-open prompt to avoid
+      reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive
+      episodes. (signal `degraded:script/cold-open-greeting`; seen in 2 reviews, latest
+      2026-12-18)
 
 <!-- reviews:end -->
 

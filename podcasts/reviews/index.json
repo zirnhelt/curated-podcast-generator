@@ -1,5 +1,350 @@
 [
   {
+    "date": "2026-12-18",
+    "title": "Episode Review — Wild Spaces & Outdoor Life, December 18, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-18.html",
+    "content_html": "<p class=\"meta\">Theme: Wild Spaces &amp; Outdoor Life. Focus: Wildfire &amp; Climate Resilience (moved from Wildlife &amp; Conservation, week 2 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/50253590593\">50253590593</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/cold-open-greeting</code> fell back. Search the run log for <code>Degraded 'script/cold-open-greeting'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: the cold open still repeats a greeting from the past week: 'good to have you with us on a crisp december monday'</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Primary run failed to reach the speaker; the fallback ran instead</h3>\n<p>The rejected primary path cannot be read from the facts beyond this: the primary run at 1:05 AM Pacific completed with a success conclusion, and the run log is attributed to it. The fallback runs at 2:05 AM and 3:05 AM Pacific were scheduled behind it. This review is running inside Fallback 2, so the pipeline did not depend on a single trigger tonight.</p>\n\n<h3>The YouTube upload is processed and public, but the cold open repeated last week's greeting</h3>\n<p>The video uploaded from run 50253590593 reports <code>ok</code>, processed and public, so it is watchable. The script's cold open still reads \"good to have you with us on a crisp december monday\", a greeting from the past week, and the cold open ran 98 words, which triggered a single request for a shorter version. The facts do not show whether that shorter version was produced. Change the cold-open prompt so it stops reusing the prior week's greeting and enforces a length ceiling on the first pass rather than asking once after the fact.</p>\n\n<h3>Thin day: 3,038-word first draft expanded to 3,452 words, under the 3,400 target</h3>\n<p>The first draft came in under target at 3,038 words and went back for one expand pass. The shipped script is 3,452 words, which is above the 3,400 target. Of the 18 stories kept for the roundup pool, 34 were cut by the airtime budget, which is by design. The local stories were the only ones that could not wait: the roundup opened on a local story and aired 3 of the 2 available. Nothing in the facts marks that as a problem, but a short candidate pool on a Monday is the condition to watch if this recurs.</p>\n\n<h3>Two short TTS takes, one still short after retry</h3>\n<p>Two TTS takes came back shorter than their word count predicted. Each was retried once, and one retry remained short. The longer take was kept, so the episode lost no content. Nothing in the facts shows the cause; treat it as a pattern to monitor rather than a fault to fix tonight.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode keeps the central question, the stances and the landing, but it adds a lot the plan did not plan, including Quesnel mill funding, the Pear Lake and Santarém decree tangents, shared-tank and insurance points, and the Peachland cost details. Several roundup stories are merged or dropped, and the Cariboo beat is delivered as a summary rather than the planned Environment Canada evidence.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>82</td></tr>\n<tr><td>Kept after dedup</td><td>61</td></tr>\n<tr><td>Held / released</td><td>0 released, 4 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:12, community_life:3, local:2, kicker:1</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.67, 3452 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 38% of the words</td></tr>\n<tr><td>Audio</td><td>21.3 min</td></tr>\n<tr><td>Audio size</td><td>19.5 MB</td></tr>\n<tr><td>Citations matched</td><td>14/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>324 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>91,046</td></tr>\n<tr><td>API calls</td><td>125 total: openai-tts 96 · claude 12 · cohere 7 · brave-search 4 · brave-answers 4 · kagi-extract 2</td></tr>\n<tr><td>Anthropic cost</td><td>$0.14 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.64 at list price: OpenAI TTS $0.301 · Brave Answers $0.164 · Anthropic $0.143 · Brave Search $0.020 · Kagi Extract $0.008 · Cohere $0.005</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$7.96 left, about 27 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-18T10:06:25+00:00",
+    "metrics": {
+      "audio_minutes": 21.3,
+      "script_words": 3452,
+      "tell_hits": 0,
+      "roundup_cite_pct": 77.8,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.641,
+      "cost_by_service": {
+        "anthropic": 0.1428,
+        "kagi-extract": 0.008,
+        "brave-search": 0.02,
+        "brave-answers": 0.164,
+        "cohere": 0.005,
+        "openai-tts": 0.3008
+      },
+      "calls_by_service": {
+        "claude": 12,
+        "kagi-extract": 2,
+        "brave-search": 4,
+        "brave-answers": 4,
+        "cohere": 7,
+        "openai-tts": 96
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "1 thing to look at before tomorrow's run.",
+      "theme": "Wild Spaces & Outdoor Life",
+      "kpis": [
+        [
+          "Episode",
+          "21.3 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,452",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "14/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.64",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~27 episodes",
+          "$7.96 estimated"
+        ],
+        [
+          "Done at",
+          "1:30 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/cold-open-greeting",
+          "todo": "script/cold-open-greeting fell back.",
+          "evidence": "degrade() row: the cold open still repeats a greeting from the past week: 'good to have you with us on a crisp december monday'",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-14",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Small-Town Journalism",
+          "week": 5,
+          "of": 5,
+          "next": "Film & Screen",
+          "event": null
+        },
+        {
+          "date": "2026-12-15",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Forestry & Timber",
+          "week": 2,
+          "of": 4,
+          "next": "Mining & Energy",
+          "event": null
+        },
+        {
+          "date": "2026-12-16",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Remote Work & Broadband",
+          "week": 5,
+          "of": 5,
+          "next": "Maker & Repair",
+          "event": null
+        },
+        {
+          "date": "2026-12-17",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Language & Culture",
+          "week": 2,
+          "of": 4,
+          "next": "Economic Development",
+          "event": null
+        },
+        {
+          "date": "2026-12-18",
+          "day": "Fri",
+          "today": true,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildlife & Conservation",
+          "week": 2,
+          "of": 4,
+          "next": "Recreation & Backcountry Access",
+          "event": null
+        },
+        {
+          "date": "2026-12-19",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-20",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Sky & Cosmos",
+          "week": 1,
+          "of": 5,
+          "next": "The Living World",
+          "event": null
+        }
+      ],
+      "anchor": "The Quesnel pulp mill halt and community transition request",
+      "focus": {
+        "name": "Wildfire & Climate Resilience",
+        "centred": true,
+        "moved_from": "Wildlife & Conservation"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://eldeber.com.bo/pais/brasil-crea-refugio-vida-silvestre-consolida-corredor-biologico-bolivia_1796932616",
+          "title": "[eldeber.com.bo] Brazil creates 45,000-hectare refuge and completes a corridor with Bolivia",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.piquenewsmagazine.com/must-reads/new-organization-aims-to-reduce-human-bear-conflicts-in-squamish-13125551",
+          "title": "[Pique Newsmagazine] New organization aims to reduce human-bear conflicts in Squamish",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months",
+          "title": "[carbonbrief.org] Climate change raises severe bleaching risk for 77% of key coral reefs",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://globalnews.ca/news/12194073/stanley-park-storm-20-years/",
+          "title": "[Global News] 20 years since damaging storm levelled 41 hectares of Stanley Park forest",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.outsideonline.com/outdoor-adventure/environment/navajo-nation-grand-canyon-confluence-protections/",
+          "title": "[Outside Online] Navajo Nation Wins a Decade-Long Fight to Protect a Sacred Grand Canyon Site",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.canada.ca/en/environment-climate-change/news/2026/12/canadas-top-10-weather-stories-of-2026.html",
+          "title": "[canada.ca] Environment Canada lists wildfires, floods and record weather across 2026",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nst.com.my/opinion/columnists/2026/12/1599703/weather-phenomenon-el-nino-begins-impact-world",
+          "title": "[nst.com.my] Peru forecasts exceptional coastal El Niño and extreme rains through March",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261213004712.htm",
+          "title": "[ScienceDaily] Offshore wind farms are quietly reshaping the ocean floor on a massive scale",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/kelving-waves-from-the-super-el-nino-are-about-to-push-californias-sea-levels-even-higher/",
+          "title": "[Scientific American] Kelvin waves from the Super El Niño are about to push California’s sea levels even higher",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/News/2026/12/16/BC-Trees-Chipped-Burned-Japan/",
+          "title": "[The Tyee] BC Trees Are Being Chipped and Burned in Japan",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.dhakatribune.com/bangladesh/foreign-affairs/427188/shama-obaed-both-bangladesh-india-risk-losses",
+          "title": "[dhakatribune.com] Bangladesh warns it may seek UN help as Ganges treaty expires",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.power-technology.com/news/masdar-ppa-400mw-floating-solar-plant-sarawak/",
+          "title": "[power-technology.com] Masdar signs deal for 400MW floating solar plant in Malaysia",
+          "source": "",
+          "theme_pct": 88,
+          "reason": "over the 3-story cap for one subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.nytimes.com/2026/12/09/climate/hottest-november-global-warming.html",
+          "title": "[NYT Top Stories] Global Warming Surpassed a Grim Marker in November",
+          "source": "",
+          "theme_pct": 88,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.scientificamerican.com/article/heres-how-to-read-the-greatest-map-of-our-galaxy-ever-made/",
+          "title": "[Scientific American] 2026 gave us the greatest map of our galaxy ever. Here’s how to read it",
+          "source": "",
+          "theme_pct": 88,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.piquenewsmagazine.com/must-reads/inside-an-audacious-canadian-planet-hunters-search-for-the-next-jupiter-13145836",
+          "title": "[Pique Newsmagazine] Inside an audacious Canadian planet hunter's search for the next Jupiter",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "over the airtime budget",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Does a household or community fare better in wildfire and water emergencies with its own self-reliant system or with a larger shared public system, and who is accountable when each fails?",
+        "riley": "Local and self-reliant systems, like a household backup or a community brigade, do the most good in the critical first hours of a fire and can be made accountable through budget lines, scheduled testing, and shared tanks that turn private assets into neighbourhood resources.",
+        "casey": "Local systems are only as good as their named owners, funding and tests, and they fail on scenarios they were not built for, such as long fires, prolonged drought, and unclear legal liability; without these, a local plan is just another promise.",
+        "resolution": "The hosts did not reach a final verdict; Riley proposed shared tanks, named owners, and scheduled backup tests, while Casey argued that shared systems raise unresolved liability questions. They closed by leaving open whether a single named public body or the local operators themselves should be responsible for testing and answering when local backups fail.",
+        "topics": [
+          "Household fire backup systems such as ARMAC and their dependence on scenario assumptions",
+          "Community fire brigades in Brazil's Amazon, government support, and funding sustainability",
+          "Soil moisture sensing with cosmic ray neutron technology and its accuracy limits",
+          "Drought, water storage, and the Peachland Lake and Brenda mine water proposal",
+          "Accountability, budget lines, testing schedules, and liability for local and shared emergency systems"
+        ],
+        "sources": [
+          {
+            "title": "Cosmic ray neutron sensors sound like sci-fi. They're real and a boon to humans",
+            "url": "https://www.npr.org/2026/12/14/nx-s1-6019128/water-drought-climate-change-cosmic-ray-neutron-sensors"
+          },
+          {
+            "title": "Peachland explores using treated water from Brenda mine to bolster supply",
+            "url": "https://globalnews.ca/news/12197476/peachland-brenda-mine-treated-water-supply/"
+          },
+          {
+            "title": "An Automated Wildfire Defense System",
+            "url": "https://hackaday.com/2026/12/17/an-automated-wildfire-defense-system/"
+          },
+          {
+            "title": "Amazon volunteer brigade battles five-kilometer fire as drought worsens",
+            "url": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Wild Spaces & Outdoor Life",
+    "signals": {
+      "degraded:script/cold-open-greeting": "degrade() row: the cold open still repeats a greeting from the past week: 'good to have you with us on a crisp december monday'"
+    }
+  },
+  {
     "date": "2026-12-17",
     "title": "Episode Review — Indigenous Lands & Innovation, December 17, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-17.html",
@@ -9139,309 +9484,5 @@
       "theme": "kept"
     },
     "theme": "Indigenous Lands & Innovation"
-  },
-  {
-    "date": "2026-11-18",
-    "title": "Episode Review — Repair Culture & Practical Tech, November 18, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-18.html",
-    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Maker &amp; Repair (week 1 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/44264007315\">44264007315</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no Cariboo story or angle</span></li>\n<li><strong><code>script/roundup-echo</code> fell back. Search the run log for <code>Degraded 'script/roundup-echo'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"Same card, different software on the Arc A750: local AI went from about 19 to 22 tokens per sec</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two segments aired under budget and one more retry came back short</h3>\n<p>The first draft of the script came in at <code>2940</code> words against a target of <code>3400</code>, so it was sent back for one expand pass. The shipped script is <code>3767</code> words. The pipeline did not truncate to hit the target; it accepted the overage.</p>\n<p>Four TTS takes came back shorter than their word count predicts. Each was retried once, and <code>3</code> of those retries were still short. The longer take of each pair was kept, so nothing was dropped from the episode, but those three segments may run quieter or faster than the rest. The audio itself is the place to check.</p>\n\n<h3>The roundup opened on local news and the deep dive drifted from its charter</h3>\n<p>The roundup pool kept <code>18</code> stories, <code>14</code> on theme and <code>4</code> local. The airtime budget cut <code>34</code> stories from the pool. All <code>4</code> local stories aired, and the roundup opened with them. The deep dive led on a charter-aligned item (p100), but the script still retold roundup material: <code>3</code> deep dive lines repeated the roundup after polish, including the Arc A750 tokens-per-second example. This is a script-level overlap the polish pass did not remove.</p>\n<p>The local-first opening is the designed behaviour, and the cut stories remain in the pool for a later day. The deep dive overlap is the item to act on: tighten the deep dive prompt so it does not re-explain roundup items, or add a check that rejects deep dive sentences that repeat a roundup card's specific figures.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>68</td></tr>\n<tr><td>Kept after dedup</td><td>57</td></tr>\n<tr><td>Held / released</td><td>2 released, 3 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:14, local:4</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.87, 3767 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 47% of the words</td></tr>\n<tr><td>Audio</td><td>22.1 min</td></tr>\n<tr><td>Audio size</td><td>20.2 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 3/4 deep dive</td></tr>\n<tr><td>Feed</td><td>294 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>85,334</td></tr>\n<tr><td>API calls</td><td>146 total: openai-tts 112 · claude 11 · brave-search 8 · kagi-extract 6 · cohere 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.16 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.72 at list price: OpenAI TTS $0.323 · Anthropic $0.165 · Brave Answers $0.164 · Brave Search $0.040 · Kagi Extract $0.024 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-18T10:06:32+00:00",
-    "metrics": {
-      "audio_minutes": 22.1,
-      "script_words": 3767,
-      "tell_hits": 0,
-      "roundup_cite_pct": 83.3,
-      "deep_dive_cite_pct": 75.0,
-      "cost_usd": 0.719
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "2 things to look at before tomorrow's run.",
-      "theme": "Repair Culture & Practical Tech",
-      "kpis": [
-        [
-          "Episode",
-          "22.1 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,767",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "15/18 · 3/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.72",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:34 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "deep-dive-non-local",
-          "todo": "Investigate.",
-          "evidence": "the deep dive had no Cariboo story or angle",
-          "minor": false,
-          "nights_seen": 0
-        },
-        {
-          "signal": "degraded:script/roundup-echo",
-          "todo": "script/roundup-echo fell back.",
-          "evidence": "degrade() row: 3 deep dive line(s) still retell the roundup after polish, e.g. \"Same card, different software on the Arc A750: local AI went from about 19 to 22 tokens per sec",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-16",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 5,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-17",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Forestry & Timber",
-          "week": 2,
-          "of": 4,
-          "next": "Mining & Energy",
-          "event": null
-        },
-        {
-          "date": "2026-11-18",
-          "day": "Wed",
-          "today": true,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 5,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-19",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Language & Culture",
-          "week": 2,
-          "of": 4,
-          "next": "Economic Development",
-          "event": null
-        },
-        {
-          "date": "2026-11-20",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Wildlife & Conservation",
-          "week": 2,
-          "of": 4,
-          "next": "Recreation & Backcountry Access",
-          "event": null
-        },
-        {
-          "date": "2026-11-21",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-22",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 5,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "How much should neighbours know about each other?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://boingboing.net/2026/11/12/fountain-pen-fulu-smart-tv-spyware-dmca.html",
-          "title": "[Boing Boing] A dumb copyright law makes it illegal to remove the spyware from your own TV",
-          "source": "",
-          "theme_pct": 100,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.zdnet.com/home-and-office/home-assistant-connect-aux-2-hardware-older-tech-smart/",
-          "title": "[ZDNet] This tiny box gives your older tech smart home superpowers – and it’s only $69",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.ifixit.com/News/120317/homeview-teardown-a-surprising-step-backward",
-          "title": "[iFixit] HomeView Teardown: A Surprising Step Backward",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.engadget.com/2313927/13-year-old-solving-solar-panel-limitation/",
-          "title": "[Engadget] How one 13-year-old is helping solve a huge solar panel limitation",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/11/ev-batteries-are-proving-hardier-than-expected/",
-          "title": "[Hackaday] EV Batteries Are Proving Hardier Than Expected",
-          "source": "",
-          "theme_pct": 98,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.tomshardware.com/3d-printing/mechatronics-student-builds-3d-printer-made-from-92-percent-lego-for-less-than-usd180-lego-leadscrews-and-print-bed-can-print-a-decent-benchy-in-1-25-hours",
-          "title": "[Tom's Hardware] Mechatronics student builds 3D printer made from 92% LEGO for less than $180",
-          "source": "",
-          "theme_pct": 98,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/16/making-a-universal-self-centering-tap-wrench/",
-          "title": "[Hackaday] Making a Universal, Self-Centering Tap Wrench",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.xda-developers.com/ollama-was-holding-back-my-weak-intel-arc-gpu/",
-          "title": "[XDA Developers] Ollama was holding back my \"weak\" Intel GPU, and one swap turned it into a solid local AI setup",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.adafruit.com/2026/11/14/my-300-embroidery-machine-needed-a-subscription-so-i-built-my-own-app/",
-          "title": "[Adafruit Blog] My $300 embroidery machine needed a subscription, so I built my own app",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.xda-developers.com/i-put-20-usb-hub-in-car-now-my-dash-cam-phone-android-auto-all-run-off-one-port/",
-          "title": "[XDA Developers] I put a $20 USB hub in my car, and now my dash cam, phone, and Android Auto all run off one port",
-          "source": "",
-          "theme_pct": 95,
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.tomshardware.com/3d-printing/3d-printing-developer-creates-self-hostable-non-planar-printing-slicer-pancakeslicer-makes-non-planar-3d-printing-accessible-potentially-leading-to-rapid-community-development",
-          "title": "[Tom's Hardware] 3D printing dev’s free tool unlocks curved printing along all three axes",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/17/custom-firmware-for-fortinet-fortigate-60-firewall-router/",
-          "title": "[Hackaday] Custom Firmware for Fortinet FortiGate 60 Firewall/Router",
-          "source": "",
-          "theme_pct": 92,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.howtogeek.com/the-operating-system-that-almost-beat-windows-and-why-you-have-probably-never-heard-of-it/",
-          "title": "[How-To Geek] The operating system that almost beat Windows (and why you've probably never heard of it)",
-          "source": "",
-          "theme_pct": 92,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.adafruit.com/2026/11/16/open-source-3d-printer-built-mostly-from-lego/",
-          "title": "[Adafruit Blog] Open-source 3D printer built mostly from LEGO",
-          "source": "",
-          "theme_pct": 92,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.bambulab.com/h2d-h2c-and-x2d-will-support-hybrid-printing-with-multi-orifice-nozzles/",
-          "title": "[Bambu Lab Blog] H2D, H2C and X2D will support hybrid printing with multi-orifice nozzles",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "Should consumers expect new products from repair-friendly companies to be as easy to open and repair as older models, and what can buyers, makers, and local communities do when they are not?",
-        "riley": "Repairability is a judgment that teardowns make public, and open designs, skill-building, and local repair logs can shift buying behavior and pressure companies toward repairable products; a regression like HomeView is not proof the company cannot build repairable devices.",
-        "casey": "Teardowns report on screws and glue but cannot show intent or future improvement, and the buyer usually decides before any teardown appears; open designs and local logs depend on skills, budgets, and maintainers that are rarely secured in practice.",
-        "resolution": "They did not reach agreement. Riley held that teardowns, open designs, and local logs create useful public records and buying signals, while Casey held that the buyer's choice is made before those records appear and that maintenance, budgets, and skill retention remain unresolved. They ended by leaving the question open of who should be accountable for warning buyers about regressions and whether ",
-        "topics": [
-          "Apple HomeView teardown and repairability regression",
-          "Copyright law (DMCA) as a barrier to repairing and modifying devices",
-          "Open-source and low-cost DIY hardware such as the bioprinter, Hydra ceramic printer, and LEGO-based Studprint",
-          "Maintenance, skill retention, and budgeting for local repair and maker projects",
-          "Vendor subscriptions, firmware, and open-source workarounds like ZigZag and llama.cpp"
-        ],
-        "sources": [
-          {
-            "title": "iFixit’s Apple HomeView teardown reveals a device that will be difficult to repair",
-            "url": "https://www.theverge.com/tech/1036045/ifixit-teardown-apple-homeview-smart-home-hub"
-          },
-          {
-            "title": "3D Printing a Tank Is Both Easier and More Challenging Than You Think",
-            "url": "https://www.hackster.io/news/3d-printing-a-tank-is-both-easier-and-more-challenging-than-you-think-1818b00ba8a5"
-          },
-          {
-            "title": "Modified Ender 3 becomes a $450 bioprinter for 3D printing engineered living materials",
-            "url": "https://www.tomshardware.com/3d-printing/university-of-rochester-researchers-made-a-3d-bioprinter-from-a-modified-ender-3-usd450-bioprinter-makes-engineered-living-material-research-accessible"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "kept",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "kept"
-    },
-    "theme": "Repair Culture & Practical Tech"
   }
 ]
