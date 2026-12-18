@@ -130,13 +130,8 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-09",
-        "clue": "community-trust:~ \u2014 shifts from solo builder to shared local record",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-12-17",
-        "clue": "structural-lens:+ \u2014 Insists title sits in Constitution, not policy memos",
+        "date": "2026-12-18",
+        "clue": "community-trust:~ \u2014 shared tank idea adds neighbourhood nuance",
         "occurrences": 2
       },
       {
@@ -310,11 +305,6 @@
     "personality_clues": [
       {
         "date": "2026-10-24",
-        "clue": "evidence-bar:+ Insists the record, not the margin, proves trust",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-24",
         "clue": "community-trust:~ Familiarity cuts both ways, enabling or hiding failures",
         "occurrences": 1
       },
@@ -449,13 +439,18 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-17",
-        "clue": "evidence-bar:+ \u2014 Repeatedly demands funding, timelines, and maintenance-line proof",
-        "occurrences": 1
+        "date": "2026-12-18",
+        "clue": "evidence-bar:+ \u2014 demands verified numbers, sensor limits, test standards",
+        "occurrences": 2
       },
       {
         "date": "2026-12-17",
         "clue": "pilot-skepticism:x \u2014 Concedes some nations' yes still counts as choice",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-18",
+        "clue": "funding-risk:+ \u2014 keeps asking who pays year three",
         "occurrences": 1
       }
     ],

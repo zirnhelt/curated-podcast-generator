@@ -1,46 +1,4 @@
 {
-  "2026-11-12": {
-    "timestamp": 1794471502.008691,
-    "topics": [
-      "[The Northern Miner] Mining companies raise $2.4B in a month",
-      "[APTN News] Chiefs question motive behind Indian Act talks a",
-      "[thehub.ca] Canada's budget due Thursday as First Nations se",
-      "[The Guardian Global Development] \u2018We said no, no, no, but t",
-      "[The Tyee] The Mystery of the Vital, Vanishing Cottonwoods",
-      "[My Cariboo Now] Esk\u2019etemc First Nation election this weeken",
-      "AI",
-      "innovation"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-12",
-    "focus": "governance-title",
-    "focus_name": "Governance, Title & Treaty"
-  },
-  "2026-11-13": {
-    "timestamp": 1794557796.458566,
-    "topics": [
-      "[Williams Lake Tribune] Cariboo Regional District Area Direc",
-      "[My Cariboo Now] Cariboo Chilcotin Forestry Forum looks to s",
-      "[Williams Lake Tribune] Indigenous-led joint venture west of",
-      "[My Cariboo Now] Quesnel health service delivery area contin",
-      "[Quesnel Cariboo Observer] PHOTOS: 2026 Remembrance Day cere",
-      "[The Tyee] After a Megafire, Clinton Faces Floods and Landsl",
-      "AI",
-      "infrastructure"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-13",
-    "focus": "recreation-access",
-    "focus_name": "Recreation & Backcountry Access"
-  },
   "2026-11-14": {
     "timestamp": 1794644157.492566,
     "topics": [
@@ -737,5 +695,26 @@
     "date": "2026-12-17",
     "focus": "language-culture",
     "focus_name": "Language & Culture"
+  },
+  "2026-12-18": {
+    "timestamp": 1797581832.240316,
+    "topics": [
+      "[Quesnel Cariboo Observer] Quesnel citizens lends voice to H",
+      "[My Cariboo Now] Avalanche Canada puts out warning as northe",
+      "[eldeber.com.bo] Brazil creates 45,000-hectare refuge and co",
+      "[Ideal Home (Country Homes & Interiors)] 5 things experts wa",
+      "[ScienceDaily] Offshore wind farms are quietly reshaping the",
+      "[NPR Health News] Cosmic ray neutron sensors sound like sci-",
+      "[Global News] Peachland explores using treated water from Br",
+      "[Hackaday] An Automated Wildfire Defense System"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-18",
+    "focus": "wildfire-resilience",
+    "focus_name": "Wildfire & Climate Resilience"
   }
 }

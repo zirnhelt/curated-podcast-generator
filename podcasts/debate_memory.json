@@ -1,60 +1,4 @@
 {
-  "2026-09-18": {
-    "timestamp": 1789719595.867741,
-    "date": "2026-09-18",
-    "theme": "Wild Spaces & Outdoor Life",
-    "focus": "wildfire-resilience",
-    "anchor": "worth-saving",
-    "central_question": "Should provincial prescribed burn decisions be made unilaterally by BC Wildfire Service, or should Indigenous Nations have co-decision authority over land management in their territories?",
-    "riley_position": "Prescribed burning is necessary fire management grounded in solid science and Indigenous agreement on the principle of fire; the real question is ensuring meaningful consultation happens and governance processes improve, but waiting for perfect evidence while fuel loads build carries its own worse consequences.",
-    "riley_key_evidence": [
-      "NOAA's Climate Prediction Center flagged greater-than-90% probability of very strong El Ni\u00f1o events recurring more intensely than historical baseline",
-      "BC Wildfire Service has consultation protocols with Nations built into burn planning, which represents real improvement over no coordination",
-      "Summerland evacuated for 25 straight days last summer, showing real wildfire risk from unmanaged interior forest"
-    ],
-    "casey_position": "The Deer Park burn represents a colonial extraction of Indigenous burning techniques without transferring decision-making authority; the province is advancing a 450-hectare burn based on unsettled science while excluding Indigenous Nations from actual control over land management decisions.",
-    "casey_key_evidence": [
-      "2024 peer-reviewed study found prescribed fires under certain conditions actually raised probability of subsequent wildfire rather than lowering it",
-      "2025 People and Nature journal paper shows prescribed burning only works in specific contexts, yet agencies routinely stretch evidence beyond where it holds",
-      "Kanaka Bar's goat program demonstrates Indigenous-led fuel reduction on its own timeline and authority, contrasting sharply with ministry-scheduled burns"
-    ],
-    "resolution": "Riley and Casey agreed on a concrete test case: whether the Cariboo Regional District or Nations with territory touching planned burns secure formal co-decision authority (not just consultation) in burn planning before next spring fire season; they set this as the measurable marker to determine if reconciliation is substantive or theatrical.",
-    "topics_covered": [
-      "Indigenous co-decision authority versus consultation in land management",
-      "Scientific evidence and limitations of prescribed burning effectiveness",
-      "Climate intensification (El Ni\u00f1o patterns) and local mitigation actions",
-      "Comparison of Indigenous-led burning versus provincial protocols and timelines",
-      "Governance structures and liability frameworks shaping wildfire prevention decisions"
-    ]
-  },
-  "2026-09-19": {
-    "timestamp": 1789805801.542473,
-    "date": "2026-09-19",
-    "theme": "Cariboo Local Affairs",
-    "focus": null,
-    "anchor": "worth-saving",
-    "central_question": "In the 2026 Cariboo local elections, which candidate records and accomplishments should voters actually evaluate when choosing between incumbents and challengers across four separate ballots?",
-    "riley_position": "Voters need complete information about all candidates' records\u2014both achievements and complications\u2014to make informed choices, and local media should report systematically on all four ballots (mayoral, council, school trustee, and CRD director races) rather than leaving major races unnamed and uncovered.",
-    "riley_key_evidence": [
-      "Williams Lake has a rematch between incumbent Surinderpal Rathor (who cut city debt by four million dollars) and challenger Walt Cobb (who served as mayor 1990-1996 and 2014-2022)",
-      "The CRD Area D, E, and F electoral director races have zero named candidates in available coverage despite deciding land-use and budget authority",
-      "School District 27 had a mid-term trustee by-election in 2025 that was rescheduled, but coverage doesn't identify which of the fourteen current candidates is the sitting by-election incumbent"
-    ],
-    "casey_position": "While contested races like Williams Lake's force candidates to draw distinctions and deserve thorough examination, uncontested or barely-covered races (like Quesnel's mostly-incumbent slate and the unnamed CRD seats) get decided by whoever happens to show up and know a name, making systematic reporting and voter attention to all four ballots essential.",
-    "casey_key_evidence": [
-      "Quesnel has eighteen council candidates and an incumbent mayor running largely unopposed, meaning voters must work to find real disagreements that contested races force candidates to articulate",
-      "Maureen Pinkney in 100 Mile House was acclaimed to the mayoral seat in 2022 and has never faced a contested election, making her first real electoral test materially different from Cobb and Rathor's established electoral records",
-      "Ballot drop-off data (how many voters complete all four ballots versus stopping after mayor) is not publicly reported locally, leaving the actual competitiveness of lower-profile races unmeasurable"
-    ],
-    "resolution": "Riley and Casey agreed to disagree about coverage gaps rather than one conceding; they jointly called on local media to publish complete CRD candidate lists and on listeners to report missing candidate names via email, and requested that Elections BC or local returning officers release post-election ballot completion data to measure whether lower-profile races are genuinely contested or quietly decided by turnout.",
-    "topics_covered": [
-      "The Williams Lake mayoral rematch between Rathor (incumbent, four-year fiscal record) and Cobb (former mayor returning for a fourth term)",
-      "Rathor's conflict-of-interest complaint as councillor and unresolved 2012-2013 obstruction of justice charge versus his recent public shouting match with Councillor Scott Nelson",
-      "The Quesnel mayoral and council races where incumbent Ron Paull and most sitting councillors face minimal opposition, reducing forced candidate distinctions",
-      "100 Mile House's mayoral race as potentially Maureen Pinkney's first contested election after being acclaimed in 2022",
-      "CRD electoral area director races (Areas D, E, F) and school trustee races receiving almost no local coverage despite controlling real budget and land-use authority"
-    ]
-  },
   "2026-09-20": {
     "timestamp": 1789892152.160758,
     "date": "2026-09-20",
@@ -2514,6 +2458,34 @@
       "Data sovereignty, water licensing, and the University of Washington data template",
       "Tsilhqot'in climate partnerships and the binding force of nation protocols",
       "Pisim equity proposals and the Quesnel Lhtako Gas spill case"
+    ]
+  },
+  "2026-12-18": {
+    "timestamp": 1797581834.352635,
+    "date": "2026-12-18",
+    "theme": "Wild Spaces & Outdoor Life",
+    "focus": "wildfire-resilience",
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "Does a household or community fare better in wildfire and water emergencies with its own self-reliant system or with a larger shared public system, and who is accountable when each fails?",
+    "riley_position": "Local and self-reliant systems, like a household backup or a community brigade, do the most good in the critical first hours of a fire and can be made accountable through budget lines, scheduled testing, and shared tanks that turn private assets into neighbourhood resources.",
+    "riley_key_evidence": [
+      "Jim Falk's ARMAC system holds 27,500 litres usable in a steel tank with a diesel pump offering a 17-hour fuel supply, built to run without mains water, power, or communications",
+      "Par\u00e1's Alter do Ch\u00e3o area has a 21-person core volunteer brigade working alongside government firefighters across 1.2 million hectares, and Indigenous and riverine communities have formed 12 more brigades in the lower Tapaj\u00f3s region",
+      "Peachland council voted to explore treated water from the former Brenda Copper Mine, which could double lake storage, with estimated dredging costs of about $160,000 per year"
+    ],
+    "casey_position": "Local systems are only as good as their named owners, funding and tests, and they fail on scenarios they were not built for, such as long fires, prolonged drought, and unclear legal liability; without these, a local plan is just another promise.",
+    "casey_key_evidence": [
+      "Brazil's brigade fights a blaze in smoke severe enough that Santar\u00e9m declared a public health emergency, and firefighter Daniel Gutierrez Govino reports no rain since July, meaning arriving first does not address the drought",
+      "A 2025 Geoderma critical review finds cosmic ray neutron soil moisture sensors struggle on irrigated fields smaller than their footprint and where biomass varies, and the IAEA says ground-truth checks are still needed",
+      "Environment and Climate Change Canada's 2026 review reports drought-fuelled fires in southern B.C. that destroyed hundreds of buildings and killed an 80-year-old woman, and June Prairie storms caused an estimated $923 million in insured losses"
+    ],
+    "resolution": "The hosts did not reach a final verdict; Riley proposed shared tanks, named owners, and scheduled backup tests, while Casey argued that shared systems raise unresolved liability questions. They closed by leaving open whether a single named public body or the local operators themselves should be responsible for testing and answering when local backups fail.",
+    "topics_covered": [
+      "Household fire backup systems such as ARMAC and their dependence on scenario assumptions",
+      "Community fire brigades in Brazil's Amazon, government support, and funding sustainability",
+      "Soil moisture sensing with cosmic ray neutron technology and its accuracy limits",
+      "Drought, water storage, and the Peachland Lake and Brenda mine water proposal",
+      "Accountability, budget lines, testing schedules, and liability for local and shared emergency systems"
     ]
   }
 }
