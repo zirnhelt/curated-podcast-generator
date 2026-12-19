@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-+QDE5OlQz5HWICO/f24BvhoiBcbKNXDOscwH8cfSJbg=' 'sha256-RYO2SbH3H8Gyx++YflXemSj4aX7PNFnaN7Rr77El6dM='; style-src 'unsafe-inline'; img-src 'self' https: data:; media-src https: blob:; connect-src 'self' https://podcast.cariboosignals.ca">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <title>Cariboo Signals - A daily AI-generated tech review from and about rural BC</title>
+    <meta name="description" content="How do rural communities grow alongside technology? Daily conversations about responsible tech progress in the Cariboo region on the traditional territories of the Secwépemc, Tŝilhqot'in, and Dakelh nations. Community Content Compact: 18/20 Exemplary (Track A). Self-funded, non-commercial. Producer: Erich Zirnhelt, Horsefly, BC. Corrections: feedback@cariboosignals.ca.">
+    <script type="application/ld+json">
+    {
+  "@context": "https://tracestandard.org/schema/v1",
+  "@type": "TRACEAssessment",
+  "contentTitle": "Cariboo Signals",
+  "contentURL": "https://podcast.cariboosignals.ca/",
+  "contentType": "series",
+  "producer": "Erich Zirnhelt",
+  "producerURL": "https://podcast.cariboosignals.ca/",
+  "communityRepresented": "Rural Cariboo region, BC — Secwépemc, Tŝilhqot'in, and Dakelh territories",
+  "aiGenerated": true,
+  "aiTools": [
+    "Claude",
+    "OpenAI TTS"
+  ],
+  "aiRole": "primary",
+  "assessmentDate": "2026-05-18",
+  "assessedBy": "self",
+  "track": "A",
+  "disqualified": false,
+  "scores": {
+    "transparency": {
+      "score": 4,
+      "max": 4
+    },
+    "sourceIntegrity": {
+      "score": 3,
+      "max": 3
+    },
+    "displacement": {
+      "score": 2,
+      "max": 2
+    },
+    "consentAttribution": {
+      "score": 3,
+      "max": 4
+    },
+    "benefitFlow": {
+      "score": 4,
+      "max": 5
+    },
+    "accountability": {
+      "score": 2,
+      "max": 2
+    }
+  },
+  "totalScore": 18,
+  "maxScore": 20,
+  "verdict": "Exemplary",
+  "frameworkVersion": "1.0"
+}
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #4a5d73 0%, #2c3e50 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 48px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .podcast-cover {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            margin-bottom: 32px;
+            color: #666;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .theme-description {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2c3e50;
+            margin-bottom: 32px;
+        }
+
+        .hosts-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .host-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .host-name {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .episodes-section {
+            margin-top: 40px;
+        }
+
+        .episodes-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 200px;
+        }
+
+        .episode-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .episode-item:last-child {
+            border-bottom: none;
+        }
+
+        .episode-title {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .episode-date {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .episode-audio {
+            margin-top: 8px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        .subscribe-section {
+            text-align: center;
+            margin-top: 32px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .podcast-apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .app-link {
+            display: block;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+        }
+
+        .app-link:hover {
+            border-color: #3498db;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .app-name {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .app-description {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .rss-links {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .rss-button {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 0 8px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .rss-button:hover {
+            background: #c0392b;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .credits {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .credits h3 {
+            margin-bottom: 16px;
+            color: #2c3e50;
+        }
+
+        .credits-content {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .schedule-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .schedule-section h3 {
+            margin-bottom: 16px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        .weekly-schedule {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .schedule-day {
+            background: white;
+            padding: 12px 8px;
+            border-radius: 6px;
+            text-align: center;
+            border: 2px solid #ddd;
+        }
+
+        .schedule-day-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 0.85em;
+            margin-bottom: 6px;
+        }
+
+        .schedule-theme-name {
+            color: #666;
+            font-size: 0.75em;
+            line-height: 1.3;
+        }
+
+        .filter-section {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+
+        .filter-group select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+            background: white;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .filter-group select:hover {
+            border-color: #3498db;
+        }
+
+        .filter-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .episode-item.hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px;
+            }
+
+            .hosts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .podcast-apps {
+                grid-template-columns: 1fr;
+            }
+
+            .weekly-schedule {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group select {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="cariboo-signals.png" alt="Cariboo Signals Cover" class="podcast-cover">
+            <h1>Cariboo Signals</h1>
+            <p class="subtitle">A daily AI-generated tech review from and about rural BC</p>
+        </div>
+
+        <div class="theme-description">
+            <p>How do rural communities grow alongside technology? Daily conversations about responsible tech progress in the Cariboo region on the traditional territories of the Secwépemc, Tŝilhqot'in, and Dakelh nations. Community Content Compact: 18/20 Exemplary (Track A). Self-funded, non-commercial. Producer: Erich Zirnhelt, Horsefly, BC. Corrections: feedback@cariboosignals.ca.</p>
+        </div>
+
+        <div class="hosts-section">
+            
+            <div class="host-card">
+                <div class="host-name">🎤 Riley</div>
+                <p>Tech optimist with an engineering background and rural roots in the Cariboo region. Believes technology can transform rural communities for the better — broadband, AI tools, precision agriculture, telemedicine. Thinks Silicon Valley innovation, adapted thoughtfully, is the best lever rural communities have. Pushes for adoption and sees hesitation as a risk of being left behind. Backs up her optimism with data, case studies, and real deployment examples.</p>
+            </div>
+            
+            <div class="host-card">
+                <div class="host-name">🎙️ Casey</div>
+                <p>Community development advocate in the Cariboo region with a healthy skepticism toward tech industry promises. Has seen too many 'revolutionary' rural programs fizzle out after the press release. Asks who actually benefits, who maintains the particular thing being announced and on whose budget, and who's still accountable once the headlines move on. Deeply interested in digital equity and Indigenous-led innovation, but demands evidence over hype.</p>
+            </div>
+            
+        </div>
+
+        <div class="schedule-section">
+            <h3>📅 Weekly Theme Schedule</h3>
+            <div class="weekly-schedule">
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Monday</div>
+                    <div class="schedule-theme-name">Arts, Culture & Digital Storytelling</div>
+                </div>
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Tuesday</div>
+                    <div class="schedule-theme-name">Working Lands & Industry</div>
+                </div>
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Wednesday</div>
+                    <div class="schedule-theme-name">Repair Culture & Practical Tech</div>
+                </div>
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Thursday</div>
+                    <div class="schedule-theme-name">Indigenous Lands & Innovation</div>
+                </div>
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Friday</div>
+                    <div class="schedule-theme-name">Wild Spaces & Outdoor Life</div>
+                </div>
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Saturday</div>
+                    <div class="schedule-theme-name">Cariboo Local Affairs</div>
+                </div>
+                
+                
+                <div class="schedule-day">
+                    <div class="schedule-day-name">Sunday</div>
+                    <div class="schedule-theme-name">Science, Wonder & the Natural World</div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="episodes-section">
+            <h2>Recent Episodes</h2>
+
+            <div class="filter-section">
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="theme-filter">Filter by Theme:</label>
+                        <select id="theme-filter">
+                            <option value="all">All Themes</option>
+                            
+                            <option value="0">Arts, Culture & Digital Storytelling</option>
+                            
+                            <option value="1">Working Lands & Industry</option>
+                            
+                            <option value="2">Repair Culture & Practical Tech</option>
+                            
+                            <option value="3">Indigenous Lands & Innovation</option>
+                            
+                            <option value="4">Wild Spaces & Outdoor Life</option>
+                            
+                            <option value="5">Cariboo Local Affairs</option>
+                            
+                            <option value="6">Science, Wonder & the Natural World</option>
+                            
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="date-filter">Filter by Date:</label>
+                        <select id="date-filter">
+                            <option value="all">All Episodes</option>
+                            <option value="7" selected>Last 7 Days</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="episodes-list" id="episodes-container">
+                <div class="loading">Loading episodes...</div>
+            </div>
+        </div>
+
+        <div class="subscribe-section">
+            <h3>Subscribe to Cariboo Signals</h3>
+            <p>Get new episodes automatically in your favorite podcast app:</p>
+
+            
+            <div class="podcast-apps">
+                
+                <a href="https://podcasts.apple.com/ca/podcast/cariboo-signals/id1877128326" class="app-link" target="_blank" rel="noopener noreferrer">
+                    <div class="app-name">
+                        <svg style="display: inline-block; vertical-align: middle; margin-right: 6px;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16.5563 10.7838C16.5456 8.36313 18.5438 7.17813 18.6413 7.11938C17.5369 5.54875 15.8544 5.34125 15.2456 5.31938C13.7756 5.16313 12.3544 6.21313 11.6088 6.21313C10.8469 6.21313 9.68063 5.33688 8.42813 5.36063C6.77813 5.38438 5.23938 6.32813 4.41188 7.80188C2.71813 10.8075 3.97313 15.2294 5.60688 17.6581C6.42438 18.8475 7.38938 20.1756 8.64063 20.13C9.86688 20.0806 10.3269 19.3331 11.8119 19.3331C13.2825 19.3331 13.7069 20.13 14.9838 20.1019C16.2975 20.0806 17.1306 18.9056 17.9156 17.7069C18.8506 16.3425 19.2438 15.0031 19.2606 14.9331C19.2288 14.9219 16.5694 13.8881 16.5563 10.7838Z" fill="currentColor"/><path d="M13.9419 3.58125C14.6231 2.75188 15.0931 1.605 14.9625 0.4375C13.9869 0.48 12.7819 1.11313 12.0781 1.92375C11.4525 2.63813 10.8894 3.81938 11.0388 4.94063C12.1281 5.02688 13.2456 4.39563 13.9419 3.58125Z" fill="currentColor"/></svg>Apple Podcasts
+                    </div>
+                    <div class="app-description">Listen on iPhone, iPad, Mac, and more</div>
+                </a>
+                
+                
+                <a href="https://open.spotify.com/show/37ss1f0PZFdCLhGmRJzCCC" class="app-link" target="_blank" rel="noopener noreferrer">
+                    <div class="app-name">
+                        <svg style="display: inline-block; vertical-align: middle; margin-right: 6px;" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" fill="currentColor"/></svg>Spotify
+                    </div>
+                    <div class="app-description">Listen on all your devices</div>
+                </a>
+                
+                
+                <a href="https://www.youtube.com/@cariboosignals" class="app-link" target="_blank" rel="noopener noreferrer">
+                    <div class="app-name">
+                        <svg style="display: inline-block; vertical-align: middle; margin-right: 6px;" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z" fill="currentColor"/></svg>YouTube
+                    </div>
+                    <div class="app-description">Watch the episodes as video</div>
+                </a>
+                
+            </div>
+            
+
+            <div class="rss-links">
+                <h4>Or subscribe directly:</h4>
+                <a href="podcast-feed.xml" class="rss-button">🎙️ RSS Feed</a>
+                <a href="https://podcast.cariboosignals.ca/podcast-feed.xml" class="rss-button">📡 Direct Link</a>
+            </div>
+        </div>
+
+        <div class="schedule-section">
+            <h3>🤖 About This App</h3>
+            <p><strong>Cariboo Signals</strong> is an automated daily podcast pipeline: it curates local news, drafts a two-host script, generates audio, and publishes episodes to this site and to podcast platforms. A companion part of the same application, also identified as <strong>Cariboo Signals</strong>, uses the YouTube Data API to upload each day's episode video to the show's YouTube channel on behalf of its producer, Erich Zirnhelt. It requests no other Google account permissions and does not collect or store data about visitors to this site.</p>
+        </div>
+
+        <div class="footer">
+            <div class="credits">
+                <h3>Credits</h3>
+                <div class="credits-content">
+                    
+                    <p><strong>Theme Song:</strong> <a href='cariboo-signals-full.mp3'>Cariboo Signals by Suno</a></p>
+                    
+                    <p><strong>Content Curation & Script:</strong> Claude (Anthropic)</p>
+                    
+                    <p><strong>TTS Voices:</strong> OpenAI or Gemini TTS — each episode's notes credit the provider used</p>
+                    
+                    <p><strong>Cover Art:</strong> ChatGPT (OpenAI)</p>
+                    
+                    <p><strong>Automation:</strong> GitHub Actions</p>
+                    
+                    <p><strong>Hosting:</strong> Cloudflare Pages</p>
+                    
+                    <p><strong>Producer:</strong> Erich Zirnhelt</p>
+                    
+                    <p><strong>Funding:</strong> Self-funded by Erich Zirnhelt, Horsefly BC — non-commercial</p>
+                    
+                    <p><strong>License:</strong> <a href='https://creativecommons.org/licenses/by-nc/4.0/'>CC BY-NC 4.0</a> © 2026 Erich Zirnhelt</p>
+                    
+                </div>
+            </div>
+
+            <p>Generated automatically from curated RSS feeds • Updated daily at 5 AM PST</p>
+            <p>Part of the <a href="https://zirnhelt.github.io/super-rss-feed/">Super RSS Feed</a> project</p>
+        </div>
+    </div>
+
+    <script>
+        // HTML-escape helper — prevents XSS when inserting RSS/XML content into innerHTML
+        function escHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // Theme configuration
+        const themes = {"0": {"name": "Arts, Culture & Digital Storytelling", "description": "Local arts scene, festivals, creative economy, media, and cultural tech", "keywords": ["arts", "culture", "storytelling", "festival", "creative", "media", "film", "music", "gallery", "museum", "digital art", "podcast", "journalism"], "lens": "Center the Deep Dive on creative production, platforms, and cultural infrastructure \u2014 who gets to tell stories and how the tools/economics shape that. Policy or land-governance angles should stay in the background unless an arts/media organization is the one driving them."}, "1": {"name": "Working Lands & Industry", "description": "Cariboo forestry, ranching, mining, agriculture \u2014 tech in the resource economy", "keywords": ["forestry", "ranching", "mining", "agriculture", "lumber", "cattle", "resource", "farming", "timber", "sawmill", "crop", "harvest", "livestock", "industrial"], "lens": "Center the Deep Dive on the resource economy \u2014 forestry, ranching, mining, agriculture \u2014 and how technology and ownership models change who captures the value. Ecological or governance threads can support the argument but the core question should be about the working-lands economy itself."}, "2": {"name": "Repair Culture & Practical Tech", "description": "Fixing, maintaining and making things last: right to repair, DIY fixes, and tools and gear built for longevity, told so a handy rural household can use it", "keywords": ["right to repair", "repair guide", "repair caf\u00e9", "repair cafe", "repairability", "teardown", "spare parts", "replacement part", "DIY", "fix-it", "home repair", "home maintenance", "equipment maintenance", "vehicle maintenance", "small engine", "chainsaw", "snowblower", "appliance repair", "battery replacement", "screen replacement", "power tool", "woodworking", "off-grid", "solar panel", "portable power station", "3D printed part"], "source_boost": ["iFixit", "Hackaday", "Make Magazine", "Cool Tools", "The Family Handyman", "Popular Woodworking", "Low-tech Magazine", "Old House Journal"], "lens": "Center the Deep Dive on fixing, maintaining or making something last: a repair, a tool, a right-to-repair fight, and what it means for a handy rural household. Keep it practical and plain-spoken; broader policy stays secondary to what an owner can actually do."}, "3": {"name": "Indigenous Lands & Innovation", "description": "T\u015dilhqot'in, Secw\u00e9pemc, Dakelh \u2014 language, governance, land stewardship, and tech", "keywords": ["indigenous", "first nation", "aboriginal", "reconciliation", "treaty", "land rights", "sovereignty", "guardian", "stewardship", "language revitalization", "elder", "traditional knowledge", "Haida", "Tsilhqotin", "Secwepemc", "Dakelh", "tribal", "M\u00e9tis", "Inuit", "indigenous language", "language preservation", "language documentation", "residential school", "turtle island", "decolonization", "UNDRIP", "band council"], "lens": "Center the Deep Dive on Indigenous governance, sovereignty, and self-determination as the central question \u2014 land title, data sovereignty, language revitalization, and who holds decision-making power. Scientific or ecological findings can support the argument, but the throughline is governance and self-determination, not the science itself."}, "4": {"name": "Wild Spaces & Outdoor Life", "description": "Chilcotin wilderness, backcountry recreation, conservation tech, wildfire and climate", "keywords": ["wilderness", "wildfire", "conservation", "wildlife", "outdoor", "recreation", "hiking", "fishing", "hunting", "backcountry", "park", "trail", "forest fire", "climate", "salmon", "grizzly", "caribou"], "lens": "Center the Deep Dive on the backcountry and outdoor-life experience \u2014 recreation, wildfire, conservation, and how people actually use and move through these landscapes. Land-governance questions can appear as context, but the lens stays on the landscape and the people in it."}, "5": {"name": "Cariboo Local Affairs", "geographic": true, "place_keywords": ["Williams Lake", "Quesnel", "100 Mile", "Bella Coola", "Cariboo", "Chilcotin", "Prince George"], "home_places": ["Williams Lake", "City of Williams Lake", "Cariboo Regional District", "CRD", "SD27", "School District 27", "Williams Lake First Nation", "T'exelc", "Esk'etemc", "Xats\u016b\u0142l", "Horsefly", "Likely", "150 Mile House", "McLeese Lake", "Big Lake", "Miocene", "Electoral Area D", "Electoral Area E", "Electoral Area F", "Dog Creek", "South Lakeside", "Soda Creek", "Wildwood", "Chimney Lake"], "event_focus": {"name": "Williams Lake and Cariboo Regional District 2026 general local election", "start": "2026-09-01", "end": "2026-10-24", "keywords": ["nomination", "nomination papers", "nominations", "nominee", "candidate", "candidates", "all-candidates", "acclamation", "acclaimed", "mayor", "mayoral", "councillor", "council seat", "incumbent", "school trustee", "trustee", "board of education", "electoral area director", "regional district director", "general local election", "municipal election", "local election", "chief election officer", "elections bc", "voters list", "advance voting", "general voting day", "ballot", "campaign", "running for", "seeking re-election", "not seeking re-election", "electoral area d", "electoral area e", "electoral area f", "area director", "director candidate", "sd27 trustee", "school board", "all-candidates forum", "advance vote", "declared candidate", "filed nomination", "voting day", "elected by acclamation", "conflict of interest", "censure", "by-election"], "search_context": "Williams Lake", "roster": {"_note": "The filed nomination list, from docs/wl-2026-election-candidates.md. It answers who is running and in which race, because that closed and became public when nominations closed. `records` carries short, dated background lines a named outlet published (occupation, prior office, acclamation, withdrawal); anything past those lines stays under the lens's SOURCED OR UNSAID rule. `search` is the research sweep's query for the race. Keep it in step with the doc \u2014 tests/test_podcast_generator.py asserts the two agree. A race listed with no candidates is a gap in the roster, which the research sweep is told to fill first.", "nominations_closed": "2026-09-11", "source_doc": "docs/wl-2026-election-candidates.md", "races": [{"race": "City of Williams Lake \u2014 mayor", "search": "Williams Lake mayor election 2026 Rathor Cobb", "incumbents": ["Surinderpal Rathor"], "candidates": ["Surinderpal Rathor", "Walt Cobb"]}, {"race": "City of Williams Lake \u2014 council", "search": "Williams Lake city council candidates 2026", "incumbents": ["Sheila Boehm", "Michael Moses", "Scott Nelson"], "candidates": ["Sheila Boehm", "Michael Moses", "Scott Nelson", "Jason Ryll", "Paul French", "Ruth Lloyd", "Whitney Spearing", "Greg Jeannotte", "Rafiullah Sahibzada", "Charlene Hays", "Cianna O'Connor", "Billie Sheridan", "Jared Wardlaw-Gimbel", "Nathan Wiebe", "Kayla Zaruk"], "withdrawn": ["Jared Wardlaw-Gimbel"], "unidentified_withdrawals": 0}, {"race": "Cariboo Regional District Area D director (Fox Mountain / McLeese Lake)", "search": "Cariboo Regional District Area D director 2026 election", "incumbents": ["Steve Forseth"], "candidates": ["Steve Forseth"], "acclaimed": true}, {"race": "Cariboo Regional District Area E director (South Lakeside / Dog Creek)", "search": "Cariboo Regional District Area E director 2026 Neufeld Forbes", "incumbents": ["Melynda Neufeld"], "candidates": ["Melynda Neufeld", "Mary Forbes"]}, {"race": "Cariboo Regional District Area F director (150 Mile House / Horsefly / Likely)", "search": "Cariboo Regional District Area F director 2026 election", "incumbents": ["Maureen LeBourdais"], "candidates": ["Maureen LeBourdais"], "acclaimed": true}, {"race": "School District 27 trustee \u2014 Trustee Electoral Area 4 (CRD Area F: 150 Mile House / Horsefly / Likely)", "search": "School District 27 trustee Area 4 2026 Coates Zimmerman", "incumbents": ["Melissa Coates"], "candidates": ["Melissa Coates", "Laura Zimmerman"]}, {"race": "School District 27 trustee \u2014 Trustee Electoral Area 5 (CRD Area E and part of Area D)", "search": "School District 27 trustee Area 5 2026 Berreth Forbes", "incumbents": [], "candidates": ["Nicole Berreth", "Mary Forbes"]}, {"race": "School District 27 trustee \u2014 Trustee Electoral Area 6 (City of Williams Lake)", "search": "School District 27 trustee Area 6 Williams Lake 2026", "incumbents": ["Michael Franklin"], "candidates": ["Michael Franklin"], "acclaimed": true}], "records": {"Steve Forseth": [{"fact": "sitting Area D director, elected by acclamation for the 2026 term", "source": "Williams Lake Tribune", "date": "2026-09-15"}], "Maureen LeBourdais": [{"fact": "sitting Area F director, elected by acclamation for the 2026 term", "source": "Williams Lake Tribune", "date": "2026-09-15"}], "Mary Forbes": [{"fact": "sitting School District 27 trustee for Trustee Electoral Area 2 and board vice-chair", "source": "School District 27 board of education page", "date": "2026-10-11"}, {"fact": "running for school trustee in Trustee Electoral Area 5 against Nicole (Nikki) Berreth", "source": "School District 27 declaration of candidates", "date": "2026-10-11"}], "Melissa Coates": [{"fact": "sitting School District 27 trustee for Trustee Electoral Area 4", "source": "School District 27 board of education page", "date": "2026-10-11"}], "Nicole Berreth": [{"fact": "listed as Nicole (Nikki) Berreth of Williams Lake, running for school trustee in Trustee Electoral Area 5", "source": "School District 27 declaration of candidates", "date": "2026-10-11"}], "Michael Franklin": [{"fact": "sitting School District 27 trustee for Trustee Electoral Area 6, acclaimed for the 2026 term", "source": "School District 27 declaration of candidates", "date": "2026-10-11"}], "Melynda Neufeld": [{"fact": "Area E director since 2022 and CRD board vice-chair since November 2023; challenged by Mary Forbes", "source": "Williams Lake Tribune", "date": "2026-09-15"}], "Paul French": [{"fact": "former Williams Lake city councillor who served before 2022, seeking a return", "source": "Williams Lake Tribune", "date": "2026-09-04"}], "Jared Wardlaw-Gimbel": [{"fact": "withdrew from the council race by the Sept. 18 withdrawal deadline", "source": "Williams Lake Tribune", "date": "2026-09-23"}], "Charlene Hays": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Greg Jeannotte": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Cianna O'Connor": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Rafiullah Sahibzada": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Billie Sheridan": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Whitney Spearing": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Nathan Wiebe": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}], "Kayla Zaruk": [{"fact": "named among the council race's political newcomers", "source": "Williams Lake Tribune", "date": "2026-09-12"}]}}, "lens": "Williams Lake and the surrounding Cariboo Regional District electoral areas go to the polls on October 17, 2026; nominations closed at 4pm on September 11. This is the civic story of the stretch, so give election material the deep dive whenever the day's pool carries any, and unlike the super-cycle focus this one IS named on air. COVER THE WHOLE BALLOT: listeners here vote in four races, not one \u2014 City of Williams Lake mayor, city council, their CRD electoral area director (the areas ringing the city are D, McLeese Lake and Williams Lake North; E, Dog Creek and South Lakeside; and F, 150 Mile House, Horsefly and Likely), and School District 27 trustee. A race the episode never names is a race it did not cover. Name who filed in every race the sources report on, and where a seat went by acclamation say so plainly and say that those voters get no ballot for it. NAME PEOPLE, NOT ROLES: 'the sitting incumbent', 'a returning candidate', 'a first-time challenger' are placeholders, not reporting. Every candidate a source names gets named on air. Where one of them holds the seat now, name them first and say what the current term actually did \u2014 budgets passed, projects delivered or slipped, the votes \u2014 before the race gets characterized at all. THE RECORD IS THE STORY, AND IT IS THE WHOLE RECORD: for any candidate who has held or sought office before, report what the sources establish \u2014 which offices, which terms, and how each previous run ended, the losses exactly as plainly as the wins. The MOST RECENT result is the load-bearing one: an older win is never presented as a candidate's standing today, and a past margin is never called a mandate, a landslide or name recognition without saying what happened in the elections since. Where sources document a controversy, a conflict-of-interest or ethics finding, a censure, a court matter or a resignation, that is part of the record and is reported in the same flat voice as the wins, with its date, its outcome, and the person's own response where one was reported. Omitting it is not neutrality \u2014 it is a thumb on the scale. SOURCED OR UNSAID: every factual claim about a candidate comes from today's articles, the PRE-RESEARCHED INSIGHTS block or the ballot's SOURCED BACKGROUND lines, and says where it was reported. Never infer a record, never characterize a person past what a source states, and never round a reported allegation up into a finding. Where the show has not established someone's record, say so out loud instead of filling the gap with impressions \u2014 an unfilled gap is honest, an invented one is not. REPORTING, NOT ENDORSEMENT: name candidates and their stated positions, hold every one of them to the same standard, never rank them and never tell listeners how to vote. THE RACE, NOT AN ESSAY ABOUT RACES: the deep dive's substance is who is running, what they have done and what they say they will do. General reflection on incumbency, name recognition or civic engagement is not coverage and must not stand in for it \u2014 if the week's anchor question does not genuinely fit the race, drop the anchor for the day rather than bending the segment around it.", "research": "This day's deep dive is an active local election, and the candidate record IS the research task \u2014 do it first and prioritize it over thematic or comparative angles. For EACH person on the ballot (and any other candidate the source articles name), search for: offices previously held and the terms; the outcome of every previous run for office, won or LOST, with year, margin and who beat them (the most recent result matters most and is the one most likely to be missing from a nomination-day story); what they did in office if they held a seat \u2014 budget votes, projects, recorded positions; and any reported controversy, conflict-of-interest or ethics finding, censure, court or regulatory matter, or resignation, with its date, its outcome and the person's response. Search for the INCUMBENT by name in every race the articles mention, including Cariboo Regional District electoral area directors and School District 27 trustees, even when the articles only name challengers \u2014 an unnamed incumbent is the most common gap in nomination-period coverage. Report only what a source states, give the outlet and date for every claim, keep an allegation distinguishable from a finding, and finish by listing explicitly which named candidates you could NOT find a record for, so the hosts can say so on air rather than guessing."}, "description": "Williams Lake council, CRD, SD27, Quesnel, 100 Mile House, Bella Coola \u2014 civic decisions, community voices, and local development that shape everyday life in the Cariboo", "keywords": ["Williams Lake", "Quesnel", "100 Mile", "Bella Coola", "Cariboo", "community", "council", "municipal", "CRD", "SD27", "bylaw", "budget", "zoning", "infrastructure", "rural", "small town", "Chilcotin", "Prince George", "development", "housing", "transit", "water", "fire hall", "mayor", "councillor", "public meeting", "referendum"], "lens": "Center the Deep Dive on civic decision-making and community voice in specific Cariboo towns \u2014 councils, budgets, local development. Keep the lens on local governance and institutions rather than drifting into general technology commentary."}, "6": {"name": "Science, Wonder & the Natural World", "description": "Scientific discovery, natural phenomena, ecology, and the curiosity behind how our world works \u2014 grounded in the landscapes and living systems of the Cariboo", "keywords": ["science", "research", "discovery", "ecology", "biology", "astronomy", "physics", "evolution", "nature", "species", "salmon", "caribou", "bat", "watershed", "wetland", "grassland", "boreal", "species at risk", "wildfire science", "citizen science", "field research", "natural history", "phenomenon", "study", "biodiversity", "aurora", "northern lights", "meteor", "eclipse", "fossil", "migration", "hibernation", "glacier", "permafrost", "stargazing", "comet"], "anti_keywords": ["data sovereignty", "OCAP", "data governance", "land title", "self-government", "band council", "treaty negotiation", "first nations justice"], "lens": "Center the Deep Dive on scientific discovery and the wonder of the natural world \u2014 what the research actually reveals about Cariboo ecosystems, species, and phenomena. If the material trends toward Indigenous data governance, land title, or self-government, that's Thursday's (Indigenous Lands & Innovation) territory \u2014 use it only as supporting context, not the central question."}};
+        const themeNames = Object.values(themes).map(t => t.name);
+
+        // Store all episodes data
+        let allEpisodes = [];
+
+        async function loadEpisodes() {
+            try {
+                const response = await fetch('https://podcast.cariboosignals.ca/podcast-feed.xml');
+                const xmlText = await response.text();
+
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                const items = xmlDoc.querySelectorAll('item');
+
+                const container = document.getElementById('episodes-container');
+
+                if (items.length === 0) {
+                    container.innerHTML = `
+                        <div class="loading">
+                            <p>No episodes found yet.</p>
+                            <p style="margin-top: 16px;"><em>The podcast generator creates new episodes daily based on curated RSS feed data.</em></p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Parse and store all episodes
+                allEpisodes = [];
+                items.forEach((item, index) => {
+                    const title = item.querySelector('title')?.textContent || 'Untitled Episode';
+                    const pubDate = item.querySelector('pubDate')?.textContent || '';
+                    const enclosure = item.querySelector('enclosure');
+                    const audioUrl = enclosure?.getAttribute('url') || '';
+
+                    let date = null;
+                    let formattedDate = pubDate;
+                    try {
+                        date = new Date(pubDate);
+                        formattedDate = date.toLocaleDateString('en-US', {
+                            weekday: 'short',
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric'
+                        });
+                    } catch (e) {
+                        // Keep original date if parsing fails
+                    }
+
+                    // Extract theme from title
+                    // Normalize both strings to handle & vs And differences
+                    let themeId = null;
+                    const normalizedTitle = title.toLowerCase().replace(/&/g, 'and');
+                    for (let i = 0; i < themeNames.length; i++) {
+                        const normalizedTheme = themeNames[i].toLowerCase().replace(/&/g, 'and');
+                        if (normalizedTitle.includes(normalizedTheme)) {
+                            themeId = i;
+                            break;
+                        }
+                    }
+
+                    allEpisodes.push({
+                        title,
+                        pubDate: date,
+                        formattedDate,
+                        audioUrl,
+                        themeId
+                    });
+                });
+
+                renderEpisodes();
+
+            } catch (error) {
+                console.error('Failed to load episodes:', error);
+                document.getElementById('episodes-container').innerHTML = `
+                    <div class="loading">
+                        <p>Episodes are being generated...</p>
+                        <p style="margin-top: 16px;"><em>The podcast generator creates new episodes daily based on curated RSS feed data.</em></p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderEpisodes() {
+            const container = document.getElementById('episodes-container');
+            const themeFilter = document.getElementById('theme-filter').value;
+            const dateFilter = document.getElementById('date-filter').value;
+
+            // Apply filters
+            const now = new Date();
+            const filteredEpisodes = allEpisodes.filter(episode => {
+                // Theme filter
+                if (themeFilter !== 'all') {
+                    if (episode.themeId !== parseInt(themeFilter)) {
+                        return false;
+                    }
+                }
+
+                // Date filter
+                if (dateFilter !== 'all' && episode.pubDate) {
+                    const daysDiff = Math.floor((now - episode.pubDate) / (1000 * 60 * 60 * 24));
+                    if (daysDiff > parseInt(dateFilter)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            if (filteredEpisodes.length === 0) {
+                container.innerHTML = `
+                    <div class="loading">
+                        <p>No episodes match the selected filters.</p>
+                        <p style="margin-top: 16px;"><em>Try adjusting your filter selections.</em></p>
+                    </div>
+                `;
+                return;
+            }
+
+            let episodesHTML = '';
+            filteredEpisodes.forEach(episode => {
+                episodesHTML += `
+                    <div class="episode-item">
+                        <div>
+                            <div class="episode-title">${escHtml(episode.title)}</div>
+                            <div class="episode-date">${escHtml(episode.formattedDate)}</div>
+                            ${episode.audioUrl ? `
+                                <div class="episode-audio">
+                                    <audio controls style="width: 100%; max-width: 300px;">
+                                        <source src="${escHtml(episode.audioUrl)}" type="audio/mpeg">
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = episodesHTML;
+        }
+
+        // Add filter event listeners
+        document.getElementById('theme-filter').addEventListener('change', renderEpisodes);
+        document.getElementById('date-filter').addEventListener('change', renderEpisodes);
+
+        loadEpisodes();
+    </script>
+</body>
+</html>

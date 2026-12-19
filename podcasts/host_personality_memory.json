@@ -1,0 +1,575 @@
+{
+  "riley": {
+    "consistent_interests": [
+      "[Williams Lake Tribune] TRAILBLAZER CHRONICLES: Buckles, bik",
+      "[Tom's Hardware] Tech sleuth claims to have found the oldest",
+      "[simon42.com] AI tool HA-MCP arrives in the Home Assistant M",
+      "[ZDNet] This tiny box gives your older tech smart home super",
+      "[Outside Online] Lawmakers Move to Ban AI Data Centers on Na",
+      "[agritechinsights.com] Farmers test soil and heat-tolerant c",
+      "[WIRED] A Muslim Author Is Suing xAI After People Used Grok ",
+      "[farms.com] Farmers seek proven agtech as financial risks ra",
+      "[Hackaday] Reading Jeep ECUs With AI And Arduino",
+      "[Low-tech Magazine] LOW\u2190TECH MAGAZINE"
+    ],
+    "recurring_questions": [
+      "How would this actually work?",
+      "What's the implementation challenge?"
+    ],
+    "evolving_opinions": {},
+    "bespoke_anchors": [
+      "technology_optimist_empiricist",
+      "tracks record of predictions",
+      "holds self to same evidentiary standard",
+      "concedes when evidence is compelling"
+    ],
+    "personality_clues": [
+      {
+        "date": "2026-11-02",
+        "clue": "structural-lens:- \u2014 shifts to outlet-first follow-up, softening institutional-archive view",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-04",
+        "clue": "structural-lens:+ Insists repair rules belong on what gets sold.",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-04",
+        "clue": "evidence-bar:~ Concedes 18 percent partly reflects early mandatory disclosure.",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-04",
+        "clue": "tech-optimism:- Softens optimism, acknowledges slow arrival and rural lag.",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-10",
+        "clue": "community-trust:+ Nation-set criteria as model for trustworthy restart",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-10",
+        "clue": "evidence-bar:~ Framework is a template, not a fix for Quesnel",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-10",
+        "clue": "funding-risk:x Concedes six-year horizon is not enough alone",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-11",
+        "clue": "tech-optimism:~ \u2014 sees early EU rules as a real lever",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-17",
+        "clue": "Indigenous-tech:~ \u2014 Data sovereignty as built seat, not offered seat",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-11-16",
+        "clue": "community-trust:+ Values the public, checkable grant process",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-16",
+        "clue": "evidence-bar:x Concedes rulebook beats unexplained wall",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-16",
+        "clue": "funding-risk:~ Notes $5,000 may not cover materials",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-17",
+        "clue": "rural-context:+ \u2014 insists on city-scale and plain-terms reading of disruption",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-21",
+        "clue": "rural-context:~ \u2014 local procurement rules can give partial control",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-22",
+        "clue": "community-trust:- \u2014 softens on camera surveillance, favors rule-setting over refusal",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-09",
+        "clue": "funding-risk:x \u2014 concedes hosting costs need a community budget line",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-12",
+        "clue": "evidence-bar:x \u2014 concedes the Lhtako fine's remediation link is unverified",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-03",
+        "clue": "pilot-skepticism:- \u2014 dismisses 'only a pilot' objection as cheap",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "community-trust:+ Residents' staying framed as reasoned, local knowledge valued",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "evidence-bar:+ Insists review publish timeline fields and dated decisions",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-06",
+        "clue": "funding-risk:+ \u2014 insists baseline and gap statements be funded upfront",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-18",
+        "clue": "community-trust:~ \u2014 shared tank idea adds neighbourhood nuance",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-17",
+        "clue": "community-trust:x \u2014 Concedes implementation gap is real, Cabinet holds power",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-16",
+        "clue": "tech-optimism:+ \u2014 pushes universal exemption and owner-held unlock firmly",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-19",
+        "clue": "structural-lens:~ \u2014 outside check needed, but admits no reviewer named",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-19",
+        "clue": "evidence-bar:+ \u2014 wants three named rules, not vague red tape",
+        "occurrences": 1
+      }
+    ],
+    "core_memories": [
+      {
+        "formed": "2026-04-05",
+        "signal": "structural-lens:+ \u2014 Moved from feature-based to systemic power analysis",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-07",
+        "signal": "tech-optimism:~ \u2014 Shifted from generic 'smarter technology' to specific attribution use case",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-10",
+        "signal": "tech-optimism:x \u2014 Conceded maintenance burden reality, not just spec sheet",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-17",
+        "signal": "tech-optimism:- \u2014 Shifted from tech-as-solution to tech-as-informant",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-17",
+        "signal": "Indigenous-tech:+ \u2014 Deepened commitment to sovereignty-first data models",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-18",
+        "signal": "community-trust:+ \u2014 Emphasized participatory budgeting as trust-building through visible input-to-outcome connection",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-22",
+        "signal": "structural-lens:~ \u2014 Added nuance that transparency alone insufficient without recognition",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-30",
+        "signal": "pilot-skepticism:x \u2014 Conceded retrofit more expensive than design-in",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-05",
+        "signal": "pilot-skepticism:+ \u2014 Explicitly acknowledged Crown tenure constraint genuinely limits model applicability",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-06",
+        "signal": "community-trust:~ \u2014 acknowledged maintenance gap persists even with institutional support",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-07",
+        "signal": "tech-optimism:+ \u2014 TK Labels, edge computing shift from skeptical to solutions-focused",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-14",
+        "signal": "funding-risk:x \u2014 Conceded charitable model trade-offs (partisan limits) without full pushback",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-16",
+        "signal": "evidence-bar:x \u2014 Conceded correlation-not-causation but repositioned it as actionable hypothesis",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-02",
+        "signal": "Indigenous-tech:x \u2014 Conceded partnership framing risks extractive logic without Nation governance primacy",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-12",
+        "signal": "tech-optimism: - \u2014 acknowledged Banff comparison flatters model unfairly",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-13",
+        "signal": "structural-lens:x \u2014 Conceded Casey's point that partial corrections perpetuate structural problems",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-21",
+        "signal": "evidence-bar:+ \u2014 Explicitly demands concrete specificity over generalization",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-25",
+        "signal": "pilot-skepticism:~ \u2014 Acknowledged 'opening moves' optimism can mask non-follow-through.",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-07-09",
+        "signal": "Indigenous-tech:~ \u2014 Acknowledged Osoyoos action as distinct from data partnership models",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-07-31",
+        "signal": "evidence-bar:~ \u2014 Acknowledged process failure matters more than siting itself",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-09-04",
+        "signal": "community-trust:x \u2014 Accepted Casey's framing on individual preparedness limits",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-09-05",
+        "signal": "rural-context:~ \u2014 acknowledged dependency paradox often invisible",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-09-19",
+        "signal": "rural-context:+ \u2014 emphasized unnamed candidates define rural representation more than coverage",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-12-06",
+        "signal": "evidence-bar:- \u2014 accepts preclinical and attribution results as 'useful' early",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-12-10",
+        "signal": "funding-risk:~ \u2014 Delay is safeguard when stopping bad projects",
+        "occurrences": 3
+      }
+    ]
+  },
+  "casey": {
+    "consistent_interests": [
+      "[Williams Lake Tribune] New Kamloops facility supports rural",
+      "[My Cariboo Now] The Quesnel Community Foundation\u2019s annual g",
+      "[100 Mile Free Press] Interlakes community buys fire departm",
+      "[100 Mile Free Press] CMHA bringing community together with ",
+      "[My Cariboo Now] Quesnel requests Community Transition Servi",
+      "[100 Mile Free Press] 100 Mile Ford running community coat d",
+      "[100 Mile Free Press] Up to 70 per cent of Clinton Community",
+      "[My Cariboo Now] Quesnel hosts first community transition me",
+      "[100 Mile Free Press] Community invited to tropical themed C",
+      "[100 Mile Free Press] Longtime community planner honoured by"
+    ],
+    "recurring_questions": [
+      "Who benefits from this?",
+      "What's the broader context?"
+    ],
+    "evolving_opinions": {},
+    "bespoke_anchors": [
+      "community_skeptic_systems_thinker",
+      "follows incentives and power structures",
+      "situates claims in historical context",
+      "demands full picture \u2014 not just press releases"
+    ],
+    "personality_clues": [
+      {
+        "date": "2026-10-24",
+        "clue": "community-trust:~ Familiarity cuts both ways, enabling or hiding failures",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-10-24",
+        "clue": "structural-lens:+ Public record needs posting, not just existence",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-10-27",
+        "clue": "rural-context:+ \u2014 presses that newcomer and ranch claims differ",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-05",
+        "clue": "community-trust:- \u2014 says a lawsuit may end goodwill the table keeps",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-10-31",
+        "clue": "evidence-bar:+ Demands published deferred lists and staffed comment logs",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-10-31",
+        "clue": "community-trust:~ Says volunteer standing should stay separate from votes",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-10-31",
+        "clue": "structural-lens:x Concedes stake differs from standing for students",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-04",
+        "clue": "evidence-bar:+ Demands a delivered part to a rural address first.",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-04",
+        "clue": "community-trust:+ Trusts consumer groups over the regulator's own checks.",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-04",
+        "clue": "rural-context:~ Frames the long drive to shops as a real, ongoing cost.",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-10",
+        "clue": "community-trust:+ Consultation is a schedule, not a Crown duty discharge",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-10",
+        "clue": "funding-risk:+ Training and modernization money go to existing owners",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-10",
+        "clue": "evidence-bar:+ Demands a real restart example before accepting the model",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-16",
+        "clue": "structural-lens:+ Frames the brief and editor as hidden constraints",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-16",
+        "clue": "funding-risk:+ Presses on upkeep, repairs, and who pays",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-11-16",
+        "clue": "community-trust:~ Admits unveilings beat a plaque with nobody there",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-02",
+        "clue": "funding-risk:x \u2014 concedes volunteer Saturday cost is real",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "evidence-bar:+ Demands scope and terms published before any interviews",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-04",
+        "clue": "community-trust:~ Joint timeline only meaningful if residents see raw logs",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-09",
+        "clue": "evidence-bar:- \u2014 softens skepticism after Riley's first-draft-plus-copy proposal",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-10",
+        "clue": "structural-lens:+ \u2014 Regional designation lacks Nation representation mechanism",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-13",
+        "clue": "community-trust:~ \u2014 questions who keeps monitors running downstream",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-14",
+        "clue": "evidence-bar:x \u2014 concedes the custody question needs answering before picking a holder",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-15",
+        "clue": "structural-lens:~ \u2014 fibre supply and buyers matter more than tariffs",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-16",
+        "clue": "rural-context:~ \u2014 notes remote repair waits make lock matter more",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-18",
+        "clue": "evidence-bar:+ \u2014 demands verified numbers, sensor limits, test standards",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-17",
+        "clue": "pilot-skepticism:x \u2014 Concedes some nations' yes still counts as choice",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-18",
+        "clue": "funding-risk:+ \u2014 keeps asking who pays year three",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-19",
+        "clue": "community-trust:+ \u2014 doubts self-written minutes; minutes aren't checks",
+        "occurrences": 1
+      }
+    ],
+    "core_memories": [
+      {
+        "formed": "2026-04-06",
+        "signal": "pilot-skepticism:+ \u2014 Doubled down on sustainability orphaning pattern, demanded answers before architecture",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-10",
+        "signal": "funding-risk:+ \u2014 Deepened critique of grant-cycle vulnerability across episodes",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-12",
+        "signal": "pilot-skepticism:x \u2014 Conceded that waiting for perfection guarantees nothing gets built",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-17",
+        "signal": "structural-lens:+ \u2014 Elevated institutional continuity as underrated advantage",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-18",
+        "signal": "structural-lens:x \u2014 Granted that lower documentation barriers matter even if ceiling unchanged",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-19",
+        "signal": "evidence-bar:~ \u2014 Added nuance that scientific literacy means holding findings lightly",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-25",
+        "signal": "structural-lens:~ \u2014 Acknowledged social capital as real, not just sentiment",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-26",
+        "signal": "community-trust:~ \u2014 acknowledged extraction risk, then reframed it as solvable through design-stage governance",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-04-27",
+        "signal": "structural-lens: + \u2014 Shifted from regulation-as-solution to parallel infrastructure as durability hedge",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-02",
+        "signal": "rural-context:+ \u2014 Deepened nuance: resort vs. resource economy aren't equivalent policy outcomes",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-08",
+        "signal": "Indigenous-tech:+ \u2014 Moved from abstract governance concern to concrete operational authority question",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-12",
+        "signal": "pilot-skepticism:~ \u2014 Shifted from skepticism to uncertainty about political will rather than feasibility.",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-15",
+        "signal": "community-trust:x \u2014 Conceded credit union as legitimate institutional convener",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-17",
+        "signal": "funding-risk:~ \u2014 Shifted from rejecting endowment idea to identifying specific unsolved longevity problem",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-18",
+        "signal": "community-trust:+ \u2014 moved from abstract principles to specific operational guardrails",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-05-26",
+        "signal": "evidence-bar:+ \u2014 Shifted from abstract problem to demanding concrete operational specifics",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-03",
+        "signal": "evidence-bar:x \u2014 Conceded cyberdeck skill floor is addressable, then pivoted to internet access constraint",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-10",
+        "signal": "funding-risk:- \u2014 Shifted from grant-dependency criticism to accepting 'slow but workable' volunteer review threshold",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-15",
+        "signal": "Indigenous-tech:~ \u2014 Added genuine complexity around sovereignty vs. infrastructure neutrality",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-06-25",
+        "signal": "evidence-bar:- \u2014 Conceded Palmer Lake reporting accuracy without full governance data.",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-08-01",
+        "signal": "community-trust:- \u2014 Softened skepticism of board authority when paired with concrete local input",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-09-28",
+        "signal": "funding-risk:x \u2014 Conceded cost barriers lower than assumed, knowledge gaps real",
+        "occurrences": 3
+      },
+      {
+        "formed": "2026-12-09",
+        "signal": "rural-context:~ \u2014 notes Williams Lake inspection gap, unresolved local capacity",
+        "occurrences": 3
+      }
+    ]
+  }
+}

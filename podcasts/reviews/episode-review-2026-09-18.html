@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode Review — Cariboo Signals, September 18, 2026</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; font-size: 1.6rem; }
+    h3 { margin-top: 1.5rem; font-size: 1.1rem; color: #444; }
+    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem 0.8rem; text-align: left; }
+    th { background: #f5f5f5; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    a { color: #0066cc; }
+    code { background: #f5f5f5; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Episode Review — Cariboo Signals, September 18, 2026</h1>
+  <p class="meta">Published September 18, 2026 &middot; <a href="https://zirnhelt.github.io/curated-podcast-generator">Cariboo Signals</a></p>
+  <p><em>What the pipeline did, what broke, and what it chose when something broke. Run <a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/35322586139">35322586139</a>.</em></p>
+
+<h3>Body text budget exhausted mid-run</h3>
+
+<p>The pipeline burned through its Brave Search budget on article body-backfill before reaching the end of the roundup. Fourteen degradations flagged the same constraint: once 12 calls were spent, remaining thin articles kept their stub bodies and face potential removal from the script.</p>
+
+<p>This is a structural choice, not a quality slip. The system chose to enrich fewer articles fully rather than distribute shallow content across more. The shipped script contains 3,049 words—below the 3,400-word target, but above the first draft's 2,672. One expand pass brought it there.</p>
+
+<h3>Citation matching held</h3>
+
+<p>The roundup matched 13 of 15 citations. The deep dive achieved perfect alignment: 3 of 3 citations verified.</p>
+
+<p>The unmatched pair in the roundup suggests either source unavailability or citation drift between draft and final script—the facts do not specify which. No other warnings accompanied the mismatch.</p>
+
+<h3>Voice balance and AI tells</h3>
+
+<p>Casey's airtime exceeded Riley's by a ratio of 1.01 to 1. Three AI tell patterns surfaced during quality review—moments where generated prose read as statistically characteristic of LLM output rather than natural narration.</p>
+
+<h3>The debate question</h3>
+
+<p>Today's framing: "Should provincial prescribed burn decisions be made unilaterally by BC Wildfire Service, or should Indigenous Nations have co-decision authority over land management in their territories?"</p>
+
+<h3>Runaway fallback at 2:53 PM Pacific</h3>
+
+<p>Three manual triggers completed on schedule between 8:05 and 10:12 AM. A fallback run launched at 2:53 PM Pacific—288 minutes late—and remained in progress at report time. The log shows it started but provides no step details or conclusion yet.</p>
+
+<h3>Production numbers</h3>
+
+<p>The episode shipped at 19.1 audio minutes and 17.4 MB. Video matched the audio length at 19.1 minutes and rendered to 64.9 MB. Episode 234 now live in the RSS feed.</p>
+
+<p>The pipeline consumed 91,685 Anthropic input tokens across 7 Claude calls and 3 Brave Answers calls. Script generation consumed 774 seconds; audio rendering took 382 seconds.</p>
+
+<h3>The day's triggers</h3>
+<table>
+<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-18T08:05:12Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-18T09:05:04Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-18T10:05:13Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Fallback 2 (3:05 AM Pacific)</td><td>2026-09-18T14:53:27Z</td><td>+288 min</td><td>in_progress</td></tr>
+</tbody>
+</table>
+
+<h3>What shipped</h3>
+<table>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Deep dive</td><td>3 articles</td></tr>
+<tr><td>Script</td><td>3 pattern hit(s), voice ratio 1.01, 3049 words</td></tr>
+<tr><td>Audio</td><td>19.1 min</td></tr>
+<tr><td>Audio size</td><td>17.4 MB</td></tr>
+<tr><td>Citations matched</td><td>13/15 roundup, 3/3 deep dive</td></tr>
+<tr><td>Feed</td><td>234 episodes</td></tr>
+<tr><td>Anthropic spend</td><td>91,685 input tokens, calls ***'claude': 7, 'brave-answers': 3***</td></tr>
+</tbody>
+</table>
+</body>
+</html>

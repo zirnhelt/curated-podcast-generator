@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode Review — Cariboo Signals, September 23, 2026</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; font-size: 1.6rem; }
+    h3 { margin-top: 1.5rem; font-size: 1.1rem; color: #444; }
+    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem 0.8rem; text-align: left; }
+    th { background: #f5f5f5; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    a { color: #0066cc; }
+    code { background: #f5f5f5; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Episode Review — Cariboo Signals, September 23, 2026</h1>
+  <p class="meta">Published September 23, 2026 &middot; <a href="https://zirnhelt.github.io/curated-podcast-generator">Cariboo Signals</a></p>
+  <p><em>What the pipeline did, what broke, and what it chose when something broke. Run <a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/35835129773">35835129773</a>.</em></p>
+
+<h3>Brave's body-backfill budget exhausted; 34 articles dropped from roundup</h3>
+
+<p>The pipeline burned through its 12-call Brave budget mid-run enriching article summaries. Thirty-four roundup pieces were dropped rather than shipped with stub bodies. This is the dominant cost of the day: nearly a third of the source material never made it to air.</p>
+
+<p>The script that shipped contained 2,866 words. The first draft came in at 2,397 words against a 3,400-word target, triggering an expand pass. The final result landed 534 words short of the stated goal.</p>
+
+<h3>Citation matching broke on deep dives</h3>
+
+<p>All 15 roundup citations matched their sources. Only 2 of 3 deep dives matched. The unmatched piece stayed in the script; a rewrite to repair it was rejected, likely due to time or quality gates downstream.</p>
+
+<p>The three deep dives were: a Country Homes &amp; Interiors piece on neighbor objections to home projects; a Tom's Hardware report on RTX 5090 power draw under DLSS 5; and a Business Insider story on laid-off tech workers from Google and Microsoft.</p>
+
+<h3>Territory check failed on two fronts</h3>
+
+<p>The pipeline flagged a Sinixt reference paired with material it maps to TsÌilhqotâin Nen, Esketemculeucw, DÃ«nÃ©ndeh, and SecwepemcÃºlâecw. It flagged a Tåilhqot'in reference paired with material it maps to Miâkmaâki and Wabanaki. Neither mismatch was resolved. Two sentences with unsupported nation names persisted after a rewrite attempt failed.</p>
+
+<h3>One object missing from R2 storage</h3>
+
+<p>The RSS feed references an asset that does not exist in R2 and cannot be recovered from disk. Crawlers will receive 404s for this object.</p>
+
+<h3>AI detection and voice balance clean</h3>
+
+<p>Zero hits on the AI tell pattern. Casey's voice ratio over Riley was 0.73, within expected range.</p>
+
+<h3>Three manual runs, one fallback pending</h3>
+
+<p>Three workflow_dispatch runs completed successfully between 08:05 and 10:10 UTC. A fourth run triggered at 15:23 UTC as Fallback 2 (3:05 AM Pacific), 318 minutes late. It shows status in_progress with no conclusion.</p>
+
+<p>Script generation consumed the most wall time at 1,189 seconds. Video render and upload took 112 seconds. Audio render took 193 seconds. The pipeline used 93,663 Anthropic input tokens across 14 Claude calls and 3 Brave-Answers calls.</p>
+
+<p>Final episode: 17.6 minutes, 16.1 MB audio, 61.5 MB video. Episode 239 in the feed.</p>
+
+<h3>The day's triggers</h3>
+<table>
+<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-23T08:05:03Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-23T09:05:04Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-23T10:05:03Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Fallback 2 (3:05 AM Pacific)</td><td>2026-09-23T15:23:42Z</td><td>+318 min</td><td>in_progress</td></tr>
+</tbody>
+</table>
+
+<h3>What shipped</h3>
+<table>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Deep dive</td><td>3 articles</td></tr>
+<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.73, 2866 words</td></tr>
+<tr><td>Audio</td><td>17.6 min</td></tr>
+<tr><td>Audio size</td><td>16.1 MB</td></tr>
+<tr><td>Citations matched</td><td>15/15 roundup, 2/3 deep dive</td></tr>
+<tr><td>Feed</td><td>239 episodes</td></tr>
+<tr><td>Anthropic spend</td><td>93,663 input tokens, calls ***'claude': 14, 'brave-answers': 3***</td></tr>
+</tbody>
+</table>
+</body>
+</html>

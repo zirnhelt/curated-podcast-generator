@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episode Review — Cariboo Signals, September 6, 2026</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+    h1 { border-bottom: 2px solid #333; padding-bottom: 0.5rem; font-size: 1.6rem; }
+    h3 { margin-top: 1.5rem; font-size: 1.1rem; color: #444; }
+    table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem 0.8rem; text-align: left; }
+    th { background: #f5f5f5; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    a { color: #0066cc; }
+    code { background: #f5f5f5; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Episode Review — Cariboo Signals, September 6, 2026</h1>
+  <p class="meta">Published September 6, 2026 &middot; <a href="https://zirnhelt.github.io/curated-podcast-generator">Cariboo Signals</a></p>
+  <p><em>What the pipeline did, what broke, and what it chose when something broke. Run <a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/34020894860">34020894860</a>.</em></p>
+
+<h3>Gemini multi-speaker failed; episode split across two TTS providers</h3>
+
+<p>The deep-dive section timed out on Gemini's multi-speaker model after 5 attempts. The pipeline fell back to OpenAI for that section and all credits. Listeners will hear a voice discontinuity between the roundup (Gemini) and deep dive (OpenAI), then consistency again through to the end.</p>
+
+<p>This was the second TTS provider fallback in the run. An earlier retry on Gemini 2.5 Flash had already dropped context and style on one section. The audio that shipped is 17.5 minutes across 16.0 MB.</p>
+
+<h3>Script undershot target, expanded once, and shipped short anyway</h3>
+
+<p>The first draft came in at 2,512 words against a 3,400-word target. It was sent back for expansion. The final script shipped at 2,994 words — still 406 words below target. The pipeline did not retry expansion.</p>
+
+<p>The script hit 1 AI-tell pattern during quality checks. The voice ratio favored Casey 1.13:1 over Riley.</p>
+
+<h3>Article body budget exhausted mid-curation</h3>
+
+<p>The Brave search budget for backfilling article bodies ran out after 12 calls. The remaining thin articles kept their stub bodies. The pipeline noted these sparse articles may be cut from future runs if the budget constraint continues.</p>
+
+<p>65 roundup articles were dropped before scripting began. 13 of 15 roundup citations matched their sources; 3 of 3 deep-dive citations matched.</p>
+
+<h3>Three deep dives, two TTS retries, one short segment</h3>
+
+<p>The episode included 3 deep-dive segments: wildfires entering infrastructure, childhood dementia diagnosis, and alcohol-linked cancer deaths doubling. One TTS take came back shorter than its word count predicted and was retried once.</p>
+
+<p>Two rendering sections also required Gemini retries (one on 2.5 Pro, one on 2.5 Flash). The Flash retry dropped context and style information. The pipeline reports these sections may sound different from the episode baseline.</p>
+
+<h3>Three manual runs before the scheduled fallback started</h3>
+
+<p>The pipeline ran manually at 08:05, 09:05, and 10:05 UTC, all completing on-time. A fourth run (the fallback trigger for 03:05 AM Pacific) started at 14:04 UTC, 239 minutes late. It remains in progress as of this report.</p>
+
+<p>The first three runs required 89,851 input tokens to Claude across 8 API calls, plus 3 Brave searches. Episode 222 now sits in the RSS feed. The video shipped at 51.8 MB and matches the audio runtime of 17.5 minutes.</p>
+
+<h3>Script generation and audio rendering drove wall time</h3>
+
+<p>Script generation took 473 seconds. Audio rendering took 1,248 seconds — over 20 minutes. Repository checkout, publish, Pages deploy, and video upload accounted for 340 seconds combined.</p>
+
+<h3>The day's triggers</h3>
+<table>
+<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-06T08:05:35Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-06T09:05:35Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Manual (workflow_dispatch)</td><td>2026-09-06T10:05:33Z</td><td>+0 min</td><td>success</td></tr>
+<tr><td>Fallback 2 (3:05 AM Pacific)</td><td>2026-09-06T14:04:43Z</td><td>+239 min</td><td>in_progress</td></tr>
+</tbody>
+</table>
+
+<h3>What shipped</h3>
+<table>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Deep dive</td><td>3 articles</td></tr>
+<tr><td>Script</td><td>1 pattern hit(s), voice ratio 1.13, 2994 words</td></tr>
+<tr><td>Audio</td><td>17.5 min</td></tr>
+<tr><td>Audio size</td><td>16.0 MB</td></tr>
+<tr><td>Citations matched</td><td>13/15 roundup, 3/3 deep dive</td></tr>
+<tr><td>Feed</td><td>222 episodes</td></tr>
+<tr><td>Anthropic spend</td><td>89,851 input tokens, calls {'claude': 8, 'brave-answers': 3}</td></tr>
+</tbody>
+</table>
+</body>
+</html>

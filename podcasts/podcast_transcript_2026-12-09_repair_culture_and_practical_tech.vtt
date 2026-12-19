@@ -1,0 +1,253 @@
+WEBVTT
+
+00:00:00.674 --> 00:00:25.322
+<v Casey>Morning from the Cariboo, where the lake's gone quiet under the cold and the repair stretch has the bench ready. Today we've got a Williams Lake skate swap that finds pairs for kids whose feet outgrew the last ones, a rocket boiler built from an old oil drum that measured 4.2 kilowatts, and a Home Assistant chart card archived over a license change. Then the deep dive asks what has to get written down so the next person can fix it.
+
+00:00:38.797 --> 00:00:57.133
+<v Casey>Welcome to Cariboo Signals, an AI-generated review of the latest tech news and ideas that impact our rural communities. I'm Casey. It's Wednesday, December 9th, 2026. Today's theme is Repair Culture &amp; Practical Tech. Reaching you from the heart of the Cariboo, the homeland of the Secwépemc, Tŝilhqot'in, and Dakelh nations.
+
+00:00:58.133 --> 00:01:07.069
+<v Riley>And I'm Riley. Today we're on the things a handy household can fix, keep running, and pass on, especially when the nearest shop is a long drive away.
+
+00:01:07.169 --> 00:01:25.553
+<v Riley>Out at Horsefly Lake this morning, moderate snow and around 0, with a high of 4 and a low of -2 today. Across the Cariboo, 100 Mile House is around 0 under overcast skies, Williams Lake around 1, Quesnel around 2 in light drizzle, and Anahim Lake around -4 with slight snow.
+
+00:01:25.920 --> 00:01:28.240
+<v Casey>Starting with the news from our own backyard.
+
+00:01:29.340 --> 00:02:02.874
+<v Casey>Most of today's news lands close to home, with a North Cariboo budget squeeze and a leaked B.C. office note up front, then a long run of fix-it and build-it stories. First, skates. The Cariboo Chilcotin Conservation Society has been collecting and giving away used skates in Williams Lake for more than a decade. The group will pair people with free pairs at the Winter Wonderland skating evenings on Wednesday, December 16th and Friday, December 18th, from 4 to 7 p.m., according to the Williams Lake Tribune. Children's feet grow fast, so a pair outgrown by one kid can go to the next one.
+
+00:02:04.435 --> 00:02:31.763
+<v Riley>The North Cariboo joint planning committee balked at a proposed 8 percent increase to recreation costs, followed by 4 percent in each of the next four years. Members sent staff back to look for cuts. Quesnel Mayor Coralee Oakes said she wasn't prepared to back an increase that size, pointing to the loss of the $200 homeowner grant and the closure of Quesnel River Pulp. She suggested looking at the capital reserve, as My Cariboo Now reports.
+
+00:02:33.359 --> 00:02:58.335
+<v Casey>A leaked briefing note from the B.C. Infrastructure Ministry, released by the B.C. Greens on Monday, says a full-time return-to-office order would need about 10 percent more lease space in Victoria. The cost is estimated at $20 million a year, and the note says that figure leaves out utilities, furniture and IT. It also says Kelowna, Kamloops and Prince George have enough space for full-time on-site work. My Cariboo Now has the story.
+
+00:02:59.878 --> 00:03:40.972
+<v Riley>Next, the RCMP. A civilian review commission has released a report on the RCMP's Community-Industry Response Group, covering 2017 to 2022. It found police had "profoundly insufficient" training at the Coastal GasLink pipeline protests, the Fairy Creek logging protests, and the Cooper Creek logging protests in Argenta-Johnson's Landing. It also found police collected personal information unrelated to crime and unlawfully imposed exclusion zones. The commission's chair, Brent Cotter, says the report doesn't question police need to maintain public safety, but calls for stronger governance and oversight, according to the Quesnel Cariboo Observer.
+
+00:03:41.421 --> 00:03:44.989
+<v Casey>Litigation is still running, so this is a finding, not the last word.
+
+00:03:46.776 --> 00:04:12.392
+<v Casey>Air Canada, Ticketmaster, Amazon, Walmart and a group representing Canadian retailers each told a House of Commons ethics committee that they don't use surveillance pricing, which changes a listed price based on data about the shopper. Walmart's Canadian e-commerce executive said the company has filed patents that would support the practice, but that a patent is a description of a capability, not proof it's been used on customers. Castanet reports.
+
+00:04:13.797 --> 00:04:49.571
+<v Riley>A family hut in the Austrian Alps runs on solar power, and its owner wanted readings for temperature, solar output and battery level in the house about 3 kilometres away, with no internet. He built a link with LoRa, a low-power radio method that sends small amounts of data over long distances. Each end uses an EBYTE E32 radio module and an ESP32-C3 small board, and the link sends a ping every five minutes to check that it's working. The pings arrived as soon as the first node was plugged into a power bank, in a test run indoors near windows, Adafruit reports.
+
+00:04:51.137 --> 00:05:14.841
+<v Casey>Salim Benbouziyane has published iaq-monitor on GitHub, a workshop air-quality monitor built on an ESP32-C6 board. It reads dust, carbon dioxide, humidity and temperature with a Sensirion SEN66 sensor, shows an overall score on an e-paper display, and runs ESPHome, which feeds readings to Home Assistant, free home automation software. Adafruit reports the build instructions are still listed as coming soon.
+
+00:05:16.434 --> 00:05:58.368
+<v Riley>On December 3rd, the Open Home Foundation took over stewardship of OpenDisplay, an open standard for e-paper displays. The standard lets compatible screens work with smart home systems without proprietary apps or cloud services. The foundation also oversees Home Assistant. The two developers who created the standard will keep contributing on a voluntary basis. Seeed Studio sells kits starting at $39.90 for a monochrome 4.26-inch display, which it says can run up to two years with updates every 15 minutes. The foundation's president, Paulus Schoutsen, says it looks after more than 250 projects, according to simon42.com and other outlets.
+
+00:05:58.818 --> 00:06:03.042
+<v Casey>Two volunteers still contributing is the detail to check again in a few years.
+
+00:06:04.676 --> 00:06:43.114
+<v Casey>The developer of the apexcharts card for Home Assistant archived it on GitHub on December 4th. The reason is a license change for the charting library ApexCharts.js. Anyone who builds it into a product or a chart tool that others use needs an OEM license, which the maker sets at $14,999 per application per year. Individuals, nonprofits, and organizations with under $2 million US in revenue or funding are covered by the free community license, according to the provider. Existing installs keep working, and the developer recommends the Plotly Graph Card as a replacement. Switching means rewriting YAML configuration files, as smarthomeassistent.de reports.
+
+00:06:44.521 --> 00:07:06.009
+<v Riley>iFixit, the repair database, has announced API keys and commercial licensing. Bot traffic from AI tools has driven up its hosting costs. The company says it caught one AI company hitting its servers a million times in a single 24-hour period, and it handles billions of bot requests a year. The new keys are meant to keep the service running.
+
+00:07:06.459 --> 00:07:09.251
+<v Casey>The bill went up because of bots, not repair readers.
+
+00:07:10.779 --> 00:07:33.539
+<v Riley>The Verge says Framework's Laptop 12 is still flawed, but it's more fun to use with Linux than with Windows 11. The 12-inch convertible has modular ports, easy repairs and upgradeability, and new Intel Wildcat Lake chips for better battery life. The reviewer says Windows hard-sells Microsoft services and subscriptions, and that a cheaper MacBook performs better.
+
+00:07:34.975 --> 00:08:05.605
+<v Casey>Developer Cody Collier has released NO SPEAKER, a free, open-source tool. It drives the glass trackpad's haptic motor, the small motor that makes it buzz, fast enough that the surface produces speech and simple tones, even with the speakers muted. It can't play sound from other apps, and the output is quiet and robotic. It relies on a private macOS framework that Apple doesn't document, so a software update could break it. Collier says the tool stays within the motor's normal maximum strength, but the effect on trackpad life is unknown, MacRumors reports.
+
+00:08:06.055 --> 00:08:11.015
+<v Riley>Undocumented, unknown wear, and only a few Macs tested. That's a hard combination.
+
+00:08:12.743 --> 00:08:36.567
+<v Riley>Joshua Coleman built a clock from four IV-6 vacuum fluorescent tubes and a chip whose design traces back to 1973. Old clock chips count time from the 60-cycle hum of mains power. This build runs from USB-C or a small lithium cell boosted up to 25 volts, so there's no wall signal. A microcontroller makes the 60-cycle reference instead, Hackaday reports.
+
+00:08:38.030 --> 00:09:00.822
+<v Casey>Bojan Štirb built a welded-steel rocket boiler with a second heat exchanger. A rocket stove burns solid fuel hot and clean through a long flue, and this design wraps spiral baffles around the water vessel so the exhaust makes a second pass. He measured 4.2 kilowatts of heating power, with the flue exit around 50 Celsius. The outer cover is made from an old oil drum, according to Hackaday.
+
+00:09:01.272 --> 00:09:04.720
+<v Riley>Measured once on a prototype. That's the number to ask about.
+
+00:09:06.358 --> 00:09:25.446
+<v Riley>The Emerging Tech Lab co-designs custom 3D-printed devices with Elizabeth, a trained chef who has an upper-limb difference. Her feedback shapes each design, so she can cook, use everyday tools and stay active. The Bambu Lab Blog story notes the lab is a co-initiator of the Make for Good Accessibility Design Contest.
+
+00:09:26.852 --> 00:09:43.308
+<v Casey>ArchDaily's piece on adaptive reuse says the decision to keep, repair or reuse a building depends on its condition, its proposed use, and the resources the work takes. Keeping a structural frame avoids some material demand, but repairs, reinforcement and upgrades can bring substantial new work.
+
+00:09:43.758 --> 00:09:46.790
+<v Riley>Keeping the frame doesn't keep the repair bill small.
+
+00:09:48.482 --> 00:10:10.122
+<v Riley>Colorado startup Alta says its plant in Boulder, Colorado, has turned e-waste into high-purity neodymium-praseodymium and dysprosium oxide powders at semi-commercial scale for the first time. Those materials go into magnets for electric vehicles, wind turbines and robots. WIRED reports Alta added three investors, and the founder declined to share the total funding.
+
+00:10:11.621 --> 00:10:49.603
+<v Casey>The CRTC has ordered Bell, Rogers and Telus to stop charging certain cellphone setup and provisioning fees by December 27th. Those are Bell's $40 device-handling fee, Rogers' $40 setup fee, and Telus' $15 SIM or eSIM provisioning fee. Rogers' shipping charge and replacement SIM fees remain permitted. The regulator also found Bell broke the Wireless Code by locking phones to its network for up to 60 days, and it is considering a penalty of up to $10 million. Public comments on that penalty are due January 15th, 2027. Rogers disputes that its setup charge is prohibited, saying it recovers real costs. CBC reports.
+
+00:10:51.020 --> 00:10:59.340
+<v Riley>Who gets to keep a thing working when the licence says otherwise is the question for the deep dive, but first, a local group that helps people keep things going.
+
+00:11:00.440 --> 00:11:21.000
+<v Riley>Boys and Girls Club of Williams Lake has been serving Williams Lake families since 1994. Its after-school programs, summer camps and youth mentorship are low-to-no cost and open to all kids and teens. If a young person you know needs a place to be after school or over the summer, bgcwilliamslake.com has the details.
+
+00:11:21.365 --> 00:11:24.789
+<v Casey>Low-to-no cost and open to all is what gets kids through the door.
+
+00:11:25.156 --> 00:11:29.444
+<v Riley>Stay with us for the deep dive, where the question is what gets written down.
+
+00:11:30.544 --> 00:11:38.256
+<v Casey>When a handy household builds or changes its own gear, what has to be written down so the next person can fix it? And who is that record really for?
+
+00:11:38.656 --> 00:11:52.608
+<v Riley>The next person, first. The Alpine hut link from the roundup is the cleanest example in today's pile. The five-minute ping means you can see the moment the link drops. That's a usable record already, and it's more than most weekend builds leave behind.
+
+00:11:53.255 --> 00:11:58.719
+<v Casey>The test ran with both nodes indoors, near windows, under cloud. That's a bench check, not a winter.
+
+00:11:59.348 --> 00:12:11.204
+<v Riley>Then the test needs to run longer, and the write-up should say what it covered. A link that works in one afternoon is a finding. A link that works through January is a record a neighbour can trust.
+
+00:12:11.742 --> 00:12:24.206
+<v Casey>A hut three kilometres from the parents' house is one thing. A Cariboo homestead with a ridge between two cabins is another, and the Adafruit post doesn't say how the line-of-sight check was done beyond a digital elevation model.
+
+00:12:24.718 --> 00:12:38.870
+<v Riley>The builder used a Python script and a digital elevation model to confirm a direct line of sight before he built anything. Most people skip that step, and it's written down. Copy it. Run the model against your own ground before you buy the radios.
+
+00:12:39.488 --> 00:12:55.880
+<v Casey>The KSM mine decision sent back for reconsideration is the same lesson on a bigger scale. The Vancouver Sun reported in its Nov. 24 story that B.C. must engage in deep consultation with a small northwest First Nation before reconsidering. That consultation and the outcome are still open.
+
+00:12:56.451 --> 00:13:06.347
+<v Riley>A decision redone because the people affected weren't properly in it. Same as a repair job done without asking the person who uses the thing. Back to the bench.
+
+00:13:06.959 --> 00:13:14.775
+<v Casey>The indoor air monitor is the other half of that. Salim Benbouziyane's iaq-monitor code is public, but the page shows what he made, not how to make it.
+
+00:13:15.338 --> 00:13:25.610
+<v Riley>Half a record beats no record. Someone with the same sensor can read the code and see the pin layout, the display driver, and the logging setup. That's a day of work saved.
+
+00:13:26.153 --> 00:13:38.265
+<v Casey>A day saved for someone who already reads firmware. For the person who buys a board off a shelf and has never flashed one, the missing page is the whole project. Whoever rebuilds it after the first board dies pays for that gap.
+
+00:13:38.445 --> 00:13:38.765
+<v Riley>Right.
+
+00:13:39.312 --> 00:13:46.080
+<v Casey>Half a record is cheap for the author and expensive for the next owner. I'd budget for that before anyone writes a manual.
+
+00:13:46.635 --> 00:13:56.203
+<v Riley>The author's time is finite too. Publishing the code now and the instructions later beats waiting for a complete manual that never ships. The record can grow.
+
+00:13:56.829 --> 00:14:08.333
+<v Casey>It can grow if someone is still on the project. So the real test is what the build depends on that the owner doesn't control. Take the trackpad tool, NO SPEAKER. It's free, and a macOS update could break it.
+
+00:14:08.860 --> 00:14:21.188
+<v Riley>Which makes it a toy, and a useful one. It's open source, so anyone with the skills can read what it touches. Collier has tested it on only a few Mac models, and he says so. That honesty is part of the record.
+
+00:14:21.764 --> 00:14:32.892
+<v Casey>Readable isn't supported. When the next macOS update lands, the fix is somebody reverse-engineering the same undocumented calls from scratch. And the effect on trackpad life? Nobody has measured it.
+
+00:14:33.567 --> 00:14:41.767
+<v Riley>Unknown is a reason to test it on an old machine first, not to ban it. A trackpad that's out of warranty is a fair place to find out.
+
+00:14:42.329 --> 00:14:53.449
+<v Casey>Fair for the owner who chooses it. The household that inherits the laptop from a parent doesn't get to choose. Who's left out when the wear shows up two years later and nobody remembers installing the tool?
+
+00:14:53.725 --> 00:15:03.669
+<v Riley>Then it goes in the record: the tool's name, the macOS version it was tested on, and the date you installed it. That's three lines. It turns a surprise into a known risk.
+
+00:15:04.281 --> 00:15:10.961
+<v Casey>Three lines help. They don't fix the framework. The developer can't guarantee the next update, and the record can only say so.
+
+00:15:11.543 --> 00:15:31.671
+<v Riley>And saying so is the record working. Take the Home Assistant card. The developer archived apexcharts-card on December 4th after the charting library's license changed, and the $14,999 OEM fee applies to anyone redistributing it in a product. Individuals and nonprofits sit under the free community license.
+
+00:15:32.326 --> 00:15:39.158
+<v Casey>So the license change doesn't touch a household dashboard. The archive does. The next bug in your chart has nobody fixing it.
+
+00:15:39.734 --> 00:15:48.494
+<v Riley>Existing installs keep running until you change them. A rewrite of the YAML to the Plotly Graph Card is real work, but it's a cost, not a collapse.
+
+00:15:49.071 --> 00:16:01.279
+<v Casey>Work for whom, though? In a house where one person built the dashboard and everyone else just reads it, the rewrite lands on the one person who knows the YAML. Who's left out when that person moves, or gets busy, or just stops?
+
+00:16:01.542 --> 00:16:15.838
+<v Riley>Then write it down. The record turns "only one person knows this" from a dead end into an inconvenience. It also puts the licence, the config, and the replacement in one place, so the dependency is visible before the next update, not after.
+
+00:16:16.350 --> 00:16:26.334
+<v Casey>Which brings up stewardship. The Open Home Foundation took over OpenDisplay on December 3rd, and it already oversees Home Assistant. The two developers keep contributing as volunteers.
+
+00:16:26.920 --> 00:16:47.144
+<v Riley>That's the good version. A standard with a steward can outlive its authors, and this one was handed over, not dropped. A display that speaks an open standard doesn't need the maker's app or a cloud account to keep showing the numbers. At $39.90 for Seeed Studio's monochrome kit, that's a repair you can do in your own kitchen.
+
+00:16:47.738 --> 00:16:59.954
+<v Casey>Handed over, but still run on volunteer time. The same coverage says whether manufacturers build the standard into more devices remains to be seen. A steward with a standard and no hardware using it doesn't help a household much.
+
+00:17:00.574 --> 00:17:06.198
+<v Riley>It helps now. Home Assistant already supports it, and that's the setup most of these builds run.
+
+00:17:06.848 --> 00:17:17.168
+<v Casey>Repair in your own kitchen still needs a manual, and that's the piece iFixit is now putting keys on. Bot traffic pushed its hosting costs up, and it handles billions of bot requests a year.
+
+00:17:17.712 --> 00:17:28.480
+<v Riley>So the library that holds the repair knowledge has to put a key on its front door. The keys are the price of keeping the free guides up. Imperfect, but a price you can plan around.
+
+00:17:29.007 --> 00:17:40.759
+<v Casey>Who pays for the record, then? If the biggest library in the field has to restrict access to survive, a small local record has even less room. A volunteer who keeps a shared manual on a laptop absorbs the cost.
+
+00:17:41.359 --> 00:17:54.455
+<v Riley>Agreed on the budget. The fix is a line in the community's shared budget, even a small one, for hosting a file and a printed copy. Put the manual where the people are, not on a server that a single bill can shut down.
+
+00:17:55.077 --> 00:18:11.861
+<v Casey>The strongest case for the written record is custom work. Elizabeth, the chef at the Emerging Tech Lab, shapes each device with her feedback. Bambu Lab's blog says Stormi's mother went from first-time maker to a MakeGood ambassador, helping families get free 3D-printed mobility devices for children.
+
+00:18:12.442 --> 00:18:21.106
+<v Riley>That's the record at its best. The owner and the maker keep the device working together, and the notes sit with the person who uses it every day.
+
+00:18:21.716 --> 00:18:32.724
+<v Casey>That changes my read on custom builds. A device fitted to one person needs the written record more than anything on a shelf. What's still unresolved is who checks the fit when a child outgrows it.
+
+00:18:33.383 --> 00:18:40.695
+<v Riley>The fit notes are the repair manual. Measure, write the measurements, date them, and re-measure at the next growth spurt.
+
+00:18:41.214 --> 00:18:52.158
+<v Casey>One caution on that source. The Bambu Lab post carries an affiliate note saying 6 percent of qualifying purchases goes to accessibility work. The story holds without it, but it's a sales channel too.
+
+00:18:52.495 --> 00:18:55.983
+<v Riley>Flag it. The story stands on its own, and so does the fit record.
+
+00:18:56.083 --> 00:19:05.243
+<v Riley>Back home. The Cariboo Chilcotin Conservation Society's skate giveaway in Williams Lake is a shared bench. What the group keeps is the stock and the fitting.
+
+00:19:05.827 --> 00:19:15.363
+<v Casey>The skate program reuses a finished item. Nobody has to re-weld a skate. Bojan Štirb's rocket boiler is the other kind, and the 4.2 kilowatts is from one prototype.
+
+00:19:15.933 --> 00:19:24.797
+<v Riley>Measured beats promised. The next builder can test against it. What's missing is the weld check and the flue layout, and that's the record we've been describing.
+
+00:19:25.426 --> 00:19:36.954
+<v Casey>Somebody has to check the weld and the flue before that boiler is anyone's heat source. A skate needs a fitter. A welded boiler needs an inspector, and the coverage doesn't say whether one exists locally.
+
+00:19:37.493 --> 00:19:46.389
+<v Riley>Then the test for a Williams Lake build is simple. Could someone other than the builder service it from the record alone? If not, the build isn't finished.
+
+00:19:47.075 --> 00:19:59.419
+<v Casey>The builder knows the weld. A local group can keep the record when the builder leaves. Both can still fail the same way if a licence changes underneath them, like the $14,999 ApexCharts fee did to the card.
+
+00:20:00.089 --> 00:20:15.049
+<v Riley>Then both. The builder writes the first draft, a local group such as the Conservation Society keeps a copy, and the record names every licence and private hook the build relies on. The builder goes first because they're the only one who knows what they did.
+
+00:20:15.657 --> 00:20:25.185
+<v Casey>First draft is different from who holds it. When the builder is gone, who has the right to change the record, and who has to answer when it's wrong? That stays open for me.
+
+00:20:25.740 --> 00:20:36.532
+<v Riley>Send us your answer, especially if you have a build or a repair that outlived its manual: feedback at cariboo signals dot c-a. Until next time, keep a copy of the config file.
+
+00:20:36.711 --> 00:20:37.551
+<v Casey>Have a good Wednesday.
+
+00:20:38.151 --> 00:20:57.287
+<v Riley>Cariboo Signals is produced by Erich Zirnhelt — scripts by Claude, today's voices by OpenAI TTS, theme by Suno. Weather data from Open-Meteo. Today's episode included additional web research via Brave Search and Kagi. Automated with GitHub Actions, hosted on Cloudflare Pages. Find us at cariboo signals dot c-a.

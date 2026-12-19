@@ -1,0 +1,836 @@
+{
+  "episode": {
+    "date": "2026-11-29",
+    "formatted_date": "Sunday, November 29, 2026",
+    "theme": "Science, Wonder & the Natural World",
+    "title": "Cariboo Signals - Science, Wonder & the Natural World",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Science, Wonder & the Natural World.</p><p><b>THIS WEEK WE'RE ASKING:</b> Is staying put a virtue or a failure of nerve?</p><p><b>NEWS ROUNDUP:</b> We break down Williams Lake speed skaters attend 2026 BC Cup races and academy in Kamloops and Sussanne Skidmore re-elected as BCFED president, plus 8 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> Who should hold the record of long-term observation — the patient observer who stays with one site, or the larger instruments and labs that confirm and extend the findings — and what would show that staying has earned its place? Topics include: Euclid quasar discovery and the division of labour between survey and follow-up telescopes, BepiColombo's arrival at Mercury and the setbacks along its route, Sentinel-1 satellite measurements of coastal subsidence in African cities, Local long-term observation in the Cariboo region and the funding of data continuity, Who maintains long-term records after the observer leaves.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> Central Chilcotin Rehabilitation Ltd.</p><p><b>Sources discussed:</b></p><ul><li>Williams Lake Tribune: <a href=\"https://wltribune.com/2026/11/28/williams-lake-speed-skaters-attend-2026-bc-cup-races-and-academy-in-kamloops/\">[Williams Lake Tribune] Williams Lake speed skaters attend 2...</a></li><li>Emily Joveski (My Cariboo Now): <a href=\"https://www.mycariboonow.com/317675/news/business/sussanne-skidmore-re-elected-as-bcfed-president/\">[My Cariboo Now] Sussanne Skidmore re-elected as BCFED presi...</a></li><li>castanet.net: <a href=\"https://www.castanet.net/news/Canada/639337/Ottawa-lists-Mackenzie-Valley-Highway-as-project-of-national-interest\">[castanet.net] Ottawa fast-tracks $4.2 billion Mackenzie Val...</a></li><li>Castanet.net - Canada: <a href=\"https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust\">[Castanet.net - Canada] New commissioner has a plan to bring...</a></li><li>livescience.com: <a href=\"https://www.livescience.com/archaeology/human-evolution/scientists-may-have-discovered-new-branch-on-the-human-family-tree-100-000-year-old-tooth-in-china-suggests\">[livescience.com] Four Guangxi fossil teeth point to Denisov...</a></li><li>Resilience (Resilience.org): <a href=\"https://www.resilience.org/stories/2026-11-26/mangrove-commons-the-biocultural-heritage-sustaining-biodiversity-under-threat-in-the-afro-colombian-pacific/\">[Resilience.org] Mangrove commons: The biocultural heritage ...</a></li><li>New Atlas: <a href=\"https://newatlas.com/space/planet-size-twice-earth-solar-systems-darkness/\">[New Atlas] Planet twice the size of Earth detected in the S...</a></li><li>Jorge Garay (WIRED): <a href=\"https://www.wired.com/story/dark-matter-might-have-its-own-periodic-table-of-invisible-particles/\">[WIRED] Dark Matter Might Have Its Own Periodic Table of Inv...</a></li><li>James Dacey (physicsworld.com): <a href=\"https://physicsworld.com/a/traces-of-deepest-known-explosive-volcanism-found-near-the-challenger-deep/\">[physicsworld.com] Scientists propose supercritical fluids d...</a></li><li>agri-mutuel.com: <a href=\"https://www.agri-mutuel.com/politique-economie/linrae-va-developper-un-agent-ia-pour-accompagner-les-agriculteurs-face-aux-transitions/\">[agri-mutuel.com] French institute plans AI farm adviser as ...</a></li><li>space.com: <a href=\"https://www.space.com/astronomy/black-holes/dark-universe-detective-telescope-discovers-most-distant-and-ancient-supermassive-black-hole-powered-quasar\">[space.com] Euclid survey identifies ancient quasar, Webb me...</a></li><li>apnews.com: <a href=\"https://apnews.com/article/mercury-bepicolombo-space-planet-esa-0c80bbf2039ed4f6ee4a34426b3594a0\">[apnews.com] European-Japanese BepiColombo enters Mercury or...</a></li><li>Monica Young (skyandtelescope.org): <a href=\"https://skyandtelescope.org/astronomy-news/record-breaking-black-hole-beacon-shines-from-the-early-universe/\">[skyandtelescope.org] ESA's Euclid telescope finds record qu...</a></li><li>phys.org: <a href=\"https://phys.org/news/2026-11-satellite-reveal-worsen-africa-coastal.html\">[phys.org] Satellite study finds sinking African cities face...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Emily Joveski (My Cariboo Now): <a href=\"https://www.mycariboonow.com/317476/news/weather/scientists-say-record-high-ocean-temperatures-off-b-c-coast-signal-arrival-of-super-el-nino/\">[My Cariboo Now] Scientists say record-high ocean temperatur...</a></li><li>Nautilus: <a href=\"https://nautil.us/this-well-known-butterfly-is-actually-three-species-in-disguise-1286972/\">[Nautilus] This Well-Known Butterfly is Actually Three Speci...</a></li><li>University of South Florida (stpetersburg.usf.edu): <a href=\"https://www.stpetersburg.usf.edu/news/2026/new-research-finds-that-even-cacti-are-severely-threatened-in-a-warmer-drier-world.aspx\">[stpetersburg.usf.edu] Study finds drought could cut cactus ...</a></li><li>Nautilus: <a href=\"https://nautil.us/the-scientist-who-wants-to-save-cranberries-1287118/\">[Nautilus] The Scientist Who Wants to Save Cranberries</a></li><li>scienceblog.com: <a href=\"https://scienceblog.com/galaxy-simulations-suggest-the-norma-arm-is-a-bar-driven-star-forming-shock-front-not-a-spiral-arm-reinterpreting-masers-once-attributed-to-spiral-structure/\">[scienceblog.com] Milky Way study recasts part of Norma arm ...</a></li><li>Rachel Feltman, Sushmita Pathak, Alex Sugiura (Scientific American): <a href=\"https://www.scientificamerican.com/podcast/episode/how-one-lemur-species-evolved-to-sing-like-an-opera-star/\">[Scientific American] How one lemur species evolved to sing ...</a></li><li>Peter Hall (Scientific American): <a href=\"https://www.scientificamerican.com/article/quantum-physics-can-now-prove-where-you-really-are/\">[Scientific American] Quantum physics can now prove where yo...</a></li><li>Michelle Starr (ScienceAlert): <a href=\"https://www.sciencealert.com/forget-planet-nine-hints-of-a-second-secret-world-emerge-from-the-edge-of-the-solar-system\">[ScienceAlert] Astronomers Find Signs of a SECOND Earth-Like...</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-5<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>News Summaries: Kagi News (CC BY-NC 4.0)<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-11-29T01:14:56.362993-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-5",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3625,
+      "voice_ratio_casey_riley": 0.92,
+      "casey_share_deep_dive_pct": 48,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 0,
+        "thats_closer": 3,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 0,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 13,
+        "turns": 79,
+        "avg_turn_words": 44.4,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "staying-versus-leaving",
+      "question": "Is staying put a virtue or a failure of nerve?"
+    },
+    "focus": {
+      "name": "Sky & Cosmos",
+      "centred": true,
+      "moved_from": "Earth Systems & Climate Science"
+    },
+    "audio_file_size": 22944812,
+    "audio_duration": "23:53"
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[scienceblog.com] Milky Way study recasts part of Norma arm as star-forming bar shock",
+          "url": "https://scienceblog.com/galaxy-simulations-suggest-the-norma-arm-is-a-bar-driven-star-forming-shock-front-not-a-spiral-arm-reinterpreting-masers-once-attributed-to-spiral-structure/",
+          "source": "scienceblog.com",
+          "author": "",
+          "ai_score": 47,
+          "date_published": "2026-11-23T08:59:00+00:00",
+          "summary": "A study published in *Nature Astronomy* suggests that a stretch of the Milky Way’s Norma arm traced by masers may instead be a star-forming shock front along the leading edge of the galaxy’s central b...",
+          "discussed": false
+        },
+        {
+          "title": "[physicsworld.com] Scientists propose supercritical fluids drove deep Mariana volcanic eruptions",
+          "url": "https://physicsworld.com/a/traces-of-deepest-known-explosive-volcanism-found-near-the-challenger-deep/",
+          "source": "physicsworld.com",
+          "author": "James Dacey",
+          "ai_score": 59,
+          "date_published": "2026-11-23T16:00:11+00:00",
+          "summary": "Researchers propose that supercritical water in magma could explain how volcanic deposits formed more than 6,000 meters down the Mariana Trench wall, building on the discovery of unusually deep pyrocl...",
+          "discussed": true,
+          "mention_offset_frac": 0.0093
+        },
+        {
+          "title": "[New Atlas] Planet twice the size of Earth detected in the Solar System’s darkness",
+          "url": "https://newatlas.com/space/planet-size-twice-earth-solar-systems-darkness/",
+          "source": "New Atlas",
+          "author": "https://newatlas.com/author/mike-mcrae/",
+          "ai_score": 52,
+          "date_published": "2026-11-25T01:50:03+00:00",
+          "summary": "Like any good detective series, the hunt for hypothetical strangers in the Solar System’s shadows is full of suspense, red herrings, and suspicious clues. Continue Reading Category: Astronomy , Scienc...",
+          "discussed": true,
+          "mention_offset_frac": 0.0139
+        },
+        {
+          "title": "[livescience.com] Four Guangxi fossil teeth point to Denisovans and another ancient lineage",
+          "url": "https://www.livescience.com/archaeology/human-evolution/scientists-may-have-discovered-new-branch-on-the-human-family-tree-100-000-year-old-tooth-in-china-suggests",
+          "source": "livescience.com",
+          "author": "https://www.livescience.com/author/kristina-killgrove",
+          "ai_score": 60,
+          "date_published": "2026-11-25T16:00:00+00:00",
+          "summary": "Researchers analyzing four fossil teeth from two caves in China’s Guangxi region identified Denisovan-related remains and evidence of a potentially distinct ancient human lineage, according to a study...",
+          "discussed": true,
+          "mention_offset_frac": 0.025
+        },
+        {
+          "title": "[Williams Lake Tribune] Williams Lake speed skaters attend 2026 BC Cup races and academy in Kamloops",
+          "url": "https://wltribune.com/2026/11/28/williams-lake-speed-skaters-attend-2026-bc-cup-races-and-academy-in-kamloops/",
+          "source": "Williams Lake Tribune",
+          "author": "none",
+          "ai_score": 67,
+          "date_published": "2026-11-29T06:03:05.402863+00:00",
+          "summary": "Four Williams Lake Bullet Speed Skaters recently participated in the BC Cup races and academy hosted by the Kamloops Long Blades. Justin Frederick received second place in the masters division. The Wi...",
+          "discussed": true,
+          "mention_offset_frac": 0.0308
+        },
+        {
+          "title": "[My Cariboo Now] Sussanne Skidmore re-elected as BCFED president",
+          "url": "https://www.mycariboonow.com/317675/news/business/sussanne-skidmore-re-elected-as-bcfed-president/",
+          "source": "My Cariboo Now",
+          "author": "Emily Joveski",
+          "ai_score": 52,
+          "date_published": "2026-11-27T22:43:53+00:00",
+          "summary": "Sussanne Skidmore has been re-elected to a third term as president of the B.C. Federation of Labour. The post Sussanne Skidmore re-elected as BCFED president appeared first on My Cariboo Now .",
+          "discussed": true,
+          "mention_offset_frac": 0.0671
+        },
+        {
+          "title": "[castanet.net] Ottawa fast-tracks $4.2 billion Mackenzie Valley Highway",
+          "url": "https://www.castanet.net/news/Canada/639337/Ottawa-lists-Mackenzie-Valley-Highway-as-project-of-national-interest",
+          "source": "castanet.net",
+          "author": "",
+          "ai_score": 68,
+          "date_published": "2026-11-27T22:32:00+00:00",
+          "summary": "Prime Minister Mark Carney designated the proposed 800-kilometre Mackenzie Valley Highway in the Northwest Territories a project of national interest on Nov. 27, directing federal agencies to coordina...",
+          "discussed": true,
+          "mention_offset_frac": 0.1064
+        },
+        {
+          "title": "[My Cariboo Now] Scientists say record-high ocean temperatures off B.C. coast signal arrival of “Super El Niño”",
+          "url": "https://www.mycariboonow.com/317476/news/weather/scientists-say-record-high-ocean-temperatures-off-b-c-coast-signal-arrival-of-super-el-nino/",
+          "source": "My Cariboo Now",
+          "author": "Emily Joveski",
+          "ai_score": 64,
+          "date_published": "2026-11-17T23:35:49+00:00",
+          "summary": "Scientists are reporting record-high temperatures off British Columbia’s coast, saying the impacts of a “Super El Niño\" are ramping up in Canada. The post Scientists say record-high ocean temperatures...",
+          "discussed": false
+        },
+        {
+          "title": "[Scientific American] How one lemur species evolved to sing like an opera star",
+          "url": "https://www.scientificamerican.com/podcast/episode/how-one-lemur-species-evolved-to-sing-like-an-opera-star/",
+          "source": "Scientific American",
+          "author": "Rachel Feltman, Sushmita Pathak, Alex Sugiura",
+          "ai_score": 60,
+          "date_published": "2026-11-20T11:00:00+00:00",
+          "summary": "After millions of years of evolution turned these lemurs into showstopping singers, scientists are tuning in with conservation in mind",
+          "discussed": false
+        },
+        {
+          "title": "[Castanet.net - Canada] New commissioner has a plan to bring back Indigenous languages — and rebuild trust",
+          "url": "https://www.castanet.net/news/Canada/639425/New-commissioner-has-a-plan-to-bring-back-Indigenous-languages-and-rebuild-trust",
+          "source": "Castanet.net - Canada",
+          "author": "",
+          "ai_score": 64,
+          "date_published": "2026-11-28T22:40:00+00:00",
+          "summary": "When Dorothy Myo attended her first English-speaking school at age five, she struggled to understand the differences between \"farm\" and \"barn,\" \"nowhere\" and \"now here.\" Her parents didn't speak Engli...",
+          "discussed": true,
+          "mention_offset_frac": 0.2183
+        },
+        {
+          "title": "[ScienceAlert] Astronomers Find Signs of a SECOND Earth-Like World in The Space Beyond Neptune",
+          "url": "https://www.sciencealert.com/forget-planet-nine-hints-of-a-second-secret-world-emerge-from-the-edge-of-the-solar-system",
+          "source": "ScienceAlert",
+          "author": "Michelle Starr",
+          "ai_score": 50,
+          "date_published": "2026-11-23T03:17:57+00:00",
+          "summary": "What's lurking out there? ScienceAlert stories are written, fact-checked, and edited by humans, never generated by AI. Don't miss a story, subscribe here.",
+          "discussed": false
+        },
+        {
+          "title": "[WIRED] Dark Matter Might Have Its Own Periodic Table of Invisible Particles",
+          "url": "https://www.wired.com/story/dark-matter-might-have-its-own-periodic-table-of-invisible-particles/",
+          "source": "WIRED",
+          "author": "Jorge Garay",
+          "ai_score": 40,
+          "date_published": "2026-11-28T10:00:00+00:00",
+          "summary": "Although it remains within the realm of theoretical physics, a new study hints at a parallel chemistry that would force us to rethink how we organize the fundamental components of the universe.",
+          "discussed": true,
+          "mention_offset_frac": 0.4034
+        },
+        {
+          "title": "[Resilience.org] Mangrove commons: The biocultural heritage sustaining biodiversity under threat in the Afro-Colombian Pacific",
+          "url": "https://www.resilience.org/stories/2026-11-26/mangrove-commons-the-biocultural-heritage-sustaining-biodiversity-under-threat-in-the-afro-colombian-pacific/",
+          "source": "Resilience.org",
+          "author": "Resilience",
+          "ai_score": 50,
+          "date_published": "2026-11-26T08:00:00+00:00",
+          "summary": "For Afro-Pacific communities, biodiversity and cultural heritage are not separate concerns—protecting one means protecting the other. Their interrelation makes a compelling case for biocultural herita...",
+          "discussed": true,
+          "mention_offset_frac": 0.5354
+        },
+        {
+          "title": "[agri-mutuel.com] French institute plans AI farm adviser as Deere expands data tool",
+          "url": "https://www.agri-mutuel.com/politique-economie/linrae-va-developper-un-agent-ia-pour-accompagner-les-agriculteurs-face-aux-transitions/",
+          "source": "agri-mutuel.com",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-11-26T13:55:00+00:00",
+          "summary": "France’s public agricultural research institute INRAE plans to build an AI assistant using verified scientific data to help farmers respond to climate change and other pressures. The project awaits ap...",
+          "discussed": true,
+          "mention_offset_frac": 0.9119
+        },
+        {
+          "title": "[Nautilus] This Well-Known Butterfly is Actually Three Species in Disguise",
+          "url": "https://nautil.us/this-well-known-butterfly-is-actually-three-species-in-disguise-1286972/",
+          "source": "Nautilus",
+          "author": "",
+          "ai_score": 43,
+          "date_published": "2026-11-23T21:00:00+00:00",
+          "summary": "A new discovery after 250 years The post This Well-Known Butterfly is Actually Three Species in Disguise appeared first on Nautilus .",
+          "discussed": false
+        },
+        {
+          "title": "[stpetersburg.usf.edu] Study finds drought could cut cactus habitat by 80% by 2100",
+          "url": "https://www.stpetersburg.usf.edu/news/2026/new-research-finds-that-even-cacti-are-severely-threatened-in-a-warmer-drier-world.aspx",
+          "source": "stpetersburg.usf.edu",
+          "author": "University of South Florida",
+          "ai_score": 35,
+          "date_published": "2026-11-12T08:08:02+00:00",
+          "summary": "An international research team analyzed nearly 1,000 cactus species and found that more than a quarter could lose at least 80% of their suitable habitat by 2100 if severe droughts intensify. The resea...",
+          "discussed": false
+        },
+        {
+          "title": "[Nautilus] The Scientist Who Wants to Save Cranberries",
+          "url": "https://nautil.us/the-scientist-who-wants-to-save-cranberries-1287118/",
+          "source": "Nautilus",
+          "author": "",
+          "ai_score": 45,
+          "date_published": "2026-11-25T21:00:00+00:00",
+          "summary": "A conversation with a Salk Institute plant genomicist, and cranberry fanatic, on his research into improving the fate of the Thanksgiving staple The post The Scientist Who Wants to Save Cranberries ap...",
+          "discussed": false
+        },
+        {
+          "title": "[Scientific American] Quantum physics can now prove where you really are",
+          "url": "https://www.scientificamerican.com/article/quantum-physics-can-now-prove-where-you-really-are/",
+          "source": "Scientific American",
+          "author": "Peter Hall",
+          "ai_score": 62,
+          "date_published": "2026-11-22T12:00:00+00:00",
+          "summary": "In a first-of-its-kind experiment, researchers used a single photon and some-second timing to verify a location—a potential new defense against digital imposters",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Science, Wonder & the Natural World",
+      "articles": [
+        {
+          "title": "[space.com] Euclid survey identifies ancient quasar, Webb measures black-hole mass",
+          "url": "https://www.space.com/astronomy/black-holes/dark-universe-detective-telescope-discovers-most-distant-and-ancient-supermassive-black-hole-powered-quasar",
+          "source": "space.com",
+          "author": "https://www.space.com/author/robert-lea",
+          "ai_score": 37,
+          "date_published": "2026-11-25T13:00:00+00:00",
+          "summary": "The European Space Agency’s (ESA) Euclid space telescope found quasar J1504+6252 in a search of millions of sources in its wide-area survey. Nicknamed Dún Aonghasa, the object is seen as it was about ...",
+          "discussed": true
+        },
+        {
+          "title": "[apnews.com] European-Japanese BepiColombo enters Mercury orbit ahead of two-probe science mission",
+          "url": "https://apnews.com/article/mercury-bepicolombo-space-planet-esa-0c80bbf2039ed4f6ee4a34426b3594a0",
+          "source": "apnews.com",
+          "author": "",
+          "ai_score": 54,
+          "date_published": "2026-11-22T00:00:00+00:00",
+          "summary": "BepiColombo, a joint mission of the European Space Agency and Japan Aerospace Exploration Agency, entered orbit around Mercury on Nov. 21, completing an eight-year journey and becoming the second miss...",
+          "discussed": true
+        },
+        {
+          "title": "[skyandtelescope.org] ESA's Euclid telescope finds record quasar beyond its survey reach",
+          "url": "https://skyandtelescope.org/astronomy-news/record-breaking-black-hole-beacon-shines-from-the-early-universe/",
+          "source": "skyandtelescope.org",
+          "author": "Monica Young",
+          "ai_score": 62,
+          "date_published": "2026-11-24T17:53:00+00:00",
+          "summary": "The European Space Agency’s Euclid space telescope identified a quasar candidate in its wide-area survey data, beyond the distance the mission was designed to map; ground- and space-based observatorie...",
+          "discussed": true
+        },
+        {
+          "title": "[phys.org] Satellite study finds sinking African cities face higher coastal flood risks",
+          "url": "https://phys.org/news/2026-11-satellite-reveal-worsen-africa-coastal.html",
+          "source": "phys.org",
+          "author": "",
+          "ai_score": 45,
+          "date_published": "2026-11-27T19:00:08+00:00",
+          "summary": "A Virginia Tech-led study using radar measurements from the European Space Agency’s Sentinel-1 satellites found that Alexandria, Egypt, is sinking about 6 millimeters a year and Lagos, Nigeria, about ...",
+          "discussed": true
+        }
+      ],
+      "discussion": {
+        "central_question": "Who should hold the record of long-term observation — the patient observer who stays with one site, or the larger instruments and labs that confirm and extend the findings — and what would show that staying has earned its place?",
+        "riley_position": "Long-term staying is the engine of science: wide surveys and sustained watches build censuses and patterns that one-time visits cannot, and the method and data must be funded as a durable record, not a project.",
+        "riley_key_evidence": [
+          "Euclid's wide-area survey (running since February 2024) flagged quasar J1504+6252 at redshift 8.13, the highest confirmed for a quasar so far",
+          "BepiColombo entered Mercury orbit on November 21 after an eight-year journey, the second spacecraft to orbit Mercury after MESSENGER",
+          "Sentinel-1 radar shows Alexandria sinking about 6 mm/year and Lagos about 5 mm/year, pushing relative sea-level rise estimates for Alexandria up about 36 percent"
+        ],
+        "casey_position": "Discoveries and records depend on people and institutions who keep following up, and a consistent method can outlast its builder only if it is written down and someone keeps running it; the costs of ground work and sustained funding are routinely underestimated.",
+        "casey_key_evidence": [
+          "Euclid's candidate was confirmed only through follow-up from Keck, Hubble, the Large Binocular Telescope and Webb, which measured the black hole at about 360 million solar masses",
+          "BepiColombo suffered a software glitch causing a shorter-than-planned thruster burn and an 11-month delay from a 2024 propulsion problem",
+          "The Sentinel-1 study projects over 7 million people, over a million buildings and about $180 billion in assets exposed to flooding by 2050, but depends on local ground measurement and budgets each season"
+        ],
+        "resolution": "They agreed that the long record must be funded as a record and that the method must be written down, but did not settle who should hold it; Riley said the answer is the logbook and asked to revisit once someone has kept one for a decade.",
+        "topics_covered": [
+          "Euclid quasar discovery and the division of labour between survey and follow-up telescopes",
+          "BepiColombo's arrival at Mercury and the setbacks along its route",
+          "Sentinel-1 satellite measurements of coastal subsidence in African cities",
+          "Local long-term observation in the Cariboo region and the funding of data continuity",
+          "Who maintains long-term records after the observer leaves"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": -1,
+          "conditions": "overcast",
+          "high": 4,
+          "low": -1
+        },
+        {
+          "name": "100 Mile House",
+          "temp": -3,
+          "conditions": "overcast",
+          "high": 3,
+          "low": -3
+        },
+        {
+          "name": "Williams Lake",
+          "temp": -2,
+          "conditions": "overcast",
+          "high": 4,
+          "low": -2
+        },
+        {
+          "name": "Quesnel",
+          "temp": -1,
+          "conditions": "overcast",
+          "high": 2,
+          "low": -2
+        },
+        {
+          "name": "Hanceville",
+          "temp": -2,
+          "conditions": "overcast",
+          "high": 3,
+          "low": -2
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Central Chilcotin Rehabilitation Ltd.",
+      "description": "Indigenous joint venture doing award-winning forest rehabilitation and biomass work across Tŝideldel, Tl'etinqox, and Yunesit'in territories",
+      "website": "",
+      "psa_angle": "It's Giving Tuesday. Central Chilcotin Rehabilitation Ltd. does vital work right here in the Cariboo — consider a donation at None.",
+      "event_name": "Giving Tuesday"
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\nRESEARCH QUESTION: Did Euclid's quasar discovery hold up, and how was it confirmed beyond the survey's design reach?\nFindings: The quasar J1504+6252 (nicknamed Dún Aonghasa) was identified in the Euclid Wide Survey. The team's paper in Astronomy & Astrophysics reports it as the first quasar confirmed at redshift z > 8 (z = 8.13), making it the most distant quasar currently known. Its black hole is about 360 million solar masses, and the object is seen about 630 million years after the Big Bang. Coverage dates the spectroscopic confirmation announcement to November 24, 2026. Commentary notes the quasar is feeding slowly, which matters for how fast such large black holes could have grown. Euclid found the source, but confirmation required other telescopes, including Webb for the mass measurement.\nSuggested angle: Riley can argue this is a clear win for survey astronomy: a machine-driven search of millions of sources found an object that targeted searches had missed, and it pushes the quasar record past redshift 8. Casey can press on the chain of dependence. Euclid could not confirm the object with its own instrument, so the \"discovery\" rests on ground and Webb follow-up, and a single object at 630 million years after the Big Bang is still a small sample for explaining how black holes grew so fast. Both can agree the open question is formation timescales, not the detection itself.\n\nRESEARCH QUESTION: Is BepiColombo's Mercury arrival a clean success, and what is the mission timeline?\nFindings: BepiColombo, an ESA–JAXA mission, entered Mercury orbit on November 21, 2026, starting at 18:24 UTC. It is the second spacecraft to orbit Mercury and arrived after an eight-year journey launched October 20, 2018. ESA's own update says the arrival came \"despite unexpected challenge\": a software glitch caused a shorter-than-planned thruster burn, so the probe ended up on a longer path than planned. A 2024 propulsion problem had already forced an 11-month delay and a route rethink. The two orbiters are to separate in mid-December (the Wikipedia summary gives December 16 for the MOSIF detachment; other coverage says December 9–10), and science operations are scheduled to begin April 6, 2027.\nSuggested angle: This is a good test case for the optimist–skeptic debate. Riley can point to a spacecraft that adapted through a complex multi-year route change and reached orbit, showing how mission engineering absorbs setbacks. Casey can note that the arrival was not as planned, that a software error caused it, and that the science phase is still about 16 months away, so the \"success\" is provisional. The delay history also shows how long planetary science can wait on a single propulsion system.\n\nRESEARCH QUESTION: How severe is the sinking-city flood risk identified by the Sentinel-1 study, and how does it compare with prior estimates?\nFindings: A Virginia Tech-led study, published in Science Advances, used Sentinel-1 radar measurements to map land subsidence in 20 African coastal cities. Alexandria, Egypt, sinks at a median of about 6 mm per year and Lagos, Nigeria, at about 5 mm per year. Both rates exceed the estimates used in the UN climate panel's 2021 assessment. The study projects that more than 7 million people, over 1 million buildings, and about $180 billion in assets face flood risk by 2050. Coverage from the BBC and others frames this as a case where ground subsidence, not only sea-level rise, drives the risk.\nSuggested angle: Casey can use this to argue that climate projections built on sea-level rise alone understate coastal risk, and that the most urgent threat may be local land loss from groundwater extraction and urban load, which satellites can now measure. Riley can respond that the same satellite networks that reveal the problem also make adaptation possible: early warning, targeted defenses, and monitoring at a scale no ground survey could match. The debate turns on whether satellite visibility is a tool for solutions or a catalogue of losses that arrive faster than governments can respond.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[Castanet.net - Canada] New commissioner has a plan to bring back Indigenous languages — and rebuild trust",
+        "result": "used"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Euclid quasar J1504+6252 Dún Aonghasa Webb black hole mass 360 million solar masses",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "BepiColombo enters Mercury orbit November 21 separation science operations April 2027",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Virginia Tech Sentinel-1 study African coastal cities sinking Alexandria Lagos 6 millimeters per year",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "question",
+        "query": "Euclid J1504+6252 quasar Webb black hole mass 360 million solar masses"
+      },
+      {
+        "kind": "question",
+        "query": "Sentinel-1 African coastal cities subsidence Alexandria Lagos study 2026"
+      },
+      {
+        "kind": "question",
+        "query": "BepiColombo Mercury orbit insertion November 2026 thruster burn software glitch"
+      },
+      {
+        "kind": "question",
+        "query": "Mackenzie Valley Highway construction cost 4.2 billion timeline"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A day split between home-region notes and a wide sweep of science, from deep ocean and deep time out to the edge of the Solar System.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "Four Williams Lake Bullet Speed Skaters joined the BC Cup races in Kamloops on Nov. 20 to 22, and Justin Frederick, 56, took second in the masters division while several skaters set personal bests.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "Sussanne Skidmore was re-elected to a third term as president of the B.C. Federation of Labour at its convention in Vancouver.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "Prime Minister Carney designated the 800-kilometre, $4.2 billion Mackenzie Valley Highway a project of national interest. It still faces environmental and treaty-based assessments, and Ottawa has set aside $3.1 billion in Budget 2026.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "Dorothy Myo, the new commissioner of Indigenous languages, is working to bring the languages back and rebuild trust, as UNESCO considers nearly all Indigenous languages in Canada at risk or endangered.",
+          "bridge_to_next": "clean pivot into warming and its effects on living systems, starting with the ocean off B.C."
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "Ocean Networks Canada reports record deep-water temperatures off Vancouver Island, including 8.21 C at Barkley Canyon, nearly 2.5 degrees above the long-term average, as a Super El Niño builds.",
+          "bridge_to_next": "clean pivot from ocean monitoring to fossil teeth in southern China"
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "A Nature study of four fossil teeth from Guangxi caves links two to Denisovans and finds the other two do not match any known East Asian Homo group. Researchers cannot yet assign them to a named group and say more fossils and molecular evidence are needed.",
+          "bridge_to_next": "clean pivot to another case of looking closer at something already known"
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "A butterfly long treated as one species turns out to be three. Caterpillar markings in Venezuela prompted a fresh look at 670 museum specimens, and DNA and wing comparisons backed the third species, Colobura cryptica.",
+          "bridge_to_next": "Climate pressure on plants, the topic linking this to the cactus study, which is the first of two stories on it."
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "A study of nearly 1,000 cactus species finds more than a quarter could lose at least 80% of suitable habitat by 2100 if severe droughts intensify, which could more than double the number rated Critically Endangered.",
+          "bridge_to_next": "Climate stress on plants again: from wild cacti to cranberries, a crop facing weather disruption."
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "Wisconsin cranberry harvests are falling amid heat waves, drought, cold snaps and hail, and a Salk Institute plant genomicist is working on the crop's future.",
+          "bridge_to_next": "Both stories are about people and plants under climate pressure, and the next one asks who protects the habitat, a mangrove commons held by the communities that work it."
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "In Bahía Málaga on Colombia's Pacific coast, Afro-Colombian communities treat biodiversity and cultural heritage as one concern, and the piangua harvesters' mangrove plots are part of how they conserve both.",
+          "bridge_to_next": "clean pivot from the ground to the Milky Way, the first of three astronomy and physics stories on cosmic structure"
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "A Nature Astronomy study suggests part of the Milky Way's Norma arm may be a star-forming shock front on the leading edge of the central bar. It rests on simulations compared with existing maser data and needs further investigation.",
+          "bridge_to_next": "Astronomy as a topic: from a model fitted to the galaxy to a hypothetical planet inferred from the Solar System's outskirts."
+        },
+        {
+          "n": 12,
+          "merge_with": [
+            18
+          ],
+          "point": "Simulations of 4.5 billion years of Solar System history suggest an unseen super-Earth-sized world, dubbed Planet X2, could explain the odd orbits of icy bodies beyond Neptune. It is a hypothesis, not a detection.",
+          "bridge_to_next": "Cosmic mysteries known only by their effects: dark matter, which is inferred rather than seen."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "A theoretical study hints dark matter could include several kinds of particles that combine into dark atoms, a possibility that remains in theoretical physics.",
+          "bridge_to_next": "clean pivot to a living-world sound story"
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "Indri lemurs in eastern Madagascar have evolved elaborate morning songs, and scientists are studying them with conservation in mind.",
+          "bridge_to_next": "clean pivot to a measurement of place with quantum physics"
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "NIST researchers used a single photon and a timing measurement in a first-of-its-kind lab experiment to verify where someone is, a possible defence against digital imposters.",
+          "bridge_to_next": "clean pivot back to the deep ocean"
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "Researchers propose supercritical water in magma could explain volcanic deposits more than 6,000 metres down the Mariana Trench wall. The vents have not been found and no eruption has been observed.",
+          "bridge_to_next": "clean pivot to farm advice built on data"
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "France's INRAE plans an AI farm adviser built on verified scientific data and awaits €1.2 million in funding, while John Deere has expanded its free JD assistant tied to its Operations Center platform.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Some of today's findings came from instruments that kept watching one patch for years and some from bigger tools that chased what the watchers flagged, and the question is which does more for discovery.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "Euclid, a survey telescope that stays on a wide patient watch, spotted a record-distant quasar it could not confirm itself, so Keck, Hubble, the Large Binocular Telescope and Webb had to. Does discovery come from the instrument that stays and keeps watching, or from the bigger instruments that go after what it flags? And does that change how we should value the person, or the Cariboo observer, who stays with one sky or one lake for a career?",
+      "riley_holds": "Staying put pays off in science because the long, patient survey is what turns up the surprise, and the bigger tools only matter once the watcher has found something to point them at.",
+      "casey_holds": "A watcher alone proves little, since Euclid's candidate counted only after other observatories confirmed it, so the science depends on instruments and people willing to move on and test the flag.",
+      "beats": [
+        {
+          "claim": "The Euclid quasar was a find made by staying: a wide-area survey running since February 2024 turned up an object beyond the distance it was designed to map.",
+          "evidence": "Sky & Telescope reports Euclid flagged quasar candidate J1504+6252 in survey data beyond its designed reach, seen 630 million years after the Big Bang; Julien Wolf of ESO led the discovery. Space.com notes Euclid searched millions of sources; Euclid launched in 2023 and began its survey in February 2024 (t3n.de, newspaceeconomy.ca).",
+          "pushback": "Casey: the survey only produced a candidate. Space.com and newspaceeconomy.ca report Euclid could not confirm it with its own instrument, so Keck, Hubble, the Large Binocular Telescope and Webb did that work, and Webb measured the black hole at about 360 million solar masses.",
+          "leads_to_next": "If confirmation takes other instruments, the question becomes how much of the discovery belongs to the watcher and how much to the tools that move in afterward."
+        },
+        {
+          "claim": "A discovery is shared between the one that stays and the ones that go after it, and neither works alone.",
+          "evidence": "Xiaohui Fan of Steward Observatory told Sky & Telescope that finding very high-redshift quasars takes wide, deep surveys to pick candidates, then large ground- or space-based telescopes to confirm them spectroscopically.",
+          "pushback": "none",
+          "leads_to_next": "If the watcher's value is repeated surveying, then how long it keeps watching and what it keeps finding matters, so the next beat asks whether the staying keeps paying off."
+        },
+        {
+          "claim": "Staying pays off through accumulation: each added year of watching adds findings, and the record can keep being broken.",
+          "evidence": "Newspaceeconomy.ca says ESA announced 31 Euclid quasar discoveries in July 2026, including one at redshift 7.77, and Tagesspiegel notes the previous record was announced that same month. Wolf told Japan Today, \"Honestly, the record could fall again in a few months or it could stand for years.\" Silvia Belladitta of the Max Planck Institute for Astronomy (Universe Today) said each discovery expands the census of the most distant quasars.",
+          "pushback": "Casey: a record that can fall within months shows the headline number is fragile, and the point of the survey is the census, which needs follow-up and more observations from Euclid and Webb to show whether other early quasars share the pattern (livescience.com).",
+          "leads_to_next": "Fragile records raise the question of what staying yields that a one-off visit cannot, which a mission built for sustained presence helps answer."
+        },
+        {
+          "claim": "Some knowledge only comes from a long stay, because arriving is not the same as measuring.",
+          "evidence": "AP and Eos report BepiColombo entered Mercury orbit on Nov. 21 after eight years, but science operations do not begin until April 2027. MESSENGER was the only prior orbiter (2011 to 2015, until it ran out of fuel). Daniel Schmid of the Austrian Academy of Sciences' Space Research Institute told ORF that field strength and direction measurements could help explain why Mercury has a global field.",
+          "pushback": "Riley concedes a limit: BepiColombo reaches its nominal science orbit only on 10 March 2027 and science starts in April, so staying has a long lead time before any result, and some of its payoff is still a promise.",
+          "leads_to_next": "If staying means a slow start, the practical test is whether a repeated measurement catches what a one-time estimate missed, and the Sentinel-1 city study does that."
+        },
+        {
+          "claim": "Repeated measurement from the same vantage corrects older estimates, but the places it covers still need local ground data.",
+          "evidence": "A Virginia Tech-led study using Sentinel-1 radar (phys.org) found Alexandria sinking about 6 mm a year and Lagos about 5 mm, both above the UN climate panel's 2021 estimates. Lead author Oluwaseyi Dasho said African coastal cities need more environmental measurements; Manoochehr Shirzaei said subsidence is highly localized.",
+          "pushback": "Casey: the satellite shows only the rate, and Shirzaei says causes such as groundwater extraction vary by neighbourhood, so someone has to be on the ground. A distant instrument cannot be the only witness.",
+          "leads_to_next": "That brings the question to rural Cariboo observers, who are the ground-level watchers the wide instruments depend on."
+        }
+      ],
+      "set_aside": [],
+      "cariboo_beat": "The fourth and fifth beats bring it home: reasoning as a likely effect rather than a stated fact, a dark-sky or aurora watcher near Williams Lake, or a field biologist tracking a lake or grizzlies nearby, supplies the same kind of steady, local, repeated record that Sentinel-1 and Euclid need ground data and follow-up to complete. The Cariboo's dark rural skies suit that patient watch. The risk is that a long local record has no one to confirm or test it if the observer leaves or retires.",
+      "landing": "Held open: if a long watch finds the thing and others confirm it, who in a place like the Cariboo should hold the record of the watching itself, the observer who stays, a regional body, or the larger lab that confirms it, and what would show that the staying earned its place?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[Williams Lake Tribune] Williams Lake speed skaters attend 2026 BC Cup races and academy in Kamloops",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] Sussanne Skidmore re-elected as BCFED president",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[castanet.net] Ottawa fast-tracks $4.2 billion Mackenzie Valley Highway",
+        "turn": 3,
+        "merged": false
+      },
+      {
+        "title": "[Castanet.net - Canada] New commissioner has a plan to bring back Indigenous languages — and rebuild trust",
+        "turn": 4,
+        "merged": false
+      },
+      {
+        "title": "[My Cariboo Now] Scientists say record-high ocean temperatures off B.C. coast signal arrival of “Super El Niño”",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[livescience.com] Four Guangxi fossil teeth point to Denisovans and another ancient lineage",
+        "turn": 7,
+        "merged": false
+      },
+      {
+        "title": "[Nautilus] This Well-Known Butterfly is Actually Three Species in Disguise",
+        "turn": 8,
+        "merged": false
+      },
+      {
+        "title": "[stpetersburg.usf.edu] Study finds drought could cut cactus habitat by 80% by 2100",
+        "turn": 9,
+        "merged": false
+      },
+      {
+        "title": "[Nautilus] The Scientist Who Wants to Save Cranberries",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[Resilience.org] Mangrove commons: The biocultural heritage sustaining biodiversity under threat in the Afro-Colombian Pacific",
+        "turn": 12,
+        "merged": false
+      },
+      {
+        "title": "[scienceblog.com] Milky Way study recasts part of Norma arm as star-forming bar shock",
+        "turn": 13,
+        "merged": false
+      },
+      {
+        "title": "[New Atlas] Planet twice the size of Earth detected in the Solar System’s darkness",
+        "turn": 15,
+        "merged": false
+      },
+      {
+        "title": "[ScienceAlert] Astronomers Find Signs of a SECOND Earth-Like World in The Space Beyond Neptune",
+        "turn": 15,
+        "merged": true
+      },
+      {
+        "title": "[WIRED] Dark Matter Might Have Its Own Periodic Table of Invisible Particles",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[Scientific American] How one lemur species evolved to sing like an opera star",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[Scientific American] Quantum physics can now prove where you really are",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[physicsworld.com] Scientists propose supercritical fluids drove deep Mariana volcanic eruptions",
+        "turn": 20,
+        "merged": false
+      },
+      {
+        "title": "[agri-mutuel.com] French institute plans AI farm adviser as Deere expands data tool",
+        "turn": 22,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
+      "title": "[ScienceDaily] Scientists discover mysterious lakes more than a mile beneath the Red Sea",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://nautil.us/this-well-known-butterfly-is-actually-three-species-in-disguise-1286972/",
+      "title": "[Nautilus] This Well-Known Butterfly is Actually Three Species in Disguise",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.livescience.com/archaeology/human-evolution/scientists-may-have-discovered-new-branch-on-the-human-family-tree-100-000-year-old-tooth-in-china-suggests",
+      "title": "[livescience.com] Four Guangxi fossil teeth point to Denisovans and another ancient lineage",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wired.com/story/dark-matter-might-have-its-own-periodic-table-of-invisible-particles/",
+      "title": "[WIRED] Dark Matter Might Have Its Own Periodic Table of Invisible Particles",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://physicsworld.com/a/traces-of-deepest-known-explosive-volcanism-found-near-the-challenger-deep/",
+      "title": "[physicsworld.com] Scientists propose supercritical fluids drove deep Mariana volcanic eruptions",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.404media.co/the-birds-are-listening-scientists-used-seabirds-to-track-hidden-ships/",
+      "title": "[404 Media] The Birds Are Listening: Scientists Used Seabirds to Track Hidden Ships",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm",
+      "title": "[ScienceDaily] Earth’s tectonic engine may have switched on 2.5 billion years ago",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wired.com/story/scientists-tried-to-kill-this-dirt-but-it-wouldnt-die/",
+      "title": "[WIRED] Scientists Tried to Kill This Dirt, but It Wouldn’t Die",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://phys.org/news/2026-11-robot-submarine-exploring-world-deepest.html",
+      "title": "[phys.org] Deep-sea robot finds deepest volcanic deposits near Challenger Deep",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://nautil.us/the-scientist-who-wants-to-save-cranberries-1287118/",
+      "title": "[Nautilus] The Scientist Who Wants to Save Cranberries",
+      "source": "",
+      "theme_pct": 91,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://scienceblog.com/galaxy-simulations-suggest-the-norma-arm-is-a-bar-driven-star-forming-shock-front-not-a-spiral-arm-reinterpreting-masers-once-attributed-to-spiral-structure/",
+      "title": "[scienceblog.com] Milky Way study recasts part of Norma arm as star-forming bar shock",
+      "source": "",
+      "theme_pct": 91,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.sciencealert.com/forget-planet-nine-hints-of-a-second-secret-world-emerge-from-the-edge-of-the-solar-system",
+      "title": "[ScienceAlert] Astronomers Find Signs of a SECOND Earth-Like World in The Space Beyond Neptune",
+      "source": "",
+      "theme_pct": 91,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wired.com/story/el-nino-record-california-marine-heat-wave/",
+      "title": "[WIRED] El Niño Is Driving a Record Marine Heat Wave Off the California Coast",
+      "source": "",
+      "theme_pct": 90,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://newatlas.com/space/planet-size-twice-earth-solar-systems-darkness/",
+      "title": "[New Atlas] Planet twice the size of Earth detected in the Solar System’s darkness",
+      "source": "",
+      "theme_pct": 89,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.scientificamerican.com/article/lightning-strikes-could-more-than-double-by-2100-thanks-to-climate-change/",
+      "title": "[Scientific American] Lightning strikes could more than double by 2100 thanks to climate change",
+      "source": "",
+      "theme_pct": 89,
+      "reason": "not picked for the deep dive"
+    }
+  ]
+}

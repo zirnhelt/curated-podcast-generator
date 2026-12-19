@@ -1,0 +1,1272 @@
+{
+  "episode": {
+    "date": "2026-12-14",
+    "formatted_date": "Monday, December 14, 2026",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "title": "Cariboo Signals - Arts, Culture & Digital Storytelling",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Arts, Culture & Digital Storytelling.</p><p><b>THIS WEEK WE'RE FOLLOWING:</b> The Quesnel pulp mill halt and community transition request</p><p><b>NEWS ROUNDUP:</b> We break down 20th Tuba Christmas and Friends Concert brightens the night in Williams Lake and Community invited to tropical themed Christmas Day dance in 108 Mile Ranch, plus 14 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> When AI summaries and shaky trust erode readership, what does a small community like Quesnel lose if no reporter covers council, and can the public record survive that loss? Topics include: AI summaries and reduced clickthrough to news sites, Bot traffic measurement, licensing terms, and whether publishers can charge for AI access, Trust as an asset built by reporters' presence at council meetings and source relationships, Archive survival and legal risk under Russia's undesirable-organization designations, Custody of local council records and the unbudgeted cost of a second holder.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> Williams Lake and District Seniors Activity Centre Society</p><p><b>Sources discussed:</b></p><ul><li>Rebecca Dyok (Williams Lake Tribune): <a href=\"https://wltribune.com/2026/12/12/20th-tuba-christmas-and-friends-concert-brightens-the-night-in-williams-lake/\">[Williams Lake Tribune] 20th Tuba Christmas and Friends Conc...</a></li><li>Patrick Davies (100 Mile Free Press): <a href=\"https://100milefreepress.net/2026/12/13/community-invited-to-tropical-themed-christmas-day-dance-in-108-mile-ranch/\">[100 Mile Free Press] Community invited to tropical themed C...</a></li><li>Patrick Davies (100 Mile Free Press): <a href=\"https://100milefreepress.net/2026/12/11/100-mile-nordics-look-to-diversify-and-grow/\">[100 Mile Free Press] 100 Mile Nordics look to diversify and...</a></li><li>Castanet.net - Canada: <a href=\"https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39\">[Castanet.net - Canada] Liberals limit debate on controversi...</a></li><li>NYT Top Stories: <a href=\"https://www.nytimes.com/2026/12/10/arts/music/don-mclean-american-pie-pop-culture.html\">[NYT Top Stories] The Enduring Pop Culture Life of ‘American...</a></li><li>Julie Nolin (Global News): <a href=\"https://globalnews.ca/news/12189751/south-surrey-community-band/\">[Global News] When Surrey’s elementary band program was cut,...</a></li><li>Xiaoyin Kuang (ArchDaily): <a href=\"https://www.archdaily.com/1189942/lingjiatan-archaeological-site-museum-gad-architecture\">[ArchDaily] Lingjiatan Archaeological Site Museum / GAD Arch...</a></li><li>The Public Domain Review: <a href=\"https://publicdomainreview.org/blog/2026/12/q&amp;a-with-creative-commons-at-25\">[The Public Domain Review] Licence to Share: A Q&amp;amp;A with ...</a></li><li>Boing Boing: <a href=\"https://boingboing.net/2026/12/08/frankenstein-1910-dettlaff.html\">[Boing Boing] A Wisconsin collector owned the only copy of t...</a></li><li>Carrie Marshall (TechRadar): <a href=\"https://www.techradar.com/televisions/something-has-to-be-done-major-ai-artists-still-arent-being-labelled-as-fakes-on-spotify-apple-music-and-youtube-leaked-report-reveals\">[TechRadar] Big AI artists still aren't being labeled as fak...</a></li><li>Aruna D’Souza (Hyperallergic): <a href=\"https://hyperallergic.com/beverly-buchanan-made-ruins-bloom/\">[Hyperallergic] Beverly Buchanan Made Ruins Bloom</a></li><li>Pete Pachal (Nieman Lab): <a href=\"https://www.niemanlab.org/2026/12/publishers-will-start-seeing-bots-as-customers/\">[Nieman Lab] Publishers will start seeing bots as customers</a></li><li>Antonia Piñeiro (ArchDaily): <a href=\"https://www.archdaily.com/1190072/a-former-prison-transformed-into-a-cathedral-and-a-pavilion-addressing-the-water-crisis-this-weeks-review\">[ArchDaily] A Former Prison Transformed into a Cathedral and...</a></li><li>NYT Top Stories: <a href=\"https://www.nytimes.com/2026/12/09/us/nyt-first-black-photographer-don-hogan-charles.html\">[NYT Top Stories] The Wide Lens of The Times’s First Black P...</a></li><li>The Atlantic Culture: <a href=\"https://www.theatlantic.com/culture/2026/12/pope-francis-diary/689703/?utm_source=feed\">[The Atlantic Culture] What Pope Francis’s Diary Reveals</a></li><li>The Public Domain Review: <a href=\"https://publicdomainreview.org/collection/talking-gloves\">[The Public Domain Review] Harold T. Clark’s Talking Gloves ...</a></li><li>Committee to Protect Journalists: <a href=\"https://cpj.org/2026/12/russia-designates-kronikas-russia-archive-rima-as-undesirable-organization/\">[Committee to Protect Journalists] Russia designates Kronika...</a></li><li>Columbia Journalism Review: <a href=\"https://www.cjr.org/feature/how-we-earn-trust.php\">[Columbia Journalism Review] How We Earn Trust</a></li><li>Columbia Journalism Review: <a href=\"https://www.cjr.org/feature/the-trust-trap-thomson-reuters-conference-london-artificial-intelligence-ai.php\">[Columbia Journalism Review] The Trust Trap</a></li><li>Columbia Journalism Review: <a href=\"https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php\">[Columbia Journalism Review] Trust and Trauma</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Avedis Hadjian (Hyperallergic): <a href=\"https://hyperallergic.com/in-todays-culture-wars-battle-lines-run-through-graz/\">[Hyperallergic] In Today’s Culture Wars, Battle Lines Run Th...</a></li><li>ScienceDaily: <a href=\"https://www.sciencedaily.com/releases/2026/12/261209235637.htm\">[ScienceDaily] AI beats humans at creative writing but has o...</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-5<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-14T01:15:18.511747-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-5",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 2995,
+      "voice_ratio_casey_riley": 0.83,
+      "casey_share_deep_dive_pct": 43,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 0,
+        "thats_closer": 2,
+        "false_ranges": 1,
+        "meta_linguistic": 0,
+        "source_gap_narration": 0,
+        "outlet_signoff": 1,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 18,
+        "turns": 85,
+        "avg_turn_words": 33.8,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "quesnel-pulp-mill-curtailment",
+      "question": "The Quesnel pulp mill halt and community transition request"
+    },
+    "focus": {
+      "name": "Small-Town Journalism",
+      "centred": true,
+      "fit": {
+        "cycle": [
+          "film-screen",
+          "music-performance",
+          "visual-arts-heritage",
+          "words-journalism",
+          "small-town-journalism"
+        ],
+        "stories": [
+          {
+            "url": "https://wltribune.com/2026/12/12/20th-tuba-christmas-and-friends-concert-brightens-the-night-in-williams-lake/",
+            "scores": [
+              0.067,
+              0.182,
+              0.105,
+              0.14,
+              0.122
+            ]
+          },
+          {
+            "url": "https://cpj.org/2026/12/russia-designates-kronikas-russia-archive-rima-as-undesirable-organization/",
+            "scores": [
+              0.137,
+              0.089,
+              0.163,
+              0.244,
+              0.206
+            ]
+          },
+          {
+            "url": "https://boingboing.net/2026/12/08/frankenstein-1910-dettlaff.html",
+            "scores": [
+              0.24,
+              0.145,
+              0.201,
+              0.238,
+              0.212
+            ]
+          },
+          {
+            "url": "https://www.niemanlab.org/2026/12/publishers-will-start-seeing-bots-as-customers/",
+            "scores": [
+              0.208,
+              0.18,
+              0.119,
+              0.198,
+              0.218
+            ]
+          },
+          {
+            "url": "https://www.outsideonline.com/culture/books-media/greenland-only-inuit-tattoo-artist/",
+            "scores": [
+              0.221,
+              0.151,
+              0.275,
+              0.202,
+              0.232
+            ]
+          },
+          {
+            "url": "https://www.archdaily.com/1189942/lingjiatan-archaeological-site-museum-gad-architecture",
+            "scores": [
+              0.203,
+              0.197,
+              0.338,
+              0.167,
+              0.162
+            ]
+          },
+          {
+            "url": "https://www.dezeen.com/2026/12/11/all-male-panel-share-festival/",
+            "scores": [
+              0.096,
+              0.137,
+              0.14,
+              0.153,
+              0.089
+            ]
+          },
+          {
+            "url": "https://www.archdaily.com/1190072/a-former-prison-transformed-into-a-cathedral-and-a-pavilion-addressing-the-water-crisis-this-weeks-review",
+            "scores": [
+              0.254,
+              0.286,
+              0.36,
+              0.259,
+              0.205
+            ]
+          },
+          {
+            "url": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+            "scores": [
+              0.135,
+              0.154,
+              0.162,
+              0.205,
+              0.154
+            ]
+          },
+          {
+            "url": "https://100milefreepress.net/2026/12/13/community-invited-to-tropical-themed-christmas-day-dance-in-108-mile-ranch/",
+            "scores": [
+              0.184,
+              0.14,
+              0.166,
+              0.144,
+              0.177
+            ]
+          },
+          {
+            "url": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
+            "scores": [
+              0.257,
+              0.282,
+              0.358,
+              0.371,
+              0.267
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/televisions/something-has-to-be-done-major-ai-artists-still-arent-being-labelled-as-fakes-on-spotify-apple-music-and-youtube-leaked-report-reveals",
+            "scores": [
+              0.166,
+              0.226,
+              0.117,
+              0.179,
+              0.091
+            ]
+          },
+          {
+            "url": "https://www.cjr.org/feature/how-we-earn-trust.php",
+            "scores": [
+              0.202,
+              0.16,
+              0.194,
+              0.231,
+              0.273
+            ]
+          },
+          {
+            "url": "https://hyperallergic.com/beverly-buchanan-made-ruins-bloom/",
+            "scores": [
+              0.244,
+              0.218,
+              0.394,
+              0.274,
+              0.233
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/10/arts/music/don-mclean-american-pie-pop-culture.html",
+            "scores": [
+              0.183,
+              0.186,
+              0.171,
+              0.15,
+              0.195
+            ]
+          },
+          {
+            "url": "https://hyperallergic.com/in-todays-culture-wars-battle-lines-run-through-graz/",
+            "scores": [
+              0.185,
+              0.219,
+              0.247,
+              0.175,
+              0.178
+            ]
+          },
+          {
+            "url": "https://globalnews.ca/news/12189751/south-surrey-community-band/",
+            "scores": [
+              0.139,
+              0.216,
+              0.183,
+              0.232,
+              0.219
+            ]
+          },
+          {
+            "url": "https://www.lateja.cr/sucesos/festival-de-la-luz-tendra-un-invitado-inesperado/OYCDQGDT4JHEVNNG45AVQFWRPM/story/",
+            "scores": [
+              0.081,
+              0.031,
+              0.124,
+              0.135,
+              0.161
+            ]
+          },
+          {
+            "url": "https://www.scmp.com/news/asia/southeast-asia/article/3377826/almost-1500-myanmar-nationals-sent-back-malaysia-return-amid-safety-concerns",
+            "scores": [
+              0.111,
+              0.072,
+              0.119,
+              0.075,
+              0.096
+            ]
+          },
+          {
+            "url": "https://forum.bambulab.com/t/x1c-scraping-build-plate/263676#post_12",
+            "scores": [
+              0.153,
+              0.098,
+              0.126,
+              0.114,
+              0.094
+            ]
+          },
+          {
+            "url": "https://www.aljazeera.com/news/2026/12/14/forty-indian-coal-miners-feared-trapped-after-mine-explosion?traffic_source=rss",
+            "scores": [
+              0.148,
+              0.116,
+              0.112,
+              0.1,
+              0.21
+            ]
+          },
+          {
+            "url": "https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php",
+            "scores": [
+              0.227,
+              0.191,
+              0.199,
+              0.245,
+              0.318
+            ]
+          },
+          {
+            "url": "https://www.cjr.org/feature/the-trust-trap-thomson-reuters-conference-london-artificial-intelligence-ai.php",
+            "scores": [
+              0.168,
+              0.176,
+              0.15,
+              0.212,
+              0.251
+            ]
+          },
+          {
+            "url": "https://www.niemanlab.org/2026/12/news-orgs-steer-ai-development-away-from-big-techs-capture/",
+            "scores": [
+              0.221,
+              0.209,
+              0.191,
+              0.254,
+              0.263
+            ]
+          },
+          {
+            "url": "https://www.dezeen.com/2026/12/13/kristina-dam-chicken-shop-copenhagen-jabr/",
+            "scores": [
+              0.137,
+              0.133,
+              0.157,
+              0.073,
+              0.109
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/tech/kodak-says-its-bringing-back-microfilm-100-year-old-tech-returns-to-protect-archives-from-cyber-attacks-and-should-last-500-years",
+            "scores": [
+              0.258,
+              0.194,
+              0.203,
+              0.204,
+              0.173
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/09/us/nyt-first-black-photographer-don-hogan-charles.html",
+            "scores": [
+              0.224,
+              0.176,
+              0.293,
+              0.23,
+              0.277
+            ]
+          },
+          {
+            "url": "https://www.theatlantic.com/culture/2026/12/pope-francis-diary/689703/?utm_source=feed",
+            "scores": [
+              0.147,
+              0.149,
+              0.19,
+              0.265,
+              0.224
+            ]
+          },
+          {
+            "url": "https://publicdomainreview.org/collection/talking-gloves",
+            "scores": [
+              0.127,
+              0.171,
+              0.155,
+              0.153,
+              0.118
+            ]
+          },
+          {
+            "url": "https://thetyee.ca/WhatWorks/2026/12/09/Co-Op-More-Malls-Need/",
+            "scores": [
+              0.295,
+              0.276,
+              0.372,
+              0.314,
+              0.269
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/09/nyregion/brooklyn-theater-fire-1876.html",
+            "scores": [
+              0.22,
+              0.218,
+              0.199,
+              0.198,
+              0.208
+            ]
+          },
+          {
+            "url": "https://www.popularmechanics.com/science/archaeology/a74578753/maya-mathematician-inscription/",
+            "scores": [
+              0.141,
+              0.094,
+              0.163,
+              0.168,
+              0.11
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/09/us/kodak-return-microfilm-document-storage.html",
+            "scores": [
+              0.216,
+              0.178,
+              0.18,
+              0.179,
+              0.159
+            ]
+          },
+          {
+            "url": "https://www.popularmechanics.com/science/archaeology/a74595469/apophis-egyptian-curse/",
+            "scores": [
+              0.062,
+              0.037,
+              0.137,
+              0.123,
+              0.05
+            ]
+          },
+          {
+            "url": "https://www.businessinsider.com/mrbeast-food-channel-tastebuds-youtube-airrack-jesser-connor-caine-2026-12",
+            "scores": [
+              0.172,
+              0.124,
+              0.145,
+              0.161,
+              0.136
+            ]
+          }
+        ],
+        "repeat": {
+          "film-screen": {
+            "max": 0.446,
+            "date": "2026-11-30"
+          },
+          "music-performance": {
+            "max": 0.386,
+            "date": "2026-12-07"
+          },
+          "visual-arts-heritage": {
+            "max": 0.564,
+            "date": "2026-11-30"
+          },
+          "words-journalism": {
+            "max": 0.568,
+            "date": "2026-12-07"
+          },
+          "small-town-journalism": {
+            "max": 0.469,
+            "date": "2026-12-07"
+          }
+        }
+      }
+    },
+    "audio_file_size": 17348780,
+    "audio_duration": "18:04"
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[Hyperallergic] In Today’s Culture Wars, Battle Lines Run Through Graz",
+          "url": "https://hyperallergic.com/in-todays-culture-wars-battle-lines-run-through-graz/",
+          "source": "Hyperallergic",
+          "author": "Avedis Hadjian",
+          "ai_score": 45,
+          "date_published": "2026-12-09T17:06:54+00:00",
+          "summary": "The 59th edition of Steirischer Herbst, founded as the “only avant-garde festival in Austria,” proved its continued significance as an urgent countercultural platform.",
+          "discussed": false
+        },
+        {
+          "title": "[NYT Top Stories] The Enduring Pop Culture Life of ‘American Pie’",
+          "url": "https://www.nytimes.com/2026/12/10/arts/music/don-mclean-american-pie-pop-culture.html",
+          "source": "NYT Top Stories",
+          "author": "",
+          "ai_score": 47,
+          "date_published": "2026-12-11T02:09:50+00:00",
+          "summary": "Don McLean’s 1971 hit song mourned the end of an era in music but kept finding new life in covers, remakes and at least one classic comedy film.",
+          "discussed": true,
+          "mention_offset_frac": 0.0164
+        },
+        {
+          "title": "[Williams Lake Tribune] 20th Tuba Christmas and Friends Concert brightens the night in Williams Lake",
+          "url": "https://wltribune.com/2026/12/12/20th-tuba-christmas-and-friends-concert-brightens-the-night-in-williams-lake/",
+          "source": "Williams Lake Tribune",
+          "author": "Rebecca Dyok",
+          "ai_score": 78,
+          "date_published": "2026-12-13T01:48:46.434403+00:00",
+          "summary": "The Christmas Brass Ensemble included musicians playing euphonium, tuba, trombone and French horn. The 20th Tuba Christmas and Friends Concert held Dec. 8 included several local choirs. The 20th Tuba ...",
+          "discussed": true,
+          "mention_offset_frac": 0.024
+        },
+        {
+          "title": "[100 Mile Free Press] Community invited to tropical themed Christmas Day dance in 108 Mile Ranch",
+          "url": "https://100milefreepress.net/2026/12/13/community-invited-to-tropical-themed-christmas-day-dance-in-108-mile-ranch/",
+          "source": "100 Mile Free Press",
+          "author": "Patrick Davies",
+          "ai_score": 37,
+          "date_published": "2026-12-14T06:03:03.116104+00:00",
+          "summary": "Gilda Bernath is organizing the Yule Be Jammin’ Tropical Vaycay Dance for Friday, Dec. 25, at the 108 Mile Ranch Community Centre. No one should have to be alone on Christmas Day and thanks to the Yul...",
+          "discussed": true,
+          "mention_offset_frac": 0.1043
+        },
+        {
+          "title": "[100 Mile Free Press] 100 Mile Nordics look to diversify and grow",
+          "url": "https://100milefreepress.net/2026/12/11/100-mile-nordics-look-to-diversify-and-grow/",
+          "source": "100 Mile Free Press",
+          "author": "Patrick Davies",
+          "ai_score": 52,
+          "date_published": "2026-12-14T06:03:03.116478+00:00",
+          "summary": "More consistent snow and younger skiers are needed at the 100 Mile Nordics Ski Society. That was the broad strokes of the message delivered by the Nordics’ president, Chris Keam, […]",
+          "discussed": true,
+          "mention_offset_frac": 0.169
+        },
+        {
+          "title": "[Castanet.net - Canada] Liberals limit debate on controversial major projects legislation C-39",
+          "url": "https://www.castanet.net/news/Canada/639571/Liberals-limit-debate-on-controversial-major-projects-legislation-C-39",
+          "source": "Castanet.net - Canada",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-11-30T20:33:00+00:00",
+          "summary": "The Liberals have limited debate on their controversial major projects legislation, even as opposition parties and the Assembly of First Nations call for closer study of the sweeping legislation. Gove...",
+          "discussed": true,
+          "mention_offset_frac": 0.256
+        },
+        {
+          "title": "[Global News] When Surrey’s elementary band program was cut, a group of parents stepped up",
+          "url": "https://globalnews.ca/news/12189751/south-surrey-community-band/",
+          "source": "Global News",
+          "author": "Julie Nolin",
+          "ai_score": 37,
+          "date_published": "2026-12-11T23:02:22+00:00",
+          "summary": "With two experienced music teachers, parent volunteers and community support, the South Surrey Community Band was born.",
+          "discussed": true,
+          "mention_offset_frac": 0.4283
+        },
+        {
+          "title": "[ArchDaily] Lingjiatan Archaeological Site Museum / GAD Architecture",
+          "url": "https://www.archdaily.com/1189942/lingjiatan-archaeological-site-museum-gad-architecture",
+          "source": "ArchDaily",
+          "author": "Xiaoyin Kuang",
+          "ai_score": 16,
+          "date_published": "2026-12-10T00:00:00+00:00",
+          "summary": "At Lingjiatan—one of China's \"Three Major Prehistoric Jade Culture Centers\" alongside Hongshan and Liangzhu—the land preserves the genesis of Chinese civilization. Confronted with the dual mandates of...",
+          "discussed": true,
+          "mention_offset_frac": 0.496
+        },
+        {
+          "title": "[The Public Domain Review] Licence to Share: A Q&amp;A with Creative Commons at 25",
+          "url": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
+          "source": "The Public Domain Review",
+          "author": "",
+          "ai_score": 62,
+          "date_published": "2026-12-08T17:02:00+00:00",
+          "summary": "A quarter century after its founding, Creative Commons reflects on its origins, its evolution as an organisation, and the challenges facing the commons in the age of AI.",
+          "discussed": true,
+          "mention_offset_frac": 0.5373
+        },
+        {
+          "title": "[Boing Boing] A Wisconsin collector owned the only copy of the first Frankenstein film and wouldn't let anyone preserve it",
+          "url": "https://boingboing.net/2026/12/08/frankenstein-1910-dettlaff.html",
+          "source": "Boing Boing",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-12-08T18:45:22+00:00",
+          "summary": "In the 1950s, Alois \"Al\" Dettlaff of Cudahy, Wisconsin, bought a collection of old films. He didn't learn the collection included the only existing copy of a 1910 film based on Mary Shelley's Frankens...",
+          "discussed": true,
+          "mention_offset_frac": 0.6198
+        },
+        {
+          "title": "[TechRadar] Big AI artists still aren't being labeled as fakes on major music streamers",
+          "url": "https://www.techradar.com/televisions/something-has-to-be-done-major-ai-artists-still-arent-being-labelled-as-fakes-on-spotify-apple-music-and-youtube-leaked-report-reveals",
+          "source": "TechRadar",
+          "author": "Carrie Marshall",
+          "ai_score": 65,
+          "date_published": "2026-12-07T17:23:26+00:00",
+          "summary": "A leaked record company report says that big-name streamers are inconsistent when it comes to battling AI-generated slop music.",
+          "discussed": true,
+          "mention_offset_frac": 0.6535
+        },
+        {
+          "title": "[Hyperallergic] Beverly Buchanan Made Ruins Bloom",
+          "url": "https://hyperallergic.com/beverly-buchanan-made-ruins-bloom/",
+          "source": "Hyperallergic",
+          "author": "Aruna D’Souza",
+          "ai_score": 46,
+          "date_published": "2026-12-07T20:37:28+00:00",
+          "summary": "An exhibition at Andrew Edlin Gallery brings together the many sides of an artist whose work was scattered, overlooked, and too narrowly categorized.",
+          "discussed": true,
+          "mention_offset_frac": 0.6761
+        },
+        {
+          "title": "[Nieman Lab] Publishers will start seeing bots as customers",
+          "url": "https://www.niemanlab.org/2026/12/publishers-will-start-seeing-bots-as-customers/",
+          "source": "Nieman Lab",
+          "author": "Pete Pachal",
+          "ai_score": 60,
+          "date_published": "2026-12-09T19:15:43+00:00",
+          "summary": "For the past four years, media companies have seen the rise of AI as a threat to their business model. That’s because that model was largely dependent on humans getting information themselves, usually...",
+          "discussed": true,
+          "mention_offset_frac": 0.718
+        },
+        {
+          "title": "[ArchDaily] A Former Prison Transformed into a Cathedral and a Pavilion Addressing the Water Crisis: This Week's Review",
+          "url": "https://www.archdaily.com/1190072/a-former-prison-transformed-into-a-cathedral-and-a-pavilion-addressing-the-water-crisis-this-weeks-review",
+          "source": "ArchDaily",
+          "author": "Antonia Piñeiro",
+          "ai_score": 17,
+          "date_published": "2026-12-10T05:30:00+00:00",
+          "summary": "The projects announced this week present architecture as a setting for diverse experiences: symbolic in religious buildings, healing through its relationship with the landscape, and creative in spaces...",
+          "discussed": true,
+          "mention_offset_frac": 0.841
+        },
+        {
+          "title": "[NYT Top Stories] The Wide Lens of The Times’s First Black Photographer",
+          "url": "https://www.nytimes.com/2026/12/09/us/nyt-first-black-photographer-don-hogan-charles.html",
+          "source": "NYT Top Stories",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-09T12:18:56+00:00",
+          "summary": "Don Hogan Charles endured racism to capture defining images of both the civil rights era and everyday Black life.",
+          "discussed": true,
+          "mention_offset_frac": 0.8847
+        },
+        {
+          "title": "[The Atlantic Culture] What Pope Francis’s Diary Reveals",
+          "url": "https://www.theatlantic.com/culture/2026/12/pope-francis-diary/689703/?utm_source=feed",
+          "source": "The Atlantic Culture",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-09T12:00:00+00:00",
+          "summary": "In the privacy of his thoughts, he was fixated on his own smallness.",
+          "discussed": true,
+          "mention_offset_frac": 0.9155
+        },
+        {
+          "title": "[The Public Domain Review] Harold T. Clark’s Talking Gloves for the Deaf and Blind (1917)",
+          "url": "https://publicdomainreview.org/collection/talking-gloves",
+          "source": "The Public Domain Review",
+          "author": "",
+          "ai_score": 62,
+          "date_published": "2026-12-08T09:18:00+00:00",
+          "summary": "A gloved system of communication that served as an alternative to sign language.",
+          "discussed": true,
+          "mention_offset_frac": 0.9428
+        },
+        {
+          "title": "[ScienceDaily] AI beats humans at creative writing but has one surprising weakness",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261209235637.htm",
+          "source": "ScienceDaily",
+          "author": "",
+          "ai_score": 49,
+          "date_published": "2026-12-11T12:54:29+00:00",
+          "summary": "Scientists have discovered that humans and AI bring surprisingly complementary strengths to creative tasks, with AI boosting imagination and humans preserving diversity. Working together, they achieve...",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Arts, Culture & Digital Storytelling",
+      "articles": [
+        {
+          "title": "[Committee to Protect Journalists] Russia designates Kronika’s Russia archive RIMA as ‘undesirable organization’",
+          "url": "https://cpj.org/2026/12/russia-designates-kronikas-russia-archive-rima-as-undesirable-organization/",
+          "source": "Committee to Protect Journalists",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-08T16:53:30+00:00",
+          "summary": "New York, December 8, 2026—The Committee to Protect Journalists condemns Russian authorities’ designation of the Russian Independent Media Archive (RIMA), an initiative of civic tech project Kronika, ...",
+          "discussed": true
+        },
+        {
+          "title": "[Columbia Journalism Review] How We Earn Trust",
+          "url": "https://www.cjr.org/feature/how-we-earn-trust.php",
+          "source": "Columbia Journalism Review",
+          "author": "",
+          "ai_score": 50,
+          "date_published": "2026-12-07T11:00:00+00:00",
+          "summary": "Speaking with journalists, news creators, and industry experts about what trust in media means now.",
+          "discussed": true
+        },
+        {
+          "title": "[Columbia Journalism Review] The Trust Trap",
+          "url": "https://www.cjr.org/feature/the-trust-trap-thomson-reuters-conference-london-artificial-intelligence-ai.php",
+          "source": "Columbia Journalism Review",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-07T11:00:00+00:00",
+          "summary": "Trust was never a good measure of journalism’s quality. Now—as tech companies embrace AI, which people seem not to trust—other concerns are coming into focus.",
+          "discussed": true
+        },
+        {
+          "title": "[Columbia Journalism Review] Trust and Trauma",
+          "url": "https://www.cjr.org/kicker/trust-and-trauma-annie-farmer-sisters-epstein-vanity-fair.php",
+          "source": "Columbia Journalism Review",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-12-10T11:00:00+00:00",
+          "summary": "Annie Farmer, an Epstein survivor, has guidance for journalists.",
+          "discussed": true
+        }
+      ],
+      "discussion": {
+        "central_question": "When AI summaries and shaky trust erode readership, what does a small community like Quesnel lose if no reporter covers council, and can the public record survive that loss?",
+        "riley_position": "Riley argues that the record can be preserved through counting bot traffic, setting licence terms, and distributing archive copies outside the originating outlet, so local journalism's value can be protected even as the traffic model weakens.",
+        "riley_key_evidence": [
+          "TollBit's network saw one AI bot visit for every 31 human visits by end of 2025, up from one in 200 at the start of that year",
+          "Pew study cited by Nieman Lab: Google users who saw an AI summary clicked through on 8 percent of visits versus 15 percent without one",
+          "RIMA was designated an 'undesirable organization' in Russia, with its own statement and Kronika's site dating the designation to November 12th, and CPJ's statement following on December 8th"
+        ],
+        "casey_position": "Casey argues that the economic model is broken because AI summaries capture the value without paying for it, that trust and reporter presence are hard to replicate, and that any preservation copy only works if someone is funded and accountable to run it.",
+        "casey_key_evidence": [
+          "Thomson Reuters' Steve Hasker, quoted in Columbia Journalism Review's The Trust Trap, said tech companies are extremely good at not paying for content while keeping the value",
+          "Human Rights Watch briefing paper dated August 24th reports 124 organizations designated in Russia between July 2025 and July 2026, versus 68 in the same period a year earlier",
+          "Nieman Lab's Pew figures show clickthrough falling from 15 percent to 8 percent when an AI summary appears, and Casey notes a reporter at a council meeting costs a day of someone's time that no summary pays for"
+        ],
+        "resolution": "They agreed on the gap: the sources are silent on who would pay for AI access and who would hold and run an archive copy, so that cost is unbudgeted. They did not agree on whether the model is viable, with Riley seeing levers and Casey seeing a weak position. They converged on testing a small custody experiment, where an outlet gives its council coverage to a second party and checks later whether it can be retrieved.",
+        "topics_covered": [
+          "AI summaries and reduced clickthrough to news sites",
+          "Bot traffic measurement, licensing terms, and whether publishers can charge for AI access",
+          "Trust as an asset built by reporters' presence at council meetings and source relationships",
+          "Archive survival and legal risk under Russia's undesirable-organization designations",
+          "Custody of local council records and the unbudgeted cost of a second holder"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": 0,
+          "conditions": "overcast",
+          "high": 5,
+          "low": -2
+        },
+        {
+          "name": "100 Mile House",
+          "temp": 0,
+          "conditions": "overcast",
+          "high": 4,
+          "low": -2
+        },
+        {
+          "name": "Williams Lake",
+          "temp": 1,
+          "conditions": "overcast",
+          "high": 6,
+          "low": -1
+        },
+        {
+          "name": "Quesnel",
+          "temp": 1,
+          "conditions": "overcast",
+          "high": 5,
+          "low": -1
+        },
+        {
+          "name": "Anahim Lake",
+          "temp": -1,
+          "conditions": "heavy snowfall",
+          "high": 2,
+          "low": -6
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Williams Lake and District Seniors Activity Centre Society",
+      "description": "Social programs, fitness classes, daily lunch, and volunteer-delivered home support helping Cariboo seniors stay independent since the 1970s",
+      "website": "",
+      "psa_angle": "",
+      "event_name": ""
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\nThese analytical threads were identified before generation. Use the findings to ground Riley's and Casey's arguments with real evidence. Develop them as substantive exchanges, not a citation list. Cite naturally.\n\nRESEARCH QUESTION: Is the RIMA designation an isolated case, and what does the \"undesirable organization\" label actually do to people who use the archive?\n\nFindings:\n- The Russian Independent Media Archive (RIMA) is an initiative of Kronika, a civic technology project that builds tools to protect media from censorship and disappearance. RIMA's own about page describes it as part of that project (rima.media/en/about; kronika.technology).\n- The Russian Prosecutor General's Office designated RIMA an \"undesirable organization\" on November 12, 2026, according to RIMA's statement and Kronika's site. CPJ's statement followed on December 8, 2026. Zona Media reported that the Justice Ministry added RIMA to its register of undesirable organizations (en.zona.media, November 27, 2026).\n- According to CPJ's statement as reported in the search results, \"using and publicly citing\" materials from an undesirable organization can carry legal risk, which means the label reaches readers and reporters, not only the archive's operators.\n- It is not an isolated case. Human Rights Watch's briefing paper (August 24, 2026) reports that between July 2025 and July 2026 authorities designated 124 organizations as \"undesirable,\" up from 68 in the same period a year earlier.\n- Other press organizations on the list include the International Women's Media Foundation (designated after January 30, 2026, per IWMF), Justice for Journalists Foundation (April 2025 per CPJ's February 2026 repression record), Reporters Without Borders (August 14, 2025), The Moscow Times, and CPJ itself (May 19, 2026).\n- Caveat: I could not open the PEN America release, which is titled as the warning \"extends beyond Russia.\" I have not verified its specific claims about international effects, so do not present them as established.\n\nSuggested angle: Riley can argue that archives like RIMA show digital preservation working as intended: copies distributed across many hosts and jurisdictions make erasure hard, and the designation itself proves the archive matters. Casey can respond that a label that makes citing or sharing a document risky does more damage than deletion, because it works through self-censorship and chills the readers and researchers who would have been the archive's audience. Use the HRW count to test whether this is a campaign against one archive or a steady, scaled-up tool. The sharpest debate question is whether \"preservation\" that stays online but is legally unusable has done its job.\n\nRESEARCH QUESTION: How does trust in journalism connect to digital storytelling, given the CJR pieces in the deep dive?\n\nFindings: NONE. The CJR excerpts are brief teasers (a book roundup, a Thomson Reuters conference piece on AI and trust, and an interview with Epstein survivor Annie Farmer about working with journalists). They contain no verifiable figures or claims that needed checking, and the excerpts were too short to support further research.\n\nSuggested angle: Use the CJR material as a contrast in the episode. Casey can argue that trust was never a good measure of journalistic quality, as the CJR \"Trust Trap\" piece suggests. Riley can respond that trust is still the infrastructure that makes archives and survivor testimony usable. The Farmer interview is a useful case of storytelling ethics: who controls a survivor's narrative when it moves from a private account to a published one.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[Castanet.net - Canada] Liberals limit debate on controversial major projects legislation C-39",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[NYT Top Stories] The Enduring Pop Culture Life of ‘American Pie’",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[NYT Top Stories] The Wide Lens of The Times’s First Black Photographer",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[The Atlantic Culture] What Pope Francis’s Diary Reveals",
+        "result": "refused"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[The Tyee] The Co-Op That More Malls Need",
+        "result": "used"
+      },
+      {
+        "kind": "body-search",
+        "story": "[NYT Top Stories] The Enduring Pop Culture Life of ‘American Pie’",
+        "result": "used (via 1news.me)"
+      },
+      {
+        "kind": "body-search",
+        "story": "[NYT Top Stories] The Wide Lens of The Times’s First Black Photographer",
+        "result": "used (via web.matrixnews.in)"
+      },
+      {
+        "kind": "body-search",
+        "story": "[The Atlantic Culture] What Pope Francis’s Diary Reveals",
+        "result": "used (via archive.is)"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Russian Independent Media Archive RIMA Kronika undesirable organization",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Russia \"undesirable organization\" law journalists media designation 2026",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "page",
+        "url": "https://pen.org/press-release/russia-journalism-archive-undesirable/"
+      },
+      {
+        "kind": "question",
+        "query": "Quesnel pulp mill indefinite halt Premier-designate Lorne Doerkson"
+      },
+      {
+        "kind": "question",
+        "query": "Pew study Google AI summary click-through 8 percent 15 percent"
+      },
+      {
+        "kind": "question",
+        "query": "TollBit AI bot visits per human visit ratio end of 2025"
+      },
+      {
+        "kind": "question",
+        "query": "Harold T. Clark 1917 Talking Gloves for the Deaf and Blind"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A day of local music and gathering at home, with the wider culture news about who makes, keeps and gets credit for creative work.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "The 20th Tuba Christmas and Friends Concert at St. Andrew's United Church in Williams Lake drew a full audience, featured the Christmas Brass Ensemble with local choirs, and supported the Salvation Army's local food bank.",
+          "bridge_to_next": "Both are Cariboo community gatherings built around a shared holiday evening, one a concert, one a dance."
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "Gilda Bernath is organizing a free tropical-themed Christmas Day dance at the 108 Mile Ranch Community Centre to ease loneliness, sponsored by the 108 Mile Ranch Community Association and the Cariboo Regional District.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "The 100 Mile Nordics told District of 100 Mile House council they need more consistent snow and younger skiers as they approach their 50th anniversary, managing about $1-million in assets including 45 km of trails.",
+          "bridge_to_next": "Both 100 Mile stories came out of council or community-group reporting; the next local item is about a decision made in Ottawa with limited debate."
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "The Liberals limited debate on Bill C-39, the major projects bill, to five hours at report stage and five at third reading, while the Assembly of First Nations asked Parliament to slow down.",
+          "bridge_to_next": "clean pivot into the culture stories, starting with a song that outlived its era."
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "Don McLean's 1971 song American Pie mourned the end of an era in music and kept finding new life in covers, remakes and a classic comedy film.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "Steirischer Herbst in Graz, founded by a political party, proved its continued significance as a countercultural platform, with curator Ekaterina Degot giving the opening speech from a boom lift after the party refused her its balcony.",
+          "bridge_to_next": "Both involve who supports and shapes arts programming: a festival, then a school band program."
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "After Surrey cut its elementary band program amid a $16 million shortfall, parents and two music teachers started the South Surrey Community Band, which has 43 children from eight schools and the homeschooling community.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "The Lingjiatan Archaeological Site Museum, designed by GAD Architecture, sits at one of China's three major prehistoric jade culture centers.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "Creative Commons turns 25, its free legal tools are attached to everything from Wikipedia to museum collections, and it is weighing what AI means for the commons.",
+          "bridge_to_next": "Both concern who controls and preserves creative works: shared licences, then a lost film held by one collector."
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "A Wisconsin collector, Al Dettlaff, owned the only known copy of the 1910 Frankenstein film and would not let anyone preserve it.",
+          "bridge_to_next": "AI and creative work: the next story is about AI music on streaming services."
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "A leaked record company report says major streamers are inconsistent at labeling AI-generated music, and big AI artists are still not labeled as fakes.",
+          "bridge_to_next": "Topic of AI and creative work: the next stories cover AI and publishers, then AI and writing, after one art exhibition."
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "AI summaries cut click-throughs, with Pew finding 8% against 15% without a summary, while AI bot visits to publishers' sites rose to one per 31 human visits by the end of 2025; publishers may begin treating bots as customers.",
+          "bridge_to_next": "Topic of AI and creative work: from publishers to a study of AI and human creative writing."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "A Cornell-led study found AI introduced more imaginative changes to short stories while humans kept continuity and diversity, and mixed human-AI groups had the best balance.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "An exhibition at Andrew Edlin Gallery brings together the many sides of Beverly Buchanan, an artist whose work was scattered, overlooked and too narrowly categorized.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "ArchDaily's weekly review covers projects including a former prison in Rwanda transformed into a cathedral and a pavilion addressing the water crisis in Uzbekistan.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "Don Hogan Charles, The New York Times's first Black photographer, endured racism while capturing the civil rights era and everyday Black life.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "The Atlantic reports that Pope Francis's private diary shows him fixated on his own smallness.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "Harold T. Clark's 1917 Talking Gloves for the Deaf and Blind was a gloved communication system meant as an alternative to sign language for soldiers whose senses were impaired in World War I.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Who tells the stories of a place, who keeps the record, and what happens to a community when the record stops.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When a local newsroom's audience is being siphoned off by AI summaries while trust in news is shaky, what does a rural community like Quesnel actually lose if no reporter is in the council room, and what can still be done to keep that record from vanishing?",
+      "riley_holds": "Riley believes local outlets can adapt to AI on their own terms, for example by treating bots as customers and by earning trust through plain accountability, so a small newsroom can survive.",
+      "casey_holds": "Casey believes the traffic and the trust are leaving faster than small outlets can adapt, and that tech companies take the content without paying, so a record can disappear without anyone noticing.",
+      "beats": [
+        {
+          "claim": "Open with the Quesnel pulp mill halt and community transition request: the record of what the City asked for exists because local outlets covered it, and that is the thing at stake.",
+          "evidence": "Pique Newsmagazine reported Premier-designate Lorne Doerkson calling the indefinite halt a hard blow to Quesnel workers; the Quesnel Cariboo Observer and My Cariboo Now both reported the City of Quesnel formally requesting provincial community transition services, with a provincial response still pending.",
+          "pushback": "none",
+          "leads_to_next": "If the record of the request exists only because outlets covered it, the next question is what keeps those outlets readable and paid when readers reach AI summaries first."
+        },
+        {
+          "claim": "The audience route that sustained local reporting is breaking: people now get information through AI, not by visiting the site.",
+          "evidence": "Nieman Lab cites a Pew study: Google users who saw an AI summary clicked through in 8% of visits versus 15% without one; TollBit's network saw one AI bot visit per 31 human visits by the end of 2025, up from one in 200.",
+          "pushback": "Riley: Nieman Lab argues the same trend lets publishers treat bots as customers, so the traffic is a new line of business as well as a loss.",
+          "leads_to_next": "Whether bots can be customers depends on who gets paid, which is the CJR argument about tech companies and content."
+        },
+        {
+          "claim": "Tech companies take the content without paying, so being read by machines is not the same as being sustained.",
+          "evidence": "Columbia Journalism Review's The Trust Trap quotes Thomson Reuters' Steve Hasker saying tech companies are extremely good at not paying for the content but keeping the value; Nieman Lab notes AI bots ignore ads and sometimes paywalls.",
+          "pushback": "Riley: Nieman Lab's TollBit figures show publishers can see and count the bot visits, which is the first step to setting terms for them.",
+          "leads_to_next": "If money is uncertain, the thing a small outlet still owns is trust, so the next beat asks whether trust is the right asset to rely on."
+        },
+        {
+          "claim": "Trust is not a reliable measure of what a newsroom is worth, and tech's embrace of AI shifts the concern elsewhere.",
+          "evidence": "Columbia Journalism Review's The Trust Trap argues trust was never a good measure of journalism's quality, and its How We Earn Trust package interviews journalists and news creators on what trust means now.",
+          "pushback": "Casey: the piece itself says people do not seem to trust AI, so trust in a named local reporter may still count for something that a chatbot summary cannot copy.",
+          "leads_to_next": "If trust attaches to a named person who is accountable, the next beat looks at what that accountability looks like when a story is hard."
+        },
+        {
+          "claim": "Accountable local reporting means treating sources, especially vulnerable ones, with a duty of care, which is what a nearby reporter can do and a summary cannot.",
+          "evidence": "Columbia Journalism Review's Trust and Trauma has Epstein survivor Annie Farmer giving guidance to journalists, after Vanity Fair's Vicky Ward asked her to share her story publicly in her early twenties.",
+          "pushback": "Casey: that is a story about a large national outlet and one writer, so it shows what care looks like but not that a small newsroom can afford it.",
+          "leads_to_next": "Care and presence matter most where the record can be erased by force, so the last beat looks at what happens to an archive of independent reporting when it is blocked."
+        },
+        {
+          "claim": "A record of independent reporting needs a copy outside the control of the people it covers, as the extreme case of Russia's RIMA shows.",
+          "evidence": "The Committee to Protect Journalists reports Russia designated the Russian Independent Media Archive, an initiative of Kronika, an undesirable organization; access was already blocked in Russia, and it is an online repository of articles and multimedia from Russian newsrooms.",
+          "pushback": "Riley: Quesnel is not Russia, and the Cariboo problem is neglect rather than suppression, so the lesson is about keeping a copy, not about censorship.",
+          "leads_to_next": "That sets up the landing on who should hold the archive of a town's coverage."
+        }
+      ],
+      "set_aside": [],
+      "cariboo_beat": "Beat 1 and the last beat bring it home to Quesnel: the Quesnel Cariboo Observer and My Cariboo Now are the outlets whose reporting holds the City's transition request on the record, and the 100 Mile Free Press story on the Nordics' council presentation shows the same kind of local coverage in the South Cariboo. As a likely effect, any small Cariboo outlet losing readers to AI summaries has less ability to keep reporting on councils and requests like this one.",
+      "landing": "Held open: if the Quesnel Cariboo Observer, My Cariboo Now and Pique carry the only record of the City of Quesnel's transition request, should that archive be kept by the outlets themselves or by a copy held outside them, as RIMA shows for Russian newsrooms?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[Williams Lake Tribune] 20th Tuba Christmas and Friends Concert brightens the night in Williams Lake",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[100 Mile Free Press] Community invited to tropical themed Christmas Day dance in 108 Mile Ranch",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[100 Mile Free Press] 100 Mile Nordics look to diversify and grow",
+        "turn": 3,
+        "merged": false
+      },
+      {
+        "title": "[Castanet.net - Canada] Liberals limit debate on controversial major projects legislation C-39",
+        "turn": 4,
+        "merged": false
+      },
+      {
+        "title": "[NYT Top Stories] The Enduring Pop Culture Life of ‘American Pie’",
+        "turn": 6,
+        "merged": false
+      },
+      {
+        "title": "[Hyperallergic] In Today’s Culture Wars, Battle Lines Run Through Graz",
+        "turn": 0,
+        "merged": false
+      },
+      {
+        "title": "[Global News] When Surrey’s elementary band program was cut, a group of parents stepped up",
+        "turn": 9,
+        "merged": false
+      },
+      {
+        "title": "[ArchDaily] Lingjiatan Archaeological Site Museum / GAD Architecture",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[The Public Domain Review] Licence to Share: A Q&amp;A with Creative Commons at 25",
+        "turn": 11,
+        "merged": false
+      },
+      {
+        "title": "[Boing Boing] A Wisconsin collector owned the only copy of the first Frankenstein film and wouldn't let anyone preserve it",
+        "turn": 12,
+        "merged": false
+      },
+      {
+        "title": "[TechRadar] Big AI artists still aren't being labeled as fakes on major music streamers",
+        "turn": 14,
+        "merged": false
+      },
+      {
+        "title": "[Nieman Lab] Publishers will start seeing bots as customers",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[ScienceDaily] AI beats humans at creative writing but has one surprising weakness",
+        "turn": 18,
+        "merged": false
+      },
+      {
+        "title": "[Hyperallergic] Beverly Buchanan Made Ruins Bloom",
+        "turn": 15,
+        "merged": false
+      },
+      {
+        "title": "[ArchDaily] A Former Prison Transformed into a Cathedral and a Pavilion Addressing the Water Crisis: This Week's Review",
+        "turn": 19,
+        "merged": false
+      },
+      {
+        "title": "[NYT Top Stories] The Wide Lens of The Times’s First Black Photographer",
+        "turn": 20,
+        "merged": false
+      },
+      {
+        "title": "[The Atlantic Culture] What Pope Francis’s Diary Reveals",
+        "turn": 21,
+        "merged": false
+      },
+      {
+        "title": "[The Public Domain Review] Harold T. Clark’s Talking Gloves for the Deaf and Blind (1917)",
+        "turn": 23,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://hyperallergic.com/beverly-buchanan-made-ruins-bloom/",
+      "title": "[Hyperallergic] Beverly Buchanan Made Ruins Bloom",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://thetyee.ca/WhatWorks/2026/12/09/Co-Op-More-Malls-Need/",
+      "title": "[The Tyee] The Co-Op That More Malls Need",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://boingboing.net/2026/12/08/frankenstein-1910-dettlaff.html",
+      "title": "[Boing Boing] A Wisconsin collector owned the only copy of the first Frankenstein film and wouldn't let anyone preserve it",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.nytimes.com/2026/12/09/us/nyt-first-black-photographer-don-hogan-charles.html",
+      "title": "[NYT Top Stories] The Wide Lens of The Times’s First Black Photographer",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.outsideonline.com/culture/books-media/greenland-only-inuit-tattoo-artist/",
+      "title": "[Outside Online] Meet the Only Inuit Tattoo Artist in Greenland Reviving a Sacred Tradition",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.theatlantic.com/culture/2026/12/pope-francis-diary/689703/?utm_source=feed",
+      "title": "[The Atlantic Culture] What Pope Francis’s Diary Reveals",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hyperallergic.com/in-todays-culture-wars-battle-lines-run-through-graz/",
+      "title": "[Hyperallergic] In Today’s Culture Wars, Battle Lines Run Through Graz",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://globalnews.ca/news/12189751/south-surrey-community-band/",
+      "title": "[Global News] When Surrey’s elementary band program was cut, a group of parents stepped up",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.nytimes.com/2026/12/09/nyregion/brooklyn-theater-fire-1876.html",
+      "title": "[NYT Top Stories] The 1876 Brooklyn Theater Fire Is One of NYC’s Deadliest. Hardly Anyone Knows of It.",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.nytimes.com/2026/12/10/arts/music/don-mclean-american-pie-pop-culture.html",
+      "title": "[NYT Top Stories] The Enduring Pop Culture Life of ‘American Pie’",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://publicdomainreview.org/collection/talking-gloves",
+      "title": "[The Public Domain Review] Harold T. Clark’s Talking Gloves for the Deaf and Blind (1917)",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.niemanlab.org/2026/12/news-orgs-steer-ai-development-away-from-big-techs-capture/",
+      "title": "[Nieman Lab] News orgs steer AI development away from Big Tech’s capture",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://publicdomainreview.org/blog/2026/12/q&a-with-creative-commons-at-25",
+      "title": "[The Public Domain Review] Licence to Share: A Q&amp;A with Creative Commons at 25",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.archdaily.com/1189942/lingjiatan-archaeological-site-museum-gad-architecture",
+      "title": "[ArchDaily] Lingjiatan Archaeological Site Museum / GAD Architecture",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularmechanics.com/science/archaeology/a74578753/maya-mathematician-inscription/",
+      "title": "[Popular Mechanics] Archaeologists Studying Ancient Inscriptions Discovered the Name of an Unknown Maya Mathematician",
+      "source": "",
+      "theme_pct": 93,
+      "reason": "not picked for the deep dive"
+    }
+  ]
+}
