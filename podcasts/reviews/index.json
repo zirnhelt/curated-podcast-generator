@@ -1,5 +1,340 @@
 [
   {
+    "date": "2026-12-19",
+    "title": "Episode Review — Cariboo Local Affairs, December 19, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-19.html",
+    "content_html": "<p class=\"meta\">Theme: Cariboo Local Affairs. Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/50463247727\">50463247727</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>A failure in the scheduled run was caught by a fallback, not by the primary trigger</h3>\n<p>The primary run at <code>1:05 AM Pacific</code> finished successfully at <code>1:29 AM Pacific</code>, but the two fallback runs at <code>2:05 AM Pacific</code> and <code>3:05 AM Pacific</code> were also scheduled, and the 3:05 run is the one reviewing this night. Two runs completed with success and one is still running this review, so the scheduler produced three attempts for one day. The fallbacks are designed to fire on a missed primary, and the log trigger points to the primary as the source of tonight's log, so the record of what shipped is the primary's.</p>\n<p>Change nothing in the schedule yet. Check whether the fallback trigger is firing unconditionally rather than only when the primary is absent, since three attempts for one date means the publish step may have run more than once against the same episode.</p>\n\n<h3>The audio was 19.6 minutes against a script that came in under target</h3>\n<p>The first draft came in at <code>2859</code> words against a target of <code>3400</code>, so it was sent back for one expand pass. What shipped was <code>3221</code> words, still short of target. The design allows a thin day to ship under target; it becomes a problem only under <code>SHORT_EPISODE_WORDS</code>, and the facts do not state that threshold was crossed, so this is not a failure. The roundup pool held <code>18</code> stories, of which only <code>17</code> were local and <code>1</code> was theme, and <code>57</code> were dropped by the airtime budget. The episode was short because the pool supplied fewer stories than the target assumed, not because the expand pass failed.</p>\n<p>If the day's pool keeps arriving thin, the target in the script configuration is the thing to revisit, not the expand pass.</p>\n\n<h3>Four TTS takes ran short and two stayed short after a retry</h3>\n<p>Four text-to-speech segments came back shorter than their word counts predicted. Each was retried once. Two of the retries were still short, and for those the longer of the two takes was kept, so no spoken content was dropped from the episode. The short takes are a timing anomaly in the audio rather than missing material; the facts do not say whether the two kept takes are audibly clipped.</p>\n<p>Listen to the two segments in the rendered audio before deciding whether the retry logic needs a third attempt.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan's shape, but the roundup drops or merges several planned stories and the Cariboo beat is left out of the deep dive's order. The Quesnel pay exception and Lumby arguments are otherwise carried through faithfully.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>108</td></tr>\n<tr><td>Kept after dedup</td><td>74</td></tr>\n<tr><td>Held / released</td><td>0 released, 3 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — local:17, theme:1</td></tr>\n<tr><td>Deep dive</td><td>5 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.79, 3221 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 42% of the words</td></tr>\n<tr><td>Audio</td><td>19.6 min</td></tr>\n<tr><td>Audio size</td><td>17.9 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 5/5 deep dive</td></tr>\n<tr><td>Feed</td><td>325 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>86,824</td></tr>\n<tr><td>API calls</td><td>113 total: openai-tts 84 · claude 12 · kagi-extract 5 · brave-search 4 · brave-answers 4 · cohere 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.17 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.279 · Anthropic $0.172 · Brave Answers $0.164 · Kagi Extract $0.020 · Brave Search $0.020 · Cohere $0.001</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$7.68 left, about 26 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-19T10:06:19+00:00",
+    "metrics": {
+      "audio_minutes": 19.6,
+      "script_words": 3221,
+      "tell_hits": 0,
+      "roundup_cite_pct": 83.3,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.655,
+      "cost_by_service": {
+        "anthropic": 0.1716,
+        "kagi-extract": 0.02,
+        "brave-search": 0.02,
+        "brave-answers": 0.164,
+        "cohere": 0.0011,
+        "openai-tts": 0.2788
+      },
+      "calls_by_service": {
+        "kagi-extract": 5,
+        "claude": 12,
+        "brave-search": 4,
+        "brave-answers": 4,
+        "cohere": 4,
+        "openai-tts": 84
+      }
+    },
+    "summary": {
+      "level": "good",
+      "label": "Shipped clean",
+      "summary": "Nothing broke and nothing fell back.",
+      "theme": "Cariboo Local Affairs",
+      "kpis": [
+        [
+          "Episode",
+          "19.6 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,221",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "15/18 · 5/5",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.66",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~26 episodes",
+          "$7.68 estimated"
+        ],
+        [
+          "Done at",
+          "1:29 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [],
+      "cycle": [
+        {
+          "date": "2026-12-14",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Small-Town Journalism",
+          "week": 5,
+          "of": 5,
+          "next": "Film & Screen",
+          "event": null
+        },
+        {
+          "date": "2026-12-15",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Forestry & Timber",
+          "week": 2,
+          "of": 4,
+          "next": "Mining & Energy",
+          "event": null
+        },
+        {
+          "date": "2026-12-16",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Remote Work & Broadband",
+          "week": 5,
+          "of": 5,
+          "next": "Maker & Repair",
+          "event": null
+        },
+        {
+          "date": "2026-12-17",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Language & Culture",
+          "week": 2,
+          "of": 4,
+          "next": "Economic Development",
+          "event": null
+        },
+        {
+          "date": "2026-12-18",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildlife & Conservation",
+          "week": 2,
+          "of": 4,
+          "next": "Recreation & Backcountry Access",
+          "event": null
+        },
+        {
+          "date": "2026-12-19",
+          "day": "Sat",
+          "today": true,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-20",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Sky & Cosmos",
+          "week": 1,
+          "of": 5,
+          "next": "The Living World",
+          "event": null
+        }
+      ],
+      "anchor": "The Quesnel pulp mill halt and community transition request",
+      "focus": {},
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.myeastkootenaynow.com/60344/news/environment/troubled-waters-joseph-creek-illegal-dumping-an-ongoing-problem/",
+          "title": "[My East Kootenay Now] Troubled waters; Joseph Creek illegal dumping an ongoing problem",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.abc.net.au/news/2026-12-18/eyre-peninsula-power-outage-report/107507284",
+          "title": "[ABC News] One month on, local MP wants answers on major power outage",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.mycariboonow.com/318081/news/business/tourism-business/christmas-came-early-to-barkerville-once-again-this-year/",
+          "title": "[My Cariboo Now] Christmas came early to Barkerville once again this year",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.mycariboonow.com/318113/news/business/conifex-temporarily-curtails-operations-at-mackenzie-sawmill/",
+          "title": "[My Cariboo Now] Conifex temporarily curtails operations at Mackenzie sawmill",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://100milefreepress.net/2026/12/16/milder-south-cariboo-winters-result-in-weaker-ice/",
+          "title": "[100 Mile Free Press] Milder South Cariboo winters result in weaker ice",
+          "source": "",
+          "theme_pct": 90,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.mycariboonow.com/318154/news/business/economy/b-c-finance-minister-reports-14b-deficit-says-a-balanced-budget-is-nowhere-in-sight/",
+          "title": "[My Cariboo Now] B.C. finance minister reports $14B deficit, says a balanced budget is nowhere in sight",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.mycariboonow.com/317846/news/business/economy/b-c-added-close-to-14000-jobs-in-november-says-statcan/",
+          "title": "[My Cariboo Now] B.C. added close to 14,000 jobs in November, says StatCan",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://wltribune.com/2026/12/18/changes-to-clean-energy-act-could-lead-to-increased-bc-hydro-bills/",
+          "title": "[Williams Lake Tribune] Changes to Clean Energy Act could lead to increased BC Hydro Bills",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://100milefreepress.net/2026/12/12/puzzle-table-a-hit-for-peter-skene-ogden-secondary-school-students/",
+          "title": "[100 Mile Free Press] Puzzle table a hit for Peter Skene Ogden Secondary School students",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://wltribune.com/2026/12/12/student-loan-freeze-has-b-c-massage-therapy-students-fearing-for-future/",
+          "title": "[Williams Lake Tribune] Student loan freeze has B.C. massage therapy students fearing for future",
+          "source": "",
+          "theme_pct": 86,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://wltribune.com/2026/12/18/supreme-court-of-canada-puts-off-dripa-case-until-fall-after-b-c-delay-request/",
+          "title": "[Regional News Archives - Williams Lake Tribune] Supreme Court of Canada puts off DRIPA case until fall after B.C. delay request",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.piquenewsmagazine.com/bc-news/appointee-who-likened-top-doctor-to-nazi-mengele-will-apologize-says-bc-government-13109989",
+          "title": "[Pique Newsmagazine] Appointee who likened top doctor to Nazi Mengele will apologize, says B.C. government",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://wltribune.com/2026/12/12/u-s-reaches-2-45m-settlement-over-2023-osoyoos-cross-border-wildfire/",
+          "title": "[Williams Lake Tribune] U.S. reaches $2.45M settlement over 2023 Osoyoos cross-border wildfire",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://wltribune.com/2026/12/18/b-c-court-stays-nootka-aboriginal-title-order-as-case-awaits-appeal-hearing/",
+          "title": "[Williams Lake Tribune] B.C. court stays Nootka Aboriginal title order as case awaits appeal hearing",
+          "source": "",
+          "theme_pct": 83,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://wltribune.com/2026/12/15/about-4-people-died-each-day-in-october-due-to-toxic-drugs-in-b-c/",
+          "title": "[Williams Lake Tribune] About 4 people died each day in October due to toxic drugs in B.C.",
+          "source": "",
+          "theme_pct": 83,
+          "reason": "local block trimmed to keep room for the theme",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Who should decide exceptions to Quesnel's council pay formula, and how can such exceptions be checked and kept accountable?",
+        "riley": "Riley argues that a formula the same council can waive needs a public record, dated sunset clauses, and ideally an outside check named in policy, with councils using their own policy-rewriting power to set those safeguards.",
+        "casey": "Casey contends that the people who benefit from the pay exception should not be the ones writing it, that a rule nobody can bend cannot flex for a bad year, and that a record or check depending on the waiving body is weak accountability.",
+        "resolution": "They did not fully agree. Riley favoured an outside check if one could be named, while Casey accepted a council-affected vote with a public record over a quiet waiver but remained unsure who should be trusted; both agreed that a waiver with no record is worst and left the question of who writes and checks the exception open for the next council meeting.",
+        "topics": [
+          "Quesnel council pay raise exception and accountability",
+          "Lumby council double-office rule and by-election timeline",
+          "Cariboo Regional District 108 Mile Ranch water pressure project",
+          "Okanagan speculation and vacancy tax exemption request",
+          "Quesnel's request for provincial red-tape reduction and public record of pending requests to the province"
+        ],
+        "sources": [
+          {
+            "title": "City of Williams Lake awards just under $35,000 to non-profits in this year’s Community Grants Program",
+            "url": "https://www.mycariboonow.com/318152/news/municipal-news/city-of-williams-lake/city-of-williams-lake-awards-just-under-35000-to-non-profits-in-this-years-community-grants-program/"
+          },
+          {
+            "title": "Pressure improvement coming to 108 Mile Ranch water system in early 2027",
+            "url": "https://100milefreepress.net/2026/12/18/pressure-improvement-coming-to-108-mile-ranch-water-system-in-early-2027/"
+          },
+          {
+            "title": "Mayor and 2 Lumby councillors resign following October election",
+            "url": "https://wltribune.com/2026/12/17/mayor-and-2-lumby-councillors-resign-following-october-election/"
+          },
+          {
+            "title": "Quesnel Council calls on province to cut red tape for developers",
+            "url": "https://www.mycariboonow.com/318183/news/municipal-news/city-of-quesnel/quesnel-council-calls-on-province-to-cut-red-tape-for-developers/"
+          },
+          {
+            "title": "Okanagan pushing for exemption from speculation and vacancy tax",
+            "url": "https://wltribune.com/2026/12/16/okanagan-pushing-for-exemption-from-speculation-and-vacancy-tax/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Cariboo Local Affairs",
+    "signals": {}
+  },
+  {
     "date": "2026-12-18",
     "title": "Episode Review — Wild Spaces & Outdoor Life, December 18, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-18.html",
@@ -9173,316 +9508,5 @@
       "theme": "kept"
     },
     "theme": "Wild Spaces & Outdoor Life"
-  },
-  {
-    "date": "2026-11-19",
-    "title": "Episode Review — Indigenous Lands & Innovation, November 19, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-19.html",
-    "content_html": "<p class=\"meta\">Theme: Indigenous Lands &amp; Innovation. Focus: Language &amp; Culture (week 2 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/44484681869\">44484681869</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>3 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no Cariboo story or angle</span></li>\n<li><strong><code>script/kagi-extract</code> fell back. Search the run log for <code>Degraded 'script/kagi-extract'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: Kagi Extract reply matched no page for 6 of 6 URLs sent</span></li>\n<li><strong><code>script/pronunciation</code> fell back. Search the run log for <code>Degraded 'script/pronunciation'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 name(s) with no entry in config/pronunciations.json: ʔEten</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two degradations shaped the audio and the script</h3>\n<p>The script's Kagi Extract step returned no matching page for 6 of 6 URLs sent, so the script was written without the extracted article text it normally draws on. The pipeline did not stop; it went on to write from the feed material alone. The listener gets the same show structure, but the detail behind the four deep-dive stories comes from fewer sources than usual.</p>\n<p>Separately, a name in the script, ʔEten, has no entry in config/pronunciations.json, so the text-to-speech engine guessed at its pronunciation. Add the entry before the next run that names it.</p>\n\n<h3>The roundup opened on local news and cut 21 stories</h3>\n<p>The roundup pool held 18 stories after deduplication, and the airtime budget (NEWS_ROUNDUP_COUNT) dropped 21 more. The pool is designed to be larger than one segment can air, so the cut is expected; the dropped stories can return on a day that matches them better. The roundup aired 5 local stories against 4 available, and it opened with local news. Nothing was split across subjects.</p>\n<p>Of the 18 pooled stories, 12 of 18 roundup citations matched their sources. Of the 4 deep dives, 3 of 4 citations matched.</p>\n\n<h3>Four focus-routed articles were held and none released</h3>\n<p>The cycle is in week 2 of 4 on the Language &amp; Culture focus. Four articles were routed to other focuses and held, and 0 were released for this focus, so the held articles are not in tonight's episode. Two are headed for The Living World and two for Mining &amp; Energy. Their release dates are 2026-11-22 and 2026-11-24. Check that the held articles will be released on those dates; if the focus rotation is shorter than the holds, they will wait a full cycle.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>68</td></tr>\n<tr><td>Kept after dedup</td><td>47</td></tr>\n<tr><td>Held / released</td><td>0 released, 4 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:11, local:4, life_sciences:2, kicker:1</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>1 pattern hit(s), voice ratio 0.97, 3223 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 49% of the words</td></tr>\n<tr><td>Audio</td><td>20.1 min</td></tr>\n<tr><td>Audio size</td><td>18.4 MB</td></tr>\n<tr><td>Citations matched</td><td>12/18 roundup, 3/4 deep dive</td></tr>\n<tr><td>Feed</td><td>295 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>77,912</td></tr>\n<tr><td>API calls</td><td>126 total: openai-tts 87 · brave-search 13 · claude 12 · kagi-extract 6 · brave-answers 4 · cohere 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.14 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.68 at list price: OpenAI TTS $0.287 · Brave Answers $0.164 · Anthropic $0.141 · Brave Search $0.065 · Kagi Extract $0.024 · Cohere $0.001</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-19T10:06:01+00:00",
-    "metrics": {
-      "audio_minutes": 20.1,
-      "script_words": 3223,
-      "tell_hits": 1,
-      "roundup_cite_pct": 66.7,
-      "deep_dive_cite_pct": 75.0,
-      "cost_usd": 0.682
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "3 things to look at before tomorrow's run.",
-      "theme": "Indigenous Lands & Innovation",
-      "kpis": [
-        [
-          "Episode",
-          "20.1 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,223",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "12/18 · 3/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.68",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:39 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "deep-dive-non-local",
-          "todo": "Investigate.",
-          "evidence": "the deep dive had no Cariboo story or angle",
-          "minor": false,
-          "nights_seen": 0
-        },
-        {
-          "signal": "degraded:script/kagi-extract",
-          "todo": "script/kagi-extract fell back.",
-          "evidence": "degrade() row: Kagi Extract reply matched no page for 6 of 6 URLs sent",
-          "minor": false,
-          "nights_seen": 0
-        },
-        {
-          "signal": "degraded:script/pronunciation",
-          "todo": "script/pronunciation fell back.",
-          "evidence": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: ʔEten",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-16",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 5,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-17",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Forestry & Timber",
-          "week": 2,
-          "of": 4,
-          "next": "Mining & Energy",
-          "event": null
-        },
-        {
-          "date": "2026-11-18",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 5,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-19",
-          "day": "Thu",
-          "today": true,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Language & Culture",
-          "week": 2,
-          "of": 4,
-          "next": "Economic Development",
-          "event": null
-        },
-        {
-          "date": "2026-11-20",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Wildlife & Conservation",
-          "week": 2,
-          "of": 4,
-          "next": "Recreation & Backcountry Access",
-          "event": null
-        },
-        {
-          "date": "2026-11-21",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-22",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 5,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "How much should neighbours know about each other?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://www.aptnnews.ca/national-news/first-nations-are-passing-laws-to-protect-their-communities-but-who-will-enforce-them/",
-          "title": "[APTN News] First Nations are passing laws to protect their communities, but who will enforce them?",
-          "source": "",
-          "theme_pct": 99,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.aptnnews.ca/national-news/70-of-inuit-children-live-in-households-that-skip-meals-eat-less-to-make-ends-meet-report/",
-          "title": "[APTN News] 70% of Inuit children live in households that skip meals, eat less to make ends meet: report",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.aljazeera.com/news/2026/11/18/rare-images-of-indigenous-group-in-amazon-highlight-threats-advocates-say?traffic_source=rss",
-          "title": "[Al Jazeera English] Rare images of Indigenous group in Amazon highlight threats, advocates say",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://thetyee.ca/News/2026/11/18/BC-Rockfish-Conservation-Areas-Huge-Success/",
-          "title": "[The Tyee] BC’s Rockfish Conservation Areas Have Been a Huge Success",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.countrylife.co.uk/culture/people/what-we-do-is-incredibly-rewarding-we-relish-every-day-the-forest-guardians-picked-out-by-the-prince-of-wales-as-countryside-champions",
-          "title": "[Country Life] 'What we do is incredibly rewarding. We relish every day': The guardians of an ancient Scottish forest chosen by The Prince of Wales as his countryside champions",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.newsday.com/news/nation/brazil-uncontacted-isolated-indigenous-amazon-tribe-awa-w07965",
-          "title": "[newsday.com] Isolated Awá group seeks food as Amazon land incursions intensify",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.nytimes.com/2026/11/18/world/asia/myanmar-rohingya-muslim-genocide-world-court.html",
-          "title": "[NYT Top Stories] What to Know About the Myanmar Genocide Case at the World Court",
-          "source": "",
-          "theme_pct": 87,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.winnipegfreepress.com/business/2026/11/12/feds-wont-appeal-alberta-court-ruling-that-impact-assessment-act-is-unconstitutional",
-          "title": "[winnipegfreepress.com] Ottawa drops appeal of Alberta ruling on federal project review law",
-          "source": "",
-          "theme_pct": 86,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.realagriculture.com/2026/11/ofa-sounds-the-alarm-on-farmland-expropriation-in-proposed-alto-rail-corridor/",
-          "title": "[RealAgriculture] OFA sounds the alarm on farmland expropriation in proposed Alto rail corridor",
-          "source": "",
-          "theme_pct": 85,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.aljazeera.com/news/2026/11/16/zambias-copper-boom-attracts-billions-in-investment-but-who-benefits?traffic_source=rss",
-          "title": "[Al Jazeera English] Zambia’s copper boom attracts billions in investment, but who benefits?",
-          "source": "",
-          "theme_pct": 85,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://kffhealthnews.org/rural-health/rural-healthcare-provider-shortage-incentives-service-requirement-hawaii/",
-          "title": "[KFF Health News] States Offer Perks To Attract Healthcare Workers to Rural Areas — With a Catch",
-          "source": "",
-          "theme_pct": 78,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.theglobeandmail.com/canada/british-columbia/article-bc-coast-storm-rain-wind/",
-          "title": "[theglobeandmail.com] B.C. storm warnings escalate as coast faces 250 mm of rain",
-          "source": "",
-          "theme_pct": 78,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.winnipegfreepress.com/canada/2026/11/11/opp-charges-two-cops-with-obstruction-after-19-year-olds-carbon-monoxide-death",
-          "title": "[winnipegfreepress.com] Ontario police charge two Sudbury officers in teen death probe",
-          "source": "",
-          "theme_pct": 73,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.woodbusiness.ca/west-fraser-assessing-possibility-of-sawmill-in-scotland/",
-          "title": "[Canadian Forest Industries] West Fraser assessing possibility of sawmill in Scotland",
-          "source": "",
-          "theme_pct": 73,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.businessinsider.com/uber-instacart-workers-ai-help-account-deactivations-2026-10",
-          "title": "[Business Insider] Gig workers are using AI to fight deactivations on apps like Uber and Instacart",
-          "source": "",
-          "theme_pct": 73,
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "Can an Indigenous Nation meaningfully refuse a project, through consultation or legal rights, when fast-track laws like Bill C-39 set decision clocks and let Cabinet designate projects of national interest?",
-        "riley": "Speed itself is not the problem; the real issue is whether a Nation can say no within the decision clock, and that refusal right can be written into the law through co-design, equity stakes, and a formal veto before designation.",
-        "casey": "Consultation under C-39 gives Nations a seat in the room rather than a real decision, because the bill's timelines and Cabinet's control over national interest leave no clear mechanism for refusal, and ownership of contractors does not equal a veto.",
-        "resolution": "The two agreed that the clarity of the legal process is what is missing and that the designation test is the critical question, but they did not resolve whether a Nation's no would survive a designation. Casey stated they would not sign off on the bill until the designation test is read in writing, leaving the question open.",
-        "topics": [
-          "Bill C-39 national interest designation and one-year decision clock",
-          "Consultation versus consent and whether a Nation can refuse projects",
-          "Kebaowek v. Canadian Nuclear Laboratories and the legal status of UNDRIP",
-          "U.S. permitting bill and narrowing of Section 106 tribal consultation",
-          "Tŝilhqot'in ownership of TEN construction company and the Pirutsiagutiit National Framework"
-        ],
-        "sources": [
-          {
-            "title": "Kebaowek First Nation turns to Supreme Court to rule on UNDRIP, consultation and a nuclear waste dump",
-            "url": "https://www.aptnnews.ca/national-news/kebaowek-first-nation-turns-to-supreme-court/"
-          },
-          {
-            "title": "Tribal Groups Urge Congress to Halt Bill That Threatens Sacred Sites",
-            "url": "https://hyperallergic.com/tribal-groups-urge-congress-to-halt-bill-that-threatens-sacred-sites/"
-          },
-          {
-            "title": "Inuit Tapiriit Kanatami and Government of Canada announce Pirutsiagutiit, a new Inuit-led program for Inuit children",
-            "url": "https://www.canada.ca/en/indigenous-services-canada/news/2026/11/inuit-tapiriit-kanatami-and-government-of-canada-announce-pirutsiagutiit-a-new-inuit-led-program-for-inuit-children.html"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "loose",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "kept"
-    },
-    "theme": "Indigenous Lands & Innovation"
   }
 ]

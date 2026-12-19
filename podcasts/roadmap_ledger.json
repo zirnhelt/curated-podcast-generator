@@ -1035,7 +1035,20 @@
         "2026-12-16"
       ],
       "last_seen": "2026-12-16"
+    },
+    {
+      "id": "fallback-trigger-fires-unconditionally-triplicate-runs",
+      "title": "Fallback schedule fired alongside a successful primary, producing three attempts for one date.",
+      "detail": "On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the scheduler produced three attempts for one day. The fallbacks are meant to fire only when the primary is missing, and the facts do not show whether the publish step ran more than once against the same episode. Closing this means confirming the Cloudflare scheduler trigger is gated on the primary's absence rather than firing unconditionally, and making the publish step idempotent per date.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-19",
+      "seen": [
+        "2026-12-19"
+      ],
+      "last_seen": "2026-12-19"
     }
   ],
-  "updated": "2026-12-18"
+  "updated": "2026-12-19"
 }
