@@ -1,32 +1,4 @@
 {
-  "2026-09-20": {
-    "timestamp": 1789892152.160758,
-    "date": "2026-09-20",
-    "theme": "Science, Wonder & the Natural World",
-    "focus": "living-world",
-    "anchor": "worth-saving",
-    "central_question": "Does scientific discovery alone constitute progress, or does equitable access and decision-making authority determine whether knowledge actually benefits those who need it most?",
-    "riley_position": "Scientific breakthroughs like the rattlesnake antivenom discovery represent genuine wins on their own terms, and a ten-times-more-potent molecule improves outcomes even within imperfect distribution systems.",
-    "riley_key_evidence": [
-      "PNAS study identifying five previously unknown FETUA-family metalloproteinase inhibitor proteins in rattlesnake blood that were ten times more potent against viper venom in lab mixtures",
-      "Evolution solved the resistance problem for free through millions of years of natural selection, giving humans a ready-made biological solution",
-      "Tools and written knowledge demonstrably change what's thinkable and allow minds to hold more ideas than short-term memory alone could carry"
-    ],
-    "casey_position": "Scientific discovery is only the first step; the actual finish line is whether marginalized populations with the greatest need gain access to treatments, which requires decisions made in boardrooms by people with pre-existing power and rarely includes affected communities.",
-    "casey_key_evidence": [
-      "Snakebite is a WHO-listed neglected tropical disease affecting hundreds of thousands yearly in low-resource regions where the bottleneck is access and distribution, not potency",
-      "Antivenom development historically takes years to a decade from bench discovery to regulatory approval, during which funding committees and pharmaceutical companies decide whose lives the solution reaches first",
-      "Dramatic, photogenic discoveries get funded and covered ahead of duller but more urgent interventions like routine stockpiling logistics in rural Kenya, which actually save lives this year rather than in five years"
-    ],
-    "resolution": "Riley and Casey agreed that the same gatekeeping pattern appears across all scales\u2014from antivenom regulation to species protection to wildlife conflict protocols\u2014where decisions about resource allocation happen in rooms without the affected person present, and they committed to investigating how local input actually factors into provincial bear-conflict decisions.",
-    "topics_covered": [
-      "Rattlesnake venom resistance proteins and antivenom development timelines",
-      "Global snakebite as a neglected tropical disease and access inequities in low-resource regions",
-      "Extended mind thesis and who decides what counts as cognition or knowledge",
-      "Decision-making authority in scientific and policy contexts and the gatekeeping role of funding panels and regulators",
-      "Wildlife conflict management in the Cariboo and local consultation in conservation officer protocols"
-    ]
-  },
   "2026-09-21": {
     "timestamp": 1789978507.743446,
     "date": "2026-09-21",
@@ -2486,6 +2458,34 @@
       "Soil moisture sensing with cosmic ray neutron technology and its accuracy limits",
       "Drought, water storage, and the Peachland Lake and Brenda mine water proposal",
       "Accountability, budget lines, testing schedules, and liability for local and shared emergency systems"
+    ]
+  },
+  "2026-12-19": {
+    "timestamp": 1797668254.358175,
+    "date": "2026-12-19",
+    "theme": "Cariboo Local Affairs",
+    "focus": null,
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "Who should decide exceptions to Quesnel's council pay formula, and how can such exceptions be checked and kept accountable?",
+    "riley_position": "Riley argues that a formula the same council can waive needs a public record, dated sunset clauses, and ideally an outside check named in policy, with councils using their own policy-rewriting power to set those safeguards.",
+    "riley_key_evidence": [
+      "Quesnel's pay raise follows September's B.C. consumer price index, which is 3 per cent this year, and council can vote to skip it.",
+      "Lumby councillor Randal Ostafichuk resigned December 15th to run for mayor in the 2027 by-election, leaving Lumby council with two elected members under the Local Government Act's double-office rule.",
+      "The Cariboo Regional District's Telqua pressure work starts in February or March 2027 with a $1.4-million pressure station and a target of at least 50 PSI."
+    ],
+    "casey_position": "Casey contends that the people who benefit from the pay exception should not be the ones writing it, that a rule nobody can bend cannot flex for a bad year, and that a record or check depending on the waiving body is weak accountability.",
+    "casey_key_evidence": [
+      "The discussion happened at the December 15th meeting, the same night council asked staff for options on permanent curtailment of Quesnel River Pulp, and the raise would be paid to the mayor and all councillors.",
+      "Lumby's legislation rules out double office, and Casey notes that rule thins the council to two people, making it a quorum problem before a democracy problem, with acclamation possibly leaving two people running the village.",
+      "The Urban Development Institute Okanagan wants eight Okanagan municipalities to request a speculation and vacancy tax exemption, and Kelowna's vacancy rate was below one per cent after the tax began in 2018, though the article does not prove causation."
+    ],
+    "resolution": "They did not fully agree. Riley favoured an outside check if one could be named, while Casey accepted a council-affected vote with a public record over a quiet waiver but remained unsure who should be trusted; both agreed that a waiver with no record is worst and left the question of who writes and checks the exception open for the next council meeting.",
+    "topics_covered": [
+      "Quesnel council pay raise exception and accountability",
+      "Lumby council double-office rule and by-election timeline",
+      "Cariboo Regional District 108 Mile Ranch water pressure project",
+      "Okanagan speculation and vacancy tax exemption request",
+      "Quesnel's request for provincial red-tape reduction and public record of pending requests to the province"
     ]
   }
 }

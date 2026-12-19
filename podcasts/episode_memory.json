@@ -1,25 +1,4 @@
 {
-  "2026-11-14": {
-    "timestamp": 1794644157.492566,
-    "topics": [
-      "[Global News] Summerland landslides raise concerns after wil",
-      "[cbc.ca] B.C. floods force evacuations, shelter orders as ro",
-      "[Committee to Protect Journalists] Cuban journalist Yoani S\u00e1",
-      "[Yellowhead Institute] Budget 2026: Indigenous Investment in",
-      "[Nieman Lab] \u201cIt\u2019s either this or death\u201d: Canada renews the ",
-      "[My Cariboo Now] Former Quesnel Mayor\u2019s wife loses defamatio",
-      "[simon42.com] AI tool HA-MCP arrives in the Home Assistant M",
-      "[Scientific American] The polar vortex is about to go haywir"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-14",
-    "focus": null,
-    "focus_name": null
-  },
   "2026-11-15": {
     "timestamp": 1794730573.069819,
     "topics": [
@@ -716,5 +695,25 @@
     "date": "2026-12-18",
     "focus": "wildfire-resilience",
     "focus_name": "Wildfire & Climate Resilience"
+  },
+  "2026-12-19": {
+    "timestamp": 1797668251.906701,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake museum fundraiser mark",
+      "[Williams Lake Tribune] Williams Lake Medieval Market draws ",
+      "[Williams Lake Tribune] Marie Sharpe Elementary sleuths prob",
+      "[Williams Lake Tribune] 26% of B.C. long-term care residents",
+      "[Williams Lake Tribune] TRU Board of Governors delay William",
+      "[My Cariboo Now] City of Williams Lake awards just under $35",
+      "[100 Mile Free Press] Pressure improvement coming to 108 Mil",
+      "[Williams Lake Tribune] Mayor and 2 Lumby councillors resign"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact"
+    ],
+    "date": "2026-12-19",
+    "focus": null,
+    "focus_name": null
   }
 }
