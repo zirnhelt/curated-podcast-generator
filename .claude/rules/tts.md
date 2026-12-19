@@ -19,6 +19,7 @@ paths:
 - Every take is checked for duration (`_expected_speech_ms`, retry below 0.80) and amplitude (`_is_silent_take`). **A turn that won't render is cut, never shipped as silence**, and the cut is `degrade()`d.
 - **Roundup grouping** (`turn_gap_ms`): a reaction sits closer to the story it answers than to the next one — reactions capped at `NEWS_REACTION_GAP_MAX_MS`, story intros floored at `NEWS_STORY_GAP_MS` (higher when the same voice continues). A tag only raises a story break.
 - **Never filter turns by length**: the prompt asks for "Right." / "How so?" backchannels. Chunks of one turn join with `TTS_CHUNK_GAP_MS`, and never split inside an initialism.
+- **Spoken numbers** (`speak_numbers`, the `spoken-numbers` package) rewrite digits as words in the OpenAI TTS input only, after the pronunciation table. Scripts, transcripts and citations keep digits. A failure airs the digits and `degrade()`s `render/spoken-numbers`. Bumping the package means a new commit pin in both requirements files.
 - Credits name every provider that actually rendered audio (`_compose_tts_credit`). `get_active_tts_provider()` is the routing answer and must not be used for a credit.
 
 **Gemini multi-speaker TTS is parked** — [docs/decisions/gemini-tts.md](../../docs/decisions/gemini-tts.md) holds its exit criterion and 45 KB of history.

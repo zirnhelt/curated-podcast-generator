@@ -305,3 +305,33 @@ class TestSpeechRateFit:
         assert pg._speech_rate_fit() == (369, 642)
         # Once, not once per segment — degrade() concatenates repeat details.
         assert recorded == ["render/borrowed-speech-rate"]
+
+
+class TestSpokenNumbers:
+    """Digits become words in the text sent to TTS; the script text is untouched."""
+
+    def test_synthesis_input_is_spoken_but_source_text_is_not(self, monkeypatch, tmp_path):
+        client = FakeClient([8000])
+        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        text = "The 1990s plan stalled and the build opens in 2027, at a cost of about $1.5 billion."
+
+        pg.generate_tts_for_segment(text, "riley", str(tmp_path / "seg.mp3"))
+
+        sent = client.audio.speech.last_kwargs["input"]
+        assert not any(c.isdigit() for c in sent)
+        assert "twenty twenty-seven" in sent
+        assert "2027" in text  # the caller's string (the published script) keeps its digits
+
+    def test_respelled_names_are_numbered_after_the_pronunciation_table(self, monkeypatch):
+        monkeypatch.setattr(pg, "load_pronunciations", lambda: {"Kúkpi7": "Kookpee"})
+        assert pg.speak_numbers("Kookpee said 12 homes.") == "Kookpee said twelve homes."
+
+    def test_library_failure_airs_the_digits_and_degrades(self, monkeypatch):
+        def boom(_text):
+            raise RuntimeError("voxnorm exploded")
+        monkeypatch.setattr(pg.spoken_numbers, "speak", boom)
+        monkeypatch.setattr(pg, "_RUN_SEGMENTS", [])
+
+        assert pg.speak_numbers("In 2027.") == "In 2027."
+        assert pg._RUN_SEGMENTS[0]["name"] == "render/spoken-numbers"
+        assert pg._RUN_SEGMENTS[0]["status"] == "degraded"
