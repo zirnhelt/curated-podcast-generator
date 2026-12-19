@@ -25,6 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
 import re
+import spoken_numbers
 import socket
 import tempfile
 import zlib
@@ -12962,6 +12963,22 @@ def unaliased_indigenous_names(script: str) -> list[str]:
     return list(dict.fromkeys(t for t in names if t and _reads_as_indigenous_name(t)))
 
 
+def speak_numbers(text: str) -> str:
+    """Rewrite digits as words for the TTS model only.
+
+    The script, transcript and citations keep the digits; this runs on the copy
+    that is sent to synthesis. It follows the pronunciation table, because a
+    respelled name ("Kúkpi7") must not reach the number pass with its 7 intact.
+    A failure airs the digits as written and is `degrade()`d, never raised: a
+    voice reading digits is the old behaviour, not a lost episode.
+    """
+    try:
+        return spoken_numbers.speak(text)
+    except Exception as e:  # ponytail: any library fault falls back to the raw text
+        degrade("render/spoken-numbers", f"{type(e).__name__}: {e}")
+        return text
+
+
 def generate_tts_for_segment(text, speaker, output_file):
     """Generate TTS audio for a text segment via OpenAI.
 
@@ -12978,6 +12995,7 @@ def generate_tts_for_segment(text, speaker, output_file):
     clean = strip_stage_directions(text)
     for word, alias in load_pronunciations().items():
         clean = clean.replace(word, alias)
+    clean = speak_numbers(clean)
 
     # TTS timeouts are network blips, not API overload — 2 retries with a short
     # base delay is enough; the pre-split in _render_section keeps each call small.
