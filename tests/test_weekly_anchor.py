@@ -1,4 +1,4 @@
-"""Tests for the weekly anchor running case — selection, no-repetition, top-up from citations, framing.
+"""Tests for the weekly anchor: the running case (selection, no-repetition, top-up, status beat) and the lens.
 
 State isolation comes from the autouse _isolate_anchor_state fixture in
 conftest.py: select_anchor() writes on the first call of any week, so every test
@@ -54,9 +54,6 @@ class FakeClient:
         return _FakeResponse(body)
 
 
-FRAMINGS_JSON = '{"0":"a","1":"b","2":"c","3":"d","4":"e","5":"f","6":"g"}'
-
-
 import json
 
 
@@ -76,8 +73,8 @@ def pool(monkeypatch):
     """A deterministic pool replacing config/weekly_anchors.json.
 
     Deliberately larger than MIN_POOL_REMAINING: at or below that threshold
-    select_anchor also fires a top-up, which is correct but would consume the
-    fake client's canned framing response. TestTopUp covers that path directly.
+    select_anchor also fires a top-up, which is correct but would need a canned
+    response. TestTopUp covers that path directly.
     """
     entries = [_case(i) for i in range(wa.MIN_POOL_REMAINING + 3)]
     monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": entries})
@@ -134,37 +131,38 @@ class TestWeekKeys:
 # ---------------------------------------------------------------------------
 
 class TestSelectAnchor:
-    def test_framings_call_turns_thinking_off(self, pool):
+    def test_claude_call_turns_thinking_off(self, monkeypatch):
         """W33-W39 2026 all pinned with zero framings: Sonnet 5 thinks by default,
         thinking shares max_tokens, and 1,500 tokens of it left no JSON behind."""
-        client = FakeClient(FRAMINGS_JSON)
-        anchor = wa.select_anchor(date(2026, 8, 17), client=client)
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
+        client = FakeClient(_cases_json(("gen", "s-gen", [0, 1])))
+        wa.top_up_pool(client, [], today=date(2026, 8, 17))
         assert client.last_kwargs.get("thinking") == {"type": "disabled"}
-        assert len(anchor["framings"]) == 7
 
-    def test_framings_on_sonnet_5_5_use_between_tools(self, pool, monkeypatch):
+    def test_claude_call_on_sonnet_5_5_uses_between_tools(self, monkeypatch):
         """Sonnet 5.5 rejects {"type": "disabled"}; between_tools is its off switch."""
         monkeypatch.setattr(wa, "ANCHOR_MODEL", "claude-sonnet-5-5")
-        client = FakeClient(FRAMINGS_JSON)
-        wa.select_anchor(date(2026, 8, 17), client=client)
+        _write_citations("2026-08-14", deep=["https://a", "https://b"])
+        client = FakeClient(_cases_json(("gen", "s-gen", [0, 1])))
+        wa.top_up_pool(client, [], today=date(2026, 8, 17))
         assert client.last_kwargs.get("thinking") == {"type": "between_tools"}
 
     def test_same_week_returns_same_anchor(self, pool):
-        client = FakeClient(FRAMINGS_JSON)
+        client = FakeClient()
         monday = wa.select_anchor(date(2026, 8, 17), client=client)
         thursday = wa.select_anchor(date(2026, 8, 20), client=client)
         sunday = wa.select_anchor(date(2026, 8, 23), client=client)
         assert monday["question"] == thursday["question"] == sunday["question"]
-        # The whole point: later days in the week cost no API call at all.
-        assert client.calls == 1
+        # Picking from a healthy pool costs no API call on any day.
+        assert client.calls == 0
 
     def test_next_week_gets_a_different_anchor(self, pool):
-        first = wa.select_anchor(date(2026, 8, 17), client=FakeClient(FRAMINGS_JSON))
-        second = wa.select_anchor(date(2026, 8, 24), client=FakeClient(FRAMINGS_JSON))
+        first = wa.select_anchor(date(2026, 8, 17), client=FakeClient())
+        second = wa.select_anchor(date(2026, 8, 24), client=FakeClient())
         assert first["question"] != second["question"]
 
     def test_rerun_after_state_reload_is_stable(self, pool):
-        first = wa.select_anchor(date(2026, 8, 17), client=FakeClient(FRAMINGS_JSON))
+        first = wa.select_anchor(date(2026, 8, 17), client=FakeClient())
         # A separate process (the render stage) reads the same pinned record.
         again = wa.select_anchor(date(2026, 8, 19), client=None)
         assert again["id"] == first["id"]
@@ -173,7 +171,7 @@ class TestSelectAnchor:
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [
             _case("ordinary"), _case("pinned", pin_week="2026-W34"),
         ]})
-        anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient(FRAMINGS_JSON))
+        anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient())
         assert anchor["id"] == "id-pinned"
 
     def test_seeded_config_pool_is_empty_since_the_case_format(self):
@@ -327,7 +325,6 @@ class TestRefreshSources:
         assert wa._refresh_sources(case, date(2026, 8, 17)) == case["sources"]
 
     def test_refresh_keeps_own_sources_and_caps_additions(self):
-        """A stored framing must not lose the evidence it was written against."""
         for i, day in enumerate(["2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14"]):
             self._cite(day, f"Quesnel pulp mill update {i}", f"https://u{i}")
         urls = [s["url"] for s in wa._refresh_sources(self._mill(), date(2026, 8, 17))]
@@ -373,15 +370,6 @@ class TestRefreshSources:
         self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://taken")
         anchor = wa.select_anchor(date(2026, 8, 17), client=None)
         assert "https://taken" not in [s["url"] for s in anchor["sources"]]
-
-    def test_framings_are_written_against_the_refreshed_sources(self, monkeypatch):
-        mill = self._mill()
-        mill["sources"][0]["date"] = "2026-08-10"
-        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [mill, _case(1), _case(2)]})
-        self._cite("2026-08-14", "Quesnel pulp mill buyer named", "https://new")
-        client = FakeClient(FRAMINGS_JSON)
-        wa.select_anchor(date(2026, 8, 17), client=client)
-        assert "Quesnel pulp mill buyer named" in client.last_kwargs["messages"][0]["content"]
 
     def test_mid_week_additions_reach_the_no_repeat_ledger(self, monkeypatch):
         mill = self._mill()
@@ -444,7 +432,8 @@ class TestDigest:
         path.write_text(json.dumps(body))
         art = wa.citation_digest(date(2026, 8, 17))[0]
         assert art["date"] == "" and art["cited"] == "2026-08-14"
-        block = wa.format_anchor_for_prompt({"question": "Q", "sources": [art]}, 1, "X")
+        block = wa.format_case_status_for_prompt({"question": "Q", "sources": [art]},
+                                                 date(2026, 8, 17))
         assert "publication date unknown" in block
 
     def test_undated_source_still_counts_as_fresh_by_cited_date(self):
@@ -466,21 +455,21 @@ class TestTopUp:
         thin = [_case(f"t{i}") for i in range(wa.MIN_POOL_REMAINING - 1)]
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": thin})
         _write_citations("2026-08-14", deep=["https://a", "https://b"])
-        client = FakeClient(_cases_json(("gen", "s-gen", [0, 1])), FRAMINGS_JSON)
+        client = FakeClient(_cases_json(("gen", "s-gen", [0, 1])))
         anchor = wa.select_anchor(date(2026, 8, 17), client=client)
         # Still serves from the seeded pool this week — the refill is for later.
         assert anchor["id"] == "id-t0"
         assert "gen" in {e["id"] for e in wa.load_anchor_state()["generated"]}
 
     def test_healthy_pool_makes_no_top_up_call(self, pool):
-        client = FakeClient(FRAMINGS_JSON)
+        client = FakeClient()
         wa.select_anchor(date(2026, 8, 17), client=client)
-        assert client.calls == 1  # framings only
+        assert client.calls == 0
 
     def test_exhausted_pool_triggers_generation(self, monkeypatch):
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": []})
         _write_citations("2026-08-14", deep=["https://a", "https://b"])
-        client = FakeClient(_cases_json(("gen-1", "s1", [0, 1])), FRAMINGS_JSON)
+        client = FakeClient(_cases_json(("gen-1", "s1", [0, 1])))
         anchor = wa.select_anchor(date(2026, 8, 17), client=client)
         assert anchor["id"] == "gen-1"
         assert anchor["origin"] == "generated"
@@ -551,119 +540,171 @@ class TestTopUp:
 
 
 # ---------------------------------------------------------------------------
-# Framings
+# The lens: the deep dives' shared way of looking, picked by date
 # ---------------------------------------------------------------------------
 
-class TestFramings:
-    def test_seven_framings_are_stored(self, pool):
-        anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient(FRAMINGS_JSON))
-        assert set(anchor["framings"]) == {"0", "1", "2", "3", "4", "5", "6"}
+LENSES = [{"id": f"l{i}", "question": f"Lens {i}?", "gloss": f"g{i}"} for i in range(3)]
 
-    def test_failed_framing_call_still_yields_an_anchor(self, pool):
-        client = FakeClient(RuntimeError("api down"))
-        anchor = wa.select_anchor(date(2026, 8, 17), client=client)
-        assert anchor is not None and anchor["framings"] == {}
-        assert any("framings" in d for d in wa.drain_degradations())
 
-    def test_no_client_yields_an_anchor_without_framings(self, pool):
-        anchor = wa.select_anchor(date(2026, 8, 17), client=None)
-        assert anchor["question"] == "Case 0"
-        assert anchor["framings"] == {}
+class TestLens:
+    @pytest.fixture(autouse=True)
+    def _lenses(self, monkeypatch):
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"lenses": LENSES})
 
-    def test_out_of_range_weekday_keys_are_discarded(self, pool):
-        client = FakeClient('{"0":"a","9":"nope","x":"nope"}')
-        anchor = wa.select_anchor(date(2026, 8, 17), client=client)
-        assert set(anchor["framings"]) == {"0"}
+    def test_whole_week_shares_one_lens(self):
+        monday = wa.LENS_EPOCH
+        assert all(wa.lens_for_week(monday + timedelta(days=i))["id"] == "l0" for i in range(7))
 
-    def test_framings_call_constrains_the_reply_to_a_schema(self, pool):
-        """No fence-stripping any more — the seven weekday keys are required."""
-        client = FakeClient(FRAMINGS_JSON)
-        wa.select_anchor(date(2026, 8, 17), client=client)
-        schema = client.last_kwargs["output_config"]["format"]["schema"]
-        assert schema["required"] == [str(wd) for wd in range(7)]
-        assert schema["additionalProperties"] is False
+    def test_consecutive_weeks_rotate_through_every_lens_before_repeating(self):
+        ids = [wa.lens_for_week(wa.LENS_EPOCH + timedelta(weeks=w))["id"] for w in range(4)]
+        assert ids == ["l0", "l1", "l2", "l0"]
 
-    def test_framing_prompt_lists_all_seven_themes(self):
-        block = wa._themes_block()
-        assert block.count("\n") == 6
-        assert "Monday" in block and "Sunday" in block
+    def test_weeks_before_the_epoch_still_rotate(self):
+        assert wa.lens_for_week(wa.LENS_EPOCH - timedelta(weeks=1))["id"] == "l2"
+
+    def test_no_lenses_means_no_lens(self, monkeypatch):
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {})
+        assert wa.lens_for_week(date(2026, 12, 21)) is None
+        assert wa.format_lens_for_prompt(None) == ""
+
+    def test_lens_block_carries_question_and_gloss_padded(self):
+        block = wa.format_lens_for_prompt({"id": "x", "question": "Who keeps it running?",
+                                           "gloss": "The upkeep."})
+        assert "THIS WEEK'S LENS: Who keeps it running?" in block and "The upkeep." in block
+        assert block.startswith("\n") and block.endswith("\n")
+
+    def test_lens_block_lets_a_day_drop_it_and_bars_bridges(self):
+        """2026-12-20: the old block made a science deep dive open on a pulp mill."""
+        block = wa.format_lens_for_prompt(LENSES[0])
+        assert "leave it out" in block
+        assert "Never bring in another story, place or case to make it fit" in block
+        assert "Never label it" in block
+
+    def test_shipped_lenses_are_complete_and_unique(self):
+        from pathlib import Path
+        path = Path(wa.__file__).parent / "config" / "weekly_anchors.json"
+        lenses = json.loads(path.read_text(encoding="utf-8"))["lenses"]
+        assert len(lenses) >= 7
+        assert len({l["id"] for l in lenses}) == len(lenses)
+        assert all(l["question"].endswith("?") and l["gloss"] for l in lenses)
+        assert all(len(l["question"].split()) <= 6 for l in lenses)
 
 
 # ---------------------------------------------------------------------------
-# The prompt surface — the inverse of the focus's never-announce rule
+# The case's status beat — on air only when there is something new
 # ---------------------------------------------------------------------------
 
-class TestPromptSurface:
+class TestCaseStatus:
     ANCHOR = {
-        "question": "The Miracle copper-gold project",
+        "id": "miracle",
+        "subject": "miracle-copper-gold-project",
+        "question": "the Miracle copper-gold project",
         "premise": "Osiris Copper has an option on the property east of Williams Lake.",
-        "framings": {"1": "What does exploration mean for ranchers near Mount Polley?"},
-        "sources": [{"title": "Osiris Copper to target Miracle", "source": "My Cariboo Now",
-                     "url": "https://x.test/1", "date": "2026-11-23",
-                     "summary": "Osiris Copper has entered an agreement."}],
+        "sources": [
+            {"title": "Osiris Copper drills Miracle", "source": "Williams Lake Tribune",
+             "url": "https://x.test/2", "date": "2026-11-27", "summary": "Drilling starts."},
+            {"title": "Osiris Copper to target Miracle", "source": "My Cariboo Now",
+             "url": "https://x.test/1", "date": "2026-11-23",
+             "summary": "Osiris Copper has entered an agreement."},
+        ],
+        "status_aired": {},
     }
+    MONDAY = date(2026, 11, 30)
+
+    def _pin(self, anchor=None):
+        anchor = dict(anchor or self.ANCHOR)
+        state = wa.load_anchor_state()
+        state["assigned"][wa.iso_week_key(self.MONDAY)] = anchor
+        wa.save_anchor_state(state)
+        return anchor
+
+    def _stored(self):
+        return wa.load_anchor_state()["assigned"][wa.iso_week_key(self.MONDAY)]
 
     def test_no_anchor_renders_nothing(self):
-        assert wa.format_anchor_for_prompt(None, 1, "Working Lands & Industry") == ""
-        assert wa.format_anchor_for_prompt({}, 1, "Working Lands & Industry") == ""
+        assert wa.format_case_status_for_prompt(None, self.MONDAY) == ""
+        assert wa.format_case_status_for_prompt({}, self.MONDAY) == ""
 
-    def test_block_carries_question_theme_premise_and_framing(self):
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "The Miracle copper-gold project" in block
-        assert "Working Lands & Industry" in block
-        assert "east of Williams Lake" in block
-        assert "ranchers near Mount Polley" in block
-
-    def test_missing_framing_omits_the_line_without_breaking(self):
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 5, "Cariboo Local Affairs")
-        assert "TODAY'S ANGLE" not in block
-        assert "The Miracle copper-gold project" in block
-
-    def test_block_carries_case_sources_with_outlet_and_date(self):
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "SOURCES ON THE CASE" in block
+    def test_first_day_introduces_the_case_with_background_and_dated_sources(self):
+        block = wa.format_case_status_for_prompt(self.ANCHOR, self.MONDAY)
+        assert "the Miracle copper-gold project" in block
+        assert "BACKGROUND: Osiris Copper" in block
         assert "Osiris Copper to target Miracle (My Cariboo Now, 2026-11-23)" in block
+        assert "first mention this week" in block
+        assert block.startswith("\n") and block.endswith("\n")
 
-    def test_case_without_sources_omits_the_sources_block(self):
-        anchor = {k: v for k, v in self.ANCHOR.items() if k != "sources"}
-        assert "SOURCES ON THE CASE" not in wa.format_anchor_for_prompt(anchor, 1, "X")
+    def test_beat_names_at_most_the_newest_unaired_stories(self):
+        many = dict(self.ANCHOR, sources=[
+            {"title": f"T{i}", "source": "X", "url": f"https://x.test/m{i}",
+             "date": f"2026-11-2{i}", "summary": ""} for i in range(4)])
+        block = wa.format_case_status_for_prompt(many, self.MONDAY)
+        assert block.count("- T") == wa.STATUS_MAX_SOURCES
 
-    def test_block_requires_a_named_sourced_mention_every_day(self):
-        """You couldn't tell W33-W48 had a theme: the old block hid it."""
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "same short name every day" in block
-        assert "ONE sourced, dated line" in block
+    def test_aired_coverage_keeps_the_case_off_air_the_next_day(self):
+        """The beat reports news, never a reminder that the case exists."""
+        anchor = self._pin()
+        script = "**CASEY:** As of November 27th, the Tribune reported the Miracle copper-gold project..."
+        wa.record_case_status(self.MONDAY, anchor, script)
+        tuesday = dict(anchor, status_aired=self._stored()["status_aired"])
+        assert wa.format_case_status_for_prompt(tuesday, self.MONDAY + timedelta(days=1)) == ""
 
-    def test_block_forbids_present_tense_status_from_aged_sources(self):
+    def test_new_coverage_airs_later_without_reintroducing(self):
+        anchor = self._pin(dict(self.ANCHOR, status_aired={
+            "2026-11-30": ["https://x.test/1", "https://x.test/2"]}))
+        anchor["sources"] = [{"title": "Miracle permit filed", "source": "CFJC",
+                              "url": "https://x.test/3", "date": "2026-12-02",
+                              "summary": ""}] + anchor["sources"]
+        block = wa.format_case_status_for_prompt(anchor, date(2026, 12, 3))
+        assert "Miracle permit filed" in block and "Osiris Copper drills" not in block
+        assert "BACKGROUND" not in block and "earlier this week" in block
+
+    def test_rerun_of_the_same_day_sees_the_same_beat(self):
+        """Keyed by air date: today's own record never hides today's beat."""
+        anchor = self._pin()
+        wa.record_case_status(self.MONDAY, anchor, "the Miracle copper-gold project")
+        again = dict(anchor, status_aired=self._stored()["status_aired"])
+        assert wa.format_case_status_for_prompt(again, self.MONDAY) != ""
+
+    def test_beat_the_script_dropped_is_offered_again(self):
+        anchor = self._pin()
+        assert wa.record_case_status(self.MONDAY, anchor, "**RILEY:** Nothing on it.") == []
+        assert self._stored()["status_aired"] == {}
+
+    def test_roundup_story_on_the_case_counts_as_aired(self):
+        """Tomorrow's beat must not repeat what today's roundup already told."""
+        anchor = self._pin()
+        story = {"url": "https://x.test/r", "title": "Miracle copper-gold project drill results",
+                 "summary": "Osiris Copper reports assays."}
+        other = {"url": "https://x.test/o", "title": "Williams Lake council budget", "summary": ""}
+        urls = wa.record_case_status(self.MONDAY, anchor, "", [story, other])
+        assert urls == ["https://x.test/r"]
+
+    def test_a_different_weeks_case_is_never_written(self):
+        self._pin(dict(self.ANCHOR, id="other"))
+        assert wa.record_case_status(self.MONDAY, self.ANCHOR, "the Miracle copper-gold project") == []
+
+    def test_beat_forbids_present_tense_status_from_aged_sources(self):
         """W50 said 'still open' six days running off one Nov 24 story."""
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "never say the case is still open" in block
+        block = wa.format_case_status_for_prompt(self.ANCHOR, self.MONDAY)
+        assert "Never say the case is still open" in block
         assert "unless one of today's articles says so" in block
 
-    def test_framings_prompt_bars_unsourced_names(self):
-        """W50's Saturday angle invented 'Bella Coola' for a northwest mine."""
-        from config_loader import load_prompts_config
-        t = load_prompts_config()["weekly_anchor"]["framings"]["template"]
-        assert "plausibly" not in t
-        assert "Never name a place, person, Nation or organisation the sources don't name" in t
+    def test_beat_stays_out_of_the_deep_dive_and_before_the_kicker(self):
+        """2026-12-20 opened a science deep dive on the pulp mill."""
+        block = wa.format_case_status_for_prompt(self.ANCHOR, self.MONDAY)
+        assert "Not in the Deep Dive" in block
+        assert "right after the last CLOSE TO HOME story" in block
+        assert "Never after the closing story" in block
 
     def test_top_up_asks_for_a_short_on_air_name(self):
         from config_loader import load_prompts_config
         t = load_prompts_config()["weekly_anchor"]["pool_top_up"]["template"]
         assert "at most five words" in t
 
-    def test_block_keeps_the_no_manufactured_bridge_rule(self):
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert "never build a speculative bridge" in block
-
-    def test_block_is_padded_so_the_template_reads_the_same_either_way(self):
-        block = wa.format_anchor_for_prompt(self.ANCHOR, 1, "Working Lands & Industry")
-        assert block.startswith("\n") and block.endswith("\n")
-
     def test_braces_in_generated_text_do_not_break_formatting(self):
-        anchor = dict(self.ANCHOR, framings={"1": "a {curly} brace and a {0}"},
+        anchor = dict(self.ANCHOR, premise="a {curly} brace and a {0}",
                       sources=[dict(self.ANCHOR["sources"][0], summary="odd {x} text")])
-        block = wa.format_anchor_for_prompt(anchor, 1, "Working Lands & Industry")
+        block = wa.format_case_status_for_prompt(anchor, self.MONDAY)
         assert "{curly}" in block and "odd {x} text" in block
 
 

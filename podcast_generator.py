@@ -97,10 +97,13 @@ import native_land
 # Import PSA selector
 from psa_selector import select_psa
 
-# Import weekly anchor question selector
+# Weekly anchor: the deep-dive lens and the running case's status beat
 from weekly_anchor import (
     drain_degradations as anchor_drain_degradations,
-    format_anchor_for_prompt,
+    format_case_status_for_prompt,
+    format_lens_for_prompt,
+    lens_for_week,
+    record_case_status,
     select_anchor,
 )
 
@@ -9427,14 +9430,15 @@ def week_so_far_block(today: date, anchor_id: str | None = None,
                       days: int = WEEK_SO_FAR_DAYS) -> str:
     """The last `days` days' deep dives for the storyboard, or "".
 
-    The weekly anchor is circled by all seven deep dives, but each storyboard
+    The weekly lens is applied by all seven deep dives, but each storyboard
     planned in isolation: it saw past debate questions only to avoid them, never
     where the week's conversation had got to, or what a landing left open. Each
     day's plan is in its citations JSON under `storyboard`; a day without one
     (unplanned, or before 2026-10-27) is skipped. A rolling window, so Monday
-    is not blank; a day on another anchor is marked as an earlier question, its
-    open ends usable but never this week's thread. Without `anchor_id` the ISO
-    week decides which days are this week's.
+    is not blank; a day on another lens (or, before 2026-W52, another case) is
+    marked as an earlier question, its open ends usable but never this week's
+    thread. `anchor_id` is the lens id; without it the ISO week decides which
+    days are this week's.
     """
     picked = []
     for path in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
@@ -9454,7 +9458,8 @@ def week_so_far_block(today: date, anchor_id: str | None = None,
         if not question:
             continue
         episode = cit.get("episode") or {}
-        day_anchor = episode.get("anchor") or {}
+        # Since 2026-W52 the deep dives share a lens; earlier days shared the case.
+        day_anchor = episode.get("lens") or episode.get("anchor") or {}
         same = (day_anchor.get("id") == anchor_id if anchor_id and day_anchor.get("id")
                 else aired.isocalendar()[:2] == today.isocalendar()[:2])
         picked.append((aired, episode.get("theme", ""), question, landing, same,
@@ -11036,7 +11041,7 @@ def focus_fit_shadow(weekday: int, today: date, pool: list) -> dict | None:
             "repeat": repeat}
 
 
-def generate_citations_file(news_articles, deep_dive_articles, theme_name, script=None, debate_summary=None, psa_info=None, quality=None, brave_used=False, weather_used=False, cohere_used=False, weather_data=None, anchor=None, research=None, kagi_used=False, kagi_news_used=False, storyboard=None, cuts=None, focus=None, storyboard_aired=None):
+def generate_citations_file(news_articles, deep_dive_articles, theme_name, script=None, debate_summary=None, psa_info=None, quality=None, brave_used=False, weather_used=False, cohere_used=False, weather_data=None, anchor=None, lens=None, research=None, kagi_used=False, kagi_news_used=False, storyboard=None, cuts=None, focus=None, storyboard_aired=None):
     """Generate citations file for the episode.
 
     When *script* is provided (the finalized, polished script), each citation
@@ -11097,6 +11102,9 @@ def generate_citations_file(news_articles, deep_dive_articles, theme_name, scrip
             # week's episodes can be grouped without parsing HTML.
             **({"anchor": {"id": anchor.get("id"), "question": anchor.get("question")}}
                if anchor else {}),
+            # The deep-dive lens: week_so_far_block groups the week's deep dives by it.
+            **({"lens": {"id": lens.get("id"), "question": lens.get("question")}}
+               if lens else {}),
             **({"focus": focus} if focus else {}),
         },
         "segments": {
@@ -11805,7 +11813,7 @@ def format_storyboard_for_prompt(plan: dict | None, roundup_articles: list) -> s
     return "\n".join(lines) + "\n"
 
 
-def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode_memory, host_memory, evolving_context="", psa_info=None, feed_meta=None, bonus_articles=None, debate_memory=None, cta_memory=None, thought_seeds=None, weather_data=None, brave_context="", feedback_emails=None, twit_items=None, corrections=None, focus=None, anchor=None, event_focus=None, extra_events=None):
+def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode_memory, host_memory, evolving_context="", psa_info=None, feed_meta=None, bonus_articles=None, debate_memory=None, cta_memory=None, thought_seeds=None, weather_data=None, brave_context="", feedback_emails=None, twit_items=None, corrections=None, focus=None, anchor=None, lens=None, event_focus=None, extra_events=None):
     """Generate conversational podcast script using Claude."""
     print("🎙️ Generating podcast script with Claude...")
 
@@ -12153,11 +12161,13 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
     system_prompt = build_cached_system_prompt()
     prompts = CONFIG['prompts']
 
-    # This week's anchor question, framed for today's theme. Empty string when
-    # there is no anchor, which leaves both templates reading as they did before.
-    # It belongs in the *dynamic* prompt, not the cached system prompt — it
-    # changes weekly, and caching it would defeat the cache every Monday.
-    anchor_block = format_anchor_for_prompt(anchor, get_pacific_now().weekday(), theme_name)
+    # This week's deep-dive lens, plus the running case's status beat on a day
+    # with coverage the show has not aired. Empty strings when there is neither,
+    # which leaves both templates reading as they did before. They belong in the
+    # *dynamic* prompt, not the cached system prompt: they change weekly (the
+    # beat daily), and caching them would defeat the cache.
+    lens_block = format_lens_for_prompt(lens)
+    anchor_block = lens_block + format_case_status_for_prompt(anchor, get_pacific_now().date())
 
     # The show's own measured overuse. Dynamic prompt only — it changes daily and
     # caching it would defeat the cache every morning.
@@ -12175,11 +12185,11 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                 for i, a in enumerate(roundup_articles, 1))
             _storyboard_used = storyboard_script(
                 roundup_articles, numbered_news, deep_dive_text, theme_name, theme_lens,
-                anchor_block,
+                lens_block,
                 format_debate_memory_for_prompt(debate_memory, theme_name, today_focus=focus)
                 if debate_memory else "",
                 weekday, week_so_far=week_so_far_block(get_pacific_now().date(),
-                                                     anchor_id=(anchor or {}).get('id')))
+                                                     anchor_id=(lens or {}).get('id')))
             storyboard = format_storyboard_for_prompt(_storyboard_used, roundup_articles)
             draft = roundup_articles
             roundup_articles = apply_storyboard_order(_storyboard_used, roundup_articles)
@@ -15733,7 +15743,7 @@ def run_script_stage() -> tuple[str, str] | None:
         # This week's anchor question — the third rotation layer, above the theme
         # and the focus. Nothing on the reuse path above needs it, and every
         # consumer below lives in this branch.
-        today_anchor = None
+        today_anchor = today_lens = None
         # Local stories the day's pool offered after dedup, for the review's
         # no-local-roundup signal (`roundup_shape_line`).
         local_available = 0
@@ -15749,21 +15759,20 @@ def run_script_stage() -> tuple[str, str] | None:
             if pending_seeds:
                 rate_pending_seeds(pending_seeds)
 
-        # Deliberately after the budget preflight: on the week's first run this
-        # makes a Claude call for the seven per-weekday framings, and no call
-        # belongs above the check that the account can still pay for one. Every
-        # later run that week reads the pinned record back and spends nothing.
-        # Non-critical: an episode without an anchor is the show as it ran before
-        # this existed.
+        # Deliberately after the budget preflight: when the case pool runs low
+        # this makes a Claude call to refill it, and no call belongs above the
+        # check that the account can still pay for one. Non-critical: an episode
+        # without a case is the show as it ran before this existed. The lens is
+        # a pure function of the date and costs nothing.
+        today_lens = lens_for_week(pacific_now.date())
+        if today_lens:
+            print(f"🔎 This week's deep-dive lens: {today_lens['question']}")
         with segment("script/anchor", critical=False):
             today_anchor = select_anchor(
                 pacific_now.date(), client=get_anthropic_client(), log_usage=_log_api_call
             )
             if today_anchor:
                 print(f"🧭 This week's running case: {today_anchor['question']}")
-                _framing = (today_anchor.get('framings') or {}).get(str(today_weekday))
-                if _framing:
-                    print(f"   Today's angle: {_framing}")
             else:
                 print("🧭 No running case this week")
         # Drained outside the block: a segment that raised still recorded
@@ -15994,7 +16003,6 @@ def run_script_stage() -> tuple[str, str] | None:
                 deep_dive_articles, news_articles = select_deep_dive_from_feed(
                     theme_articles, today_theme, count=deep_dive_count,
                     focus=today_focus, event_focus=today_event,
-                    anchor_question=(today_anchor or {}).get('question'),
                     local_extras=[a for a in bonus_articles if _is_local_article(a)],
                     recent_local=recent_local_roundup(pacific_now.date()),
                     bonus_reports=[a for a in bonus_articles if not _is_local_article(a)])
@@ -16226,7 +16234,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 weather_data=weather_data, brave_context=brave_context,
                 feedback_emails=email_feedback, twit_items=twit_items,
                 corrections=email_corrections, focus=today_focus,
-                anchor=today_anchor, event_focus=today_event,
+                anchor=today_anchor, lens=today_lens, event_focus=today_event,
                 extra_events=extra_events
             )
 
@@ -16244,11 +16252,10 @@ def run_script_stage() -> tuple[str, str] | None:
         # script generated above still ships. Aborting here would discard the
         # single most expensive call in the pipeline over a rewrite.
         debate_summary = None
-        # Same block generation used (podcast_generator.py:5788) — the polish
-        # pass verifies the anchor's thread, it never writes fresh framing.
-        anchor_block_for_polish = format_anchor_for_prompt(
-            today_anchor, today_weekday, today_theme
-        )
+        # Same blocks generation used: the polish pass verifies the lens and
+        # keeps the case's status beat, it never writes fresh framing.
+        anchor_block_for_polish = (format_lens_for_prompt(today_lens)
+                                   + format_case_status_for_prompt(today_anchor, pacific_now.date()))
         _aired_draft = 0
         with segment("script/aired-draft", critical=False):
             _aired_draft = len(find_aired_repeats(script, date_key)) if script else 0
@@ -16479,7 +16486,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 kagi_used=_KAGI_EXTRACT_STATE.get("used", False),
                 kagi_news_used=_kite_body_used(news_articles, deep_dive_articles),
                 weather_data=weather_data,
-                anchor=today_anchor,
+                anchor=today_anchor, lens=today_lens,
                 research={"block": brave_context, "log": list(_RESEARCH_LOG)},
                 storyboard=_storyboard_used,
                 storyboard_aired=_storyboard_aired,
@@ -16570,6 +16577,17 @@ def run_script_stage() -> tuple[str, str] | None:
                     if host_clues:
                         print(f"   {host}: {'; '.join(host_clues)}")
             update_host_memory(host_insights, clues=personality_clues)
+
+        with segment("script/persist-case-status", critical=False):
+            # What the status beat (or a roundup story on the case) aired today,
+            # so tomorrow's beat reports only coverage listeners have not heard.
+            # ponytail: every article scheduled today, not only the ones the
+            # script ended up discussing. A story on the case that got cut is
+            # rare, and costs only a missed status line tomorrow.
+            _case_urls = record_case_status(
+                pacific_now.date(), today_anchor, script, news_articles + deep_dive_articles)
+            if _case_urls:
+                print(f"🧭 Running case: {len(_case_urls)} stor(ies) marked as aired")
 
         with segment("script/persist-debate-memory", critical=False):
             update_debate_memory(date_key, today_theme, debate_summary,

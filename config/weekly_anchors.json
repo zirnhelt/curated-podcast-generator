@@ -1,4 +1,66 @@
 {
-  "_comment": "Weekly anchor — one running case per ISO week (since 2026-W49): a real, still-open project, decision or document the show has already cited, checked in on by all seven deep dives from their own theme's angle. Named on air, framing only; article selection is untouched. Cases are generated from the last eight weeks of podcasts/citations_*.json by weekly_anchor.top_up_pool() into podcasts/weekly_anchor_state.json; entries here must carry `subject` and `sources` (copied from citations) or they are ignored. `pin_week` (ISO %G-W%V) forces an entry onto a specific week. The sixteen abstract questions that ran W33-W48 are in git history and the state file's `used` ledger. See docs/superpowers/specs/2026-11-26-weekly-anchor-running-case-design.md.",
-  "pool": []
+  "_comment": "Weekly anchor, two parts since 2026-W52. `lenses`: the week's deep-dive lens, a way of looking that every deep dive applies to its own sourced material; picked by date (weekly_anchor.lens_for_week), so editing or reordering this list changes which lens a week gets. `pool`: running cases, a real still-open project, decision or document the show has already cited, aired as a short dated status beat in the News Roundup only when there is coverage the show has not yet given; cases are generated from podcasts/citations_*.json by weekly_anchor.top_up_pool() into podcasts/weekly_anchor_state.json, and entries here must carry `subject` and `sources` or they are ignored. `pin_week` (ISO %G-W%V) forces a case onto a week. See docs/superpowers/specs/2026-12-20-weekly-lens-and-case-status-design.md.",
+  "pool": [],
+  "lenses": [
+    {
+      "id": "upkeep",
+      "question": "Who keeps it running?",
+      "gloss": "Past the launch or the ribbon-cutting: the people, crews, budgets and seasons that keep a thing working, and what happens when they stop."
+    },
+    {
+      "id": "money",
+      "question": "Who pays, and who gets paid?",
+      "gloss": "Follow the dollars the sources name: where they come from, where they land, and who carries a cost that never shows up on an invoice."
+    },
+    {
+      "id": "clock",
+      "question": "What clock is this on?",
+      "gloss": "The timescale the story really runs on (a season, a funding cycle, a career, a forest rotation, a geological age) and where it collides with a shorter one."
+    },
+    {
+      "id": "room",
+      "question": "Who decided, and where?",
+      "gloss": "Where the decision behind the story was made, by whom, how far that is from the people who live with it, and who the sources show taking part."
+    },
+    {
+      "id": "failure",
+      "question": "What breaks first?",
+      "gloss": "The weak link: the single road, part, person, permit or supply the whole thing depends on, and what the sources say happens when it gives."
+    },
+    {
+      "id": "evidence",
+      "question": "How do we know?",
+      "gloss": "The measurement under the story: who counted, with what instrument or method, what the number leaves out, and how sure the sources say anyone can be."
+    },
+    {
+      "id": "scarcity",
+      "question": "What's actually scarce here?",
+      "gloss": "Name the real constraint, which is often not the obvious one: water, hours, people, bandwidth, trust, daylight, a skilled trade."
+    },
+    {
+      "id": "users",
+      "question": "Who is it built for?",
+      "gloss": "The person the thing was designed around, who fits that picture and who doesn't, and what someone in a small town or on a ranch has to work around."
+    },
+    {
+      "id": "before",
+      "question": "What was here before?",
+      "gloss": "What the thing replaced or grew out of: the older tool, practice, building or arrangement, and what was lost or kept in the swap."
+    },
+    {
+      "id": "handoff",
+      "question": "What gets handed on?",
+      "gloss": "Knowledge, land, debt, equipment, a job or a habit passing from one set of hands to the next, and whether the handoff is planned or happening by accident."
+    },
+    {
+      "id": "ripple",
+      "question": "What does it set off?",
+      "gloss": "The second-order effect: what one change in the story pushes on next, through a supply chain, an ecosystem, a household budget or a town."
+    },
+    {
+      "id": "distance",
+      "question": "How far is it, really?",
+      "gloss": "Measure the distance the sources imply, in kilometres, hours of driving, signal bars or degrees of separation, between the story and a Cariboo household."
+    }
+  ]
 }

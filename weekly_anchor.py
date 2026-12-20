@@ -17,6 +17,16 @@ state instead — the week's choice is pinned in podcasts/weekly_anchor_state.js
 on first use and every later run that week returns it unchanged. A Thursday
 re-render sees exactly what Monday chose.
 
+Since 2026-W52 the week has two parts, because one thing doing both jobs forced
+a pulp-mill closure into a science episode's deep dive ("...that's all today's
+sources give on the Quesnel pulp mill. Now the telescope."). The LENS is a way
+of looking ("Who keeps it running?") that every deep dive applies to its own
+material; it is a pure function of the date, so it needs no state. The RUNNING
+CASE airs as a short dated status beat in the News Roundup, after the CLOSE TO
+HOME stories, and only on a day with coverage the show has not yet given it
+(`status_aired`). See
+docs/superpowers/specs/2026-12-20-weekly-lens-and-case-status-design.md.
+
 Since 2026-W49 an anchor is a running case, not an abstract question: one real,
 still-open project, decision or document the show has already cited, built from
 the last DIGEST_WEEKS of podcasts/citations_*.json and carrying those citations
@@ -43,7 +53,6 @@ from config_loader import (
     json_output_config,
     load_podcast_config,
     load_prompts_config,
-    load_themes_config,
     load_weekly_anchors_config,
     message_text,
     thinking_off,
@@ -75,9 +84,17 @@ DIGEST_CAP = 120
 DIGEST_SUMMARY_CHARS = 110
 CASE_MIN_SOURCES = 2
 CASE_MAX_SOURCES = 4
-# Newer coverage a refresh may add on top of the sources the framings were
-# written against; those are always kept, so a framing never loses its evidence.
+# Newer coverage a refresh may add on top of the case's own sources, which are
+# always kept.
 CASE_REFRESH_EXTRA = 2
+
+# The status beat names at most this many unaired stories, newest first: on a
+# case's first day every source is unaired, and a beat is two or three sentences.
+STATUS_MAX_SOURCES = 2
+
+# Lens rotation is counted in whole weeks from this Monday (2026-W52's), so the
+# first lens in config/weekly_anchors.json runs the week the lens shipped.
+LENS_EPOCH = date(2026, 12, 21)
 
 # Retention. `assigned` only needs to outlive a re-render; `used` is the
 # no-repeat ledger and is a few hundred bytes a year.
@@ -256,27 +273,37 @@ def _subject_tokens(c: dict) -> list:
     return [t for t in re.split(r"[^a-z0-9]+", str(c.get("subject", "")).lower()) if len(t) >= 3]
 
 
+def _matches_case(case: dict, text: str) -> bool:
+    """True when *text* carries most of the case subject's words.
+
+    At least two, and 60% of them, so "Williams Lake" alone never pulls a story
+    into an airport case.
+    """
+    tokens = _subject_tokens(case)
+    if len(tokens) < 2:
+        return False
+    need = max(2, -(-len(tokens) * 3 // 5))
+    text = text.lower()
+    return sum(1 for t in tokens if re.search(rf"\b{t}\b", text)) >= need
+
+
 def _refresh_sources(case: dict, today: date, exclude_urls=frozenset()) -> list:
     """The case's sources plus newer cited stories on the same subject, newest first.
 
     Sources are frozen when a case is generated, so without this a case picked
     weeks later airs a month-old status while the show has already covered what
     happened since (W51: the Quesnel case kept its November stories after the
-    Dec 8 episode covered the transition letter). A cited story joins when its
-    title and summary carry most of the subject slug's words — at least two, and
-    60% of them — so "Williams Lake" alone never pulls a story into an airport
-    case. It scans every discussed story, not just the top-up digest's leads.
+    Dec 8 episode covered the transition letter). A cited story joins when
+    `_matches_case` says it is about the subject. It scans every discussed story, not just the top-up digest's leads.
 
-    The case's own sources are always kept (the framings were written against
-    them) and at most CASE_REFRESH_EXTRA newer stories join. `exclude_urls` are
+    The case's own sources are always kept and at most CASE_REFRESH_EXTRA newer
+    stories join. `exclude_urls` are
     other cases' stories: the no-repeat rule covers what a case airs, not just
     what it was generated with.
     """
     sources = list(case.get("sources", []))
-    tokens = _subject_tokens(case)
-    if len(tokens) < 2:
+    if len(_subject_tokens(case)) < 2:
         return sources
-    need = max(2, -(-len(tokens) * 3 // 5))
     have = {s.get("url") for s in sources} | set(exclude_urls)
     # Only coverage newer than what the case already has: an older story on
     # the subject is background, not a status update (W51 would otherwise have
@@ -284,10 +311,9 @@ def _refresh_sources(case: dict, today: date, exclude_urls=frozenset()) -> list:
     newest = _newest_source(case) or date.min
     added = []
     for art in citation_digest(today, roundup_per_day=None, cap=None):
-        text = f"{art['title']} {art['summary']}".lower()
         if art["url"] in have or (_source_date(art) or date.min) <= newest:
             continue
-        if sum(1 for t in tokens if re.search(rf"\b{t}\b", text)) >= need:
+        if _matches_case(case, f"{art['title']} {art['summary']}"):
             added.append(art)
             have.add(art["url"])
     newest_first = lambda s: _source_date(s) or date.min
@@ -333,66 +359,14 @@ def _call_claude(client, prompt: str, max_tokens: int, schema: dict, log_usage=N
         return None
 
 
-def _themes_block() -> str:
-    """The seven themes, numbered by weekday, for the framing prompt."""
-    themes = load_themes_config()
-    return "\n".join(
-        f"{wd} ({['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][int(wd)]}): "
-        f"{info['name']} — {info.get('description', '')}"
-        for wd, info in sorted(themes.items(), key=lambda kv: int(kv[0]))
-    )
-
-
-def _sources_block(anchor: dict) -> str:
-    """The case's sources, one line each, for the framing and on-air prompts."""
+def _sources_block(anchor: dict, sources: list | None = None) -> str:
+    """The case's sources, one line each, for the status-beat prompt."""
     return "\n".join(
         f"- {src.get('title', '')} ({src.get('source', '')}, "
         f"{src.get('date') or 'publication date unknown'}): "
         f"{src.get('summary', '')}"
-        for src in anchor.get("sources", [])
+        for src in (anchor.get("sources", []) if sources is None else sources)
     )
-
-
-def generate_framings(anchor: dict, client, log_usage=None) -> dict:
-    """The per-weekday angles on this week's case. One call per week.
-
-    Returns {} on any failure — an anchor with no framings still works, the
-    case just reaches each day with less shaping. A theme with no honest way in
-    gets an empty string from the model and is dropped here, so that day falls
-    back to the one-line status mention.
-    """
-    cfg = load_prompts_config().get("weekly_anchor", {}).get("framings", {})
-    template = cfg.get("template")
-    if not template:
-        return {}
-
-    parsed = _call_claude(
-        client,
-        template.format(
-            question=anchor.get("question", ""),
-            premise=anchor.get("premise", ""),
-            sources_block=_sources_block(anchor) or "- (none)",
-            themes_block=_themes_block(),
-        ),
-        max_tokens=1500,
-        schema={
-            "type": "object",
-            "properties": {str(wd): {"type": "string"} for wd in range(7)},
-            "required": [str(wd) for wd in range(7)],
-            "additionalProperties": False,
-        },
-        log_usage=log_usage,
-    )
-    if not isinstance(parsed, dict):
-        _degradations.append(
-            f"no per-weekday framings for {anchor.get('question', '?')!r} — "
-            "each day frames the case unaided"
-        )
-        return {}
-    return {
-        str(k): str(v).strip() for k, v in parsed.items()
-        if str(k) in "0123456" and len(str(k)) == 1 and str(v).strip()
-    }
 
 
 def _clean(text) -> str:
@@ -538,7 +512,8 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
     """This week's running case, assigning one if the week has none yet.
 
     Idempotent within an ISO week: the first call of the week picks and pins,
-    every later call returns that same record. Returns None when no anchor is
+    every later call returns that same record. Picking makes no Claude call; a
+    top-up, when the pool runs low, makes one. Returns None when no anchor is
     available — a configured-empty pool, or a top-up that failed — which the
     caller treats as "run the show exactly as it ran before this feature".
     """
@@ -587,18 +562,14 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
         save_anchor_state(_prune(state, week))
         return None
 
-    # One refreshed snapshot for both the record and the framings, so every
-    # stored framing was written against sources the record still carries.
-    framed = dict(chosen, sources=_refresh_sources(
-        chosen, d, _other_case_urls(state.get("used", []), chosen.get("id"))))
     record = {
         "id": chosen["id"],
         "question": chosen["question"],
         "subject": chosen.get("subject", ""),
         "premise": chosen.get("premise", ""),
-        "sources": framed["sources"],
-        "reading": chosen.get("reading"),
-        "framings": generate_framings(framed, client, log_usage=log_usage),
+        "sources": _refresh_sources(
+            chosen, d, _other_case_urls(state.get("used", []), chosen.get("id"))),
+        "status_aired": {},
         "assigned_at": d.isoformat(),
         "origin": chosen.get("origin", "seeded"),
     }
@@ -615,29 +586,103 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
     return record
 
 
-def format_anchor_for_prompt(anchor: dict | None, weekday: int, theme_name: str) -> str:
-    """Render the on-air anchor block for the script prompt, or '' if no anchor.
+def lens_for_week(d: date) -> dict | None:
+    """This week's deep-dive lens, or None when config/weekly_anchors.json has none.
 
-    The block is bracketed by blank lines so the surrounding template reads the
-    same whether or not an anchor is present.
+    A pure function of the ISO week, like the super-cycle focus: every run of the
+    week, re-renders included, gets the same lens without touching state. The
+    rotation never repeats a lens before it has used all of them.
     """
-    if not anchor or not anchor.get("question"):
-        return ""
-    template = load_prompts_config().get("weekly_anchor", {}).get("on_air_block")
-    if not template:
-        return ""
+    lenses = [l for l in load_weekly_anchors_config().get("lenses", [])
+              if l.get("id") and l.get("question")]
+    if not lenses:
+        return None
+    monday = d - timedelta(days=d.weekday())
+    return dict(lenses[((monday - LENS_EPOCH).days // 7) % len(lenses)])
 
+
+def format_lens_for_prompt(lens: dict | None) -> str:
+    """The deep-dive lens block for the storyboard and script prompts, or ''.
+
+    Padded with blank lines so the surrounding template reads the same with or
+    without it.
+    """
+    template = load_prompts_config().get("weekly_anchor", {}).get("lens_block")
+    if not lens or not lens.get("question") or not template:
+        return ""
+    return "\n" + template.format(question=lens["question"],
+                                  gloss=(lens.get("gloss") or "").strip()) + "\n"
+
+
+def _aired_before(anchor: dict, today: date) -> set:
+    """URLs the status beat or a roundup story already gave on an earlier day.
+
+    Keyed by air date so a re-run of today's script stage sees today's beat
+    again rather than an empty one.
+    """
+    return {url for day, urls in (anchor.get("status_aired") or {}).items()
+            if (_parse_date(day) or today) < today for url in urls}
+
+
+def unaired_sources(anchor: dict | None, today: date) -> list:
+    """The case's sources the show has not mentioned before today, newest first."""
+    if not anchor:
+        return []
+    aired = _aired_before(anchor, today)
+    return [s for s in anchor.get("sources", []) if s.get("url") not in aired]
+
+
+def format_case_status_for_prompt(anchor: dict | None, today: date) -> str:
+    """The running case's status-beat block, or '' when there is nothing new.
+
+    A case with no unaired coverage stays off the air that day: the beat exists
+    to report what happened, never to remind listeners the case exists.
+    """
+    cfg = load_prompts_config().get("weekly_anchor", {})
+    template = cfg.get("case_status_block")
+    fresh = unaired_sources(anchor, today)[:STATUS_MAX_SOURCES]
+    if not template or not anchor or not anchor.get("question") or not fresh:
+        return ""
+    first = not _aired_before(anchor, today)
     premise = (anchor.get("premise") or "").strip()
-    framing = (anchor.get("framings") or {}).get(str(weekday), "").strip()
-
     return "\n" + template.format(
         question=anchor["question"],
-        theme_name=theme_name,
-        premise_line=f"WHERE IT STANDS: {premise}\n" if premise else "",
-        framing_line=f"TODAY'S ANGLE: {framing}\n" if framing else "",
-        sources_block=(f"SOURCES ON THE CASE:\n{_sources_block(anchor)}\n"
-                       if anchor.get("sources") else ""),
+        premise_line=f"BACKGROUND: {premise}\n" if premise and first else "",
+        sources_block=_sources_block(anchor, fresh),
+        intro_line=cfg.get("case_intro_first" if first else "case_intro_later", ""),
     ) + "\n"
+
+
+def record_case_status(d: date, anchor: dict | None, script: str,
+                       todays_articles: list | None = None) -> list:
+    """Mark today's case coverage as aired, so tomorrow's beat reports only what's new.
+
+    Aired means the script names the case (its short name, a leading "the"
+    ignored) while a status beat was offered, or one of today's discussed
+    articles is about the case: a roundup story on the mill is coverage the
+    status beat must not repeat tomorrow. Returns the URLs recorded.
+    """
+    if not anchor or not anchor.get("id"):
+        return []
+    urls = set()
+    name = re.sub(r"^the\s+", "", str(anchor.get("question", "")).strip(), flags=re.I)
+    if name and re.search(re.escape(name), script or "", re.I):
+        urls |= {s.get("url") for s in unaired_sources(anchor, d)[:STATUS_MAX_SOURCES]
+                 if s.get("url")}
+    for art in todays_articles or []:
+        if art.get("url") and _matches_case(anchor, f"{art.get('title', '')} {art.get('summary', '')}"):
+            urls.add(art["url"])
+    if not urls:
+        return []
+    state = load_anchor_state()
+    record = state.get("assigned", {}).get(iso_week_key(d))
+    if not record or record.get("id") != anchor["id"]:
+        return []
+    aired = record.setdefault("status_aired", {})
+    day = d.isoformat()
+    aired[day] = sorted(urls | set(aired.get(day, [])))
+    save_anchor_state(state)
+    return sorted(urls)
 
 
 def preview(start: date, weeks: int = 12) -> list:
@@ -669,7 +714,7 @@ def preview(start: date, weeks: int = 12) -> list:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Preview upcoming weekly running cases")
+    parser = argparse.ArgumentParser(description="Preview upcoming weekly running cases and lenses")
     parser.add_argument("--preview", type=int, default=12, metavar="WEEKS",
                         help="how many weeks to show (default 12)")
     parser.add_argument("--from", dest="start", metavar="YYYY-MM-DD",
@@ -683,6 +728,9 @@ if __name__ == "__main__":
     for week, start_date, question, subject, status in preview(monday, args.preview):
         flag = {"assigned": "●", "pending": "○", "generate": "+"}[status]
         print(f" {flag} {week}  {start_date}  {question}")
+        lens = lens_for_week(start_date)
+        if lens:
+            print(f"              lens: {lens['question']}")
         if subject:
             print(f"              subject: {subject}")
     print("\n ● already assigned   ○ next in pool   + pool exhausted, top-up runs")
