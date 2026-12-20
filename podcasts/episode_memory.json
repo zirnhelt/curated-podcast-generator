@@ -715,5 +715,26 @@
     "date": "2026-12-19",
     "focus": null,
     "focus_name": null
+  },
+  "2026-12-20": {
+    "timestamp": 1797754491.257804,
+    "topics": [
+      "[Williams Lake Tribune] Mr. and Mrs. Claus bring joy, hope w",
+      "[100 Mile Free Press] Yellowhead Community Services moving i",
+      "[My Cariboo Now] Christmas came early to Barkerville once ag",
+      "[Castanet.net",
+      "[theguardian.com] Ancient marine worms preserve genome bluep",
+      "[wsws.org] NASA's Roman telescope demonstrates survey speed ",
+      "[science.nasa.gov] Chandra confirms black hole pair just 570",
+      "[nasa.gov] Astronomers confirm early-universe black hole pai"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-20",
+    "focus": "sky-cosmos",
+    "focus_name": "Sky & Cosmos"
   }
 }
