@@ -26,7 +26,8 @@
     "prod1108",
     "67af6461",
     "7b8084db",
-    "e17e371e"
+    "e17e371e",
+    "9a0dc9ff"
   ],
   "proposed": [
     {
@@ -60,6 +61,10 @@
     {
       "note": "Deep dive episodes should be built around the week's stated theme, with stories linked into a coherent, mindful storyline rather than drifting into unrelated topics.",
       "date": "2026-12-06"
+    },
+    {
+      "note": "Check that titles for officials are current when referring to them, and use the official's present title rather than one from when an article was published (for example, say the current premier, not 'premier-designate').",
+      "date": "2026-12-20"
     }
   ]
 }
