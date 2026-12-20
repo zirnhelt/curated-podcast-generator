@@ -42,7 +42,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://www.space.com/space-exploration/launches-spacecraft/spacex-falcon-9-launch-cygnus-xl-cargo-spacecraft-crs-ng-25": {
     "article": {
@@ -87,7 +88,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://www.mycariboonow.com/317967/news/rcmp/crime/north-district-rcmp-warns-of-ongoing-high-value-fraud-schemes-hitting-northern-indigenous-communities/": {
     "article": {
@@ -257,7 +259,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://www.northernminer.com/news/south-america-puts-mining-promises-to-the-test/1003898750/": {
     "article": {
@@ -339,7 +342,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/": {
     "article": {
@@ -379,7 +383,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://earthsky.org/space/black-holes-revealing-secrets-of-the-universe/": {
     "article": {
@@ -417,7 +422,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://arstechnica.com/gadgets/2026/12/kodak-revives-microfilm-production-as-analog-backup-with-500-year-shelf-life/": {
     "article": {
@@ -502,7 +508,8 @@
     "target_weekday": 6,
     "target_focus_slug": "sky-cosmos",
     "target_focus_name": "Sky & Cosmos",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-20"
   },
   "https://www.nytimes.com/2026/12/04/world/asia/insurgents-pakistan-balochistan-attack-mine.html": {
     "article": {
@@ -879,49 +886,129 @@
     "target_focus_name": "Conservation & the Environment",
     "status": "held"
   },
-  "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html": {
+  "https://www.biv.com/news/resources-agriculture/bc-government-to-amend-clean-energy-act-remove-green-power-generation-requirement-13150264": {
     "article": {
-      "id": "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html",
-      "url": "https://phys.org/news/2026-12-phosphorus-compounds-bennu-samples-hint.html",
-      "title": "[phys.org] Bennu asteroid samples reveal phosphoesters formed without life",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-phosphorus-compounds-bennu-samples-hint.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAn international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms.\n\nThe researchers propose that phosphate-rich water interacted with organic compounds in Bennu\u2019s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting\u2014but not proving\u2014that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu.",
-      "summary": "An international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell",
-      "_excerpt": "An international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms (nature.com, nhk.or.jp, globo.com). The researchers propose that phosphate-rich water interacted with organic compounds in Bennu\u2019s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting\u2014but not proving\u2014that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu (phys.org, theconversation.com, globo.com). Sample distribution: The phosphate-rich mottled material contained more phosphoesters than unsorted aggregate; the grain richest in phosphoesters was also richest in minerals associated with evaporation (nature.com, theconversation.com). Contamination checks: The team found no detectable phosphoesters in procedural blanks and used a meteorite extraction control to test whether the compounds formed during sample processing (nature.com). Lab conditions: Adding urea to the heated phosphate-and-methanol mixture increased methyl phosphate production, suggesting nitrogen compounds may influence the reaction (theconversation.com). Chemical scope: The study also detected three alkyl phosphonates, alongside the methyl and ethyl phosphoesters, in Bennu extracts (nature.com).",
-      "date_published": "2026-12-03T00:10:01+00:00",
+      "id": "https://www.biv.com/news/resources-agriculture/bc-government-to-amend-clean-energy-act-remove-green-power-generation-requirement-13150264",
+      "url": "https://www.biv.com/news/resources-agriculture/bc-government-to-amend-clean-energy-act-remove-green-power-generation-requirement-13150264",
+      "title": "[biv.com] B.C. plans to cut renewable power requirement to 93%, loosen utility rules",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.biv.com%2Fnews%2Fresources-agriculture%2Fbc-government-to-amend-clean-energy-act-remove-green-power-generation-requirement-13150264\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nBritish Columbia\u2019s Conservative government is changing the Clean Energy Act to lower the required share of electricity from clean and renewable sources from 100% to 93% and allow utilities to consider sources such as natural gas. The changes also remove the priority given to greenhouse-gas reductions over other energy goals and end the rule tying BC Hydro rate increases to inflation.\n\nEnergy Minister Larry Neufeld said the amendments aim to ensure reliable electricity for new energy and mining projects, attract investment and give BC Hydro more flexibility to fund infrastructure. The government says rate changes will remain competitive and reasonably predictable, while Evan Pivnick, associate director of public affairs at Clean Energy Canada, warned that preferential treatment for gas could expose customers to global price volatility.",
+      "summary": "British Columbia\u2019s Conservative government is changing the Clean Energy Act to lower the required share of electricity from clean and renewable sources from 100% to 93% and allow utilities to consider sources such as natural gas. The changes also remove the priority given to greenhouse-gas",
+      "_excerpt": "British Columbia\u2019s Conservative government is changing the Clean Energy Act to lower the required share of electricity from clean and renewable sources from 100% to 93% and allow utilities to consider sources such as natural gas (biv.com, cbc.ca, theglobeandmail.com). The changes also remove the priority given to greenhouse-gas reductions over other energy goals and end the rule tying BC Hydro rate increases to inflation (cbc.ca, terracestandard.com). Energy Minister Larry Neufeld said the amendments aim to ensure reliable electricity for new energy and mining projects, attract investment and give BC Hydro more flexibility to fund infrastructure (biv.com, theglobeandmail.com). The government says rate changes will remain competitive and reasonably predictable, while Evan Pivnick, associate director of public affairs at Clean Energy Canada, warned that preferential treatment for gas could expose customers to global price volatility (cbc.ca). The changes would make a reliable energy supply an explicit priority in future provincial energy planning and decisions (terracestandard.com).",
+      "date_published": "2026-12-18T20:51:00+00:00",
       "authors": [
         {
-          "name": "phys.org",
-          "url": "https://phys.org"
+          "name": "biv.com",
+          "url": "https://www.biv.com"
         }
       ],
-      "ai_score": 49,
-      "_quality": 80,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 19,
-      "_theme_score_raw": 3,
-      "_kite_sources": 10,
-      "_kite_context": "Perspective: Valentine Megevand and Sylvain Bernard, researchers at France\u2019s National Museum of Natural History, highlighted open questions in their analysis about why phosphoester abundance varies among grains and what role minerals play at submicrometre scales (The Conversation)\nTimeline: 2018: The spacecraft reached Bennu after two years of travel (lavanguardia.com)\nTimeline: 2020: OSIRIS-REx collected material from Bennu after surveying the asteroid (lavanguardia.com)\nTimeline: 2023: The mission capsule returned Bennu samples to Earth (globo.com, lavanguardia.com)\nTimeline: 2 December 2026: The phosphoester findings appeared in Nature (nature.com, globo.com)\nBackground: Before this study, researchers had not observed phosphoesters\u2014compounds with a carbon\u2013oxygen\u2013phosphorus bond\u2014in extraterrestrial material, although they had reported alkyl phosphonates in the Murchison meteorite (nature.com). The Bennu team also found",
-      "_composite_podcast": 29,
+      "ai_score": 64,
+      "_quality": 70,
+      "_relevance": 66,
+      "_local": 50,
+      "_theme_score": 73,
+      "_theme_score_raw": 22,
+      "_kite_sources": 4,
+      "_kite_context": "Perspective: Clean Energy Canada: Evan Pivnick welcomed provisions allowing utilities to make grid investments but cautioned against giving gas an unfair advantage when cleaner options can meet the same needs at lower cost (cbc.ca). (CBC News)\nQuote: \"To protect B.C.'s nation-leading low electricity prices, it will be vital that new gas generation in B.C. is only considered as part of a competitive and independently evaluated procurement through the B.C. Utilities Commission.\" (Evan Pivnick, associate director of public affairs at Clean Energy Canada, CBC News)\nBackground: Last month, a mandate letter for Environment Minister \u00c1\u02bca:l\u00edya Warbus called for repealing CleanBC, the previous government\u2019s emissions-reduction plan, which targeted a 40% cut by 2030 (cbc.ca).",
+      "_composite_podcast": 73,
       "_keyword_matches": 0,
-      "_category": "science",
-      "_source_category": "science",
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/ZRLJrpEcrXcskNhbfTf4SkF9yM732xEXeRQxbG4hZThJNkf59-kVJUeuTJGhV6i-HR14a4UWffSnAjjKT_MJ5OrWyVhpCUBtNXP5cEJKpWAeT1_3gVcWqRnPllIeynfDKyux1guwBRKH5oggebzrhZ3ToHVVzxEVPl9CxdL4gJP5UNHpwZ2stabILBTuqiPbnWYuS0d12kOZyeQ1JSpld8LG45yN9kjrms0HeMPiKhaaEs0TqpGg3btKZ6CZutzSWggs3cUAFfCEHWh6vQ",
+      "_boosted_score": 64,
+      "_body": "British Columbia\u2019s Conservative government is changing the Clean Energy Act to lower the required share of electricity from clean and renewable sources from 100% to 93% and allow utilities to consider sources such as natural gas (biv.com, cbc.ca, theglobeandmail.com). The changes also remove the priority given to greenhouse-gas reductions over other energy goals and end the rule tying BC Hydro rate increases to inflation (cbc.ca, terracestandard.com). Energy Minister Larry Neufeld said the amendments aim to ensure reliable electricity for new energy and mining projects, attract investment and give BC Hydro more flexibility to fund infrastructure (biv.com, theglobeandmail.com). The government says rate changes will remain competitive and reasonably predictable, while Evan Pivnick, associate director of public affairs at Clean Energy Canada, warned that preferential treatment for gas could expose customers to global price volatility (cbc.ca). The changes would make a reliable energy supply an explicit priority in future provincial energy planning and decisions (terracestandard.com)."
+    },
+    "held_date": "2026-12-20",
+    "target_date": "2026-12-22",
+    "target_weekday": 1,
+    "target_focus_slug": "mining-energy",
+    "target_focus_name": "Mining & Energy",
+    "status": "held"
+  },
+  "https://www.sootoday.com/national-news/first-nations-file-natural-resources-transfer-acts-lawsuit-against-alberta-canada-13150894": {
+    "article": {
+      "id": "https://www.sootoday.com/national-news/first-nations-file-natural-resources-transfer-acts-lawsuit-against-alberta-canada-13150894",
+      "url": "https://www.sootoday.com/national-news/first-nations-file-natural-resources-transfer-acts-lawsuit-against-alberta-canada-13150894",
+      "title": "[sootoday.com] Seventeen First Nations sue Alberta and Canada over water rights",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sootoday.com%2Fnational-news%2Ffirst-nations-file-natural-resources-transfer-acts-lawsuit-against-alberta-canada-13150894\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSeventeen First Nations filed a lawsuit against Alberta and Canada, asking a provincial court to recognize their water rights as constitutionally protected and require the governments to negotiate in good faith over water governance in their territories. Their claim says the governments\u2019 assertion of exclusive authority over water has harmed water quality, quantity, flow and ecological integrity, affecting hunting, fishing, trapping, travel and ceremonies.\n\nThe lawsuit says Treaty 8 did not cede, surrender, abrogate or derogate the plaintiffs\u2019 water rights, but instead affirms them. Treaty 8 First Nations Grand Chief Trevor Mercredi said the lawsuit seeks recognition of rights they have always held. Both governments told The Canadian Press they would not comment because the case is before the courts.",
+      "summary": "Seventeen First Nations filed a lawsuit against Alberta and Canada, asking a provincial court to recognize their water rights as constitutionally protected and require the governments to negotiate in good faith over water governance in their territories. Their claim says the governments\u2019 assertion",
+      "_excerpt": "Seventeen First Nations filed a lawsuit against Alberta and Canada, asking a provincial court to recognize their water rights as constitutionally protected and require the governments to negotiate in good faith over water governance in their territories. Their claim says the governments\u2019 assertion of exclusive authority over water has harmed water quality, quantity, flow and ecological integrity, affecting hunting, fishing, trapping, travel and ceremonies (sootoday.com, lapresse.ca, ledevoir.com). The lawsuit says Treaty 8 did not cede, surrender, abrogate or derogate the plaintiffs\u2019 water rights, but instead affirms them (sootoday.com, ledevoir.com). Treaty 8 First Nations Grand Chief Trevor Mercredi said the lawsuit seeks recognition of rights they have always held. Both governments told The Canadian Press they would not comment because the case is before the courts (sootoday.com). Calls for negotiations: Chiefs, including former national chief Matthew Coon Come, have called for talks to revise the 1930 agreements to better reflect First Nations\u2019 rights (sootoday.com). Policy concerns: The filing follows Senate passage of Bill C-39, which would create zones for faster approval of major projects; environmental, labour and Indigenous groups say it could weaken consultation and strike protections (sootoday.com, lapresse.ca). Pipeline dispute: The designation of the Pacific Link pipeline as a project of national interest faces a separate court challenge, and the government aims to begin construction in September 2027 (sootoday.com, ledevoir.com).",
+      "date_published": "2026-12-18T23:31:21+00:00",
+      "authors": [
+        {
+          "name": "sootoday.com",
+          "url": "https://www.sootoday.com"
+        }
+      ],
+      "ai_score": 74,
+      "_quality": 68,
+      "_relevance": 88,
+      "_local": 35,
+      "_theme_score": 61,
+      "_theme_score_raw": 8,
+      "_kite_sources": 3,
+      "_kite_context": "Perspective: Treaty 8 First Nations: They say federal legislation on clean drinking water for First Nations does not adequately protect water sources; a House of Commons committee is reviewing the bill (sootoday.com). (The Canadian Press via SooToday)\nQuote: \"The Treaty promise that the plaintiffs\u2019 ways of life would not be subject to forced interference necessarily includes protection of the waters, navigation, aquatic ecosystems, and ecological conditions required for their ways of life to continue, and\" (The lawsuit, The Canadian Press via SooToday)\nBackground: The Natural Resources Transfer Acts, signed in 1930, transferred control of Crown lands and their resources to Alberta, Saskatchewan and Manitoba. First Nations were excluded from the negotiations and, according to the lawsuit, the federal government did not",
+      "_composite_podcast": 64,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "image": null,
-      "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-12-16T06:08:53.726359+00:00"
-      },
-      "_boosted_score": 49,
-      "_body": "An international team led by Yuta Hirakawa of the Japan Agency for Marine-Earth Science and Technology found methyl and ethyl phosphoesters in samples returned from asteroid Bennu by NASA\u2019s OSIRIS-REx mission. The compounds contain carbon\u2013oxygen\u2013phosphorus bonds found in DNA, RNA, ATP and cell membranes. Their detection in asteroid material provides evidence that these building blocks can form without living organisms (nature.com, nhk.or.jp, globo.com). The researchers propose that phosphate-rich water interacted with organic compounds in Bennu\u2019s parent body, before evaporation concentrated the ingredients and enabled phosphoesters to form. Laboratory tests produced methyl phosphate from inorganic phosphate and methanol, supporting\u2014but not proving\u2014that proposed pathway. The findings do not indicate life on Bennu. The compounds could have supplied ingredients for prebiotic chemistry on early Earth. Researchers say future work can examine samples from other bodies, including asteroid Ryugu (phys.org, theconversation.com, globo.com). Sample distribution: The phosphate-rich mottled material contained more phosphoesters than unsorted aggregate; the grain richest in phosphoesters was also richest in minerals associated with evaporation (nature.com, theconversation.com). Contamination checks: The team found no detectable phosphoesters in procedural blanks and used a meteorite extraction control to test whether the compounds formed during sample processing (nature.com). Lab conditions: Adding urea to the heated phosphate-and-methanol mixture increased methyl phosphate production, suggesting nitrogen compounds may influence the reaction (theconversation.com). Chemical scope: The study also detected three alkyl phosphonates, alongside the methyl and ethyl phosphoesters, in Bennu extracts (nature.com)."
+      "_boosted_score": 74,
+      "_body": "Seventeen First Nations filed a lawsuit against Alberta and Canada, asking a provincial court to recognize their water rights as constitutionally protected and require the governments to negotiate in good faith over water governance in their territories. Their claim says the governments\u2019 assertion of exclusive authority over water has harmed water quality, quantity, flow and ecological integrity, affecting hunting, fishing, trapping, travel and ceremonies (sootoday.com, lapresse.ca, ledevoir.com). The lawsuit says Treaty 8 did not cede, surrender, abrogate or derogate the plaintiffs\u2019 water rights, but instead affirms them (sootoday.com, ledevoir.com). Treaty 8 First Nations Grand Chief Trevor Mercredi said the lawsuit seeks recognition of rights they have always held. Both governments told The Canadian Press they would not comment because the case is before the courts (sootoday.com). Calls for negotiations: Chiefs, including former national chief Matthew Coon Come, have called for talks to revise the 1930 agreements to better reflect First Nations\u2019 rights (sootoday.com). Policy concerns: The filing follows Senate passage of Bill C-39, which would create zones for faster approval of major projects; environmental, labour and Indigenous groups say it could weaken consultation and strike protections (sootoday.com, lapresse.ca). Pipeline dispute: The designation of the Pacific Link pipeline as a project of national interest faces a separate court challenge, and the government aims to begin construction in September 2027 (sootoday.com, ledevoir.com)."
     },
-    "held_date": "2026-12-19",
-    "target_date": "2026-12-20",
-    "target_weekday": 6,
-    "target_focus_slug": "sky-cosmos",
-    "target_focus_name": "Sky & Cosmos",
+    "held_date": "2026-12-20",
+    "target_date": "2026-12-24",
+    "target_weekday": 3,
+    "target_focus_slug": "economic-development",
+    "target_focus_name": "Economic Development",
     "status": "held"
+  },
+  "https://www.castanet.net/news/Canada/641684/First-Nations-file-Natural-Resources-Transfer-Acts-lawsuit-against-Alberta-Canada": {
+    "article": {
+      "id": "https://www.castanet.net/news/Canada/641684/First-Nations-file-Natural-Resources-Transfer-Acts-lawsuit-against-Alberta-Canada",
+      "url": "https://www.castanet.net/news/Canada/641684/First-Nations-file-Natural-Resources-Transfer-Acts-lawsuit-against-Alberta-Canada",
+      "title": "[Castanet.net - Canada] First Nations file Natural Resources Transfer Acts lawsuit against Alberta, Canada",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd2d <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.castanet.net%2Fnews%2FCanada%2F641684%2FFirst-Nations-file-Natural-Resources-Transfer-Acts-lawsuit-against-Alberta-Canada\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nMore than a dozen First Nations have filed a lawsuit over the Natural Resources Transfer Acts and are asking the courts to find that they have water rights protected by the Constitution.\n\nThe 17 First Nations filed a statement of claim against Alberta and Canada in a provincial court Friday. In it...",
+      "summary": "More than a dozen First Nations have filed a lawsuit over the Natural Resources Transfer Acts and are asking the courts to find that they have water rights protected by the Constitution. The 17 First Nations filed a statement of claim against Alberta and Canada in a provincial court Friday. In it...",
+      "_excerpt": "More than a dozen First Nations have filed a lawsuit over the Natural Resources Transfer Acts and are asking the courts to find that they have water rights protected by the Constitution. The 17 First Nations filed a statement of claim against Alberta and Canada in a provincial court Friday. In it...",
+      "date_published": "2026-12-18T23:31:00+00:00",
+      "authors": [
+        {
+          "name": "Castanet.net - Canada",
+          "url": "https://castanet.net"
+        }
+      ],
+      "ai_score": 62,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 64,
+      "_theme_score_raw": 10,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 62,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://www.castanet.net/content/2026/12/a65fce77b72a4d343ef8938ac30d6fadc3c6659be4e05247629dad6a0679b19b.jpg",
+      "_cross_theme": {
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-12-19T06:13:46.395512+00:00"
+      },
+      "_boosted_score": 62,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-20",
+    "target_date": "2026-12-24",
+    "target_weekday": 3,
+    "target_focus_slug": "economic-development",
+    "target_focus_name": "Economic Development",
+    "status": "aired_early"
   }
 }

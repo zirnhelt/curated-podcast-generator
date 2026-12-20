@@ -145,14 +145,14 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-19",
-        "clue": "structural-lens:~ \u2014 outside check needed, but admits no reviewer named",
-        "occurrences": 1
+        "date": "2026-12-20",
+        "clue": "structural-lens:~ \u2014 says the caveat belongs in newsroom budgets",
+        "occurrences": 2
       },
       {
-        "date": "2026-12-19",
-        "clue": "evidence-bar:+ \u2014 wants three named rules, not vague red tape",
-        "occurrences": 1
+        "date": "2026-12-20",
+        "clue": "evidence-bar:+ \u2014 insists Roman pilot checks must pass before claims",
+        "occurrences": 2
       }
     ],
     "core_memories": [
@@ -285,7 +285,6 @@
   },
   "casey": {
     "consistent_interests": [
-      "[Williams Lake Tribune] New Kamloops facility supports rural",
       "[My Cariboo Now] The Quesnel Community Foundation\u2019s annual g",
       "[100 Mile Free Press] Interlakes community buys fire departm",
       "[100 Mile Free Press] CMHA bringing community together with ",
@@ -294,7 +293,8 @@
       "[100 Mile Free Press] Up to 70 per cent of Clinton Community",
       "[My Cariboo Now] Quesnel hosts first community transition me",
       "[100 Mile Free Press] Community invited to tropical themed C",
-      "[100 Mile Free Press] Longtime community planner honoured by"
+      "[100 Mile Free Press] Longtime community planner honoured by",
+      "[100 Mile Free Press] Yellowhead Community Services moving i"
     ],
     "recurring_questions": [
       "Who benefits from this?",
@@ -414,9 +414,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-13",
-        "clue": "community-trust:~ \u2014 questions who keeps monitors running downstream",
-        "occurrences": 1
+        "date": "2026-12-20",
+        "clue": "community-trust:~ \u2014 notebook skill is real but confirms nothing",
+        "occurrences": 2
       },
       {
         "date": "2026-12-14",
@@ -432,11 +432,6 @@
         "date": "2026-12-16",
         "clue": "rural-context:~ \u2014 notes remote repair waits make lock matter more",
         "occurrences": 1
-      },
-      {
-        "date": "2026-12-18",
-        "clue": "evidence-bar:+ \u2014 demands verified numbers, sensor limits, test standards",
-        "occurrences": 2
       },
       {
         "date": "2026-12-17",

@@ -2487,5 +2487,33 @@
       "Okanagan speculation and vacancy tax exemption request",
       "Quesnel's request for provincial red-tape reduction and public record of pending requests to the province"
     ]
+  },
+  "2026-12-20": {
+    "timestamp": 1797754493.696673,
+    "date": "2026-12-20",
+    "theme": "Science, Wonder & the Natural World",
+    "focus": "sky-cosmos",
+    "anchor": "quesnel-pulp-mill-curtailment",
+    "central_question": "Should science reporting on early-stage or unconfirmed findings (Roman telescope, Chandra black hole pair, little red dots) carry explicit labels distinguishing observed results, inferences, and forecasts, and who is responsible for keeping those caveats intact?",
+    "riley_position": "Riley argues the data and methods are sound and that the problem lies in how results reach the public; the paper holds the caveats, and releases and headlines should state observed, inferred and forecast claims separately so the scientific process stays visible.",
+    "riley_key_evidence": [
+      "Roman returned more data in its first four months than Hubble did in 26 years, and its coronagraph was first tested on the bright star Beta Carinae as a calibration step.",
+      "Chandra's black hole pair (about 570 light-years apart) was confirmed by combining 306 X-ray photons, MUSE spectra and gravitational lensing, three instruments cross-checking one another.",
+      "The little red dot candidate CW-LRD-z10 dates to about 450 million years after the Big Bang, with its date firm while its identity remains disputed among competing models."
+    ],
+    "casey_position": "Casey argues that headlines and push notifications strip away the caveats that papers contain, that forecasts and capacities get presented as results, and that no one is clearly accountable for keeping labels honest between the research team, press office and reporter.",
+    "casey_key_evidence": [
+      "NASA's release printed Vila's forecast of hundreds of planets near the Milky Way's centre without labelling it as a prediction, beside a 300-megapixel image.",
+      "The Chandra paper states the two black holes are not gravitationally bound and a merger is not guaranteed, yet the headline reads 'confirmed black hole pair'; Anna Barnacka told Reuters they may have already merged, and the light is 11.8 billion years old.",
+      "The coronagraph's real-world test so far used one star, and NASA says planet imaging will 'eventually' be possible, while Cornell reports only the Beta Carinae images used the coronagraph."
+    ],
+    "resolution": "They largely agree that the science is sound and the communication is the weak point, with Riley proposing separate observed/inferred/forecast labelling and a shared responsibility for keeping caveats attached. They do not resolve who should own and sign for the labels, leaving that as the open question to watch when Roman's science results arrive in January 2027.",
+    "topics_covered": [
+      "Roman telescope first images, calibration with the coronagraph on Beta Carinae, and the gap between capacity and findings",
+      "Chandra's confirmed black hole pair in MG B2016+112 and the difference between confirmed separation and an open merger question",
+      "Little red dots, competing black hole and dense-gas explanations, and whether the candidate label is adequately communicated",
+      "Caveats in science headlines, push notifications, and the budget gap between journals and press offices",
+      "Amateur stargazing from the Cariboo as an exercise in separating observation from interpretation"
+    ]
   }
 }
