@@ -1,5 +1,339 @@
 [
   {
+    "date": "2026-12-20",
+    "title": "Episode Review — Science, Wonder & the Natural World, December 20, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-20.html",
+    "content_html": "<p class=\"meta\">Theme: Science, Wonder &amp; the Natural World. Focus: Sky &amp; Cosmos (week 1 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/50599810261\">50599810261</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>Evolution ledger (shadow mode)</h2>\n<ul><li>No changes proposed or measured this week.</li></ul><h2>Billed vs estimated</h2>\n<p>No billed data yet.</p>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Primary run failed to fire on time; two fallbacks ran, and the fallback run was the one that stuck</h3>\n<p>The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific and reported success. The first fallback at 2:05 AM Pacific also completed. The second fallback, at 3:05 AM Pacific, is the run writing this review and had not finished when the facts were taken. Two completed runs for one date means the episode was built twice; the page's charts show which output is live.</p>\n<p>Check whether the Cloudflare scheduler's primary trigger is the one that missed the window. Both fallbacks reported 0 minutes late, so the schedule is the thing to look at, not the run timings.</p>\n\n<h3>Roundup kept 18 stories and aired 4 local ones, with 50 cut for airtime</h3>\n<p>The roundup pool held 18 stories: 14 on theme and 4 local. All 4 local stories aired and the roundup opened on a local item. Of the 18 kept, 13 of 18 roundup citations matched their sources. The 50 stories dropped by the airtime budget are by design and may resurface on a better-matched day, but the 5 citations that did not match are not explained by the facts and warrant a look at the citation step.</p>\n<p>Review the citation matching for roundup items before the next run; 5 unmatched of 18 is the only quality gap in the citation data.</p>\n\n<h3>Script shipped at 3800 words after a first draft of 3016 against a 3400 target</h3>\n<p>The first draft came in under target and went back for one expand pass; the shipped script is 3800 words, above the 3400 target. The short first draft was an expansion trigger, not a shipped shortfall. Two TTS takes came back short and were retried; both retries were still short, and the longer take of each was kept, so nothing was dropped from the audio.</p>\n<p>No change needed to the length logic; the expand pass worked as intended.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode mostly follows the plan but drops the planned Quesnel mill line and the Cariboo beat's reasoning as a local-stargazer point is only partly aired; the deep dive also adds a long meta moment about pipeline changes not in the plan. The biggest gap is the roundup opening frame and an added unplanned segment rather than the deep dive argument itself.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>82</td></tr>\n<tr><td>Kept after dedup</td><td>67</td></tr>\n<tr><td>Held / released</td><td>7 released, 2 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:14, local:4</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.62, 3800 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 41% of the words</td></tr>\n<tr><td>Audio</td><td>25.7 min</td></tr>\n<tr><td>Audio size</td><td>23.5 MB</td></tr>\n<tr><td>Citations matched</td><td>13/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>326 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>98,798</td></tr>\n<tr><td>API calls</td><td>154 total: openai-tts 121 · claude 13 · cohere 6 · kagi-extract 5 · brave-search 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.74 at list price: OpenAI TTS $0.377 · Brave Answers $0.164 · Anthropic $0.150 · Brave Search $0.025 · Kagi Extract $0.020 · Cohere $0.003</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$7.30 left, about 24 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-20T10:06:39+00:00",
+    "metrics": {
+      "audio_minutes": 25.7,
+      "script_words": 3800,
+      "tell_hits": 0,
+      "roundup_cite_pct": 72.2,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.739,
+      "cost_by_service": {
+        "anthropic": 0.1504,
+        "kagi-extract": 0.02,
+        "brave-search": 0.025,
+        "brave-answers": 0.164,
+        "cohere": 0.0031,
+        "openai-tts": 0.3767
+      },
+      "calls_by_service": {
+        "claude": 13,
+        "kagi-extract": 5,
+        "brave-search": 5,
+        "brave-answers": 4,
+        "cohere": 6,
+        "openai-tts": 121
+      }
+    },
+    "summary": {
+      "level": "good",
+      "label": "Shipped clean",
+      "summary": "Nothing broke and nothing fell back.",
+      "theme": "Science, Wonder & the Natural World",
+      "kpis": [
+        [
+          "Episode",
+          "25.7 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,800",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "13/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.74",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~24 episodes",
+          "$7.30 estimated"
+        ],
+        [
+          "Done at",
+          "1:24 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [],
+      "cycle": [
+        {
+          "date": "2026-12-14",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Small-Town Journalism",
+          "week": 5,
+          "of": 5,
+          "next": "Film & Screen",
+          "event": null
+        },
+        {
+          "date": "2026-12-15",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Forestry & Timber",
+          "week": 2,
+          "of": 4,
+          "next": "Mining & Energy",
+          "event": null
+        },
+        {
+          "date": "2026-12-16",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Remote Work & Broadband",
+          "week": 5,
+          "of": 5,
+          "next": "Maker & Repair",
+          "event": null
+        },
+        {
+          "date": "2026-12-17",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Language & Culture",
+          "week": 2,
+          "of": 4,
+          "next": "Economic Development",
+          "event": null
+        },
+        {
+          "date": "2026-12-18",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Wildlife & Conservation",
+          "week": 2,
+          "of": 4,
+          "next": "Recreation & Backcountry Access",
+          "event": null
+        },
+        {
+          "date": "2026-12-19",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-20",
+          "day": "Sun",
+          "today": true,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Sky & Cosmos",
+          "week": 1,
+          "of": 5,
+          "next": "The Living World",
+          "event": null
+        }
+      ],
+      "anchor": "The Quesnel pulp mill halt and community transition request",
+      "focus": {
+        "name": "Sky & Cosmos",
+        "centred": true
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theguardian.com/science/2026/dec/16/what-the-500m-year-old-penis-worm-reveals-about-tree-of-life-research",
+          "title": "[theguardian.com] Ancient marine worms preserve genome blueprint from early animal evolution",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://indianexpress.com/article/lifestyle/pets-animals/eagles-in-the-sahara-desert-may-be-hunting-baboons-weighing-26-kg-10989004/",
+          "title": "[indianexpress.com] Sahara eagles may hunt adult baboons weighing up to 26 kilograms",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/scientists-discover-first-new-u-s-land-mammal-in-eight-decades/",
+          "title": "[Scientific American] Scientists discover first new U.S. land mammal in eight decades",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nytimes.com/2026/12/14/science/colorado-shrew-discovery.html",
+          "title": "[NYT Top Stories] New Species of Shrew Discovered in Colorado",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://cosewic.ca/index.php/en/news-and-events/press-release-december-2026.html",
+          "title": "[cosewic.ca] Eskimo curlew is first Canadian bird declared extinct since 1914",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261217005629.htm",
+          "title": "[ScienceDaily] Ancient “penis worms” hold genetic secrets from the dawn of animal life",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sci.news/paleontology/vividavenatrix-pandonyx-15264.html",
+          "title": "[sci.news] Mongolian fossil shows bird relatives evolved short arms through separate paths",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/15/new-horse-sized-dinosaur-had-silly-short-arms-like-t-rex/",
+          "title": "[Adafruit Blog] New horse-sized dinosaur had silly short arms like ‘T. rex’",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+          "title": "[science.nasa.gov] NASA spacecraft detects Earth's ocean glint to refine exoplanet searches",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.piquenewsmagazine.com/must-reads/inside-an-audacious-canadian-planet-hunters-search-for-the-next-jupiter-13145836",
+          "title": "[Pique Newsmagazine] Inside an audacious Canadian planet hunter's search for the next Jupiter",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.discovermagazine.com/real-life-dune-sandworms-haven-t-changed-much-in-540-million-years-but-their-genomes-hold-a-surprise-50146",
+          "title": "[discovermagazine.com] Priapulid worm genomes reveal ancient duplication without rapid diversification",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261216061748.htm",
+          "title": "[ScienceDaily] 146,000-year-old discovery reveals the hidden genius of ancient humans",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.euronews.com/2026/12/14/antarcticas-ice-shelves-could-trigger-irreversible-sea-level-rise-can-we-stop-their-demise",
+          "title": "[euronews.com] Study finds Antarctic ice shelves face tipping points at 4.1°C and 5.5°C",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/heres-how-to-read-the-greatest-map-of-our-galaxy-ever-made/",
+          "title": "[Scientific American] 2026 gave us the greatest map of our galaxy ever. Here’s how to read it",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.sciencedaily.com/releases/2026/12/261213004702.htm",
+          "title": "[ScienceDaily] Ancient cave walls have been hiding human DNA for thousands of years",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Should science reporting on early-stage or unconfirmed findings (Roman telescope, Chandra black hole pair, little red dots) carry explicit labels distinguishing observed results, inferences, and forecasts, and who is responsible for keeping those caveats intact?",
+        "riley": "Riley argues the data and methods are sound and that the problem lies in how results reach the public; the paper holds the caveats, and releases and headlines should state observed, inferred and forecast claims separately so the scientific process stays visible.",
+        "casey": "Casey argues that headlines and push notifications strip away the caveats that papers contain, that forecasts and capacities get presented as results, and that no one is clearly accountable for keeping labels honest between the research team, press office and reporter.",
+        "resolution": "They largely agree that the science is sound and the communication is the weak point, with Riley proposing separate observed/inferred/forecast labelling and a shared responsibility for keeping caveats attached. They do not resolve who should own and sign for the labels, leaving that as the open question to watch when Roman's science results arrive in January 2027.",
+        "topics": [
+          "Roman telescope first images, calibration with the coronagraph on Beta Carinae, and the gap between capacity and findings",
+          "Chandra's confirmed black hole pair in MG B2016+112 and the difference between confirmed separation and an open merger question",
+          "Little red dots, competing black hole and dense-gas explanations, and whether the candidate label is adequately communicated",
+          "Caveats in science headlines, push notifications, and the budget gap between journals and press offices",
+          "Amateur stargazing from the Cariboo as an exercise in separating observation from interpretation"
+        ],
+        "sources": [
+          {
+            "title": "NASA's Roman telescope demonstrates survey speed before January science operations",
+            "url": "https://www.wsws.org/en/articles/2026/12/12/eowl-d12.html"
+          },
+          {
+            "title": "Chandra confirms black hole pair just 570 light-years apart in early universe",
+            "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/"
+          },
+          {
+            "title": "Astronomers confirm early-universe black hole pair 570 light-years apart",
+            "url": "https://www.nasa.gov/image-detail/pair-of-supermassive-black-holes/"
+          },
+          {
+            "title": "Webb finds oldest “little red dot” candidate, 450 million years after Big Bang",
+            "url": "https://www.livescience.com/space/astronomy/the-faintest-supernova-ever-discovered-may-be-hiding-a-dead-stars-ghost-new-study-suggests"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Science, Wonder & the Natural World",
+    "signals": {}
+  },
+  {
     "date": "2026-12-19",
     "title": "Episode Review — Cariboo Local Affairs, December 19, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-19.html",
@@ -9208,305 +9542,5 @@
       "theme": "kept"
     },
     "theme": "Cariboo Local Affairs"
-  },
-  {
-    "date": "2026-11-20",
-    "title": "Episode Review — Wild Spaces & Outdoor Life, November 20, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-20.html",
-    "content_html": "<p class=\"meta\">Theme: Wild Spaces &amp; Outdoor Life. Focus: Wildlife &amp; Conservation (week 2 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/44699780081\">44699780081</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no Cariboo story or angle</span></li>\n<li><strong><code>script/weather</code> fell back. Search the run log for <code>Degraded 'script/weather'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: Open-Meteo did not answer — the episode airs with no weather check and no weather credit</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two held articles released; seven held for other focus weeks</h3>\n<p>Focus is Wildlife &amp; Conservation, cycle week 2 of 4. Of 82 articles loaded, 26 came from the theme feed and 55 were bonus. The focus router released 2 and held 7. The two released were held since 2026-11-06 and 2026-11-07, both by kw=1. The seven still held are targeted at Economic Development, The Living World, Mining &amp; Energy, Conservation &amp; the Environment (two), Homestead &amp; Off-Grid Tech, and Digital Life &amp; Security. Two of those seven are targeted at Conservation &amp; the Environment, the focus this cycle's week 2 does not reach.</p>\n\n<h3>Weather check dropped: Open-Meteo did not answer</h3>\n<p>The weather segment ran without a weather check and without a weather credit. The episode aired without that segment, and the listener gets no weather line in this episode.</p>\n\n<h3>Two TTS takes came back short after one retry each</h3>\n<p>Two text-to-speech takes came back shorter than their word count predicted. Each was retried once, and both retries stayed short. The longer take of each pair was kept, so no script content is missing from the episode. The retry budget is spent and the pipeline does not retry a third time; if the short takes recur, the TTS provider is the place to look.</p>\n\n<h3>Script shipped at 2,979 words against a 3,400-word target</h3>\n<p>The first draft came in at 2,704 words and went back for one expand pass; the shipped script is 2,979 words. The episode is under the 3,400-word target, which is intended on a thin day. It is a problem only if SHORT_EPISODE_WORDS is set above 2,979. Of 38 stories cut from the roundup pool of 18 kept by the airtime budget (NEWS_ROUNDUP_COUNT), those cut stories remain in the pool and can resurface on a better-matched day.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>82</td></tr>\n<tr><td>Kept after dedup</td><td>65</td></tr>\n<tr><td>Held / released</td><td>2 released, 7 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:16, local:2</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.76, 2979 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 43% of the words</td></tr>\n<tr><td>Audio</td><td>18.3 min</td></tr>\n<tr><td>Audio size</td><td>16.7 MB</td></tr>\n<tr><td>Citations matched</td><td>14/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>296 episodes</td></tr>\n<tr><td>Anthropic input tokens</td><td>74,598</td></tr>\n<tr><td>API calls</td><td>104 total: openai-tts 73 · claude 11 · brave-search 7 · kagi-extract 5 · cohere 5 · brave-answers 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.13 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.57 at list price: OpenAI TTS $0.259 · Anthropic $0.133 · Brave Answers $0.123 · Brave Search $0.035 · Kagi Extract $0.020 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-20T10:05:56+00:00",
-    "metrics": {
-      "audio_minutes": 18.3,
-      "script_words": 2979,
-      "tell_hits": 0,
-      "roundup_cite_pct": 77.8,
-      "deep_dive_cite_pct": 50.0,
-      "cost_usd": 0.573
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "2 things to look at before tomorrow's run.",
-      "theme": "Wild Spaces & Outdoor Life",
-      "kpis": [
-        [
-          "Episode",
-          "18.3 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "2,979",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "14/18 · 2/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.57",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:40 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "deep-dive-non-local",
-          "todo": "Investigate.",
-          "evidence": "the deep dive had no Cariboo story or angle",
-          "minor": false,
-          "nights_seen": 0
-        },
-        {
-          "signal": "degraded:script/weather",
-          "todo": "script/weather fell back.",
-          "evidence": "degrade() row: Open-Meteo did not answer — the episode airs with no weather check and no weather credit",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-16",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Film & Screen",
-          "week": 1,
-          "of": 5,
-          "next": "Music & Live Performance",
-          "event": null
-        },
-        {
-          "date": "2026-11-17",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Forestry & Timber",
-          "week": 2,
-          "of": 4,
-          "next": "Mining & Energy",
-          "event": null
-        },
-        {
-          "date": "2026-11-18",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Maker & Repair",
-          "week": 1,
-          "of": 5,
-          "next": "Homestead & Off-Grid Tech",
-          "event": null
-        },
-        {
-          "date": "2026-11-19",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Language & Culture",
-          "week": 2,
-          "of": 4,
-          "next": "Economic Development",
-          "event": null
-        },
-        {
-          "date": "2026-11-20",
-          "day": "Fri",
-          "today": true,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Wildlife & Conservation",
-          "week": 2,
-          "of": 4,
-          "next": "Recreation & Backcountry Access",
-          "event": null
-        },
-        {
-          "date": "2026-11-21",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-22",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "The Living World",
-          "week": 2,
-          "of": 5,
-          "next": "Earth Systems & Climate Science",
-          "event": null
-        }
-      ],
-      "anchor": "How much should neighbours know about each other?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://www.winnipegfreepress.com/arts-and-life/life/health/2026/11/15/freshwater-supply-challenges-threaten-canadas-security-internal-federal-memo-says",
-          "title": "[winnipegfreepress.com] Federal memo warns freshwater pressures threaten Canada’s long-term security",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.outsideonline.com/outdoor-adventure/environment/bill-ban-ai-data-centers-public-lands/",
-          "title": "[Outside Online] Lawmakers Move to Ban AI Data Centers on National Forests and Federal Land",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.sciencedaily.com/releases/2026/11/261112230458.htm",
-          "title": "[ScienceDaily] Scientists discover a bizarre paradox among endangered penguins",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.adafruit.com/2026/11/14/locating-the-source-of-a-mysterious-beep-using-claude/",
-          "title": "[Adafruit Blog] Locating the source of a mysterious beep using Claude",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.livefortheoutdoors.com/hiking/news/why-are-mountain-rescue-teams-busier-than-ever/",
-          "title": "[Live for the Outdoors (Country Walking)] Mountain rescue teams are busier than ever – so what’s driving the increase?",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.scientificamerican.com/article/we-beat-screwworm-once-heres-how-were-trying-to-do-it-again/",
-          "title": "[Scientific American] We beat screwworm once. Here’s how we’re trying to do it again",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.sciencedaily.com/releases/2026/11/261114202227.htm",
-          "title": "[ScienceDaily] NASA warns this year's Monster El Niño could be even bigger than legendary 1997 event",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.zmescience.com/ecology/ss-united-states-sunk-artificial-reef/",
-          "title": "[zmescience.com] Researchers will track marine life on sunken SS United States liner",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.nrdc.org/press-releases/lawsuit-challenges-third-gulf-oil-lease-sale-held-without-environmental-review",
-          "title": "[NRDC] Lawsuit Challenges Third Gulf Oil Lease Sale Held Without Environmental Review",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.theglobeandmail.com/canada/british-columbia/article-bc-coast-storm-rain-wind/",
-          "title": "[theglobeandmail.com] B.C. storm warnings escalate as coast faces 250 mm of rain",
-          "source": "",
-          "theme_pct": 95,
-          "aired": true
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.popularmechanics.com/science/environment/a74457761/super-el-nino-amazon/",
-          "title": "[Popular Mechanics] Ancient Mud Reveals a Startling Secret About the Amazon—and Why This El Niño Could Be Catastrophic",
-          "source": "",
-          "theme_pct": 94,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.scientificamerican.com/article/why-time-runs-faster-on-mountains-and-how-optical-clocks-could-map-earth/",
-          "title": "[Scientific American] Why time runs faster on mountains, and how optical clocks could map Earth",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.aljazeera.com/video/newsfeed/2026/11/6/building-wind-turbines-out-of-parts-found-in-gazas-rubble?traffic_source=rss",
-          "title": "[Al Jazeera English] Building wind turbines out of parts found in Gaza’s rubble",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.theatlantic.com/podcasts/2026/11/suing-our-way-out-of-climate-change/689500/?utm_source=feed",
-          "title": "[The Atlantic] Making Oil Companies Pay for Climate Damages",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.npr.org/2026/10/30/nx-s1-6020514/florida-sees-spike-in-dengue-fever-cases",
-          "title": "[NPR Health News] Florida sees spike in dengue fever cases",
-          "source": "",
-          "theme_pct": 91,
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "When a long-lead El Niño warning arrives, what can a place actually do with the lead time, and what does a global forecast leave each place to work out alone?",
-        "riley": "Lead time is valuable and should be used now: places should start the first concrete steps (protocols, named assets, funded mapping, contracts) before the damage arrives, sizing actions to the forecast range rather than waiting for certainty.",
-        "casey": "A warning is not a prepared place: global averages and probabilistic forecasts don't tell a town which asset fails, and without named owners, funding, and maintained maps, lead time gets wasted and the warning becomes a press release.",
-        "resolution": "They did not fully resolve the debate; Riley argued for funding and naming owners in budget lines while Casey wanted a named person on the map, and both agreed the regional government should own the turning of forecasts into local action with land users brought in early. Casey closed by saying who decides which creek goes first remains open.",
-        "topics": [
-          "Forecast uncertainty and planning under probabilistic warnings (WMO vs. U.S. Climate Prediction Center odds)",
-          "Health early-warning systems and staffing in Nairobi and Ghana",
-          "Coastal flooding, King Tides, and sea-level monitoring in California",
-          "Post-wildfire landslide and flood risk in the Cariboo and the Pear Lake fire",
-          "Institutional roles: who turns forecasts into named, funded local action"
-        ],
-        "sources": [
-          {
-            "title": "WMO warns strengthening El Niño could intensify global extremes into 2027",
-            "url": "https://www.thesouthafrican.com/news/weather/wmo-warns-of-off-the-charts-climate-extremes-as-el-nino-strengthens/"
-          },
-          {
-            "title": "El Niño and King Tides will tear up California’s coast this winter",
-            "url": "https://www.scientificamerican.com/article/el-nino-and-king-tides-will-tear-up-californias-coast-this-winter/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "kept",
-      "theme": "kept"
-    },
-    "theme": "Wild Spaces & Outdoor Life"
   }
 ]
