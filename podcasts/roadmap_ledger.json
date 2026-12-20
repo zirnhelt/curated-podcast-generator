@@ -171,8 +171,8 @@
       "title": "Ten roundup stories remained out of sequence after one correction pass.",
       "detail": "On 2026-08-29, the script/roundup-order segment failed to sort correctly on the first attempt. After one repair pass, 10 stories still aired after a later block. The pipeline did not retry. This follows the pattern noted in the already-tracked item roundup-citation-alignment-drift-persists, where 3 of 15 stories drifted out of order on a prior run. The repair logic is insufficient; either increase retry attempts on sort failures or add a validation gate that blocks publish if any story lands in the wrong temporal position.",
       "source": "review",
-      "status": "open",
-      "occurrences": 3,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-08-29",
       "seen": [
         "2026-08-29",
@@ -1048,7 +1048,20 @@
         "2026-12-19"
       ],
       "last_seen": "2026-12-19"
+    },
+    {
+      "id": "primary-trigger-missed-window-cloudflare-scheduler",
+      "title": "The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the episode.",
+      "detail": "The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific with success, yet the Fallback 1 run at 2:05 AM Pacific and Fallback 2 at 3:05 AM Pacific also ran for the same date, so the episode was built twice. Both fallbacks reported 0 minutes late, which points at the schedule definition rather than run timing. Closing this means checking the Cloudflare scheduler's primary trigger configuration and confirming it fires at its slot, and making fallbacks conditional on the primary's absence.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-20",
+      "seen": [
+        "2026-12-20"
+      ],
+      "last_seen": "2026-12-20"
     }
   ],
-  "updated": "2026-12-19"
+  "updated": "2026-12-20"
 }

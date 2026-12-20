@@ -41,19 +41,10 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-08-29..2026-12-18) — 2 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-12-05..2026-12-18) — 1 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **Ten roundup stories remained out of sequence after one correction pass.** On 2026-08-29,
-      the script/roundup-order segment failed to sort correctly on the first attempt. After one
-      repair pass, 10 stories still aired after a later block. The pipeline did not retry. This
-      follows the pattern noted in the already-tracked item
-      roundup-citation-alignment-drift-persists, where 3 of 15 stories drifted out of order on a
-      prior run. The repair logic is insufficient; either increase retry attempts on sort
-      failures or add a validation gate that blocks publish if any story lands in the wrong
-      temporal position. (signal `degraded:script/roundup-order`; seen in 3 reviews, latest
-      2026-12-17)
 - [ ] **The cold open repeated a recent greeting and weather-and-focus opener.** On 2026-12-05
       the cold open repeated a recent greeting, "snow's on the cariboo roofs and it's friday so
       we're on wildfire and climate resilience", and the pipeline flagged it and asked once
