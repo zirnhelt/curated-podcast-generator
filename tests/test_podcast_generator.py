@@ -2048,6 +2048,15 @@ class TestScriptStoryboard:
         assert "Sunday, earlier question" in monday and "THIS WEEK (" not in monday
         assert pg.week_so_far_block(date(2026, 10, 20)) == ""
 
+        # Since 2026-W52 the deep dives share a lens, which outranks the case.
+        (tmp_path / "citations_2026-11-03_working.json").write_text(json.dumps({
+            "episode": {"theme": "Working Lands", "anchor": peace,
+                        "lens": {"id": "upkeep", "question": "Who keeps it running?"}},
+            "storyboard": {"deep_dive": {"central_question": "Q", "landing": "L"}}}))
+        lensed = pg.week_so_far_block(date(2026, 11, 4), anchor_id="upkeep")
+        assert "Tuesday, THIS WEEK (Working Lands)" in lensed
+        assert "Monday, earlier question \"When is keeping the peace worth more?\"" in lensed
+
         monkeypatch.setattr(pg, "week_so_far_block",
                             lambda today, anchor_id=None: "THE LAST SEVEN DAYS: marker\n\n")
         plan = self._plan()

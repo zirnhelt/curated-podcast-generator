@@ -86,6 +86,22 @@ date fell back to the episode date, which the new dated line would credit to the
 framings were written against the pre-refresh sources, which the cap could then push out. Now the
 case's own sources always stay and at most two newer stories join.
 
+### A lens for the deep dives, a status beat for the case (2026-W52, the producer's call on 12-20)
+
+The case made one thing do two jobs: be the week's spine and be a news item. On 2026-12-20 the Science &
+Wonder deep dive opened on the Quesnel pulp mill ("That's all today's sources give on the Quesnel pulp mill
+halt and community transition request. Now the telescope."), which is the "one sourced line" fallback
+working as written. The producer wanted the framing abstract but grounded, and picked two options from a
+list of five: a lens, and splitting the case out of the deep dive.
+
+The week's spine is now a **lens**: a way of looking ("Who keeps it running?", "What breaks first?") that
+every deep dive asks of its own sourced material. It is seeded and picked by date, so it costs nothing and
+needs no state. Unlike the W33–W48 questions it is a method, not a dichotomy, so it doesn't need a bridge
+to the day's stories. The **case** keeps its picking, refresh and no-repeat rules but airs only as a
+dated two-or-three-sentence beat after the CLOSE TO HOME stories, and only when there is coverage not yet
+aired (`status_aired`). The per-weekday framings call is gone: framings were written on Monday without the
+day's articles. The design is in `docs/superpowers/specs/2026-12-20-weekly-lens-and-case-status-design.md`.
+
 ## Naming a nation on air (`native_land.py`, `config/indigenous_nations.json`)
 
 On 2026-09-18 the Wild Spaces episode ran its deep dive on a BC Wildfire Service
