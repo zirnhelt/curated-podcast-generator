@@ -17,4 +17,4 @@ google-api-python-client>=2.0.0,<3.0.0
 Pillow>=10.0.0
 Jinja2>=3.0.0,<4.0.0
 # Spoken-form numbers for TTS input only. Not on PyPI; pinned to a commit.
-spoken-numbers @ git+https://github.com/zirnhelt/spoken-numbers@1a6dc5aad524f26878c713b5f7d2352ced7bf8cc
+spoken-numbers @ git+https://github.com/zirnhelt/spoken-numbers@a3e8d941180f30737bb8961e57c57cf224931ae6
