@@ -955,8 +955,8 @@
       "title": "The cold open repeated a recent greeting and weather-and-focus opener.",
       "detail": "On 2026-12-05 the cold open repeated a recent greeting, \"snow's on the cariboo roofs and it's friday so we're on wildfire and climate resilience\", and the pipeline flagged it and asked once more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of 1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's opener. Closing this would mean adding an instruction to the cold-open prompt to avoid reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive episodes.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-05",
       "seen": [
         "2026-12-05",
@@ -1041,27 +1041,29 @@
       "title": "Fallback schedule fired alongside a successful primary, producing three attempts for one date.",
       "detail": "On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the scheduler produced three attempts for one day. The fallbacks are meant to fire only when the primary is missing, and the facts do not show whether the publish step ran more than once against the same episode. Closing this means confirming the Cloudflare scheduler trigger is gated on the primary's absence rather than firing unconditionally, and making the publish step idempotent per date.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-12-19",
       "seen": [
-        "2026-12-19"
+        "2026-12-19",
+        "2026-12-21"
       ],
-      "last_seen": "2026-12-19"
+      "last_seen": "2026-12-21"
     },
     {
       "id": "primary-trigger-missed-window-cloudflare-scheduler",
       "title": "The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the episode.",
       "detail": "The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific with success, yet the Fallback 1 run at 2:05 AM Pacific and Fallback 2 at 3:05 AM Pacific also ran for the same date, so the episode was built twice. Both fallbacks reported 0 minutes late, which points at the schedule definition rather than run timing. Closing this means checking the Cloudflare scheduler's primary trigger configuration and confirming it fires at its slot, and making fallbacks conditional on the primary's absence.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-12-20",
       "seen": [
-        "2026-12-20"
+        "2026-12-20",
+        "2026-12-21"
       ],
-      "last_seen": "2026-12-20"
+      "last_seen": "2026-12-21"
     }
   ],
-  "updated": "2026-12-20"
+  "updated": "2026-12-21"
 }

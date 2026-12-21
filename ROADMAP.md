@@ -41,19 +41,26 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-12-05..2026-12-18) — 1 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-12-19..2026-12-21) — 2 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **The cold open repeated a recent greeting and weather-and-focus opener.** On 2026-12-05
-      the cold open repeated a recent greeting, "snow's on the cariboo roofs and it's friday so
-      we're on wildfire and climate resilience", and the pipeline flagged it and asked once
-      more. This is the only quality flag from the run, with 0 AI-tell hits and a voice ratio of
-      1.07. The mechanism is that the cold-open prompt does not exclude the previous episode's
-      opener. Closing this would mean adding an instruction to the cold-open prompt to avoid
-      reusing the prior episode's weather-and-focus opener, if the repeat recurs on consecutive
-      episodes. (signal `degraded:script/cold-open-greeting`; seen in 2 reviews, latest
-      2026-12-18)
+- [ ] **Fallback schedule fired alongside a successful primary, producing three attempts for one
+      date.** On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet
+      fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the
+      scheduler produced three attempts for one day. The fallbacks are meant to fire only when
+      the primary is missing, and the facts do not show whether the publish step ran more than
+      once against the same episode. Closing this means confirming the Cloudflare scheduler
+      trigger is gated on the primary's absence rather than firing unconditionally, and making
+      the publish step idempotent per date. (seen in 2 reviews, latest 2026-12-21)
+- [ ] **The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the
+      episode.** The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific with success,
+      yet the Fallback 1 run at 2:05 AM Pacific and Fallback 2 at 3:05 AM Pacific also ran for
+      the same date, so the episode was built twice. Both fallbacks reported 0 minutes late,
+      which points at the schedule definition rather than run timing. Closing this means
+      checking the Cloudflare scheduler's primary trigger configuration and confirming it fires
+      at its slot, and making fallbacks conditional on the primary's absence. (seen in 2
+      reviews, latest 2026-12-21)
 
 <!-- reviews:end -->
 
