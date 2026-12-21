@@ -4660,7 +4660,8 @@ class TestCurateRoundupPool:
         known = {"over the airtime budget", "no room left for a pair from its subject area",
                  "no room left for the closing story", "local block trimmed to keep room for the theme",
                  "US federal politics with no local or theme tie",
-                 "made room for a higher-ranked local story"}
+                 "made room for a higher-ranked local story",
+                 "made room for a story closer to today's theme"}
         for size in (3, 4, 5):
             _, dropped = _curate_roundup_pool(_roundup_fixture_articles(), _FAKE_THEME, size)
             assert dropped and all(a.get("_cut_reason") in known for a in dropped), size
@@ -4779,6 +4780,51 @@ class TestCurateRoundupPool:
             monkeypatch.setattr(pg, "_is_geographic_theme", lambda name, g=geographic: g)
             _curate_roundup_pool(_roundup_fixture_articles(), _FAKE_THEME, 1)
         assert calls == [3]
+
+    @staticmethod
+    def _fit_lists(cut_pct=88, weak_pct=3):
+        """Episode note 2026-12-18: the budget cut a p88 climate story while p3 and p35 aired."""
+        import podcast_generator as pg
+        fill = [{"title": "Sex-ed review rules", "_roundup_block": "community_life", "_theme_score": weak_pct},
+                {"title": "Care homes short of staff", "_roundup_block": "community_life",
+                 "_theme_score": max(weak_pct, 35)},
+                {"title": "Offshore wind and the sea floor", "_roundup_block": "standalone", "_theme_score": 91}]
+        dropped = pg._cut_for([{"title": "Global warming passed a grim marker", "_roundup_block": "climate",
+                                "_theme_score": cut_pct}], "over the airtime budget")
+        return fill, dropped
+
+    def test_an_on_theme_story_outlasts_a_tail_story_under_the_floor(self):
+        import podcast_generator as pg
+        fill, dropped = self._fit_lists()
+        kept = pg._fit_before_filler(fill, dropped)
+        assert [a["title"] for a in kept] == ["Global warming passed a grim marker"]
+        assert [a["title"] for a in fill] == ["Care homes short of staff", "Offshore wind and the sea floor",
+                                              "Global warming passed a grim marker"]
+        assert kept[0]["_roundup_block"] == "standalone" and "_cut_reason" not in kept[0]
+        assert {a["title"]: a["_cut_reason"] for a in dropped} == {
+            "Sex-ed review rules": "made room for a story closer to today's theme"}
+
+    def test_the_fit_swap_needs_both_bars(self):
+        import podcast_generator as pg
+        for cut_pct, weak_pct in ((84, 3), (88, 50)):
+            fill, dropped = self._fit_lists(cut_pct, weak_pct)
+            assert pg._fit_before_filler(fill, dropped) == []
+            assert "made room for a story closer to today's theme" not in {a["_cut_reason"] for a in dropped}
+
+    def test_an_unscored_tail_story_keeps_its_place(self):
+        import podcast_generator as pg
+        fill, dropped = self._fit_lists()
+        for a in fill[:2]:
+            a.pop("_theme_score")
+        assert pg._fit_before_filler(fill, dropped) == []
+        assert len(fill) == 3
+
+    def test_the_curated_pool_runs_the_fit_swap(self, monkeypatch):
+        import podcast_generator as pg
+        calls = []
+        monkeypatch.setattr(pg, "_fit_before_filler", lambda fill, dropped: calls.append(len(fill)) or [])
+        _curate_roundup_pool(_roundup_fixture_articles(), _FAKE_THEME, 4)
+        assert calls
 
     def test_a_bc_story_under_the_bar_is_cut_as_before(self):
         kept, dropped = _curate_roundup_pool(self._bc_pool(bc_pct=79), _FAKE_THEME, 6)

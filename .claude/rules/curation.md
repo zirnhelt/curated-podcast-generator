@@ -58,6 +58,7 @@ paths:
 - **On the geographic day a trimmed local story outlasts a lower theme-floor story** (`_local_before_theme_floor`): a local story at p`ROUNDUP_LOCAL_KEEP_MIN_PCT` (84)+ trimmed for the theme floor takes the slot of a kept theme story ranked below it, never an imported or unscored one (2026-12-20, the producer's call on 12-19's note).
 - **A sole outlet named in a turn counts as one of a roundup story's words** (`_token_match_position`, `_sole_outlet_ids`), for "discussed" and the airing position alike; an outlet two stories share gets no credit (2026-12-20).
 - **When the budget cuts, a B.C. story outlasts one from outside Canada** (`_bc_before_abroad`): a cut B.C. story at p`ROUNDUP_BC_KEEP_MIN_PCT`+ replaces the weakest kept story from outside Canada, never the local block, the kicker, an imported story or the theme floor.
+- **Then an on-theme story outlasts a tail story under the theme floor** (`_fit_before_filler`): a budget-cut story at p`ROUNDUP_FIT_KEEP_MIN_PCT` (85)+ replaces the weakest kept subject-area or standalone story under p`THEME_BLOCK_MIN_PCT`, never the arc blocks, the kicker or an unscored story (2026-12-20, the producer's call on 12-18's note).
 - `script/curate` degrades when the theme block is thin. **Read that as a scoring problem, not a supply problem.**
 - Hosts never announce blocks, counts, or the running order.
 - **LOCAL ELECTION RACES** is a standing roundup rule: keep each town's race distinct, never borrow a name across races.
