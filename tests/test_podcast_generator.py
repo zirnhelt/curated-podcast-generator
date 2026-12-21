@@ -4660,6 +4660,7 @@ class TestCurateRoundupPool:
         known = {"over the airtime budget", "no room left for a pair from its subject area",
                  "no room left for the closing story", "local block trimmed to keep room for the theme",
                  "US federal politics with no local or theme tie",
+                 "made room for a higher-ranked local story",
                  "made room for a story closer to today's theme"}
         for size in (3, 4, 5):
             _, dropped = _curate_roundup_pool(_roundup_fixture_articles(), _FAKE_THEME, size)
@@ -4739,6 +4740,46 @@ class TestCurateRoundupPool:
         assert all(a["_roundup_block"] != "kicker" for a in kept[:-1])
         bc = next(a for a in kept if a["title"].startswith("[Vancouver Sun]"))
         assert "_cut_reason" not in bc
+
+    @staticmethod
+    def _saturday_lists():
+        """Episode note 2026-12-19: the floor held p81-86 theme stories while p84-95 locals were trimmed."""
+        kept_local = [{"title": f"Local {i}", "_theme_score": 95} for i in range(3)]
+        trimmed = [{"title": "Barkerville Christmas", "_theme_score": 95},
+                   {"title": "Provincial deficit", "_theme_score": 89},
+                   {"title": "Puzzle table", "_theme_score": 70}]
+        kept_theme = [{"title": "East Kootenay dumping", "_theme_score": 86},
+                      {"title": "Northern health plan", "_theme_score": 81},
+                      {"title": "Held from Tuesday", "_theme_score": 60, "_held_from": "2026-12-15"}]
+        return kept_local, trimmed, kept_theme
+
+    def test_a_saturday_local_story_outranks_a_lower_theme_floor_story(self):
+        import podcast_generator as pg
+        kept_local, trimmed, kept_theme = self._saturday_lists()
+        displaced = pg._local_before_theme_floor(kept_local, trimmed, kept_theme)
+        assert [a["title"] for a in displaced] == ["Northern health plan", "East Kootenay dumping"]
+        assert [a["title"] for a in kept_local][-2:] == ["Barkerville Christmas", "Provincial deficit"]
+        # Under the bar stays trimmed; a story imported for today keeps its slot.
+        assert [a["title"] for a in trimmed] == ["Puzzle table"]
+        assert [a["title"] for a in kept_theme] == ["Held from Tuesday"]
+
+    def test_the_local_swap_never_trades_down(self):
+        import podcast_generator as pg
+        kept_local, trimmed, kept_theme = self._saturday_lists()
+        for a in kept_theme:
+            a["_theme_score"] = 96
+        assert pg._local_before_theme_floor(kept_local, trimmed, kept_theme) == []
+        assert len(trimmed) == 3
+
+    def test_the_local_swap_runs_only_on_the_geographic_day(self, monkeypatch):
+        import podcast_generator as pg
+        calls = []
+        monkeypatch.setattr(pg, "_local_before_theme_floor",
+                            lambda *lists: calls.append(len(lists)) or [])
+        for geographic in (False, True):
+            monkeypatch.setattr(pg, "_is_geographic_theme", lambda name, g=geographic: g)
+            _curate_roundup_pool(_roundup_fixture_articles(), _FAKE_THEME, 1)
+        assert calls == [3]
 
     @staticmethod
     def _fit_lists(cut_pct=88, weak_pct=3):
@@ -8659,6 +8700,35 @@ class TestRecentColdOpens:
         template = config_loader.load_prompts_config()["cold_open_generation"]["template"]
         assert "{recent_cold_opens}" in template
         assert "Hey there" not in template and "coming right up" not in template
+
+
+class TestRoundupOutletCredit:
+    """Episode note 2026-12-19: the 12-17 ice story aired, read as never told, and
+    Saturday's recall brought it back as fresh."""
+
+    SCRIPT = ("**NEWS ROUNDUP**\n\n"
+              "**CASEY:** From the groundwater to the lakes. 100 Mile Free Press reports that South "
+              "Cariboo Search and Rescue is warning people about the ice this winter.\n\n"
+              "**RILEY:** Over in Quesnel, the My Cariboo Now newsroom says the arena reopens.\n\n"
+              "**CASEY:** My Cariboo Now also has the South Cariboo ice warning.\n")
+    ICE = {"title": "[100 Mile Free Press] Milder South Cariboo winters result in weaker ice",
+           "source": "100 Mile Free Press"}
+
+    def test_a_named_outlet_counts_as_one_of_the_words(self):
+        [(_, discussed)] = match_articles_to_script([self.ICE], self.SCRIPT)
+        assert discussed is True
+
+    def test_a_shared_outlet_gets_no_credit(self):
+        twin = {"title": "[100 Mile Free Press] Lone Butte hall gets a new roof",
+                "source": "100 Mile Free Press"}
+        matched = dict((a["title"], d) for a, d in match_articles_to_script([self.ICE, twin], self.SCRIPT))
+        assert matched[self.ICE["title"]] is False and matched[twin["title"]] is False
+
+    def test_the_name_alone_is_not_a_match(self):
+        other = {"title": "[My Cariboo Now] Province announces new wildfire funding rules",
+                 "source": "My Cariboo Now"}
+        [(_, discussed)] = match_articles_to_script([other], self.SCRIPT)
+        assert discussed is False
 
 
 class TestMatchDeepDiveToScript:

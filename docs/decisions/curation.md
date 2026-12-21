@@ -442,6 +442,25 @@ lost 3 real placements to fix 10, a proximity window or whole-name matching move
 dropping a two-word match whose turn another story already claims moved 169. A false placement
 rewrites the roundup; a lost one only goes unchecked, so the trade stands.
 
+**Saturday keeps its higher-ranked local stories, and a named outlet counts as aired (2026-12-20,
+the producer's call on 12-19's note).** On 2026-12-19 the local block ran past the segment, so the
+trim kept `ROUNDUP_THEME_FLOOR` (3) slots for theme stories at p81-86, one of them from the East
+Kootenay, and cut local-outlet stories at p84-95: the provincial deficit and jobs numbers, the Clean
+Energy Act change, a Supreme Court ruling, Barkerville. The floor guards a topical day's theme from
+a heavy local week; on the geographic day the theme is local affairs. `_local_before_theme_floor`
+runs there only: a trimmed local story at p`ROUNDUP_LOCAL_KEEP_MIN_PCT` (84) or above takes the
+slot of a kept theme story ranked below it, best for weakest, never a story imported for today or
+an unscored one. Topical days are unchanged.
+
+The same cut list held the 100 Mile ice story, which had aired on 12-17. Its citation said "not
+discussed": the turn said "100 Mile Free Press reports that South Cariboo Search and Rescue is
+warning people about the ice this winter", 3 of the 4 headline words the matcher needs, so Saturday's
+recall took it for a story never told. Since 12-09 the hosts credit the outlet inside the telling,
+so a named outlet now counts as one of the words, as it has in the deep-dive matcher since 12-02,
+but only for a story no other one in the roundup shares an outlet with. Over 325 stored episodes
+(6,930 roundup stories) it credits 98 more, 8 of them since 12-09; a sample of 30 were all
+airings.
+
 **An on-theme story outlasts a tail story under the theme floor (2026-12-20, the producer's call on
 12-18's note).** The Friday 12-18 roundup filled its tail in pool order: the community-life cluster
 took the last three slots, and the climate cluster after it was cut whole "over the airtime budget",

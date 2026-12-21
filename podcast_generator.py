@@ -7936,6 +7936,36 @@ def _bc_before_abroad(protected: list, fill: list, dropped: list) -> list:
     return kept
 
 
+# On the geographic day a trimmed local story this high in the day's ranking keeps its
+# slot over a theme-floor story ranked below it. The floor guards a topical day's theme
+# from a heavy local week; on Saturday the theme is local affairs, and on 2026-12-19 it
+# held three slots for stories at p81-86 (one from the East Kootenay) while local-outlet
+# stories at p84-95 were trimmed (the producer's call on that day's note, 2026-12-20).
+ROUNDUP_LOCAL_KEEP_MIN_PCT = 84
+_LOCAL_SWAP_REASON = "made room for a higher-ranked local story"
+
+
+def _local_before_theme_floor(kept_local: list, trimmed: list, kept_theme: list) -> list:
+    """Move trimmed local stories at p`ROUNDUP_LOCAL_KEEP_MIN_PCT`+ into the kept local
+    block in place of kept theme stories ranked below them, best for weakest. A story
+    imported for today and an unscored story are never displaced. Mutates the three
+    lists; returns the theme stories it displaced.
+    """
+    pct = lambda a: a.get('_theme_score') or 0  # noqa: E731
+    best = sorted((a for a in trimmed if pct(a) >= ROUNDUP_LOCAL_KEEP_MIN_PCT), key=lambda a: -pct(a))
+    weakest = sorted((a for a in kept_theme if a.get('_theme_score') is not None
+                      and not (a.get('_held_from') or a.get('_recalled_from'))), key=pct)
+    displaced = []
+    for story, out in zip(best, weakest):
+        if pct(story) <= pct(out):
+            break
+        trimmed.remove(story)
+        kept_local.append(story)
+        kept_theme.remove(out)
+        displaced.append(out)
+        print(f"   🏘️  Local story kept: {story.get('title', '')[:60]} "
+              f"(cut instead: {out.get('title', '')[:50]})")
+    return displaced
 # A budget-cut story this high in today's theme ranking outlasts a kept tail or
 # subject-area story under the theme floor (THEME_BLOCK_MIN_PCT). On 2026-12-18 the
 # climate cluster came after the community-life one, the budget ran out between them,
@@ -8059,11 +8089,15 @@ def _curate_roundup_pool(articles: list, theme_name: str, pool_size: int) -> tup
         theme_arc = [a for a in protected if a['_roundup_block'] != 'local']
         theme_keep = min(len(theme_arc), ROUNDUP_THEME_FLOOR, pool_size)
         local_keep = max(0, pool_size - theme_keep)
-        dropped.extend(_cut_for(local_arc[local_keep:], "local block trimmed to keep room for the theme"))
-        local_arc = local_arc[:local_keep]
+        local_arc, trimmed = local_arc[:local_keep], local_arc[local_keep:]
         theme_room = pool_size - len(local_arc)
-        dropped.extend(_cut_for(theme_arc[theme_room:], "over the airtime budget"))
-        protected = local_arc + theme_arc[:theme_room]
+        theme_arc, theme_cut = theme_arc[:theme_room], theme_arc[theme_room:]
+        displaced = (_local_before_theme_floor(local_arc, trimmed, theme_arc)
+                     if _is_geographic_theme(theme_name) else [])
+        dropped.extend(_cut_for(trimmed, "local block trimmed to keep room for the theme"))
+        dropped.extend(_cut_for(displaced, _LOCAL_SWAP_REASON))
+        dropped.extend(_cut_for(theme_cut, "over the airtime budget"))
+        protected = local_arc + theme_arc
 
     # Reserve the closer's slot before the tail spends the budget. A roundup that
     # runs out of room mid-cluster and ends on the fourth security advisory of
@@ -10017,8 +10051,16 @@ def _content_tokens(text):
         if len(t) > 2 and t not in _MATCH_STOPWORDS))
 
 
-def _token_match_position(cleaned_title, script_lower):
-    """Offset of the host turn that covers *cleaned_title*'s story, or None."""
+def _token_match_position(cleaned_title, script_lower, outlet=None):
+    """Offset of the host turn that covers *cleaned_title*'s story, or None.
+
+    `outlet` (`_outlet_pattern`, only for a story no other one shares an outlet with)
+    counts as one of the words when the turn names it: the hosts credit the outlet
+    inside the telling and paraphrase the rest. On 2026-12-17 "100 Mile Free Press
+    reports... the ice this winter" matched 3 of the 4 words needed, the story read as
+    never told, and Saturday's recall brought it back as fresh (episode note
+    2026-12-19). Over 325 stored episodes this credits 98 more of 6,930 stories.
+    """
     tokens = _content_tokens(cleaned_title)
     if len(tokens) < _MATCH_MIN_TOKENS:
         return None
@@ -10030,12 +10072,24 @@ def _token_match_position(cleaned_title, script_lower):
             m = re.search(r"\b" + re.escape(token), turn)
             if m:
                 found[token] = m.start()
-        if len(found) >= needed and any(counts[t] <= _MATCH_RARE_MAX for t in found):
+        named = bool(outlet and outlet.search(turn))
+        if len(found) + named >= needed and any(counts[t] <= _MATCH_RARE_MAX for t in found):
             return offset + min(found.values())
     return None
 
 
-def _script_match_position(article, script_lower):
+def _sole_outlet_ids(articles) -> set:
+    """ids of the articles whose outlet no other article in `articles` shares.
+
+    Only they get outlet credit in `_token_match_position`: two stories from one
+    outlet would each find the other's turn by the name alone.
+    """
+    keys = [(_outlet_pattern(a).pattern if _outlet_pattern(a) else '') for a in articles]
+    counts = Counter(keys)
+    return {id(a) for a, k in zip(articles, keys) if k and counts[k] == 1}
+
+
+def _script_match_position(article, script_lower, credit_outlet=False):
     """First character offset where *article*'s title is mentioned in the
     lowercased script, or None if it isn't discussed.
 
@@ -10072,7 +10126,8 @@ def _script_match_position(article, script_lower):
         return best
 
     # Nothing quoted closely enough — fall back to content-word overlap.
-    return _token_match_position(cleaned, script_lower)
+    return _token_match_position(cleaned, script_lower,
+                                 _outlet_pattern(article) if credit_outlet else None)
 
 
 def match_articles_to_script(articles, script):
@@ -10086,6 +10141,7 @@ def match_articles_to_script(articles, script):
         return [(a, True) for a in articles]  # No script to check; assume all
 
     script_lower = script.lower()
+    sole = _sole_outlet_ids(articles)
 
     results = []
     for article in articles:
@@ -10100,7 +10156,8 @@ def match_articles_to_script(articles, script):
             results.append((article, True))  # Too short to match; keep it
             continue
 
-        results.append((article, _script_match_position(article, script_lower) is not None))
+        results.append((article, _script_match_position(
+            article, script_lower, credit_outlet=id(article) in sole) is not None))
 
     return results
 
@@ -10231,10 +10288,12 @@ def order_articles_by_script(matched, script, section_text=None):
     script_lower = script.lower()
     section_lower = section_text.lower() if section_text else None
     inf = float('inf')
+    sole = _sole_outlet_ids([a for a, _ in matched])
 
     def _keys(a):
-        script_pos = _script_match_position(a, script_lower)
-        section_pos = _script_match_position(a, section_lower) if section_lower else None
+        script_pos = _script_match_position(a, script_lower, credit_outlet=id(a) in sole)
+        section_pos = (_script_match_position(a, section_lower, credit_outlet=id(a) in sole)
+                       if section_lower else None)
         return (
             inf if section_pos is None else section_pos,
             inf if script_pos is None else script_pos,
@@ -11199,10 +11258,11 @@ def generate_citations_file(news_articles, deep_dive_articles, theme_name, scrip
     # their fractional first-mention offset within the roundup narration —
     # the video renderer times each story's slide from it.
     news_lower = news_section.lower()
+    sole = _sole_outlet_ids([a for a, _ in news_matched])
     for article, discussed in news_matched:
         citation = _build_citation(article, discussed)
         if discussed and news_lower:
-            pos = _script_match_position(article, news_lower)
+            pos = _script_match_position(article, news_lower, credit_outlet=id(article) in sole)
             if pos is not None:
                 citation["mention_offset_frac"] = round(pos / len(news_lower), 4)
         citations_data["segments"]["news_roundup"]["articles"].append(citation)
