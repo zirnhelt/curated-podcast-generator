@@ -1,23 +1,5 @@
 {
   "assigned": {
-    "2026-W43": {
-      "id": "trust-built-or-inherited",
-      "question": "Is trust something you build, or something you inherit?",
-      "dimension": "trust",
-      "premise": "Institutions arrive in a small community carrying a history they did not personally create \u2014 a ministry, a company, a school district, a newspaper, an AI system. Some of them work hard and are still not believed; some coast on credit earned decades ago. The question is whether trust can actually be rebuilt by conduct, or whether it is mostly inherited and merely spent.",
-      "reading": null,
-      "framings": {
-        "0": "Consider whether a local festival's reputation for authenticity is built each season through volunteer labour and honest programming, or inherited from the founders whose names still draw ticket buyers to the Cariboo.",
-        "1": "Weigh whether a sawmill's new sensor-monitored log line earns back loggers' trust by proving safe and fair, or whether its crews still remember the company that cut shifts after the last boom.",
-        "2": "Test whether a shop-class maker project or a homelab kit a local teen builds for their own dad's ranch shows real technical competence earning belief, or whether the brand on the box does most of the convincing.",
-        "3": "Ask whether a T\u015dilhqot'in-led land monitoring program, delivered by the same governments that once broke treaties, can rebuild credibility through patient consent processes, or whether its legitimacy is simply owed from history.",
-        "4": "Debate whether a provincial wildfire crew's drone and satellite tools earn trust from backcountry outfitters through accurate evacuation calls, or whether campers still judge the agency by how it handled the last burn.",
-        "5": "Examine whether Williams Lake council's new consultation process rebuilds residents' faith through visible follow-through on a contested development, or whether longtime ratepayers judge it by the broken promises of earlier administrations.",
-        "6": "Explore whether a University of Victoria or Quesnel research station's long-term Cariboo grassland or caribou study earns local ranchers' belief through shared fieldwork and honest published results, or whether scientists inherit suspicion from past resource studies that ignored local knowledge."
-      },
-      "assigned_at": "2026-10-19",
-      "origin": "seeded"
-    },
     "2026-W44": {
       "id": "who-counts-as-local",
       "question": "Who gets to call themselves local?",
@@ -198,6 +180,43 @@
       },
       "assigned_at": "2026-12-14",
       "origin": "generated"
+    },
+    "2026-W52": {
+      "id": "williams-lake-airport-fuel-upgrade",
+      "question": "The Williams Lake airport fuel upgrade funding bid",
+      "subject": "williams-lake-airport-fuel-upgrade",
+      "premise": "Williams Lake council unanimously approved a provincial funding application to replace aging airport fuel equipment. Whether the province approves the funding and when the replacement proceeds are still open.",
+      "sources": [
+        {
+          "title": "Williams Lake Council approves bid for airport fuel upgrade funding",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/317774/news/municipal-news/city-of-williams-lake/williams-lake-council-approves-bid-for-airport-fuel-upgrade-funding/",
+          "date": "2026-12-03",
+          "summary": "Williams Lake city council unanimously approves a provincial funding application to replace aging fuel equipme"
+        },
+        {
+          "title": "How This Year\u2019s Super El Ni\u00f1o Will Worsen Global Hunger",
+          "source": "WIRED",
+          "url": "https://www.wired.com/story/how-this-years-super-el-nino-will-worsen-global-hunger/",
+          "date": "2026-11-22",
+          "summary": "While some regions get wetter, others face massive drought. On top of wars and cuts to foreign aid, the weathe"
+        },
+        {
+          "title": "Thousands of flights cancelled, delayed following grounding of all U.S. planes",
+          "source": "Williams Lake Tribune",
+          "url": "https://wltribune.com/2026/11/14/thousands-of-flights-cancelled-delayed-following-grounding-of-all-u-s-planes/",
+          "date": "2026-11-14",
+          "summary": "Thousands of flights cancelled, delayed following grounding of all U.S. planes | Williams Lake Tribune Thousan"
+        }
+      ],
+      "status_aired": {
+        "2026-12-21": [
+          "https://www.mycariboonow.com/317774/news/municipal-news/city-of-williams-lake/williams-lake-council-approves-bid-for-airport-fuel-upgrade-funding/",
+          "https://www.wired.com/story/how-this-years-super-el-nino-will-worsen-global-hunger/"
+        ]
+      },
+      "assigned_at": "2026-12-21",
+      "origin": "generated"
     }
   },
   "used": [
@@ -326,6 +345,17 @@
         "https://www.piquenewsmagazine.com/the-mix/doerkson-says-indefinite-halt-at-pulp-mill-a-hard-blow-to-quesnel-bc-workers-12999362"
       ],
       "week": "2026-W51"
+    },
+    {
+      "id": "williams-lake-airport-fuel-upgrade",
+      "subject": "williams-lake-airport-fuel-upgrade",
+      "question": "The Williams Lake airport fuel upgrade funding bid",
+      "urls": [
+        "https://wltribune.com/2026/11/14/thousands-of-flights-cancelled-delayed-following-grounding-of-all-u-s-planes/",
+        "https://www.mycariboonow.com/317774/news/municipal-news/city-of-williams-lake/williams-lake-council-approves-bid-for-airport-fuel-upgrade-funding/",
+        "https://www.wired.com/story/how-this-years-super-el-nino-will-worsen-global-hunger/"
+      ],
+      "week": "2026-W52"
     }
   ],
   "generated": [
@@ -420,6 +450,32 @@
         }
       ],
       "generated_at": "2026-12-07",
+      "origin": "generated"
+    },
+    {
+      "id": "quesnel-fireSmart-funding",
+      "subject": "quesnel-firesmart-funding-application",
+      "question": "the Quesnel FireSmart application",
+      "premise": "Quesnel council approved a $200K FireSmart funding application on December 15, 2026. The decision on whether the province awards the funding is still pending, and the outcome will shape local wildfire mitigation work.",
+      "sources": [
+        {
+          "title": "Quesnel council approves $200K FireSmart funding application",
+          "source": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com/2026/12/14/quesnel-council-approves-200k-firesmart-funding-application/",
+          "date": "2026-12-15",
+          "cited": "2026-12-15",
+          "summary": ""
+        },
+        {
+          "title": "Look to industry: Forestry contractors hold the key for efficient, large-scale wildfire mitigation",
+          "source": "Canadian Forest Industries",
+          "url": "https://www.woodbusiness.ca/look-to-industry-forestry-contractors-hold-the-key-for-efficient-large-scale-wildfire-mitigation/",
+          "date": "2026-12-11",
+          "cited": "2026-12-15",
+          "summary": "As I wrote this editorial in the middle of August, people evacuated from the devastating Bald Range fire near "
+        }
+      ],
+      "generated_at": "2026-12-21",
       "origin": "generated"
     }
   ]

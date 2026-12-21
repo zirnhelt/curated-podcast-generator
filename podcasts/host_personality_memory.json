@@ -1,7 +1,6 @@
 {
   "riley": {
     "consistent_interests": [
-      "[Williams Lake Tribune] TRAILBLAZER CHRONICLES: Buckles, bik",
       "[Tom's Hardware] Tech sleuth claims to have found the oldest",
       "[simon42.com] AI tool HA-MCP arrives in the Home Assistant M",
       "[ZDNet] This tiny box gives your older tech smart home super",
@@ -10,7 +9,8 @@
       "[WIRED] A Muslim Author Is Suing xAI After People Used Grok ",
       "[farms.com] Farmers seek proven agtech as financial risks ra",
       "[Hackaday] Reading Jeep ECUs With AI And Arduino",
-      "[Low-tech Magazine] LOW\u2190TECH MAGAZINE"
+      "[Low-tech Magazine] LOW\u2190TECH MAGAZINE",
+      "[arstechnica.com] Kodak restarts microfilm production for 50"
     ],
     "recurring_questions": [
       "How would this actually work?",
@@ -60,9 +60,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-11-11",
-        "clue": "tech-optimism:~ \u2014 sees early EU rules as a real lever",
-        "occurrences": 1
+        "date": "2026-12-21",
+        "clue": "tech-optimism:~ \u2014 Concedes digital costs; still favors physical archiving",
+        "occurrences": 2
       },
       {
         "date": "2026-12-17",
@@ -153,6 +153,11 @@
         "date": "2026-12-20",
         "clue": "evidence-bar:+ \u2014 insists Roman pilot checks must pass before claims",
         "occurrences": 2
+      },
+      {
+        "date": "2026-12-21",
+        "clue": "structural-lens:+ \u2014 Names ownership as the real problem, not film",
+        "occurrences": 1
       }
     ],
     "core_memories": [
@@ -446,6 +451,16 @@
       {
         "date": "2026-12-19",
         "clue": "community-trust:+ \u2014 doubts self-written minutes; minutes aren't checks",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-21",
+        "clue": "evidence-bar:+ \u2014 Questions Kodak's 500-year rating; no independent test",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-21",
+        "clue": "community-trust:x \u2014 Agrees the holder must be a named person",
         "occurrences": 1
       }
     ],
