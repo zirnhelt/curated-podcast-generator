@@ -1,25 +1,4 @@
 {
-  "2026-11-15": {
-    "timestamp": 1794730573.069819,
-    "topics": [
-      "[Williams Lake Tribune] Spanish Mountain Gold eyes redesigne",
-      "[npr.org] Climate change shifts Arctic greenery, darkens lak",
-      "[tsln.com] Cattle specialists urge targeted winter feeding t",
-      "[ScienceDaily] Where are all the males? Ancient human fossil",
-      "[discovermagazine.com] Study dates Taung Child to 3 million ",
-      "[My Cariboo Now] Remembrance Day saw record setting temperat",
-      "AI",
-      "solar"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "connectivity"
-    ],
-    "date": "2026-11-15",
-    "focus": "earth-systems",
-    "focus_name": "Earth Systems & Climate Science"
-  },
   "2026-11-16": {
     "timestamp": 1794816999.253588,
     "topics": [
@@ -736,5 +715,24 @@
     "date": "2026-12-20",
     "focus": "sky-cosmos",
     "focus_name": "Sky & Cosmos"
+  },
+  "2026-12-21": {
+    "timestamp": 1797840988.620013,
+    "topics": [
+      "[Williams Lake Tribune] Joy of Christmas shared through intr",
+      "[Quesnel Cariboo Observer] Shopping local at Christmas time ",
+      "[Nieman Lab] News influencer aspirational labor finally pays",
+      "[ScienceAlert] Scientists Brought 1,700 Mosquitoes to a Musi",
+      "[Open Culture] What Really Happened to the Library of Alexan",
+      "[Open Culture] What The Odyssey\u2019s Awkward Editing Reveals Ab",
+      "[arstechnica.com] Kodak restarts microfilm production for 50",
+      "[Open Culture] How Stanley Kubrick Used Revolutionary Camera"
+    ],
+    "themes": [
+      "rural development"
+    ],
+    "date": "2026-12-21",
+    "focus": "film-screen",
+    "focus_name": "Film & Screen"
   }
 }

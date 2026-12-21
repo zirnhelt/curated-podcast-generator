@@ -1,32 +1,4 @@
 {
-  "2026-09-21": {
-    "timestamp": 1789978507.743446,
-    "date": "2026-09-21",
-    "theme": "Arts, Culture & Digital Storytelling",
-    "focus": "music-performance",
-    "anchor": "place-unrecorded",
-    "central_question": "How should small rural venues document and share their performances in ways that preserve context and serve community rather than extracting value for external platforms?",
-    "riley_position": "Digital tools can democratize documentation and reach if venues treat recording as standing infrastructure rather than one-off novelty projects, and if venues control their own recordings to keep contextual information attached.",
-    "riley_key_evidence": [
-      "A hobbyist built a 512-LED stage lighting matrix from a modded Nintendo Switch and ESP32 board for a fraction of commercial equipment rental costs",
-      "The Earth Garden platform strips field recordings of context and credit, making a Horsefly creek recording indistinguishable from any other ambient audio globally",
-      "The Randy Bachman guitar reunion succeeded through physical documentation and people who cared, not through recording technology"
-    ],
-    "casey_position": "Technology adoption in rural venues fails because it ignores capacity constraints and governance questions; external platforms extract value without providing measurable benefit to places, and digital documentation doesn't automatically survive unless deliberate systems preserve context.",
-    "casey_key_evidence": [
-      "Digital ID verification apps at UK venues created longer lines rather than shorter ones, a problem that rural volunteer-run halls couldn't staff to manage",
-      "Earth Garden recordings provide no credit line or search traffic benefit back to the place where the recording was made",
-      "Even with a recorded file, someone must actively maintain and govern what gets kept versus deleted as storage fills up over time"
-    ],
-    "resolution": "Riley and Casey reached partial agreement that venues owning their own recording equipment and treating it as a standing job description (not a grant-dependent novelty) is a realistic lower-floor solution, though Casey notes this still requires governance decisions about long-term data management that technology alone cannot solve.",
-    "topics_covered": [
-      "Platform extraction of value from local cultural recordings without attribution or benefit to source communities",
-      "Cost barriers to rural venues accessing professional stage production and documentation technology",
-      "The difference between existence and legibility of places in digital systems",
-      "Technology adoption failures in volunteer-run venues lacking dedicated staff and IT infrastructure",
-      "Physical documentation (programs, instruments with provenance) versus digital files as preservation methods"
-    ]
-  },
   "2026-09-22": {
     "timestamp": 1790065655.155121,
     "date": "2026-09-22",
@@ -2514,6 +2486,34 @@
       "Little red dots, competing black hole and dense-gas explanations, and whether the candidate label is adequately communicated",
       "Caveats in science headlines, push notifications, and the budget gap between journals and press offices",
       "Amateur stargazing from the Cariboo as an exercise in separating observation from interpretation"
+    ]
+  },
+  "2026-12-21": {
+    "timestamp": 1797840990.581148,
+    "date": "2026-12-21",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "focus": "film-screen",
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Who will hold and maintain the archival record of local culture and screen work when physical media supply is uncertain and institutional capacity is limited?",
+    "riley_position": "Kodak's microfilm restart is a meaningful signal that archival physical media remains viable, and the real solution is naming a clear institutional holder and keeping copies under controlled conditions rather than abandoning film or defaulting to digital.",
+    "riley_key_evidence": [
+      "Kodak announced on December 8th it will restart microfilm manufacturing, with worldwide sales from 2027 through Genus, distributing 80 new products",
+      "The Library of Congress accelerated plans to move away from microfilm after Fujifilm left the market",
+      "Libraries have archived on microfilm since the 1930s, and Kodak's films pair a gelatin-silver emulsion with a polyester Estar base"
+    ],
+    "casey_position": "The restart is a launch date rather than proof of durability, and the recurring costs of readers, storage, and staffing, plus the question of who answers for the record, matter more than the medium itself.",
+    "casey_key_evidence": [
+      "Kodak halted microfilm in 2023 and Fujifilm left in 2025, leaving roughly two years with no supply",
+      "The 500-year archival rating comes from the manufacturer, with no independent test reported",
+      "Target customers are government agencies, universities and libraries, not community groups, and the Quesnel arts council and Fouchier display lack a named holder"
+    ],
+    "resolution": "They agreed that ownership and a named responsible person matter more than the film format itself, and that the 2027 restart and 500-year claim need independent verification. Casey remained unsure who would take responsibility when the supplier walks away, and Riley suggested starting with naming the holder and rechecking in a year.",
+    "topics_covered": [
+      "Kodak and Fujifilm microfilm supply collapse and restart",
+      "Digital versus physical archiving costs and trade-offs",
+      "Institutional ownership and who holds archival masters",
+      "Historical filmmaking tools such as the Kubrick and Zeiss lens story and critical reception",
+      "Local screen work and community arts stewardship in the Cariboo"
     ]
   }
 }

@@ -1606,6 +1606,38 @@
         "https://www.wsj.com/tech/ai/nsa-urges-immediate-cryptographic-upgrade-citing-ai-and-quantum-advances-da78cdfc?mod=rss_Technology",
         "https://www.democracynow.org/2026/12/8/ai_threat_to_encryption_security"
       ]
+    },
+    "TWiT-1653-901-864055": {
+      "title": "IM 901: Silver Balls - Inside the Wild Art of Benchmarking Probabilistic Models",
+      "pub_date": "Wed, 16 Dec 2026 19:16:32 PST",
+      "episode_url": "https://twit.tv/shows/intelligent-machines/episodes/901",
+      "harvested_at": "2026-12-20T11:46:49.252286+00:00",
+      "question": "If an AI model's answers vary from run to run, can a single benchmark score meaningfully rank it against competitors, or does responsible evaluation require reporting distributions and repeated trials?",
+      "perspectives": [
+        "Benchmark leaderboards with single-run scores are misleading; models should be evaluated across many runs with variance reported.",
+        "Single-run scores remain practical proxies for real-world use, and demanding statistical rigor may make benchmarking prohibitively expensive."
+      ],
+      "open_questions": [
+        "How many repeated runs are needed before a difference between two models' benchmark scores can be called statistically real?",
+        "Should vendors be required to publish variance alongside headline benchmark numbers when they announce a new model?"
+      ],
+      "topics": [
+        "AI benchmarking methodology",
+        "Non-deterministic language model evaluation",
+        "Ryan Shrout / Signal65 AI testing"
+      ],
+      "discussed_links": [
+        "https://cloud.typography.com/6494954/686486/css/fonts.css",
+        "https://fonts.googleapis.com/css?family=Source+Serif+Pro:400,600",
+        "https://podcasts.apple.com/us/podcast/intelligent-machines-audio/id326120877",
+        "http://pcasts.in/twig",
+        "https://twit.memberful.com/account/feeds?id=9064",
+        "https://openai.com/index/meet-skydive/",
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12"
+      ]
     }
   }
 }
