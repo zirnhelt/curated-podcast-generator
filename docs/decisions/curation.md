@@ -442,6 +442,16 @@ lost 3 real placements to fix 10, a proximity window or whole-name matching move
 dropping a two-word match whose turn another story already claims moved 169. A false placement
 rewrites the roundup; a lost one only goes unchecked, so the trade stands.
 
+**An on-theme story outlasts a tail story under the theme floor (2026-12-20, the producer's call on
+12-18's note).** The Friday 12-18 roundup filled its tail in pool order: the community-life cluster
+took the last three slots, and the climate cluster after it was cut whole "over the airtime budget",
+the NYT's hottest-November story (p88) with it, while a school-curriculum story at p3 and a care-home
+report at p35 aired. `_fit_before_filler` runs after the B.C. swap: each budget-cut story at
+p`ROUNDUP_FIT_KEEP_MIN_PCT` (85) or above replaces the weakest kept tail story under
+p`THEME_BLOCK_MIN_PCT` (50), and airs beside its subject-area mates or as a standalone. The local
+and theme blocks, the kicker and a story imported for today are never in the tail list; an
+unscored story keeps its place, as the keyword test keeps it elsewhere. The count is unchanged.
+
 **Blocks decide what airs together; `_sequence_roundup` decides the order inside one.** The
 discipline clustering above ran on the tail alone — `local` and `theme` were sorted by
 place-name density and keyword density respectively, neither of which says anything about what
