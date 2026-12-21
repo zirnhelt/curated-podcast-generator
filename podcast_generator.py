@@ -7936,6 +7936,48 @@ def _bc_before_abroad(protected: list, fill: list, dropped: list) -> list:
     return kept
 
 
+# A budget-cut story this high in today's theme ranking outlasts a kept tail or
+# subject-area story under the theme floor (THEME_BLOCK_MIN_PCT). On 2026-12-18 the
+# climate cluster came after the community-life one, the budget ran out between them,
+# and the NYT's hottest-November story (p88) was cut while stories at p3 and p35 aired
+# (the producer's call on that day's note, 2026-12-20).
+ROUNDUP_FIT_KEEP_MIN_PCT = 85
+_FIT_SWAP_REASON = "made room for a story closer to today's theme"
+
+
+def _fit_before_filler(fill: list, dropped: list) -> list:
+    """Swap budget-cut stories at p`ROUNDUP_FIT_KEEP_MIN_PCT`+ for kept tail stories under
+    p`THEME_BLOCK_MIN_PCT`, the weakest out first.
+
+    `fill` holds only the tail (subject-area clusters and standalones), so the local block,
+    the theme blocks, the kicker and a story imported for today are never cut. An unscored
+    story keeps its place. A kept story whose subject-area pair was cut airs as a
+    standalone. Mutates both lists; returns the stories it kept.
+    """
+    keep = sorted((a for a in dropped if a.get('_cut_reason') in _BUDGET_CUT_REASONS
+                   and (a.get('_theme_score') or 0) >= ROUNDUP_FIT_KEEP_MIN_PCT),
+                  key=lambda a: -(a.get('_theme_score') or 0))
+    weak = sorted((a for a in fill if a.get('_theme_score') is not None
+                   and a['_theme_score'] < THEME_BLOCK_MIN_PCT),
+                  key=lambda a: a['_theme_score'])
+    kept = []
+    for story, out in zip(keep, weak):
+        fill.remove(out)
+        dropped.append(_cut_for([out], _FIT_SWAP_REASON)[0])
+        dropped.remove(story)
+        story.pop('_cut_reason', None)
+        mates = [i for i, a in enumerate(fill) if a['_roundup_block'] == story['_roundup_block']]
+        if mates:
+            fill.insert(mates[-1] + 1, story)
+        else:
+            story['_roundup_block'] = 'standalone'
+            fill.append(story)
+        kept.append(story)
+        print(f"   🎯 On-theme story kept: {story.get('title', '')[:60]} "
+              f"(cut instead: {out.get('title', '')[:50]})")
+    return kept
+
+
 def _curate_roundup_pool(articles: list, theme_name: str, pool_size: int) -> tuple:
     """Cap the News Roundup pool at `pool_size` while maximizing coherence.
 
@@ -8045,6 +8087,7 @@ def _curate_roundup_pool(articles: list, theme_name: str, pool_size: int) -> tup
         dropped.extend(_cut_for(kicker, "no room left for the closing story"))
         kicker = []
     _bc_before_abroad(protected, kept_fill, dropped)
+    _fit_before_filler(kept_fill, dropped)
     return _sequence_roundup(protected + kept_fill + kicker), dropped
 
 
