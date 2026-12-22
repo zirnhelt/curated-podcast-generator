@@ -250,6 +250,27 @@ baseline week of `_log_claude_usage` totals on Sonnet 5. Compare script length, 
 short-script retries, `claude/refusal` rows and cost per run in the nightly review; start
 `CLAUDE_THINKING_EFFORT` at `medium` and try `low`. Unset the variable to go back.
 
+**Sonnet 5.6 and Opus 5.6 are supported, not switched (2026-12-22).** Same token prices as 5.5.
+The case for a trial is the polish: source fidelity is the weakest grade (3.39 mean over 18
+episodes, every other dimension 3.9 or more), and Anthropic's launch post reports better error-finding
+and editing than 5.5. Those are vendor-chosen results on other kinds of work, so the show's own
+grades decide. Five things would have broken, and are handled:
+
+- Thinking can't be turned off, so `thinking_off()`'s `disabled` was a 400. `quick_call()` sends
+  low effort and 4,000 tokens of headroom instead; on every other model it sends what was sent before.
+- The agentic loop dropped `tools` on its last turn. The 5.6 models check that `system`, `tools`
+  and earlier turns are unchanged and 400 otherwise, so the loop now keeps them and sends
+  `tool_choice: none`. This applies to every model. `cache_control` moves aren't compared.
+- A schema the model can't match ends as a billed 200, `schema_enforcement_failed`, possibly with
+  cut-short JSON. `send_claude` sends it once more; a batch hands over to its real-time fallback.
+- A decline goes to Sonnet 5 or Opus 5, not 5.5, whose classifiers would likely decline it too.
+- `_CLAUDE_PRICES` matched them as Sonnet 5 and Opus 5, with the wrong cache and Opus rates.
+
+To trial: set `CLAUDE_POLISH_MODEL` to `claude-sonnet-5-6` for two weeks with no other model change,
+then compare source fidelity, `claude/refusal` and `claude/schema` rows and cost per episode. Then
+the storyboard (`CLAUDE_STORYBOARD_MODEL`) on its own. Set the old value to go back. Opus 5.6
+(`CLAUDE_OPUS_REVIEW_MODEL`, not passed through by the workflow) also requires 30-day data retention.
+
 ### A lost section header is put back (2026-11-15)
 
 The Sunday script reached the render with no `**NEWS ROUNDUP**` header: the roundup's 27 turns

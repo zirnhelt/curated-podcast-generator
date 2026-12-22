@@ -57,6 +57,7 @@ from config_loader import (
     json_output_config,
     load_prompts_config,
     message_text,
+    quick_call,
     thinking_off,
 )
 
@@ -562,8 +563,7 @@ def generate_narrative(facts: dict[str, Any]) -> str:
     try:
         resp = client.messages.create(
             model=REVIEW_MODEL,
-            thinking=thinking_off(REVIEW_MODEL),
-            max_tokens=REVIEW_MAX_TOKENS,
+            **quick_call(REVIEW_MODEL, REVIEW_MAX_TOKENS),
             messages=[{"role": "user", "content": prompt}],
         )
     except Exception as exc:
@@ -1689,10 +1689,8 @@ def judge_storyboard_fidelity(plan: dict | None, script: str) -> dict | None:
         client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
         resp = client.messages.create(
             model=REVIEW_MODEL,
-            thinking=thinking_off(REVIEW_MODEL),
-            max_tokens=FIDELITY_MAX_TOKENS,
+            **quick_call(REVIEW_MODEL, FIDELITY_MAX_TOKENS, json_output_config(_FIDELITY_SCHEMA)),
             messages=[{"role": "user", "content": prompt}],
-            output_config=json_output_config(_FIDELITY_SCHEMA),
         )
         usage = getattr(resp, "usage", None)
         if usage:
@@ -2792,10 +2790,9 @@ def propose_findings(facts: dict[str, Any], narrative: str, ledger: dict,
         client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
         resp = client.messages.create(
             model=ROADMAP_MODEL,
-            thinking=thinking_off(ROADMAP_MODEL),
-            max_tokens=ROADMAP_MAX_TOKENS,
+            **quick_call(ROADMAP_MODEL, ROADMAP_MAX_TOKENS,
+                         json_output_config(_finding_schema(signals))),
             messages=[{"role": "user", "content": prompt}],
-            output_config=json_output_config(_finding_schema(signals)),
         )
     except Exception as exc:
         print(f"  ⚠️  Roadmap distillation failed ({exc}) — the roadmap is unchanged")

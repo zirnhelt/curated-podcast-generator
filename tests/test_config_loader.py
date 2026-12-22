@@ -334,6 +334,23 @@ class TestModelSwitch:
         assert thinking_off("claude-sonnet-5") == {"type": "disabled"}
         assert thinking_off("claude-sonnet-5-5") == {"type": "between_tools"}
         assert thinking_off("claude-haiku-5-5") == {"type": "disabled"}
+        for model in ("claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6"):
+            assert thinking_off(model) == {"type": "adaptive"}
+        assert thinking_off("claude-opus-5") == {"type": "disabled"}
+
+    def test_quick_call_leaves_the_current_models_requests_alone(self):
+        from config_loader import quick_call
+        assert quick_call("claude-haiku-5-5", 300) == {
+            "thinking": {"type": "disabled"}, "max_tokens": 300}
+        assert quick_call("claude-sonnet-5-5", 300, {"format": "f"}) == {
+            "thinking": {"type": "between_tools"}, "max_tokens": 300,
+            "output_config": {"format": "f"}}
+
+    def test_quick_call_makes_room_where_thinking_cannot_be_turned_off(self):
+        from config_loader import THINKING_HEADROOM, quick_call
+        assert quick_call("claude-sonnet-5-6", 300, {"format": "f"}) == {
+            "thinking": {"type": "adaptive"}, "max_tokens": 300 + THINKING_HEADROOM,
+            "output_config": {"effort": "low", "format": "f"}}
 
     def test_an_empty_variable_means_the_default(self, monkeypatch):
         """GitHub passes an unset repository variable as an empty string."""
