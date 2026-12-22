@@ -246,9 +246,30 @@ def _eligible(candidates: list, used: list, now_week: str) -> list:
     return eligible
 
 
+def week_pin(week: str) -> dict:
+    """The producer's pick for `week` (config/weekly_anchors.json → pins), or {}.
+
+    `{"case": <pool id>, "lens": <lens id>}`, either key optional. The roadmap fixer
+    floats next week's candidates on the Proposals tab on Friday (Saturday as the
+    backup) and commits the one the producer approves here; with no pin the automatic
+    pick stands (the producer's call on the 2026-12-18 episode note, 2026-12-20).
+    """
+    pin = (load_weekly_anchors_config().get("pins") or {}).get(week)
+    return pin if isinstance(pin, dict) else {}
+
+
+def _pick_order(c: dict) -> tuple:
+    """Local before far-off, then freshest (see `_pick`)."""
+    return (not _is_local_case(c), -(_newest_source(c) or date.min).toordinal())
+
+
 def _pick(candidates: list, used: list, week: str):
-    """Choose this week's anchor: a week-pinned entry first, else pool order."""
+    """Choose this week's anchor: the producer's pin, a week-pinned entry, else pool order."""
     eligible = _eligible(candidates, used, week)
+    pinned = week_pin(week).get("case")
+    for c in eligible:
+        if pinned and c.get("id") == pinned:
+            return c
     for c in eligible:
         if c.get("pin_week") == week:
             return c
@@ -264,9 +285,18 @@ def _pick(candidates: list, used: list, week: str):
     # ranking: W50 aired a northwest-BC mine ahead of the Quesnel mill because
     # the top-up happened to list it first. Freshness only breaks ties — every
     # eligible case is already inside CASE_SOURCE_MAX_AGE_WEEKS.
-    available.sort(key=lambda c: (not _is_local_case(c),
-                                  -(_newest_source(c) or date.min).toordinal()))
+    available.sort(key=_pick_order)
     return available[0] if available else None
+
+
+def candidates_for_week(d: date, n: int = 3) -> list:
+    """The next `n` eligible running cases for `d`'s ISO week, in pick order, without
+    writing state or calling Claude: what the fixer floats on the Proposals tab."""
+    week = iso_week_key(d - timedelta(days=d.weekday()))
+    state = load_anchor_state()
+    eligible = _eligible(_pool(state), state.get("used", []), week)
+    future_pin = lambda c: c.get("pin_week") and _weeks_between(c["pin_week"], week) < 0  # noqa: E731
+    return sorted((c for c in eligible if not future_pin(c)), key=_pick_order)[:n]
 
 
 def _subject_tokens(c: dict) -> list:
@@ -542,6 +572,9 @@ def select_anchor(d: date, client=None, log_usage=None) -> dict | None:
 
     candidates = _pool(state)
     chosen = _pick(candidates, state.get("used", []), week)
+    pinned = week_pin(week).get("case")
+    if pinned and (chosen or {}).get("id") != pinned:
+        _degradations.append(f"pinned case {pinned} for {week} is not eligible — the automatic pick stands")
 
     # Pool running dry — refill and retry once. Checked on the miss rather than
     # on a count, so a week whose only eligible entries are cooling down still
@@ -596,7 +629,9 @@ def lens_for_week(d: date) -> dict | None:
     if not lenses:
         return None
     monday = d - timedelta(days=d.weekday())
-    return dict(lenses[((monday - LENS_EPOCH).days // 7) % len(lenses)])
+    pinned = week_pin(iso_week_key(monday)).get("lens")
+    chosen = next((l for l in lenses if l["id"] == pinned), None) if pinned else None
+    return dict(chosen or lenses[((monday - LENS_EPOCH).days // 7) % len(lenses)])
 
 
 def format_lens_for_prompt(lens: dict | None) -> str:
@@ -717,10 +752,19 @@ if __name__ == "__main__":
                         help="how many weeks to show (default 12)")
     parser.add_argument("--from", dest="start", metavar="YYYY-MM-DD",
                         help="first Monday to show (default: this week's Monday)")
+    parser.add_argument("--candidates", type=int, metavar="N",
+                        help="list next week's top N running cases and its lens, for the Proposals tab")
     args = parser.parse_args()
 
     today = date.fromisoformat(args.start) if args.start else date.today()
     monday = today - timedelta(days=today.weekday())
+    if args.candidates:
+        nxt = monday + timedelta(weeks=1)
+        lens = lens_for_week(nxt)
+        print(f"{iso_week_key(nxt)} lens: {lens['id'] + ' | ' + lens['question'] if lens else 'none'}")
+        for c in candidates_for_week(nxt, args.candidates):
+            print(f"case {c['id']} | {c['question']} | {len(c.get('sources') or [])} sources")
+        raise SystemExit(0)
 
     print(f"Weekly running cases from {monday} ({iso_week_key(monday)}):\n")
     for week, start_date, question, subject, status in preview(monday, args.preview):
