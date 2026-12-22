@@ -1,71 +1,4 @@
 {
-  "2026-09-22": {
-    "timestamp": 1790065655.155121,
-    "date": "2026-09-22",
-    "theme": "Working Lands & Industry",
-    "focus": "forestry",
-    "anchor": "place-unrecorded",
-    "central_question": "When working lands are managed using satellite data and remote sensors, how do communities ensure that ground-truth knowledge from experienced workers like cruisers and ranchers has standing in tenure and management decisions?",
-    "riley_position": "Satellite imagery and LiDAR provide detailed canopy data, but they cannot capture crucial ground-level knowledge about drainage conditions, soil stability, and real-time land changes that only experienced workers walking the land actually know.",
-    "riley_key_evidence": [
-      "LiDAR flights from 400 kilometres up give canopy height and stand density but miss specific problems like root rot or unstable ground after burns",
-      "When mills curtail and lay off their highest-paid, most experienced cruisers first, the region loses the only people who knew what was actually standing beyond what sensors register",
-      "Weigh station records exist but don't feed into public dashboards that communities could use to check against mill curtailment numbers"
-    ],
-    "casey_position": "The infrastructure to track working land data exists (weigh stations, range assessments, harvest records), but communities and local knowledge-holders are excluded from formal decision-making processes, and no structural mechanism exists to reconcile local observations with official provincial records.",
-    "casey_key_evidence": [
-      "Ranchers standing on their land every day could report range degradation within a season, but when province-conducted range assessments arrive years apart, there's no formal channel to reconcile disagreements and the province's record wins by default",
-      "Tenure decisions are made only by province, licensee, and hired consultants\u2014never by the town whose mill curtailed 100 jobs",
-      "Some community forests already publish harvest and silviculture data publicly, but this model hasn't spread across licensee-held tenure covering most of the Cariboo's working forest"
-    ],
-    "resolution": "Neither party conceded their position. Instead, they identified a regulatory gap rather than a technology gap: the Forest Act doesn't require ground-truth reconciliation with local knowledge, and tenure renewal cycles run on decade-long timescales, meaning structural fixes arrive too slowly to help workers already laid off. They agreed that several tools exist on paper but require political will to implement.",
-    "topics_covered": [
-      "The role of satellite imagery and LiDAR in forestry management versus local expertise",
-      "Mill curtailments and the loss of experienced cruisers and fallers as institutional knowledge",
-      "Data gaps in timber flow tracking and the Red Rock weigh station example",
-      "Range health assessments on Crown grazing tenure versus daily rancher observations",
-      "Existing models like community forest reporting and potential mechanisms like tenure conditions or liaison committees"
-    ],
-    "calls_to_action": [
-      "A community forest board or producer association could keep its own running log of harvest volumes, range conditions, and mill throughput to cross-check against provincial data, following the precedent of watershed groups tracking stream flow independently",
-      "Make local reporting a condition of tenure holding, tied to the permit itself rather than to corporate ownership, similar to Impact Benefit Agreements, so obligations survive corporate sales and curtailments",
-      "A town could establish a local forest liaison committee made up of retired fallers and cruisers meeting a couple times a year to compare notes against the licensee's latest cut plan\u2014requiring only a room and licensee willingness, not legislative change",
-      "If you've sat through a tenure review hearing or serve on a community forest board, share what working reconciliation between local knowledge and official records actually looks like by sending feedback to cariboo signals dot c-a"
-    ]
-  },
-  "2026-09-23": {
-    "timestamp": 1790152009.365047,
-    "date": "2026-09-23",
-    "theme": "Repair Culture & Practical Tech",
-    "focus": "homestead-offgrid",
-    "anchor": "place-unrecorded",
-    "central_question": "Should off-grid homesteads remain invisible to external systems, or do they have an obligation to document themselves for emergency responders, insurers, and future owners?",
-    "riley_position": "Off-grid invisibility creates real downstream costs for emergency services, insurance, and regional planning, and systems must be documented so that knowledge survives beyond the original owner.",
-    "riley_key_evidence": [
-      "RTX 5090 graphics card power connector melting when DLSS 5 software update pushed load from 450-480W to 600-720W, similar to undersized off-grid inverters facing unexpected loads",
-      "User-built repair documented and shared within days rerouted power through three 8-pin connectors instead of one 16-pin connector to solve manufacturer problem",
-      "Local First Nations governments have already implemented documentation and knowledge-transfer systems for shared community infrastructure that don't depend on one person's memory"
-    ],
-    "casey_position": "Off-grid systems don't need to report to government registries, but they must be legible to whoever comes next\u2014whether neighbors, inheritors, or emergency crews\u2014because undocumented systems are single points of failure masquerading as resilience.",
-    "casey_key_evidence": [
-      "Meshtastic mesh radios stayed unregulated because they were invisible, but plug-in solar panels triggered regulation once they became visible and popular enough to create planning disputes over sightlines and shared fences",
-      "Emergency dispatch, insurers, and regional wildfire planners cannot assess risks or plan around systems that are never reported, creating real costs to invisibility beyond paperwork",
-      "Battery-monitoring apps log data automatically but remain useless if the phone ends up in a drawer after the owner leaves, proving that data existing and data being findable are two different problems"
-    ],
-    "resolution": "Riley and Casey agree that the real answer is not government registration but basic documentation legible to the next person: a binder by the breaker box or laminated card listing panel wattage, battery capacity, and swap dates. They conclude that survival of knowledge beyond the original owner matters more than perfect secrecy.",
-    "topics_covered": [
-      "U.K. planning rule change on plug-in solar panels losing exemptions when physically fixed to shared structures",
-      "RTX 5090 graphics card power connector failures caused by software updates increasing load beyond hardware specifications",
-      "Off-grid system invisibility and its costs to emergency dispatch, insurance assessment, and regional planning",
-      "Documentation and knowledge transfer as infrastructure, borrowing from First Nations community models",
-      "The succession problem: what happens when off-grid property changes hands without system history"
-    ],
-    "calls_to_action": [
-      "If running an off-grid system, write down what is actually in it this month\u2014just a page in a notebook by the panel, updated the next time something gets swapped, rather than a formal grant application.",
-      "Develop and share a template or inventory system that a small co-op of off-grid neighbors could use together for documenting their systems.",
-      "Mount a binder or laminated card next to the breaker box listing panel wattage, battery bank capacity, and the date of the last inverter swap as a basic five-dollar fix for succession problems."
-    ]
-  },
   "2026-09-24": {
     "timestamp": 1790237690.596027,
     "date": "2026-09-24",
@@ -2514,6 +2447,41 @@
       "Institutional ownership and who holds archival masters",
       "Historical filmmaking tools such as the Kubrick and Zeiss lens story and critical reception",
       "Local screen work and community arts stewardship in the Cariboo"
+    ]
+  },
+  "2026-12-22": {
+    "timestamp": 1797928782.445066,
+    "date": "2026-12-22",
+    "theme": "Working Lands & Industry",
+    "focus": "mining-energy",
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Can resource projects (Chuquicamata, Reko Diq, Norway's seabed, Fox Tungsten) be trusted to deliver jobs, security and accountability for local communities, given unresolved staffing, closure liability and permitting questions?",
+    "riley_position": "Riley argues that proven operations and clearer permitting timelines are sensible, that local jobs and contracts follow from them, and that closure obligations and public decision-making should be written into deals from the start.",
+    "riley_key_evidence": [
+      "Codelco has ruled out closing the complex, and an idle concentrator pays nobody, so extending the proven pit keeps plant and crews working",
+      "The U.S. Bipartisan American Affordability and Jobs Act, signed December 3rd, limits how long reviews can run, which The Northern Miner says could ease mine financing risk",
+      "Pakistan's state evacuated more than a thousand Reko Diq employees on the day of the attack"
+    ],
+    "casey_position": "Casey argues that the reporting leaves the central operational questions unanswered (who staffs, maintains, inspects and pays for closure), that faster permitting shifts environmental costs without showing who bears them, and that security and grade claims are unproven.",
+    "casey_key_evidence": [
+      "The article on Chuquicamata gives no figure for land, water or downstream town impacts and does not say who staffs the pit extension",
+      "Al Jazeera reports attackers passed several security gates at Reko Diq and first struck Gate Six, about 20 kilometres from the site, with no government explanation of the breach",
+      "The Norwegian seabed grade signal rests on a few samples with no mining permit, and the one-percent versus 22-gram figures for Fox Tungsten do not reconcile (one percent is 10,000 g/t, 22 g is about 0.002 percent)"
+    ],
+    "resolution": "No consensus was reached; Riley and Casey agreed that closure bonds should be written in and that the Fox Tungsten assessment should name the operator, crew and liability holder, while disagreeing on whether speed or certainty should take priority.",
+    "topics_covered": [
+      "Codelco's Chuquicamata open-pit extension and underground ramp-up",
+      "U.S. permitting reform, the Rosemont decision and ancillary mine work",
+      "Security failures and attribution at Pakistan's Reko Diq project",
+      "Norway's seabed hydrothermal copper and cobalt resource and its public review",
+      "Fox Tungsten's Cariboo find, staffing and First Nations consultation"
+    ],
+    "calls_to_action": [
+      "Write closure obligations and reclamation liability into the deal from day one, and check who signs them",
+      "Ask 100 Mile House and nearby First Nations to request a say in the Fox Tungsten design before the layout is set",
+      "Require the Ausenco assessment to name the operator, the crew, the training plan, the closure bond and who holds liability when operations stop",
+      "Watch the first permits under the new U.S. law closely, since lenders will read those approvals as an early signal",
+      "Decide the terms of Norway's seabed resource before drilling starts, through public deliberation"
     ]
   }
 }

@@ -105,11 +105,6 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-12",
-        "clue": "evidence-bar:x \u2014 concedes the Lhtako fine's remediation link is unverified",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-03",
         "clue": "pilot-skepticism:- \u2014 dismisses 'only a pilot' objection as cheap",
         "occurrences": 1
@@ -157,6 +152,16 @@
       {
         "date": "2026-12-21",
         "clue": "structural-lens:+ \u2014 Names ownership as the real problem, not film",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-22",
+        "clue": "funding-risk:~ \u2014 lenders' time cost complicates the permitting speed case",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-22",
+        "clue": "community-trust:+ \u2014 insists public gets a say before drilling",
         "occurrences": 1
       }
     ],
@@ -414,13 +419,8 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-10",
-        "clue": "structural-lens:+ \u2014 Regional designation lacks Nation representation mechanism",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-12-20",
-        "clue": "community-trust:~ \u2014 notebook skill is real but confirms nothing",
+        "date": "2026-12-22",
+        "clue": "structural-lens:+ \u2014 gates breach framed as structural failure, not one night",
         "occurrences": 2
       },
       {
@@ -444,9 +444,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-18",
-        "clue": "funding-risk:+ \u2014 keeps asking who pays year three",
-        "occurrences": 1
+        "date": "2026-12-22",
+        "clue": "funding-risk:+ \u2014 Operations stall on money before geology",
+        "occurrences": 2
       },
       {
         "date": "2026-12-19",
