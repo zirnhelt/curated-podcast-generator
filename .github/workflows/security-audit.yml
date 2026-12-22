@@ -10,6 +10,7 @@ on:
     paths:
       - '**.py'
       - 'requirements.txt'
+      - 'requirements-lock.txt'
       - '.github/workflows/**.yml'
       - '**.html'
   pull_request:
@@ -55,8 +56,12 @@ jobs:
       # ── 1. Dependency CVE scan ───────────────────────────────────────────────
       - name: pip-audit (known CVEs in dependencies)
         run: |
-          # TEMPORARY, expires after 2026-12-23: CVE-2026-137940 (pillow 13.0.0,
-          # pulled in unpinned by requirements.txt) has no fixed version yet.
+          # Audit the lock: it is what every workflow installs. requirements.txt
+          # resolves to newer versions than production runs. pip-audit skips
+          # spoken-numbers (a git pin, not on PyPI) without failing.
+          #
+          # TEMPORARY, expires after 2026-12-23: CVE-2026-137940 (pillow 13.0.0)
+          # has no fixed version yet.
           # After the expiry this step runs without the exemption and fails
           # again. Remove it once pillow is pinned to a fixed release.
           if [ "$(date -u +%F)" \< "2026-12-24" ]; then
@@ -64,7 +69,7 @@ jobs:
           else
             IGNORE=""
           fi
-          pip-audit -r requirements.txt $IGNORE
+          pip-audit -r requirements-lock.txt $IGNORE
 
       # ── 2. Static analysis for common Python security issues ─────────────────
       - name: bandit (Python static security analysis)
