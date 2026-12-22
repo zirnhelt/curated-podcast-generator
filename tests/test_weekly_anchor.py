@@ -174,6 +174,33 @@ class TestSelectAnchor:
         anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient())
         assert anchor["id"] == "id-pinned"
 
+    def test_the_producers_pin_wins_over_pool_order(self, monkeypatch):
+        """2026-12-20: next week's case is floated on Friday and the approved one pinned."""
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {
+            "pool": [_case("ordinary"), _case("chosen")],
+            "pins": {"2026-W34": {"case": "id-chosen"}}})
+        anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient())
+        assert anchor["id"] == "id-chosen"
+        assert not wa.drain_degradations()
+
+    def test_an_ineligible_pin_degrades_and_the_automatic_pick_stands(self, monkeypatch):
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {
+            "pool": [_case("ordinary"), _case("other")],
+            "pins": {"2026-W34": {"case": "id-gone"}}})
+        anchor = wa.select_anchor(date(2026, 8, 17), client=FakeClient())
+        assert anchor["id"] in ("id-ordinary", "id-other")
+        assert any("id-gone" in d for d in wa.drain_degradations())
+
+    def test_candidates_for_next_week_follow_pick_order_and_write_nothing(self, monkeypatch, tmp_path):
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"pool": [
+            _case("old", date_="2026-08-01"), _case("new", date_="2026-08-12"),
+            _case("later", pin_week="2026-W40")]})
+        state_file = tmp_path / "weekly_anchor_state.json"
+        monkeypatch.setattr(wa, "ANCHOR_STATE_FILE", state_file)
+        ids = [c["id"] for c in wa.candidates_for_week(date(2026, 8, 17), 3)]
+        assert ids == ["id-new", "id-old"]  # freshest first; a future pin waits its week
+        assert not state_file.exists()
+
     def test_seeded_config_pool_is_empty_since_the_case_format(self):
         """The W33-W48 abstract questions retired; cases come from citations."""
         from config_loader import load_weekly_anchors_config
@@ -561,6 +588,18 @@ class TestLens:
 
     def test_weeks_before_the_epoch_still_rotate(self):
         assert wa.lens_for_week(wa.LENS_EPOCH - timedelta(weeks=1))["id"] == "l2"
+
+    def test_a_pinned_lens_replaces_the_rotation_for_its_week(self, monkeypatch):
+        lenses = [{"id": "upkeep", "question": "Who keeps it running?"},
+                  {"id": "money", "question": "Who pays?"}]
+        monday = date(2026, 12, 28)
+        week = wa.iso_week_key(monday)
+        monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {"lenses": lenses, "pins": {}})
+        rotated = wa.lens_for_week(monday)["id"]
+        other = "money" if rotated == "upkeep" else "upkeep"
+        monkeypatch.setattr(wa, "load_weekly_anchors_config",
+                            lambda: {"lenses": lenses, "pins": {week: {"lens": other}}})
+        assert wa.lens_for_week(monday + timedelta(days=3))["id"] == other
 
     def test_no_lenses_means_no_lens(self, monkeypatch):
         monkeypatch.setattr(wa, "load_weekly_anchors_config", lambda: {})

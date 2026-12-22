@@ -996,6 +996,19 @@ counts, so it aired and `script/cold-open-greeting` degraded. `COLD_OPEN_FRESH_G
 quotes those first words ("good to", are taken: start with other words). They are the teaser's
 own words, not a past greeting, so the 12-09 rule holds. No new call.
 
+## Next week's topic is floated on Friday (2026-12-20, the producer's call on 12-18's note)
+
+On 12-18 the week's running case (the Quesnel pulp mill) got its required status line in a
+wildfire and water deep dive and sounded forced; #676 has since moved the case into its own beat.
+The producer also asked to choose next week's topic, the way PRs are approved: floated on Friday,
+with Saturday as the backup. `weekly_anchor.py --candidates N` lists next week's lens and its top
+N eligible cases in pick order, writing nothing; the roadmap fixer posts them as a Proposals item.
+An approval (or a comment naming another candidate) becomes a pin in `config/weekly_anchors.json`
+→ `pins` (`{"<ISO week>": {"case": <id>, "lens": <id>}}`), committed by the fixer. On the week's
+first run `_pick` takes the pinned case when it is eligible and `lens_for_week` the pinned lens;
+a pinned case that is no longer eligible `degrade()`s and the automatic pick stands. No pin, no
+change. No API call.
+
 ## Technical stories in plain language (2026-12-03, the producer's call)
 
 With the Repair-day floor the producer asked for the deeply technical stories to be told in more
