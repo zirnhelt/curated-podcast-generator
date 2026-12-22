@@ -10,6 +10,7 @@ on:
     paths:
       - '**.py'
       - 'requirements.txt'
+      - 'requirements-lock.txt'
       - '.github/workflows/**.yml'
       - '**.html'
   pull_request:
@@ -55,6 +56,10 @@ jobs:
       # ── 1. Dependency CVE scan ───────────────────────────────────────────────
       - name: pip-audit (known CVEs in dependencies)
         run: |
+          # Audit the lock: it is what every workflow installs. requirements.txt
+          # resolves to newer versions than production runs. pip-audit skips
+          # spoken-numbers (a git pin, not on PyPI) without failing.
+          #
           # TEMPORARY, expires after 2027-01-06: CVE-2026-137940 (ImageMath crash,
           # pillow 13.0.0) has no fixed version yet. Nothing here uses ImageMath.
           # After the expiry this step runs without the exemption and fails
@@ -64,7 +69,7 @@ jobs:
           else
             IGNORE=""
           fi
-          pip-audit -r requirements.txt $IGNORE
+          pip-audit -r requirements-lock.txt $IGNORE
 
       # ── 2. Static analysis for common Python security issues ─────────────────
       - name: bandit (Python static security analysis)
