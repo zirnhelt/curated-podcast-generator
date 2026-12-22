@@ -624,6 +624,47 @@ jobs:
           keep_files: true
           commit_message: 'Daily podcast deployment - ${{ github.run_id }}'
 
+      # gh-pages keeps a rolling week of episode audio as a fallback. R2 holds
+      # the full archive, and the custom domain serves from R2, so older MP3s
+      # are pruned here after each deploy. Only podcast_audio_* is touched:
+      # bespoke audio and root-level files stay. Best-effort: a failure here
+      # warns and never fails the episode.
+      - name: Check out gh-pages for pruning
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: pages
+          fetch-depth: 1
+
+      - name: Prune gh-pages audio to the newest 7 episodes
+        id: prune
+        continue-on-error: true
+        working-directory: pages
+        run: |
+          shopt -s nullglob
+          # ISO dates sort chronologically, so the glob order is oldest first.
+          files=(podcasts/podcast_audio_*.mp3)
+          n=${#files[@]}
+          if [ "$n" -le 7 ]; then
+            echo "$n episode(s) on gh-pages; nothing to prune"
+            exit 0
+          fi
+          for f in "${files[@]:0:n-7}"; do
+            rm -f -- "$f"
+            echo "pruned $f"
+          done
+
+      - name: Commit the pruned audio
+        if: steps.prune.outcome == 'success'
+        continue-on-error: true
+        uses: ./.github/actions/commit-push
+        with:
+          working-directory: pages
+          branch: gh-pages
+          message: Prune gh-pages audio to the newest 7 - ${{ github.run_id }}
+          paths: podcasts/podcast_audio_*.mp3
+
       # Video is strictly additive and runs LAST, only after the episode has
       # been committed and deployed to Pages, and only when this run actually
       # generated a new episode (fallback cron runs that skipped generation
