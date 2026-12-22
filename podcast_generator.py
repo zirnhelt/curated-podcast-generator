@@ -6291,8 +6291,11 @@ COLD_OPEN_RETRY_ABOVE_WORDS = 75
 COLD_OPEN_SHORTER = "\n\nYour teaser ran {words} words. Write it again in 45-70 words, keeping its hook."
 # The retry names only what this teaser said, never a past greeting: a quoted one
 # is something to copy (2026-12-09). It restates the length and asks for one detail:
-# on 2026-12-12 "a detail from today's stories" came back as 84 words of them.
+# on 2026-12-12 "a detail from today's stories" came back as 84 words of them. It names
+# the teaser's own first words too: on 2026-12-22 the retry dropped "a crisp Friday
+# morning" and kept "Good to have you", the two words the check counts.
 COLD_OPEN_FRESH_GREETING = ("\n\nYour teaser opened \"{opening}\", the way a teaser this week already opened. "
+                            "Its first words, \"{head}\", are taken: start with other words. "
                             "Write it again in 45-70 words, with a greeting built on one detail from today's "
                             "stories rather than the weather or the region's name, keeping its hook. One "
                             "detail, not a list: name the story or two as briefly as before.")
@@ -6405,7 +6408,9 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
                 # 98-word draft got the plain shorter try instead, and that came back
                 # with the repeated greeting, which aired.
                 print(f"  ⚠️  Cold open repeats a recent greeting ({repeated!r}) — asking once more")
-                content = prompt + COLD_OPEN_FRESH_GREETING.format(opening=_cold_open_greeting(text))
+                greeting = _cold_open_greeting(text)
+                content = prompt + COLD_OPEN_FRESH_GREETING.format(
+                    opening=greeting, head=" ".join(greeting.split()[:COLD_OPEN_GREETING_WORDS]))
                 continue
             if attempt == 1 and COLD_OPEN_RETRY_ABOVE_WORDS < word_count <= COLD_OPEN_MAX_WORDS:
                 print(f"  ⚠️  Cold open long ({word_count} words) — asking once for a shorter one")
