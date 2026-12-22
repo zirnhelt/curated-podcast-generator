@@ -46,6 +46,7 @@ from config_loader import (
     private_path,
     HAIKU_MODEL,
     SONNET_MODEL,
+    quick_call,
     thinking_off,
     load_podcast_config,
     load_hosts_config,
@@ -511,17 +512,20 @@ def _log_api_call(service: str, unit: str, count: int) -> None:
 
 
 # USD per million tokens (input, output, cache read), first-party list prices
-# checked 2026-11-21. Cache writes are 1.25x input (5-minute TTL — the only one
+# checked 2026-12-22. Cache writes are 1.25x input (5-minute TTL — the only one
 # this pipeline uses); the Batch API halves every line. Longest prefix wins, so
 # claude-opus-5-5 is not priced as claude-opus-5, nor claude-sonnet-5-5 as
-# claude-sonnet-5: the 5.5 models read cache at 0.05x input, the rest at 0.1x.
+# claude-sonnet-5: 5.5 and 5.6 Sonnet and Opus read cache at 0.05x input, the
+# rest at 0.1x.
 _CLAUDE_PRICES = {
     "claude-haiku-4-5": (1.0, 5.0, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.01),
     "claude-sonnet-5": (2.0, 10.0, 0.20),
     "claude-sonnet-5-5": (2.0, 10.0, 0.10),
+    "claude-sonnet-5-6": (2.0, 10.0, 0.10),
     "claude-opus-5": (5.0, 25.0, 0.50),
     "claude-opus-5-5": (4.0, 20.0, 0.20),
+    "claude-opus-5-6": (4.0, 20.0, 0.20),
 }
 # Haiku 5.5 bills a call whose prompt (fresh + cached) passes 100K tokens on a
 # second rate card, 5x the first: (prompt threshold, multiplier).
@@ -657,7 +661,7 @@ def create_message(client, stream=False, **kwargs):
     return send_claude(client, stream=stream, **kwargs)
 
 
-# A decline from a newer model is retried once on the model it replaced. Sonnet
+# A decline from a newer model is retried once on an older one. Sonnet
 # 5.5 declines in categories Sonnet 5 does not ("general_harms" among them) and
 # Opus 5.5 adds a biology classifier, while the show reads crime, election and
 # health news every week. The API's server-side `fallbacks` option does not
@@ -665,8 +669,11 @@ def create_message(client, stream=False, **kwargs):
 # category. The predecessor cannot read the newer model's thinking blocks; the
 # API drops them unbilled, which is fine for a one-off retry. Haiku 5.5 has no
 # server-side fallback at all and took over the Sonnet roles from Sonnet 5, so
-# that is where its declines go.
+# that is where its declines go. The 5.6 models skip 5.5, which has the same
+# classifiers and would likely decline the same story again.
 _REFUSAL_FALLBACK = {
+    "claude-sonnet-5-6": "claude-sonnet-5",
+    "claude-opus-5-6": "claude-opus-5",
     "claude-sonnet-5-5": "claude-sonnet-5",
     "claude-opus-5-5": "claude-opus-5",
     "claude-haiku-5-5": "claude-sonnet-5",
@@ -689,6 +696,9 @@ STREAM_ABOVE_MAX_TOKENS = 16000
 def send_claude(client, stream=False, **kwargs):
     """One Claude call, streamed or not, with the refusal retry above.
 
+    A 5.6 reply that never matched its schema (`_schema_failed`) is sent once more
+    first; if the second fails too, `_truncated` tells the caller to discard it.
+
     A decline is a normal 200 with stop_reason "refusal" and no text, so without
     this it reads downstream as an empty answer: a skipped cold open, an
     unpolished script, or no episode. Every decline is degrade()d, retried or not.
@@ -702,6 +712,10 @@ def send_claude(client, stream=False, **kwargs):
         return client.messages.create(**params)
 
     response = send(kwargs)
+    if _schema_failed(response):
+        _log_claude_usage(response)  # billed; the caller logs only what it gets back
+        degrade("claude/schema", f"{kwargs.get('model')} never matched the schema; sent again")
+        response = send(kwargs)
     if getattr(response, "stop_reason", None) != "refusal":
         return response
 
@@ -781,15 +795,22 @@ def _debate_summary_schema(with_calls_to_action: bool) -> dict:
     }
 
 
+def _schema_failed(response) -> bool:
+    """True when a 5.6 model gave up on the requested schema: a billed 200 whose
+    JSON may be cut short or empty. Sending it again can succeed."""
+    return getattr(response, "stop_reason", None) == "schema_enforcement_failed"
+
+
 def _truncated(response) -> bool:
-    """True when the response was cut off by the max_tokens budget.
+    """True when the response was cut off: by the max_tokens budget, or by a
+    schema it never matched.
 
     Adaptive thinking shares max_tokens with the output, so a heavy prompt can
     silently truncate the answer mid-sentence — callers must treat that as a
     failure, never as a usable result (2026-07-06 shipped a 7-minute episode
     because nobody checked this).
     """
-    return getattr(response, "stop_reason", None) == "max_tokens"
+    return getattr(response, "stop_reason", None) == "max_tokens" or _schema_failed(response)
 
 # The pipeline renders at roughly 140-155 spoken words/minute (2026-07-08:
 # 2,212 words shipped 14:07; 2026-07-04: 3,423 words shipped 26:00). The show's
@@ -3658,8 +3679,9 @@ def _run_agentic_loop(client, model, system_prompt, user_content, tools, tool_ex
     Repeatedly calls client.messages.create, executing any requested tools via
     tool_executors and feeding the results back as tool_result blocks, until
     the model stops requesting tools (stop_reason != "tool_use") or
-    max_iterations is reached. On the final iteration, tools are withheld so
-    the model is forced to produce a text response.
+    max_iterations is reached. On the final iteration `tool_choice: none` forces
+    a text response. `tools` never changes: the 5.6 models answer a request whose
+    tools or earlier turns were edited mid-conversation with a 400.
 
     A truncated final-iteration response (thinking ate the shared max_tokens
     budget — see create_message docstring) gets one retry with 1.5x the
@@ -3681,7 +3703,8 @@ def _run_agentic_loop(client, model, system_prompt, user_content, tools, tool_ex
     ]}]
 
     for iteration in range(max_iterations):
-        available_tools = tools if iteration < max_iterations - 1 else []
+        last_turn = ({"tool_choice": {"type": "none"}}
+                     if tools and iteration == max_iterations - 1 else {})
 
         def call(tokens, **overrides):
             return api_retry(lambda: create_message(
@@ -3689,8 +3712,9 @@ def _run_agentic_loop(client, model, system_prompt, user_content, tools, tool_ex
                 model=model,
                 max_tokens=tokens,
                 system=cached_system,
-                tools=available_tools,
+                tools=tools,
                 messages=messages,
+                **last_turn,
                 **overrides,
             ))
 
@@ -5325,6 +5349,11 @@ def collect_batch_results(batch_id):
                     degrade("claude/refusal",
                             f"batch {custom_id} declined on {getattr(message, 'model', '?')} "
                             f"({_refusal_category(message)})")
+                # Empty text sends the caller to its real-time fallback, which is
+                # the resend a schema failure needs.
+                if _schema_failed(message):
+                    results[custom_id] = {"text": "", "truncated": False}
+                    continue
                 results[custom_id] = {
                     "text": message_text(message),
                     "truncated": _truncated(message),
@@ -6351,8 +6380,7 @@ def generate_cold_open(script: str, theme_name: str, focus: dict | None = None,
             response = api_retry(lambda: send_claude(
                 client,
                 model=COLD_OPEN_MODEL,
-                max_tokens=300,
-                thinking=thinking_off(COLD_OPEN_MODEL),
+                **quick_call(COLD_OPEN_MODEL, 300),
                 messages=[{"role": "user", "content": content}]
             ))
             _log_claude_usage(response)
@@ -8552,8 +8580,7 @@ def repair_roundup_order(script: str, ordered_articles: list,
         response = api_retry(lambda: send_claude(
             client,
             model=POLISH_MODEL,
-            max_tokens=4000,
-            thinking=thinking_off(POLISH_MODEL),
+            **quick_call(POLISH_MODEL, 4000),
             messages=[{"role": "user", "content": prompt}],
         ))
         _log_claude_usage(response)

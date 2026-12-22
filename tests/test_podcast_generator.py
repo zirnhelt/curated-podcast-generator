@@ -715,9 +715,18 @@ class TestRunAgenticLoop:
 
         assert result is None
         assert client.messages.stream.call_count == 2
-        # Final iteration should be called without tools, forcing a text response
-        final_call_kwargs = client.messages.stream.call_args_list[-1].kwargs
-        assert final_call_kwargs["tools"] == []
+        # tool_choice forces the final text; dropping `tools` would be a history
+        # edit, which the 5.6 models answer with a 400.
+        first, final = (c.kwargs for c in client.messages.stream.call_args_list)
+        assert "tool_choice" not in first
+        assert final["tool_choice"] == {"type": "none"}
+        assert final["tools"] == first["tools"] == [{"name": "web_search"}]
+
+    def test_no_tool_choice_without_tools(self):
+        client = _stream_client([_response("end_turn", [_text_block("done")])])
+        assert _run_agentic_loop(client, "test-model", "s", "u", tools=[],
+                                 tool_executors={}, max_iterations=1) == "done"
+        assert "tool_choice" not in client.messages.stream.call_args.kwargs
 
     def test_returns_none_on_api_error(self):
         client = MagicMock()
@@ -837,6 +846,8 @@ class TestLogClaudeUsage:
     def test_longest_prefix_wins(self):
         import podcast_generator as pg
         assert pg._claude_price("claude-opus-5-5") == (4.0, 20.0, 0.20)
+        assert pg._claude_price("claude-opus-5-6") == (4.0, 20.0, 0.20)
+        assert pg._claude_price("claude-sonnet-5-6") == (2.0, 10.0, 0.10)
         assert pg._claude_price("claude-opus-5") == (5.0, 25.0, 0.50)
         # Sonnet 5.5 reads cache at half Sonnet 5's rate (pricing page, 2026-11-21).
         assert pg._claude_price("claude-sonnet-5-5") == (2.0, 10.0, 0.10)
@@ -945,6 +956,39 @@ class TestRefusalRetry:
         pg.create_message(client, model="claude-opus-5-5", max_tokens=10, messages=[])
 
         assert client.messages.create.call_args_list[1].kwargs["model"] == "claude-opus-5"
+
+    @pytest.mark.parametrize("model, fallback", [
+        ("claude-sonnet-5-6", "claude-sonnet-5"), ("claude-opus-5-6", "claude-opus-5")])
+    def test_5_6_declines_skip_5_5(self, _quiet, model, fallback):
+        import podcast_generator as pg
+        client = self._client(self._refusal(), _response("end_turn", [_text_block("ok")]))
+        pg.create_message(client, model=model, max_tokens=10, messages=[])
+        assert client.messages.create.call_args_list[1].kwargs["model"] == fallback
+
+    def test_a_schema_failure_is_sent_once_more(self, _quiet):
+        import podcast_generator as pg
+        failed = _response("schema_enforcement_failed", [_text_block('{"a"')])
+        ok = _response("end_turn", [_text_block("{}")])
+        client = self._client(failed, ok)
+        assert pg.send_claude(client, model="claude-sonnet-5-6", max_tokens=10, messages=[]) is ok
+        assert [name for name, _ in _quiet] == ["claude/schema"]
+
+        client = self._client(failed, failed)
+        again = pg.send_claude(client, model="claude-sonnet-5-6", max_tokens=10, messages=[])
+        assert client.messages.create.call_count == 2
+        assert pg._truncated(again)   # so callers discard it
+
+    def test_a_batch_schema_failure_comes_back_empty(self, _quiet, monkeypatch):
+        """Empty text is what sends the storyboard to its real-time fallback."""
+        from types import SimpleNamespace
+        import podcast_generator as pg
+        client = MagicMock()
+        client.messages.batches.results.return_value = [SimpleNamespace(
+            custom_id="storyboard", result=SimpleNamespace(
+                type="succeeded",
+                message=_response("schema_enforcement_failed", [_text_block('{"a"')])))]
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: client)
+        assert pg.collect_batch_results("b") == {"storyboard": {"text": "", "truncated": False}}
 
     def test_decline_without_a_fallback_is_still_recorded(self, _quiet):
         import podcast_generator as pg

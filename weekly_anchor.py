@@ -55,7 +55,7 @@ from config_loader import (
     load_prompts_config,
     load_weekly_anchors_config,
     message_text,
-    thinking_off,
+    quick_call,
 )
 
 # ponytail: MEMORY_DIR mirrors psa_selector — a future multi-tenant deployment
@@ -344,10 +344,8 @@ def _call_claude(client, prompt: str, max_tokens: int, schema: dict, log_usage=N
         # A seven-line JSON answer does not need the reasoning budget.
         response = client.messages.create(
             model=ANCHOR_MODEL,
-            max_tokens=max_tokens,
             messages=[{"role": "user", "content": prompt}],
-            output_config=json_output_config(schema),
-            thinking=thinking_off(ANCHOR_MODEL),
+            **quick_call(ANCHOR_MODEL, max_tokens, json_output_config(schema)),
         )
         if log_usage:
             usage = getattr(response, "usage", None)

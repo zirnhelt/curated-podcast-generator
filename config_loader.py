@@ -53,6 +53,13 @@ HAIKU_MODEL = os.getenv("CLAUDE_HAIKU_MODEL") or "claude-haiku-5-5"
 SONNET_MODEL = os.getenv("CLAUDE_SONNET_MODEL") or HAIKU_MODEL
 
 
+# Models that answer every "thinking off" setting with a 400.
+_ALWAYS_THINKS = ("claude-opus-5-5", "claude-opus-5-6", "claude-sonnet-5-6")
+# Extra max_tokens for a small call on one of them, since thinking shares the
+# budget with the answer. Only what is used is billed.
+THINKING_HEADROOM = 4000
+
+
 def thinking_off(model: str) -> dict:
     """The lowest thinking setting `model` accepts, for small structured calls.
 
@@ -61,11 +68,30 @@ def thinking_off(model: str) -> dict:
     400 and offers {"type": "between_tools"} instead: no extended thinking,
     effort `high` or below, and no other field inside `thinking`. Only Sonnet
     5.5 accepts between_tools, so the choice has to follow the model, never be
-    hard-coded.
+    hard-coded. Opus 5.5 and the 5.6 models can't turn thinking off at all:
+    they get adaptive, and need the low effort and headroom `quick_call` adds.
     """
+    if model.startswith(_ALWAYS_THINKS):
+        return {"type": "adaptive"}
     if model.startswith("claude-sonnet-5-5"):
         return {"type": "between_tools"}
     return {"type": "disabled"}
+
+
+def quick_call(model: str, max_tokens: int, output_config: dict | None = None) -> dict:
+    """The thinking, budget and output kwargs of a small call that needs no reasoning.
+
+    Where thinking can be turned off, exactly `max_tokens` with it off. Where it
+    can't, the lowest effort plus room to think. Use it for any small call whose
+    model a CLAUDE_*_MODEL variable can point at a Sonnet or an Opus.
+    """
+    kwargs = {"thinking": thinking_off(model), "max_tokens": max_tokens}
+    if model.startswith(_ALWAYS_THINKS):
+        kwargs["max_tokens"] += THINKING_HEADROOM
+        output_config = {"effort": "low", **(output_config or {})}
+    if output_config:
+        kwargs["output_config"] = output_config
+    return kwargs
 
 
 # Lives here for the same reason atomic_write_text does: generate_bespoke and
