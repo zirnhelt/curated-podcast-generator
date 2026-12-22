@@ -60,11 +60,11 @@ jobs:
           # resolves to newer versions than production runs. pip-audit skips
           # spoken-numbers (a git pin, not on PyPI) without failing.
           #
-          # TEMPORARY, expires after 2026-12-23: CVE-2026-137940 (pillow 13.0.0)
-          # has no fixed version yet.
+          # TEMPORARY, expires after 2027-01-06: CVE-2026-137940 (ImageMath crash,
+          # pillow 13.0.0) has no fixed version yet. Nothing here uses ImageMath.
           # After the expiry this step runs without the exemption and fails
           # again. Remove it once pillow is pinned to a fixed release.
-          if [ "$(date -u +%F)" \< "2026-12-24" ]; then
+          if [ "$(date -u +%F)" \< "2027-01-07" ]; then
             IGNORE="--ignore-vuln CVE-2026-137940"
           else
             IGNORE=""
