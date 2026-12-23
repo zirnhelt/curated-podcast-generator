@@ -314,6 +314,97 @@ def _sunday_focus(slug):
     raise AssertionError(slug)
 
 
+class TestThinFocusSwitchesOnFocusFit:
+    """Episode note 2026-12-21 (approved 2026-12-23): Film & Screen kept the day on 2
+    theme matches and 2 bonus ones while an archiving thread, stronger under Visual
+    Arts & Heritage, aired in the roundup. No keyword of that focus named it."""
+
+    CYCLE = ["film-screen", "music-performance", "visual-arts-heritage",
+             "words-journalism", "small-town-journalism"]
+
+    def _dec21(self):
+        theme = [_story("[Open Culture] How Kubrick shot a film by candlelight", raw=70),
+                 _story("[CBC Arts] A civil servant turned improv into a film career", raw=66),
+                 _story("[NYT] Looted negatives return to the paper that lost them", raw=80),
+                 _story("[Hyperallergic] When repatriation is used to launder a reputation", raw=78),
+                 _story("[ArchDaily] The Mosul cultural centre reopens its doors", raw=76),
+                 _story("[Open Culture] What really happened to the Library of Alexandria", raw=74)]
+        bonus = [_story("[Variety] A documentary crew follows a ranch family", raw=60, bonus=True),
+                 _story("[IndieWire] A filmmaker's first feature premieres", raw=55, bonus=True)]
+        return theme, bonus
+
+    def _fit(self, pool, vah=0.34, repeat=0.457):
+        # Scores in cycle order; the film stories lean film, the archive ones heritage.
+        lean = {"Kubrick": (0.29, 0.2, 0.25, 0.15, 0.16), "improv": (0.28, 0.21, 0.17, 0.22, 0.23),
+                "documentary": (0.28, 0.2, 0.2, 0.2, 0.2), "filmmaker": (0.28, 0.2, 0.2, 0.2, 0.2),
+                "negatives": (0.21, 0.12, vah, 0.21, 0.21), "repatriation": (0.23, 0.18, vah, 0.23, 0.12),
+                "Mosul": (0.16, 0.15, vah, 0.2, 0.16), "Alexandria": (0.17, 0.14, vah, 0.29, 0.18)}
+        stories = [{"url": a["url"], "scores": list(next(v for k, v in lean.items() if k in a["title"]))}
+                   for a in pool]
+        return {"cycle": self.CYCLE, "stories": stories,
+                "repeat": {slug: {"max": repeat if slug == "visual-arts-heritage" else 0.43,
+                                  "date": "2026-12-07"} for slug in self.CYCLE}}
+
+    def test_the_stronger_thread_takes_the_day(self, monkeypatch):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._dec21()
+        focus, theme_out, bonus_out = pg.pick_focus_for_cluster(
+            cal, 0, theme, bonus, fit=self._fit(theme + bonus))
+        assert focus["slug"] == "visual-arts-heritage"
+        assert focus["cycle_length"] == 5 and focus["index"] == 2
+        tagged = sorted(a["title"][:10] for a in theme_out if a.get("_focus_semantic"))
+        assert tagged == ["[ArchDaily", "[Hyperalle", "[NYT] Loot", "[Open Cult"]
+        assert bonus_out == bonus
+        monkeypatch.setattr(pg, "DEEP_DIVE_PICK_ENABLED", False)
+        monkeypatch.setattr(pg.cohere_enrichment, "rerank_for_deep_dive",
+                            lambda *a, **k: pytest.fail("a second rerank for a found focus"))
+        deep_dive, _ = pg.select_deep_dive_from_feed(
+            theme_out, "Arts, Culture & Digital Storytelling", count=4, focus=focus)
+        assert {a["title"][:10] for a in deep_dive} == set(tagged)
+        assert all(a["_focus_centred"] for a in deep_dive)
+
+    def test_without_fit_the_thin_focus_keeps_the_day(self):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._dec21()
+        focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, bonus)
+        assert focus is cal
+
+    def test_a_thread_not_clearly_stronger_leaves_the_focus(self):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._dec21()
+        focus, _, _ = pg.pick_focus_for_cluster(
+            cal, 0, theme, bonus, fit=self._fit(theme + bonus, vah=0.31))
+        assert focus is cal
+        assert not any("_focus_semantic" in a for a in theme + bonus)
+
+    def test_a_sibling_that_repeats_a_recent_deep_dive_is_vetoed(self):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._dec21()
+        focus, _, _ = pg.pick_focus_for_cluster(
+            cal, 0, theme, bonus, fit=self._fit(theme + bonus, repeat=0.56))
+        assert focus is cal
+
+    def test_a_week_with_its_own_four_matches_is_never_switched(self):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._dec21()
+        theme = theme + [dict(b, _is_bonus=False, _keyword_matches=1) for b in bonus]
+        focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, [], fit=self._fit(theme))
+        assert focus is cal
+
+    def test_a_focus_with_two_matches_and_no_bonus_is_thin_too(self):
+        cal = _monday_focus("film-screen")
+        theme, _ = self._dec21()
+        focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, [], fit=self._fit(theme))
+        assert focus["slug"] == "visual-arts-heritage"
+
+    def test_a_focus_falling_back_to_the_plain_theme_is_not_touched(self):
+        cal = _monday_focus("film-screen")
+        theme, _ = self._dec21()
+        theme = [a for a in theme if "improv" not in a["title"]]
+        focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, [], fit=self._fit(theme))
+        assert focus is cal
+
+
 class TestStarvedFocusReadsItsFeed:
     """Episode note 2026-12-13: Health, Wellness & Aging matched nothing in Sunday's
     science pool while the wellness feed carried that week's dementia stories."""

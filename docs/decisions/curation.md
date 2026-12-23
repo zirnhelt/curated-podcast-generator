@@ -1185,3 +1185,36 @@ the week's own matches, in both pickers) is unchanged, and so is cluster borrowi
 week with two or three matches of its own now keeps its focus instead of falling back, unless a
 sibling reaches four and beats it, or a high-impact story moves it (`pick_focus_for_pool`, which
 needs no sibling count). No API change.
+
+## A thin focus gives the deep dive to a clearly stronger thread (2026-12-23, the producer's call on 12-21's note)
+
+On 2026-12-21 Film & Screen had 2 theme matches and 2 on-charter bonus ones, so it kept the
+day, and the deep dive took four separate film stories. An archiving thread at the 92nd-98th
+percentile aired in the roundup instead: a looted photo archive, the Mosul cultural museum, a
+repatriation story. No Visual Arts & Heritage keyword named any of them, so the keyword sibling
+search never saw it. Focus fit (`focus_fit_shadow`, shadow-only until now) did: that thread's
+top four averaged 0.339 under Visual Arts & Heritage, against Film's 0.288. The producer approved
+the switch phase, built for this case first.
+
+`_focus_fit_switch` now runs inside `pick_focus_for_cluster` when the week's focus would centre
+the deep dive on fewer than `DEEP_DIVE_COUNT` of its own theme matches: keeping the day on its bonus
+stories, or (with no keyword sibling) on the `FOCUS_MIN_MATCHES` it has. Over the on-charter pool,
+each focus's strength is the mean of its top `DEEP_DIVE_COUNT` cosines. A sibling at or over
+`FOCUS_FIT_SWITCH_RATIO` (1.15) times the week's own takes the day, unless its lens sits within
+`FOCUS_FIT_REPEAT_MAX` (0.5) of a deep-dive question from the past 14 days (the design's no-repeat
+veto). Its top stories are tagged `_focus_semantic`, which deep-dive selection already counts and
+ranks as focus matches, with no second rerank. The fit now runs before the pickers.
+
+Both numbers are first guesses from the 13 logged nights (12-09 to 12-23), to be refit once phase
+2's upstream scores exist:
+- **The ratio** fires on 12-21 alone (1.18). 12-20's Sky & Cosmos against Living World is 1.14.
+- **The veto, 0.5,** catches 11 of the 16 nights where a focus's lens met its own past deep dive (0.41-0.65), and 2 of the others (0.53, 0.54).
+- **On 12-14** it vetoes Visual Arts & Heritage, which led 11-30, and Small-Town Journalism keeps the day.
+
+What is untouched:
+- A focus with its own four theme matches.
+- A focus that falls back to the plain theme (12-10, 12-17).
+- A focus moved by keywords or by a high-impact story.
+- A week its own category feed fills.
+
+The fallback case was left out because the approval named a thin focus that keeps the day; extending it is the producer's call. No new API call: the vectors and the one Embed call were already paid for.

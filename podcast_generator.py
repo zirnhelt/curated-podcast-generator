@@ -9205,10 +9205,89 @@ def fetch_focus_supplement(focus: dict | None, known_urls: set, weekday: int,
     return found[:count]
 
 
+# Focus fit, switch (the producer's call on 2026-12-21's note, approved 2026-12-23;
+# design docs/superpowers/specs/2026-12-07-focus-fit-design.md, phase 3, built for
+# the thin-focus case first). On 2026-12-21 Film & Screen kept the day on 2 theme
+# matches and 2 bonus ones, and the deep dive took four separate film stories while
+# an archiving thread (a looted photo archive, the Mosul museum, a repatriation
+# story) aired in the roundup. Focus fit's cosines, shadow-only until now, put that
+# thread under Visual Arts & Heritage at a top-4 mean of 0.339 against Film's 0.288.
+# A week's focus that would centre the deep dive on fewer than DEEP_DIVE_COUNT of its
+# own theme matches now gives the day to the sibling whose top-4 mean is at least
+# FOCUS_FIT_SWITCH_RATIO times its own, unless that sibling's lens sits within
+# FOCUS_FIT_REPEAT_MAX of a deep-dive question from the past FOCUS_FIT_REPEAT_DAYS
+# (the design's no-repeat veto). Both are first guesses from the 13 logged nights
+# (12-09..12-23), until phase 2's upstream scores let them be fitted: the ratio fires
+# on 12-21 alone, and 0.5 vetoes 11 of the 16 same-subject repeats and 2 of the
+# others. A focus that falls back to the plain theme is not touched.
+FOCUS_FIT_SWITCH_RATIO = 1.15
+FOCUS_FIT_REPEAT_MAX = 0.5
+
+
+def _focus_fit_switch(focus: dict, weekday: int, fit: dict | None, pool: list,
+                      count: int = DEEP_DIVE_COUNT) -> tuple[dict, list] | None:
+    """(sibling focus, its top `count` stories) when focus fit finds a clearly
+    stronger thread in `pool` under a sibling that is not a repeat; else None.
+
+    `fit` is `focus_fit_shadow`'s record; `pool` is the on-charter candidates.
+    The stories are tagged `_focus_semantic` with their cosine, which deep-dive
+    selection counts as a focus match and ranks by, as it does Cohere's rerank.
+    """
+    slugs = (fit or {}).get('cycle') or []
+    if not slugs or focus.get('slug') not in slugs:
+        return None
+    by_url = {a.get('url'): a for a in pool}
+    scored = [(by_url[s['url']], s['scores']) for s in fit.get('stories', [])
+              if s.get('url') in by_url and len(s.get('scores') or []) == len(slugs)]
+    if len(scored) < count:
+        return None
+
+    def top(i: int) -> list:
+        return sorted(scored, key=lambda x: -x[1][i])[:count]
+
+    def strength(i: int) -> float:
+        return sum(sc[i] for _, sc in top(i)) / count
+
+    own_i = slugs.index(focus['slug'])
+    own = strength(own_i)
+    bar = own * FOCUS_FIT_SWITCH_RATIO
+    best = None
+    for i, slug in enumerate(slugs):
+        if i == own_i:
+            continue
+        mean = strength(i)
+        near = (fit.get('repeat') or {}).get(slug) or {}
+        if near.get('max', 0) >= FOCUS_FIT_REPEAT_MAX:
+            if mean >= bar:
+                print(f"  🔬 Focus fit: {slug} ({mean:.3f}) vetoed, it repeats the "
+                      f"{near.get('date')} deep dive ({near['max']:.2f})")
+            continue
+        if mean >= bar and (best is None or mean > best[0]):
+            best = (mean, i)
+    if best is None:
+        return None
+    mean, i = best
+    cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
+    index = next((n for n, f in enumerate(cycle) if f.get('slug') == slugs[i]), None)
+    if index is None:
+        return None
+    picked = dict(cycle[index])
+    picked['index'] = index
+    picked['cycle_length'] = len(cycle)
+    stories = []
+    for a, sc in top(i):
+        a['_focus_semantic'] = sc[i]
+        stories.append(a)
+    print(f"  🔬 Focus fit: {picked.get('name')} {mean:.3f} vs {focus.get('name')} {own:.3f} "
+          f"(switch at {FOCUS_FIT_SWITCH_RATIO}x): "
+          + "; ".join(f"{a.get('_focus_semantic'):.2f} {a.get('title', '')[:40]}" for a in stories))
+    return picked, stories
+
+
 def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: list,
                            bonus_articles: list, count: int = DEEP_DIVE_COUNT,
-                           supplement: Callable[[dict], list] | None = None
-                           ) -> tuple[dict | None, list, list]:
+                           supplement: Callable[[dict], list] | None = None,
+                           fit: dict | None = None) -> tuple[dict | None, list, list]:
     """Return (focus, theme_articles, bonus_articles) once a starved week has looked
     for the sibling focus the day's pool is about.
 
@@ -9237,6 +9316,11 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
     anyway (`_focus_by_rerank`, the producer's call on 2026-11-25's note): `count`
     stories at or over `FOCUS_RERANK_MIN_SCORE` keep the focus, tagged
     `_focus_semantic`, and its bonus ones join the theme pool.
+
+    A week that would centre the deep dive on fewer than `count` of its own theme
+    matches (on its bonus stories, or on the `FOCUS_MIN_MATCHES` it has) first asks
+    focus fit (`fit`, `_focus_fit_switch`) whether a sibling's thread is clearly
+    stronger; if so that sibling takes the day (2026-12-23).
     """
     if not focus:
         return focus, theme_articles, bonus_articles
@@ -9250,7 +9334,27 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
     own_theme, own_bonus = matches(focus)
     if len(own_theme) >= count:
         return focus, theme_articles, bonus_articles
+    pool = [a for a in theme_articles if candidate(a) and _clears_charter_floor(a)] + [
+        a for a in bonus_articles if candidate(a) and _clears_charter_floor(a)
+        and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW]
+
+    def switched() -> tuple[dict, list, list] | None:
+        found = _focus_fit_switch(focus, weekday, fit, pool, count)
+        if not found:
+            return None
+        picked, stories = found
+        bonus_ids = {id(a) for a in bonus_articles}
+        moved = {id(a) for a in stories if id(a) in bonus_ids}
+        print(f"🎯 Focus moved off the calendar: {focus.get('name')} → {picked.get('name')} "
+              f"(the week's focus had {len(own_theme)} theme match(es); focus fit found a "
+              f"stronger thread; {len(moved)} bonus stor(ies) join the theme pool)")
+        return (picked, theme_articles + [a for a in stories if id(a) in moved],
+                [a for a in bonus_articles if id(a) not in moved])
+
     if len(own_theme) + len(own_bonus) >= count:
+        moved_by_fit = switched()
+        if moved_by_fit:
+            return moved_by_fit
         moved = {id(a) for a in own_bonus}
         print(f"🎯 Focus {focus.get('name')} keeps the day: {len(own_theme)} theme match(es) "
               f"and {len(own_bonus)} on-charter bonus stor(ies), which join the theme pool")
@@ -9263,9 +9367,6 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
               f"{focus['supplement_feed']} feed: " + "; ".join(a['title'][:45] for a in extra))
         return (focus, theme_articles + own_bonus + extra,
                 [a for a in bonus_articles if id(a) not in moved])
-    pool = [a for a in theme_articles if candidate(a) and _clears_charter_floor(a)] + [
-        a for a in bonus_articles if candidate(a) and _clears_charter_floor(a)
-        and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW]
     found = _focus_by_rerank(focus, pool, count)
     if found:
         bonus_ids = {id(a) for a in bonus_articles}
@@ -9286,6 +9387,12 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
                 and (best is None or size > best[0])):
             best = (size, i, sibling, m_bonus)
     if best is None:
+        # It still centres the deep dive when FOCUS_MIN_MATCHES of its own clear the
+        # floor: the same thin focus the bonus case above is.
+        if len(own_theme) + len(own_bonus) >= FOCUS_MIN_MATCHES:
+            moved_by_fit = switched()
+            if moved_by_fit:
+                return moved_by_fit
         return focus, theme_articles, bonus_articles
     size, index, sibling, promote = best
     picked = dict(sibling)
@@ -16162,6 +16269,15 @@ def run_script_stage() -> tuple[str, str] | None:
                 theme_articles = [a for a in all_feed_articles if a.get('url', '') not in bonus_urls]
                 bonus_articles = [a for a in all_feed_articles if a.get('url', '') in bonus_urls]
 
+                # Focus fit: every on-charter story's similarity to every focus in the
+                # cycle, recorded, and read by the thin-focus switch below.
+                _FOCUS_FIT_STATE.clear()
+                with segment("script/focus-fit-shadow", critical=False):
+                    _FOCUS_FIT_STATE["fit"] = focus_fit_shadow(
+                        today_weekday, pacific_now.date(),
+                        theme_articles + [a for a in bonus_articles
+                                          if (a.get('_theme_score_raw') or 0) >= HOLD_MIN_THEME_RAW])
+
                 # A high-impact story moves a short week to the sibling focus it
                 # belongs to, before routing and selection.
                 picked_focus, high_impact = pick_focus_for_pool(
@@ -16180,15 +16296,8 @@ def run_script_stage() -> tuple[str, str] | None:
                     pool_urls = {a.get('url', '') for a in theme_articles + bonus_articles}
                     today_focus, theme_articles, bonus_articles = pick_focus_for_cluster(
                         today_focus, today_weekday, theme_articles, bonus_articles,
-                        supplement=lambda f: fetch_focus_supplement(f, pool_urls, today_weekday))
-
-                # Focus fit, phase 1: shadow similarities, logged and recorded only.
-                _FOCUS_FIT_STATE.clear()
-                with segment("script/focus-fit-shadow", critical=False):
-                    _FOCUS_FIT_STATE["fit"] = focus_fit_shadow(
-                        today_weekday, pacific_now.date(),
-                        theme_articles + [a for a in bonus_articles
-                                          if (a.get('_theme_score_raw') or 0) >= HOLD_MIN_THEME_RAW])
+                        supplement=lambda f: fetch_focus_supplement(f, pool_urls, today_weekday),
+                        fit=_FOCUS_FIT_STATE.get("fit"))
 
                 # Super-cycle routing: release matured held articles into today's
                 # pool; hold off-theme, non-urgent articles for their focus day;
