@@ -4348,6 +4348,120 @@ class TestGenerateMetaMomentText:
         assert pg._RUN_SEGMENTS[0]["status"] == "degraded"
 
 
+class TestMetaMomentSeamsAndAttribution:
+    """2026-12-20: the Meta Moment opened cold over the roundup's hand-off to the
+    deep dive, closed on "the rest of the show", and credited the cold open's
+    retry to OpenAI, a name that week's list carried only on the text-to-speech
+    line. The producer kept the segment where it is and asked for smoother
+    transitions (approved 2026-12-23)."""
+
+    _SUBJECTS = [
+        "Cold open: a first draft over 75 words gets the shorter try",
+        "Speak numbers as words in the OpenAI TTS input only",
+        "Roundup order: the theme's own name places no story",
+    ]
+    _AIRED = (
+        "**RILEY:** Quick meta moment before we move on. This week the team changed how our "
+        "cold open gets written. If the first draft runs over 75 words, it now gets a shorter "
+        "second try.\n\n"
+        "**CASEY:** So the intro gets trimmed when it's too long.\n\n"
+        "**RILEY:** Right, and the rewrite uses the same OpenAI model we already use for the "
+        "script. It's a fallback, though. If the shorter try still misses, the longer draft "
+        "airs.\n\n"
+        "**CASEY:** Fair caveat.\n\n"
+        "**RILEY:** Second change: numbers. When the script goes to the OpenAI "
+        "text-to-speech voice, numbers now get spelled out as words.\n\n"
+        "**CASEY:** Which you'd never notice unless it went wrong."
+    )
+
+    def test_the_aired_borrowing_is_caught(self):
+        from podcast_generator import _meta_moment_misattributed
+        assert _meta_moment_misattributed(self._AIRED, self._SUBJECTS, self._SUBJECTS) == [
+            "OpenAI"]
+
+    def test_a_name_on_its_own_line_passes(self):
+        from podcast_generator import _meta_moment_misattributed
+        fixed = self._AIRED.replace("the same OpenAI model", "the same Claude model")
+        # Claude is in no commit subject, so this check has nothing to say about it;
+        # `_meta_moment_unknown_names` is the one that reads the whole list.
+        assert _meta_moment_misattributed(fixed, self._SUBJECTS, self._SUBJECTS) == []
+
+    def test_a_name_from_an_uncited_line_is_borrowed(self):
+        from podcast_generator import _meta_moment_misattributed
+        dialogue = ("**RILEY:** Quick meta moment. The theme's own name no longer places a "
+                    "story, and OpenAI had nothing to do with it.\n\n**CASEY:** Noted.")
+        cited = [self._SUBJECTS[2]]
+        assert _meta_moment_misattributed(dialogue, self._SUBJECTS, cited) == ["OpenAI"]
+
+    def test_covered_returns_the_lists_wording(self):
+        from podcast_generator import _meta_moment_covered
+        raw = "COVERED: speak numbers as words in the openai tts input only\n\n"
+        assert _meta_moment_covered(raw, self._SUBJECTS) == [self._SUBJECTS[1]]
+
+    def test_seams_are_the_thread_not_the_psa(self):
+        from podcast_generator import _meta_moment_seams
+        script = (
+            "**NEWS ROUNDUP**\n\n**CASEY:** [pause:1200] Quanta asks why nature rhymes.\n\n"
+            "**RILEY:** How do you tell a real signal from a look-alike? That question carries "
+            "us into the sky.\n\n**COMMUNITY SPOTLIGHT**\n\n**RILEY:** [pause:600] Before the "
+            "sky, a local group that gets kids outdoors. The Example Society has run programs "
+            "since 1996.\n\n**DEEP DIVE: CARIBOO CONNECTIONS - Sky**\n\n**CASEY:** Up we go."
+        )
+        assert _meta_moment_seams(script) == {
+            "before": "How do you tell a real signal from a look-alike? That question "
+                      "carries us into the sky.",
+            "after": "Before the sky, a local group that gets kids outdoors.",
+            "next": "community spotlight",
+        }
+        no_spotlight = script.replace("**COMMUNITY SPOTLIGHT**\n\n**RILEY:** [pause:600] "
+                                      "Before the sky, a local group that gets kids outdoors. "
+                                      "The Example Society has run programs since 1996.\n\n", "")
+        assert _meta_moment_seams(no_spotlight)["next"] == "deep dive"
+        assert _meta_moment_seams(no_spotlight)["after"] == "Up we go."
+        assert _meta_moment_seams("**NEWS ROUNDUP**\n\n**RILEY:** Hi.") == {}
+
+    @staticmethod
+    def _client(*texts):
+        client = MagicMock()
+        responses = []
+        for text in texts:
+            response = _response("end_turn", [_text_block(text)])
+            response.usage.input_tokens = 10
+            responses.append(response)
+        client.messages.create.side_effect = responses
+        return client
+
+    def test_prompt_carries_the_seams(self, monkeypatch):
+        import podcast_generator as pg
+        dialogue = "**RILEY:** Before the sky, a quick meta moment.\n**CASEY:** Spotlight next."
+        client = self._client(f"COVERED: {self._SUBJECTS[2]}\n\n{dialogue}")
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: client)
+        seams = {"before": "That question carries us into the sky.",
+                 "after": "Before the sky, a local group.", "next": "community spotlight"}
+        assert pg.generate_meta_moment_text(f"- {self._SUBJECTS[2]}", seams=seams)
+        prompt = client.messages.create.call_args.kwargs["messages"][0]["content"]
+        assert "WHERE THIS SEGMENT SITS" in prompt
+        assert '"That question carries us into the sky."' in prompt
+        assert "hands to the community spotlight by that name" in prompt
+        assert "Never name or preview what comes next" in prompt
+        assert "the rest of the show in general terms" not in prompt
+
+    def test_a_borrowed_name_takes_the_retry_with_its_reason(self, monkeypatch):
+        import podcast_generator as pg
+        changelog = "\n".join(f"- {s}" for s in self._SUBJECTS)
+        covered = "".join(f"COVERED: {s}\n" for s in self._SUBJECTS[:2]) + "\n"
+        fixed = self._AIRED.replace("the same OpenAI model", "the same model")
+        client = self._client(covered + self._AIRED, covered + fixed)
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: client)
+        monkeypatch.setattr(pg, "get_upstream_changelog", lambda days=7: [])
+        recorded = []
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append((name, detail)))
+        assert pg.generate_meta_moment_text(changelog) == f"**META MOMENT**\n{fixed}"
+        retry_prompt = client.messages.create.call_args_list[1].kwargs["messages"][0]["content"]
+        assert "said OpenAI of a change whose line does not name it" in retry_prompt
+        assert [name for name, _ in recorded] == ["script/meta-moment/retry"]
+
+
 class TestStaleFramingAlerts:
     @staticmethod
     def _memory(resolutions):

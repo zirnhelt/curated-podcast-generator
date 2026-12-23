@@ -502,9 +502,30 @@ list") had been in the prompt the whole time.
   "(#569)"; the model kept two and Riley said "Right, #569." and "Yes, #580." aloud.
   `_changelog_subjects` strips them from every subject, the show's and upstream's, and
   `_strip_pr_numbers` drops any the dialogue writes anyway.
-- The last turn hands off **in general terms** — the Meta Moment is spliced ahead of the
-  community spotlight and has not been told what follows it. On 2026-08-30 it previewed a
-  deep-dive story two segments away, and invented that too.
+- **It is told the lines it sits between** (`_meta_moment_seams`, 2026-12-23). Until then
+  the last turn handed off in general terms, because the segment is spliced in after the
+  script is written and was told nothing about either side. On 2026-12-20 that left three
+  rough edges: the roundup's last line pointed at the deep dive's subject, the Meta Moment
+  opened cold over it, and it closed on "the rest of the show" into a spotlight that picked
+  the roundup's thread back up. The producer kept the segment where it is and asked for
+  smoother transitions (approved 2026-12-23). Now the prompt carries the roundup's last two
+  sentences and the next segment's first sentence and name: the opening label is a pause in
+  the roundup's thread, and the last turn hands to the spotlight (or the deep dive) by name.
+  The fix is on the Meta Moment's side, not the roundup's: the roundup is written before
+  the segment exists, and if the segment fails the script still reads as an ordinary day.
+  The lines are context, not material: the prompt still says never to preview what comes
+  next, and the name guard is not widened to their words, so a handoff that names the
+  spotlight's group is refused (on 2026-08-30 it previewed a deep-dive story two segments
+  away, and invented that too).
+- **A name belongs to its own line** (`_meta_moment_misattributed`, 2026-12-23). The name
+  guard reads the whole week's list, which a name copied from the wrong line passes: on
+  2026-12-20 Riley said the cold open's shorter second try "uses the same OpenAI model we
+  already use for the script". OpenAI was in that week's text-to-speech line, and the cold
+  open is written by Claude. Each turn is now read as being about the cited line it shares
+  the most words with (on no overlap or a tie, the line the turn before was about), and a
+  name from the week's subjects passes only if that line carries it; a turn it cannot place
+  may use only names some cited line carries. A refusal takes the existing retry with its
+  reason. Replayed over the 17 aired Meta Moments, it flags only 12-20.
 
 ## Inbound mail, and who caught it (`email_ingest.py`, `config/blocklist.json`)
 
