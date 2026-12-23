@@ -988,6 +988,14 @@ note (`COLD_OPEN_FRESH_GREETING`) already restates 45-70 words, so one retry now
 retry still over the cap drops the cold open and `degrade()`s `script/cold-open`, as before. No new
 call.
 
+**The retry names the taken first words (2026-12-22, draft).** On 12-22 the first draft
+opened "Good to have you on a crisp Tuesday", repeating the first `COLD_OPEN_GREETING_WORDS` (2)
+words of 12-18's greeting. The greeting retry quoted that whole first sentence, and the model
+dropped "a crisp Tuesday" and kept "Good to have you on this Tuesday": the two words the check
+counts, so it aired and `script/cold-open-greeting` degraded. `COLD_OPEN_FRESH_GREETING` now also
+quotes those first words ("good to", are taken: start with other words). They are the teaser's
+own words, not a past greeting, so the 12-09 rule holds. No new call.
+
 ## Next week's topic is floated on Friday (2026-12-20, the producer's call on 12-18's note)
 
 On 12-18 the week's running case (the Quesnel pulp mill) got its required status line in a
