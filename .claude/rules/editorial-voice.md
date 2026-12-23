@@ -67,6 +67,8 @@ paths:
 - **NONE is a first-class answer.**
 - Pull request numbers ("(#569)") are stripped from every subject and from the dialogue (`_strip_pr_numbers`): Riley read them aloud on 2026-11-22.
 - The reply cites its commit lines (`COVERED:`) before it speaks, and unknown capitalised names drop the segment.
+- A name from the week's subjects must be on the cited line the turn is about (`_meta_moment_misattributed`): 12-20 credited the cold open's retry to OpenAI, a name only the TTS line carried.
+- The prompt carries the lines it sits between (`_meta_moment_seams`): it opens as a pause in the roundup's thread and hands to the next segment by name, naming nothing from either line (2026-12-23, the producer's call).
 - Every Sunday without the segment `degrade()`s, whatever the reason.
 - Nothing listener-facing goes into that prompt unconditionally.
 - A thin week (under `META_MOMENT_SPARSE_BELOW` show commits) folds in `super-rss-feed`'s human commits under `UPSTREAM_HEADER`; only `- ` lines are citable subjects.

@@ -13855,26 +13855,128 @@ def _meta_moment_unknown_names(dialogue: str, changelog: str) -> list:
 
 
 def _meta_moment_covered(raw: str, subjects: list) -> list:
-    """The commit subjects the reply claims to have aired, kept only if they exist.
+    """The commit subjects the reply claims to have aired, as the list writes them.
 
     Asking for the citation is what makes invention cost something: a change
     the model made up has no line to copy. Matched loosely because the model
     retypes the subject rather than quoting it, and strictly enough that no
-    real subject in a week's list is 0.9 similar to a fabricated one.
+    real subject in a week's list is 0.9 similar to a fabricated one. The list's
+    own wording comes back, not the retyped claim, because
+    `_meta_moment_misattributed` reads the names in it.
     """
     kept = []
     for line in raw.splitlines():
         if not line.strip().upper().startswith("COVERED:"):
             continue
         claim = line.split(":", 1)[1].strip().strip("-\u2022 ").lower()
-        if claim and any(
-            difflib.SequenceMatcher(None, claim, s.lower()).ratio() >= 0.9 for s in subjects
-        ):
-            kept.append(claim)
+        match = next((s for s in subjects if claim and difflib.SequenceMatcher(
+            None, claim, s.lower()).ratio() >= 0.9), None)
+        if match and match not in kept:
+            kept.append(match)
     return kept
 
 
-def generate_meta_moment_text(changelog: str) -> str:
+# Words too common to say which change a turn is about.
+_META_MOMENT_STOPWORDS = frozenset("""
+    the and but for with that this these those from into onto than then there their they
+    them what which when where while who how why our ours you your yours its it's was were
+    are been being has have had does did doing will would can could should just now not
+    nor any all some every each one two own new also more less most very much many about
+    after before again only still even back over under out off get gets got make makes made
+    week weeks show shows team change changes changed thing things way really right yeah
+    sure well okay because since like lot
+""".split())
+
+
+def _meta_moment_line_words(text: str, names: set) -> set:
+    """`text`'s words that can say which change it describes: no names, no filler,
+    and a plural's trailing s dropped so "page" meets "pages"."""
+    return {w[:-1] if len(w) > 4 and w.endswith("s") else w
+            for w in (t.lower() for t in _META_MOMENT_WORD_RE.findall(text))
+            if len(w) > 2 and w not in _META_MOMENT_STOPWORDS and w not in names}
+
+
+def _meta_moment_subject_names(subject: str) -> set:
+    """Lowercased names a commit subject writes: its capitalized words past each
+    clause's first, so "Cold open: a draft..." names nothing and "Speak numbers
+    in the OpenAI TTS input" names OpenAI and TTS."""
+    names = set()
+    for clause in re.split(r"[:;(\u2014]|\s-\s|--", subject):
+        tokens = _META_MOMENT_WORD_RE.findall(clause)
+        names.update(t.lower() for t in tokens[1:] if t[:1].isupper())
+    return names
+
+
+def _meta_moment_misattributed(dialogue: str, subjects: list, cited: list) -> list:
+    """Names a turn borrows from a line other than the change it describes.
+
+    `_meta_moment_unknown_names` checks a name against the whole week's list,
+    which a name copied from the wrong line passes: on 2026-12-20 Riley said the
+    cold open's shorter second try "uses the same OpenAI model we already use for
+    the script". OpenAI was in that week's text-to-speech line; the cold open is
+    written by Claude. So each turn is read as being about the cited line it
+    shares the most words with (or, sharing none or tying, the line the turn
+    before it was about), and a name from the week's commit subjects passes only
+    if that line carries it. A turn that cannot be placed may use only names
+    some cited line carries.
+    """
+    base = _meta_moment_allowed_words("")
+    names = set().union(*(_meta_moment_subject_names(s) for s in subjects)) - base
+    if not names:
+        return []
+    cited_names = [_meta_moment_subject_names(c) for c in cited]
+    cited_words = [_meta_moment_line_words(c, names) for c in cited]
+    any_cited = set().union(*cited_names) if cited_names else set()
+    body = re.sub(r"\bmeta moment\b", "segment", dialogue.replace("\u2019", "'"),
+                  flags=re.IGNORECASE)
+    current = None
+    borrowed = []
+    for turn in re.split(r"\*\*[A-Za-z]+:\*\*", body):
+        if not turn.strip():
+            continue
+        words = _meta_moment_line_words(turn, names)
+        scores = [len(words & cw) for cw in cited_words]
+        best = max(scores, default=0)
+        leaders = [i for i, sc in enumerate(scores) if sc == best]
+        if best and len(leaders) == 1:
+            current = leaders[0]
+        elif best and current not in leaders:
+            current = None
+        said = {t.lower(): t for t in _META_MOMENT_WORD_RE.findall(turn)
+                if t[:1].isupper() and t.lower() in names}
+        for low, token in said.items():
+            carried = cited_names[current] if current is not None else any_cited
+            if low not in carried and token not in borrowed:
+                borrowed.append(token)
+    return borrowed
+
+
+def _meta_moment_seams(script: str) -> dict:
+    """The lines the Meta Moment will sit between once spliced: the roundup's last
+    spoken turn, the next segment's first, and that segment's name. Empty when
+    the script has nowhere to splice it (`_splice_meta_moment` would refuse)."""
+    def sentences(turn: str) -> list:
+        turn = re.sub(r"\[(?:pause|overlap):\d+\]\s*", "", turn).strip()
+        return re.split(r"(?<=[.!?])\s+", turn)
+
+    for pattern, name in ((r"^\*\*COMMUNITY SPOTLIGHT\*\*", "community spotlight"),
+                          (r"^\*\*DEEP DIVE\b[^\n]*", "deep dive")):
+        anchor = re.search(pattern, script, re.M)
+        if not anchor:
+            continue
+        turn_re = r"^\*\*(?:RILEY|CASEY):\*\*\s*(.+)$"
+        before = re.findall(turn_re, script[:anchor.start()], re.M)
+        after = re.search(turn_re, script[anchor.end():], re.M)
+        if before and after:
+            # The roundup's last two sentences and the next turn's first: the
+            # thread itself, not the names a spotlight's PSA reads out.
+            return {"before": " ".join(sentences(before[-1])[-2:]),
+                    "after": sentences(after.group(1))[0], "next": name}
+        return {}
+    return {}
+
+
+def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> str:
     """Sunday-only 'Meta Moment' block: a short **RILEY:**/**CASEY:** dialogue
     recapping the week's tweaks to the show itself. Returns '' when there's
     nothing to report or generation fails — caller skips the segment entirely.
@@ -13887,6 +13989,9 @@ def generate_meta_moment_text(changelog: str) -> str:
     never been committed, and 08-30 gave it a fabricated Ktunaxa Nation story as
     evidence. So the reply may now be NONE, must cite the commit line behind
     every change it airs, and is checked against that list before it is spliced.
+
+    `seams` (from `_meta_moment_seams`) carries the lines it will sit between, so
+    it can open from where the roundup stopped and hand to the next segment.
     """
     # Both of these returned "" in silence until 2026-09-13, when the Sunday
     # segment disappeared leaving no API call, no log line and no row in the run
@@ -13905,7 +14010,7 @@ def generate_meta_moment_text(changelog: str) -> str:
         degrade("script/meta-moment",
                 "no Anthropic client — the episode airs without the segment")
         return ""
-    block, kind, detail = _meta_moment_attempt(client, changelog)
+    block, kind, detail = _meta_moment_attempt(client, changelog, seams=seams)
     if block:
         return block
     # One second chance, and only with something the first call lacked: the
@@ -13926,7 +14031,7 @@ def generate_meta_moment_text(changelog: str) -> str:
         feedback = (f"A first draft of this segment was refused: {detail}. Cite only lines "
                     "copied from the list, and name nothing that is not in it.\n\n"
                     if kind == "guard" else "")
-        block, kind, detail = _meta_moment_attempt(client, retry_log, feedback)
+        block, kind, detail = _meta_moment_attempt(client, retry_log, feedback, seams)
         if block:
             degrade("script/meta-moment/retry",
                     f"first draft failed ({first}); the retry"
@@ -13947,7 +14052,8 @@ def _splice_meta_moment(script: str, block: str) -> "str | None":
     return None
 
 
-def _meta_moment_attempt(client: object, changelog: str, feedback: str = "") -> tuple:
+def _meta_moment_attempt(client: object, changelog: str, feedback: str = "",
+                         seams: "dict | None" = None) -> tuple:
     """One Haiku call → (block, kind, detail). `kind` is "", "none", "guard"
     or "error"; the caller decides whether a retry is worth it and degrades."""
     subjects = [line[2:].strip() for line in changelog.splitlines() if line.startswith("- ")]
@@ -13973,6 +14079,33 @@ def _meta_moment_attempt(client: object, changelog: str, feedback: str = "") -> 
         "Prefer the show's own changes when both qualify.\n\n"
         if UPSTREAM_HEADER in changelog else ""
     )
+    # Where it sits. The segment is spliced in after the script is written, and
+    # until 2026-12-23 it was told nothing about either side: on 2026-12-20 the
+    # roundup's last line pointed at the deep dive's subject, the Meta Moment
+    # opened cold over it, and closed on "Let's get into the rest of the show"
+    # into a spotlight that picked the roundup's thread back up. Given the two
+    # lines, it opens as a pause in that thread and hands to the next segment by
+    # name. The lines are context, not material: the name guard still refuses
+    # anything named from them, the 2026-08-30 failure (a deep-dive story
+    # previewed, and invented) included.
+    if seams:
+        handoff = (
+            "WHERE THIS SEGMENT SITS: the news roundup has just ended on this line:\n"
+            f"\"{seams['before']}\"\n"
+            f"Right after this segment comes the {seams['next']}, which opens with:\n"
+            f"\"{seams['after']}\"\n"
+            "Riley's opening label is a short pause in the roundup's thread before it goes on, "
+            "not a cold change of subject, and the last turn hands to the "
+            f"{seams['next']} by that name in a few words. Never name or preview what comes "
+            "next beyond that: name nothing from either line, and add nothing they do not "
+            "say. "
+        )
+    else:
+        handoff = (
+            "Have the last turn hand off to the rest of the show in general terms. Never "
+            "name or preview what comes next: another segment follows this one and you "
+            "have not been told what is in it. "
+        )
     # No example technologies in the prose: "(e.g. Gemini, Google Cloud, OpenAI)"
     # sat here until 2026-10-04, when the retry named Google in a week whose
     # commits never did, and the guard dropped the segment.
@@ -14036,9 +14169,8 @@ def _meta_moment_attempt(client: object, changelog: str, feedback: str = "") -> 
         "Riley opens with a brief natural label (e.g. 'Quick meta moment before we move on') "
         "so listeners know what this is. Make it a genuine back-and-forth — real reactions, "
         "and real disagreement where these two would actually disagree about whether a "
-        "change improved the show, not statement-then-nod — and have the last turn hand off "
-        "to the rest of the show in general terms. Never name or preview what comes next: "
-        "another segment follows this one and you have not been told what is in it. "
+        "change improved the show, not statement-then-nod. "
+        f"{handoff}"
         "320-400 words for the full version, proportionally shorter when fewer changes "
         "qualify. Format every line as **RILEY:** or **CASEY:** — no narrator, no stage "
         "directions, no emojis. Name no person, place, organization, or Nation that does "
@@ -14091,12 +14223,17 @@ def _meta_moment_attempt(client: object, changelog: str, feedback: str = "") -> 
 
     # The list carries no pull request numbers, but a model can still write one.
     dialogue = _strip_pr_numbers(raw[start:])
-    if not _meta_moment_covered(raw[:start], subjects):
+    cited = _meta_moment_covered(raw[:start], subjects)
+    if not cited:
         return "", "guard", "the dialogue cited no commit from the week's list"
     unknown = _meta_moment_unknown_names(dialogue, changelog)
     if unknown:
         return "", "guard", (f"the dialogue named {', '.join(unknown[:5])}, absent from "
                              "the week's commits")
+    borrowed = _meta_moment_misattributed(dialogue, subjects, cited)
+    if borrowed:
+        return "", "guard", (f"the dialogue said {', '.join(borrowed[:5])} of a change whose "
+                             "line does not name it")
     return f"**META MOMENT**\n{dialogue}", "", ""
 
 
@@ -16647,7 +16784,8 @@ def run_script_stage() -> tuple[str, str] | None:
 
             # Sunday: "Meta Moment" — light recap of the week's tweaks to the show itself
             if today_weekday == 6:
-                meta_text = generate_meta_moment_text(get_weekly_changelog())
+                meta_text = generate_meta_moment_text(get_weekly_changelog(),
+                                                      seams=_meta_moment_seams(script))
                 spliced = _splice_meta_moment(script, meta_text) if meta_text else None
                 if spliced:
                     script = spliced
