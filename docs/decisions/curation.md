@@ -1132,6 +1132,22 @@ The clustering pass already embeds every feed article with Cohere for same-story
 and makes no new Cohere call. After a week of logs, the cutoff that separates real second reports
 from neighbouring stories gets set from them; until then nothing reads the score.
 
+**The cutoff, 0.70 (2026-12-23, the producer's call: option (c) on 12-18's note).** Over the
+lines logged 2026-12-01 to 12-23, every pair at 0.70 or over was one story told by two outlets:
+- the federal-provincial inquiry, 0.87;
+- the attorney general's directives, 0.86, 0.75 and 0.74;
+- Indigenous youth at COP31, 0.76;
+- the senators protest, 0.71.
+
+The closest pair that was not one story was 0.68 (two stories on one bill), then 0.60 (one outlet's series on trust) and 0.57 (two posts on one blog). Precision is what counts here: a false pair is worse than a missed one, so 0.70 sits above every logged neighbour, and it misses one likely pair at 0.54 (two reports of one metal 3D printer).
+
+`SAME_STORY_MIN_SIMILARITY` is now read in three places:
+- **The Cariboo bar's check** (`pick_cariboo_deep_dive`): a report the pick names passes on a shared headline word **or** on its vectors.
+- **Reports the pick missed:** a candidate or offered report that close to the lead is added, closest first.
+- **Bonus offers** (`_second_report_candidates`): a bonus story that close to a local candidate is offered before the headline-word ones.
+
+What it cannot do: on the focus-moved days that 12-18's note was about, no lead had a report even by meaning (closest logged pairs 0.57 on 12-09, 0.54 on 12-16, 0.44 on 12-18). A deep dive still takes four separate matches when the pool holds no second report. No new API call.
+
 ## The review header names the focus the run used (2026-12-02, the producer's call on 12-01's note)
 
 The producer's 2026-12-01 note asked how the deep dive covered the Tourism focus. It didn't: the

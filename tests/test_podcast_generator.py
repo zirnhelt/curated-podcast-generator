@@ -9404,6 +9404,77 @@ class TestCaribooDeepDivePick:
         assert pg.pick_cariboo_deep_dive(cands, 4, "Working Lands",
                                          reports_only=[dict(self.TYEE)]) is None
 
+    # 2026-11-26: the Globe and Pique both reported the premier's order; one headline
+    # named him and the other said "the premier". Option (c), approved 2026-12-23.
+    PREMIER = {"title": "[Globe and Mail] Doerkson order reverses climate commitments",
+               "url": "https://globe"}
+    PIQUE = {"title": "[Pique] Premier scraps province's reconciliation directives",
+             "url": "https://pique"}
+
+    def _vectors(self, monkeypatch, close=0.95):
+        import math
+        import podcast_generator as pg
+        far = 0.5
+        monkeypatch.setattr(pg.cohere_enrichment, "_vectors", {
+            "https://globe": [1.0, 0.0],
+            "https://pique": [close, math.sqrt(1 - close * close)],
+            "https://fcc": [far, math.sqrt(1 - far * far)],
+            "https://tyee": [close, math.sqrt(1 - close * close)],
+            "https://wlt": [1.0, 0.0],
+        })
+
+    def test_a_report_in_other_words_passes_by_meaning(self, monkeypatch):
+        import podcast_generator as pg
+        self._vectors(monkeypatch)
+        cands = [dict(self.PREMIER), dict(self.PIQUE), dict(self.CANDS[0])]
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: self._client(
+            {"passes": [1], "lead": 1, "same_story": [2, 3], "local_context": 0,
+             "cariboo_angle": "Williams Lake's treaty table loses its footing."}))
+        dd = pg.pick_cariboo_deep_dive(cands, 4, "Indigenous Lands")
+        # Pique passes on its vectors; the FCC story, 0.5 away, is still a neighbour.
+        assert [a["url"] for a in dd] == ["https://globe", "https://pique"]
+        assert dd[1]["_same_story_as"] == self.PREMIER["title"]
+
+    def test_a_report_the_pick_missed_is_found_by_meaning(self, monkeypatch):
+        import podcast_generator as pg
+        self._vectors(monkeypatch)
+        cands = [dict(self.PREMIER), dict(self.CANDS[0]), dict(self.PIQUE)]
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: self._client(
+            {"passes": [1], "lead": 1, "same_story": [], "local_context": 0,
+             "cariboo_angle": "x"}))
+        dd = pg.pick_cariboo_deep_dive(cands, 4, "Indigenous Lands")
+        assert [a["url"] for a in dd] == ["https://globe", "https://pique"]
+        assert pg._cariboo_pick_holds(dd)
+
+    def test_under_the_cutoff_nothing_is_paired_by_meaning(self, monkeypatch):
+        import podcast_generator as pg
+        self._vectors(monkeypatch, close=0.68)
+        cands = [dict(self.PREMIER), dict(self.PIQUE)]
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: self._client(
+            {"passes": [1], "lead": 1, "same_story": [2], "local_context": 0,
+             "cariboo_angle": "x"}))
+        dd = pg.pick_cariboo_deep_dive(cands, 4, "Indigenous Lands")
+        assert [a["url"] for a in dd] == ["https://globe"]
+
+    def test_without_vectors_only_the_headline_test_applies(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg.cohere_enrichment, "_vectors", {})
+        cands = [dict(self.PREMIER), dict(self.PIQUE)]
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: self._client(
+            {"passes": [1], "lead": 1, "same_story": [2], "local_context": 0,
+             "cariboo_angle": "x"}))
+        assert [a["url"] for a in pg.pick_cariboo_deep_dive(cands, 4, "x")] == ["https://globe"]
+
+    def test_a_bonus_report_by_meaning_is_offered_first(self, monkeypatch):
+        import podcast_generator as pg
+        self._vectors(monkeypatch)
+        strike = dict(self.STRIKE, title="[Williams Lake Tribune] Board rules on Logan Lake "
+                                         "workers")
+        tyee = dict(self.TYEE, title="[The Tyee] Teck faces a labour finding")
+        cattle = dict(self.CATTLE, title="[meatingplace.com] Workers in cattle plants")
+        offered = pg._second_report_candidates([strike], [cattle, tyee])
+        assert [a["url"] for a in offered] == ["https://tyee", "https://cattle"]
+
     def test_the_offered_report_lets_the_local_pick_hold(self, monkeypatch):
         import podcast_generator as pg
         seen = {}

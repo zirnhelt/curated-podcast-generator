@@ -9671,13 +9671,26 @@ def pick_cariboo_deep_dive(candidates: list, count: int, theme_name: str,
     # A report of the same story shares a headline word with the lead. On 2026-11-04
     # the pick took two Anduril-laptop stories and an FCC-ban roundup as reports of
     # an EU-repairability story, and the deep dive became a trade-policy debate.
-    lead_words = _headline_words(candidates[lead - 1])
-    neighbours = [i for i in reports if not lead_words & _headline_words(every[i - 1])]
+    # One told in other words passes by meaning (`SAME_STORY_MIN_SIMILARITY`): on
+    # 2026-11-26 the Globe and Pique both reported the premier's order, one headline
+    # naming him and the other "the premier".
+    lead_article = candidates[lead - 1]
+    lead_words = _headline_words(lead_article)
+    neighbours = [i for i in reports if not lead_words & _headline_words(every[i - 1])
+                  and not _same_story_by_meaning(lead_article, every[i - 1])]
     if neighbours:
         print(f"  🧭 Cariboo pick: {len(neighbours)} 'same story' pick(s) share no headline "
-              f"word with the lead, left out: "
+              f"word with the lead and are not the same story by meaning, left out: "
               + "; ".join(every[i - 1].get('title', '')[:50] for i in neighbours))
     chosen = [lead] + [i for i in reports if i not in neighbours]
+    # Reports the pick did not name, found by meaning, closest first.
+    found = sorted(((score, i) for i, a in enumerate(every, 1) if i not in chosen
+                    and (score := _same_story_similarity(lead_article, a)) is not None
+                    and score >= SAME_STORY_MIN_SIMILARITY), reverse=True)
+    if found:
+        print(f"  🔗 Cariboo pick: {len(found)} more report(s) of the lead by meaning: "
+              + "; ".join(f"{sc:.2f} {every[i - 1].get('title', '')[:45]}" for sc, i in found))
+        chosen += [i for _, i in found]
     deep_dive = [every[i - 1] for i in dict.fromkeys(chosen)][:count]
     angle = (pick.get("cariboo_angle") or "").strip()
     if angle:
@@ -9693,22 +9706,50 @@ def pick_cariboo_deep_dive(candidates: list, count: int, theme_name: str,
 
 
 def _second_report_candidates(pool: list, bonus: list | None) -> list:
-    """Bonus stories whose headline shares a word with a local candidate in `pool`,
-    most shared words first, at most `DEEP_DIVE_PICK_REPORTS_MAX`.
+    """Bonus stories within `SAME_STORY_MIN_SIMILARITY` of a local candidate in
+    `pool`, then those whose headline shares a word with one, most shared words
+    first, at most `DEEP_DIVE_PICK_REPORTS_MAX`.
 
     The pick still has to name one as the same story and pass its headline-word
     check against the lead; this only lets the bar see it.
     """
-    local_words = [_headline_words(a) for a in pool if _is_local_article(a)]
+    local = [a for a in pool if _is_local_article(a)]
+    local_words = [_headline_words(a) for a in local]
     if not local_words or not bonus:
         return []
+    others = [a for a in bonus if a not in pool and not _is_local_article(a)]
+    # One told in other words is offered first: its vectors say more than a word.
+    by_meaning = [a for a in others if any(_same_story_by_meaning(l, a) for l in local)]
     scored = [(max(len(w & _headline_words(a)) for w in local_words), i, a)
-              for i, a in enumerate(bonus) if a not in pool and not _is_local_article(a)]
-    return [a for n, _, a in sorted((t for t in scored if t[0]), key=lambda t: (-t[0], t[1]))
-            ][:DEEP_DIVE_PICK_REPORTS_MAX]
+              for i, a in enumerate(others) if a not in by_meaning]
+    return (by_meaning + [a for n, _, a in sorted((t for t in scored if t[0]),
+                                                  key=lambda t: (-t[0], t[1]))]
+            )[:DEEP_DIVE_PICK_REPORTS_MAX]
 
 
 SAME_STORY_LOG_PAIRS = 5
+# Same story by meaning (the producer's call, 2026-12-23: option (c) on 12-18's
+# note, after 11-26's "use Cohere similarity"). Fitted from the "Same-story
+# similarity" lines logged 2026-12-01..12-23 (`_log_same_story_pairs`): every
+# pair at 0.70 or over was one story told by two outlets (the N.L. inquiry, 0.87;
+# the attorney general's directives, 0.86, 0.75, 0.74; the senators protest,
+# 0.71; Indigenous youth at COP31, 0.76), and the closest pair that was not was
+# 0.68 (two stories on one bill), then 0.60 (one outlet's series on trust).
+SAME_STORY_MIN_SIMILARITY = 0.70
+
+
+def _same_story_similarity(a: dict, b: dict) -> float | None:
+    """Cosine of two stories' clustering vectors this run, or None without both."""
+    va = cohere_enrichment.vector_for(a.get('url'))
+    vb = cohere_enrichment.vector_for(b.get('url'))
+    if va is None or vb is None:
+        return None
+    return cohere_enrichment.cosine(va, vb)
+
+
+def _same_story_by_meaning(a: dict, b: dict) -> bool:
+    score = _same_story_similarity(a, b)
+    return score is not None and score >= SAME_STORY_MIN_SIMILARITY
 
 
 def _log_same_story_pairs(candidates: list) -> None:
@@ -9717,7 +9758,8 @@ def _log_same_story_pairs(candidates: list) -> None:
 
     On 2026-11-26 the Globe and Pique both reported the premier's order, and no
     headline test could pair them without pairing unrelated stories most days. The
-    producer chose (2026-12-01) a week of these lines before setting a cutoff.
+    producer chose (2026-12-01) a week of these lines before setting a cutoff, and
+    `SAME_STORY_MIN_SIMILARITY` was fitted from them (2026-12-23).
     """
     pairs = cohere_enrichment.similar_pairs(candidates, limit=SAME_STORY_LOG_PAIRS)
     if not pairs:
