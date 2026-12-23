@@ -1,5 +1,335 @@
 [
   {
+    "date": "2026-12-23",
+    "title": "Episode Review — Repair Culture & Practical Tech, December 23, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-23.html",
+    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Maker &amp; Repair (week 1 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/51282588735\">51282588735</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Primary run failed to publish; fallback 2 is reviewing this day's output</h3>\n<p>The primary run at 1:05 AM Pacific finished at 1:22 AM Pacific with a success conclusion, and fallback 1 at 2:05 AM Pacific also completed successfully. Both were scheduled runs from the Cloudflare scheduler, so the 1:05 AM primary is the run the logs trace. This review is running as fallback 2 at 3:05 AM Pacific, and its own finish time is not yet recorded.</p>\n<p>The episode itself went out: 19.2 minutes of audio, published to the feed, with the video uploaded to YouTube as public. YouTube reports the video as processed and watchable.</p>\n\n<h3>Roundup kept 18 stories and cut 27 for airtime</h3>\n<p>The roundup pool held 18 stories, 13 from the theme feed and 5 local. The airtime budget (NEWS_ROUNDUP_COUNT) cut 27 stories from the pool. That is by design: the pool is larger than one segment can air, and a cut story can return on a better-matched day. The 5 local stories were all aired, and the roundup opened on local news. Of 18 roundup citations, 16 matched.</p>\n\n<h3>Script shipped at 3,124 words against a 3,400-word target</h3>\n<p>The first draft came in at 3,057 words, under the 3,400 target, and was sent back for one expand pass. The shipped script is 3,124 words. The gap remains below target. It is a problem only if SHORT_EPISODE_WORDS is set and the shortfall crosses it. Given the 27 cut stories and an 18-story pool, a thin draft on this day is consistent with the intended design rather than a fault. If repeated thin days start to exceed SHORT_EPISODE_WORDS, the target or the roundup count is the place to adjust.</p>\n\n<h3>One TTS take stayed short after retry; the longer take was kept</h3>\n<p>One TTS take came back shorter than its word count predicted and was retried once. The retry was still short, so the longer of the two takes was kept. Nothing was dropped from the episode on that account.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode follows the plan's frame and central question, but the roundup drops several planned stories and the deep dive's beats shift in order and in emphasis, with the Cariboo beat carried by an extended stretch of new material. The landing is close to the plan but the answer is split three ways rather than left as the posed question.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>61</td></tr>\n<tr><td>Kept after dedup</td><td>53</td></tr>\n<tr><td>Held / released</td><td>0 released, 2 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.81, 3124 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 43% of the words</td></tr>\n<tr><td>Audio</td><td>19.2 min</td></tr>\n<tr><td>Audio size</td><td>17.5 MB</td></tr>\n<tr><td>Citations matched</td><td>16/18 roundup, 3/4 deep dive</td></tr>\n<tr><td>Feed</td><td>329 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>79,209</td></tr>\n<tr><td>API calls</td><td>129 total: openai-tts 95 · claude 11 · brave-search 8 · cohere 6 · kagi-extract 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.278 · Brave Answers $0.164 · Anthropic $0.152 · Brave Search $0.040 · Kagi Extract $0.020 · Cohere $0.003</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$6.42 left, about 21 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-23T10:06:33+00:00",
+    "metrics": {
+      "audio_minutes": 19.2,
+      "script_words": 3124,
+      "tell_hits": 0,
+      "roundup_cite_pct": 88.9,
+      "deep_dive_cite_pct": 75.0,
+      "cost_usd": 0.657,
+      "cost_by_service": {
+        "anthropic": 0.1522,
+        "brave-search": 0.04,
+        "kagi-extract": 0.02,
+        "brave-answers": 0.164,
+        "cohere": 0.003,
+        "openai-tts": 0.278
+      },
+      "calls_by_service": {
+        "claude": 11,
+        "brave-search": 8,
+        "kagi-extract": 5,
+        "brave-answers": 4,
+        "cohere": 6,
+        "openai-tts": 95
+      }
+    },
+    "summary": {
+      "level": "good",
+      "label": "Shipped clean",
+      "summary": "Nothing broke and nothing fell back.",
+      "theme": "Repair Culture & Practical Tech",
+      "kpis": [
+        [
+          "Episode",
+          "19.2 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,124",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "16/18 · 3/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.66",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~21 episodes",
+          "$6.42 estimated"
+        ],
+        [
+          "Done at",
+          "1:22 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [],
+      "cycle": [
+        {
+          "date": "2026-12-21",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Film & Screen",
+          "week": 1,
+          "of": 5,
+          "next": "Music & Live Performance",
+          "event": null
+        },
+        {
+          "date": "2026-12-22",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Mining & Energy",
+          "week": 3,
+          "of": 4,
+          "next": "Tourism & the Outdoor Economy",
+          "event": null
+        },
+        {
+          "date": "2026-12-23",
+          "day": "Wed",
+          "today": true,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Maker & Repair",
+          "week": 1,
+          "of": 5,
+          "next": "Homestead & Off-Grid Tech",
+          "event": null
+        },
+        {
+          "date": "2026-12-24",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Economic Development",
+          "week": 3,
+          "of": 4,
+          "next": "Guardians & Land Stewardship",
+          "event": null
+        },
+        {
+          "date": "2026-12-25",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Recreation & Backcountry Access",
+          "week": 3,
+          "of": 4,
+          "next": "Conservation & the Environment",
+          "event": null
+        },
+        {
+          "date": "2026-12-26",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-27",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "The Living World",
+          "week": 2,
+          "of": 5,
+          "next": "Earth Systems & Climate Science",
+          "event": null
+        }
+      ],
+      "anchor": "The Williams Lake airport fuel upgrade funding bid",
+      "focus": {
+        "name": "Maker & Repair",
+        "centred": true
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.youtube.com/watch?v=MDp3X5CyMkM",
+          "title": "[iFixit] What Changed Inside the 2026 iPad mini",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/18/own-your-phone-righttorepair/",
+          "title": "[Adafruit Blog] Own your phone  #RightToRepair",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.techradar.com/pro/engineers-can-now-recover-gold-from-old-electronics-using-a-new-recycling-technique-that-does-away-with-acid-or-cyanide-for-good",
+          "title": "[TechRadar] Engineers can now recover gold from old electronics using a new recycling technique that does away with acid or cyanide for good",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/",
+          "title": "[How-To Geek] TrueNAS or Unraid on an old PC? Only one made sense for my first NAS",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/16/building-a-homelab-on-a-budget-from-a-170-pc-to-a-mini-server-rack/",
+          "title": "[Adafruit Blog] Building a homelab on a budget: from a $170 PC to a mini server rack",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hackaday.com/2026/12/20/teardown-of-a-tds-water-quality-meter/",
+          "title": "[Hackaday] Teardown of a TDS Water Quality Meter",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+          "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://blog.adafruit.com/2026/12/18/agentic-design-of-an-e-paper-zigbee-sensor/",
+          "title": "[Adafruit Blog] Agentic design of an e-paper Zigbee sensor",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.engadget.com/2340276/mac-new-purpose-as-home-server/",
+          "title": "[Engadget] Here's how you can give your old Mac mini a new purpose as a home server",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+          "title": "[Tom's Hardware] AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares, intercepts and records 4K Netflix video",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/",
+          "title": "[Build a Homelab] Live-Migrate a VM Between Proxmox Clusters That Don't Match",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://peira.dev/articles/oxynote-self-hosted-wiki-tested/",
+          "title": "[Build a Homelab] Oxynote Tested: a Self-Hosted Wiki With Live Prometheus Charts",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.familyhandyman.com/article/mistakes-drivers-semi-trucks/",
+          "title": "[The Family Handyman] The Biggest Mistakes Drivers Make Around Semi-Trucks",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.popularwoodworking.com/techniques/8-tips-for-milling-rough-lumber/",
+          "title": "[Popular Woodworking] 8 Tips for Milling Rough Lumber",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.tomshardware.com/video-games/retro-gaming/dad-turns-raspberry-pi-into-3d-printed-vinyl-themed-retro-gaming-console-games-load-via-nfc-built-using-off-the-shelf-parts-for-usd271-project-loads-nintendo-and-playstation",
+          "title": "[Tom's Hardware] Dad turns Raspberry Pi into 3D-printed vinyl-themed retro gaming console; games load via NFC",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Who should be responsible for maintaining the documentation, firmware, and repair knowledge that keeps open hardware projects repairable over time?",
+        "riley": "Open designs make repair possible because the full chain of makers, files, and fixes is documented, and households can maintain their own notes, shared folders, and build logs as a practical substitute for service contracts.",
+        "casey": "Open documentation and fixes depend on people who keep maintaining them, and the terms, firmware updates, and support windows controlled by platform owners and companies can quietly erode repairability regardless of how well a build is documented.",
+        "resolution": "The two agreed that a build log listing board revision, image version, and file sources is a useful repair record, and that a dated shared folder with a second maintainer is cheap insurance. They did not resolve who is ultimately responsible for keeping the record accurate, and left that as an open question for listeners.",
+        "topics": [
+          "Documentation and repair chains in open hardware builds (XGO-Duck, Microduck)",
+          "Multi-tool machine maintenance and thin manuals (Creality Falcon T1, Axiloop MC8, Klipper firmware)",
+          "Platform dependency and terms of service changes after the Arduino and Qualcomm deal (UNO Q)",
+          "Extending the life of old computers and NAS hardware (old Mac mini, TrueNAS)",
+          "Community repair records and shared maintenance folders for rural households"
+        ],
+        "sources": [
+          {
+            "title": "Cyber-Duck — Build The XGO-Duck Robot, a DIY Microduck",
+            "url": "https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/"
+          },
+          {
+            "title": "Axiloop MC8 hands-on — $1,499 eight-tool Klipper 3D printer undercuts Bambu Lab's H3C by $1,000",
+            "url": "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000"
+          },
+          {
+            "title": "Creality Falcon T1 Laser – Multitools Aren’t Just for 3D Printers",
+            "url": "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Repair Culture & Practical Tech",
+    "signals": {}
+  },
+  {
     "date": "2026-12-22",
     "title": "Episode Review — Working Lands & Industry, December 22, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-22.html",
@@ -9332,312 +9662,5 @@
       "theme": "kept"
     },
     "theme": "Working Lands & Industry"
-  },
-  {
-    "date": "2026-11-23",
-    "title": "Episode Review — Arts, Culture & Digital Storytelling, November 23, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-23.html",
-    "content_html": "<p class=\"meta\">Theme: Arts, Culture &amp; Digital Storytelling. Focus: Music &amp; Live Performance (week 2 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/45135830721\">45135830721</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>3 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no Cariboo story or angle</span> <span class=\"recur\">Recurring: on the roadmap, seen 2 nights.</span></li>\n<li><strong><code>script/weather-fallback</code> fell back. Search the run log for <code>Degraded 'script/weather-fallback'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)</span></li>\n<li><strong>The deep dive's lead fit today's theme poorly. Read the run log's deep-dive selection and Cariboo pick against the feed's charter scores.</strong><br><span class=\"evidence\">the deep dive's lead sat at p51 on today's charter</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Twelve articles were held for a focus that never aired</h3>\n<p>The focus rotation was on week 2 of 5, set to Music &amp; Live Performance. Routing released 0 articles and held 12, each waiting for a focus later in the cycle. None of the 12 held titles is music-related, so the held pool is carrying material for other days. Nothing was dropped from the pool because of routing.</p>\n<p>The held items are dated 2026-11-24 through 2026-12-07 and target Mining &amp; Energy, Economic Development, Discovery, Health &amp; How Science Works, and others. They will surface when their focus comes up in the cycle.</p>\n\n<h3>The roundup cut 18 stories, and the deep dive ran a 45 percent Casey share</h3>\n<p>The roundup pool kept 18 stories (13 theme, 5 local), and the airtime budget (NEWS_ROUNDUP_COUNT) cut all 18 from the segment. This is designed: the pool is larger than one segment can air, and the cut stories can return on a better-matched day. The five local stories all aired and the roundup opened on local news. Roundup citations matched 15 of 18.</p>\n<p>The first draft came in at 2554 words against a target of 3400. It went back for one expand pass and shipped at 3262 words. That is under target but above the 2554 first draft, and the fallback is not a failure under SHORT_EPISODE_WORDS. Casey carried 45 percent of the deep dive words. Deep dive citations matched 2 of 4.</p>\n<p>Deep dive citation alignment (2 of 4) is the weakest number in the review. Check whether the expand pass pulls in claims outside the four deep dive sources.</p>\n\n<h3>Weather fell back to Environment Canada and Horsefly has no figure</h3>\n<p>Open-Meteo did not answer, so the weather segment used Environment Canada's forecast. Williams Lake leads the segment. Horsefly gets no figure, so listeners in that community heard no local forecast tonight. The degradation is recorded as the only one.</p>\n<p>If Open-Meteo outages recur, add Horsefly coverage to the Environment Canada fallback path in the weather module.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>73</td></tr>\n<tr><td>Kept after dedup</td><td>52</td></tr>\n<tr><td>Held / released</td><td>0 released, 12 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.87, 3262 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 45% of the words</td></tr>\n<tr><td>Audio</td><td>19.4 min</td></tr>\n<tr><td>Audio size</td><td>17.8 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>299 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>72,544</td></tr>\n<tr><td>API calls</td><td>118 total: openai-tts 83 · claude 13 · brave-search 7 · kagi-extract 6 · cohere 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.13 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.64 at list price: OpenAI TTS $0.278 · Brave Answers $0.164 · Anthropic $0.135 · Brave Search $0.035 · Kagi Extract $0.024 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-23T10:06:00+00:00",
-    "metrics": {
-      "audio_minutes": 19.4,
-      "script_words": 3262,
-      "tell_hits": 0,
-      "roundup_cite_pct": 83.3,
-      "deep_dive_cite_pct": 50.0,
-      "cost_usd": 0.638
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "3 things to look at before tomorrow's run.",
-      "theme": "Arts, Culture & Digital Storytelling",
-      "kpis": [
-        [
-          "Episode",
-          "19.4 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,262",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "15/18 · 2/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.64",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:39 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "deep-dive-non-local",
-          "todo": "Investigate.",
-          "evidence": "the deep dive had no Cariboo story or angle",
-          "minor": false,
-          "nights_seen": 2
-        },
-        {
-          "signal": "degraded:script/weather-fallback",
-          "todo": "script/weather-fallback fell back.",
-          "evidence": "degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)",
-          "minor": false,
-          "nights_seen": 0
-        },
-        {
-          "signal": "off-theme-deep-dive",
-          "todo": "The deep dive's lead fit today's theme poorly. Read the run log's deep-dive selection and Cariboo pick against the feed's charter scores.",
-          "evidence": "the deep dive's lead sat at p51 on today's charter",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-23",
-          "day": "Mon",
-          "today": true,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Music & Live Performance",
-          "week": 2,
-          "of": 5,
-          "next": "Visual Arts & Heritage",
-          "event": null
-        },
-        {
-          "date": "2026-11-24",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Mining & Energy",
-          "week": 3,
-          "of": 4,
-          "next": "Tourism & the Outdoor Economy",
-          "event": null
-        },
-        {
-          "date": "2026-11-25",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Homestead & Off-Grid Tech",
-          "week": 2,
-          "of": 5,
-          "next": "Digital Life & Security",
-          "event": null
-        },
-        {
-          "date": "2026-11-26",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Economic Development",
-          "week": 3,
-          "of": 4,
-          "next": "Guardians & Land Stewardship",
-          "event": null
-        },
-        {
-          "date": "2026-11-27",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 4,
-          "next": "Conservation & the Environment",
-          "event": null
-        },
-        {
-          "date": "2026-11-28",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-29",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Earth Systems & Climate Science",
-          "week": 3,
-          "of": 5,
-          "next": "Discovery, Health & How Science Works",
-          "event": null
-        }
-      ],
-      "anchor": "Is staying put a virtue or a failure of nerve?",
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://hyperallergic.com/talking-art-and-data-with-mona-chalabi/",
-          "title": "[Hyperallergic] Talking Art and Data With Mona Chalabi",
-          "source": "",
-          "theme_pct": 100,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://flowingdata.com/2026/11/16/film-made-in-excel/",
-          "title": "[FlowingData] Film made in Excel",
-          "source": "",
-          "theme_pct": 98,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/17/a-pen-plotter-to-draw-you-up-on-the-wall/",
-          "title": "[Hackaday] A Pen Plotter to Draw You Up (on) the Wall",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hyperallergic.com/eleanor-antin-sues-dealer-for-withholding-nearly-200-works/",
-          "title": "[Hyperallergic] Eleanor Antin Sues Dealer for Withholding Nearly 200 Works",
-          "source": "",
-          "theme_pct": 97,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.al-monitor.com/originals/2026/11/inside-gaza-wins-best-documentary-montreals-cinemania-film-festival",
-          "title": "[al-monitor.com] AFP Gaza journalists' film wins Montreal festival's top documentary prize",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.niemanlab.org/2026/11/federal-funding-for-public-media-is-coming-back-one-way-or-another-but-is-it-time-for-a-deeper-rethink/",
-          "title": "[Nieman Lab] Federal funding for public media is coming back, one way or another. But is it time for a deeper rethink?",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.themarginalian.org/2026/11/19/pablo-casals-work-age/",
-          "title": "[The Marginalian] Legendary Cellist Pablo Casals, at Age 93, on Creative Vitality and How Working with Love Prolongs Your Life",
-          "source": "",
-          "theme_pct": 96,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.scientificamerican.com/article/what-animals-reveal-about-the-origins-of-music/",
-          "title": "[Scientific American] What animals reveal about the origins of music",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.npr.org/2026/11/15/nx-s1-6002935/being-heumann-new-generation-disability-rights",
-          "title": "[NPR Health News] A new generation of disability rights activists carry on Judy Heumann's legacy",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.theatlantic.com/newsletters/2026/11/books-briefing-writers-reconstruct-past-lamela/689429/?utm_source=feed",
-          "title": "[The Atlantic] Rebuilding a World That Never Existed",
-          "source": "",
-          "theme_pct": 94,
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.archdaily.com/1188914/any-user-of-a-space-is-also-its-producer-in-conversation-with-vyjayanthi-rao-at-the-2026-sharjah-architecture-triennial",
-          "title": "[ArchDaily] \"Any User of a Space Is Also Its Producer\": In Conversation With Vyjayanthi Rao at the 2026 Sharjah Architecture Triennial",
-          "source": "",
-          "theme_pct": 94,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.wired.com/story/just-ridiculous-a-famed-philosopher-takes-on-ai-consciousness/",
-          "title": "[WIRED] ‘Just Ridiculous’: A Famed Philosopher Takes on AI Consciousness",
-          "source": "",
-          "theme_pct": 92,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://blog.adafruit.com/2026/11/19/tandy-1000-models-from-1984-to-1992/",
-          "title": "[Adafruit Blog] Tandy 1000 models from 1984 to 1992",
-          "source": "",
-          "theme_pct": 90,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.theguardian.com/global-development/2026/nov/19/eritrea-16-journalists-jailed-press-freedom-award-cpj-censorship-warning",
-          "title": "[The Guardian Global Development] Mentors, colleagues and friends: tributes paid to the ‘Eritrea 16’ who disappeared 25 years ago",
-          "source": "",
-          "theme_pct": 87,
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://hackaday.com/2026/11/19/dabblecad-takes-design-offline/",
-          "title": "[Hackaday] DabbleCAD Takes Design Offline",
-          "source": "",
-          "theme_pct": 87,
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "When a valuable object changes hands under pressure and the sale is later disputed, should the record of how it left its owner stay open, and who should keep it?",
-        "riley": "Settlement answers only who owns the object now; the record of how it changed hands should stay public and be kept by a party with a stake in its accuracy, with outside readers able to check it.",
-        "casey": "The price was settled but the history was not; a two-sentence announcement from an interested seller does not constitute a record, and keepers without neutrality or durable funding cannot be trusted to preserve it.",
-        "resolution": "They agreed that a record needs a named keeper, a review date, and an outside reader, and that entries can state gaps as 'unknown'; they disagreed on whether a neutral archive exists for the Cariboo and on whether a rebuilt system or keeper's job can survive budget cuts.",
-        "topics": [
-          "Auction house settlements and the disclosure gap in provenance disputes (Van Gogh sale)",
-          "Nonprofit archive stewardship and staff labor organizing (Internet Archive)",
-          "Press freedom and licensing as threats to archives (Egypt, Mada Masr)",
-          "Museum provenance entries and recording unknowns (Museum of the Cariboo Chilcotin)",
-          "Attribution of local makers in retail and business ownership changes (Mama C's, The Crafty Nook)"
-        ],
-        "sources": [
-          {
-            "title": "Restitution Claim on $180M Van Gogh Shakes Up Sotheby's Marquee Week",
-            "url": "https://hyperallergic.com/restitution-claim-on-180m-van-gogh-shakes-up-sothebys-marquee-week/"
-          },
-          {
-            "title": "Internet Archive Staffers Are Unionizing",
-            "url": "https://www.wired.com/story/internet-archive-staffers-are-unionizing/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "drift"
-    },
-    "theme": "Arts, Culture & Digital Storytelling"
   }
 ]

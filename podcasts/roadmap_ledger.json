@@ -991,8 +991,8 @@
       "title": "The GitHub backstop run was created at 5:25 PM Pacific instead of its 4:05 AM cron slot.",
       "detail": "Run 47953616403 is logged as the 4:05 AM Pacific backstop from GitHub cron, yet its created timestamp is 5:25 PM Pacific and it finished at 5:29 PM Pacific, while its minutes_late is recorded as 0. These cannot all describe the same scheduled slot. The facts do not contain the GitHub cron definition or the Cloudflare scheduler configuration, so the cause is not established. Closing this means reconciling the two schedulers' trigger definitions against the recorded created times and confirming whether the backstop is a real independent safety net.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-08",
       "seen": [
         "2026-12-08"
@@ -1080,7 +1080,20 @@
       "signal": "degraded:script/storyboard-batch",
       "signal_seen": "2026-12-22",
       "last_seen": "2026-12-22"
+    },
+    {
+      "id": "primary-run-reported-failed-but-completed-success",
+      "title": "The published review says the primary run failed to publish, but the run record shows it completed with a success conclusion.",
+      "detail": "The primary run (51282588735) was created at 1:05 AM Pacific and finished at 1:22 AM Pacific with conclusion success, and the episode went out at 19.2 minutes with the YouTube video processed and public. The review headline contradicts this, so the review's status logic is reading something other than the run conclusion. Closing this means making the review derive its headline from the run conclusion and the publish step result, not from a separate signal that can disagree with them.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-23",
+      "seen": [
+        "2026-12-23"
+      ],
+      "last_seen": "2026-12-23"
     }
   ],
-  "updated": "2026-12-22"
+  "updated": "2026-12-23"
 }
