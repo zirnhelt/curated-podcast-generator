@@ -1,0 +1,200 @@
+# Cariboo Signals Podcast Script - 2026-12-23
+# Theme: Repair Culture & Practical Tech
+# Brave: yes
+# Weather: Open-Meteo
+# Kagi: yes
+# Anchor: The Williams Lake airport fuel upgrade funding bid
+# Generated: 2026-12-23 01:15:07 MST
+
+**COLD OPEN**
+**CASEY:** Happy Wednesday, Cariboo, and it's the week for Maker and Repair, so bring your screwdrivers. On today's episode, we're following a walking duck that runs on an Arduino Uno Q, and asking who you call when Arduino's new owner stops answering. We've got the Falcon T1 laser manual, a $1,499 eight-toolhead printer, and a homelab built from a $150 mini PC. Stay with us for the Deep Dive.
+
+**WELCOME**
+
+**CASEY:** Welcome to Cariboo Signals, an AI-generated review of the latest tech news and ideas that impact our rural communities. I'm Casey. It's Wednesday, December 23rd, 2026. Today's theme is Repair Culture & Practical Tech. Reaching you from the heart of the Cariboo, the homeland of the Secwépemc, Tŝilhqot'in, and Dakelh nations.
+
+**RILEY:** [pause:1000] And I'm Riley. Today we're on things a handy household can fix, build, or keep running after the manufacturer stops answering the phone. Out at Horsefly Lake this morning it's foggy and around minus 9, with a high of minus 1 and slight snow through the day. Across the Cariboo, 100 Mile House is around minus 10, Williams Lake and Quesnel are both around minus 7, and Tatla Lake sits near minus 11, all under overcast, so watch for slight snowfall if you're heading into Williams Lake.
+
+**CASEY:** Into the news. It's a mixed day, with most of the local stories coming out of council chambers and classrooms, and the rest from people who build and fix things at the bench.
+
+**NEWS ROUNDUP**
+
+**CASEY:** [pause:1200] Quesnel City Council unanimously approved two service agreements with the Cariboo Regional District, My Cariboo Now reported on December 22nd.
+
+**RILEY:** [pause:1200] Williams Lake Mayor Surinderpal Rathor apologized in a video posted to the city's Facebook page on Monday, December 21st, after a letter of reference he gave Jasbir Pawar drew criticism. Pawar was sentenced in B.C. Supreme Court in Williams Lake on December 11th to a six-year concurrent term for trafficking-related drug offences from May 2021. The city's December 18th news release said the letter was neither authorized nor endorsed by council, the Williams Lake Tribune reported.
+
+**CASEY:** [pause:1200] At Naghtaneqed Elementary Junior Secondary School in the Nemiah Valley, 92 per cent of students attended at least 90 per cent of the time in 2025-26, up from 56 per cent the year before, according to the Cariboo-Chilcotin School District's approved school plans. So far this school year that figure is 76 per cent, according to superintendent Cheryl Lenardon. The school has 25 students, and principal Ben McIntosh says 92 to 95 per cent of them are members of Xeni Gwet'in First Nation.
+
+**RILEY:** With 25 students, each child is four percentage points of that number.
+
+**RILEY:** [pause:1200] New B.C. Health Minister Ryan Peterson toured Royal Inland Hospital in Kamloops on December 18th, and CFJC Today reported he is not opposed to delaying the Kamloops cancer centre to build it properly. His mandate letter asks for a $50-million Rural Health Emergency Fund aimed at rural emergency room closures in places like Clearwater, 100 Mile House and Merritt.
+
+**CASEY:** [pause:1200] At the Assembly of First Nations winter assembly in Ottawa, chiefs voted down a resolution to begin developing a sovereign wealth fund for investing in major projects, Castanet reported on December 10th. Chippewas of the Thames Chief Joe Miskokomon brought the resolution forward. Prime Minister Mark Carney had told chiefs in October he was interested in the idea, but the resolution did not get the votes it needed.
+
+**RILEY:** [pause:1200] Now to the bench. Michael Klements built a small homelab, a home server, from a used HP mini PC bought for about $150, a second machine for about $230, and a 3D-printed ten-inch rack. The software is free. Proxmox runs the virtual machines, AdGuard Home blocks ad and tracking domains across the whole network, Uptime Kuma sends an alert when a service goes offline, and Home Assistant runs on the second machine. Adafruit Blog covered the build on December 16th, drawing on Klements' own write-up on The DIY Life.
+
+**CASEY:** Uptime Kuma is the boring part, and it's the one that tells you something's down.
+
+**CASEY:** [pause:1200] Proxmox Datacenter Manager 1.2 can move a running virtual machine, which is one computer running inside a server, from one cluster of servers to another. The Build a Homelab writer did it in 24 seconds between two mismatched setups, in a post published December 18th. The guest went quiet for about 2.3 seconds, though the log claimed 90 milliseconds. The migration dialog also deletes the original VM unless you untick a box.
+
+**RILEY:** Read the dialog before you click. That box matters.
+
+**RILEY:** [pause:1200] How-To Geek's Umair Khurshid recommends TrueNAS over Unraid for a first network storage box built from an old PC, in a piece published December 20th. TrueNAS Community Edition is free to run on your own hardware, and you don't have to move to a paid tier as your storage grows.
+
+**CASEY:** [pause:1200] Build a Homelab tested Oxynote 0.14.0 on December 21st. Oxynote is a free self-hosted wiki under the Apache-2.0 license, and its selling point is live Prometheus charts, which are monitoring graphs, placed inside runbooks, the step-by-step pages you use during an outage. Its review gate held when an AI agent tried to write straight into a protected page. But imports never update, and MDX pages lose real content on the way in.
+
+**RILEY:** Check your imported pages before an outage sends you looking for them.
+
+**RILEY:** [pause:1200] An old Mac mini can make a low-power home server, Engadget says, in a piece published December 15th. A 2014 model with 4GB of RAM can run Plex, the media server, and tests cited there put an M1 Mac mini running Plex and Time Machine at around 6 to 10 watts most of the time. Back up first, and use an Ethernet cable to the router, because Wi-Fi is the fallback.
+
+**CASEY:** [pause:1200] iFixit tore down the 2026 iPad mini, and its December 18th write-up says iPads have historically scored about three out of ten on the site's repairability scale, with recent models improving. The adhesive has to be warmed on a heating mat before it lets go, and the final release is the tricky part.
+
+**RILEY:** Improving is welcome, though a heating mat is not in most junk drawers.
+
+**RILEY:** [pause:1200] Hackaday tore down a water quality meter that cost about $5, in a post published December 21st. TDS stands for total dissolved solids, the amount of material dissolved in water, and this meter estimates it by conductivity, how well the water carries an electric current. The probes are real, and an unmarked microcontroller does the math. But there's no obvious way to calibrate it, so the teardown calls its accuracy suspect.
+
+**CASEY:** Real probes, and a number you still can't check.
+
+**CASEY:** [pause:1200] Adafruit Blog covered a sensor designed by Martin, who writes on his own site. He used Claude Code, an AI coding assistant, to design the schematic, circuit board, enclosure, and firmware for an e-paper Zigbee sensor, which is a short-range wireless standard many home sensors use. It runs on two AAA rechargeable cells, and he expects about a year of battery life. The code compiles, and hardware testing is next.
+
+**RILEY:** So that year of battery life is still an estimate.
+
+**RILEY:** [pause:1200] Tom's Hardware reported on December 12th that Xusheng Li used an AI agent to break HDCP 2.x, the copy protection on HDMI video. He used 12 private keys left in public firmware for 303 monitors, including Samsung and LG models, and recorded 4K Netflix video through the break.
+
+**CASEY:** [pause:1200] University of Sydney researchers have developed a gallium-based technique that recovers gold and other metals from electronic waste without the acid or cyanide that conventional extraction uses, TechRadar reported on December 22nd.
+
+**RILEY:** [pause:1200] WIRED reported that Alta Resource Technologies, a Colorado startup, says its Plant 1 in Boulder turned e-waste into high-purity neodymium-praseodymium and dysprosium oxide powders at semi-commercial scale for the first time. Those materials go into electric vehicle parts, wind turbines and robots. Alta also named three new investors: AE Industrial Partners, Salesforce Ventures, and Bessemer.
+
+**CASEY:** Semi-commercial is past the lab bench and short of proven at full scale.
+
+**CASEY:** [pause:1200] Popular Woodworking's advice for rough lumber is to cut a big board into the individual parts you need before flattening anything. The writer cuts each part slightly oversize, because stress locked in the wood can make a piece warp once it's ripped. He adds half an inch of length and a quarter inch of width.
+
+**RILEY:** [pause:1200] The Family Handyman says a big rig can run as long as 80 feet and weigh up to 80,000 pounds, and its blind spots are massive. Car drivers shouldn't treat one like another car.
+
+**COMMUNITY SPOTLIGHT**
+
+**RILEY:** From the highway to 100 Mile House for our Community Spotlight. Cedar Crest Society for Community Living is a nonprofit there, working to make sure adults with developmental disabilities have full citizenship in their community. Its programs cover employment support, independent living, and community inclusion. Good programs in a small town last when people know they exist, so pass the name along. You can find out more at cedarcrestsociety.com.
+
+**CASEY:** Employment and independent living are everyday things. Glad to give them a mention.
+
+**CASEY:** Now to a small walking robot, and a circuit board that has a new corporate owner.
+
+**DEEP DIVE: CARIBOO CONNECTIONS - Repair Culture & Practical Tech**
+
+**RILEY:** Start with the duck. Make Magazine has a build for the XGO-Duck, a small walking robot that runs on an Arduino Uno Q. It's a do-it-yourself version of Pollen Robotics' Microduck, adapted by Luwu Dynamics. The design is open, it costs roughly $400 to build, and it uses about 32 printed parts.
+
+**CASEY:** Plus 15 servos, more than 200 small screws, a custom expansion board and a battery pack.
+
+**RILEY:** At least the screws are all M2. One driver.
+
+**CASEY:** One driver, two hundred chances to drop one. My point is the chain. Pollen designed it, Luwu adapted it, and the builder is last in line.
+
+**RILEY:** And the builder can see that chain. An open design tells you who did what and where each piece came from. When a leg stops working, you know it's one of ten leg servos, and you have the files that show how it goes together.
+
+**CASEY:** So who does the builder phone when the fault is in Luwu's expansion board? Luwu? Pollen? An Arduino forum?
+
+**RILEY:** The builder starts with the files. In a healthy open project, someone posts the failure, someone else posts the fix, and the repository gets updated.
+
+**CASEY:** An update helps the next person who hits the problem. It isn't a service contract for the one who's stuck on Tuesday.
+
+**RILEY:** True. But nobody was selling this household a service contract on a walking duck. Published files are support they can actually hold on to.
+
+**CASEY:** Only if they keep a copy. Files hosted by someone else last as long as that someone keeps hosting them.
+
+**RILEY:** Then download them the day you start. The duck shows an open design can travel from one company to another and pick up a new controller along the way.
+
+**CASEY:** It travelled once. I'd like to see it survive a maker walking away.
+
+**RILEY:** Now take a product where the weak link is already named. Make reviewed Creality's Falcon T1, a laser machine with five modes, and called the hardware fantastically capable. It also said the documentation has room to improve.
+
+**CASEY:** That second half is the repair problem. If several modes share one frame and one controller, a fault there can take all of them down, and the manual is where you'd look first.
+
+**RILEY:** Which argues for learning the frame well. A documentation gap is something owners can fill with their own notes, because the machine underneath is capable.
+
+**CASEY:** Who writes them, and do they get handed on? Someone buys that cutter second-hand, gets the same thin manual, and starts from scratch while the first owner's notes sit in a drawer.
+
+**RILEY:** So the notes leave the drawer. Keep them in a shared folder with a second person's name on it, and include a printed copy when the machine sells.
+
+**CASEY:** Creality could also just improve the manual.
+
+**RILEY:** It could, and it should. An owner can't schedule that, though. An owner can write down which settings worked on which material the afternoon they worked.
+
+**CASEY:** Settings are the easy part. The note that saves a machine is the one about what failed and how you knew.
+
+**RILEY:** Agreed, so write that one too. Price decides how many households get far enough to need it. Tom's Hardware went hands-on with the Axiloop MC8, an eight-tool printer running Klipper, which is open-source printer firmware. It's $1,499 on Kickstarter, a thousand dollars under Bambu Lab's H3C.
+
+**CASEY:** On Kickstarter. So the buyer is backing a campaign, and I'd ask who is answering support email two winters from now.
+
+**RILEY:** Fair to ask, and the machine shows what the money buys. In a test print with 914 colour swaps, it finished in 8 hours and 38 minutes with no wasted filament. A comparable single-nozzle setup took about 25 hours and threw away 126 grams.
+
+**CASEY:** That's a strong print. It's one print. Eight toolheads are also eight things that wear, and a first hands-on can't tell you which one goes first.
+
+**RILEY:** If a bracket goes, a printer can often print the replacement. And with Klipper, you can read the configuration and see what the machine thinks it's doing.
+
+**CASEY:** A broken printer prints nothing.
+
+**RILEY:** Then print the spare bracket while it works.
+
+**CASEY:** I'll give you that one. It does nothing for a dead motor or a failed board. Cheaper gets more people through the door, and somebody still has to diagnose what's behind it.
+
+**RILEY:** Open firmware gives that somebody a head start. It's a better position than a sealed controller.
+
+**CASEY:** A better position, yes. It still leaves the owner as the technician. So who keeps it running?
+
+**RILEY:** Arduino is the place to test that, because its owner has changed. Qualcomm bought it in October 2025, and Make's piece asks whether Arduino will still be Arduino, or better. I lean toward the possibility of better. The first new product, the Uno Q, puts a Qualcomm Dragonwing chip running Linux beside a separate STM32 microcontroller.
+
+**CASEY:** And in the duck, what does each half do?
+
+**RILEY:** The Linux side runs the walking model 50 times a second. The microcontroller handles the servos and the motion sensor 100 times a second. Tom's Hardware puts the board's computing power around a Raspberry Pi 3 or Zero 2 W, so it's modest, familiar territory.
+
+**CASEY:** The terms of service are less familiar. Ars Technica reported in November 2025 that hobbyists were distraught over the new ones, and TechSpot covered the same rewrite. The terms give Arduino a perpetual, irrevocable license over what users upload, and they bar reverse-engineering the platform.
+
+**RILEY:** For anyone who learned by taking things apart, that second clause stings.
+
+**CASEY:** It should. IEEE Spectrum sums up the community's worry as a big tech company tilting Arduino's culture toward industrial and commercial uses. InfoWorld asks whether its neutrality can hold.
+
+**RILEY:** XDA also puts the survival of the open approach at the top of its concerns, while finding one reason not to worry. I see a reason in the product itself. A company retreating from hobbyists doesn't usually ship them a small Linux board.
+
+**CASEY:** Look at what happened to the price. The Uno Q launched at $44 for the 2-gigabyte model. Since July it's been $59, and the 4-gigabyte went from $59 to $79.
+
+**RILEY:** Arduino's chief product officer put that down to memory costs more than doubling, with AI demand driving it. The company had been absorbing them with Qualcomm's support.
+
+**CASEY:** That may well be the whole story. A household with a failed board still pays about a third more to replace it.
+
+**RILEY:** It does. The replacement also still exists, and Make is publishing new builds on it more than a year after the sale.
+
+**CASEY:** Builds that point at one company's processor. If Qualcomm stops maintaining the Linux image for that chip, the duck's owner inherits the job.
+
+**RILEY:** So the owner keeps a copy of the image that worked, with the version written on it.
+
+**CASEY:** A saved image gets you back to the day you saved it. It doesn't patch anything afterward.
+
+**RILEY:** No. That old Mac mini we mentioned up top has the same limit. The hardware can sip power for years, but software support sets its clock.
+
+**CASEY:** And the TrueNAS box from the roundup costs nothing in software until a drive fails. Free doesn't cover parts.
+
+**RILEY:** Both are still old machines doing new jobs, because an owner chose to look after them. The XGO-Duck builder has that same choice.
+
+**CASEY:** Then bring it home. A builder in 100 Mile House has a duck that stops walking in February. Luwu's files say how it was designed. Only the builder knows what got changed on that particular bench.
+
+**RILEY:** So the builder's record is the one that counts: board version, Linux image, which servo went where, and a photo of the wiring while everything worked.
+
+**CASEY:** And if the builder moves away?
+
+**RILEY:** A second name on the folder. Somebody who can read a wiring diagram and has seen the duck walk.
+
+**CASEY:** That takes an evening nobody has scheduled. I think it's the weakest link.
+
+**RILEY:** It may be. It's also the one link a household controls. Luwu, Pollen and Qualcomm make their own decisions about their own files.
+
+**CASEY:** They owe something too. Qualcomm controls the image for its chip, Creality controls the Falcon T1's manual, and a builder's notebook can't replace either one.
+
+**RILEY:** Then split it. The platform owner keeps the image and schematics available, the machine maker writes a proper service sheet, and the builder records what actually happened.
+
+**CASEY:** I'd sign up for the third today. The first two are promises I haven't seen tested, and if the record's wrong at 7 in the morning, the builder is the one who finds out.
+
+**RILEY:** So start the record before the duck takes its first step. If you've already got one going for a printer, a cutter or a robot, we'd like to hear what's in it, at feedback at cariboo signals dot c-a.
+
+**CASEY:** Include the thing that broke. Those are the useful pages. Have a good Wednesday, everyone.
+
+**RILEY:** And count those screws before you sweep the floor.

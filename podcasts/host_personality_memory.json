@@ -25,16 +25,6 @@
     ],
     "personality_clues": [
       {
-        "date": "2026-11-02",
-        "clue": "structural-lens:- \u2014 shifts to outlet-first follow-up, softening institutional-archive view",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-04",
-        "clue": "structural-lens:+ Insists repair rules belong on what gets sold.",
-        "occurrences": 1
-      },
-      {
         "date": "2026-11-04",
         "clue": "evidence-bar:~ Concedes 18 percent partly reflects early mandatory disclosure.",
         "occurrences": 1
@@ -162,6 +152,26 @@
       {
         "date": "2026-12-22",
         "clue": "community-trust:+ \u2014 insists public gets a say before drilling",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "tech-optimism:+ Arduino's Uno Q product suggests hobbyists still matter",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "community-trust:+ builder record and shared folders as household control",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "evidence-bar:x conceded saved image can't patch later issues",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "structural-lens:~ split duties among platform, maker, and builder",
         "occurrences": 1
       }
     ],
@@ -319,21 +329,6 @@
     ],
     "personality_clues": [
       {
-        "date": "2026-10-24",
-        "clue": "community-trust:~ Familiarity cuts both ways, enabling or hiding failures",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-24",
-        "clue": "structural-lens:+ Public record needs posting, not just existence",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-27",
-        "clue": "rural-context:+ \u2014 presses that newcomer and ranch claims differ",
-        "occurrences": 1
-      },
-      {
         "date": "2026-11-05",
         "clue": "community-trust:- \u2014 says a lawsuit may end goodwill the table keeps",
         "occurrences": 2
@@ -461,6 +456,26 @@
       {
         "date": "2026-12-21",
         "clue": "community-trust:x \u2014 Agrees the holder must be a named person",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "funding-risk:+ Kickstarter backers need to ask who supports",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "evidence-bar:x conceded spare bracket printing helps some failures",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "pilot-skepticism:~ one print isn't proof of eight-toolhead reliability",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-23",
+        "clue": "community-trust:- grudgingly accepts builder record as weakest link yet most useful",
         "occurrences": 1
       }
     ],
