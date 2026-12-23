@@ -1,0 +1,1240 @@
+{
+  "episode": {
+    "date": "2026-12-23",
+    "formatted_date": "Wednesday, December 23, 2026",
+    "theme": "Repair Culture & Practical Tech",
+    "title": "Cariboo Signals - Repair Culture & Practical Tech",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Repair Culture & Practical Tech.</p><p><b>THIS WEEK WE'RE FOLLOWING:</b> The Williams Lake airport fuel upgrade funding bid</p><p><b>NEWS ROUNDUP:</b> We break down City of Quesnel and CRD come to terms on two service agreements and Mayor of Williams Lake responds to letter of support controversy, apologizes, plus 14 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> Who should be responsible for maintaining the documentation, firmware, and repair knowledge that keeps open hardware projects repairable over time? Topics include: Documentation and repair chains in open hardware builds (XGO-Duck, Microduck), Multi-tool machine maintenance and thin manuals (Creality Falcon T1, Axiloop MC8, Klipper firmware), Platform dependency and terms of service changes after the Arduino and Qualcomm deal (UNO Q), Extending the life of old computers and NAS hardware (old Mac mini, TrueNAS), Community repair records and shared maintenance folders for rural households.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> <a href=\"https://cedarcrestsociety.com\">Cedar Crest Society for Community Living</a></p><p><b>Sources discussed:</b></p><ul><li>George Henderson (My Cariboo Now): <a href=\"https://www.mycariboonow.com/318279/news/municipal-news/city-of-quesnel-and-crd-come-to-terms-on-two-service-agreements/\">[My Cariboo Now] City of Quesnel and CRD come to terms on tw...</a></li><li>Rebecca Dyok (Williams Lake Tribune): <a href=\"https://wltribune.com/2026/12/22/mayor-of-williams-lake-responds-to-letter-of-support-controversy-apologizes/\">[Williams Lake Tribune] Mayor of Williams Lake responds to l...</a></li><li>Pattison Media (CFJC Today Kamloops): <a href=\"https://cfjctoday.com/2026/12/18/bc-health-minister-not-opposed-to-delaying-kamloops-cancer-centre-to-build-it-properly/\">[CFJC Today Kamloops] BC health minister not opposed to dela...</a></li><li>Khushi Arora, Local Journalism Initiative (Williams Lake Tribune): <a href=\"https://wltribune.com/2026/12/22/cariboo-chilcotin-sees-56-attendance-increase-at-remote-nemiah-valley-school/\">[Williams Lake Tribune] Cariboo-Chilcotin sees 56% attendanc...</a></li><li>Castanet.net - Canada: <a href=\"https://www.castanet.net/news/Canada/640651/AFN-chiefs-vote-down-proposal-to-create-sovereign-wealth-fund-for-major-projects\">[Castanet.net - Canada] AFN chiefs vote down proposal to cre...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/16/building-a-homelab-on-a-budget-from-a-170-pc-to-a-mini-server-rack/\">[Adafruit Blog] Building a homelab on a budget: from a $170 ...</a></li><li>Josh Hall (Build a Homelab): <a href=\"https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/\">[Build a Homelab] Live-Migrate a VM Between Proxmox Clusters...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/20/teardown-of-a-tds-water-quality-meter/\">[Hackaday] Teardown of a TDS Water Quality Meter</a></li><li>iFixit: <a href=\"https://www.youtube.com/watch?v=MDp3X5CyMkM\">[iFixit] What Changed Inside the 2026 iPad mini</a></li><li>Efosa Udinmwen (TechRadar): <a href=\"https://www.techradar.com/pro/engineers-can-now-recover-gold-from-old-electronics-using-a-new-recycling-technique-that-does-away-with-acid-or-cyanide-for-good\">[TechRadar] Engineers can now recover gold from old electron...</a></li><li>How-To Geek: <a href=\"https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/\">[How-To Geek] TrueNAS or Unraid on an old PC? Only one made ...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/18/agentic-design-of-an-e-paper-zigbee-sensor/\">[Adafruit Blog] Agentic design of an e-paper Zigbee sensor</a></li><li>Josh Hall (Build a Homelab): <a href=\"https://peira.dev/articles/oxynote-self-hosted-wiki-tested/\">[Build a Homelab] Oxynote Tested: a Self-Hosted Wiki With Li...</a></li><li>Filipe Espósito (Engadget): <a href=\"https://www.engadget.com/2340276/mac-new-purpose-as-home-server/\">[Engadget] Here's how you can give your old Mac mini a new p...</a></li><li>Shane Downing (Tom's Hardware): <a href=\"https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models\">[Tom's Hardware] AI agent cracks HDMI video encryption with ...</a></li><li>American Woodworker Editors (Popular Woodworking): <a href=\"https://www.popularwoodworking.com/techniques/8-tips-for-milling-rough-lumber/\">[Popular Woodworking] 8 Tips for Milling Rough Lumber</a></li><li>Make Magazine: <a href=\"https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/\">[Make Magazine] Cyber-Duck — Build The XGO-Duck Robot, a DIY...</a></li><li>Denise Bertacchi (Tom's Hardware): <a href=\"https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000\">[Tom's Hardware] Axiloop MC8 hands-on — $1,499 eight-tool Kl...</a></li><li>Make Magazine: <a href=\"https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/\">[Make Magazine] Creality Falcon T1 Laser – Multitools Aren’t...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Paresh Dave (WIRED): <a href=\"https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/\">[WIRED] The US Needs Rare Earth Minerals. This Startup Has a...</a></li><li>Chris Deziel (The Family Handyman): <a href=\"https://www.familyhandyman.com/article/mistakes-drivers-semi-trucks/\">[The Family Handyman] The Biggest Mistakes Drivers Make Arou...</a></li><li>Make Magazine: <a href=\"https://makezine.com/article/maker-news/from-blinking-to-thinking-arduinos-way-forward/\">[Make Magazine] From Blinking to Thinking — Arduino’s Way Fo...</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-6<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-23T01:15:02.303526-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-6",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3124,
+      "voice_ratio_casey_riley": 0.81,
+      "casey_share_deep_dive_pct": 43,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 1,
+        "thats_closer": 0,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 0,
+        "outlet_signoff": 0,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 20,
+        "turns": 92,
+        "avg_turn_words": 32.6,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "williams-lake-airport-fuel-upgrade",
+      "question": "The Williams Lake airport fuel upgrade funding bid"
+    },
+    "lens": {
+      "id": "upkeep",
+      "question": "Who keeps it running?"
+    },
+    "focus": {
+      "name": "Maker & Repair",
+      "centred": true,
+      "fit": {
+        "cycle": [
+          "maker-repair",
+          "homestead-offgrid",
+          "digital-life-security",
+          "vehicles-field-gear",
+          "remote-work-broadband"
+        ],
+        "stories": [
+          {
+            "url": "https://blog.adafruit.com/2026/12/18/agentic-design-of-an-e-paper-zigbee-sensor/",
+            "scores": [
+              0.177,
+              0.254,
+              0.207,
+              0.1,
+              0.179
+            ]
+          },
+          {
+            "url": "https://makezine.com/article/maker-news/from-blinking-to-thinking-arduinos-way-forward/",
+            "scores": [
+              0.253,
+              0.196,
+              0.166,
+              0.122,
+              0.168
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/20/teardown-of-a-tds-water-quality-meter/",
+            "scores": [
+              0.189,
+              0.22,
+              0.151,
+              0.195,
+              0.134
+            ]
+          },
+          {
+            "url": "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
+            "scores": [
+              0.297,
+              0.165,
+              0.111,
+              0.188,
+              0.136
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/22/3d-printing-a-proper-train/",
+            "scores": [
+              0.272,
+              0.151,
+              0.091,
+              0.25,
+              0.093
+            ]
+          },
+          {
+            "url": "https://www.home-assistant.io/blog/2026/12/21/meet-the-home-assistant-installer/",
+            "scores": [
+              0.131,
+              0.19,
+              0.142,
+              0.08,
+              0.135
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/21/making-a-sub-250-gram-long-range-flying-wing-drone/",
+            "scores": [
+              0.235,
+              0.181,
+              0.104,
+              0.217,
+              0.151
+            ]
+          },
+          {
+            "url": "https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/",
+            "scores": [
+              0.259,
+              0.192,
+              0.15,
+              0.159,
+              0.145
+            ]
+          },
+          {
+            "url": "https://automatedhome.com/smartphone-makers-could-ship-more-than-50-million-phones-with-recycled-ram-in-2027-as-memory-shortages-worsen/",
+            "scores": [
+              0.144,
+              0.133,
+              0.118,
+              0.129,
+              0.116
+            ]
+          },
+          {
+            "url": "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_3.0.0-beta1",
+            "scores": [
+              0.193,
+              0.126,
+              0.118,
+              0.109,
+              0.094
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+            "scores": [
+              0.115,
+              0.145,
+              0.184,
+              0.056,
+              0.127
+            ]
+          },
+          {
+            "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+            "scores": [
+              0.253,
+              0.244,
+              0.187,
+              0.232,
+              0.21
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/pro/engineers-can-now-recover-gold-from-old-electronics-using-a-new-recycling-technique-that-does-away-with-acid-or-cyanide-for-good",
+            "scores": [
+              0.243,
+              0.174,
+              0.18,
+              0.133,
+              0.158
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
+            "scores": [
+              0.276,
+              0.192,
+              0.164,
+              0.228,
+              0.136
+            ]
+          },
+          {
+            "url": "https://www.androidauthority.com/marketplaces-fcc-id-rules-for-gadgets-3746376/",
+            "scores": [
+              0.165,
+              0.197,
+              0.22,
+              0.108,
+              0.183
+            ]
+          },
+          {
+            "url": "https://www.nytimes.com/2026/12/17/business/economy/chips-china-russia-nvidia.html",
+            "scores": [
+              0.145,
+              0.154,
+              0.18,
+              0.099,
+              0.173
+            ]
+          },
+          {
+            "url": "https://qz.com/a-timeline-of-how-america-got-its-allies-to-cut-china-off",
+            "scores": [
+              0.214,
+              0.155,
+              0.145,
+              0.154,
+              0.141
+            ]
+          },
+          {
+            "url": "https://phys.org/news/2026-12-ai-proof-valiant-year-conjecture.html",
+            "scores": [
+              0.083,
+              0.083,
+              0.126,
+              0.099,
+              0.038
+            ]
+          },
+          {
+            "url": "https://cfjctoday.com/2026/12/18/bc-health-minister-not-opposed-to-delaying-kamloops-cancer-centre-to-build-it-properly/",
+            "scores": [
+              0.066,
+              0.077,
+              0.092,
+              0.089,
+              0.139
+            ]
+          },
+          {
+            "url": "https://www.newarab.com/news/israeli-forces-kill-three-year-old-child-police-officer-gaza",
+            "scores": [
+              0.019,
+              0.049,
+              0.028,
+              0.024,
+              0.02
+            ]
+          },
+          {
+            "url": "https://businessam.be/kerncentrale-zaporizhzhia-kampt-opnieuw-met-stroomuitval-iaea-waarschuwt-voor-risicos/",
+            "scores": [
+              0.061,
+              0.197,
+              0.081,
+              0.097,
+              0.128
+            ]
+          },
+          {
+            "url": "https://globalnews.ca/news/12190755/prometrium-menopause-pill-complaints-class-action/",
+            "scores": [
+              0.154,
+              0.09,
+              0.157,
+              0.139,
+              0.115
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/18/own-your-phone-righttorepair/",
+            "scores": [
+              0.241,
+              0.237,
+              0.218,
+              0.157,
+              0.173
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/16/building-a-homelab-on-a-budget-from-a-170-pc-to-a-mini-server-rack/",
+            "scores": [
+              0.246,
+              0.289,
+              0.208,
+              0.156,
+              0.211
+            ]
+          },
+          {
+            "url": "https://www.familyhandyman.com/article/mistakes-drivers-semi-trucks/",
+            "scores": [
+              0.205,
+              0.201,
+              0.178,
+              0.322,
+              0.198
+            ]
+          },
+          {
+            "url": "https://www.popularwoodworking.com/techniques/8-tips-for-milling-rough-lumber/",
+            "scores": [
+              0.249,
+              0.184,
+              0.138,
+              0.146,
+              0.175
+            ]
+          },
+          {
+            "url": "https://www.familyhandyman.com/article/heat-pump-systems-cost/",
+            "scores": [
+              0.214,
+              0.272,
+              0.162,
+              0.242,
+              0.174
+            ]
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=MDp3X5CyMkM",
+            "scores": [
+              0.245,
+              0.196,
+              0.23,
+              0.209,
+              0.182
+            ]
+          },
+          {
+            "url": "https://www.familyhandyman.com/article/colored-shapes-utility-poles/",
+            "scores": [
+              0.178,
+              0.217,
+              0.193,
+              0.213,
+              0.241
+            ]
+          },
+          {
+            "url": "https://www.engadget.com/2340276/mac-new-purpose-as-home-server/",
+            "scores": [
+              0.249,
+              0.288,
+              0.206,
+              0.209,
+              0.2
+            ]
+          },
+          {
+            "url": "https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/",
+            "scores": [
+              0.179,
+              0.167,
+              0.132,
+              0.149,
+              0.122
+            ]
+          },
+          {
+            "url": "https://peira.dev/articles/oxynote-self-hosted-wiki-tested/",
+            "scores": [
+              0.103,
+              0.163,
+              0.109,
+              0.131,
+              0.124
+            ]
+          },
+          {
+            "url": "https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/",
+            "scores": [
+              0.068,
+              0.125,
+              0.097,
+              0.098,
+              0.135
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/video-games/retro-gaming/dad-turns-raspberry-pi-into-3d-printed-vinyl-themed-retro-gaming-console-games-load-via-nfc-built-using-off-the-shelf-parts-for-usd271-project-loads-nintendo-and-playstation",
+            "scores": [
+              0.274,
+              0.268,
+              0.204,
+              0.141,
+              0.157
+            ]
+          }
+        ],
+        "repeat": {
+          "maker-repair": {
+            "max": 0.593,
+            "date": "2026-12-09"
+          },
+          "homestead-offgrid": {
+            "max": 0.458,
+            "date": "2026-12-18"
+          },
+          "digital-life-security": {
+            "max": 0.376,
+            "date": "2026-12-14"
+          },
+          "vehicles-field-gear": {
+            "max": 0.393,
+            "date": "2026-12-09"
+          },
+          "remote-work-broadband": {
+            "max": 0.399,
+            "date": "2026-12-14"
+          }
+        }
+      }
+    }
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[My Cariboo Now] City of Quesnel and CRD come to terms on two service agreements",
+          "url": "https://www.mycariboonow.com/318279/news/municipal-news/city-of-quesnel-and-crd-come-to-terms-on-two-service-agreements/",
+          "source": "My Cariboo Now",
+          "author": "George Henderson",
+          "ai_score": 87,
+          "date_published": "2026-12-22T19:41:45+00:00",
+          "summary": "Quesnel City Council has unanimously approved a pair of service agreements with the the Cariboo Regional District.",
+          "discussed": true,
+          "mention_offset_frac": 0.006
+        },
+        {
+          "title": "[Williams Lake Tribune] Cariboo-Chilcotin sees 56% attendance increase at remote Nemiah Valley school",
+          "url": "https://wltribune.com/2026/12/22/cariboo-chilcotin-sees-56-attendance-increase-at-remote-nemiah-valley-school/",
+          "source": "Williams Lake Tribune",
+          "author": "Khushi Arora, Local Journalism Initiative",
+          "ai_score": 87,
+          "date_published": "2026-12-23T06:04:56.830410+00:00",
+          "summary": "Language and Culture teacher June Williams and Chantu William sang and drummed with the Naghtaneqed students to celebrate Indigenous Peoples Day. A small school in the Nemiah Valley has seen a signifi...",
+          "discussed": true,
+          "mention_offset_frac": 0.0106
+        },
+        {
+          "title": "[Williams Lake Tribune] Mayor of Williams Lake responds to letter of support controversy, apologizes",
+          "url": "https://wltribune.com/2026/12/22/mayor-of-williams-lake-responds-to-letter-of-support-controversy-apologizes/",
+          "source": "Williams Lake Tribune",
+          "author": "Rebecca Dyok",
+          "ai_score": 78,
+          "date_published": "2026-12-23T06:04:56.830429+00:00",
+          "summary": "Mayor of Williams Lake Surinderpal Rathor issued a statement on Monday, Dec. 21. The Mayor of Williams Lake has issued a response after a letter of support for a resident convicted on seven counts of ...",
+          "discussed": true,
+          "mention_offset_frac": 0.0205
+        },
+        {
+          "title": "[Adafruit Blog] Building a homelab on a budget: from a $170 PC to a mini server rack",
+          "url": "https://blog.adafruit.com/2026/12/16/building-a-homelab-on-a-budget-from-a-170-pc-to-a-mini-server-rack/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 55,
+          "date_published": "2026-12-16T14:32:04+00:00",
+          "summary": "Michael Klements built a small homelab from used office hardware and documented it on The DIY Life. He started with a second-hand HP ProDesk 600 G4 Mini for about $150. A TP-Link eight-port Gigabit sw...",
+          "discussed": true,
+          "mention_offset_frac": 0.1727
+        },
+        {
+          "title": "[CFJC Today Kamloops] BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’",
+          "url": "https://cfjctoday.com/2026/12/18/bc-health-minister-not-opposed-to-delaying-kamloops-cancer-centre-to-build-it-properly/",
+          "source": "CFJC Today Kamloops",
+          "author": "Pattison Media",
+          "ai_score": 76,
+          "date_published": "2026-12-19T00:11:26+00:00",
+          "summary": "Health Minister Ryan Peterson at RIH (Dec 18) (Image Credit: CFJC Today) By Michael Reeve Minister in Kamloops BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’ ...",
+          "discussed": true,
+          "mention_offset_frac": 0.1888
+        },
+        {
+          "title": "[Castanet.net - Canada] AFN chiefs vote down proposal to create sovereign wealth fund for major projects",
+          "url": "https://www.castanet.net/news/Canada/640651/AFN-chiefs-vote-down-proposal-to-create-sovereign-wealth-fund-for-major-projects",
+          "source": "Castanet.net - Canada",
+          "author": "",
+          "ai_score": 58,
+          "date_published": "2026-12-10T00:36:00+00:00",
+          "summary": "First Nations chiefs voted down a resolution Wednesday that would have directed the Assembly of First Nations to begin developing a sovereign wealth fund for investments in major projects. The resolut...",
+          "discussed": true,
+          "mention_offset_frac": 0.239
+        },
+        {
+          "title": "[Engadget] Here's how you can give your old Mac mini a new purpose as a home server",
+          "url": "https://www.engadget.com/2340276/mac-new-purpose-as-home-server/",
+          "source": "Engadget",
+          "author": "Filipe Espósito",
+          "ai_score": 50,
+          "date_published": "2026-12-15T17:15:00+00:00",
+          "summary": "A retired Mac mini doesn't have to sit in a drawer. With the right setup it can become a low-power home server that earns its keep every day.",
+          "discussed": true,
+          "mention_offset_frac": 0.2912
+        },
+        {
+          "title": "[How-To Geek] TrueNAS or Unraid on an old PC? Only one made sense for my first NAS",
+          "url": "https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/",
+          "source": "How-To Geek",
+          "author": "",
+          "ai_score": 61,
+          "date_published": "2026-12-20T23:30:14+00:00",
+          "summary": "Recent changes to NAS software have made the choice much easier for first-time builders!",
+          "discussed": true,
+          "mention_offset_frac": 0.4432
+        },
+        {
+          "title": "[Build a Homelab] Oxynote Tested: a Self-Hosted Wiki With Live Prometheus Charts",
+          "url": "https://peira.dev/articles/oxynote-self-hosted-wiki-tested/",
+          "source": "Build a Homelab",
+          "author": "Josh Hall",
+          "ai_score": 64,
+          "date_published": "2026-12-21T00:00:00+00:00",
+          "summary": "I ran Oxynote 0.14.0 against my own Prometheus: runbooks with live charts, reviewed drafts, an AI agent over MCP, and the import bugs to know about first.",
+          "discussed": true,
+          "mention_offset_frac": 0.4797
+        },
+        {
+          "title": "[The Family Handyman] The Biggest Mistakes Drivers Make Around Semi-Trucks",
+          "url": "https://www.familyhandyman.com/article/mistakes-drivers-semi-trucks/",
+          "source": "The Family Handyman",
+          "author": "Chris Deziel",
+          "ai_score": 50,
+          "date_published": "2026-12-16T20:17:12+00:00",
+          "summary": "A big rig isn't a car. Don't treat it like one.",
+          "discussed": false
+        },
+        {
+          "title": "[iFixit] What Changed Inside the 2026 iPad mini",
+          "url": "https://www.youtube.com/watch?v=MDp3X5CyMkM",
+          "source": "iFixit",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-18T01:40:13+00:00",
+          "summary": "",
+          "discussed": true,
+          "mention_offset_frac": 0.6038
+        },
+        {
+          "title": "[Hackaday] Teardown of a TDS Water Quality Meter",
+          "url": "https://hackaday.com/2026/12/20/teardown-of-a-tds-water-quality-meter/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 53,
+          "date_published": "2026-12-21T06:00:30+00:00",
+          "summary": "Recently [electronupdate] came across a delightfully cheap water quality meter on a popular online retailer’s website and figured that it’d make for a nice teardown and analysis video. Total Dissolved...",
+          "discussed": true,
+          "mention_offset_frac": 0.6578
+        },
+        {
+          "title": "[Adafruit Blog] Agentic design of an e-paper Zigbee sensor",
+          "url": "https://blog.adafruit.com/2026/12/18/agentic-design-of-an-e-paper-zigbee-sensor/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 60,
+          "date_published": "2026-12-18T19:34:22+00:00",
+          "summary": "Martin, writing at Martin’s corner on the web, designed an e-paper Zigbee sensor with Claude Code, including the schematic, PCB layout, enclosure and firmware. The sensor has a 2.9 inch e-paper displa...",
+          "discussed": true,
+          "mention_offset_frac": 0.7508
+        },
+        {
+          "title": "[Tom's Hardware] AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares, intercepts and records 4K Netflix video",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+          "source": "Tom's Hardware",
+          "author": "Shane Downing",
+          "ai_score": 39,
+          "date_published": "2026-12-12T12:35:00+00:00",
+          "summary": "Xusheng Li broke HDCP 2.x copy protection with 12 private keys left in public firmware for 303 monitors, including Samsung and LG.",
+          "discussed": true,
+          "mention_offset_frac": 0.8246
+        },
+        {
+          "title": "[TechRadar] Engineers can now recover gold from old electronics using a new recycling technique that does away with acid or cyanide for good",
+          "url": "https://www.techradar.com/pro/engineers-can-now-recover-gold-from-old-electronics-using-a-new-recycling-technique-that-does-away-with-acid-or-cyanide-for-good",
+          "source": "TechRadar",
+          "author": "Efosa Udinmwen",
+          "ai_score": 63,
+          "date_published": "2026-12-22T21:05:00+00:00",
+          "summary": "University of Sydney researchers develop a gallium-based technique that recovers gold and other valuable metals from electronic waste without conventional toxic extraction chemicals.",
+          "discussed": true,
+          "mention_offset_frac": 0.8505
+        },
+        {
+          "title": "[Popular Woodworking] 8 Tips for Milling Rough Lumber",
+          "url": "https://www.popularwoodworking.com/techniques/8-tips-for-milling-rough-lumber/",
+          "source": "Popular Woodworking",
+          "author": "American Woodworker Editors",
+          "ai_score": 40,
+          "date_published": "2026-12-16T16:32:00+00:00",
+          "summary": "Get the best yield from the least-expensive wood. Cut Big Boards into Small Pieces You might think the best strategy for milling rough lumber is to flatten as large a piece... Source",
+          "discussed": true,
+          "mention_offset_frac": 0.9351
+        },
+        {
+          "title": "[Build a Homelab] Live-Migrate a VM Between Proxmox Clusters That Don't Match",
+          "url": "https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/",
+          "source": "Build a Homelab",
+          "author": "Josh Hall",
+          "ai_score": 62,
+          "date_published": "2026-12-18T00:00:00+00:00",
+          "summary": "Proxmox Datacenter Manager 1.2 moved my running VM between two clusters with different storage and bridge names in 24 s. The real pause was 2.3 s, not 90 ms.",
+          "discussed": true
+        },
+        {
+          "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+          "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+          "source": "WIRED",
+          "author": "Paresh Dave",
+          "ai_score": 65,
+          "date_published": "2026-12-08T11:30:00+00:00",
+          "summary": "Colorado-based Alta says it can reliably turn e-waste into coveted materials for magnets used in everything from consumer gadgets to weapons. Now, it wants to scale up.",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Repair Culture & Practical Tech",
+      "articles": [
+        {
+          "title": "[Make Magazine] Cyber-Duck — Build The XGO-Duck Robot, a DIY Microduck",
+          "url": "https://makezine.com/projects/cyber-duck-build-the-xgo-duck-robot-a-diy-microduck/",
+          "source": "Make Magazine",
+          "author": "",
+          "ai_score": 45,
+          "date_published": "2026-12-22T19:30:00+00:00",
+          "summary": "Build the XGO-Duck robot, a DIY version of Pollen’s Microduck, using Arduino Uno Q.",
+          "discussed": true
+        },
+        {
+          "title": "[Tom's Hardware] Axiloop MC8 hands-on — $1,499 eight-tool Klipper 3D printer undercuts Bambu Lab's H3C by $1,000",
+          "url": "https://www.tomshardware.com/3d-printing/axiloop-mc8-hands-on-usd1-499-eight-tool-klipper-3d-printer-undercuts-bambu-labs-h3c-by-usd1-000",
+          "source": "Tom's Hardware",
+          "author": "Denise Bertacchi",
+          "ai_score": 29,
+          "date_published": "2026-12-20T19:00:00+00:00",
+          "summary": "This Klipper eight-tool 3D printer undercuts Bambu Lab’s H3C.",
+          "discussed": true
+        },
+        {
+          "title": "[Make Magazine] Creality Falcon T1 Laser – Multitools Aren’t Just for 3D Printers",
+          "url": "https://makezine.com/article/digital-fabrication/laser-cutting-digital-fabrication/creality-falcon-t1-laser-multitools-arent-just-for-3d-printers/",
+          "source": "Make Magazine",
+          "author": "",
+          "ai_score": 47,
+          "date_published": "2026-12-18T23:30:00+00:00",
+          "summary": "Creality’s Falcon T1 laser cutter has fantastically capable hardware, but the documentation has room to improve.",
+          "discussed": true
+        },
+        {
+          "title": "[Make Magazine] From Blinking to Thinking — Arduino’s Way Forward",
+          "url": "https://makezine.com/article/maker-news/from-blinking-to-thinking-arduinos-way-forward/",
+          "source": "Make Magazine",
+          "author": "",
+          "ai_score": 63,
+          "date_published": "2026-12-18T20:22:00+00:00",
+          "summary": "Will Arduino, now part of Qualcomm, still be Arduino or better?",
+          "discussed": false
+        }
+      ],
+      "discussion": {
+        "central_question": "Who should be responsible for maintaining the documentation, firmware, and repair knowledge that keeps open hardware projects repairable over time?",
+        "riley_position": "Open designs make repair possible because the full chain of makers, files, and fixes is documented, and households can maintain their own notes, shared folders, and build logs as a practical substitute for service contracts.",
+        "riley_key_evidence": [
+          "The XGO-Duck build credits three makers (Luwu Dynamics, Pollen Robotics' Microduck, and the Uno Q adaptation) and is documented publicly",
+          "The Axiloop MC8 is priced at $1,499, undercutting Bambu Lab's H3C by $1,000, which puts capable Klipper hardware in more households",
+          "The UNO Q starts at $44 for 2 GB RAM and 16 GB storage, and its Linux side keeps software portable"
+        ],
+        "casey_position": "Open documentation and fixes depend on people who keep maintaining them, and the terms, firmware updates, and support windows controlled by platform owners and companies can quietly erode repairability regardless of how well a build is documented.",
+        "casey_key_evidence": [
+          "Commit histories fix problems for future users but are not a service contract for the owner stuck on a failure",
+          "Arduino community backlash over new terms of service reported by Ars Technica in November 2025, with concerns about a shift toward industrial use under Qualcomm",
+          "Old hardware like the Mac mini stays useful only while the operating system receives security updates, so the software support window sets the real lifespan"
+        ],
+        "resolution": "The two agreed that a build log listing board revision, image version, and file sources is a useful repair record, and that a dated shared folder with a second maintainer is cheap insurance. They did not resolve who is ultimately responsible for keeping the record accurate, and left that as an open question for listeners.",
+        "topics_covered": [
+          "Documentation and repair chains in open hardware builds (XGO-Duck, Microduck)",
+          "Multi-tool machine maintenance and thin manuals (Creality Falcon T1, Axiloop MC8, Klipper firmware)",
+          "Platform dependency and terms of service changes after the Arduino and Qualcomm deal (UNO Q)",
+          "Extending the life of old computers and NAS hardware (old Mac mini, TrueNAS)",
+          "Community repair records and shared maintenance folders for rural households"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": -9,
+          "conditions": "foggy",
+          "high": -1,
+          "low": -12
+        },
+        {
+          "name": "100 Mile House",
+          "temp": -10,
+          "conditions": "overcast",
+          "high": -2,
+          "low": -13
+        },
+        {
+          "name": "Williams Lake",
+          "temp": -7,
+          "conditions": "overcast",
+          "high": 1,
+          "low": -13
+        },
+        {
+          "name": "Quesnel",
+          "temp": -7,
+          "conditions": "overcast",
+          "high": 0,
+          "low": -8
+        },
+        {
+          "name": "Tatla Lake",
+          "temp": -11,
+          "conditions": "overcast",
+          "high": 0,
+          "low": -14
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "Cedar Crest Society for Community Living",
+      "description": "100 Mile House nonprofit ensuring full community citizenship for adults with developmental disabilities — employment support, independent living, and community inclusion programs",
+      "website": "cedarcrestsociety.com",
+      "psa_angle": "",
+      "event_name": ""
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\nRESEARCH QUESTION: Is Arduino's acquisition by Qualcomm putting its open-source identity at risk, and what does that mean for the Arduino-based builds featured in the Make articles?\n\nFindings:\n- IEEE Spectrum reports the open-source community is skeptical of Qualcomm's purchase. The core worry, as its coverage summarizes it, is that a large tech company will tilt Arduino's culture toward industrial and commercial uses.\n- Ars Technica reported in November 2025 that hobbyists were distraught over Arduino's new terms of service, which they said added rules that put the company's open-source DNA at risk. TechSpot covered the same ToS rewrite, with community members worried it could signal the end of the open approach. Molecularist ran a similar \"did Qualcomm kill Arduino\" piece.\n- XDA Developers wrote that the open-source approach's survival under a large corporation is its top concern, while also noting one reason it is not worried. InfoWorld framed the deal as Qualcomm pushing deeper into open-source and edge AI, and raised questions about whether Arduino's long-standing neutrality can hold.\n- The first product after the deal is the Arduino UNO Q. It pairs a Qualcomm Dragonwing QRB2210 quad-core Arm Cortex-A53 running Linux with an STM32U585 real-time microcontroller. Pricing reported by XDA starts at $44 for 2 GB RAM and 16 GB eMMC, rising to $59 for 4 GB. Tom's Hardware places its compute roughly at Raspberry Pi 3 / Zero 2 W level.\n- This matters for the Cyber-Duck project: the XGO-Duck build from Make runs on the Arduino Uno Q, so the robot tutorial depends directly on the platform whose governance is now in question.\n\nSuggested angle: Riley can argue that the UNO Q's dual-brain design (Linux plus real-time MCU) and a sub-$60 price show a corporate owner investing in accessible hardware, and that a DIY duck robot built from an open reference design (Pollen's Microduck) is itself proof that the ecosystem still works. Casey can push back that the ToS changes and the \"industrial tilt\" fear are exactly how open platforms erode, and that a tutorial built on a single vendor's SoC makes the builder's repair options narrower, not wider. Good closing question for both: if the board ever goes closed, can you still repair and fork the Duck, or do you only keep the mechanical parts?\n\nRESEARCH QUESTION: Do the rapid expansion of multi-tool and high-capability desktop fabrication machines (Axiloop MC8 at $1,499, Creality Falcon T1) actually make home repair easier, or do they add complexity and documentation debt?\n\nFindings: The search did not return sourced material specific to these machines beyond the article premises. The Make review of the Falcon T1 itself says the hardware is \"fantastically capable\" but the documentation \"has room to improve.\" Tom's Hardware frames the Axiloop MC8 as an eight-tool Klipper printer undercutting Bambu Lab's H3C by $1,000. I did not verify independent reliability or repair-cost data for either machine, so treat their claims as vendor-and-reviewer positions.\n\nSuggested angle: Riley can point to falling prices on eight-tool and five-mode laser machines as democratization of fabrication, making repair parts printable and cutting-tool redundancy cheap. Casey can counter that a machine's repairability depends on documentation and parts access, and that the Falcon T1's own review flags documentation as the weak point. Use the Falcon review as the concrete test case: capability without manuals is a repair problem.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[Castanet.net - Canada] AFN chiefs vote down proposal to create sovereign wealth fund for major projects",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] Building a homelab on a budget: from a $170 PC to a mini server rack",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[iFixit] What Changed Inside the 2026 iPad mini",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[How-To Geek] TrueNAS or Unraid on an old PC? Only one made sense for my first NAS",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] Agentic design of an e-paper Zigbee sensor",
+        "result": "used"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Arduino Qualcomm acquisition open source community concerns",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Arduino Uno Q launch Qualcomm Dragonwing specs price",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "question",
+        "query": "Luwu Dynamics XGO-Duck Microduck Arduino Uno Q build"
+      },
+      {
+        "kind": "question",
+        "query": "Arduino Uno Q pricing 2 GB 4 GB Qualcomm Dragonwing"
+      },
+      {
+        "kind": "question",
+        "query": "Axiloop MC8 Klipper printer price Bambu Lab H3C comparison"
+      },
+      {
+        "kind": "question",
+        "query": "Arduino Qualcomm acquisition terms of service open source concerns"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A mixed news day: Cariboo councils, schools and health staffing up front, then a run of home-built, rebuilt and fixed gear.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "Quesnel City Council unanimously approved two service agreements with the Cariboo Regional District.",
+          "bridge_to_next": "Both are Cariboo local government stories; the next is a Williams Lake mayor answering for a letter he wrote."
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "Williams Lake Mayor Surinderpal Rathor apologized in a Dec. 21 video after a letter of reference he gave Jasbir Pawar, sentenced to six years on drug trafficking counts, drew criticism; the city said the letter was not authorized or endorsed by council.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "At Naghtaneqed school in the Nemiah Valley, 92 per cent of students attended at least 90 per cent of the time in 2025-26, up from 56 per cent, and the figure is 76 per cent so far this year, per SD27's school plans.",
+          "bridge_to_next": "Both are about keeping a rural public service staffed and running; next is the health minister and rural emergency rooms."
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "New B.C. Health Minister Ryan Peterson toured Royal Inland Hospital in Kamloops, and his mandate letter calls for a $50-million Rural Health Emergency Fund to stop closures in places like Clearwater, 100 Mile House and Merritt.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "First Nations chiefs at the Assembly of First Nations winter assembly voted down a resolution to begin developing a sovereign wealth fund for investing in major projects.",
+          "bridge_to_next": "clean pivot, from local news to a home-built server project."
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "Michael Klements built a small homelab from used office mini PCs, a switch and a 3D-printed 10-inch rack, running free software for virtual machines, ad blocking, monitoring and Home Assistant.",
+          "bridge_to_next": "Topic: home servers and homelab software; the next is moving a running VM between Proxmox clusters."
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "Proxmox Datacenter Manager 1.2 live-migrated a running VM between two mismatched clusters in 24 seconds, though the guest paused about 2.3 seconds and the dialog deletes the original unless you untick a box.",
+          "bridge_to_next": "Topic: homelab and home servers; the next is choosing NAS software for an old PC."
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "For a first NAS on an old PC, the writer recommends TrueNAS, which is free with no licensing tiers as storage grows, over Unraid.",
+          "bridge_to_next": "Topic: old computers given new jobs; the next is a self-hosted wiki for runbooks."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "Oxynote 0.14.0 is a free self-hosted wiki that puts live Prometheus charts in runbooks and held its review gate against an AI agent, but imports never update and MDX pages lose content.",
+          "bridge_to_next": "Topic: old computers given new jobs; the next is an old Mac mini as a home server."
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "An old Mac mini can serve as a low-power home server; an M1 running Plex and Time Machine uses around 6W to 10W, and a 2014 model with 4GB of RAM can run Plex.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "iFixit's teardown of the 2026 iPad mini finds easier opening than past iPads, which historically scored about 3/10 for repairability, with adhesive that releases cleanly after heating.",
+          "bridge_to_next": "Topic: taking cheap and mainstream devices apart; the next is a teardown of a $5 water meter."
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "A teardown of a roughly $5 TDS water quality meter shows real conductivity probes and a microcontroller, but no obvious way to calibrate it, so its accuracy is suspect.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "Martin designed an e-paper Zigbee sensor with Claude Code, covering schematic, PCB, enclosure and firmware in five days; the code compiles but hardware testing is still to come.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "Xusheng Li used an AI agent to break HDCP 2.x copy protection using 12 private keys left in public firmware for 303 monitors, and recorded 4K Netflix video, per Tom's Hardware.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "University of Sydney researchers developed a gallium-based technique to recover gold and other metals from e-waste without acid or cyanide.",
+          "bridge_to_next": "Topic: recovering valuable materials from e-waste; the next is Alta's rare earth recovery."
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "Colorado startup Alta says its Boulder plant turned e-waste into high-purity neodymium-praseodymium and dysprosium oxide powders at semi-commercial scale and has added three new investors.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "For milling rough lumber, cut a big board into individual pieces slightly oversize before flattening, because internal stress can make ripped pieces warp.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "Car drivers should not treat a big rig like a car; semis can reach 80 feet and 80,000 pounds and have large blind spots.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Plenty of people can build or open up a device; the open question is who is still around to keep it working afterward.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When a handy household builds a robot, buys a cheap multitool machine, or relies on an open hardware platform, who keeps it running when the maker's documentation is thin or the platform changes owners?",
+      "riley_holds": "A build-it-yourself culture with open designs and cheap capable machines gives a handy rural household real ability to keep gear going, and a platform changing hands can be managed.",
+      "casey_holds": "Capable hardware with thin documentation, borrowed designs and a platform under new corporate ownership leaves the owner as the long-term maintainer, and the pieces that keep it running are not guaranteed.",
+      "beats": [
+        {
+          "claim": "A build from a borrowed open design shows who is actually behind a hobby build: an original maker, an adapter, and then the builder.",
+          "evidence": "Make Magazine: XGO-Duck was developed by Luwu Dynamics and is based substantially on Pollen Robotics' Microduck, with adaptations for Arduino Uno Q and a custom expansion.",
+          "pushback": "none",
+          "leads_to_next": "If a build leans on a chain of makers, the next test is a product whose own documentation is the weak link."
+        },
+        {
+          "claim": "Strong hardware does not keep itself running if the documentation lags the machine.",
+          "evidence": "Make Magazine on the Creality Falcon T1: one machine engraving with 5 different tools, with fantastically capable hardware but documentation that has room to improve.",
+          "pushback": "Riley: the documentation gap is a gap a community can fill with its own notes, since the hardware is capable; Make's review says the weakness is in the docs, not the machine.",
+          "leads_to_next": "Documentation gaps are fixable by users, but price decides how many households try; the cheaper machine raises that."
+        },
+        {
+          "claim": "Cheaper multi-tool machines widen who can own one, but the article does not say who supports the owner afterward.",
+          "evidence": "Tom's Hardware: Axiloop MC8 is a $1,499 eight-tool Klipper printer undercutting Bambu Lab's H3C by $1,000; the extracted text is unreadable beyond the headline, so service and parts support are not stated.",
+          "pushback": "Casey: price is the one fact the outlet gives, and the piece is hands-on, not a long-term test; the plan should say plainly that it does not answer who services it.",
+          "leads_to_next": "Since the machine pieces leave the maintainer unnamed, look at a platform where ownership has changed, and see who keeps that one running."
+        },
+        {
+          "claim": "An open hardware platform that now sits inside a large company shows what happens to the people who keep a platform running when its owner changes.",
+          "evidence": "Make Magazine: Arduino was the first commercial open hardware product, applying open source principles to hardware, and is now part of Qualcomm; the piece asks whether Arduino will still be Arduino or better. XGO-Duck's Arduino Uno Q ties the first beat's build to this platform.",
+          "pushback": "Riley: the Uno Q adaptation in a community robot build shows the platform still being used by others; Casey replies the article poses the question and the excerpt does not settle it.",
+          "leads_to_next": "With the question posed for the platform, the last step is what it means for a Cariboo household that built on it."
+        },
+        {
+          "claim": "For a rural household the answer is its own: the person who built it, with whatever notes they kept.",
+          "evidence": "Make Magazine pieces on XGO-Duck, Falcon T1 and Arduino together: capable parts, thin documentation, a platform under new ownership. None of the outlets names a service provider for the owner.",
+          "pushback": "none",
+          "leads_to_next": "That leaves a concrete question about who writes down the keeping-running knowledge, which becomes the landing."
+        }
+      ],
+      "set_aside": [],
+      "cariboo_beat": "Beat 5: no Cariboo story bears on these devices, so this is a likely effect, not a fact about any named person or business: a handy Cariboo household or shop that buys a cheap multi-tool machine or builds a robot on Arduino would likely be its own maintainer, far from a service counter. A local group could keep notes, as an idea rather than something the articles report.",
+      "landing": "Arduino is now part of Qualcomm and the Falcon T1's documentation 'has room to improve': should the keeping-running record for a build like XGO-Duck be written by the platform owner, the machine maker or the builder, and who answers when it is wrong or missing?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[My Cariboo Now] City of Quesnel and CRD come to terms on two service agreements",
+        "turn": 0,
+        "merged": false
+      },
+      {
+        "title": "[Williams Lake Tribune] Mayor of Williams Lake responds to letter of support controversy, apologizes",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[Williams Lake Tribune] Cariboo-Chilcotin sees 56% attendance increase at remote Nemiah Valley school",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[CFJC Today Kamloops] BC health minister not opposed to delaying Kamloops cancer centre to build it ‘properly’",
+        "turn": 4,
+        "merged": false
+      },
+      {
+        "title": "[Castanet.net - Canada] AFN chiefs vote down proposal to create sovereign wealth fund for major projects",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] Building a homelab on a budget: from a $170 PC to a mini server rack",
+        "turn": 6,
+        "merged": false
+      },
+      {
+        "title": "[Build a Homelab] Live-Migrate a VM Between Proxmox Clusters That Don't Match",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[How-To Geek] TrueNAS or Unraid on an old PC? Only one made sense for my first NAS",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[Build a Homelab] Oxynote Tested: a Self-Hosted Wiki With Live Prometheus Charts",
+        "turn": 11,
+        "merged": false
+      },
+      {
+        "title": "[Engadget] Here's how you can give your old Mac mini a new purpose as a home server",
+        "turn": 6,
+        "merged": false
+      },
+      {
+        "title": "[iFixit] What Changed Inside the 2026 iPad mini",
+        "turn": 14,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] Teardown of a TDS Water Quality Meter",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] Agentic design of an e-paper Zigbee sensor",
+        "turn": 18,
+        "merged": false
+      },
+      {
+        "title": "[Tom's Hardware] AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares, intercepts and records 4K Netflix video",
+        "turn": 20,
+        "merged": false
+      },
+      {
+        "title": "[TechRadar] Engineers can now recover gold from old electronics using a new recycling technique that does away with acid or cyanide for good",
+        "turn": 21,
+        "merged": false
+      },
+      {
+        "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+        "turn": 22,
+        "merged": false
+      },
+      {
+        "title": "[Popular Woodworking] 8 Tips for Milling Rough Lumber",
+        "turn": 24,
+        "merged": false
+      },
+      {
+        "title": "[The Family Handyman] The Biggest Mistakes Drivers Make Around Semi-Trucks",
+        "turn": 13,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://www.youtube.com/watch?v=MDp3X5CyMkM",
+      "title": "[iFixit] What Changed Inside the 2026 iPad mini",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/18/own-your-phone-righttorepair/",
+      "title": "[Adafruit Blog] Own your phone  #RightToRepair",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.techradar.com/pro/engineers-can-now-recover-gold-from-old-electronics-using-a-new-recycling-technique-that-does-away-with-acid-or-cyanide-for-good",
+      "title": "[TechRadar] Engineers can now recover gold from old electronics using a new recycling technique that does away with acid or cyanide for good",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.howtogeek.com/truenas-or-unraid-on-an-old-pc-only-one-made-sense-for-my-firstnas/",
+      "title": "[How-To Geek] TrueNAS or Unraid on an old PC? Only one made sense for my first NAS",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/16/building-a-homelab-on-a-budget-from-a-170-pc-to-a-mini-server-rack/",
+      "title": "[Adafruit Blog] Building a homelab on a budget: from a $170 PC to a mini server rack",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/20/teardown-of-a-tds-water-quality-meter/",
+      "title": "[Hackaday] Teardown of a TDS Water Quality Meter",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wired.com/story/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/",
+      "title": "[WIRED] The US Needs Rare Earth Minerals. This Startup Has a Cleaner Way to Get Them",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/18/agentic-design-of-an-e-paper-zigbee-sensor/",
+      "title": "[Adafruit Blog] Agentic design of an e-paper Zigbee sensor",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.engadget.com/2340276/mac-new-purpose-as-home-server/",
+      "title": "[Engadget] Here's how you can give your old Mac mini a new purpose as a home server",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models",
+      "title": "[Tom's Hardware] AI agent cracks HDMI video encryption with private keys pulled from monitor firmwares, intercepts and records 4K Netflix video",
+      "source": "",
+      "theme_pct": 96,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://peira.dev/articles/proxmox-datacenter-manager-cross-cluster-migration/",
+      "title": "[Build a Homelab] Live-Migrate a VM Between Proxmox Clusters That Don't Match",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://peira.dev/articles/oxynote-self-hosted-wiki-tested/",
+      "title": "[Build a Homelab] Oxynote Tested: a Self-Hosted Wiki With Live Prometheus Charts",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.familyhandyman.com/article/mistakes-drivers-semi-trucks/",
+      "title": "[The Family Handyman] The Biggest Mistakes Drivers Make Around Semi-Trucks",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularwoodworking.com/techniques/8-tips-for-milling-rough-lumber/",
+      "title": "[Popular Woodworking] 8 Tips for Milling Rough Lumber",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.tomshardware.com/video-games/retro-gaming/dad-turns-raspberry-pi-into-3d-printed-vinyl-themed-retro-gaming-console-games-load-via-nfc-built-using-off-the-shelf-parts-for-usd271-project-loads-nintendo-and-playstation",
+      "title": "[Tom's Hardware] Dad turns Raspberry Pi into 3D-printed vinyl-themed retro gaming console; games load via NFC",
+      "source": "",
+      "theme_pct": 92,
+      "reason": "not picked for the deep dive"
+    }
+  ]
+}

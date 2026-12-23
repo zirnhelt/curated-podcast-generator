@@ -1,33 +1,4 @@
 {
-  "2026-09-24": {
-    "timestamp": 1790237690.596027,
-    "date": "2026-09-24",
-    "theme": "Indigenous Lands & Innovation",
-    "focus": "language-culture",
-    "anchor": "place-unrecorded",
-    "central_question": "Can Indigenous nations building their own genomics capacity for salmon stock identification shift decision-making authority away from federal monopoly control toward genuine co-management and data sovereignty?",
-    "riley_position": "Decentralizing salmon genetic analysis from DFO's single lab to nation-controlled facilities fundamentally changes evidentiary standing and allows Indigenous nations to produce independently verifiable science that cannot be dismissed as anecdotal, even if recognition remains a separate governance fight.",
-    "riley_key_evidence": [
-      "Five Nuu-chah-nulth nations are developing open-source genomics tools with Ha'oom Fisheries Society and Dr. Ben Sutherland to decentralize stock identification",
-      "All coastwide salmon genetic stock identification for western Canada currently runs through exactly one facility: DFO's Molecular Genetics Laboratory at Pacific Biological Station",
-      "Williams Lake First Nation and Alkali Resource Management already operate as full operational partners with BC Wildfire Service on prescribed burns, demonstrating the model works in other resource management contexts"
-    ],
-    "casey_position": "Owning genomics equipment and producing independent data does not automatically guarantee that Indigenous nations' numbers will be weighted equally in actual allocation decisions; the real test is whether DFO treats nation-generated data as primary evidence rather than supplementary appendix, and historically federal departments have failed this test even after court rulings.",
-    "casey_key_evidence": [
-      "A federal audit found eighty-seven percent of DFO's scientific documents don't substantively draw on Indigenous knowledge despite the department's stated partnership commitments",
-      "The 1999 Marshall decision affirmed treaty-protected Indigenous fishing rights in Atlantic Canada, yet DFO meaningfully adjusted its management practices only marginally even decades later",
-      "Three-year funding from First Nations Fisheries Council, Pacific Salmon Foundation, and Genome BC means the critical question is whether the tool can be operated independently after grant funding expires and whether recognition in actual allocation decisions will be sustained"
-    ],
-    "resolution": "Riley and Casey agreed on the direction of decentralization but diverged on whether a working tool alone forces structural change in DFO decision-making; they identified a concrete testable outcome: whether Ha'oom Fisheries Society's stock data appears as primary rather than supporting evidence in at least one DFO allocation decision within three years. They also agreed that smaller-scale data-building (creel surveys, salmon counts) could begin immediately on local terms without waiting for grants, and called for reader feedback on existing Indigenous-led monitoring efforts.",
-    "topics_covered": [
-      "Data sovereignty and evidentiary standing in fisheries management",
-      "DFO's structural monopoly on salmon genetic analysis and its governance implications",
-      "Historical pattern of federal institutions collecting Indigenous knowledge without consent",
-      "Comparison between fire management partnerships (Alkali Resource Management) and fisheries management capacity-building",
-      "Post-decision recognition gap: court rulings and tools that don't automatically shift federal practice",
-      "Technical sustainability versus governance accountability in three-year grant-funded projects"
-    ]
-  },
   "2026-09-25": {
     "timestamp": 1790324089.108812,
     "date": "2026-09-25",
@@ -2482,6 +2453,34 @@
       "Require the Ausenco assessment to name the operator, the crew, the training plan, the closure bond and who holds liability when operations stop",
       "Watch the first permits under the new U.S. law closely, since lenders will read those approvals as an early signal",
       "Decide the terms of Norway's seabed resource before drilling starts, through public deliberation"
+    ]
+  },
+  "2026-12-23": {
+    "timestamp": 1798013709.428242,
+    "date": "2026-12-23",
+    "theme": "Repair Culture & Practical Tech",
+    "focus": "maker-repair",
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Who should be responsible for maintaining the documentation, firmware, and repair knowledge that keeps open hardware projects repairable over time?",
+    "riley_position": "Open designs make repair possible because the full chain of makers, files, and fixes is documented, and households can maintain their own notes, shared folders, and build logs as a practical substitute for service contracts.",
+    "riley_key_evidence": [
+      "The XGO-Duck build credits three makers (Luwu Dynamics, Pollen Robotics' Microduck, and the Uno Q adaptation) and is documented publicly",
+      "The Axiloop MC8 is priced at $1,499, undercutting Bambu Lab's H3C by $1,000, which puts capable Klipper hardware in more households",
+      "The UNO Q starts at $44 for 2 GB RAM and 16 GB storage, and its Linux side keeps software portable"
+    ],
+    "casey_position": "Open documentation and fixes depend on people who keep maintaining them, and the terms, firmware updates, and support windows controlled by platform owners and companies can quietly erode repairability regardless of how well a build is documented.",
+    "casey_key_evidence": [
+      "Commit histories fix problems for future users but are not a service contract for the owner stuck on a failure",
+      "Arduino community backlash over new terms of service reported by Ars Technica in November 2025, with concerns about a shift toward industrial use under Qualcomm",
+      "Old hardware like the Mac mini stays useful only while the operating system receives security updates, so the software support window sets the real lifespan"
+    ],
+    "resolution": "The two agreed that a build log listing board revision, image version, and file sources is a useful repair record, and that a dated shared folder with a second maintainer is cheap insurance. They did not resolve who is ultimately responsible for keeping the record accurate, and left that as an open question for listeners.",
+    "topics_covered": [
+      "Documentation and repair chains in open hardware builds (XGO-Duck, Microduck)",
+      "Multi-tool machine maintenance and thin manuals (Creality Falcon T1, Axiloop MC8, Klipper firmware)",
+      "Platform dependency and terms of service changes after the Arduino and Qualcomm deal (UNO Q)",
+      "Extending the life of old computers and NAS hardware (old Mac mini, TrueNAS)",
+      "Community repair records and shared maintenance folders for rural households"
     ]
   }
 }
