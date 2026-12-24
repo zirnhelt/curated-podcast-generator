@@ -1235,3 +1235,36 @@ What is untouched:
 - A fallback with no clearly stronger sibling, which keeps the plain theme. On 12-10 Economic Development was vetoed and Guardians & Stewardship was 1.11 times its own, so Governance kept the plain ranking.
 
 No new API call: the vectors and the one Embed call were already paid for.
+
+## Every on-air claim is checked against its source (2026-12-24, the producer's request)
+
+Source fidelity was the weakest grade: 3 on 13 of the first 20 graded nights, 4 on the other 7. Three
+things came out of looking at why:
+
+- **The grader can't see sources.** `grade_episode` gets the script alone, so the dimension scores how
+  attributed a claim sounds. Better sourcing may never move it.
+- **The fact-check left the roundup out.** Its prompt covers the deep dive plus three roundup exceptions.
+- **It saw less than the writer.** Titles and 300-character summaries, against up to 1,200 characters of
+  each story in the script prompt, so a true claim from the body could be softened as invented.
+
+What changed: Kagi Extract reads every final roundup story's page, in parallel after the first
+(`KAGI_EXTRACT_CALL_LIMIT` 10 to 24); the fact-check gets the writer's text; and `script/claim-check` runs
+after the roundup-order repair and before the cold open. `claim_check.py` matches in Python and one Haiku
+call judges the misses.
+
+The matcher was tried on 12-24's aired script with only the upstream excerpts as sources (about 1,400
+characters a story): 236 claims, 190 matched, 31 sentences left for the model, a 35K-character prompt. It
+showed two false alarms now handled: a place against its adjective ("Western Australia" / "Western
+Australian"), and callbacks ("we had the $6.5 billion figure on the 15th"), whose source is a past script.
+A callback sentence may match the past week's scripts; no other sentence may, or an old error would vouch
+for itself.
+
+**The score is separate.** The producer chose a claim score beside the grade over giving the grader the
+sources, which would have restarted the 20-night series. Score = claims matched or cleared, over claims
+checked, as written (before any repair).
+
+**What it can't catch:** a wrong paraphrase whose names and numbers are right ("dismissed" for "adjourned").
+
+**Still to learn from live nights:** how often Haiku cuts something true, and whether `CLAIM_CUT_MAX` (8)
+is right; it is a first guess. Don't overlap this with the Sonnet 5.6 polish trial (operations.md), which
+is judged on source fidelity too.
