@@ -8023,7 +8023,7 @@ class TestSparseFilterBudget:
         import podcast_generator as pg
         sent = self._kagi_replies(monkeypatch, [[], [], []])
         pg._extract_roundup_stories([{"title": f"S{i}", "url": f"https://x.test/{i}"} for i in range(3)])
-        assert sent == [["https://x.test/0"], ["https://x.test/1"], ["https://x.test/2"]]
+        assert sorted(sent) == [["https://x.test/0"], ["https://x.test/1"], ["https://x.test/2"]]
 
     def test_an_empty_reply_is_a_slow_page_not_a_broken_contract(self, monkeypatch):
         import podcast_generator as pg

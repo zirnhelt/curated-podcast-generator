@@ -1775,7 +1775,8 @@ def grade_episode(script: str, theme: str, client) -> dict | None:
     return {**scores, "overall": sum(scores.values()) / len(scores)}
 
 
-def record_grade(date: str, theme: str, grades: list[dict], path: Path | None = None) -> dict:
+def record_grade(date: str, theme: str, grades: list[dict], path: Path | None = None,
+                 claims: dict[str, Any] | None = None) -> dict:
     """Write the night's row to grades.jsonl, replacing any earlier row for the date."""
     path = path or GRADES_FILE
     first = grades[0]
@@ -1790,6 +1791,8 @@ def record_grade(date: str, theme: str, grades: list[dict], path: Path | None = 
     }
     if len(grades) > 1:
         row["pair_diff"] = round(grades[0]["overall"] - grades[1]["overall"], 4)
+    if claims:
+        row["claims"] = claims
     kept: list[str] = []
     if path.exists():
         for line in path.read_text("utf-8").splitlines():
@@ -1824,7 +1827,7 @@ def grade_and_record(date: str, theme: str, script: str, client) -> dict | None:
         grades.append(g)
     if not grades:
         return None
-    row = record_grade(date, theme, grades)
+    row = record_grade(date, theme, grades, claims=claim_score(load_claims(date)))
     print(f"  🎓 Episode grade: {row['overall']:.2f} ({row['n']} pass(es))")
     return row
 
@@ -1989,6 +1992,45 @@ _RESEARCH_SERVICES = (
 )
 
 
+_CLAIM_COUNTS = ("checked", "matched", "cleared", "fixed", "cut", "left")
+_CLAIM_OUTCOMES = {"cleared": "supported in other words", "fixed": "fixed from the source",
+                   "cut": "cut", "left": "aired without support"}
+
+
+def load_claims(date: str) -> dict[str, Any] | None:
+    """The claim check's counts, score and rows from the day's citations JSON, or None."""
+    claims = _citations_key(date, "claims", dict)
+    if not claims or not all(isinstance(claims.get(k), int) for k in _CLAIM_COUNTS):
+        return None
+    return claims
+
+
+def claim_score(claims: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The numbers alone, for grades.jsonl: beside the grade, never part of `overall`."""
+    return {k: claims.get(k) for k in ("score", *_CLAIM_COUNTS)} if claims else None
+
+
+def render_claims(claims: dict[str, Any] | None) -> str:
+    """How many on-air claims their sources carry, and what happened to the rest."""
+    if not claims or not claims["checked"]:
+        return ""
+    score = claims.get("score")
+    lede = (f"<strong>{score:.1f}%</strong> of {claims['checked']} claims, as written, are in their sources"
+            if isinstance(score, (int, float)) else
+            f"{claims['matched']} of {claims['checked']} claims matched their sources; the rest were not judged")
+    counts = ", ".join(f"{claims[k]} {label}" for k, label in _CLAIM_OUTCOMES.items())
+    items = []
+    for r in claims.get("rows") or []:
+        if not isinstance(r, dict) or r.get("outcome") not in ("fixed", "cut", "left"):
+            continue
+        kinds = ", ".join(str(k) for k in r.get("kinds") or [])
+        aired = f" Aired: “{escape(str(r['aired'])[:300])}”" if r.get("aired") else ""
+        items.append(f"<li>{escape(str(r.get('story') or '')[:200])} <span class=\"note\">— "
+                     f"{escape(kinds)}, {_CLAIM_OUTCOMES[r['outcome']]}.{aired}</span></li>")
+    listing = f"<ul>{''.join(items)}</ul>" if items else ""
+    return f"<h2>Claims against sources</h2>\n<p>{lede}. {counts}.</p>{listing}"
+
+
 def load_research(date: str) -> list[dict]:
     """The paid lookups the run made (`_RESEARCH_LOG` in the generator), for review.html."""
     log = (_citations_key(date, "research", dict) or {}).get("log")
@@ -2071,6 +2113,7 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
         render_plan_diagram(load_storyboard(date), load_storyboard_aired(date), fidelity),
         render_plan(load_storyboard(date), facts),
         render_fidelity(fidelity),
+        render_claims(load_claims(date)),
         render_research(load_research(date)),
         f"<details><summary>Raw numbers</summary>\n{tables}\n</details>" if tables else ""] if p)
     page = PAGE.format(title=escape(title), published=_human_date(date),
