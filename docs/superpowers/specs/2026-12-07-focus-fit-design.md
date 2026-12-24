@@ -155,4 +155,4 @@ Each phase is its own PR. Phases 2 and 3 are proposals for the producer to merge
 
 Phase 1 is built: `focus_fit_shadow` runs after the focus pickers and records `episode.focus.fit` in the citations (each story's url and scores in cycle order, and each focus's nearest past deep-dive question within 14 days).
 
-The switch is built for one case first (2026-12-23, the producer's call on 12-21's note): a thin focus that would centre the deep dive on fewer than 4 of its own theme matches gives the day to a clearly stronger sibling thread, with the no-repeat veto. `_focus_fit_switch`; the numbers and their replay are in `docs/decisions/curation.md`. Phase 2 and the rest of phase 3 are unchanged.
+The switch is built for one case first (2026-12-23, the producer's call on 12-21's note): a thin focus, short of 4 of its own theme matches (the plain-theme fallback included), gives the day to a clearly stronger sibling thread, with the no-repeat veto. `_focus_fit_switch`; the numbers and their replay are in `docs/decisions/curation.md`. Phase 2 and the rest of phase 3 are unchanged.

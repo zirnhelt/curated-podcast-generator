@@ -397,11 +397,21 @@ class TestThinFocusSwitchesOnFocusFit:
         focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, [], fit=self._fit(theme))
         assert focus["slug"] == "visual-arts-heritage"
 
-    def test_a_focus_falling_back_to_the_plain_theme_is_not_touched(self):
+    def test_a_focus_falling_back_to_the_plain_theme_takes_the_stronger_thread(self):
+        # 2026-12-17: Language & Culture matched 1 and the plain ranking took the day;
+        # the producer extended the switch to the fallback (2026-12-23).
         cal = _monday_focus("film-screen")
         theme, _ = self._dec21()
         theme = [a for a in theme if "improv" not in a["title"]]
         focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, [], fit=self._fit(theme))
+        assert focus["slug"] == "visual-arts-heritage"
+
+    def test_a_fallback_with_no_clearly_stronger_thread_stays_on_the_plain_theme(self):
+        cal = _monday_focus("film-screen")
+        theme, _ = self._dec21()
+        theme = [a for a in theme if "improv" not in a["title"]]
+        focus, _, _ = pg.pick_focus_for_cluster(cal, 0, theme, [],
+                                                fit=self._fit(theme, vah=0.25))
         assert focus is cal
 
 

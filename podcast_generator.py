@@ -9212,14 +9212,15 @@ def fetch_focus_supplement(focus: dict | None, known_urls: set, weekday: int,
 # an archiving thread (a looted photo archive, the Mosul museum, a repatriation
 # story) aired in the roundup. Focus fit's cosines, shadow-only until now, put that
 # thread under Visual Arts & Heritage at a top-4 mean of 0.339 against Film's 0.288.
-# A week's focus that would centre the deep dive on fewer than DEEP_DIVE_COUNT of its
-# own theme matches now gives the day to the sibling whose top-4 mean is at least
+# A week's focus short of DEEP_DIVE_COUNT of its own theme matches, whether it would
+# centre the deep dive on them or fall back to the plain theme (extended to the
+# fallback 2026-12-23), now gives the day to the sibling whose top-4 mean is at least
 # FOCUS_FIT_SWITCH_RATIO times its own, unless that sibling's lens sits within
 # FOCUS_FIT_REPEAT_MAX of a deep-dive question from the past FOCUS_FIT_REPEAT_DAYS
 # (the design's no-repeat veto). Both are first guesses from the 13 logged nights
 # (12-09..12-23), until phase 2's upstream scores let them be fitted: the ratio fires
-# on 12-21 alone, and 0.5 vetoes 11 of the 16 same-subject repeats and 2 of the
-# others. A focus that falls back to the plain theme is not touched.
+# on 12-21 and, on the fallback, 12-17; 0.5 vetoes 11 of the 16 same-subject repeats
+# and 2 of the others.
 FOCUS_FIT_SWITCH_RATIO = 1.15
 FOCUS_FIT_REPEAT_MAX = 0.5
 
@@ -9317,10 +9318,10 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
     stories at or over `FOCUS_RERANK_MIN_SCORE` keep the focus, tagged
     `_focus_semantic`, and its bonus ones join the theme pool.
 
-    A week that would centre the deep dive on fewer than `count` of its own theme
-    matches (on its bonus stories, or on the `FOCUS_MIN_MATCHES` it has) first asks
-    focus fit (`fit`, `_focus_fit_switch`) whether a sibling's thread is clearly
-    stronger; if so that sibling takes the day (2026-12-23).
+    A week short of `count` theme matches of its own (keeping the day on its bonus
+    stories, or with no keyword sibling, whatever it has left) first asks focus fit
+    (`fit`, `_focus_fit_switch`) whether a sibling's thread is clearly stronger; if
+    so that sibling takes the day (2026-12-23, the fallback included).
     """
     if not focus:
         return focus, theme_articles, bonus_articles
@@ -9387,12 +9388,13 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
                 and (best is None or size > best[0])):
             best = (size, i, sibling, m_bonus)
     if best is None:
-        # It still centres the deep dive when FOCUS_MIN_MATCHES of its own clear the
-        # floor: the same thin focus the bonus case above is.
-        if len(own_theme) + len(own_bonus) >= FOCUS_MIN_MATCHES:
-            moved_by_fit = switched()
-            if moved_by_fit:
-                return moved_by_fit
+        # Thin here, whether its own FOCUS_MIN_MATCHES would still centre the deep
+        # dive or it falls back to the plain theme (the producer extended the switch
+        # to the fallback on 2026-12-23: on 12-17 Language & Culture matched 1 and
+        # the plain ranking took the day over a stronger stewardship thread).
+        moved_by_fit = switched()
+        if moved_by_fit:
+            return moved_by_fit
         return focus, theme_articles, bonus_articles
     size, index, sibling, promote = best
     picked = dict(sibling)
