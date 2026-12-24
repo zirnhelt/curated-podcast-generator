@@ -1,33 +1,4 @@
 {
-  "2026-09-25": {
-    "timestamp": 1790324089.108812,
-    "date": "2026-09-25",
-    "theme": "Wild Spaces & Outdoor Life",
-    "focus": "wildlife-conservation",
-    "anchor": "place-unrecorded",
-    "central_question": "Does wildlife and environmental data only matter when it's formally recorded and integrated into decision-making systems, and what role should technology versus community knowledge play in that process?",
-    "riley_position": "Recording technology and continuous data capture are essential because they create lasting records that survive beyond individual people and can be handed to future generations, but only if there's an institutional structure to receive, interpret, and act on that data.",
-    "riley_key_evidence": [
-      "Pre-capture camera technology has spread across major camera brands (Nikon Z9, Canon R5 Mark II, Sony a9 III) within 2-3 years, showing rapid adoption of recording capabilities",
-      "The 100 Mile House black bear was euthanized because community sightings existed for weeks but had no formal channel to flag early intervention before the problem escalated",
-      "Williams Lake First Nation has successfully paired elder knowledge of salmon run timing with instrument data on water temperature and flow rates for layered monitoring"
-    ],
-    "casey_position": "Recording technology alone is insufficient; the real bottlenecks in wildlife management are proximity, patience, habitat access, and most critically, whether there's someone with authority and funding actually listening and empowered to act on recorded information.",
-    "casey_key_evidence": [
-      "A photography outlet published a rebuttal arguing reaction speed was never the bottleneck\u2014proximity to animals, patience, and habitat access are the actual constraints",
-      "WildSafeBC had regional coordinator vacancies when the bear situation occurred, meaning sightings existed but nobody was funded to act on them fast enough",
-      "Community memory recorded in a salmon mural serves a different purpose than scientific datasets and provides continuity of feeling that triggers formal attention"
-    ],
-    "resolution": "Riley and Casey reached agreement that the actual solution requires both continuous recording and institutional infrastructure: a formal local reporting channel that feeds directly to someone with the mandate and authority to act, combined with integration of tacit community knowledge with sensor data. Casey noted that getting local governments to accept this responsibility and liability remains an unaddressed political challenge.",
-    "topics_covered": [
-      "Wildlife photography pre-capture technology and its democratization across camera brands",
-      "The 100 Mile House bear euthanasia as a case study of documentation gaps with consequences",
-      "The distinction between scientific datasets and community memory (salmon mural example)",
-      "Authenticity and witnessing in algorithmic versus human decision-making in photography",
-      "Integration of tacit Indigenous knowledge with technological monitoring systems in fisheries management",
-      "Institutional gaps in translating community observations into actionable conservation policy"
-    ]
-  },
   "2026-09-26": {
     "timestamp": 1790410621.582626,
     "date": "2026-09-26",
@@ -2481,6 +2452,34 @@
       "Platform dependency and terms of service changes after the Arduino and Qualcomm deal (UNO Q)",
       "Extending the life of old computers and NAS hardware (old Mac mini, TrueNAS)",
       "Community repair records and shared maintenance folders for rural households"
+    ]
+  },
+  "2026-12-24": {
+    "timestamp": 1798100267.158456,
+    "date": "2026-12-24",
+    "theme": "Indigenous Lands & Innovation",
+    "focus": "economic-development",
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Should Indigenous Nations hold binding decision-making power over land, water, and resource projects, or do provincial and federal governments retain authority to repeal, override, or sidestep those rights through statute, litigation, and project designation?",
+    "riley_position": "The Gitxaa\u0142a DRIPA win shows Indigenous rights can be enforced through statute, and clear, predictable rules written with Nations would benefit both Indigenous communities and resource-dependent towns, so the test is what the rules look like when Nations help write them.",
+    "riley_key_evidence": [
+      "Gitxaa\u0142a First Nation used DRIPA to challenge the Mineral Tenure Act's online staking, which allowed claims without consultation with affected Nations",
+      "Faster Than Light promised at least a 25 per cent Indigenous equity stake for a 100-megawatt data centre near Natoaganeg, with the CEO saying the project won't proceed without the Nation as partner",
+      "Naghtaneqed school in the Nemiah Valley saw its kindergarten-to-grade-10 student figures rise to 76 per cent this year from 56 per cent the year before, with 92 to 95 per cent of last year's students being Xeni Gwet'in members"
+    ],
+    "casey_position": "Rights recognized by statute or court can be undone by repeal, override, or compressed process, so Nations need written, enforceable authority and a real say (including a no), not consultation on rules governments already wrote, and program gains need stable funding to last.",
+    "casey_key_evidence": [
+      "The former NDP government's Gitxaa\u0142a appeal was adjourned by the new Attorney General Caroline Elliott, who backs repeal of DRIPA's effect, and the notwithstanding clause has been floated as an option, though only repeal has a documented spring timeline",
+      "Seventeen First Nations in Treaty 8 territory sued Alberta and Canada to have water rights recognized as constitutionally protected, with governments declining comment due to the active case",
+      "The Indigenous Bar Association warned that compressed timelines and preliminary works before consultation is complete could undermine Lummi Nation's treaty-protected rights near Roberts Bank, and the Naghtaneqed school's budget and staffing sources are unreported"
+    ],
+    "resolution": "Riley and Casey did not fully converge: they agreed the spring repeal session is the key thing to watch, that the Tyee's claim about a litigation-first posture rests on a single source and needs verification, and that the district should put Naghtaneqed's language work into its approved school plan. Casey insisted a repeal-able statute is not self-determination, while Riley held that a clear framework a Nation can say no to serves everyone; the question of who answers when rules change after a program is built remained open.",
+    "topics_covered": [
+      "DRIPA, the Gitxaa\u0142a case, and the Mineral Tenure Act's online staking",
+      "Provincial repeal, appeal adjournment, and the possible use of the notwithstanding clause",
+      "Indigenous equity stakes and consultation in project design (Natoaganeg data centre, Lummi Nation Roberts Bank challenge)",
+      "Treaty 8 water rights litigation and the role of courts versus negotiation",
+      "Naghtaneqed school outcomes, funding sustainability, and the 'who answers when rules change' question"
     ]
   }
 }

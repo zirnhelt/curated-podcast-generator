@@ -25,16 +25,6 @@
     ],
     "personality_clues": [
       {
-        "date": "2026-11-04",
-        "clue": "evidence-bar:~ Concedes 18 percent partly reflects early mandatory disclosure.",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-04",
-        "clue": "tech-optimism:- Softens optimism, acknowledges slow arrival and rural lag.",
-        "occurrences": 1
-      },
-      {
         "date": "2026-11-10",
         "clue": "community-trust:+ Nation-set criteria as model for trustworthy restart",
         "occurrences": 1
@@ -150,9 +140,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-22",
-        "clue": "community-trust:+ \u2014 insists public gets a say before drilling",
-        "occurrences": 1
+        "date": "2026-12-24",
+        "clue": "community-trust:+ \u2014 Repeal risk makes Riley stress writing rules together",
+        "occurrences": 2
       },
       {
         "date": "2026-12-23",
@@ -172,6 +162,16 @@
       {
         "date": "2026-12-23",
         "clue": "structural-lens:~ split duties among platform, maker, and builder",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-24",
+        "clue": "structural-lens:x \u2014 Concedes Section 35 duty to consult is a floor",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-24",
+        "clue": "evidence-bar:~ \u2014 Accepts Nemiah Valley success needs multi-year validation",
         "occurrences": 1
       }
     ],
@@ -329,11 +329,6 @@
     ],
     "personality_clues": [
       {
-        "date": "2026-11-05",
-        "clue": "community-trust:- \u2014 says a lawsuit may end goodwill the table keeps",
-        "occurrences": 2
-      },
-      {
         "date": "2026-10-31",
         "clue": "evidence-bar:+ Demands published deferred lists and staffed comment logs",
         "occurrences": 1
@@ -414,11 +409,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-22",
-        "clue": "structural-lens:+ \u2014 gates breach framed as structural failure, not one night",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-14",
         "clue": "evidence-bar:x \u2014 concedes the custody question needs answering before picking a holder",
         "occurrences": 1
@@ -476,6 +466,16 @@
       {
         "date": "2026-12-23",
         "clue": "community-trust:- grudgingly accepts builder record as weakest link yet most useful",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-24",
+        "clue": "funding-risk:~ \u2014 Flags single-teacher dependence as the real test",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-24",
+        "clue": "pilot-skepticism:+ \u2014 Wants proof of cause before calling Nemiah a model",
         "occurrences": 1
       }
     ],

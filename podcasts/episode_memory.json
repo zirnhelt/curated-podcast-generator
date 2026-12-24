@@ -1,23 +1,4 @@
 {
-  "2026-11-18": {
-    "timestamp": 1794989856.207339,
-    "topics": [
-      "[My Cariboo Now] Williams Lake Taxpayers to pay for Mayor an",
-      "[My Cariboo Now] Scientists say record-high ocean temperatur",
-      "[100 Mile Free Press] South Cariboo vendors offer unique hom",
-      "[Williams Lake Tribune] Tribunal declines to levy another $1",
-      "[ZDNet] This tiny box gives your older tech smart home super",
-      "[The Verge] iFixit\u2019s Apple HomeView teardown reveals a devic",
-      "[Hackster News] Researchers Unveil the $450 3D Bioprinter, B",
-      "[Hackster News] 3D Printing a Tank Is Both Easier and More C"
-    ],
-    "themes": [
-      "rural development"
-    ],
-    "date": "2026-11-18",
-    "focus": "maker-repair",
-    "focus_name": "Maker & Repair"
-  },
   "2026-11-19": {
     "timestamp": 1795076642.13874,
     "topics": [
@@ -738,5 +719,27 @@
     "date": "2026-12-23",
     "focus": "maker-repair",
     "focus_name": "Maker & Repair"
+  },
+  "2026-12-24": {
+    "timestamp": 1798100264.991359,
+    "topics": [
+      "[Williams Lake Tribune] School District 27 introduces a reco",
+      "[Quesnel Cariboo Observer] Ontario-born officer finds his ca",
+      "[Castanet.net",
+      "[CFJC Today Kamloops] Documents show former SD73 superintend",
+      "[Canadian Mining Journal] B.C. First Nations leader vows to ",
+      "[Regional News Archives",
+      "[The Tyee] BC Won\u2019t Win with Adversarial Court Arguments",
+      "[Williams Lake Tribune] Cariboo-Chilcotin sees 56% attendanc"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-24",
+    "focus": "economic-development",
+    "focus_name": "Economic Development"
   }
 }
