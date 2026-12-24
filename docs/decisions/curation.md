@@ -1212,9 +1212,10 @@ search never saw it. Focus fit (`focus_fit_shadow`, shadow-only until now) did: 
 top four averaged 0.339 under Visual Arts & Heritage, against Film's 0.288. The producer approved
 the switch phase, built for this case first.
 
-`_focus_fit_switch` now runs inside `pick_focus_for_cluster` when the week's focus would centre
-the deep dive on fewer than `DEEP_DIVE_COUNT` of its own theme matches: keeping the day on its bonus
-stories, or (with no keyword sibling) on the `FOCUS_MIN_MATCHES` it has. Over the on-charter pool,
+`_focus_fit_switch` now runs inside `pick_focus_for_cluster` when the week's focus is short of
+`DEEP_DIVE_COUNT` of its own theme matches: keeping the day on its bonus stories, or, with no
+keyword sibling, on whatever it has left, including a focus that would fall back to the plain
+theme (the producer extended it to the fallback the same day). Over the on-charter pool,
 each focus's strength is the mean of its top `DEEP_DIVE_COUNT` cosines. A sibling at or over
 `FOCUS_FIT_SWITCH_RATIO` (1.15) times the week's own takes the day, unless its lens sits within
 `FOCUS_FIT_REPEAT_MAX` (0.5) of a deep-dive question from the past 14 days (the design's no-repeat
@@ -1223,14 +1224,14 @@ ranks as focus matches, with no second rerank. The fit now runs before the picke
 
 Both numbers are first guesses from the 13 logged nights (12-09 to 12-23), to be refit once phase
 2's upstream scores exist:
-- **The ratio** fires on 12-21 alone (1.18). 12-20's Sky & Cosmos against Living World is 1.14.
+- **The ratio** fires on 12-21 (1.18) and, on the fallback, 12-17: Language & Culture matched 1, and Guardians & Stewardship's thread is 1.39 times its own. 12-20's Sky & Cosmos against Living World is 1.14.
 - **The veto, 0.5,** catches 11 of the 16 nights where a focus's lens met its own past deep dive (0.41-0.65), and 2 of the others (0.53, 0.54).
 - **On 12-14** it vetoes Visual Arts & Heritage, which led 11-30, and Small-Town Journalism keeps the day.
 
 What is untouched:
 - A focus with its own four theme matches.
-- A focus that falls back to the plain theme (12-10, 12-17).
 - A focus moved by keywords or by a high-impact story.
 - A week its own category feed fills.
+- A fallback with no clearly stronger sibling, which keeps the plain theme. On 12-10 Economic Development was vetoed and Guardians & Stewardship was 1.11 times its own, so Governance kept the plain ranking.
 
-The fallback case was left out because the approval named a thin focus that keeps the day; extending it is the producer's call. No new API call: the vectors and the one Embed call were already paid for.
+No new API call: the vectors and the one Embed call were already paid for.
