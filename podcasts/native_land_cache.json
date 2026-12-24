@@ -310,5 +310,38 @@
   },
   "ben mcintosh": {
     "resolved": false
+  },
+  "alberta": {
+    "resolved": false
+  },
+  "grand chief trevor mercredi": {
+    "resolved": false
+  },
+  "penticton": {
+    "resolved": true,
+    "lat": 49.48062,
+    "lon": -119.58584,
+    "admin1": "British Columbia",
+    "territories": [
+      "Cayuse, Umatilla and Walla Walla",
+      "Nłeʔkepmx Tmíxʷ (Nlaka’pamux)",
+      "Syilx (Okanagan)",
+      "Confederated Tribes of the Colville Reservation"
+    ]
+  },
+  "four food chiefs": {
+    "resolved": false
+  },
+  "community spotlight": {
+    "resolved": false
+  },
+  "nemiah valley": {
+    "resolved": false
+  },
+  "mcintosh": {
+    "resolved": false
+  },
+  "lenardon": {
+    "resolved": false
   }
 }
