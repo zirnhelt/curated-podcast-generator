@@ -193,6 +193,26 @@ for the Conservatives". No nation was named. Four faults stacked:
 - **`native_land_cache.json` was never committed**, so "one lookup ever" was one lookup per
   night, and names spent the 8-lookup ceiling before real places were reached. It rides the
   script commit now.
+- **People and generic heads spent the ceiling** (2026-12-24). The Indigenous Lands episode
+  reached the 8-lookup ceiling and degraded `script/territory-check`. Five of its eight lookups
+  went to non-places:
+  - "Grand Chief Trevor Mercredi";
+  - "Four Food Chiefs", a creation story;
+  - the show's own "Community Spotlight";
+  - "McIntosh" and "Lenardon", surnames of a principal and a superintendent the script had
+    introduced by title.
+
+  "School" (of "School District 27") and "Section" (of "Section 35") were left unchecked. A
+  title now opens a person's name (`_TERRITORY_TITLES`, `_title_at`): the title and the name
+  after it are dropped, unless the phrase ends on a geographic word ("Chief Lake"). Names a
+  title introduced anywhere in the script are dropped when they later stand alone
+  (`_territory_person_names`). "school" and "section" joined `_TERRITORY_NON_PLACES`, and
+  "Community Spotlight" is a non-place phrase. A stop word for "community" was tried and
+  dropped: it split "Achievement Community Award" into two junk candidates. Replayed over
+  330 scripts, it drops 17 candidates, all people or those generic heads. It adds two, which
+  it freed from a dropped phrase: "Gitanyow" and "Kamloops Indian Residential". 12-24 would
+  have had 6 candidates instead of 12 (Treaty and Supreme Court already cached), so 4
+  lookups, under the ceiling.
 - **The geocoder was asked worldwide** (2026-12-10). With `count=10` and no country, the ten
   Vernons that came back were in Texas, Alabama, France and New York, so Vernon, B.C. was
   cached as no place. Of 45 B.C. towns tried that night, 8 never resolved: Vernon, Nelson,
