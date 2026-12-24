@@ -518,11 +518,10 @@
       "title": "Two sentences with unsupported Indigenous nation references remained in the script after territory-check rewrites failed.",
       "detail": "On September 22, the territory-check system flagged two sentences claiming Tsilhqot'in nation in contexts the territory map covers as other nations. The system attempted rewrites and rejected them. The two sentences shipped in the final episode anyway, carrying geographic claims the validation layer could not support. Log which sentences triggered the rewrite rejection, and decide whether to cut them, override the territory map data, or implement a mandatory-cut rule when rewrites fail.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-09-19",
       "seen": [
-        "2026-09-23",
         "2026-09-26",
         "2026-09-27",
         "2026-09-29",
@@ -531,11 +530,12 @@
         "2026-10-06",
         "2026-10-09",
         "2026-10-10",
-        "2026-12-10"
+        "2026-12-10",
+        "2026-12-24"
       ],
-      "last_seen": "2026-12-10",
+      "last_seen": "2026-12-24",
       "signal": "degraded:script/territory-check",
-      "signal_seen": "2026-12-10"
+      "signal_seen": "2026-12-24"
     },
     {
       "id": "fallback-runs-execute-despite-primary-success",
@@ -1095,5 +1095,5 @@
       "last_seen": "2026-12-23"
     }
   ],
-  "updated": "2026-12-23"
+  "updated": "2026-12-24"
 }

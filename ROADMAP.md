@@ -41,10 +41,18 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-12-19..2026-12-21) — 2 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-09-26..2026-12-24) — 3 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
+- [ ] **Two sentences with unsupported Indigenous nation references remained in the script after
+      territory-check rewrites failed.** On September 22, the territory-check system flagged two
+      sentences claiming Tsilhqot'in nation in contexts the territory map covers as other
+      nations. The system attempted rewrites and rejected them. The two sentences shipped in the
+      final episode anyway, carrying geographic claims the validation layer could not support.
+      Log which sentences triggered the rewrite rejection, and decide whether to cut them,
+      override the territory map data, or implement a mandatory-cut rule when rewrites fail.
+      (signal `degraded:script/territory-check`; seen in 2 reviews, latest 2026-12-24)
 - [ ] **Fallback schedule fired alongside a successful primary, producing three attempts for one
       date.** On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet
       fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the
