@@ -13729,6 +13729,29 @@ _TERRITORY_NON_PLACES = frozenset({
     'province', 'provincial', 'federal', 'crown', 'wildfire', 'parks',
     'indigenous', 'metis', 'inuit', 'the', 'and', 'but', 'plus', 'today',
     'tomorrow', 'yesterday', 'coming', 'welcome', 'speaking', 'deep', 'dive',
+    # The generic heads of "School District 27" and "Section 35": each spent one
+    # of the 2026-12-24 run's eight lookups.
+    'school', 'section',
+})
+# Whole phrases that are never places: the show's own segment ("our Community
+# Spotlight, on Williams Lake First Nation" spent a lookup on 2026-12-24).
+_TERRITORY_NON_PLACE_PHRASES = frozenset({'community spotlight'})
+
+# A title opens a person's name, never a place: "Grand Chief Trevor Mercredi" and
+# "Principal Ben McIntosh" each spent a lookup on 2026-12-24, and with the
+# surnames said alone later ("McIntosh in the principal's office") the run hit
+# MAX_LOOKUPS_PER_RUN before the script's last candidates were checked. A
+# phrase ending on a geographic word stays a place ("Chief Lake").
+_TERRITORY_TITLES = frozenset({
+    'chief', 'grand', 'hereditary', 'elder', 'principal', 'superintendent',
+    'mayor', 'councillor', 'premier', 'minister', 'mla', 'mp', 'senator',
+    'constable', 'sergeant', 'corporal', 'inspector', 'dr', 'president',
+    'judge', 'justice', 'director', 'professor', 'trustee', 'reeve',
+})
+_TERRITORY_GEO_WORDS = frozenset({
+    'lake', 'lakes', 'river', 'creek', 'valley', 'mountain', 'mountains', 'island',
+    'bay', 'falls', 'landing', 'mile', 'house', 'hill', 'hills', 'ranch', 'park',
+    'point', 'arm', 'pass', 'plateau', 'reserve', 'flats', 'meadows', 'crossing',
 })
 
 _TERRITORY_WORD_RE = re.compile(r"[A-Z][\w'’šŝš\-]*")
@@ -13783,23 +13806,13 @@ def _nations_named_in(sentence: str) -> list:
     return found
 
 
-def _territory_place_candidates(sentence: str, nation_phrases: set) -> list:
-    """Capitalized phrases in the sentence that might be place names.
-
-    A phrase, never a lone word out of one: "Lorne Doerkson" is a single
-    candidate that geocodes to nothing, where "Lorne" alone resolved to the
-    Maritimes and was checked against the Mi'kmaq map. A phrase containing a
-    nation name ("Okanagan Nation Alliance", "Randy Thompson") is dropped whole
-    rather than split, so no first name is left behind to geocode. The geocoder
-    is still the gazetteer: a phrase that is not a Canadian place resolves to
-    nothing and is cached as unresolved. Sentence-initial tokens are dropped for
-    the reason `_meta_moment_unknown_names` drops them — they are capitalized by
-    grammar and prove nothing.
-    """
+def _territory_phrases(sentence: str, keep_first: bool = False) -> list:
+    """Runs of capitalized tokens, the sentence-initial one dropped unless
+    `keep_first`; a possessive closes one."""
     body = re.sub(r"\*\*[A-Za-z]+:\*\*", "", sentence)
     body = re.sub(r"\[(?:pause|overlap):[^\]]*\]", "", body)
     phrases, current, prev_end = [], [], None
-    for m in list(_TERRITORY_WORD_RE.finditer(body))[1:]:
+    for m in list(_TERRITORY_WORD_RE.finditer(body))[0 if keep_first else 1:]:
         if current and body[prev_end:m.start()].strip():
             phrases.append(current)
             current = []
@@ -13812,11 +13825,60 @@ def _territory_place_candidates(sentence: str, nation_phrases: set) -> list:
             current = []
     if current:
         phrases.append(current)
+    return phrases
 
+
+def _title_at(phrase: list) -> int | None:
+    """Index where a titled person's name starts in `phrase`, or None (no title,
+    or the phrase ends on a geographic word, so it is a place)."""
+    folded = [native_land._fold(t) for t in phrase]
+    if folded and folded[-1] in _TERRITORY_GEO_WORDS:
+        return None
+    return next((i for i, t in enumerate(folded) if t in _TERRITORY_TITLES), None)
+
+
+def _territory_person_names(script_text: str) -> set:
+    """Folded name tokens that follow a title anywhere in the script: the people
+    it introduces, whose surnames later stand alone ("McIntosh in the office")."""
+    names = set()
+    for line in script_text.split("\n"):
+        # A title opening a sentence is still a title.
+        for phrase in _territory_phrases(line, keep_first=True):
+            at = _title_at(phrase)
+            if at is not None:
+                names.update(native_land._fold(t) for t in phrase[at + 1:]
+                             if native_land._fold(t) not in _TERRITORY_TITLES)
+    return names
+
+
+def _territory_place_candidates(sentence: str, nation_phrases: set,
+                                persons: set | None = None) -> list:
+    """Capitalized phrases in the sentence that might be place names.
+
+    A phrase, never a lone word out of one: "Lorne Doerkson" is a single
+    candidate that geocodes to nothing, where "Lorne" alone resolved to the
+    Maritimes and was checked against the Mi'kmaq map. A phrase containing a
+    nation name ("Okanagan Nation Alliance", "Randy Thompson") is dropped whole
+    rather than split, so no first name is left behind to geocode. The geocoder
+    is still the gazetteer: a phrase that is not a Canadian place resolves to
+    nothing and is cached as unresolved. Sentence-initial tokens are dropped for
+    the reason `_meta_moment_unknown_names` drops them — they are capitalized by
+    grammar and prove nothing.
+
+    A title and the name after it are a person (`_title_at`), and so is a phrase
+    made only of names a title introduced elsewhere in the script (`persons`,
+    from `_territory_person_names`): neither spends a lookup.
+    """
+    persons = persons or set()
     out = []
-    for phrase in phrases:
+    for phrase in _territory_phrases(sentence):
         folded = " ".join(native_land._fold(t) for t in phrase)
         if any(re.search(_word_re(n), folded) for n in nation_phrases):
+            continue
+        at = _title_at(phrase)
+        if at is not None:
+            phrase = phrase[:at]
+        if phrase and all(native_land._fold(t) in persons for t in phrase):
             continue
         segment = []
         for token in phrase + [None]:    # stop words split; None flushes
@@ -13827,7 +13889,8 @@ def _territory_place_candidates(sentence: str, nation_phrases: set) -> list:
             segment = []
             # An initialism (RCMP, WLFN) names a body or a people, never a
             # place: on 2026-12-10 one spent a lookup and the next hit the ceiling.
-            if len(candidate) >= 4 and candidate not in out and not candidate.isupper():
+            if (len(candidate) >= 4 and candidate not in out and not candidate.isupper()
+                    and native_land._fold(candidate) not in _TERRITORY_NON_PLACE_PHRASES):
                 out.append(candidate)
     return out
 
@@ -13856,6 +13919,7 @@ def check_territory_claims(script_text: str) -> list:
     nation_phrases = {native_land._fold(c) for display, aliases in _territory_nation_vocabulary()
                       for c in [display] + list(aliases)}
 
+    persons = _territory_person_names(script_text)
     findings = []
     seen = set()
     for line in script_text.split('\n'):
@@ -13868,7 +13932,7 @@ def check_territory_claims(script_text: str) -> list:
             named = _nations_named_in(sentence)
             if not named:
                 continue
-            places = _territory_place_candidates(sentence, nation_phrases)
+            places = _territory_place_candidates(sentence, nation_phrases, persons)
             # Every place in the sentence is somewhere the show is from: this
             # is the acknowledgment or ordinary local coverage, not a borrowed
             # nation name.

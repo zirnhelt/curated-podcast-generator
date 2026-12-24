@@ -155,6 +155,38 @@ class TestTerritoryClaims:
         assert "RCMP" not in asked and "WLFN" not in asked
         assert "Fairy Creek" in asked and "Dipping Road" in asked
 
+    def test_a_titled_person_is_not_a_place_and_nor_is_their_surname(self, monkeypatch):
+        """2026-12-24 spent five of its eight lookups on people, the show's own
+        segment and "School" / "Section", and hit the ceiling."""
+        asked = []
+
+        def _record(place):
+            asked.append(place)
+            return None
+
+        monkeypatch.setattr(native_land, "territories_for_place", _record)
+        pg.check_territory_claims(
+            "**RILEY:** Principal Ben McIntosh and Superintendent Cheryl Lenardon are "
+            "attached to this result.\n"
+            "**RILEY:** We can name McIntosh in the office, Lenardon at School District 27, "
+            "and the Xeni Gwet'in families in Nemiah Valley.\n"
+            "**CASEY:** Grand Chief Trevor Mercredi said the Treaty 8 Nations near Penticton "
+            "rely on Section 35.\n"
+            "**RILEY:** First, our Community Spotlight, on Williams Lake First Nation, "
+            "and a Tŝilhqot'in camp at Chief Lake.")
+        for name in ("McIntosh", "Lenardon", "School", "Section", "Community Spotlight",
+                     "Grand Chief Trevor Mercredi", "Trevor Mercredi", "Grand"):
+            assert name not in asked, name
+        assert "Nemiah Valley" in asked and "Penticton" in asked
+        # A title ending on a geographic word is a place.
+        assert "Chief Lake" in asked
+
+    def test_titled_people_are_learned_from_the_whole_script(self):
+        names = pg._territory_person_names(
+            "**RILEY:** Quesnel RCMP Constable Brennan Jack grew up in Alberta.\n"
+            "**CASEY:** Chief Lake is a place, and Mayor Surinderpal Rathor is not.")
+        assert names == {"brennan", "jack", "surinderpal", "rathor"}
+
     def test_a_sentence_with_no_nation_costs_no_lookup(self, monkeypatch):
         asked = []
         monkeypatch.setattr(native_land, "territories_for_place",
