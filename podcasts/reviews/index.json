@@ -1,5 +1,358 @@
 [
   {
+    "date": "2026-12-25",
+    "title": "Episode Review — Wild Spaces & Outdoor Life, December 25, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-25.html",
+    "content_html": "<p class=\"meta\">Theme: Wild Spaces &amp; Outdoor Life. Focus: Wildlife &amp; Conservation (moved from Recreation &amp; Backcountry Access, week 3 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/51752337758\">51752337758</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/claim-check</code> fell back. Search the run log for <code>Degraded 'script/claim-check'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)</span></li>\n<li><strong><code>script/storyboard-batch</code> fell back. Search the run log for <code>Degraded 'script/storyboard-batch'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: batch not finished in 300s; planned in real time</span> <span class=\"recur\">Recurring: pending for the roadmap, seen 1 night.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Primary run failed to publish; the 2:05 AM fallback is what went out</h3>\n<p>The facts list three runs. The primary run (run_id 51752337758, created 1:05 AM Pacific) is recorded as completed with conclusion success, but the warnings and degradations show the segments that ran inside it fell back to degraded paths: the batch msgbatch_01QN9WZrqKiqEqF5xdWLUTxk timed out after 300s, so the storyboard was planned in real time rather than from the batch. The first fallback (run_id 51760072705, created 2:05 AM Pacific) is also recorded as success, and the episode in the feed is 331 in the RSS count. The published episode is 20.6 minutes of audio at 18.8 MB, with a video of 71.9 MB and 20.6 minutes of runtime, uploaded to YouTube as ygyW4pBC4YI.</p>\n<p>Nothing in the facts records a primary-run publish failure, so the practical effect of the timeout was slower planning, not a missing episode. The maintainer should check whether the 300s batch timeout is too tight for this day's volume before the next cycle.</p>\n\n<h3>Six stories held for other focus weeks; none released to this episode</h3>\n<p>Focus routing released 0 articles and held 6. The held items target Agriculture &amp; Ranching, The Living World, Governance, Title &amp; Treaty, and Wildfire &amp; Climate Resilience, with release dates from 2026-12-27 to 2027-01-08. The cycle is on week 3 of 4, Recreation &amp; Backcountry Access, so none of the held stories matched the focus. Ten on-theme candidates went unused, and the roundup dropped 29 stories to the airtime budget.</p>\n<p>The result is that the episode's focus topic was fed by the theme feed alone, with the deep dives chosen from a p99 charter lead. If the focus rotation is meant to shape which held stories air, this week's rotation left six of them waiting. Consider whether NEWS_ROUNDUP_COUNT should rise or the held-release windows should be shortened.</p>\n\n<h3>Claim check let one unsupported claim air</h3>\n<p>The degradation record shows script/claim-check finished with 1 claim aired without support, either because no usable rewrite existed or because the story's lead sentence was the claim. The script shipped at 3359 words against a 3400-word target, after a first draft of 2823 words that was sent back for one expand pass. The citation count shows 15 of 18 roundup citations matched and all 4 of 4 deep-dive citations matched, so the unsupported claim is in the roundup, not the deep dives.</p>\n<p>The listener heard one claim that the pipeline could not source. Review the claim-check rewrite path for lead sentences, since that is the case that let it through.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive drifted from the plan's frame: it centres on the whales, cubs, and salmon rule and Tassal, with the Cariboo beat tied to bears but the landing asks who holds each response rather than the planned open question. Several roundup stories were dropped or merged differently, and the cold open adds Port Edward and 75 cubs not in the plan.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>79</td></tr>\n<tr><td>Kept after dedup</td><td>58</td></tr>\n<tr><td>Held / released</td><td>0 released, 6 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:11, local:3, physical_sciences:3, kicker:1</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.78, 3359 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 42% of the words</td></tr>\n<tr><td>Audio</td><td>20.6 min</td></tr>\n<tr><td>Audio size</td><td>18.8 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>331 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>127,645</td></tr>\n<tr><td>API calls</td><td>139 total: openai-tts 90 · kagi-extract 19 · claude 13 · cohere 7 · brave-search 6 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.23 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.80 at list price: OpenAI TTS $0.299 · Anthropic $0.231 · Brave Answers $0.164 · Kagi Extract $0.076 · Brave Search $0.030 · Cohere $0.005</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$5.84 left, about 19 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-25T10:06:27+00:00",
+    "metrics": {
+      "audio_minutes": 20.6,
+      "script_words": 3359,
+      "tell_hits": 0,
+      "roundup_cite_pct": 83.3,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.805,
+      "cost_by_service": {
+        "anthropic": 0.231,
+        "brave-search": 0.03,
+        "kagi-extract": 0.076,
+        "brave-answers": 0.164,
+        "cohere": 0.005,
+        "openai-tts": 0.2989
+      },
+      "calls_by_service": {
+        "claude": 13,
+        "brave-search": 6,
+        "kagi-extract": 19,
+        "brave-answers": 4,
+        "cohere": 7,
+        "openai-tts": 90
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "2 things to look at before tomorrow's run.",
+      "theme": "Wild Spaces & Outdoor Life",
+      "kpis": [
+        [
+          "Episode",
+          "20.6 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,359",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "15/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.80",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~19 episodes",
+          "$5.84 estimated"
+        ],
+        [
+          "Done at",
+          "1:26 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/claim-check",
+          "todo": "script/claim-check fell back.",
+          "evidence": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/storyboard-batch",
+          "todo": "script/storyboard-batch fell back.",
+          "evidence": "degrade() row: batch not finished in 300s; planned in real time",
+          "minor": false,
+          "nights_seen": 1
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-21",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Film & Screen",
+          "week": 1,
+          "of": 5,
+          "next": "Music & Live Performance",
+          "event": null
+        },
+        {
+          "date": "2026-12-22",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Mining & Energy",
+          "week": 3,
+          "of": 4,
+          "next": "Tourism & the Outdoor Economy",
+          "event": null
+        },
+        {
+          "date": "2026-12-23",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Maker & Repair",
+          "week": 1,
+          "of": 5,
+          "next": "Homestead & Off-Grid Tech",
+          "event": null
+        },
+        {
+          "date": "2026-12-24",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Economic Development",
+          "week": 3,
+          "of": 4,
+          "next": "Guardians & Land Stewardship",
+          "event": null
+        },
+        {
+          "date": "2026-12-25",
+          "day": "Fri",
+          "today": true,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Recreation & Backcountry Access",
+          "week": 3,
+          "of": 4,
+          "next": "Conservation & the Environment",
+          "event": null
+        },
+        {
+          "date": "2026-12-26",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2026-12-27",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "The Living World",
+          "week": 2,
+          "of": 5,
+          "next": "Earth Systems & Climate Science",
+          "event": null
+        }
+      ],
+      "anchor": "The Williams Lake airport fuel upgrade funding bid",
+      "focus": {
+        "name": "Wildlife & Conservation",
+        "centred": true,
+        "moved_from": "Recreation & Backcountry Access"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://wildfiretoday.com/wildfire-innovations-reach-for-the-sky/",
+          "title": "Wildfire innovations reach for the sky – Wildfire Today",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.outsideonline.com/outdoor-adventure/environment/ted-turner-armendaris-ranch-new-mexico-public-land/",
+          "title": "[Outside Online] Ted Turner’s 330,000-Acre Private Ranch Could Soon Become Public Land",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.outsideonline.com/outdoor-adventure/environment/grand-staircase-escalante-national-monument-shrink/",
+          "title": "[Outside Online] Inside the Fight for Grand Staircase-Escalante",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.fokus.ba/vijesti/globus/kada-ce-najmocniji-el-nino-dosegnuti-vrhunac-i-kako-ce-uticati-na-evropu/3603470/",
+          "title": "[fokus.ba] Powerful El Niño forecast to peak this winter, persist into 2027",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.scientificamerican.com/article/the-king-tides-are-back-that-means-christmas-flooding-for-california/",
+          "title": "[Scientific American] The King Tides are back. That means Christmas flooding for California",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://myrepublica.nagariknetwork.com/news/exceptional-el-nino-nears-peak-impacts-to-persist-into-2027-wmo-54-31.html",
+          "title": "[myrepublica.nagariknetwork.com] WMO says powerful El Niño will peak in January, prolonging climate risks",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://phys.org/news/2026-12-tides-dec-pacific-coast.html",
+          "title": "[phys.org] El Niño and lunar cycles push West Coast tides near records",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/News/2026/12/24/BC-Communities-Mining-Revenues/",
+          "title": "[The Tyee] 10 BC Communities Want a Bigger Slice of Mining Revenues",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://unimedia.info/ro/news/e941e8ab9e692b33/se-declara-catastrofa-climatica-la-nivelul-intregului-teritoriu-national-tara-care-va-mobiliza-armata-pe-fondul-celui-mai-puternic-fenomen-el-nino-de-pana-acum.html",
+          "title": "[unimedia.info] Paraguay declares a climate catastrophe and deploys military personnel amid record flooding",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://grist.org/solutions/kyrgyzstan-glaciers-melting-water-climate-asia/",
+          "title": "[The Daily Climate] Kyrgyzstan’s glaciers are melting. This village is making new ones.",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.hackster.io/news/tracking-asteroids-with-a-beam-of-light-80c2bf0e8365",
+          "title": "[Hackster News] Tracking Asteroids with a Beam of Light",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "over the 3-story cap for one subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.hackster.io/news/seeing-through-walls-with-wi-fi-00ca8402cecb",
+          "title": "[Hackster News] Seeing Through Walls With Wi-Fi",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.theguardian.com/environment/2026/dec/23/wind-turbine-kilbirnie-scotland",
+          "title": "[The Daily Climate] What happened when one of Scotland’s most deprived towns built a community-owned wind turbine?",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.wired.com/story/stratospheric-airships-might-finally-be-ready/",
+          "title": "[WIRED] Stratospheric Airships Might Finally Be Ready for Prime Time",
+          "source": "",
+          "theme_pct": 87,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.hackster.io/news/going-the-distance-on-a-foam-wing-1b62163d99b0",
+          "title": "[Hackster News] Going the Distance on a Foam Wing",
+          "source": "",
+          "theme_pct": 87,
+          "reason": "over the airtime budget",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Who will take ongoing responsibility for wildlife and wild-space outcomes (whales, salmon, bears, ranch land) once headlines fade and funding or enforcement is unclear?",
+        "riley": "Riley argues that naming risks early, flexible outcome-based rules, and voluntary action like Tassal's are meaningful steps, and that existing capacity such as shelters and volunteers can be backed with budgets and clear plans.",
+        "casey": "Casey argues that the reporting names risks and good intentions but omits who pays, who measures outcomes, who staffs programs, and who enforces rules, so these efforts depend on tired volunteers and deadlines that can slip.",
+        "resolution": "They did not fully agree. Riley accepted that the reporting lacks names and budgets, and both agreed to ask specific questions (who measures salmon outcomes, who owns the shelter intake log), while Casey remained skeptical that voluntary or flexible measures will hold without enforcement.",
+        "topics": [
+          "Whale rescue and food shortage in Port Edward inlet",
+          "Federal delay and outcome-based rules for open-net salmon farms",
+          "Bear cub rescues, shelter capacity, and causes of orphaning",
+          "Tassal's voluntary pen closure and florfenicol side effects",
+          "Armendaris Ranch conservation purchase and long-term management funding"
+        ],
+        "sources": [
+          {
+            "title": "Fears grow for mother and son orcas stuck in basin near Prince Rupert",
+            "url": "https://globalnews.ca/news/12201790/fears-grow-mother-son-orcas-stuck-basin-prince-rupert/"
+          },
+          {
+            "title": "Feds delay salmon net farm ban in B.C., lift 'closed containment' rule",
+            "url": "https://www.timescolonist.com/local-news/feds-delay-salmon-net-farm-ban-in-bc-lift-closed-containment-rule-13166107"
+          },
+          {
+            "title": "B.C. wildlife shelter caring for 68 orphaned bear cubs after berry crop failure",
+            "url": "https://www.mycariboonow.com/318193/news/environment/fish-wildlife/b-c-wildlife-shelter-caring-for-68-orphaned-bear-cubs-after-berry-crop-failure/"
+          },
+          {
+            "title": "Tassal leaves salmon pens empty at Okehampton Bay due to warming waters",
+            "url": "https://www.abc.net.au/news/2026-12-16/tas-salmon-company-tassal-to-leave-okehampton-bay-pens-unstocked/107505510"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "loose",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "loose",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Wild Spaces & Outdoor Life",
+    "signals": {
+      "degraded:script/storyboard-batch": "degrade() row: batch not finished in 300s; planned in real time",
+      "degraded:script/claim-check": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)"
+    }
+  },
+  {
     "date": "2026-12-24",
     "title": "Episode Review — Indigenous Lands & Innovation, December 24, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-24.html",
@@ -9353,324 +9706,5 @@
       "theme": "kept"
     },
     "theme": "Indigenous Lands & Innovation"
-  },
-  {
-    "date": "2026-11-25",
-    "title": "Episode Review — Repair Culture & Practical Tech, November 25, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-25.html",
-    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Homestead &amp; Off-Grid Tech (week 2 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/45573271021\">45573271021</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no Cariboo story or angle</span> <span class=\"recur\">Recurring: on the roadmap, seen 4 nights.</span></li>\n<li><strong><code>script/weather-fallback</code> fell back. Search the run log for <code>Degraded 'script/weather-fallback'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Focus fallback: no article matched Homestead &amp; Off-Grid Tech, so the base theme ran</h3>\n<p>The cycle was in week 2 of 5 on the focus <code>Homestead &amp; Off-Grid Tech</code>, but zero articles matched it. The pipeline needs at least 4, so it fell back to the base theme selection, <code>Gear, Gadgets &amp; Practical Tech</code>, with the theme feed <code>Repair Culture &amp; Practical Tech</code>. Of 78 articles loaded, 19 were on theme and 58 were bonus. After 65 were removed as duplicates, 3 were released by focus routing and 7 were held for other focus days. The listener got the standing theme for the day, not the week's planned focus, and nothing on the homestead theme aired.</p>\n<p>The held queue shows what the routing sent to other days. Seven items were held, four of them for <code>Discovery, Health &amp; How Science Works</code> and <code>Economic Development</code>, and the earliest release date is 2026-11-26. Nothing was lost, but the focus cycle will not carry the homestead story unless homestead articles arrive on their own.</p>\n<p>Change: if zero-match weeks recur, check the homestead feed sources in the focus configuration before the cycle starts, not after it has already fallen back.</p>\n\n<h3>Roundup built from 18 stories; 39 cut by the airtime budget</h3>\n<p>The roundup pool held 18 stories, 13 on theme and 5 local. All 5 local stories aired, and the roundup opened on local news. The airtime budget cut 39 stories from the pool; by design those can resurface on a better-matched day. The short-script result is the tension to watch: the first draft came in at 2738 words against a target of 3400, was sent back for one expand pass, and shipped at 3255 words. That is under target but above the short-episode threshold, so no alert fired.</p>\n<p>Citations were matched on 14 of 18 roundup stories and 2 of 4 deep-dive stories, so the deep dive is the weaker of the two on sourcing.</p>\n<p>Change: none for the budget. If the citation gap on deep dives repeats, inspect the four deep-dive source links in the script stage.</p>\n\n<h3>Weather came from Environment Canada; Open-Meteo did not respond</h3>\n<p>Open-Meteo did not answer, so the weather segment used the Environment Canada forecast. Williams Lake was reported, and Horsefly got no figure. Listeners in Horsefly heard no forecast for their own town.</p>\n<p>Change: add a Horsefly fallback source to the weather step, or drop the town from the segment when the primary feed is down.</p>\n\n<h3>One TTS take stayed short after retry; the longer take was kept</h3>\n<p>One TTS take came back shorter than its word count predicted and was retried. The retry was still short, so the longer of the two takes was kept and nothing was dropped from the episode. The retry count is one take, not a run of problems.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>78</td></tr>\n<tr><td>Kept after dedup</td><td>65</td></tr>\n<tr><td>Held / released</td><td>3 released, 7 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.68, 3255 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 38% of the words</td></tr>\n<tr><td>Audio</td><td>19.4 min</td></tr>\n<tr><td>Audio size</td><td>17.8 MB</td></tr>\n<tr><td>Citations matched</td><td>14/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>301 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>73,913</td></tr>\n<tr><td>API calls</td><td>118 total: openai-tts 86 · claude 11 · brave-search 7 · kagi-extract 6 · cohere 5 · brave-answers 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.14 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.60 at list price: OpenAI TTS $0.276 · Anthropic $0.143 · Brave Answers $0.123 · Brave Search $0.035 · Kagi Extract $0.024 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-25T10:06:02+00:00",
-    "metrics": {
-      "audio_minutes": 19.4,
-      "script_words": 3255,
-      "tell_hits": 0,
-      "roundup_cite_pct": 77.8,
-      "deep_dive_cite_pct": 50.0,
-      "cost_usd": 0.604
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "2 things to look at before tomorrow's run.",
-      "theme": "Repair Culture & Practical Tech",
-      "kpis": [
-        [
-          "Episode",
-          "19.4 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,255",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "14/18 · 2/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.60",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:27 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "deep-dive-non-local",
-          "todo": "Investigate.",
-          "evidence": "the deep dive had no Cariboo story or angle",
-          "minor": false,
-          "nights_seen": 4
-        },
-        {
-          "signal": "degraded:script/weather-fallback",
-          "todo": "script/weather-fallback fell back.",
-          "evidence": "degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-23",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Music & Live Performance",
-          "week": 2,
-          "of": 5,
-          "next": "Visual Arts & Heritage",
-          "event": null
-        },
-        {
-          "date": "2026-11-24",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Mining & Energy",
-          "week": 3,
-          "of": 4,
-          "next": "Tourism & the Outdoor Economy",
-          "event": null
-        },
-        {
-          "date": "2026-11-25",
-          "day": "Wed",
-          "today": true,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Homestead & Off-Grid Tech",
-          "week": 2,
-          "of": 5,
-          "next": "Digital Life & Security",
-          "event": null
-        },
-        {
-          "date": "2026-11-26",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Economic Development",
-          "week": 3,
-          "of": 4,
-          "next": "Guardians & Land Stewardship",
-          "event": null
-        },
-        {
-          "date": "2026-11-27",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 4,
-          "next": "Conservation & the Environment",
-          "event": null
-        },
-        {
-          "date": "2026-11-28",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-29",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Earth Systems & Climate Science",
-          "week": 3,
-          "of": 5,
-          "next": "Discovery, Health & How Science Works",
-          "event": null
-        }
-      ],
-      "anchor": "Is staying put a virtue or a failure of nerve?",
-      "focus": {
-        "name": "Homestead & Off-Grid Tech",
-        "centred": false
-      },
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://dreaming3d.net/blogs/news/saturn-4-ultra-16k-lcd-connection-error-cable-firmware-screen-or-mainboard-how-to-tell-and-what-to-buy",
-          "title": "[Dreaming3D Inc - News] Saturn 4 Ultra 16K LCD Connection Error: Cable, Firmware, Screen or Mainboard? How to Tell, and What to Buy",
-          "source": "",
-          "theme_pct": 100,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.nytimes.com/2026/11/21/us/wheelchair-repair-delays-public-equity.html",
-          "title": "[NYT Top Stories] A Punk Rocker’s Painful Wait for Wheelchair Repairs",
-          "source": "",
-          "theme_pct": 99,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.hackster.io/news/upcycle-your-old-desktop-into-a-four-bay-high-performance-nas-with-the-agp4sata-board-884c58c1d494",
-          "title": "[Hackster News] Upcycle Your Old Desktop Into a Four-Bay High-Performance NAS with the AGP4SATA Board",
-          "source": "",
-          "theme_pct": 98,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/19/preventing-a-garage-door-opener-from-rebooting-when-offline/",
-          "title": "[Hackaday] Preventing a Garage Door Opener From Rebooting When Offline",
-          "source": "",
-          "theme_pct": 98,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.hackster.io/news/this-homemade-hoverboard-floats-on-magnets-b78b1d63ba45",
-          "title": "[Hackster News] This Homemade Hoverboard Floats on Magnets",
-          "source": "",
-          "theme_pct": 98,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/23/a-dozen-completely-diy-robot-actuators/",
-          "title": "[Hackaday] A Dozen Completely DIY Robot Actuators",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.adafruit.com/2026/11/20/pc-shadow-model-pct-5000-video-terminal/",
-          "title": "[Adafruit Blog] PC Shadow Model PCT 5000 video terminal",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://solar.lowtechmagazine.com/",
-          "title": "[Low-tech Magazine] LOW←TECH MAGAZINE",
-          "source": "",
-          "theme_pct": 96,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.archdaily.com/1185946/beyond-the-box-what-shipping-container-architecture-gets-right-and-where-it-falls-short",
-          "title": "[ArchDaily] When Does Shipping Container Architecture Make Sense?",
-          "source": "",
-          "theme_pct": 96,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.kamens.us/2026/11/23/exporting-myfitnesspal-data-without-paying-myfitnesspal/",
-          "title": "[jik] Exporting MyFitnessPal data without paying MyFitnessPal",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.zdnet.com/tech/usb-c-cable-speed-power-differences/",
-          "title": "[ZDNet] Why your USB-C cables look alike, but work differently – and how to tell them apart",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/23/debian-comes-to-the-surface-duo-2/",
-          "title": "[Hackaday] Debian Comes to the Surface Duo 2",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.techradar.com/phones/android/i-spent-a-month-trying-to-de-google-with-the-fairphone-6-plus-but-it-left-me-wishing-for-my-android-phone-back",
-          "title": "[TechRadar] I’m sick of Google running my life, but the /e/OS Fairphone wasn't the de-Googled solution I needed",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.techradar.com/pro/these-4-kg-drones-land-on-live-420-kv-power-lines-to-recharge-from-the-magnetic-field-logging-20-000-hours-hunting-hidden-bottlenecks-across-european-and-us-grids",
-          "title": "[TechRadar] These 4kg drones land on live 420 kV power lines to recharge from the magnetic field — logging 20,000 hours hunting hidden bottlenecks across European and US grids",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.engadget.com/2319295/what-can-happen-too-many-devices-on-home-network/",
-          "title": "[Engadget] This is what can happen if too many devices are sharing your home network",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "Is a small independent repair shop's ability to service vehicles and maintain its systems something it truly owns, or access it rents and must defend alone?",
-        "riley": "The subscription and software costs are a real lock-in, but shops can make deliberate, budget-conscious choices about which makes to serve, and the fight is better won through open diagnostic access rules and owner-held records than through despair.",
-        "casey": "The access is rented and the owner carries the costs and risks alone, since the numbers are U.S.-based, the headline estimates rest on thin evidence, and rules will arrive too late for shops already locked into subscriptions.",
-        "resolution": "They did not fully agree. Riley conceded that the Williams Lake and Quesnel pricing is unverified and likely similar rather than confirmed, and Casey conceded the records are the cheapest safeguard. They left open who decides when a shop moves from choosing to stay to making do, agreeing only on practical steps like writing down subscriptions, passwords, and reset steps and testing the network.",
-        "topics": [
-          "Manufacturer subscription costs and diagnostic software pricing for independent shops",
-          "Reliability and sourcing of U.S. repair cost estimates versus local Cariboo conditions",
-          "Cybersecurity risks and safety arguments used by automakers against independent repair access",
-          "Right-to-repair legislation and federal executive actions, including the stalled bill and June memo",
-          "Succession planning and owner-held records as protection against lock-in"
-        ],
-        "sources": [
-          {
-            "title": "Artex Is Criminals’ New Favorite ‘Point-and-Shoot’ AI Hacking Tool",
-            "url": "https://www.wired.com/story/artex-ai-hacking-tools/"
-          },
-          {
-            "title": "It’s time we demand the right to repair our cars",
-            "url": "https://blog.adafruit.com/2026/11/23/its-time-we-demand-the-right-to-repair-our-cars/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "loose",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "kept",
-      "theme": "kept"
-    },
-    "theme": "Repair Culture & Practical Tech"
   }
 ]

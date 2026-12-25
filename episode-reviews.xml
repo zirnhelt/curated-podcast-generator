@@ -5,7 +5,70 @@
     <link>https://zirnhelt.github.io/curated-podcast-generator</link>
     <description>A daily editorial review of the Cariboo Signals generation run: what it produced, what failed, and what it chose instead.</description>
     <language>en-ca</language>
-    <lastBuildDate>Thu, 24 Dec 2026 10:06:31 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 10:06:27 +0000</lastBuildDate>
+    <item>
+      <title>Episode Review — Wild Spaces &amp; Outdoor Life, December 25, 2026</title>
+      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-25.html</link>
+      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-25.html</guid>
+      <pubDate>Fri, 25 Dec 2026 10:06:27 +0000</pubDate>
+      <description>&lt;p class="meta"&gt;Theme: Wild Spaces &amp;amp; Outdoor Life. Focus: Wildlife &amp;amp; Conservation (moved from Recreation &amp;amp; Backcountry Access, week 3 of 4). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/51752337758"&gt;51752337758&lt;/a&gt;.&lt;/p&gt;
+
+&lt;div class="verdict lvl-warn"&gt;&lt;span class="icon" aria-hidden="true"&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;2 things to look at before tomorrow's run.&lt;/div&gt;&lt;/div&gt;
+
+&lt;h2&gt;What to do&lt;/h2&gt;
+&lt;ol class="actions"&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/claim-check&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/claim-check'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/storyboard-batch&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/storyboard-batch'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: batch not finished in 300s; planned in real time&lt;/span&gt; &lt;span class="recur"&gt;Recurring: pending for the roadmap, seen 1 night.&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;What happened&lt;/h2&gt;
+&lt;h3&gt;Primary run failed to publish; the 2:05 AM fallback is what went out&lt;/h3&gt;
+&lt;p&gt;The facts list three runs. The primary run (run_id 51752337758, created 1:05 AM Pacific) is recorded as completed with conclusion success, but the warnings and degradations show the segments that ran inside it fell back to degraded paths: the batch msgbatch_01QN9WZrqKiqEqF5xdWLUTxk timed out after 300s, so the storyboard was planned in real time rather than from the batch. The first fallback (run_id 51760072705, created 2:05 AM Pacific) is also recorded as success, and the episode in the feed is 331 in the RSS count. The published episode is 20.6 minutes of audio at 18.8 MB, with a video of 71.9 MB and 20.6 minutes of runtime, uploaded to YouTube as ygyW4pBC4YI.&lt;/p&gt;
+&lt;p&gt;Nothing in the facts records a primary-run publish failure, so the practical effect of the timeout was slower planning, not a missing episode. The maintainer should check whether the 300s batch timeout is too tight for this day's volume before the next cycle.&lt;/p&gt;
+
+&lt;h3&gt;Six stories held for other focus weeks; none released to this episode&lt;/h3&gt;
+&lt;p&gt;Focus routing released 0 articles and held 6. The held items target Agriculture &amp;amp; Ranching, The Living World, Governance, Title &amp;amp; Treaty, and Wildfire &amp;amp; Climate Resilience, with release dates from 2026-12-27 to 2027-01-08. The cycle is on week 3 of 4, Recreation &amp;amp; Backcountry Access, so none of the held stories matched the focus. Ten on-theme candidates went unused, and the roundup dropped 29 stories to the airtime budget.&lt;/p&gt;
+&lt;p&gt;The result is that the episode's focus topic was fed by the theme feed alone, with the deep dives chosen from a p99 charter lead. If the focus rotation is meant to shape which held stories air, this week's rotation left six of them waiting. Consider whether NEWS_ROUNDUP_COUNT should rise or the held-release windows should be shortened.&lt;/p&gt;
+
+&lt;h3&gt;Claim check let one unsupported claim air&lt;/h3&gt;
+&lt;p&gt;The degradation record shows script/claim-check finished with 1 claim aired without support, either because no usable rewrite existed or because the story's lead sentence was the claim. The script shipped at 3359 words against a 3400-word target, after a first draft of 2823 words that was sent back for one expand pass. The citation count shows 15 of 18 roundup citations matched and all 4 of 4 deep-dive citations matched, so the unsupported claim is in the roundup, not the deep dives.&lt;/p&gt;
+&lt;p&gt;The listener heard one claim that the pipeline could not source. Review the claim-check rewrite path for lead sentences, since that is the case that let it through.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The deep dive drifted from the plan's frame: it centres on the whales, cubs, and salmon rule and Tassal, with the Cariboo beat tied to bears but the landing asks who holds each response rather than the planned open question. Several roundup stories were dropped or merged differently, and the cold open adds Port Edward and 75 cubs not in the plan.&lt;/p&gt;
+
+&lt;h3&gt;The day's triggers&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;What shipped&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;79&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;58&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;0 released, 6 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:11, local:3, physical_sciences:3, kicker:1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.78, 3359 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 42% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;20.6 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;18.8 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;15/18 roundup, 4/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;331 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;127,645&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;139 total: openai-tts 90 · kagi-extract 19 · claude 13 · cohere 7 · brave-search 6 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.23 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.80 at list price: OpenAI TTS $0.299 · Anthropic $0.231 · Brave Answers $0.164 · Kagi Extract $0.076 · Brave Search $0.030 · Cohere $0.005&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$5.84 left, about 19 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description>
+    </item>
     <item>
       <title>Episode Review — Indigenous Lands &amp; Innovation, December 24, 2026</title>
       <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-24.html</link>
@@ -1762,72 +1825,6 @@
 &lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;125 total: openai-tts 85 · claude 13 · brave-search 11 · kagi-extract 7 · cohere 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.14 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.70 at list price: OpenAI TTS $0.314 · Brave Answers $0.164 · Anthropic $0.138 · Brave Search $0.055 · Kagi Extract $0.028 · Cohere $0.003&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;</description>
-    </item>
-    <item>
-      <title>Episode Review — Repair Culture &amp; Practical Tech, November 25, 2026</title>
-      <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-25.html</link>
-      <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-25.html</guid>
-      <pubDate>Wed, 25 Nov 2026 10:06:02 +0000</pubDate>
-      <description>&lt;p class="meta"&gt;Theme: Repair Culture &amp;amp; Practical Tech. Focus: Homestead &amp;amp; Off-Grid Tech (week 2 of 5). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/45573271021"&gt;45573271021&lt;/a&gt;.&lt;/p&gt;
-
-&lt;div class="verdict lvl-warn"&gt;&lt;span class="icon" aria-hidden="true"&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;2 things to look at before tomorrow's run.&lt;/div&gt;&lt;/div&gt;
-
-&lt;h2&gt;What to do&lt;/h2&gt;
-&lt;ol class="actions"&gt;
-&lt;li&gt;&lt;strong&gt;Investigate.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;the deep dive had no Cariboo story or angle&lt;/span&gt; &lt;span class="recur"&gt;Recurring: on the roadmap, seen 4 nights.&lt;/span&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/weather-fallback&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/weather-fallback'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)&lt;/span&gt;&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;h2&gt;What happened&lt;/h2&gt;
-&lt;h3&gt;Focus fallback: no article matched Homestead &amp;amp; Off-Grid Tech, so the base theme ran&lt;/h3&gt;
-&lt;p&gt;The cycle was in week 2 of 5 on the focus &lt;code&gt;Homestead &amp;amp; Off-Grid Tech&lt;/code&gt;, but zero articles matched it. The pipeline needs at least 4, so it fell back to the base theme selection, &lt;code&gt;Gear, Gadgets &amp;amp; Practical Tech&lt;/code&gt;, with the theme feed &lt;code&gt;Repair Culture &amp;amp; Practical Tech&lt;/code&gt;. Of 78 articles loaded, 19 were on theme and 58 were bonus. After 65 were removed as duplicates, 3 were released by focus routing and 7 were held for other focus days. The listener got the standing theme for the day, not the week's planned focus, and nothing on the homestead theme aired.&lt;/p&gt;
-&lt;p&gt;The held queue shows what the routing sent to other days. Seven items were held, four of them for &lt;code&gt;Discovery, Health &amp;amp; How Science Works&lt;/code&gt; and &lt;code&gt;Economic Development&lt;/code&gt;, and the earliest release date is 2026-11-26. Nothing was lost, but the focus cycle will not carry the homestead story unless homestead articles arrive on their own.&lt;/p&gt;
-&lt;p&gt;Change: if zero-match weeks recur, check the homestead feed sources in the focus configuration before the cycle starts, not after it has already fallen back.&lt;/p&gt;
-
-&lt;h3&gt;Roundup built from 18 stories; 39 cut by the airtime budget&lt;/h3&gt;
-&lt;p&gt;The roundup pool held 18 stories, 13 on theme and 5 local. All 5 local stories aired, and the roundup opened on local news. The airtime budget cut 39 stories from the pool; by design those can resurface on a better-matched day. The short-script result is the tension to watch: the first draft came in at 2738 words against a target of 3400, was sent back for one expand pass, and shipped at 3255 words. That is under target but above the short-episode threshold, so no alert fired.&lt;/p&gt;
-&lt;p&gt;Citations were matched on 14 of 18 roundup stories and 2 of 4 deep-dive stories, so the deep dive is the weaker of the two on sourcing.&lt;/p&gt;
-&lt;p&gt;Change: none for the budget. If the citation gap on deep dives repeats, inspect the four deep-dive source links in the script stage.&lt;/p&gt;
-
-&lt;h3&gt;Weather came from Environment Canada; Open-Meteo did not respond&lt;/h3&gt;
-&lt;p&gt;Open-Meteo did not answer, so the weather segment used the Environment Canada forecast. Williams Lake was reported, and Horsefly got no figure. Listeners in Horsefly heard no forecast for their own town.&lt;/p&gt;
-&lt;p&gt;Change: add a Horsefly fallback source to the weather step, or drop the town from the segment when the primary feed is down.&lt;/p&gt;
-
-&lt;h3&gt;One TTS take stayed short after retry; the longer take was kept&lt;/h3&gt;
-&lt;p&gt;One TTS take came back shorter than its word count predicted and was retried. The retry was still short, so the longer of the two takes was kept and nothing was dropped from the episode. The retry count is one take, not a run of problems.&lt;/p&gt;
-
-&lt;h3&gt;The day's triggers&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Trigger&lt;/th&gt;&lt;th&gt;Created&lt;/th&gt;&lt;th&gt;Drift&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;running this review&lt;/td&gt;&lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;h3&gt;What shipped&lt;/h3&gt;
-&lt;table&gt;
-&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
-&lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;65&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;3 released, 7 held&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:13, local:5&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.68, 3255 words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 38% of the words&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;19.4 min&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;17.8 MB&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;14/18 roundup, 2/4 deep dive&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;301 episodes&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;73,913&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;118 total: openai-tts 86 · claude 11 · brave-search 7 · kagi-extract 6 · cohere 5 · brave-answers 3&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.14 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.60 at list price: OpenAI TTS $0.276 · Anthropic $0.143 · Brave Answers $0.123 · Brave Search $0.035 · Kagi Extract $0.024 · Cohere $0.003&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description>
     </item>
