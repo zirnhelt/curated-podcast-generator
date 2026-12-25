@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-09-26..2026-12-24) — 3 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-09-26..2026-12-25) — 4 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -69,6 +69,13 @@ close one; it comes back only if the reviews raise it 2 more times._
       checking the Cloudflare scheduler's primary trigger configuration and confirming it fires
       at its slot, and making fallbacks conditional on the primary's absence. (seen in 2
       reviews, latest 2026-12-21)
+- [ ] **The storyboard batch ran past its 300-second timeout and the storyboard was planned in
+      real time.** The storyboard batch did not finish in 300s and was planned in real time
+      instead, while the script step took 1961.0 seconds, the longest step of the run. The batch
+      timeout and the single slow job are what pushed the script onto the real-time path.
+      Closing this means raising the batch timeout or splitting the storyboard batch so one slow
+      job does not force the whole script to fall back. (signal
+      `degraded:script/storyboard-batch`; seen in 2 reviews, latest 2026-12-25)
 
 <!-- reviews:end -->
 
