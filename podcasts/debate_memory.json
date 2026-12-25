@@ -1,32 +1,4 @@
 {
-  "2026-09-26": {
-    "timestamp": 1790410621.582626,
-    "date": "2026-09-26",
-    "theme": "Cariboo Local Affairs",
-    "focus": null,
-    "anchor": "place-unrecorded",
-    "central_question": "Is BC's overlapping provincial and municipal election calendar creating an accountability gap by reducing local media coverage of certain races?",
-    "riley_position": "The overlapping elections create real, fixable gaps in coverage\u2014particularly for lower-profile races like CRD director seats\u2014where candidates and records simply aren't being documented or made public before voters cast ballots.",
-    "riley_key_evidence": [
-      "Eleven of fourteen Williams Lake council candidates have no findable prior record, biography, or public information beyond their nomination forms",
-      "CRD Areas D, E, and F have no publicly filed candidate list available despite nominations closing September 11th",
-      "School trustee Zone 6 has only one unopposed candidate (Michael Franklin) running by acclamation with no contested record to review"
-    ],
-    "casey_position": "The media capacity problem is real but uneven\u2014high-profile races like the mayoral rematch will get coverage regardless, while quieter seats get ignored not because information doesn't exist but because it hasn't been made accessible to the public or treated as newsworthy by outlets.",
-    "casey_key_evidence": [
-      "Williams Lake Mayor Walt Cobb shared misinformation about residential schools in late 2021 while in office and was called to resign by Williams Lake First Nation, creating a documented record for voters to consider",
-      "CRD's own website lists current directors Steve Forseth (Area D) and Melynda Neufeld (Area E) but couldn't confirm Area F's current director at all",
-      "Candidate information exists on paper in returning officer files but hasn't been published in places residents would find it without already knowing to call the CRD directly"
-    ],
-    "resolution": "The hosts agreed the gap is fixable rather than systemic\u2014they called on the Regional District to publish its filed candidate lists on cariboord.ca and asked local outlets to pursue quiet races even without dramatic hooks, while inviting listeners to send candidate information before the October 17th vote.",
-    "topics_covered": [
-      "Williams Lake mayoral rematch between Surinderpal Rathor and Walt Cobb, including Cobb's 2021 residential school misinformation controversy",
-      "Williams Lake council race with 14 candidates, three with partial records and eleven with no public information",
-      "CRD electoral area director races (Areas D, E, F) with no publicly accessible candidate lists despite filed nominations",
-      "School District 27 trustee races, specifically Zone 6's unopposed incumbent Michael Franklin",
-      "Local media capacity constraints and the role of overlapping provincial elections in reducing coverage of municipal races"
-    ]
-  },
   "2026-09-27": {
     "timestamp": 1790497591.517655,
     "date": "2026-09-27",
@@ -2480,6 +2452,34 @@
       "Indigenous equity stakes and consultation in project design (Natoaganeg data centre, Lummi Nation Roberts Bank challenge)",
       "Treaty 8 water rights litigation and the role of courts versus negotiation",
       "Naghtaneqed school outcomes, funding sustainability, and the 'who answers when rules change' question"
+    ]
+  },
+  "2026-12-25": {
+    "timestamp": 1798186723.461039,
+    "date": "2026-12-25",
+    "theme": "Wild Spaces & Outdoor Life",
+    "focus": "wildlife-conservation",
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Who will take ongoing responsibility for wildlife and wild-space outcomes (whales, salmon, bears, ranch land) once headlines fade and funding or enforcement is unclear?",
+    "riley_position": "Riley argues that naming risks early, flexible outcome-based rules, and voluntary action like Tassal's are meaningful steps, and that existing capacity such as shelters and volunteers can be backed with budgets and clear plans.",
+    "riley_key_evidence": [
+      "Whales A-85 and A-121 have been in a shallow basin near Port Edward since at least mid-November, with researcher Gary Sutton warning they may get too thin to recover.",
+      "Ottawa delayed the open-net salmon farm ban from 2029 to 2034 and made it outcome-based, with the government saying alternatives can still protect wild salmon.",
+      "Northern Lights Wildlife Shelter in Smithers is caring for 68 orphaned cubs, with about 30 Kootenay rescues this season."
+    ],
+    "casey_position": "Casey argues that the reporting names risks and good intentions but omits who pays, who measures outcomes, who staffs programs, and who enforces rules, so these efforts depend on tired volunteers and deadlines that can slip.",
+    "casey_key_evidence": [
+      "Articles describe whale lure attempts but do not say who pays for them, who has boat time, or who decides when to stop.",
+      "The salmon rule has no named inspector, test, or budget, and the First Nation's legal threat is described as the only real check.",
+      "Tassal's empty pens were a company choice, not a regulator requirement, and an earlier florfenicol permit was revoked after residues showed up in shellfish more than 10 km away."
+    ],
+    "resolution": "They did not fully agree. Riley accepted that the reporting lacks names and budgets, and both agreed to ask specific questions (who measures salmon outcomes, who owns the shelter intake log), while Casey remained skeptical that voluntary or flexible measures will hold without enforcement.",
+    "topics_covered": [
+      "Whale rescue and food shortage in Port Edward inlet",
+      "Federal delay and outcome-based rules for open-net salmon farms",
+      "Bear cub rescues, shelter capacity, and causes of orphaning",
+      "Tassal's voluntary pen closure and florfenicol side effects",
+      "Armendaris Ranch conservation purchase and long-term management funding"
     ]
   }
 }
