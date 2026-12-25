@@ -62,5 +62,8 @@
       "question": "How far is it, really?",
       "gloss": "Measure the distance the sources imply, in kilometres, hours of driving, signal bars or degrees of separation, between the story and a Cariboo household."
     }
-  ]
+  ],
+  "pins": {
+    "2026-W53": {"case": "quesnel-fireSmart-funding", "lens": "money"}
+  }
 }
