@@ -844,6 +844,8 @@ SECTION_WORD_FLOORS = {"NEWS ROUNDUP": 1200, "DEEP DIVE": 2000}
 _EXPANDABLE_HEADER_RE = re.compile(
     r'^\*\*(NEWS ROUNDUP|COMMUNITY SPOTLIGHT|META MOMENT|DEEP DIVE)\b[^\n]*$', re.M)
 _SPEAKER_TAG_RE = re.compile(r'\*\*(?:RILEY|CASEY):\*\*')
+# The expandable sections in the order an episode airs them.
+_SECTION_ORDER = ("NEWS ROUNDUP", "COMMUNITY SPOTLIGHT", "META MOMENT", "DEEP DIVE")
 # The section headers the render's parser splits on. A script without the roundup's
 # rendered as one TTS-only track with no music beds or sections (2026-11-15).
 _STRUCTURE_HEADER_RE = re.compile(
@@ -11739,10 +11741,23 @@ def _section_words(section: str) -> int:
 
 
 def _short_sections(script: str) -> dict[str, int]:
-    """Sections under their SECTION_WORD_FLOORS → spoken word count."""
+    """Sections under their SECTION_WORD_FLOORS → spoken word count.
+
+    In a draft with section headers, a floor section it lacks counts as 0 words,
+    so the expand retry writes it. 2026-12-26: a 339-word first draft had no Deep
+    Dive, the retry rewrote only the roundup, and the run aborted at 2,058 words.
+    A lost roundup header that `restore_roundup_header` can put back is not a
+    missing roundup. A draft with no headers at all keeps the whole-script retry.
+    """
+    spans = _script_sections(script)
     counts = {name: _section_words(script[s:e])
-              for name, (s, e) in _script_sections(script).items()
+              for name, (s, e) in spans.items()
               if name in SECTION_WORD_FLOORS}
+    if spans:
+        roundup_restorable = restore_roundup_header(script)[1]
+        for name in SECTION_WORD_FLOORS:
+            if name not in spans and not (name == "NEWS ROUNDUP" and roundup_restorable):
+                counts[name] = 0
     return {n: c for n, c in counts.items() if c < SECTION_WORD_FLOORS[n]}
 
 
@@ -11758,6 +11773,18 @@ def _splice_sections(script: str, rewrite: str, names: list[str]) -> str:
         if len(rewrite[ns:ne].split()) > len(script[os_:oe].split()):
             replacement = rewrite[ns:ne].rstrip() + ('\n\n' if oe < len(script) else '\n')
             script = script[:os_] + replacement + script[oe:]
+    # A section the draft lacked goes in before the next section that follows it
+    # in the episode order, or at the end (the Deep Dive runs to the sign-off).
+    for name in (n for n in _SECTION_ORDER if n in names and n not in old and n in new):
+        ns, ne = new[name]
+        section = rewrite[ns:ne].rstrip()
+        here = _script_sections(script)
+        later = [here[n][0] for n in _SECTION_ORDER[_SECTION_ORDER.index(name) + 1:] if n in here]
+        if later:
+            at = min(later)
+            script = script[:at] + section + '\n\n' + script[at:]
+        else:
+            script = script.rstrip() + '\n\n' + section + '\n'
     return script
 
 
@@ -12666,8 +12693,11 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
             short = _short_sections(script)
             if short:
                 shortfalls = "\n".join(
-                    f"- {name}: {count:,} words now; write at least "
-                    f"{SECTION_WORD_FLOORS[name]:,} (about {SECTION_WORD_FLOORS[name] - count:,} more)"
+                    (f"- {name}: missing from your draft; write it in full, at least "
+                     f"{SECTION_WORD_FLOORS[name]:,} words" if count == 0 and name not in
+                     _script_sections(script) else
+                     f"- {name}: {count:,} words now; write at least "
+                     f"{SECTION_WORD_FLOORS[name]:,} (about {SECTION_WORD_FLOORS[name] - count:,} more)")
                     for name, count in short.items())
                 print(f"   Rewriting short section(s) only:\n{shortfalls}")
                 expand_prompt = prompts['script_section_expand_retry']['template'].format(

@@ -1816,6 +1816,25 @@ class TestGenerateScriptTruncationGuard:
         assert "DEEP DIVE: 800 words now" in prompt and "1,200 more" in prompt
         assert "NEWS ROUNDUP:" not in prompt
 
+    def test_missing_deep_dive_is_written_and_appended(self, monkeypatch):
+        # 2026-12-26: a 339-word first draft had no Deep Dive; the retry was
+        # asked only for the roundup and the run aborted at 2,058 words.
+        roundup = "**NEWS ROUNDUP**\n**RILEY:** " + ("news " * 1300) + "\n\n"
+        draft = "**WELCOME**\n**RILEY:** hi\n\n" + roundup
+        rewrite = "**DEEP DIVE: Fences**\n**CASEY:** " + ("deep " * 2100) + "\n"
+        client = _stream_client([
+            _response("end_turn", [_text_block(draft)]),
+            _response("end_turn", [_text_block(rewrite)]),
+        ])
+        result = self._run(monkeypatch, client)
+        assert result is not None
+        assert result.startswith("**WELCOME**") and roundup.rstrip() in result
+        assert result.index("**NEWS ROUNDUP**") < result.index("**DEEP DIVE: Fences**")
+        assert result.rstrip().endswith("deep") and result.split().count("deep") == 2100
+        prompt = client.messages.stream.call_args_list[1].kwargs["messages"][2]["content"]
+        assert "DEEP DIVE: missing from your draft" in prompt and "2,000 words" in prompt
+        assert "NEWS ROUNDUP:" not in prompt
+
     def test_one_expand_pass_then_a_short_day_ships_short(self, monkeypatch):
         # 2026-10-27, docs/MANIFESTO.md: short and strong beats full and thin.
         # One pass, and a script over the floor ships even under target.
@@ -1886,6 +1905,24 @@ class TestGenerateScriptTruncationGuard:
         ])
         assert self._run(monkeypatch, client) == draft
         assert client.messages.stream.call_count == 2
+
+    def test_splice_inserts_a_missing_section_in_episode_order(self):
+        from podcast_generator import _splice_sections
+        draft = "**WELCOME**\n**RILEY:** hi\n\n**DEEP DIVE: X**\n**CASEY:** d e f\n"
+        out = _splice_sections(draft, "**NEWS ROUNDUP**\n**RILEY:** a b c\n", ["NEWS ROUNDUP"])
+        assert out == ("**WELCOME**\n**RILEY:** hi\n\n**NEWS ROUNDUP**\n**RILEY:** a b c"
+                       "\n\n**DEEP DIVE: X**\n**CASEY:** d e f\n")
+
+    def test_short_sections_counts_a_missing_section_but_not_a_lost_header(self):
+        from podcast_generator import _short_sections
+        no_dd = "**WELCOME**\n**RILEY:** hi\n\n**NEWS ROUNDUP**\n**RILEY:** " + ("n " * 1300) + "\n"
+        assert _short_sections(no_dd) == {"DEEP DIVE": 0}
+        # The roundup header is lost but its story turn is there: the stage
+        # restores the header later, so the roundup is not written twice.
+        lost = ("**WELCOME**\n**RILEY:** hi\n\n**RILEY:** [pause:1200] " + ("n " * 1300)
+                + "\n\n**DEEP DIVE: X**\n**CASEY:** " + ("d " * 2100) + "\n")
+        assert _short_sections(lost) == {}
+        assert _short_sections("**RILEY:** hi\n" + ("w " * 500)) == {}
 
     def test_splice_keeps_draft_section_when_rewrite_is_shorter(self):
         from podcast_generator import _splice_sections
