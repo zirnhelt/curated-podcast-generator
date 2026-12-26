@@ -26,11 +26,6 @@
     "personality_clues": [
       {
         "date": "2026-11-10",
-        "clue": "community-trust:+ Nation-set criteria as model for trustworthy restart",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-10",
         "clue": "evidence-bar:~ Framework is a template, not a fix for Quesnel",
         "occurrences": 1
       },
@@ -168,6 +163,16 @@
         "date": "2026-12-25",
         "clue": "evidence-bar:~ \u2014 Accepts pilot caution but still favours outcome-based rule",
         "occurrences": 2
+      },
+      {
+        "date": "2026-12-26",
+        "clue": "community-trust:+ Rathor's public admission gives residents something to work from",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-26",
+        "clue": "structural-lens:~ Code of conduct and May 1 review as concrete levers",
+        "occurrences": 1
       }
     ],
     "core_memories": [
@@ -325,11 +330,6 @@
     "personality_clues": [
       {
         "date": "2026-10-31",
-        "clue": "evidence-bar:+ Demands published deferred lists and staffed comment logs",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-31",
         "clue": "community-trust:~ Says volunteer standing should stay separate from votes",
         "occurrences": 1
       },
@@ -466,6 +466,16 @@
       {
         "date": "2026-12-24",
         "clue": "pilot-skepticism:+ \u2014 Wants proof of cause before calling Nemiah a model",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-26",
+        "clue": "community-trust:x Concedes council's statement is distancing, not decision-making",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-26",
+        "clue": "evidence-bar:+ Insists on dates and enforcement before trusting process",
         "occurrences": 1
       }
     ],

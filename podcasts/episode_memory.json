@@ -1,24 +1,4 @@
 {
-  "2026-11-21": {
-    "timestamp": 1795248946.87818,
-    "topics": [
-      "[Williams Lake Tribune] City of Williams Lake seeks public f",
-      "[Williams Lake Tribune] Made in the Cariboo Christmas Market",
-      "[Williams Lake Tribune] Borrow a grad outfit for free at Wil",
-      "[100 Mile Free Press] 53 floats entered in 100 Mile House Sa",
-      "[Williams Lake Tribune] Williams Lake man earns the title of",
-      "[Williams Lake Tribune] Defamation suit dismissed over resid",
-      "[Williams Lake Tribune] B.C. mayors call for funding reform ",
-      "[Williams Lake Tribune] T\u015dilhqot\u2019in company looks to grow be"
-    ],
-    "themes": [
-      "rural development",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-21",
-    "focus": null,
-    "focus_name": null
-  },
   "2026-11-22": {
     "timestamp": 1795335320.974257,
     "topics": [
@@ -719,5 +699,26 @@
     "date": "2026-12-25",
     "focus": "wildlife-conservation",
     "focus_name": "Wildlife & Conservation"
+  },
+  "2026-12-26": {
+    "timestamp": 1798276473.823692,
+    "topics": [
+      "[Williams Lake Tribune] Drugs, weapons seized from on-reserv",
+      "[Williams Lake Tribune] Cariboo Memorial Hospital Phase 1 re",
+      "[Williams Lake Tribune] New premier, health minister visit 1",
+      "[Williams Lake Tribune] B.C. reaffirms northwest gold mine\u2019s",
+      "[CFJC Today Kamloops] Merritt ER to close for 13 hours overn",
+      "[My Cariboo Now] Williams Lake Mayor address controversial \u201c",
+      "[Williams Lake Tribune] Crown seeks 8-10 years for former Pe",
+      "[My Cariboo Now] BC Transit says bus routes will change over"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-26",
+    "focus": null,
+    "focus_name": null
   }
 }
