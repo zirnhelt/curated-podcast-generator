@@ -253,45 +253,6 @@
     "target_focus_name": "Homestead & Off-Grid Tech",
     "status": "held"
   },
-  "https://grist.org/solutions/kyrgyzstan-glaciers-melting-water-climate-asia/": {
-    "article": {
-      "id": "https://grist.org/solutions/kyrgyzstan-glaciers-melting-water-climate-asia/",
-      "url": "https://grist.org/solutions/kyrgyzstan-glaciers-melting-water-climate-asia/",
-      "title": "[The Daily Climate] Kyrgyzstan\u2019s glaciers are melting. This village is making new ones.",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fgrist.org%2Fsolutions%2Fkyrgyzstan-glaciers-melting-water-climate-asia%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<img src=\"https://www.dailyclimate.org/media-library/glaciologist-checking-meteorological-equipment-in-the-high-mountains.jpg?id=68980192&amp;width=1200&amp;height=800&amp;coordinates=0%2C0%2C0%2C0\"/><br/><br/>Turning winter runoff into giant ice towers could help the arid, landlocked country get more water when it's most needed.",
-      "summary": "Turning winter runoff into giant ice towers could help the arid, landlocked country get more water when it's most needed.",
-      "_excerpt": "Turning winter runoff into giant ice towers could help the arid, landlocked country get more water when it's most needed.",
-      "date_published": "2026-12-22T12:15:06+00:00",
-      "authors": [
-        {
-          "name": "The Daily Climate",
-          "url": "https://dailyclimate.org"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 76,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://www.dailyclimate.org/media-library/glaciologist-checking-meteorological-equipment-in-the-high-mountains.jpg?id=68980192&width=980",
-      "_boosted_score": 62
-    },
-    "held_date": "2026-12-24",
-    "target_date": "2027-01-03",
-    "target_weekday": 6,
-    "target_focus_slug": "earth-systems",
-    "target_focus_name": "Earth Systems & Climate Science",
-    "status": "held"
-  },
   "https://thetyee.ca/News/2026/12/24/BC-Communities-Mining-Revenues/": {
     "article": {
       "id": "https://thetyee.ca/News/2026/12/24/BC-Communities-Mining-Revenues/",
@@ -332,47 +293,6 @@
     "target_focus_slug": "tourism-outdoor-economy",
     "target_focus_name": "Tourism & the Outdoor Economy",
     "status": "aired_early"
-  },
-  "https://www.timescolonist.com/local-news/feds-delay-salmon-net-farm-ban-in-bc-lift-closed-containment-rule-13166107": {
-    "article": {
-      "id": "https://www.timescolonist.com/local-news/feds-delay-salmon-net-farm-ban-in-bc-lift-closed-containment-rule-13166107",
-      "url": "https://www.timescolonist.com/local-news/feds-delay-salmon-net-farm-ban-in-bc-lift-closed-containment-rule-13166107",
-      "title": "[Times Colonist: victoriatimescolonist] Feds delay salmon net farm ban in B.C., lift 'closed containment' rule",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.timescolonist.com%2Flocal-news%2Ffeds-delay-salmon-net-farm-ban-in-bc-lift-closed-containment-rule-13166107\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe Canadian government says alternatives to closed containment could achieve the underlying goal of protecting wild salmon.",
-      "summary": "The Canadian government says alternatives to closed containment could achieve the underlying goal of protecting wild salmon.",
-      "_excerpt": "The Canadian government says alternatives to closed containment could achieve the underlying goal of protecting wild salmon.",
-      "date_published": "2026-12-23T23:58:43+00:00",
-      "authors": [
-        {
-          "name": "Times Colonist: victoriatimescolonist",
-          "url": "https://www.timescolonist.com/hospitality-marketing-tourism/bc-outdoor-tourism-sector-worth-at-least-48b-says-report-11482085"
-        }
-      ],
-      "ai_score": 62,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 86,
-      "_theme_score_raw": 18,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 61,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://www.vmcdn.ca/f/files/shared/feeds/cp/2026/12/ffbbca04345b6937032ce037ff813a2b150cbd28abee95a45eeda82377d1bc3c.jpg;w=960",
-      "_boosted_score": 62
-    },
-    "held_date": "2026-12-24",
-    "target_date": "2026-12-25",
-    "target_weekday": 4,
-    "target_focus_slug": "recreation-access",
-    "target_focus_name": "Recreation & Backcountry Access",
-    "status": "released",
-    "release_date": "2026-12-25"
   },
   "https://www.realagriculture.com/2026/12/a-2026-recap-record-demand-and-anne-wasko-signs-off-beef-market-update/": {
     "article": {
@@ -664,5 +584,253 @@
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "aired_early"
+  },
+  "https://www.neowin.net/news/payment-provider-apexx-data-breach-impacts-sensitive-ryanair-jet2-customer-data/?utm_source=rss": {
+    "article": {
+      "id": "https://www.neowin.net/news/payment-provider-apexx-data-breach-impacts-sensitive-ryanair-jet2-customer-data/?utm_source=rss",
+      "url": "https://www.neowin.net/news/payment-provider-apexx-data-breach-impacts-sensitive-ryanair-jet2-customer-data/?utm_source=rss",
+      "title": "[Neowin] Payment provider APEXX data breach impacts sensitive RyanAir, Jet2 customer data",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.neowin.net%2Fnews%2Fpayment-provider-apexx-data-breach-impacts-sensitive-ryanair-jet2-customer-data%2F%3Futm_source%3Drss\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div style=\"float:left;margin-right:10px;\"><img alt=\"\" src=\"https://cdn.neowin.com/news/images/uploaded/2026/12/1797220847_corfu-greece-september-2020-jet2-depositphotos_428761630_xl_medium.webp\"/></div>Global payment solutions company APEXX Global recently suffered a data breach that impacted hundreds of thousands of airline customers. Here's what you need to know. <a href=\"https://www.neowin.net/news/payment-provider-apexx-data-breach-impacts-sensitive-ryanair-jet2-customer-data/\">Read more...</a>",
+      "summary": "Global payment solutions company APEXX Global recently suffered a data breach that impacted hundreds of thousands of airline customers. Here's what you need to know. Read more...",
+      "_excerpt": "Global payment solutions company APEXX Global recently suffered a data breach that impacted hundreds of thousands of airline customers. Here's what you need to know. Read more...",
+      "date_published": "2026-12-14T04:24:02+00:00",
+      "authors": [
+        {
+          "name": "Neowin",
+          "url": "https://www.neowin.net"
+        }
+      ],
+      "ai_score": 21,
+      "_quality": 55,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 71,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 64,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://cdn.neowin.com/news/images/uploaded/2026/12/1797220847_corfu-greece-september-2020-jet2-depositphotos_428761630_xl_full.webp",
+      "_boosted_score": 21
+    },
+    "held_date": "2026-12-26",
+    "target_date": "2027-01-06",
+    "target_weekday": 2,
+    "target_focus_slug": "digital-life-security",
+    "target_focus_name": "Digital Life & Security",
+    "status": "held"
+  },
+  "https://phys.org/news/2026-12-ai-global-emissions.html": {
+    "article": {
+      "id": "https://phys.org/news/2026-12-ai-global-emissions.html",
+      "url": "https://phys.org/news/2026-12-ai-global-emissions.html",
+      "title": "[phys.org] Study finds AI could raise global emissions 11% by 2040",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-ai-global-emissions.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative scenarios, not predictions.\n\nThe analysis includes AI\u2019s electricity demand and indirect effects: the technology could improve efficiency and speed climate-related research, but also support fossil-fuel extraction or increase energy use through rebound effects. The authors say emissions scenarios used in climate policymaking generally omit AI\u2019s effects.",
+      "summary": "A study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative",
+      "_excerpt": "A study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative scenarios, not predictions (nature.com, phys.org). The analysis includes AI\u2019s electricity demand and indirect effects: the technology could improve efficiency and speed climate-related research, but also support fossil-fuel extraction or increase energy use through rebound effects. The authors say emissions scenarios used in climate policymaking generally omit AI\u2019s effects (nature.com, phys.org). Power demand: Experts\u2019 median estimates put AI electricity demand at 1,395 terawatt-hours in 2030 and 3,224 terawatt-hours in 2040 (nature.com). Indirect effects: The study suggests AI\u2019s role in fossil-fuel extraction could have a larger emissions impact than data-center electricity demand (phys.org).",
+      "date_published": "2026-12-16T22:20:01+00:00",
+      "authors": [
+        {
+          "name": "phys.org",
+          "url": "https://phys.org"
+        }
+      ],
+      "ai_score": 49,
+      "_quality": 65,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 71,
+      "_theme_score_raw": 6,
+      "_kite_sources": 3,
+      "_kite_context": "Quote: \"Unfortunately, our research indicates greater possible emissions downsides than upsides up to the year 2040. This underscores the importance of policy intervention to ensure AI can be developed and deployed in a climate-aligned way\" (Dr. Hamish Beath, co-author of the study, Phys.org)",
+      "_composite_podcast": 62,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 49,
+      "_body": "A study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative scenarios, not predictions (nature.com, phys.org). The analysis includes AI\u2019s electricity demand and indirect effects: the technology could improve efficiency and speed climate-related research, but also support fossil-fuel extraction or increase energy use through rebound effects. The authors say emissions scenarios used in climate policymaking generally omit AI\u2019s effects (nature.com, phys.org). Power demand: Experts\u2019 median estimates put AI electricity demand at 1,395 terawatt-hours in 2030 and 3,224 terawatt-hours in 2040 (nature.com). Indirect effects: The study suggests AI\u2019s role in fossil-fuel extraction could have a larger emissions impact than data-center electricity demand (phys.org)."
+    },
+    "held_date": "2026-12-26",
+    "target_date": "2026-12-27",
+    "target_weekday": 6,
+    "target_focus_slug": "living-world",
+    "target_focus_name": "The Living World",
+    "status": "held"
+  },
+  "https://eaglefeathernews.com/2026/12/16/plan-aims-to-bring-natural-gas-to-21-saskatchewan-first-nations-without-service/": {
+    "article": {
+      "id": "https://eaglefeathernews.com/2026/12/16/plan-aims-to-bring-natural-gas-to-21-saskatchewan-first-nations-without-service/",
+      "url": "https://eaglefeathernews.com/2026/12/16/plan-aims-to-bring-natural-gas-to-21-saskatchewan-first-nations-without-service/",
+      "title": "[Eagle Feather News] Plan aims to bring natural gas to 21 Saskatchewan First Nations without service",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Feaglefeathernews.com%2F2026%2F12%2F16%2Fplan-aims-to-bring-natural-gas-to-21-saskatchewan-first-nations-without-service%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nPisim Power has proposed a major pipeline plan to bring natural gas to 21 Saskatchewan First Nations without service",
+      "summary": "Pisim Power has proposed a major pipeline plan to bring natural gas to 21 Saskatchewan First Nations without service",
+      "_excerpt": "Pisim Power has proposed a major pipeline plan to bring natural gas to 21 Saskatchewan First Nations without service",
+      "date_published": "2026-12-16T16:30:17+00:00",
+      "authors": [
+        {
+          "name": "Eagle Feather News",
+          "url": "https://www.eaglefeathernews.com"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 84,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 56,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://media-cdn.socastsrm.com/wordpress/wp-content/blogs.dir/3254/files/2026/12/natural-gas-pipeline-across-the-new-river-panoramio-scaled.jpg",
+      "_boosted_score": 50
+    },
+    "held_date": "2026-12-26",
+    "target_date": "2026-12-31",
+    "target_weekday": 3,
+    "target_focus_slug": "guardians-stewardship",
+    "target_focus_name": "Guardians & Land Stewardship",
+    "status": "held"
+  },
+  "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html": {
+    "article": {
+      "id": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
+      "url": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
+      "title": "[NYT Business] SpaceX Says It Throttled Starlink in Ukraine Over Drone Use",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F23%2Fbusiness%2Fspacex-starlink-ukraine-drones.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nElon Musk\u2019s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
+      "summary": "Elon Musk\u2019s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
+      "_excerpt": "Elon Musk\u2019s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
+      "date_published": "2026-12-23T22:02:22+00:00",
+      "authors": [
+        {
+          "name": "NYT Business",
+          "url": "https://www.nytimes.com/section/business"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 78,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://static01.nyt.com/images/2026/12/23/multimedia/23biz-spacex-ukraine-vgtw/23biz-spacex-ukraine-vgtw-mediumSquareAt3X.jpg",
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "New York Times",
+      "_boosted_score": 63
+    },
+    "held_date": "2026-12-26",
+    "target_date": "2026-12-30",
+    "target_weekday": 2,
+    "target_focus_slug": "homestead-offgrid",
+    "target_focus_name": "Homestead & Off-Grid Tech",
+    "status": "held"
+  },
+  "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html": {
+    "article": {
+      "id": "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html",
+      "url": "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html",
+      "title": "[english.elpais.com] Copernicus says November was first month more than 2\u00b0C above pre-industrial levels",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fenglish.elpais.com%2Fclimate%2F2026-12-10%2Fwarmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period.\n\nCopernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70%. Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027.",
+      "summary": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally",
+      "_excerpt": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period (eureporter.co, aljazeera.com). Copernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70% (eureporter.co, elpais.com). Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027 (eureporter.co). Daily readings: Global temperatures reached or exceeded 2\u00b0C above pre-industrial levels on 15 days in November, including 12 consecutive days from Nov. 19 to 30; the daily anomaly peaked at 2.30\u00b0C on Nov. 28 (eureporter.co, fishfocus.co.uk). Ocean records: Global sea-surface temperature averaged 20.92\u00b0C, 0.77\u00b0C above the 1991\u20132020 average; the Ni\u00f1o 3.4 region\u2019s anomaly reached 3.30\u00b0C, its highest in the ERA5 dataset (eureporter.co, stiripesurse.ro). Europe's contrast: European land areas recorded their 15th-warmest November at 0.70\u00b0C above the 1991\u20132020 average, with colder-than-average conditions in much of central and northern Europe but warmth in the Mediterranean and northeast (eureporter.co, fishfocus.co.uk). River disruption: Below-average river flows persisted across central and eastern Europe despite some improvement from October, and record-low levels on major rivers disrupted navigation (eureporter.co, fishfocus.co.uk).",
+      "date_published": "2026-12-10T11:26:20+00:00",
+      "authors": [
+        {
+          "name": "english.elpais.com",
+          "url": "https://english.elpais.com"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 70,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 54,
+      "_theme_score_raw": 4,
+      "_kite_sources": 13,
+      "_kite_context": "Perspective: European Commission: Timo Pesonen, director-general for defence industry and space, argued that the EU should continue investing in Copernicus infrastructure and said open, independent climate data help societies respond to change (today.it, eureporter.co). (Today.it)\nPerspective: Climate scientists and campaigners: Scientists and campaigners expressed concern that the annual U.N. climate negotiations ended without a political agreement, leaving too little action to curb human-caused warming (ebc.com.br, aljazeera.com). (Ag\u00eancia Brasil)\nQuote: \"This exceptionally strong El Ni\u00f1o contributing to this warmth will come and go, but the underlying, human-induced warming trend will persist, and these exceedances will become more frequent.\" (Carlo Buontempo, director of the Copernicus Climate Change Service, EU Reporter)\nTimeline: June 2026: El Ni\u00f1o began, with conditions expected to persist into spring (elpais.com)\nTimeline: 19 November 2026: Global daily temperatures began a 12-day run above 2\u00b0C (eureporter.co)\nTimeline: 28 November 2026: Daily global temperature anomaly reached 2.30\u00b0C, November's highest (eureporter.co)\nTimeline: 10 December 2026: Copernicus published its November climate assessment (stiripesurse.ro, eureporter.co)",
+      "_composite_podcast": 50,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/Mi1H-uY-2blUvD7SKcrASKFPhm9WQH8ZkXvc3WaI9VfaW-R9X1lxnbDql5qlaAF620yRE6KioaUQmSgAs8w18VmRnMIZSrE993aq8vxxWzA6U1iiFBw04FldkFnejfXRf9ZJeCklYEj2hnQFzKV2oVAPWmLrkfWGJHfU0Xo3fp6CmUQ0M9EuZzyUFxNCKZo98-jPXwD-HX1n7o25NYPoPh8uNzPqG4Olky46Cv0",
+      "_cross_theme": {
+        "day": "sunday",
+        "label": "Science, Wonder & the Natural World",
+        "shown_at": "2026-12-20T06:11:38.111713+00:00"
+      },
+      "_boosted_score": 47,
+      "_body": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period (eureporter.co, aljazeera.com). Copernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70% (eureporter.co, elpais.com). Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027 (eureporter.co). Daily readings: Global temperatures reached or exceeded 2\u00b0C above pre-industrial levels on 15 days in November, including 12 consecutive days from Nov. 19 to 30; the daily anomaly peaked at 2.30\u00b0C on Nov. 28 (eureporter.co, fishfocus.co.uk). Ocean records: Global sea-surface temperature averaged 20.92\u00b0C, 0.77\u00b0C above the 1991\u20132020 average; the Ni\u00f1o 3.4 region\u2019s anomaly reached 3.30\u00b0C, its highest in the ERA5 dataset (eureporter.co, stiripesurse.ro). Europe's contrast: European land areas recorded their 15th-warmest November at 0.70\u00b0C above the 1991\u20132020 average, with colder-than-average conditions in much of central and northern Europe but warmth in the Mediterranean and northeast (eureporter.co, fishfocus.co.uk). River disruption: Below-average river flows persisted across central and eastern Europe despite some improvement from October, and record-low levels on major rivers disrupted navigation (eureporter.co, fishfocus.co.uk)."
+    },
+    "held_date": "2026-12-26",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://www.smallfarmcanada.ca/news/5-cover-crops-that-give-back-to-your-soil/": {
+    "article": {
+      "id": "https://www.smallfarmcanada.ca/news/5-cover-crops-that-give-back-to-your-soil/",
+      "url": "https://www.smallfarmcanada.ca/news/5-cover-crops-that-give-back-to-your-soil/",
+      "title": "[Small Farm Canada] 5 Cover Crops That Give Back to Your Soil",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2F5-cover-crops-that-give-back-to-your-soil%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nWant healthier, more productive soil? Cover crops such as oats, cereal rye, red clover and buckwheat can help rebuild organic matter, improve soil structure and protect valuable topsoil.",
+      "summary": "Want healthier, more productive soil? Cover crops such as oats, cereal rye, red clover and buckwheat can help rebuild organic matter, improve soil structure and protect valuable topsoil.",
+      "_excerpt": "Want healthier, more productive soil? Cover crops such as oats, cereal rye, red clover and buckwheat can help rebuild organic matter, improve soil structure and protect valuable topsoil.",
+      "date_published": "2026-12-23T23:05:11+00:00",
+      "authors": [
+        {
+          "name": "Small Farm Canada",
+          "url": "https://www.smallfarmcanada.ca"
+        }
+      ],
+      "ai_score": 59,
+      "_quality": 55,
+      "_relevance": 80,
+      "_local": 0,
+      "_theme_score": 71,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 42,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.smallfarmcanada.ca/downloads/5021/download/cover-crops-canada.jpg?cb=7ea54f37ee5a03136e7b49fbbbc5894b",
+      "_boosted_score": 59
+    },
+    "held_date": "2026-12-26",
+    "target_date": "2027-01-05",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
   }
 }

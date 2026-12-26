@@ -1,37 +1,4 @@
 {
-  "2026-09-27": {
-    "timestamp": 1790497591.517655,
-    "date": "2026-09-27",
-    "theme": "Science, Wonder & the Natural World",
-    "focus": "earth-systems",
-    "anchor": "place-unrecorded",
-    "central_question": "How do we ensure that critical environmental monitoring systems survive beyond the researchers or funding cycles that initially created them?",
-    "riley_position": "Small-team, locally-grounded monitoring systems like glacier tracking and river flow measurement can persist through community need rather than grant cycles, and existing culturally-embedded data collection already models this sustainability.",
-    "riley_key_evidence": [
-      "One Cariboo First Nation has been tracking river flow and water temperature for salmon management for years, functioning as climate baseline data",
-      "Glacier mass balance in Cariboo Mountains tracked for over a decade through researchers hiking and taking measurements repeatedly",
-      "Detection networks in astronomy are designed around threat size, not curiosity, showing how systems built for specific needs sustain longer than general-purpose ones"
-    ],
-    "casey_position": "Volunteer and small-team research systems are inherently fragile because they depend on personal continuity; once a key person leaves or a grant ends, the baseline disappears, leaving downstream users unable to understand changes that nonetheless continue happening.",
-    "casey_key_evidence": [
-      "Glacier doesn't stop melting if no one walks up with a GPS unit, but the ability to act on the loss requires years of consecutive photos nobody else took",
-      "Hunga Tonga chemistry happened whether satellites watched or not, but discovery depends on instrumentation being aimed at the right sky patch at the right moment",
-      "Salmon monitoring and groundwater systems have failed due to same fragility of depending on specific individuals rather than institutional guarantees"
-    ],
-    "resolution": "They agree that the solution is not scattering new sensors everywhere, but rather identifying existing locally-held monitoring systems already answering community needs (like First Nations river tracking) and embedding responsibility in governance structures that outlast individual researchers\u2014making the real question who inherits the monitoring point after the original grant ends.",
-    "topics_covered": [
-      "Hunga Tonga eruption's unexpected stratospheric chlorine chemistry and the role of satellite detection in knowledge creation",
-      "Asteroid detection systems and how monitoring is scaled to threat size rather than scientific curiosity",
-      "Glacier mass balance tracking in Cariboo Mountains and its dependence on researcher continuity",
-      "The Hunga Tonga problem applied to slow environmental changes that require multi-year baselines to understand",
-      "First Nations river flow and temperature monitoring as a sustainable model for long-term environmental data collection"
-    ],
-    "calls_to_action": [
-      "Ask whether there's already a physical marker near your community being measured\u2014a stream gauge, snow stake, or long-running local record\u2014that could simply continue being measured instead of starting something new from zero.",
-      "If you know of an existing monitoring point in the region, contact the podcast at feedback@cariboosignals.ca with corrections, tips, or any information about it.",
-      "Regional districts, school science programs, or local naturalist groups should investigate who currently measures something in their community and ask who will inherit that responsibility when the current person moves on, rather than launching new pilots with two-year funding clocks."
-    ]
-  },
   "2026-09-28": {
     "timestamp": 1790584003.311823,
     "date": "2026-09-28",
@@ -2480,6 +2447,34 @@
       "Bear cub rescues, shelter capacity, and causes of orphaning",
       "Tassal's voluntary pen closure and florfenicol side effects",
       "Armendaris Ranch conservation purchase and long-term management funding"
+    ]
+  },
+  "2026-12-26": {
+    "timestamp": 1798276476.441996,
+    "date": "2026-12-26",
+    "theme": "Cariboo Local Affairs",
+    "focus": null,
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Should Williams Lake Mayor Surinderpal Rathor's character reference letter for a convicted trafficker, which used his office's authority, be treated as a failure of judgement requiring a formal accountability process and a rule for future letters?",
+    "riley_position": "The mayor's public admission gives residents something to hold him to, and a written expectation for letters using the office's name is a proportionate policy fix that costs far less than removal or recall.",
+    "riley_key_evidence": [
+      "Mayor Rathor's December 21st statement called his letter for Jasbir Singh Pawar a lack of judgement and said it reflected poorly on his office",
+      "The judge's account is on the court record, so the letter's contents can be verified without relying on the mayor's word",
+      "The mayor himself said his title carries weight whether he's acting personally or officially"
+    ],
+    "casey_position": "A statement and a policy line nobody enforces are not accountability; the public record of votes, minutes, agenda items and named reviewers is what matters, and the reporting shows none of that yet.",
+    "casey_key_evidence": [
+      "Pawar was sentenced to six years concurrent on seven counts of possession for the purpose of trafficking, with 279.9 grams of cocaine and 3,973 fentanyl-laced pills seized, plus a 2011 trafficking conviction",
+      "The judge wrote it was not clear the mayor knew about Pawar's prior convictions",
+      "CAO Gary Muraca said the letter's publication suggested the city was requesting leniency, and that council could start a code of conduct process, but no vote has been reported"
+    ],
+    "resolution": "The hosts did not fully agree: Riley favoured a written letter expectation with a review date and sunset, while Casey insisted the review be named and dated before any rule is written. They agreed the Williams Lake gap, with no reported council review or named responsible person, is the key finding.",
+    "topics_covered": [
+      "The mayor's character reference letter and the judge's sentencing reasons",
+      "Whether the council code of conduct process can be started and who can place it on an agenda",
+      "Comparison with Quesnel council's unanimous votes and the Central Mountain Air airport agreement",
+      "Transit holiday schedule and the value of published, predictable public information",
+      "Written rules, review dates and sunset clauses as accountability tools"
     ]
   }
 }
