@@ -586,7 +586,7 @@
       "detail": "The Generate episode script step failed after 92 seconds in both the primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run 36840498673), causing both runs to conclude as failures. The same step succeeded in Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state what caused the failures or what changed between attempts. Check the error logs from runs 36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy timeout or rate limit) or a code issue that the third attempt avoided by accident.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-10-01",
       "seen": [
         "2026-10-01",
@@ -594,11 +594,12 @@
         "2026-10-11",
         "2026-11-09",
         "2026-12-11",
-        "2026-12-13"
+        "2026-12-13",
+        "2026-12-26"
       ],
       "signal": "run-failed",
-      "signal_seen": "2026-12-13",
-      "last_seen": "2026-12-13"
+      "signal_seen": "2026-12-26",
+      "last_seen": "2026-12-26"
     },
     {
       "id": "cohere-embedding-module-missing",
@@ -844,16 +845,17 @@
       "title": "Farmers-weigh subject aired in separate places rather than as one story.",
       "detail": "The roundup split the subject 'farmers weigh' across segments, so the same story reached listeners in two places instead of one coherent pass. The facts record the split in roundup_shape but do not say whether the duplication was intentional or whether the storyboard placed the pieces apart. The likely fix is to have the storyboard step group stories sharing a subject into one roundup slot or to mark the split explicitly so it does not read as repetition.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-11-17",
       "seen": [
         "2026-11-17",
-        "2026-11-22"
+        "2026-11-22",
+        "2026-12-26"
       ],
       "signal": "split-topic",
-      "signal_seen": "2026-11-22",
-      "last_seen": "2026-11-22"
+      "signal_seen": "2026-12-26",
+      "last_seen": "2026-12-26"
     },
     {
       "id": "deep-dive-retells-roundup-figures",
@@ -1111,5 +1113,5 @@
       "last_seen": "2026-12-25"
     }
   ],
-  "updated": "2026-12-25"
+  "updated": "2026-12-26"
 }
