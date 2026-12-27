@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-09-26..2026-12-26) — 5 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-09-26..2026-12-27) — 6 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -53,6 +53,15 @@ close one; it comes back only if the reviews raise it 2 more times._
       Log which sentences triggered the rewrite rejection, and decide whether to cut them,
       override the territory map data, or implement a mandatory-cut rule when rewrites fail.
       (signal `degraded:script/territory-check`; seen in 2 reviews, latest 2026-12-24)
+- [ ] **Script generation failed in the primary and first fallback run but succeeded in the
+      second fallback.** The Generate episode script step failed after 92 seconds in both the
+      primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run
+      36840498673), causing both runs to conclude as failures. The same step succeeded in
+      Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state
+      what caused the failures or what changed between attempts. Check the error logs from runs
+      36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy
+      timeout or rate limit) or a code issue that the third attempt avoided by accident. (signal
+      `run-failed`; seen in 2 reviews, latest 2026-12-27)
 - [ ] **Farmers-weigh subject aired in separate places rather than as one story.** The roundup
       split the subject 'farmers weigh' across segments, so the same story reached listeners in
       two places instead of one coherent pass. The facts record the split in roundup_shape but

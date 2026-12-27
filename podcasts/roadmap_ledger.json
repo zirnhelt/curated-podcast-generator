@@ -585,8 +585,8 @@
       "title": "Script generation failed in the primary and first fallback run but succeeded in the second fallback.",
       "detail": "The Generate episode script step failed after 92 seconds in both the primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run 36840498673), causing both runs to conclude as failures. The same step succeeded in Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state what caused the failures or what changed between attempts. Check the error logs from runs 36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy timeout or rate limit) or a code issue that the third attempt avoided by accident.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-10-01",
       "seen": [
         "2026-10-01",
@@ -595,11 +595,12 @@
         "2026-11-09",
         "2026-12-11",
         "2026-12-13",
-        "2026-12-26"
+        "2026-12-26",
+        "2026-12-27"
       ],
       "signal": "run-failed",
-      "signal_seen": "2026-12-26",
-      "last_seen": "2026-12-26"
+      "signal_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
     },
     {
       "id": "cohere-embedding-module-missing",
@@ -1006,8 +1007,8 @@
       "title": "Mining & Energy articles with 2026-12-22 release dates were held and none were released to focus segments.",
       "detail": "Five articles were held and zero released on 2026-12-12. Three Mining & Energy items carry 2026-12-22 release dates, and the focus routing contributed nothing to the episode. The facts do not establish whether the release-date gate is working as intended, so the check is whether the gate compares the release date against the run date correctly and releases matching items when their date arrives.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-12",
       "seen": [
         "2026-12-12"
@@ -1113,5 +1114,5 @@
       "last_seen": "2026-12-25"
     }
   ],
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
 }
