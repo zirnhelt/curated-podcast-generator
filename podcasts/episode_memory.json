@@ -1,25 +1,4 @@
 {
-  "2026-11-22": {
-    "timestamp": 1795335320.974257,
-    "topics": [
-      "[100 Mile Free Press] 100 Mile Ford running community coat d",
-      "[100 Mile Free Press] Former attorney general calls for B.C.",
-      "[ScienceDaily] A 3-million-year-old child just made human ev",
-      "[WIRED] New Species of Giant Fungus Discovered in China Grow",
-      "[WIRED] It\u2019s Getting Too Dry for Even Cactuses to Survive",
-      "[popsci.com] Nearby giant likely tilted hot Jupiter out of v",
-      "[phys.org] Cosmology researchers test rival accounts of dark",
-      "[nasa.gov] Voyager 1 stops sending science data before one-l"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact"
-    ],
-    "date": "2026-11-22",
-    "focus": "sky-cosmos",
-    "focus_name": "Sky & Cosmos"
-  },
   "2026-11-23": {
     "timestamp": 1795422001.223814,
     "topics": [
@@ -720,5 +699,27 @@
     "date": "2026-12-26",
     "focus": null,
     "focus_name": null
+  },
+  "2026-12-27": {
+    "timestamp": 1798359330.992502,
+    "topics": [
+      "[My Cariboo Now] Northern Health looking ahead to continued ",
+      "[castanet.net] B.C. mountain highways face near-zero visibil",
+      "[Castanet.net",
+      "[FOSSIL HUNTRESS] PROBAINOGNATHUS: FROM BITE TO SOUND",
+      "[MIT Technology Review] AI in science: 5 existential questio",
+      "[Global News] Indigenous children in B.C. face greater barri",
+      "[Gizmodo] People Wore a Robotic Extra Thumb for a Week. Here",
+      "[STAT News] Deaths caused by infectious diseases are falling"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-27",
+    "focus": "discovery-health",
+    "focus_name": "Discovery, Health & How Science Works"
   }
 }

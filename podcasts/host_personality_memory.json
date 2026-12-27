@@ -1,8 +1,6 @@
 {
   "riley": {
     "consistent_interests": [
-      "[Tom's Hardware] Tech sleuth claims to have found the oldest",
-      "[simon42.com] AI tool HA-MCP arrives in the Home Assistant M",
       "[ZDNet] This tiny box gives your older tech smart home super",
       "[Outside Online] Lawmakers Move to Ban AI Data Centers on Na",
       "[agritechinsights.com] Farmers test soil and heat-tolerant c",
@@ -10,7 +8,9 @@
       "[farms.com] Farmers seek proven agtech as financial risks ra",
       "[Hackaday] Reading Jeep ECUs With AI And Arduino",
       "[Low-tech Magazine] LOW\u2190TECH MAGAZINE",
-      "[arstechnica.com] Kodak restarts microfilm production for 50"
+      "[arstechnica.com] Kodak restarts microfilm production for 50",
+      "[FOSSIL HUNTRESS] PROBAINOGNATHUS: FROM BITE TO SOUND",
+      "[MIT Technology Review] AI in science: 5 existential questio"
     ],
     "recurring_questions": [
       "How would this actually work?",
@@ -110,9 +110,9 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-16",
-        "clue": "tech-optimism:+ \u2014 pushes universal exemption and owner-held unlock firmly",
-        "occurrences": 1
+        "date": "2026-12-27",
+        "clue": "tech-optimism:+ \u2014 praises Third Thumb's lab design and prosthetic potential",
+        "occurrences": 2
       },
       {
         "date": "2026-12-20",
@@ -125,9 +125,9 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-21",
-        "clue": "structural-lens:+ \u2014 Names ownership as the real problem, not film",
-        "occurrences": 1
+        "date": "2026-12-27",
+        "clue": "structural-lens:+ \u2014 stresses staffing and transport as hireable, schedulable fixes",
+        "occurrences": 2
       },
       {
         "date": "2026-12-22",
@@ -414,11 +414,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-25",
-        "clue": "rural-context:~ \u2014 Urges local verification before claiming Cariboo berry failure",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-17",
         "clue": "pilot-skepticism:x \u2014 Concedes some nations' yes still counts as choice",
         "occurrences": 1
@@ -427,11 +422,6 @@
         "date": "2026-12-19",
         "clue": "community-trust:+ \u2014 doubts self-written minutes; minutes aren't checks",
         "occurrences": 1
-      },
-      {
-        "date": "2026-12-25",
-        "clue": "evidence-bar:+ \u2014 Demands testing and named measurers for 'no harm' claim",
-        "occurrences": 2
       },
       {
         "date": "2026-12-21",

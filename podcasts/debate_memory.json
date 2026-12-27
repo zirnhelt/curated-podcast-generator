@@ -2476,5 +2476,33 @@
       "Transit holiday schedule and the value of published, predictable public information",
       "Written rules, review dates and sunset clauses as accountability tools"
     ]
+  },
+  "2026-12-27": {
+    "timestamp": 1798359332.653076,
+    "date": "2026-12-27",
+    "theme": "Science, Wonder & the Natural World",
+    "focus": "discovery-health",
+    "anchor": "williams-lake-airport-fuel-upgrade",
+    "central_question": "Does the evidence presented in these science and health stories show durable, verifiable progress, or do the claims depend on follow-up work and accountability that the material does not guarantee?",
+    "riley_position": "Early evidence and modelled trends are meaningful signals worth acting on, and the disagreement over culture versus distance in Indigenous autism access is best settled by focusing on distance and staffing.",
+    "riley_key_evidence": [
+      "The Cambridge thumb study had more than 100 participants and used a piano-training control group, with brain scans showing the thumb treated more like a real finger after a week.",
+      "Global Burden of Disease modelling put infectious-disease deaths at 18.3 million in 2023, down from 20.5 million in 1990, with non-overlapping uncertainty ranges.",
+      "Some northern and rural B.C. regions have fewer than a dozen registered providers versus hundreds in Metro Vancouver, and Northern Health reported its nursing vacancy rate fell from 22.43 per cent to under 17 per cent."
+    ],
+    "casey_position": "Each claim is provisional: the thumb and surgery results rest on tiny samples, the death decline is a modelled association, and the Indigenous autism access gap cannot be attributed to identity versus geography without the study separating those factors.",
+    "casey_key_evidence": [
+      "The STAT surgery story involved only two above-the-knee amputee participants, and the thumb study tested material discrimination over only one week in a lab.",
+      "The death figures are modelled, cover deaths 'associated with' pathogens rather than caused by them, and the decline depends heavily on model assumptions and on vaccines, antibiotics and sanitation.",
+      "The SFU study reports Indigenous children aged six to 18 entered the funding program an average of 8.6 months later, but the excerpt does not break that gap out by distance, and physician recruitment to rural sites has not improved."
+    ],
+    "resolution": "The hosts did not fully reconcile their views: Riley bet on distance and staffing as the main driver of the autism access gap, while Casey declined to bet and insisted on tracking whether a named clinic publishes a monthly count of children seen. They agreed the follow-up work and an accountable owner are essential.",
+    "topics_covered": [
+      "Follow-up requirements for small early-stage studies like the prosthetic thumb and surgery research",
+      "Modelled infectious-disease mortality trends and what drove the decline",
+      "Lewisuchus as a dinosaur relative and the limits of tree-based classification",
+      "Indigenous children's access to autism services in B.C. and the distance-versus-culture debate",
+      "Staffing and accountability for rural healthcare, including nursing versus physician recruitment"
+    ]
   }
 }
