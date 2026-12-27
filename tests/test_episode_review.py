@@ -1412,6 +1412,7 @@ class TestBackfillAdherence:
         monkeypatch.setattr(er, "fetch_runs", lambda s, d: [{"id": 1, "conclusion": "success"}])
         monkeypatch.setattr(er, "summarize_runs",
                             lambda runs: [{"run_id": 1, "conclusion": "success"}])
+        monkeypatch.setattr(er, "_job_ran", lambda s, rid: True)
         monkeypatch.setattr(er, "fetch_job_log", lambda s, rid: ("LOG", []))
         monkeypatch.setattr(er, "scan_log", lambda log: {"theme_feed": "Wild Spaces"})
         monkeypatch.setattr(er, "load_storyboard", lambda d: {"plan": 1})
@@ -1692,3 +1693,57 @@ class TestBilledCost:
         from datetime import date
         self._write(tmp_path, monkeypatch, None)
         assert "No billed data yet" in episode_review.cost_section(date(2026, 12, 13))
+
+
+class TestGeneratingRun:
+    """2026-12-27: the episode shipped, then a late check turned its run red. The
+    review read the next, green no-op run and lost the night's cost and quality."""
+
+    @staticmethod
+    def _session(jobs: dict[int, str | None]):
+        class Resp:
+            def __init__(self, conclusion):
+                self.conclusion = conclusion
+
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {"jobs": [{"name": "check-episode", "conclusion": "success"},
+                                 {"name": episode_review.GENERATING_JOB,
+                                  "conclusion": self.conclusion}]}
+
+        class Session:
+            def get(self, url, **kwargs):
+                return Resp(jobs[int(url.split("/runs/")[1].split("/")[0])])
+        return Session()
+
+    @staticmethod
+    def _runs(*conclusions):
+        return [{"run_id": i, "conclusion": c, "trigger": f"Rung {i} (x)", "url": f"https://x/{i}",
+                 "finished": f"{i}:30 AM Pacific", "created": "x"}
+                for i, c in enumerate(conclusions, 1)]
+
+    def test_red_run_that_shipped_beats_a_green_noop(self):
+        runs = self._runs("failure", "success")
+        got = episode_review._generating_run(self._session({1: "failure", 2: "skipped"}), runs)
+        assert got["run_id"] == 1
+
+    def test_a_later_rung_that_generated_beats_the_failed_one(self):
+        runs = self._runs("failure", "success")
+        got = episode_review._generating_run(self._session({1: "failure", 2: "success"}), runs)
+        assert got["run_id"] == 2
+
+    def test_newest_failure_when_nothing_succeeded(self):
+        runs = self._runs("failure", "failure", None)
+        got = episode_review._generating_run(self._session({1: "failure", 2: "failure"}), runs)
+        assert got["run_id"] == 2
+
+    def test_page_credits_the_run_that_made_the_episode(self):
+        runs = self._runs("failure", "success")
+        episode_review._generating_run(self._session({1: "failure", 2: "skipped"}), runs)
+        tiles = dict((k, (v, c)) for k, v, c in
+                     episode_review.kpi_tiles({"audio_minutes": 20.1}, runs))
+        assert tiles["Done at"] == ("1:30 AM", "Rung 1 rung")
+        # The same red run with no audio finished nothing.
+        assert "Done at" not in dict((k, v) for k, v, _ in episode_review.kpi_tiles({}, runs))

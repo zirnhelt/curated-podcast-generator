@@ -1116,8 +1116,10 @@ def kpi_tiles(facts: dict[str, Any], runs: list[dict]) -> list[tuple[str, str, s
     bal = facts.get("openai_balance")
     if isinstance(bal, list) and len(bal) == 2:
         tiles.append(("OpenAI TTS left", f"~{bal[1]} episodes", f"${bal[0]:.2f} estimated"))
-    shipped = next((r for r in runs if r.get("conclusion") == "success"), None)
-    if shipped and shipped.get("finished"):
+    shipped = _credited_run(runs)
+    # A red run finished the episode only if its log shows audio.
+    if (shipped and shipped.get("finished")
+            and (shipped.get("conclusion") == "success" or "audio_minutes" in facts)):
         tiles.append(("Done at", shipped["finished"].replace(" Pacific", ""),
                       shipped["trigger"].split(" (")[0].split(" —")[0] + " rung"))
     return tiles
@@ -2081,7 +2083,7 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     # <date>" title shares its term set with yesterday's, and super-rss-feed's
     # story dedup read every review after the first as a repeat.
     title = f"Episode Review — {theme or 'Cariboo Signals'}, {_human_date(date)}"
-    generated = next((r for r in runs if r.get("conclusion") == "success"), None)
+    generated = _credited_run(runs)
 
     parts = []
     if theme:
@@ -2898,16 +2900,42 @@ def distill_roadmap(date: str, facts: dict[str, Any], narrative: str,
     return True
 
 
-def _generating_run(runs: list[dict]) -> dict | None:
-    """The run that made the episode; failing that, the newest one that failed."""
-    return (next((r for r in runs if r.get("conclusion") == "success"), None)
-            or next((r for r in reversed(runs) if r.get("conclusion") == "failure"), None))
+def _job_ran(session: requests.Session, run_id: int) -> bool:
+    """Whether the run's generate-podcast job ran, rather than being skipped
+    because an earlier rung had already made the episode."""
+    resp = session.get(f"{API_ROOT}/repos/{REPO}/actions/runs/{run_id}/jobs",
+                       params={"per_page": 50}, timeout=30)
+    resp.raise_for_status()
+    return any(j.get("name") == GENERATING_JOB and j.get("conclusion") not in (None, "skipped")
+               for j in resp.json().get("jobs", []))
+
+
+def _generating_run(session: requests.Session, runs: list[dict]) -> dict | None:
+    """The run that made the episode; failing that, the newest one that failed.
+
+    A green run is not proof: once the episode exists, later rungs go green with
+    the generating job skipped. On 2026-12-27 the episode shipped and a late check
+    turned its run red, so the review read the next rung's empty log. The chosen
+    run is marked `generated`, for the page's run link and "Done at" tile.
+    """
+    ordered = ([r for r in runs if r.get("conclusion") == "success"]
+               + [r for r in reversed(runs) if r.get("conclusion") == "failure"])
+    chosen = next((r for r in ordered if _job_ran(session, r["run_id"])), None)
+    if chosen:
+        chosen["generated"] = True
+    return chosen
+
+
+def _credited_run(runs: list[dict]) -> dict | None:
+    """The run `_generating_run` marked, else the first green one."""
+    return (next((r for r in runs if r.get("generated")), None)
+            or next((r for r in runs if r.get("conclusion") == "success"), None))
 
 
 def _night_facts(session, date: str) -> dict:
     """The facts scanned from a past night's generating job log; {} when it can't be read."""
     try:
-        generated = _generating_run(summarize_runs(fetch_runs(session, date)))
+        generated = _generating_run(session, summarize_runs(fetch_runs(session, date)))
         log = fetch_job_log(session, generated["run_id"])[0] if generated else ""
     except requests.RequestException as exc:
         print(f"  ⚠️  {date}: Actions API unreachable ({exc}) — counted columns stay as they are")
@@ -3015,7 +3043,7 @@ def main() -> int:
             # The run that made the episode; failing that, the newest one that
             # failed, because a day with no success is the day most worth a
             # review and its log says why (2026-08-23 published a bare table).
-            generated = _generating_run(runs)
+            generated = _generating_run(session, runs)
             if generated:
                 log, steps = fetch_job_log(session, generated["run_id"])
                 # Only the steps worth a sentence: sub-minute ones are setup.
