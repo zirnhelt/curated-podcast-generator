@@ -41,18 +41,10 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-09-26..2026-12-27) — 6 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-27) — 6 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **Two sentences with unsupported Indigenous nation references remained in the script after
-      territory-check rewrites failed.** On September 22, the territory-check system flagged two
-      sentences claiming Tsilhqot'in nation in contexts the territory map covers as other
-      nations. The system attempted rewrites and rejected them. The two sentences shipped in the
-      final episode anyway, carrying geographic claims the validation layer could not support.
-      Log which sentences triggered the rewrite rejection, and decide whether to cut them,
-      override the territory map data, or implement a mandatory-cut rule when rewrites fail.
-      (signal `degraded:script/territory-check`; seen in 2 reviews, latest 2026-12-24)
 - [ ] **Script generation failed in the primary and first fallback run but succeeded in the
       second fallback.** The Generate episode script step failed after 92 seconds in both the
       primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run
@@ -92,6 +84,14 @@ close one; it comes back only if the reviews raise it 2 more times._
       Closing this means raising the batch timeout or splitting the storyboard batch so one slow
       job does not force the whole script to fall back. (signal
       `degraded:script/storyboard-batch`; seen in 2 reviews, latest 2026-12-25)
+- [ ] **One roundup claim aired without support because claim-check found no usable rewrite.**
+      The script/claim-check degradation records 1 claim aired without support, either because
+      no usable rewrite existed or because the story's lead sentence was the claim. Citation
+      alignment shows 15 of 18 roundup citations matched, so the unsupported claim sits in the
+      roundup rather than the deep dives, which matched 4 of 4. The mechanism the facts give is
+      the rewrite path failing on a lead sentence. Closing this means the claim-check path
+      should drop or hold a claim it cannot source instead of airing it. (signal
+      `degraded:script/claim-check`; seen in 2 reviews, latest 2026-12-27)
 
 <!-- reviews:end -->
 

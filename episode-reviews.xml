@@ -5,15 +5,15 @@
     <link>https://zirnhelt.github.io/curated-podcast-generator</link>
     <description>A daily editorial review of the Cariboo Signals generation run: what it produced, what failed, and what it chose instead.</description>
     <language>en-ca</language>
-    <lastBuildDate>Sun, 27 Dec 2026 10:06:27 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 13:26:17 +0000</lastBuildDate>
     <item>
-      <title>Episode Review — Cariboo Signals, December 27, 2026</title>
+      <title>Episode Review — Science, Wonder &amp; the Natural World, December 27, 2026</title>
       <link>https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html</link>
       <guid isPermaLink="true">https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html</guid>
-      <pubDate>Sun, 27 Dec 2026 10:06:27 +0000</pubDate>
-      <description>&lt;p class="meta"&gt;Focus: Discovery, Health &amp;amp; How Science Works (moved from The Living World, week 2 of 5). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52085540710"&gt;52085540710&lt;/a&gt;.&lt;/p&gt;
+      <pubDate>Sun, 27 Dec 2026 13:26:17 +0000</pubDate>
+      <description>&lt;p class="meta"&gt;Theme: Science, Wonder &amp;amp; the Natural World. Focus: Discovery, Health &amp;amp; How Science Works (moved from The Living World, week 2 of 5). Run &lt;a href="https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52078988805"&gt;52078988805&lt;/a&gt;.&lt;/p&gt;
 
-&lt;div class="verdict lvl-warn"&gt;&lt;span class="icon" aria-hidden="true"&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;1 thing to look at before tomorrow's run.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="verdict lvl-warn"&gt;&lt;span class="icon" aria-hidden="true"&gt;▲&lt;/span&gt;&lt;div&gt;&lt;strong&gt;Shipped, needs a look&lt;/strong&gt;3 things to look at before tomorrow's run.&lt;/div&gt;&lt;/div&gt;
 
 &lt;h2&gt;Evolution ledger (shadow mode)&lt;/h2&gt;
 &lt;ul&gt;&lt;li&gt;This repo: &lt;code&gt;runtime.storyboard_batch_timeout_s&lt;/code&gt; 300 → 420: &lt;strong&gt;would_merge&lt;/strong&gt;. inside the envelope; shadow mode records instead of merging&lt;/li&gt;&lt;li&gt;This repo: &lt;code&gt;runtime.storyboard_batch_timeout_s&lt;/code&gt; 300 → 420: &lt;strong&gt;skipped&lt;/strong&gt;. lock held by 2026-12-25:runtime.storyboard_batch_timeout_s:1&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Billed vs estimated&lt;/h2&gt;
@@ -21,20 +21,27 @@
 
 &lt;h2&gt;What to do&lt;/h2&gt;
 &lt;ol class="actions"&gt;
-&lt;li&gt;&lt;strong&gt;Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;failed: Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/claim-check&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/claim-check'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)&lt;/span&gt; &lt;span class="recur"&gt;Recurring: pending for the roadmap, seen 1 night.&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;code&gt;script/meta-moment&lt;/code&gt; fell back. Search the run log for &lt;code&gt;Degraded 'script/meta-moment'&lt;/code&gt; and decide whether the fallback is acceptable or the cause needs fixing.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;degrade() row: the reply was neither NONE nor a **RILEY:**/**CASEY:** dialogue — the episode airs without the segment&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.&lt;/strong&gt;&lt;br&gt;&lt;span class="evidence"&gt;failed: Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/span&gt; &lt;span class="recur"&gt;Recurring: on the roadmap, seen 8 nights.&lt;/span&gt;&lt;/li&gt;
 &lt;/ol&gt;
 
 &lt;h2&gt;What happened&lt;/h2&gt;
-&lt;h3&gt;The 1:05 AM primary run failed and the 2:05 AM fallback carried the day&lt;/h3&gt;
-&lt;p&gt;The primary run, created at 1:05 AM Pacific from the Cloudflare scheduler, finished at 1:24 AM Pacific with a failure conclusion. The first fallback, created at 2:05 AM Pacific, completed successfully and finished at the same minute it was created. The listener's episode came from the fallback, not the primary. The failed primary run is linked from the run table for anyone who needs its logs.&lt;/p&gt;
-&lt;p&gt;The fallback started on time, so the one-hour delay between the primary and the fallback is the schedule working as designed. What the facts do not show is the cause of the primary failure; the maintainer will need to read the run log at &lt;code&gt;run_id 52078988805&lt;/code&gt; to find it.&lt;/p&gt;
-&lt;p&gt;Change the primary's failure handling only after reading that log. The fallback schedule itself needs no change tonight.&lt;/p&gt;
+&lt;h3&gt;The 1:05 primary run failed on a usage limit and two fallbacks rescued the day&lt;/h3&gt;
+&lt;p&gt;The primary run created at 1:05 AM Pacific finished at 1:24 AM Pacific with a conclusion of failure, exit code 1. The log trigger is that primary run, and its exit code of 1 with budget_abort set means a money wall, not a fault in the code. The spend figures show the script step had 122,877 Anthropic input tokens across 16 Claude calls, and the spend_usd of 0.19 is the total for the day across all services. The OpenAI balance was recorded at 5.23 against 17 as the second value, so the TTS provider was the one reported close to empty.&lt;/p&gt;
+&lt;p&gt;The first fallback at 2:05 AM Pacific finished at 2:05 AM Pacific with success, and the second at 3:05 AM Pacific finished at 3:08 AM Pacific, also with success. The episode that aired is the one from the fallback run, so the listener got a complete episode on schedule. The primary's failure did not reach the audience, but the wall it hit is still standing: the next scheduled run will hit it again unless the budget or the limit is addressed.&lt;/p&gt;
+&lt;p&gt;The fallbacks also meant the manual review run created at 6:25 AM Pacific is operating on a day that already has a published episode in the feed, with rss_episodes at 333.&lt;/p&gt;
 
-&lt;h3&gt;The second fallback is still running and was not needed&lt;/h3&gt;
-&lt;p&gt;Fallback 2, run &lt;code&gt;52092320455&lt;/code&gt;, was created at 3:05 AM Pacific and is the run producing this review. It has no finish time yet. Because fallback 1 succeeded, fallback 2 duplicates an episode that already exists.&lt;/p&gt;
-&lt;p&gt;The OpenAI balance reads 5.56 at the start of the record and 18 at the end, so a second full generation costs API budget the pipeline has already spent on the first fallback. Add a check in the scheduler that skips a fallback when a successful run for the same date already exists.&lt;/p&gt;
+&lt;h3&gt;The script came in under target and shipped at 3,532 words, below the 3,400 target by none and above it by 132&lt;/h3&gt;
+&lt;p&gt;The first draft came in at 2,981 words against a target of 3,400, and was sent back for one expand pass. The shipped script_words figure is 3,532, so the expand pass overshot the target rather than landing on it. Quality checks were clean on the AI-tell pattern count of 0, and the Casey-to-Riley voice ratio was 0.86.&lt;/p&gt;
+&lt;p&gt;Two checks did not pass cleanly. One claim aired without support, which the claim-check flagged as having no usable rewrite or sitting in a story's lead sentence. The meta-moment segment also degraded: the reply was neither NONE nor dialogue, so the segment was dropped from the episode. The model's refusal text reads that the commit list did not name the specific shows, people or Nations the segment needed, and the brief asked for dialogue about changes that were internal. The listener lost the meta segment; the maintainer should decide whether the brief for that segment should be rewritten so it does not ask for material the commit list cannot supply.&lt;/p&gt;
+&lt;p&gt;Citation alignment was 11 of 18 for the roundup, and 4 of 4 for the deep dives. The roundup gap is the one to watch: seven roundup citations did not match.&lt;/p&gt;
 
-&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The script keeps the episode's shape: the central question about trust and who keeps the measuring running is argued, and the Cariboo beat airs. The main gaps are that the roundup opens on the Christmas-morning power outage and weather rather than the plan's quiet-Sunday frame, and the deep dive's Lewisuchus and Global Burden beats are fuller than planned.&lt;/p&gt;
+&lt;h3&gt;The roundup kept 18 stories and cut 43, and the cut stories will recur&lt;/h3&gt;
+&lt;p&gt;The roundup pool held 18 stories, composed of 15 theme and 3 local, and the airtime budget cut 43 more from the pool. This is by design: the pool is larger than a segment can air, and a cut story can come back on a better-matched day. The theme feed held 35 articles and 33 on-theme candidates went unused, so the cut is not a shortage of theme material.&lt;/p&gt;
+&lt;p&gt;Two focus-routing holds were released during the run. The 2026-12-25 held items were released at kw=2 and kw=1, and a 2026-12-26 item at kw=4. Two items remain held for the Governance, Title &amp;amp; Treaty and Wildfire &amp;amp; Climate Resilience focuses on 2027-01-07 and 2027-01-08. Those holds are scheduled, not stuck.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Script vs. storyboard: loosely kept.&lt;/strong&gt; The episode keeps the plan's frame, central question, and landing, but the roundup drops or merges several stories and the deep dive adds an extended Cariboo-unrelated argument on the Global Burden of Disease counts and Indigenous autism-service detail. The Third Thumb beat and the infectious-disease beat carry the planned evidence but with additions and a shifted emphasis.&lt;/p&gt;
 
 &lt;h3&gt;The day's triggers&lt;/h3&gt;
 &lt;table&gt;
@@ -42,6 +49,7 @@
 &lt;tbody&gt;
 &lt;tr&gt;&lt;td&gt;Primary (1:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;1:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;failure&lt;/td&gt;&lt;/tr&gt;
 &lt;tr&gt;&lt;td&gt;Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;2:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler&lt;/td&gt;&lt;td&gt;3:05 AM Pacific&lt;/td&gt;&lt;td&gt;+0 min&lt;/td&gt;&lt;td&gt;success&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 
@@ -49,8 +57,23 @@
 &lt;table&gt;
 &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Measure&lt;/th&gt;&lt;th&gt;Value&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
 &lt;tbody&gt;
-&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$5.56 left, about 18 episodes&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Articles loaded&lt;/td&gt;&lt;td&gt;83&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Kept after dedup&lt;/td&gt;&lt;td&gt;64&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Held / released&lt;/td&gt;&lt;td&gt;3 released, 2 held&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Roundup pool&lt;/td&gt;&lt;td&gt;18 stories — theme:15, local:3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive&lt;/td&gt;&lt;td&gt;4 articles&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Script&lt;/td&gt;&lt;td&gt;0 pattern hit(s), voice ratio 0.86, 3532 words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Deep dive split&lt;/td&gt;&lt;td&gt;Casey 45% of the words&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio&lt;/td&gt;&lt;td&gt;22.3 min&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Audio size&lt;/td&gt;&lt;td&gt;20.4 MB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Citations matched&lt;/td&gt;&lt;td&gt;11/18 roundup, 4/4 deep dive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Feed&lt;/td&gt;&lt;td&gt;333 episodes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;YouTube&lt;/td&gt;&lt;td&gt;ok — processed, public&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic input tokens&lt;/td&gt;&lt;td&gt;122,877&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;API calls&lt;/td&gt;&lt;td&gt;147 total: openai-tts 96 · kagi-extract 19 · claude 16 · cohere 7 · brave-search 5 · brave-answers 4&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Anthropic cost&lt;/td&gt;&lt;td&gt;$0.19 at list price (estimate)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Total cost&lt;/td&gt;&lt;td&gt;$0.79 at list price: OpenAI TTS $0.324 · Anthropic $0.191 · Brave Answers $0.164 · Kagi Extract $0.076 · Brave Search $0.025 · Cohere $0.005&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;OpenAI balance (est.)&lt;/td&gt;&lt;td&gt;$5.23 left, about 17 episodes&lt;/td&gt;&lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;</description>
     </item>

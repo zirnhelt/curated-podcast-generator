@@ -518,8 +518,8 @@
       "title": "Two sentences with unsupported Indigenous nation references remained in the script after territory-check rewrites failed.",
       "detail": "On September 22, the territory-check system flagged two sentences claiming Tsilhqot'in nation in contexts the territory map covers as other nations. The system attempted rewrites and rejected them. The two sentences shipped in the final episode anyway, carrying geographic claims the validation layer could not support. Log which sentences triggered the rewrite rejection, and decide whether to cut them, override the territory map data, or implement a mandatory-cut rule when rewrites fail.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-09-19",
       "seen": [
         "2026-09-26",
@@ -1103,15 +1103,31 @@
       "title": "One roundup claim aired without support because claim-check found no usable rewrite.",
       "detail": "The script/claim-check degradation records 1 claim aired without support, either because no usable rewrite existed or because the story's lead sentence was the claim. Citation alignment shows 15 of 18 roundup citations matched, so the unsupported claim sits in the roundup rather than the deep dives, which matched 4 of 4. The mechanism the facts give is the rewrite path failing on a lead sentence. Closing this means the claim-check path should drop or hold a claim it cannot source instead of airing it.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-12-25",
       "seen": [
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-27"
       ],
       "signal": "degraded:script/claim-check",
-      "signal_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "signal_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "meta-moment-refusal-shipped-as-degraded-segment",
+      "title": "The meta-moment segment degraded because the model refused the brief and the refusal was not caught as a non-dialogue reply.",
+      "detail": "The reply was neither NONE nor a RILEY/CASEY dialogue, so the segment was dropped from the episode, and the reply began with a refusal stating the commit list named no specific shows, people or Nations. The brief asked for dialogue about changes that were largely internal such as logging, retries, budgets and file layout, which the commit list cannot supply convincingly. The facts do not say whether the brief or the commit context is the cause, so the closing change is to rewrite the meta-moment brief so it does not request material the commit list cannot provide, and to treat a refusal as an explicit skip rather than a malformed dialogue.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-27",
+      "seen": [
+        "2026-12-27"
+      ],
+      "signal": "degraded:script/meta-moment",
+      "signal_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
     }
   ],
   "updated": "2026-12-27"
