@@ -57,4 +57,5 @@ paths:
 - **The review page lists the run's paid lookups** (`render_research`, from the citations `research.log`): every Brave Search, Answers and Kagi Extract call logs its query or story to `_RESEARCH_LOG`, and a new paid lookup must too.
 - Only tool-written items retire. The review's run labels must follow the schedule (`_trigger_label`); a stale label was the most-sighted roadmap item for three weeks.
 - **A failed run's review names why it stopped**: the job's exit code (`EXIT_MEANINGS`, kept in step with `EXIT_*` by a test) and the pipeline's credit-wall line ride in the `run-failed` evidence (2026-12-11).
+- **The run reviewed is the one whose `generate-podcast` job ran** (`_generating_run`), never just the first green one: a late check can turn the shipping run red while later rungs no-op green (2026-12-27).
 - Once the review is live on Pages, the review job dispatches `super-rss-feed`'s `refresh-editorial.yml` (scheduler PAT), so it reaches `feed-local` that morning rather than with the next nightly.
