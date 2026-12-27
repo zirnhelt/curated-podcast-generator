@@ -537,6 +537,15 @@ list") had been in the prompt the whole time.
   next, and the name guard is not widened to their words, so a handoff that names the
   spotlight's group is refused (on 2026-08-30 it previewed a deep-dive story two segments
   away, and invented that too).
+- **A seam line is quoted only when it names nothing the guard would refuse** (2026-12-27).
+  The first Sunday after the seams landed shipped without the segment, and the run went red.
+  The spotlight opened on a joint venture working across three Nations' territories, and the
+  roundup closed on a photographer's surname. The prompt handed over names it forbade: the
+  first draft named one and was refused, and the retry declined to write at all, saying the
+  list named none of the people or Nations it would need. A line `_meta_moment_unknown_names`
+  would flag is now left out, and the segment is told only the next segment's name. Replayed
+  over past scripts, 239 of 632 seam lines are still quoted. When the retry also fails, the
+  run report now carries the first draft's reason as well, which was lost that night.
 - **A name belongs to its own line** (`_meta_moment_misattributed`, 2026-12-23). The name
   guard reads the whole week's list, which a name copied from the wrong line passes: on
   2026-12-20 Riley said the cold open's shorter second try "uses the same OpenAI model we

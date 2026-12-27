@@ -4483,6 +4483,44 @@ class TestMetaMomentSeamsAndAttribution:
         assert "Never name or preview what comes next" in prompt
         assert "the rest of the show in general terms" not in prompt
 
+    def test_a_seam_line_that_names_people_or_nations_is_not_quoted(self, monkeypatch):
+        """2026-12-27: the spotlight opened on a joint venture working across three
+        Nations' territories, the first draft named one, the retry declined, and the
+        Sunday shipped without the segment."""
+        import podcast_generator as pg
+        dialogue = "**RILEY:** Quick meta moment.\n**CASEY:** Spotlight next."
+        client = self._client(f"COVERED: {self._SUBJECTS[2]}\n\n{dialogue}")
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: client)
+        seams = {"before": "People called them nuisance bears, and Nicklen says the humans "
+                           "were the nuisance.",
+                 "after": "Closer to home, today's Community Spotlight is Central Chilcotin "
+                          "Rehabilitation Ltd., working across Tŝideldel and Yunesit'in "
+                          "territories.",
+                 "next": "community spotlight"}
+        assert pg.generate_meta_moment_text(f"- {self._SUBJECTS[2]}", seams=seams)
+        prompt = client.messages.create.call_args.kwargs["messages"][0]["content"]
+        for name in ("Nicklen", "Central Chilcotin", "Tŝideldel", "Yunesit'in"):
+            assert name not in prompt, name
+        assert "the news roundup has just ended.\n" in prompt
+        assert "Right after this segment comes the community spotlight.\n" in prompt
+        assert "hands to the community spotlight by that name" in prompt
+
+    def test_a_failed_retry_reports_the_first_drafts_reason_too(self, monkeypatch):
+        import podcast_generator as pg
+        changelog = f"- {self._SUBJECTS[2]}"
+        named = (f"COVERED: {self._SUBJECTS[2]}\n\n**RILEY:** Over to Zorblax Industries.\n"
+                 "**CASEY:** Sure.")
+        client = self._client(named, "I can't write this segment as requested.")
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: client)
+        monkeypatch.setattr(pg, "get_upstream_changelog", lambda days=7: [])
+        recorded = []
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append((name, detail)))
+        assert pg.generate_meta_moment_text(changelog) == ""
+        assert len(recorded) == 1 and recorded[0][0] == "script/meta-moment"
+        assert recorded[0][1].startswith("first draft: the dialogue named ")
+        assert "Zorblax" in recorded[0][1]
+        assert "retry: the reply was neither NONE nor" in recorded[0][1]
+
     def test_a_borrowed_name_takes_the_retry_with_its_reason(self, monkeypatch):
         import podcast_generator as pg
         changelog = "\n".join(f"- {s}" for s in self._SUBJECTS)

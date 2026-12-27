@@ -14453,7 +14453,10 @@ def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> st
                     f"first draft failed ({first}); the retry"
                     f"{' with upstream changes' if retry_log != changelog else ''} aired")
             return block
-    degrade("script/meta-moment", f"{detail} — the episode airs without the segment")
+    # The first refusal is the one that explains the rest: on 2026-12-27 only the
+    # retry's reason reached the run report, and the draft that set it off was lost.
+    reasons = detail if detail == first else f"first draft: {first}; retry: {detail}"
+    degrade("script/meta-moment", f"{reasons} — the episode airs without the segment")
     return ""
 
 
@@ -14504,17 +14507,27 @@ def _meta_moment_attempt(client: object, changelog: str, feedback: str = "",
     # name. The lines are context, not material: the name guard still refuses
     # anything named from them, the 2026-08-30 failure (a deep-dive story
     # previewed, and invented) included.
+    #
+    # A line is quoted only when it names nothing the guard would refuse. On
+    # 2026-12-27 the spotlight opened on a joint venture working across three
+    # Nations' territories and the roundup closed on a photographer's surname: the
+    # prompt handed over names it forbade, the first draft named one and was
+    # refused, the retry declined to write at all, and the Sunday shipped without
+    # the segment. Unquoted, the segment still knows what comes next by name.
     if seams:
+        before, after = (seams.get(k, "") for k in ("before", "after"))
+        before = before if before and not _meta_moment_unknown_names(before, changelog) else ""
+        after = after if after and not _meta_moment_unknown_names(after, changelog) else ""
         handoff = (
-            "WHERE THIS SEGMENT SITS: the news roundup has just ended on this line:\n"
-            f"\"{seams['before']}\"\n"
-            f"Right after this segment comes the {seams['next']}, which opens with:\n"
-            f"\"{seams['after']}\"\n"
-            "Riley's opening label is a short pause in the roundup's thread before it goes on, "
-            "not a cold change of subject, and the last turn hands to the "
+            "WHERE THIS SEGMENT SITS: the news roundup has just ended"
+            + (f" on this line:\n\"{before}\"\n" if before else ".\n")
+            + f"Right after this segment comes the {seams['next']}"
+            + (f", which opens with:\n\"{after}\"\n" if after else ".\n")
+            + "Riley's opening label is a short pause in the roundup's thread before it goes "
+            "on, not a cold change of subject, and the last turn hands to the "
             f"{seams['next']} by that name in a few words. Never name or preview what comes "
-            "next beyond that: name nothing from either line, and add nothing they do not "
-            "say. "
+            "next beyond that: name nothing from the segments around this one, and add "
+            "nothing they do not say. "
         )
     else:
         handoff = (
