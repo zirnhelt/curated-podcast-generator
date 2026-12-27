@@ -1,35 +1,92 @@
 [
   {
     "date": "2026-12-27",
-    "title": "Episode Review — Cariboo Signals, December 27, 2026",
+    "title": "Episode Review — Science, Wonder & the Natural World, December 27, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html",
-    "content_html": "<p class=\"meta\">Focus: Discovery, Health &amp; How Science Works (moved from The Living World, week 2 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52085540710\">52085540710</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>Evolution ledger (shadow mode)</h2>\n<ul><li>This repo: <code>runtime.storyboard_batch_timeout_s</code> 300 → 420: <strong>would_merge</strong>. inside the envelope; shadow mode records instead of merging</li><li>This repo: <code>runtime.storyboard_batch_timeout_s</code> 300 → 420: <strong>skipped</strong>. lock held by 2026-12-25:runtime.storyboard_batch_timeout_s:1</li></ul><h2>Billed vs estimated</h2>\n<p>No billed data yet.</p>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.</strong><br><span class=\"evidence\">failed: Primary (1:05 AM Pacific) — Cloudflare scheduler</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>The 1:05 AM primary run failed and the 2:05 AM fallback carried the day</h3>\n<p>The primary run, created at 1:05 AM Pacific from the Cloudflare scheduler, finished at 1:24 AM Pacific with a failure conclusion. The first fallback, created at 2:05 AM Pacific, completed successfully and finished at the same minute it was created. The listener's episode came from the fallback, not the primary. The failed primary run is linked from the run table for anyone who needs its logs.</p>\n<p>The fallback started on time, so the one-hour delay between the primary and the fallback is the schedule working as designed. What the facts do not show is the cause of the primary failure; the maintainer will need to read the run log at <code>run_id 52078988805</code> to find it.</p>\n<p>Change the primary's failure handling only after reading that log. The fallback schedule itself needs no change tonight.</p>\n\n<h3>The second fallback is still running and was not needed</h3>\n<p>Fallback 2, run <code>52092320455</code>, was created at 3:05 AM Pacific and is the run producing this review. It has no finish time yet. Because fallback 1 succeeded, fallback 2 duplicates an episode that already exists.</p>\n<p>The OpenAI balance reads 5.56 at the start of the record and 18 at the end, so a second full generation costs API budget the pipeline has already spent on the first fallback. Add a check in the scheduler that skips a fallback when a successful run for the same date already exists.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The script keeps the episode's shape: the central question about trust and who keeps the measuring running is argued, and the Cariboo beat airs. The main gaps are that the roundup opens on the Christmas-morning power outage and weather rather than the plan's quiet-Sunday frame, and the deep dive's Lewisuchus and Global Burden beats are fuller than planned.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>OpenAI balance (est.)</td><td>$5.56 left, about 18 episodes</td></tr>\n<tr><td>API calls</td><td>0</td></tr>\n</tbody>\n</table>",
-    "published": "2026-12-27T10:06:27+00:00",
-    "metrics": {},
+    "content_html": "<p class=\"meta\">Theme: Science, Wonder &amp; the Natural World. Focus: Discovery, Health &amp; How Science Works (moved from The Living World, week 2 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52078988805\">52078988805</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>3 things to look at before tomorrow's run.</div></div>\n\n<h2>Evolution ledger (shadow mode)</h2>\n<ul><li>This repo: <code>runtime.storyboard_batch_timeout_s</code> 300 → 420: <strong>would_merge</strong>. inside the envelope; shadow mode records instead of merging</li><li>This repo: <code>runtime.storyboard_batch_timeout_s</code> 300 → 420: <strong>skipped</strong>. lock held by 2026-12-25:runtime.storyboard_batch_timeout_s:1</li></ul><h2>Billed vs estimated</h2>\n<p>No billed data yet.</p>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/claim-check</code> fell back. Search the run log for <code>Degraded 'script/claim-check'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)</span> <span class=\"recur\">Recurring: pending for the roadmap, seen 1 night.</span></li>\n<li><strong><code>script/meta-moment</code> fell back. Search the run log for <code>Degraded 'script/meta-moment'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: the reply was neither NONE nor a **RILEY:**/**CASEY:** dialogue — the episode airs without the segment</span></li>\n<li><strong>Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.</strong><br><span class=\"evidence\">failed: Primary (1:05 AM Pacific) — Cloudflare scheduler</span> <span class=\"recur\">Recurring: on the roadmap, seen 8 nights.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>The 1:05 primary run failed on a usage limit and two fallbacks rescued the day</h3>\n<p>The primary run created at 1:05 AM Pacific finished at 1:24 AM Pacific with a conclusion of failure, exit code 1. The log trigger is that primary run, and its exit code of 1 with budget_abort set means a money wall, not a fault in the code. The spend figures show the script step had 122,877 Anthropic input tokens across 16 Claude calls, and the spend_usd of 0.19 is the total for the day across all services. The OpenAI balance was recorded at 5.23 against 17 as the second value, so the TTS provider was the one reported close to empty.</p>\n<p>The first fallback at 2:05 AM Pacific finished at 2:05 AM Pacific with success, and the second at 3:05 AM Pacific finished at 3:08 AM Pacific, also with success. The episode that aired is the one from the fallback run, so the listener got a complete episode on schedule. The primary's failure did not reach the audience, but the wall it hit is still standing: the next scheduled run will hit it again unless the budget or the limit is addressed.</p>\n<p>The fallbacks also meant the manual review run created at 6:25 AM Pacific is operating on a day that already has a published episode in the feed, with rss_episodes at 333.</p>\n\n<h3>The script came in under target and shipped at 3,532 words, below the 3,400 target by none and above it by 132</h3>\n<p>The first draft came in at 2,981 words against a target of 3,400, and was sent back for one expand pass. The shipped script_words figure is 3,532, so the expand pass overshot the target rather than landing on it. Quality checks were clean on the AI-tell pattern count of 0, and the Casey-to-Riley voice ratio was 0.86.</p>\n<p>Two checks did not pass cleanly. One claim aired without support, which the claim-check flagged as having no usable rewrite or sitting in a story's lead sentence. The meta-moment segment also degraded: the reply was neither NONE nor dialogue, so the segment was dropped from the episode. The model's refusal text reads that the commit list did not name the specific shows, people or Nations the segment needed, and the brief asked for dialogue about changes that were internal. The listener lost the meta segment; the maintainer should decide whether the brief for that segment should be rewritten so it does not ask for material the commit list cannot supply.</p>\n<p>Citation alignment was 11 of 18 for the roundup, and 4 of 4 for the deep dives. The roundup gap is the one to watch: seven roundup citations did not match.</p>\n\n<h3>The roundup kept 18 stories and cut 43, and the cut stories will recur</h3>\n<p>The roundup pool held 18 stories, composed of 15 theme and 3 local, and the airtime budget cut 43 more from the pool. This is by design: the pool is larger than a segment can air, and a cut story can come back on a better-matched day. The theme feed held 35 articles and 33 on-theme candidates went unused, so the cut is not a shortage of theme material.</p>\n<p>Two focus-routing holds were released during the run. The 2026-12-25 held items were released at kw=2 and kw=1, and a 2026-12-26 item at kw=4. Two items remain held for the Governance, Title &amp; Treaty and Wildfire &amp; Climate Resilience focuses on 2027-01-07 and 2027-01-08. Those holds are scheduled, not stuck.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The episode keeps the plan's frame, central question, and landing, but the roundup drops or merges several stories and the deep dive adds an extended Cariboo-unrelated argument on the Global Burden of Disease counts and Indigenous autism-service detail. The Third Thumb beat and the infectious-disease beat carry the planned evidence but with additions and a shifted emphasis.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>failure</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler</td><td>3:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>83</td></tr>\n<tr><td>Kept after dedup</td><td>64</td></tr>\n<tr><td>Held / released</td><td>3 released, 2 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:15, local:3</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.86, 3532 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 45% of the words</td></tr>\n<tr><td>Audio</td><td>22.3 min</td></tr>\n<tr><td>Audio size</td><td>20.4 MB</td></tr>\n<tr><td>Citations matched</td><td>11/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>333 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>122,877</td></tr>\n<tr><td>API calls</td><td>147 total: openai-tts 96 · kagi-extract 19 · claude 16 · cohere 7 · brave-search 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.19 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.79 at list price: OpenAI TTS $0.324 · Anthropic $0.191 · Brave Answers $0.164 · Kagi Extract $0.076 · Brave Search $0.025 · Cohere $0.005</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$5.23 left, about 17 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-27T13:26:17+00:00",
+    "metrics": {
+      "audio_minutes": 22.3,
+      "script_words": 3532,
+      "tell_hits": 0,
+      "roundup_cite_pct": 61.1,
+      "deep_dive_cite_pct": 100.0,
+      "cost_usd": 0.785,
+      "cost_by_service": {
+        "anthropic": 0.1914,
+        "kagi-extract": 0.076,
+        "brave-search": 0.025,
+        "brave-answers": 0.164,
+        "cohere": 0.0051,
+        "openai-tts": 0.3235
+      },
+      "calls_by_service": {
+        "claude": 16,
+        "kagi-extract": 19,
+        "brave-search": 5,
+        "brave-answers": 4,
+        "cohere": 7,
+        "openai-tts": 96
+      }
+    },
     "summary": {
       "level": "warn",
       "label": "Shipped, needs a look",
-      "summary": "1 thing to look at before tomorrow's run.",
-      "theme": "",
+      "summary": "3 things to look at before tomorrow's run.",
+      "theme": "Science, Wonder & the Natural World",
       "kpis": [
         [
+          "Episode",
+          "22.3 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,532",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "11/18 · 4/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.79",
+          "list price, all services"
+        ],
+        [
           "OpenAI TTS left",
-          "~18 episodes",
-          "$5.56 estimated"
+          "~17 episodes",
+          "$5.23 estimated"
         ],
         [
           "Done at",
-          "2:05 AM",
-          "Fallback 1 rung"
+          "1:24 AM",
+          "Primary rung"
         ]
       ],
       "actions": [
+        {
+          "signal": "degraded:script/claim-check",
+          "todo": "script/claim-check fell back.",
+          "evidence": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+          "minor": false,
+          "nights_seen": 1
+        },
+        {
+          "signal": "degraded:script/meta-moment",
+          "todo": "script/meta-moment fell back.",
+          "evidence": "degrade() row: the reply was neither NONE nor a **RILEY:**/**CASEY:** dialogue — the episode airs without the segment",
+          "minor": false,
+          "nights_seen": 0
+        },
         {
           "signal": "run-failed",
           "todo": "Open the failed run's log. A later rung shipping does not make it a non-event: it spent a retry window.",
           "evidence": "failed: Primary (1:05 AM Pacific) — Cloudflare scheduler",
           "minor": false,
-          "nights_seen": 0
+          "nights_seen": 8
         }
       ],
       "cycle": [
@@ -287,17 +344,19 @@
       }
     },
     "adherence": {
-      "frame": "loose",
+      "frame": "kept",
       "order": "loose",
       "bridges": "loose",
       "question": "kept",
       "stances": "kept",
-      "beats": "none",
-      "landing": "kept",
-      "theme": "none"
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
     },
-    "theme": "",
+    "theme": "Science, Wonder & the Natural World",
     "signals": {
+      "degraded:script/claim-check": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+      "degraded:script/meta-moment": "degrade() row: the reply was neither NONE nor a **RILEY:**/**CASEY:** dialogue — the episode airs without the segment",
       "run-failed": "failed: Primary (1:05 AM Pacific) — Cloudflare scheduler"
     }
   },
