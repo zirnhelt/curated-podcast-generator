@@ -892,3 +892,7 @@ A scheduled Claude task now downloads each console's CSV export weekly and pushe
 ## A green run is not the run that made the episode (2026-12-27)
 
 The 12-27 episode shipped at 1:24 AM, then "Check the Sunday Meta Moment aired", the last step, turned its run red. The 2:05 rung found the episode, skipped `generate-podcast` and went green. `_generating_run` took the first green run, so the review read a log that does not exist: no spend chart, no script or citation numbers, no fallback rows, and no cost for the night in `index.json` or `openai_balance.json`. It now takes the first run, green before red, whose generating job was not skipped, and the page's run link and "Done at" tile follow the same choice. Costs one or two extra Actions API calls a night. The Meta Moment check still goes red: that is its job.
+
+## The branch cleanup deletes only finished work (2026-12-27)
+
+"Cleanup Merged Branches" never asked whether a branch was merged: its daily scan deleted every `claude/*` branch without an open PR. On 12-27 it deleted an unmerged branch under three minutes after its push; the commit survived only in the session's container. The scan now deletes a branch that adds nothing to `main`, or whose tip is the head of a closed PR (squash merges never look merged to git). Anything else, a failed lookup included, is kept with a notice. The cost is that abandoned branches with no PR stay until someone deletes them.

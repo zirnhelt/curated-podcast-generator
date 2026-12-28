@@ -102,7 +102,7 @@ GITHUB_STEP_SUMMARY=/tmp/summary.md python podcast_generator.py --stage publish
 python weekly_anchor.py --preview 12
 ```
 
-Tests require no API keys — `tests/conftest.py` installs lightweight stubs for `anthropic`, `openai`, `pydub` and `cohere` at import time. CI runs the suite on every push and PR (`.github/workflows/tests.yml`). In cloud sessions a SessionStart hook (`.claude/hooks/install-test-deps.sh`) installs the lock file and pytest when they're missing (about 25 s on a fresh container, 0.15 s after).
+Tests require no API keys — `tests/conftest.py` installs lightweight stubs for `anthropic`, `openai`, `pydub` and `cohere` at import time. CI runs the suite on every push and PR (`.github/workflows/tests.yml`). In cloud sessions a SessionStart hook (`.claude/hooks/install-test-deps.sh`) builds a Python 3.11 venv from the lock file plus pytest and puts it first on `PATH` (about 12-25 s on a fresh container, instant after).
 
 **State-file isolation:** the live memory/state JSON files in `podcasts/` are production data committed daily by CI — code under test that persists state will rewrite them in place. An autouse fixture in `tests/conftest.py` already redirects `psa_selector.PSA_STATE_FILE` to a tmp copy; any new test (or code path) that touches a `podcasts/` state file must get the same treatment (monkeypatch the path/`PODCASTS_DIR` into `tmp_path`). After any local test run, check `git status` — a modified state file is test leakage to be reverted (`git checkout -- podcasts/<file>`), never committed.
 
