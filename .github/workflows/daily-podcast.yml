@@ -734,11 +734,17 @@ jobs:
       # (see exit 79 above). Last step, so the episode has already shipped —
       # this only makes the absence arrive as a failed-run email the same
       # morning. The reason is in the run report's script/meta-moment row.
+      # A quiet week passes (the producer's call, 2026-12-27): the script header
+      # says so when the model's final answer was that there is nothing to report.
       - name: Check the Sunday Meta Moment aired
         if: steps.generate.outputs.generated == 'true' && endsWith(steps.stamp.outputs.date, 'Sunday')
         run: |
           DAY="${{ steps.stamp.outputs.date }}"
           SCRIPT=$(ls podcasts/podcast_script_"${DAY%% *}"_*.txt 2>/dev/null | head -1)
+          if [ -n "$SCRIPT" ] && grep -q '^# Meta Moment: quiet week$' "$SCRIPT"; then
+            echo "::notice::Quiet week: no Meta Moment today — see the script/meta-moment row in the run report."
+            exit 0
+          fi
           if [ -z "$SCRIPT" ] || ! grep -q '^\*\*META MOMENT\*\*' "$SCRIPT"; then
             echo "::error::Sunday episode shipped without its Meta Moment — see the script/meta-moment row in the run report for why."
             exit 1

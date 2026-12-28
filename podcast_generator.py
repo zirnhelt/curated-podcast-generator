@@ -14392,6 +14392,17 @@ def _meta_moment_seams(script: str) -> dict:
     return {}
 
 
+# Set when the model's last word on the week was "nothing to report"; the script
+# header carries it, so the Sunday check can tell a quiet week from a failure.
+_META_MOMENT_STATE = {"quiet": False}
+
+# A reply that opens by declining ("I can't write this segment...") is a NONE in
+# prose. Anchored to the start: a draft that merely contains the words is not one.
+_META_MOMENT_DECLINE_RE = re.compile(
+    r"\W*(?:I(?:['\u2019]m| am) (?:not able|unable) to|I (?:can['\u2019]t|cannot|won['\u2019]t)) "
+    r"(?:write|produce|create|generate)\b", re.I)
+
+
 def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> str:
     """Sunday-only 'Meta Moment' block: a short **RILEY:**/**CASEY:** dialogue
     recapping the week's tweaks to the show itself. Returns '' when there's
@@ -14409,6 +14420,7 @@ def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> st
     `seams` (from `_meta_moment_seams`) carries the lines it will sit between, so
     it can open from where the roundup stopped and hand to the next segment.
     """
+    _META_MOMENT_STATE["quiet"] = False
     # Both of these returned "" in silence until 2026-09-13, when the Sunday
     # segment disappeared leaving no API call, no log line and no row in the run
     # report — the one outcome every other drop path here is written to prevent.
@@ -14443,10 +14455,10 @@ def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> st
         if upstream:
             retry_log += ("" if UPSTREAM_HEADER in changelog else f"\n{UPSTREAM_HEADER}")
             retry_log += "\n" + "\n".join(f"- {s}" for s in upstream)
-    if kind == "guard" or retry_log != changelog:
+    if kind in ("guard", "declined") or retry_log != changelog:
         feedback = (f"A first draft of this segment was refused: {detail}. Cite only lines "
                     "copied from the list, and name nothing that is not in it.\n\n"
-                    if kind == "guard" else "")
+                    if kind in ("guard", "declined") else "")
         block, kind, detail = _meta_moment_attempt(client, retry_log, feedback, seams)
         if block:
             degrade("script/meta-moment/retry",
@@ -14455,6 +14467,7 @@ def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> st
             return block
     # The first refusal is the one that explains the rest: on 2026-12-27 only the
     # retry's reason reached the run report, and the draft that set it off was lost.
+    _META_MOMENT_STATE["quiet"] = kind in ("none", "declined")
     reasons = detail if detail == first else f"first draft: {first}; retry: {detail}"
     degrade("script/meta-moment", f"{reasons} — the episode airs without the segment")
     return ""
@@ -14473,8 +14486,8 @@ def _splice_meta_moment(script: str, block: str) -> "str | None":
 
 def _meta_moment_attempt(client: object, changelog: str, feedback: str = "",
                          seams: "dict | None" = None) -> tuple:
-    """One Haiku call → (block, kind, detail). `kind` is "", "none", "guard"
-    or "error"; the caller decides whether a retry is worth it and degrades."""
+    """One Haiku call → (block, kind, detail). `kind` is "", "none", "declined",
+    "guard" or "error"; the caller decides whether a retry is worth it and degrades."""
     subjects = [line[2:].strip() for line in changelog.splitlines() if line.startswith("- ")]
     hosts_config = CONFIG.get('hosts', {})
     riley_bio = hosts_config.get('riley', {}).get('full_bio', 'Riley, optimistic tech host')
@@ -14648,6 +14661,8 @@ def _meta_moment_attempt(client: object, changelog: str, feedback: str = "",
         # Neither NONE nor dialogue: a format failure, worth the retry with its
         # reason, and never reported as the model's verdict on the week.
         print(f"  ⚠️  Meta Moment reply had no dialogue; it began: {raw[:300]!r}")
+        if _META_MOMENT_DECLINE_RE.match(raw):
+            return "", "declined", "the model declined to write the segment"
         return "", "guard", "the reply was neither NONE nor a **RILEY:**/**CASEY:** dialogue"
 
     # The list carries no pull request numbers, but a model can still write one.
@@ -16141,7 +16156,7 @@ def generate_podcast_rss_feed():
 def save_script_to_file(script: str, theme_name: str, brave_used: bool = False,
                         anchor_question: str | None = None,
                         weather_used: bool = False, kagi_used: bool = False,
-                        weather_source: str = "") -> str | None:
+                        weather_source: str = "", meta_moment_quiet: bool = False) -> str | None:
     """Save the generated script to a file.
 
     The header carries the metadata the audio stage needs, since it runs as a
@@ -16172,6 +16187,8 @@ def save_script_to_file(script: str, theme_name: str, brave_used: bool = False,
             # Whitespace-collapsed: the header parser reads one line per key, so
             # a question carrying a newline would silently truncate the header.
             (f"# Anchor: {' '.join(anchor_question.split())}\n" if anchor_question else ""),
+            # Read only by daily-podcast.yml's Sunday check.
+            ("# Meta Moment: quiet week\n" if meta_moment_quiet else ""),
             f"# Generated: {pacific_now.strftime('%Y-%m-%d %H:%M:%S %Z')}\n\n",
             script,
         ]))
@@ -17258,6 +17275,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 # The spoken credit says "Kagi" for either product.
                 kagi_used=(_KAGI_EXTRACT_STATE.get("used", False)
                            or _kite_body_used(news_articles, deep_dive_articles)),
+                meta_moment_quiet=_META_MOMENT_STATE["quiet"],
             )
 
         # Each state file gets its own segment. These were one unbroken run of
