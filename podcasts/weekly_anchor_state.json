@@ -1,23 +1,5 @@
 {
   "assigned": {
-    "2026-W44": {
-      "id": "who-counts-as-local",
-      "question": "Who gets to call themselves local?",
-      "dimension": "belonging-membership",
-      "premise": "Small places run on a quiet sorting of who belongs, and the rules are never written down. Length of residence, family name, land ownership, showing up to the work, and simply staying through bad winters all compete as claims. Newcomers often carry the energy and money that keep a town alive, while old-timers carry the history and the right to feel crowded out. It is hard to say whether belonging is something you inherit, something you earn, or something a place decides for itself.",
-      "reading": null,
-      "framings": {
-        "0": "Frame the question through the Cariboo arts scene: when a festival or gallery opening draws new artists and money, do the founding volunteers who kept the lights on get to say who counts as local?",
-        "1": "Frame the question through the mill, ranch, and mine crews: does a worker who relocated for a job after the 2008 slowdown earn local standing the same way a family that has run the same operation for three generations does?",
-        "2": "Frame the question through the home-built gear and shop tools Cariboo people actually rely on: does a newcomer who fixes the community's radio repeater or cell booster become local faster than someone born here who never shows up?",
-        "3": "Frame the question through T\u015dilhqot'in, Secw\u00e9pemc, and Dakelh governance and language programs: where local belonging rests on ancestry, treaty, and land stewardship, what role should non-Indigenous residents of the same territory hold in deciding it?",
-        "4": "Frame the question through backcountry access fights and wildfire crews in the Chilcotin: do recreational users who volunteer on trail or fire work build a claim to the land that hunters, trappers, and guides who have used it for decades can dispute?",
-        "5": "Frame the question through a specific council or school board decision in Williams Lake, Quesnel, or 100 Mile House: should a rezoning or housing vote weigh the voice of long-term residents more heavily than people who just moved in to work?",
-        "6": "Frame the question through local ecology and science projects, such as salmon counts or caribou surveys in the Cariboo: does a researcher who spends years monitoring a watershed earn a local voice in decisions about it, or only the people who live beside it every day?"
-      },
-      "assigned_at": "2026-10-26",
-      "origin": "generated"
-    },
     "2026-W45": {
       "id": "keeping-the-peace-or-speaking-up",
       "question": "When is keeping the peace worth more than being right?",
@@ -220,6 +202,38 @@
       },
       "assigned_at": "2026-12-21",
       "origin": "generated"
+    },
+    "2026-W53": {
+      "id": "quesnel-fireSmart-funding",
+      "question": "the Quesnel FireSmart application",
+      "subject": "quesnel-firesmart-funding-application",
+      "premise": "Quesnel council approved a $200K FireSmart funding application on December 15, 2026. The decision on whether the province awards the funding is still pending, and the outcome will shape local wildfire mitigation work.",
+      "sources": [
+        {
+          "title": "Quesnel council approves $200K FireSmart funding application",
+          "source": "Quesnel Cariboo Observer",
+          "url": "https://quesnelobserver.com/2026/12/14/quesnel-council-approves-200k-firesmart-funding-application/",
+          "date": "2026-12-15",
+          "cited": "2026-12-15",
+          "summary": ""
+        },
+        {
+          "title": "Look to industry: Forestry contractors hold the key for efficient, large-scale wildfire mitigation",
+          "source": "Canadian Forest Industries",
+          "url": "https://www.woodbusiness.ca/look-to-industry-forestry-contractors-hold-the-key-for-efficient-large-scale-wildfire-mitigation/",
+          "date": "2026-12-11",
+          "cited": "2026-12-15",
+          "summary": "As I wrote this editorial in the middle of August, people evacuated from the devastating Bald Range fire near "
+        }
+      ],
+      "status_aired": {
+        "2026-12-28": [
+          "https://quesnelobserver.com/2026/12/14/quesnel-council-approves-200k-firesmart-funding-application/",
+          "https://www.woodbusiness.ca/look-to-industry-forestry-contractors-hold-the-key-for-efficient-large-scale-wildfire-mitigation/"
+        ]
+      },
+      "assigned_at": "2026-12-28",
+      "origin": "generated"
     }
   },
   "used": [
@@ -359,6 +373,16 @@
         "https://www.wired.com/story/how-this-years-super-el-nino-will-worsen-global-hunger/"
       ],
       "week": "2026-W52"
+    },
+    {
+      "id": "quesnel-fireSmart-funding",
+      "subject": "quesnel-firesmart-funding-application",
+      "question": "the Quesnel FireSmart application",
+      "urls": [
+        "https://quesnelobserver.com/2026/12/14/quesnel-council-approves-200k-firesmart-funding-application/",
+        "https://www.woodbusiness.ca/look-to-industry-forestry-contractors-hold-the-key-for-efficient-large-scale-wildfire-mitigation/"
+      ],
+      "week": "2026-W53"
     }
   ],
   "generated": [
@@ -479,6 +503,100 @@
         }
       ],
       "generated_at": "2026-12-21",
+      "origin": "generated"
+    },
+    {
+      "id": "dripa-repeal-supreme-court",
+      "subject": "dripa-repeal-supreme-court-case",
+      "question": "the DRIPA repeal and court case",
+      "premise": "B.C. asked the Supreme Court of Canada to delay the DRIPA case until fall because the government plans to repeal the Declaration on the Rights of Indigenous Peoples Act. Attorney General Caroline Elliott has repealed guidance on respectful litigation with Indigenous hum, and Pam Palmater says the repeal won't erase Aboriginal rights. Whether the repeal proceeds and how the fall hearing unfolds remain open.",
+      "sources": [
+        {
+          "title": "Supreme Court of Canada puts off DRIPA case until fall after B.C. delay request",
+          "source": "Regional News Archives - Williams Lake Tribune",
+          "url": "https://wltribune.com/2026/12/18/supreme-court-of-canada-puts-off-dripa-case-until-fall-after-b-c-delay-request/",
+          "date": "2026-12-18",
+          "cited": "2026-12-24",
+          "summary": "B.C. had requested the Supreme Court delay hearing the case because the government plans to repeal DRIPA"
+        },
+        {
+          "title": "BC Won\u2019t Win with Adversarial Court Arguments",
+          "source": "The Tyee",
+          "url": "https://thetyee.ca/Analysis/2026/12/18/BC-Adversarial-Court-Arguments/",
+          "date": "2026-12-18",
+          "cited": "2026-12-24",
+          "summary": "Attorney General Caroline Elliott has repealed guidance on making litigation more respectful of Indigenous hum"
+        },
+        {
+          "title": "DRIPA repeal won\u2019t erase Aboriginal rights, Pam Palmater says",
+          "source": "Unknown Source",
+          "url": "https://www.mycariboonow.com/317921/news/indigenous/dripa-repeal-wont-erase-aboriginal-rights-pam-palmater-says/",
+          "date": "2026-12-08",
+          "cited": "2026-12-10",
+          "summary": "Mi'kmaw lawyer and activist Pam Palmater said the B.C. government's plan to repeal the Declaration on the Righ"
+        }
+      ],
+      "generated_at": "2026-12-28",
+      "origin": "generated"
+    },
+    {
+      "id": "quesnel-pulp-mill-curtailment",
+      "subject": "quesnel-river-pulp-mill-curtailment",
+      "question": "the Quesnel pulp mill",
+      "premise": "Quesnel River Pulp has been curtailed indefinitely, and the federal Minister of National Revenue says the closure is difficult but has responded to criticism. Quesnel council has called on the province to cut red tape for developers, and the city and CRD are finalizing service agreements. Whether the mill reopens or the community gets a transition plan is still undecided.",
+      "sources": [
+        {
+          "title": "Federal Government responds to criticism over indefinite curtailment of Quesnel River Pulp",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/318065/news/forestry/federal-government-responds-to-criticism-over-indefinite-curtailment-of-quesnel-river-pulp/",
+          "date": "2026-12-14",
+          "cited": "2026-12-15",
+          "summary": "The Minister of National Revenue of Canada says \"the indefinite closure of the Quesnel Pulp Mill is difficult "
+        },
+        {
+          "title": "Quesnel Council calls on province to cut red tape for developers",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/318183/news/municipal-news/city-of-quesnel/quesnel-council-calls-on-province-to-cut-red-tape-for-developers/",
+          "date": "2026-12-18",
+          "cited": "2026-12-19",
+          "summary": "Quesnel Mayor Coralee Oakes is hoping that Victoria will take down some of the bottlenecks that developers are"
+        },
+        {
+          "title": "City of Quesnel and CRD come to terms on two service agreements",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/318279/news/municipal-news/city-of-quesnel-and-crd-come-to-terms-on-two-service-agreements/",
+          "date": "2026-12-22",
+          "cited": "2026-12-26",
+          "summary": "Quesnel City Council has unanimously approved a pair of service agreements with the the Cariboo Regional Distr"
+        }
+      ],
+      "generated_at": "2026-12-28",
+      "origin": "generated"
+    },
+    {
+      "id": "williams-lake-airport-fuel-upgrade",
+      "subject": "williams-lake-airport-fuel-upgrade-funding",
+      "question": "the Williams Lake airport fuel upgrade",
+      "premise": "Williams Lake council unanimously approved a provincial funding application to replace aging fuel equipment at the airport. Council also endorsed a new five-year airport lease for Central Mountain Air at the Quesnel Regional Airport, showing the region's airports are in active planning. The provincial decision on the fuel funding is still pending.",
+      "sources": [
+        {
+          "title": "Williams Lake Council approves bid for airport fuel upgrade funding",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/317774/news/municipal-news/city-of-williams-lake/williams-lake-council-approves-bid-for-airport-fuel-upgrade-funding/",
+          "date": "2026-12-03",
+          "cited": "2026-12-05",
+          "summary": "Williams Lake city council unanimously approves a provincial funding application to replace aging fuel equipme"
+        },
+        {
+          "title": "Central Mountain Air has new five year lease at the Quesnel Regional Airport",
+          "source": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com/318262/news/municipal-news/city-of-quesnel/central-mountain-air-has-new-five-year-lease-at-the-quesnel-regional-airport/",
+          "date": "2026-12-22",
+          "cited": "2026-12-26",
+          "summary": "City Council has endorsed a new five-year agreement with Central Mountain Air for space at the Quesnel Regiona"
+        }
+      ],
+      "generated_at": "2026-12-28",
       "origin": "generated"
     }
   ]

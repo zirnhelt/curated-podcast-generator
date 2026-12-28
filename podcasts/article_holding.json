@@ -80,7 +80,8 @@
     "target_weekday": 0,
     "target_focus_slug": "music-performance",
     "target_focus_name": "Music & Live Performance",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-28"
   },
   "https://www.nytimes.com/2026/12/07/climate/lisa-jackson-laurene-powell-jobs-waverley-street.html?unlocked_article_code=1.WVE.iW0F.0KtF0gQkOug6&smid=url-share": {
     "article": {
@@ -338,96 +339,6 @@
     "target_focus_name": "Agriculture & Ranching",
     "status": "held"
   },
-  "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/": {
-    "article": {
-      "id": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
-      "url": "https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/",
-      "title": "[New Atlas] Single operator controls a 30+ drone swarm via voice command",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fmilitary%2Flockheed-martin-drone-swarm-control-voice%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"The swarm was made up of more than 30 winged aircraft and quadcopters\" src=\"https://assets.newatlas.com/dims4/default/a51f157/2147483647/strip/true/crop/1920x1125+0+0/resize/1440x844!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2Fa1%2F8b%2Fb66382fa450ba91f4f5012b400e5%2Flion-autonomy-rsds-1920.jpg\"/><p>Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language.</p><p><a href=\"https://newatlas.com/military/lockheed-martin-drone-swarm-control-voice/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/military/\">Military</a>, <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/lockheed+martin/\" rel=\"tag\">Lockheed Martin</a>, <a href=\"https://newatlas.com/tag/drones/\" rel=\"tag\">drones</a>, <a href=\"https://newatlas.com/tag/flight/\" rel=\"tag\">Flight</a></p></p>",
-      "summary": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed",
-      "_excerpt": "Lockheed Martin seems to have stepped over the line into science fiction as it demonstrates its Lion Swarm Autonomy system that allows a single operator to direct an entire swarm of autonomous drones by speaking in natural language. Continue Reading Category: Military , Engineering Tags: Lockheed Martin , drones , Flight",
-      "date_published": "2026-12-13T12:03:00+00:00",
-      "authors": [
-        {
-          "name": "New Atlas",
-          "url": "https://newatlas.com"
-        }
-      ],
-      "ai_score": 42,
-      "_quality": 60,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 80,
-      "_theme_score_raw": 15,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 64,
-      "_keyword_matches": 0,
-      "_category": "ai-tech",
-      "_source_category": "ai-tech",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_boosted_score": 42
-    },
-    "held_date": "2026-12-25",
-    "target_date": "2026-12-27",
-    "target_weekday": 6,
-    "target_focus_slug": "living-world",
-    "target_focus_name": "The Living World",
-    "status": "released",
-    "release_date": "2026-12-27"
-  },
-  "https://www.nytimes.com/2026/12/18/climate/colossal-biosciences-regulations-oversight.html": {
-    "article": {
-      "id": "https://www.nytimes.com/2026/12/18/climate/colossal-biosciences-regulations-oversight.html",
-      "url": "https://www.nytimes.com/2026/12/18/climate/colossal-biosciences-regulations-oversight.html",
-      "title": "[NYT Business] Inside Colossal Biosciences\u2019 Push to Revive Extinct Species",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F18%2Fclimate%2Fcolossal-biosciences-regulations-oversight.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nGovernment documents and other records show how Colossal Biosciences, a start-up that says it can solve Earth\u2019s extinction crisis, sidestepped regulatory oversight.",
-      "summary": "Government documents and other records show how Colossal Biosciences, a start-up that says it can solve Earth\u2019s extinction crisis, sidestepped regulatory oversight.",
-      "_excerpt": "Government documents and other records show how Colossal Biosciences, a start-up that says it can solve Earth\u2019s extinction crisis, sidestepped regulatory oversight.",
-      "date_published": "2026-12-18T15:35:06+00:00",
-      "authors": [
-        {
-          "name": "NYT Business",
-          "url": "https://www.nytimes.com/section/business"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 83,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 59,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/04/climate/00cli-colossal-promo/00cli-colossal-promo-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times",
-      "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-20T06:11:38.111713+00:00"
-      },
-      "_boosted_score": 65
-    },
-    "held_date": "2026-12-25",
-    "target_date": "2026-12-27",
-    "target_weekday": 6,
-    "target_focus_slug": "living-world",
-    "target_focus_name": "The Living World",
-    "status": "released",
-    "release_date": "2026-12-27"
-  },
   "https://spacewatch.global/2026/12/un-lunar-conference-100-payloads-no-coordination-dr-tanja-masson-zwaan-on-lunar-governance/": {
     "article": {
       "id": "https://spacewatch.global/2026/12/un-lunar-conference-100-payloads-no-coordination-dr-tanja-masson-zwaan-on-lunar-governance/",
@@ -478,7 +389,7 @@
       "id": "https://www.abc.net.au/news/2026-12-15/humid-heat-flagged-as-major-risk-in-state-of-the-climate-report/107447866",
       "url": "https://www.abc.net.au/news/2026-12-15/humid-heat-flagged-as-major-risk-in-state-of-the-climate-report/107447866",
       "title": "[ABC News] Major climate report warns of dangerous heat and humidity duo",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.abc.net.au%2Fnews%2F2026-12-15%2Fhumid-heat-flagged-as-major-risk-in-state-of-the-climate-report%2F107447866\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAustralian scientists have warned about the most dangerous kind of heat after a year where our changing climate continued to wreak havoc.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.abc.net.au%2Fnews%2F2026-12-15%2Fhumid-heat-flagged-as-major-risk-in-state-of-the-climate-report%2F107447866\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nAustralian scientists have warned about the most dangerous kind of heat after a year where our changing climate continued to wreak havoc.",
       "summary": "Australian scientists have warned about the most dangerous kind of heat after a year where our changing climate continued to wreak havoc.",
       "_excerpt": "Australian scientists have warned about the most dangerous kind of heat after a year where our changing climate continued to wreak havoc.",
       "date_published": "2026-12-14T19:05:32+00:00",
@@ -492,11 +403,11 @@
       "_quality": 45,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 83,
-      "_theme_score_raw": 22,
+      "_theme_score": 59,
+      "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 57,
+      "_composite_podcast": 36,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -504,9 +415,14 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://live-production.wcms.abc-cdn.net.au/3ce84ce54965c3453eab446f6bfecb73?impolicy=wcms_crop_resize&cropH=3333&cropW=2500&xPos=1250&yPos=0&width=862&height=1149",
+      "_cross_theme": {
+        "day": "friday",
+        "label": "Wild Spaces & Outdoor Life",
+        "shown_at": "2026-12-25T06:11:30.967155+00:00"
+      },
       "_boosted_score": 33
     },
-    "held_date": "2026-12-25",
+    "held_date": "2026-12-28",
     "target_date": "2027-01-08",
     "target_weekday": 4,
     "target_focus_slug": "wildfire-resilience",
@@ -596,47 +512,6 @@
     "target_focus_name": "Digital Life & Security",
     "status": "held"
   },
-  "https://phys.org/news/2026-12-ai-global-emissions.html": {
-    "article": {
-      "id": "https://phys.org/news/2026-12-ai-global-emissions.html",
-      "url": "https://phys.org/news/2026-12-ai-global-emissions.html",
-      "title": "[phys.org] Study finds AI could raise global emissions 11% by 2040",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fphys.org%2Fnews%2F2026-12-ai-global-emissions.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative scenarios, not predictions.\n\nThe analysis includes AI\u2019s electricity demand and indirect effects: the technology could improve efficiency and speed climate-related research, but also support fossil-fuel extraction or increase energy use through rebound effects. The authors say emissions scenarios used in climate policymaking generally omit AI\u2019s effects.",
-      "summary": "A study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative",
-      "_excerpt": "A study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative scenarios, not predictions (nature.com, phys.org). The analysis includes AI\u2019s electricity demand and indirect effects: the technology could improve efficiency and speed climate-related research, but also support fossil-fuel extraction or increase energy use through rebound effects. The authors say emissions scenarios used in climate policymaking generally omit AI\u2019s effects (nature.com, phys.org). Power demand: Experts\u2019 median estimates put AI electricity demand at 1,395 terawatt-hours in 2030 and 3,224 terawatt-hours in 2040 (nature.com). Indirect effects: The study suggests AI\u2019s role in fossil-fuel extraction could have a larger emissions impact than data-center electricity demand (phys.org).",
-      "date_published": "2026-12-16T22:20:01+00:00",
-      "authors": [
-        {
-          "name": "phys.org",
-          "url": "https://phys.org"
-        }
-      ],
-      "ai_score": 49,
-      "_quality": 65,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 71,
-      "_theme_score_raw": 6,
-      "_kite_sources": 3,
-      "_kite_context": "Quote: \"Unfortunately, our research indicates greater possible emissions downsides than upsides up to the year 2040. This underscores the importance of policy intervention to ensure AI can be developed and deployed in a climate-aligned way\" (Dr. Hamish Beath, co-author of the study, Phys.org)",
-      "_composite_podcast": 62,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_boosted_score": 49,
-      "_body": "A study in Nature Climate Change estimates that artificial intelligence could leave cumulative global carbon dioxide emissions through 2040 11% higher than in a scenario without AI, or 1.4% lower if development and policy align with climate goals. The researchers stress that these are illustrative scenarios, not predictions (nature.com, phys.org). The analysis includes AI\u2019s electricity demand and indirect effects: the technology could improve efficiency and speed climate-related research, but also support fossil-fuel extraction or increase energy use through rebound effects. The authors say emissions scenarios used in climate policymaking generally omit AI\u2019s effects (nature.com, phys.org). Power demand: Experts\u2019 median estimates put AI electricity demand at 1,395 terawatt-hours in 2030 and 3,224 terawatt-hours in 2040 (nature.com). Indirect effects: The study suggests AI\u2019s role in fossil-fuel extraction could have a larger emissions impact than data-center electricity demand (phys.org)."
-    },
-    "held_date": "2026-12-26",
-    "target_date": "2026-12-27",
-    "target_weekday": 6,
-    "target_focus_slug": "living-world",
-    "target_focus_name": "The Living World",
-    "status": "released",
-    "release_date": "2026-12-27"
-  },
   "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html": {
     "article": {
       "id": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
@@ -686,7 +561,7 @@
       "id": "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html",
       "url": "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html",
       "title": "[english.elpais.com] Copernicus says November was first month more than 2\u00b0C above pre-industrial levels",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fenglish.elpais.com%2Fclimate%2F2026-12-10%2Fwarmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period.\n\nCopernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70%. Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fenglish.elpais.com%2Fclimate%2F2026-12-10%2Fwarmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period.\n\nCopernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70%. Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027.",
       "summary": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally",
       "_excerpt": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period (eureporter.co, aljazeera.com). Copernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70% (eureporter.co, elpais.com). Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027 (eureporter.co). Daily readings: Global temperatures reached or exceeded 2\u00b0C above pre-industrial levels on 15 days in November, including 12 consecutive days from Nov. 19 to 30; the daily anomaly peaked at 2.30\u00b0C on Nov. 28 (eureporter.co, fishfocus.co.uk). Ocean records: Global sea-surface temperature averaged 20.92\u00b0C, 0.77\u00b0C above the 1991\u20132020 average; the Ni\u00f1o 3.4 region\u2019s anomaly reached 3.30\u00b0C, its highest in the ERA5 dataset (eureporter.co, stiripesurse.ro). Europe's contrast: European land areas recorded their 15th-warmest November at 0.70\u00b0C above the 1991\u20132020 average, with colder-than-average conditions in much of central and northern Europe but warmth in the Mediterranean and northeast (eureporter.co, fishfocus.co.uk). River disruption: Below-average river flows persisted across central and eastern Europe despite some improvement from October, and record-low levels on major rivers disrupted navigation (eureporter.co, fishfocus.co.uk).",
       "date_published": "2026-12-10T11:26:20+00:00",
@@ -700,11 +575,11 @@
       "_quality": 70,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 54,
+      "_theme_score": 33,
       "_theme_score_raw": 4,
       "_kite_sources": 13,
       "_kite_context": "Perspective: European Commission: Timo Pesonen, director-general for defence industry and space, argued that the EU should continue investing in Copernicus infrastructure and said open, independent climate data help societies respond to change (today.it, eureporter.co). (Today.it)\nPerspective: Climate scientists and campaigners: Scientists and campaigners expressed concern that the annual U.N. climate negotiations ended without a political agreement, leaving too little action to curb human-caused warming (ebc.com.br, aljazeera.com). (Ag\u00eancia Brasil)\nQuote: \"This exceptionally strong El Ni\u00f1o contributing to this warmth will come and go, but the underlying, human-induced warming trend will persist, and these exceedances will become more frequent.\" (Carlo Buontempo, director of the Copernicus Climate Change Service, EU Reporter)\nTimeline: June 2026: El Ni\u00f1o began, with conditions expected to persist into spring (elpais.com)\nTimeline: 19 November 2026: Global daily temperatures began a 12-day run above 2\u00b0C (eureporter.co)\nTimeline: 28 November 2026: Daily global temperature anomaly reached 2.30\u00b0C, November's highest (eureporter.co)\nTimeline: 10 December 2026: Copernicus published its November climate assessment (stiripesurse.ro, eureporter.co)",
-      "_composite_podcast": 50,
+      "_composite_podcast": 36,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -712,14 +587,14 @@
       "_niche": false,
       "image": "https://kagiproxy.com/img/Mi1H-uY-2blUvD7SKcrASKFPhm9WQH8ZkXvc3WaI9VfaW-R9X1lxnbDql5qlaAF620yRE6KioaUQmSgAs8w18VmRnMIZSrE993aq8vxxWzA6U1iiFBw04FldkFnejfXRf9ZJeCklYEj2hnQFzKV2oVAPWmLrkfWGJHfU0Xo3fp6CmUQ0M9EuZzyUFxNCKZo98-jPXwD-HX1n7o25NYPoPh8uNzPqG4Olky46Cv0",
       "_cross_theme": {
-        "day": "sunday",
-        "label": "Science, Wonder & the Natural World",
-        "shown_at": "2026-12-20T06:11:38.111713+00:00"
+        "day": "saturday",
+        "label": "Cariboo Local Affairs",
+        "shown_at": "2026-12-26T06:08:16.678776+00:00"
       },
       "_boosted_score": 47,
       "_body": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period (eureporter.co, aljazeera.com). Copernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70% (eureporter.co, elpais.com). Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027 (eureporter.co). Daily readings: Global temperatures reached or exceeded 2\u00b0C above pre-industrial levels on 15 days in November, including 12 consecutive days from Nov. 19 to 30; the daily anomaly peaked at 2.30\u00b0C on Nov. 28 (eureporter.co, fishfocus.co.uk). Ocean records: Global sea-surface temperature averaged 20.92\u00b0C, 0.77\u00b0C above the 1991\u20132020 average; the Ni\u00f1o 3.4 region\u2019s anomaly reached 3.30\u00b0C, its highest in the ERA5 dataset (eureporter.co, stiripesurse.ro). Europe's contrast: European land areas recorded their 15th-warmest November at 0.70\u00b0C above the 1991\u20132020 average, with colder-than-average conditions in much of central and northern Europe but warmth in the Mediterranean and northeast (eureporter.co, fishfocus.co.uk). River disruption: Below-average river flows persisted across central and eastern Europe despite some improvement from October, and record-low levels on major rivers disrupted navigation (eureporter.co, fishfocus.co.uk)."
     },
-    "held_date": "2026-12-26",
+    "held_date": "2026-12-28",
     "target_date": "2027-01-03",
     "target_weekday": 6,
     "target_focus_slug": "earth-systems",
@@ -764,6 +639,130 @@
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
     "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts": {
+    "article": {
+      "id": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+      "url": "https://www.tomshardware.com/3d-printing/japanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts",
+      "title": "[Tom's Hardware] Japanese rail company reveals 3D-printed earthquake-resistant railway platform",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.tomshardware.com%2F3d-printing%2Fjapanese-rail-company-reveals-3d-printed-earthquake-resistant-railway-platform-modular-design-can-be-built-overnight-made-up-of-just-two-parts\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA group of Japanese companies have developed what they claim to be the world\u2019s first 3D printed railway platform.",
+      "summary": "A group of Japanese companies have developed what they claim to be the world\u2019s first 3D printed railway platform.",
+      "_excerpt": "A group of Japanese companies have developed what they claim to be the world\u2019s first 3D printed railway platform.",
+      "date_published": "2026-12-10T13:53:31+00:00",
+      "authors": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com"
+        }
+      ],
+      "ai_score": 38,
+      "_quality": 55,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 69,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 50,
+      "_keyword_matches": 0,
+      "_category": "design",
+      "_source_category": "design",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://cdn.mos.cms.futurecdn.net/Z4E8rb9FBGQtewSqLKzRQS-1920-80.jpg",
+      "_boosted_score": 38
+    },
+    "held_date": "2026-12-28",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208": {
+    "article": {
+      "id": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+      "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+      "title": "[MIT News - Science, Technology, and Society | Technology and society | Program in STS | History of science | History of MIT] Data centers can produce pollution that is detectable from space, MIT study finds",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnews.mit.edu%2F2026%2Fdata-centers-can-produce-pollution-detectable-from-space-1208\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nEngineers used satellite observations to show a significant spike in nitrogen oxide emissions from a major data center in the U.S.",
+      "summary": "Engineers used satellite observations to show a significant spike in nitrogen oxide emissions from a major data center in the U.S.",
+      "_excerpt": "Engineers used satellite observations to show a significant spike in nitrogen oxide emissions from a major data center in the U.S.",
+      "date_published": "2026-12-09T19:20:00+00:00",
+      "authors": [
+        {
+          "name": "MIT News - Science, Technology, and Society | Technology and society | Program in STS | History of science | History of MIT",
+          "url": ""
+        }
+      ],
+      "ai_score": 53,
+      "_quality": 78,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 59,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 47,
+      "_keyword_matches": 0,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://news.mit.edu/sites/default/files/styles/news_article__cover_image__original/public/images/202612/MIT-DataPollution-01-press.jpg?itok=L6EvS42t",
+      "_boosted_score": 53
+    },
+    "held_date": "2026-12-28",
+    "target_date": "2027-01-01",
+    "target_weekday": 4,
+    "target_focus_slug": "conservation-environment",
+    "target_focus_name": "Conservation & the Environment",
+    "status": "held"
+  },
+  "https://sciencebasedmedicine.org/do-healthy-people-need-to-monitor-their-blood-sugar/?utm_source=rss&utm_medium=rss&utm_campaign=do-healthy-people-need-to-monitor-their-blood-sugar": {
+    "article": {
+      "id": "https://sciencebasedmedicine.org/do-healthy-people-need-to-monitor-their-blood-sugar/?utm_source=rss&utm_medium=rss&utm_campaign=do-healthy-people-need-to-monitor-their-blood-sugar",
+      "url": "https://sciencebasedmedicine.org/do-healthy-people-need-to-monitor-their-blood-sugar/?utm_source=rss&utm_medium=rss&utm_campaign=do-healthy-people-need-to-monitor-their-blood-sugar",
+      "title": "[Science-Based Medicine] Do Healthy People Need to Monitor Their Blood Sugar?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fsciencebasedmedicine.org%2Fdo-healthy-people-need-to-monitor-their-blood-sugar%2F%3Futm_source%3Drss%26utm_medium%3Drss%26utm_campaign%3Ddo-healthy-people-need-to-monitor-their-blood-sugar\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<img alt=\"A woman sitting by a window holding a smartphone, with a glucose monitor sensor on her upper arm.\" class=\"webfeedsFeaturedVisual wp-post-image\" height=\"270\" src=\"https://sciencebasedmedicine.org/wp-content/uploads/2026/12/09-continuous-glucose-monitoring-480x270.jpg\" width=\"480\"/><p>Continuous glucose monitoring is surging in popularity. But is there evidence it's useful and beneficial?</p>\nThe post <a href=\"https://sciencebasedmedicine.org/do-healthy-people-need-to-monitor-their-blood-sugar/\">Do Healthy People Need to Monitor Their Blood Sugar?</a> first appeared on <a href=\"https://sciencebasedmedicine.org\">Science-Based Medicine</a>.",
+      "summary": "Continuous glucose monitoring is surging in popularity. But is there evidence it's useful and beneficial? The post Do Healthy People Need to Monitor Their Blood Sugar? first appeared on Science-Based Medicine .",
+      "_excerpt": "Continuous glucose monitoring is surging in popularity. But is there evidence it's useful and beneficial? The post Do Healthy People Need to Monitor Their Blood Sugar? first appeared on Science-Based Medicine .",
+      "date_published": "2026-12-03T12:32:00+00:00",
+      "authors": [
+        {
+          "name": "Science-Based Medicine",
+          "url": "https://sciencebasedmedicine.org"
+        }
+      ],
+      "ai_score": 44,
+      "_quality": 70,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 33,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 36,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://sciencebasedmedicine.org/wp-content/uploads/2026/12/09-continuous-glucose-monitoring-480x270.jpg",
+      "_cross_theme": {
+        "day": "thursday",
+        "label": "Indigenous Lands & Innovation",
+        "shown_at": "2026-12-24T06:12:15.722005+00:00"
+      },
+      "_boosted_score": 44
+    },
+    "held_date": "2026-12-28",
+    "target_date": "2027-01-10",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
   }
 }

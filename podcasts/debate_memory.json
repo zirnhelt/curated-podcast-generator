@@ -1,36 +1,4 @@
 {
-  "2026-09-28": {
-    "timestamp": 1790584003.311823,
-    "date": "2026-09-28",
-    "theme": "Arts, Culture & Digital Storytelling",
-    "focus": "visual-arts-heritage",
-    "anchor": "small-better-or-excuse",
-    "central_question": "Is a tiny volunteer-run gallery actually safer and more resilient than a large institution, or is it simply underfunded and vulnerable to collapse when key people leave?",
-    "riley_position": "Small organizations can be nimble and secure if they document institutional knowledge properly, but the critical factor isn't size\u2014it's whether knowledge is written down and stored off-site rather than kept in one person's head; small galleries can implement basic security measures cheaply through hardware-store locks and photographic inventories without expensive consultants.",
-    "riley_key_evidence": [
-      "V&A staff struck over 'Amazon-style' working conditions despite the institution's centuries of weight and resources, showing that being big doesn't guarantee good management",
-      "A photographic inventory of collections stored off-site is inexpensive\u2014usually just an afternoon with a camera and a hard drive\u2014and is critical for insurance claims and recovery after theft",
-      "A three-person board can change locks by Thursday and implement basic security measures far faster than large institutions can retrain entire security staffs"
-    ],
-    "casey_position": "Small organizations are inherently vulnerable because they lack dedicated staff whose job is to think proactively about problems before they occur, and clarity about who made decisions doesn't help when those people have no choice but to accept compromising money or are too stretched to notice gaps like missing off-site backups.",
-    "casey_key_evidence": [
-      "Small museums often fail quietly when the one person who understood the alarm system retires and nobody was ever trained, not through dramatic break-ins or fires",
-      "A volunteer board can't be held accountable for refusing funding it desperately needs, so 'we know who said yes' describes a cornered organization, not a principled one",
-      "The real barrier at small institutions is usually the decision and ongoing attention, not the invoice\u2014but nobody's job description says 'think about this before it's a problem,' so things stay reactive"
-    ],
-    "resolution": "Riley and Casey agreed that the dividing line between viable and fragile isn't size but whether institutional knowledge is documented and stored separately from the building; they converged on testing this through a simple yes-or-no question: does a small gallery have an off-site photographic inventory of its collection? They disagreed on whether cost or staff attention is the primary barrier, but both acknowledged the test itself is actionable and inexpensive.",
-    "topics_covered": [
-      "Security vulnerabilities at small versus large cultural institutions",
-      "The role of institutional knowledge and documentation in organizational resilience",
-      "How theft protection depends on off-site provenance documentation rather than just locks",
-      "The difference between reactive and proactive management in volunteer-run organizations",
-      "Governance failures in cultural institutions (using the Bayeux Tapestry sponsorship controversy as an example)"
-    ],
-    "calls_to_action": [
-      "If you run or volunteer with a small gallery, museum, or archive in the Cariboo, write in to discuss what basic documentation could look like at your size, or share if you've already got an off-site copy of your collection inventory sorted (feedback at cariboosignals.ca)",
-      "Culture Days weekends offer an opportunity to ask the people running small cultural spaces whether they have a photographic inventory of their collection stored off-site, and if not, whether a volunteer could complete one this month using just a phone camera and a hard drive kept at someone's house across town"
-    ]
-  },
   "2026-09-29": {
     "timestamp": 1790670009.037963,
     "date": "2026-09-29",
@@ -2503,6 +2471,34 @@
       "Lewisuchus as a dinosaur relative and the limits of tree-based classification",
       "Indigenous children's access to autism services in B.C. and the distance-versus-culture debate",
       "Staffing and accountability for rural healthcare, including nursing versus physician recruitment"
+    ]
+  },
+  "2026-12-28": {
+    "timestamp": 1798445926.012163,
+    "date": "2026-12-28",
+    "theme": "Arts, Culture & Digital Storytelling",
+    "focus": "music-performance",
+    "anchor": "quesnel-fireSmart-funding",
+    "central_question": "Who decides whether AI-generated music counts, and who gets paid when it streams?",
+    "riley_position": "AI music tools lower the barrier to creating and distributing songs, expanding access for creators like Rondeau, and the fixes should be structural (platform labeling, published fraud data, rights-organization audits) rather than judgments made by ear or by gatekeeping bodies.",
+    "riley_key_evidence": [
+      "Deezer's survey found 97 percent of listeners couldn't tell a fully AI-generated track from a human-made one",
+      "The share of daily Deezer uploads flagged as fully AI rose from about 10 percent in January 2025 to 28 percent by September, with later reporting around 44 percent or roughly 75,000 tracks a day",
+      "SOCAN sued Suno for copyright infringement and cites at least 150 songs it says are identical or nearly identical to works in its repertoire"
+    ],
+    "casey_position": "The payment question is unresolved: AI tracks, possibly including fraudulent streams, dilute royalty pools and distribution costs fall on working musicians, and no source shows what Suno-generated tracks actually pay, so accountability must come from bodies that answer for mistakes.",
+    "casey_key_evidence": [
+      "A June 2025 report commissioned by Deezer said up to 70 percent of streams of AI tracks on the platform were fraudulent",
+      "Deezer is the only major streamer publishing upload numbers at all, and its survey is self-reported and not independent",
+      "Egypt's Musicians Syndicate temporarily barred singers Assala Nasri and Jannat Mahid pending an inquiry, before the full episode record was tested"
+    ],
+    "resolution": "The two did not reach agreement. Riley said listeners should be judged on the work rather than by ear and that labels and courts are needed, while Casey said the payment question remains open and still lacks a source. They ended by agreeing that the collecting society's lawsuit is the only current effort asking who gets paid.",
+    "topics_covered": [
+      "Listener perception and AI music detection",
+      "Streaming fraud versus upload volume and royalty pool dilution",
+      "SOCAN's copyright lawsuit against Suno and training data consent",
+      "Gatekeeping by professional bodies, platforms, and labels, including the Egypt syndicate case",
+      "Historical precedent of silent-film musicians and local Cariboo musicians"
     ]
   }
 }

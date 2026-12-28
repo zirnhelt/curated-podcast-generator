@@ -1,11 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-12-07",
-      "words": 3046,
-      "counts": {}
-    },
-    {
       "date": "2026-12-08",
       "words": 4000,
       "counts": {
@@ -164,15 +159,22 @@
         "directly": 2,
         "culturally": 2
       }
+    },
+    {
+      "date": "2026-12-28",
+      "words": 3385,
+      "counts": {
+        "partly": 2
+      }
     }
   ],
   "burned": {
     "nearly": {
       "first_flagged": "2026-12-26",
-      "clean_streak": 1,
+      "clean_streak": 2,
       "rate_per_1k": 0.32,
       "count": 23
     }
   },
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }
