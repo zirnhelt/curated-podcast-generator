@@ -1075,15 +1075,16 @@
       "detail": "The storyboard batch did not finish in 300s and was planned in real time instead, while the script step took 1961.0 seconds, the longest step of the run. The batch timeout and the single slow job are what pushed the script onto the real-time path. Closing this means raising the batch timeout or splitting the storyboard batch so one slow job does not force the whole script to fall back.",
       "source": "review",
       "status": "open",
-      "occurrences": 2,
+      "occurrences": 3,
       "first_seen": "2026-12-22",
       "seen": [
         "2026-12-22",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-28"
       ],
       "signal": "degraded:script/storyboard-batch",
-      "signal_seen": "2026-12-25",
-      "last_seen": "2026-12-25"
+      "signal_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     {
       "id": "primary-run-reported-failed-but-completed-success",
@@ -1104,15 +1105,16 @@
       "detail": "The script/claim-check degradation records 1 claim aired without support, either because no usable rewrite existed or because the story's lead sentence was the claim. Citation alignment shows 15 of 18 roundup citations matched, so the unsupported claim sits in the roundup rather than the deep dives, which matched 4 of 4. The mechanism the facts give is the rewrite path failing on a lead sentence. Closing this means the claim-check path should drop or hold a claim it cannot source instead of airing it.",
       "source": "review",
       "status": "open",
-      "occurrences": 2,
+      "occurrences": 3,
       "first_seen": "2026-12-25",
       "seen": [
         "2026-12-25",
-        "2026-12-27"
+        "2026-12-27",
+        "2026-12-28"
       ],
       "signal": "degraded:script/claim-check",
-      "signal_seen": "2026-12-27",
-      "last_seen": "2026-12-27"
+      "signal_seen": "2026-12-28",
+      "last_seen": "2026-12-28"
     },
     {
       "id": "meta-moment-refusal-shipped-as-degraded-segment",
@@ -1130,5 +1132,5 @@
       "last_seen": "2026-12-27"
     }
   ],
-  "updated": "2026-12-27"
+  "updated": "2026-12-28"
 }

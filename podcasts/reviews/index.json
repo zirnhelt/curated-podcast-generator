@@ -1,5 +1,353 @@
 [
   {
+    "date": "2026-12-28",
+    "title": "Episode Review — Arts, Culture & Digital Storytelling, December 28, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-28.html",
+    "content_html": "<p class=\"meta\">Theme: Arts, Culture &amp; Digital Storytelling. Focus: Music &amp; Live Performance (week 2 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52253359184\">52253359184</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/claim-check</code> fell back. Search the run log for <code>Degraded 'script/claim-check'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 3 claim(s) aired without support (no usable rewrite, or the story's lead sentence)</span> <span class=\"recur\">Recurring: on the roadmap, seen 2 nights.</span></li>\n<li><strong><code>script/storyboard-batch</code> fell back. Search the run log for <code>Degraded 'script/storyboard-batch'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: batch not finished in 300s; planned in real time</span> <span class=\"recur\">Recurring: on the roadmap, seen 2 nights.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two of five roundup weeks' worth of pipeline steps timed out or ran long, and the script shipped under-filled before a single expand pass</h3>\n<p>The batch <code>msgbatch_01HeBE9qRNjo9soHYiNGtYsw</code> did not finish within 300s, so the storyboard was planned in real time instead of in batch. The script step took 700.0 seconds, the longest step in the run, and the claim check let 3 claims air without support, either because no usable rewrite existed or because the story's lead sentence was the unsupported claim. The listener hears those 3 claims as stated; the pipeline did not catch them.</p>\n<p>The first script draft came in at 2693 words against a target of 3400. It was sent back for one expand pass, and 3385 words shipped. That is under target by the margin shown and above the 2693-word first draft, so the expand pass did real work, but the first draft was thin. Under the facts, that is intended behaviour, and the only thing that would make it a problem is a breach of <code>SHORT_EPISODE_WORDS</code>, which the facts do not show. The claim-check gap is the item to act on: check whether the rewrite step is failing on lead sentences specifically, since that is the case where no rewrite can save the claim.</p>\n\n<h3>A single Dezeen story held since December was released while five January stories stayed held</h3>\n<p>Five stories were held by focus routing and one was released. The released story, \"[Dezeen] PES Architects uses a palette of copper and spruce\", had been held since 2026-12-18 at kw=1, so it was the oldest item in the queue. The five held stories all carry 2027 release dates, from 2027-01-01 to 2027-01-10, and target four different focus weeks: Earth Systems &amp; Climate Science, Conservation &amp; the Environment, Wildfire &amp; Climate Resilience, and Discovery, Health &amp; How Science Works. Since this episode was dated 2026-12-28, those holds are scheduled ahead of the date and are not yet due. The release went to the one overdue item, which is the release order the routing is supposed to produce.</p>\n<p>The held queue is almost entirely science and climate material while tonight's focus week was Music &amp; Live Performance. That matches the routing, but it means that for the next several weeks the episode's science beats depend on stories released from this queue. Check that the Earth Systems and Wildfire focus weeks have enough on-theme candidates from the other sources to avoid a thin week.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The script keeps the central question, both stances, and the landing, but it drops the planned Cariboo beat's framing as a likely effect and adds several facts the plan never listed. Several planned bridges were also replaced by hard cuts.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>74</td></tr>\n<tr><td>Kept after dedup</td><td>60</td></tr>\n<tr><td>Held / released</td><td>1 released, 5 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:14, local:4</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>1 pattern hit(s), voice ratio 0.68, 3385 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 37% of the words</td></tr>\n<tr><td>Audio</td><td>21.2 min</td></tr>\n<tr><td>Audio size</td><td>19.4 MB</td></tr>\n<tr><td>Citations matched</td><td>16/18 roundup, 3/4 deep dive</td></tr>\n<tr><td>Feed</td><td>334 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>118,537</td></tr>\n<tr><td>API calls</td><td>136 total: openai-tts 86 · kagi-extract 19 · claude 14 · brave-search 7 · cohere 6 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.23 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.82 at list price: OpenAI TTS $0.311 · Anthropic $0.234 · Brave Answers $0.164 · Kagi Extract $0.076 · Brave Search $0.035 · Cohere $0.003</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$4.92 left, about 16 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-28T10:06:22+00:00",
+    "metrics": {
+      "audio_minutes": 21.2,
+      "script_words": 3385,
+      "tell_hits": 1,
+      "roundup_cite_pct": 88.9,
+      "deep_dive_cite_pct": 75.0,
+      "cost_usd": 0.823,
+      "cost_by_service": {
+        "anthropic": 0.2336,
+        "kagi-extract": 0.076,
+        "brave-search": 0.035,
+        "brave-answers": 0.164,
+        "cohere": 0.0031,
+        "openai-tts": 0.311
+      },
+      "calls_by_service": {
+        "claude": 14,
+        "kagi-extract": 19,
+        "brave-search": 7,
+        "brave-answers": 4,
+        "cohere": 6,
+        "openai-tts": 86
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "2 things to look at before tomorrow's run.",
+      "theme": "Arts, Culture & Digital Storytelling",
+      "kpis": [
+        [
+          "Episode",
+          "21.2 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,385",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "16/18 · 3/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.82",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~16 episodes",
+          "$4.92 estimated"
+        ],
+        [
+          "Done at",
+          "1:27 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/claim-check",
+          "todo": "script/claim-check fell back.",
+          "evidence": "degrade() row: 3 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+          "minor": false,
+          "nights_seen": 2
+        },
+        {
+          "signal": "degraded:script/storyboard-batch",
+          "todo": "script/storyboard-batch fell back.",
+          "evidence": "degrade() row: batch not finished in 300s; planned in real time",
+          "minor": false,
+          "nights_seen": 2
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-28",
+          "day": "Mon",
+          "today": true,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Music & Live Performance",
+          "week": 2,
+          "of": 5,
+          "next": "Visual Arts & Heritage",
+          "event": null
+        },
+        {
+          "date": "2026-12-29",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-30",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Homestead & Off-Grid Tech",
+          "week": 2,
+          "of": 5,
+          "next": "Digital Life & Security",
+          "event": null
+        },
+        {
+          "date": "2026-12-31",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2027-01-01",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2027-01-02",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2027-01-03",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Earth Systems & Climate Science",
+          "week": 3,
+          "of": 5,
+          "next": "Discovery, Health & How Science Works",
+          "event": null
+        }
+      ],
+      "anchor": "the Quesnel FireSmart application",
+      "focus": {
+        "name": "Music & Live Performance",
+        "centred": true
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.cbc.ca/radio/ideas/christmas-carol-183-years-later-9.7469879?cmp=rss",
+          "title": "[CBC Arts] Why we never say 'bah, humbug!' to A Christmas Carol, 183 years later",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/reportages/une-poete-innue-cree-par-lia-suscite-la-colere-des-artistes-et-militants-autochtones/",
+          "title": "[APTN News] Une poète « innue » créé par l’IA suscite la colère des artistes et militants autochtones",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://boingboing.net/2026/12/27/vast-trove-of-uk-pirate-radio-station-tapes-and-records.html",
+          "title": "[Boing Boing] Vast trove of UK pirate radio station tapes and records",
+          "source": "",
+          "theme_pct": 99,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nytimes.com/2026/12/24/arts/moby-dick-first-edition-new-york-public-library-heist.html",
+          "title": "[NYT Top Stories] A Rare ‘Moby-Dick’ Emerges Nearly a Century After a Library Heist",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://hyperallergic.com/controversial-sale-of-west-chelsea-artist-building-halted/",
+          "title": "[Hyperallergic] Controversial Sale of West Chelsea Artist Building Halted",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://kottke.org/26/12/vince-guaraldi-the-man-behind-the-music-of-peanuts",
+          "title": "[Kottke.org] Vince Guaraldi, The Man Behind the Music of Peanuts",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://thetyee.ca/Culture/2026/12/23/Carl-Ogawa-Underdog-Rowing-King/",
+          "title": "[The Tyee] Carl Ogawa, the Underdog Rowing King",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.archdaily.com/1032340/artisans-of-the-reiwa-era-documentary-showcases-traditional-japanese-wood-construction-and-craftsmanship",
+          "title": "[ArchDaily] \"Artisans of the Reiwa Era\" Documentary Showcases Traditional Japanese Wood Construction and Craftsmanship",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theatlantic.com/culture/2026/12/literary-fiction-ai-slop/689967/?utm_source=feed",
+          "title": "[The Atlantic Culture] The Real Scandal of AI in Literary Fiction",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theatlantic.com/culture/2026/12/ai-reading-paranoia/689770/?utm_source=feed",
+          "title": "[The Atlantic Culture] Is This Book Trying to Trick Me?",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theatlantic.com/culture/2026/12/dune-part-three-love-story-paul-chani/689947/?utm_source=feed",
+          "title": "[The Atlantic Culture] What Dune Has That Other Blockbusters Don’t",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.openculture.com/2026/12/the-ancient-school-where-aristotle-taught-alexander-the-great-has-been-unearthed-in-greece.html",
+          "title": "[Open Culture] The Ancient School Where Aristotle Taught Alexander the Great Has Been Unearthed in Greece",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://canadianarchitect.com/adaptive-reuse-greenlighted-for-royal-alberta-museum/",
+          "title": "[Canadian Architect] Adaptive reuse greenlighted for Royal Alberta Museum",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.fastcompany.com/91647564/2026-best-design-documentaries-film-television",
+          "title": "[Fast Company] 2026 was a great year for design documentaries",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.hackster.io/news/engineezy-made-chrome-s-dino-game-real-c2c2ffae41dd",
+          "title": "[Hackster News] Engineezy Made Chrome’s Dino Game Real",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Who decides whether AI-generated music counts, and who gets paid when it streams?",
+        "riley": "AI music tools lower the barrier to creating and distributing songs, expanding access for creators like Rondeau, and the fixes should be structural (platform labeling, published fraud data, rights-organization audits) rather than judgments made by ear or by gatekeeping bodies.",
+        "casey": "The payment question is unresolved: AI tracks, possibly including fraudulent streams, dilute royalty pools and distribution costs fall on working musicians, and no source shows what Suno-generated tracks actually pay, so accountability must come from bodies that answer for mistakes.",
+        "resolution": "The two did not reach agreement. Riley said listeners should be judged on the work rather than by ear and that labels and courts are needed, while Casey said the payment question remains open and still lacks a source. They ended by agreeing that the collecting society's lawsuit is the only current effort asking who gets paid.",
+        "topics": [
+          "Listener perception and AI music detection",
+          "Streaming fraud versus upload volume and royalty pool dilution",
+          "SOCAN's copyright lawsuit against Suno and training data consent",
+          "Gatekeeping by professional bodies, platforms, and labels, including the Egypt syndicate case",
+          "Historical precedent of silent-film musicians and local Cariboo musicians"
+        ],
+        "sources": [
+          {
+            "title": "Some AI creators seek legitimacy as Canadian musicians fight for their livelihoods",
+            "url": "https://www.cbc.ca/news/entertainment/ai-creators-canada-musicians-9.7474271?cmp=rss"
+          },
+          {
+            "title": "Egypt’s music syndicate suspends Syrian singer Assala and Moroccan singer Jannat pending inquiry",
+            "url": "https://www.thenationalnews.com/arts-culture/music-stage/2026/12/27/assala-and-jannat-banned-from-performing-in-egypt-after-mohamed-mounir-controversy/"
+          },
+          {
+            "title": "The Force is strong in his family: Hollywood maestro John Williams and his surprise link to Ottawa and Calgary",
+            "url": "https://www.cbc.ca/news/canada/ottawa/force-strong-family-hollywood-maestro-john-williams-surprise-link-ottawa-calgary-9.7117658?cmp=rss"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "kept",
+      "theme": "kept"
+    },
+    "theme": "Arts, Culture & Digital Storytelling",
+    "signals": {
+      "degraded:script/storyboard-batch": "degrade() row: batch not finished in 300s; planned in real time",
+      "degraded:script/claim-check": "degrade() row: 3 claim(s) aired without support (no usable rewrite, or the story's lead sentence)"
+    }
+  },
+  {
     "date": "2026-12-27",
     "title": "Episode Review — Science, Wonder & the Natural World, December 27, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-27.html",
@@ -9470,317 +9818,5 @@
       "theme": "kept"
     },
     "theme": "Science, Wonder & the Natural World"
-  },
-  {
-    "date": "2026-11-28",
-    "title": "Episode Review — Cariboo Local Affairs, November 28, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-28.html",
-    "content_html": "<p class=\"meta\">Theme: Cariboo Local Affairs. Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46124169681\">46124169681</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Seven articles were held for focus routing and none were released</h3>\n<p>Seven articles were held back for focus-routed release dates rather than included tonight. Their target focuses were Discovery, Health &amp; How Science Works (three), Wildfire &amp; Climate Resilience, Tourism &amp; the Outdoor Economy, Agriculture &amp; Ranching, and Digital Life &amp; Security. Zero were released. The held items carry release dates between 2026-12-01 and 2026-12-11, so they will wait for their focus days. Nothing from them reached the episode.</p>\n\n<h3>The roundup was built from local stories alone, and 26 local stories were cut for airtime</h3>\n<p>The roundup pool held 18 stories, all local. The pool had 44 local stories available, so 26 were not aired in the roundup. The facts record 45 stories cut from the pool by the airtime budget (NEWS_ROUNDUP_COUNT), which covers the pool overflow. A cut story can resurface on a better-matched day, so this is by design. The Cariboo theme was 62 of the 109 loaded articles, and the roundup opened on local news. Roundup citations matched 10 of 18.</p>\n<p>The gap between 44 local stories available and 18 aired is the main setting to watch. If the maintainer wants more local coverage per episode, NEWS_ROUNDUP_COUNT is where to raise it.</p>\n\n<h3>The first script draft fell short of target and went through one expand pass</h3>\n<p>The first draft came in at 2751 words against a target of 3400, and was sent back for one expand pass. The shipped script was 3478 words, above target. Expansion added the words that closed the gap, so the listener received a full-length episode. Had the draft remained thin, the episode would have been short, and that would have been a problem only under SHORT_EPISODE_WORDS.</p>\n<p>Casey's share of deep-dive words was 56 percent, and the voice ratio of Casey over Riley was 1.16. The AI-tell pattern count was 0.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive largely followed the plan, but the deep dive's beats were reshaped: the plan's Quesnel bill and Pear Lake hazard beats got heavy additions, and the healthcare-mixer beat expanded into a retention-program argument the plan never planned. Several roundup stories were also reordered or dropped.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>109</td></tr>\n<tr><td>Kept after dedup</td><td>65</td></tr>\n<tr><td>Held / released</td><td>0 released, 7 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — local:18</td></tr>\n<tr><td>Deep dive</td><td>5 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 1.16, 3478 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 56% of the words</td></tr>\n<tr><td>Audio</td><td>20.9 min</td></tr>\n<tr><td>Audio size</td><td>19.1 MB</td></tr>\n<tr><td>Citations matched</td><td>10/18 roundup, 5/5 deep dive</td></tr>\n<tr><td>Feed</td><td>304 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>75,393</td></tr>\n<tr><td>API calls</td><td>111 total: openai-tts 85 · claude 11 · brave-search 5 · brave-answers 4 · cohere 4 · kagi-extract 2</td></tr>\n<tr><td>Anthropic cost</td><td>$0.16 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.298 · Brave Answers $0.164 · Anthropic $0.162 · Brave Search $0.025 · Kagi Extract $0.008 · Cohere $0.001</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-28T10:06:10+00:00",
-    "metrics": {
-      "audio_minutes": 20.9,
-      "script_words": 3478,
-      "tell_hits": 0,
-      "roundup_cite_pct": 55.6,
-      "deep_dive_cite_pct": 100.0,
-      "cost_usd": 0.658
-    },
-    "summary": {
-      "level": "good",
-      "label": "Shipped clean",
-      "summary": "Nothing broke and nothing fell back.",
-      "theme": "Cariboo Local Affairs",
-      "kpis": [
-        [
-          "Episode",
-          "20.9 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,478",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "10/18 · 5/5",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.66",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:25 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [],
-      "cycle": [
-        {
-          "date": "2026-11-23",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Music & Live Performance",
-          "week": 2,
-          "of": 5,
-          "next": "Visual Arts & Heritage",
-          "event": null
-        },
-        {
-          "date": "2026-11-24",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Mining & Energy",
-          "week": 3,
-          "of": 4,
-          "next": "Tourism & the Outdoor Economy",
-          "event": null
-        },
-        {
-          "date": "2026-11-25",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Homestead & Off-Grid Tech",
-          "week": 2,
-          "of": 5,
-          "next": "Digital Life & Security",
-          "event": null
-        },
-        {
-          "date": "2026-11-26",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Economic Development",
-          "week": 3,
-          "of": 4,
-          "next": "Guardians & Land Stewardship",
-          "event": null
-        },
-        {
-          "date": "2026-11-27",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 4,
-          "next": "Conservation & the Environment",
-          "event": null
-        },
-        {
-          "date": "2026-11-28",
-          "day": "Sat",
-          "today": true,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-29",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Earth Systems & Climate Science",
-          "week": 3,
-          "of": 5,
-          "next": "Discovery, Health & How Science Works",
-          "event": null
-        }
-      ],
-      "anchor": "Is staying put a virtue or a failure of nerve?",
-      "focus": {},
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://www.nytimes.com/2026/11/26/world/canada/port-hardy-woman-dies-outside-er.html",
-          "title": "[NYT Top Stories] The E.R. Closed at 5 P.M. A Dying Woman Showed Up 11 Minutes Too Late.",
-          "source": "",
-          "theme_pct": 85,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://vancouversun.com/news/pacific-blue-cross-cyberattack",
-          "title": "[Vancouver Sun] &#039;Cyber incident&#039; hits Burnaby&#039;s Pacific Blue Cross",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "over the 3-story cap for one subject area",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://100milefreepress.net/2026/11/26/photos-south-cariboo-children-experience-magic-of-theatre/",
-          "title": "[100 Mile Free Press] PHOTOS: South Cariboo children experience magic of theatre",
-          "source": "",
-          "theme_pct": 91,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://wltribune.com/2026/11/24/let-me-grow-up-like-so-many-of-us-didnt-youth-pleads-during-trans-day-of-remembrance/",
-          "title": "[Williams Lake Tribune] ‘Let me grow up like so many of us didn’t’ youth pleads during Trans Day of Remembrance",
-          "source": "",
-          "theme_pct": 89,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://wltribune.com/2026/11/23/b-c-greens-lowan-becomes-youngest-woman-ever-in-b-c-legislature/",
-          "title": "[Williams Lake Tribune] B.C. Greens Lowan becomes youngest woman ever to serve in B.C. legislature",
-          "source": "",
-          "theme_pct": 87,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://wltribune.com/2026/11/26/slow-down-plan-ahead-for-holiday-road-trips-this-december/",
-          "title": "[Williams Lake Tribune] Slow down, plan ahead for holiday road trips this December",
-          "source": "",
-          "theme_pct": 87,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://wltribune.com/2026/11/23/opposition-leaders-say-b-c-cabinet-choices-downplay-housing-climate/",
-          "title": "[Williams Lake Tribune] Opposition leaders say B.C. cabinet choices downplay housing, climate",
-          "source": "",
-          "theme_pct": 85,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://wltribune.com/2026/11/27/lawyering-up-b-c-first-nations-leaders-warn-incoming-government-on-dripa-repeal/",
-          "title": "[Williams Lake Tribune] ‘Lawyering up’: B.C. First Nations leaders warn incoming government on DRIPA repeal",
-          "source": "",
-          "theme_pct": 84,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.mycariboonow.com/317626/news/business/economy/union-pushes-back-on-bc-governments-return-to-office-plan/",
-          "title": "[My Cariboo Now] Union pushes back on BC government’s return-to-office plan",
-          "source": "",
-          "theme_pct": 84,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.mycariboonow.com/317546/news/business/loan-scams-on-the-rise-through-cellphone-texts/",
-          "title": "[My Cariboo Now] Loan scams on the rise through cellphone, texts",
-          "source": "",
-          "theme_pct": 84,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://wltribune.com/2026/11/27/vernon-teachers-pushing-back-against-provinces-repeal-of-sogi123/",
-          "title": "[Williams Lake Tribune] Vernon teachers pushing back against province’s repeal of SOGI123",
-          "source": "",
-          "theme_pct": 83,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://vancouversun.com/news/bc-doctors-urge-conservatives-to-make-good-on-rural-health-promises",
-          "title": "[Vancouver Sun] B.C. doctors urge Conservatives to make good on rural health promises",
-          "source": "",
-          "theme_pct": 83,
-          "reason": "over the airtime budget",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://vancouversun.com/news/bc-health-mandate-letter-hints-at-more-public-money-for-private-care",
-          "title": "[Vancouver Sun] Health mandate letter hints at more public money for private care in B.C.",
-          "source": "",
-          "theme_pct": 83,
-          "reason": "over the airtime budget",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://news.gov.bc.ca/releases/2026EMPR0057-001149",
-          "title": "[BC Gov News] Increasing electricity capacity to boost natural-gas growth in South Peace region",
-          "source": "",
-          "theme_pct": 82,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        },
-        {
-          "kind": "roundup",
-          "url": "https://www.mycariboonow.com/317580/news/provincial/report-alleges-chatgpt-gave-tumbler-ridge-advice-on-making-3d-printed-weapons/",
-          "title": "[My Cariboo Now] Report alleges ChatGPT gave Tumbler Ridge advice on making 3D-printed weapons",
-          "source": "",
-          "theme_pct": 80,
-          "reason": "local block trimmed to keep room for the theme",
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "Should council approvals and local decisions on development, healthcare staffing, post-fire hazards, and utility fees be accompanied by written reasoning that shows what pressures were weighed, and would such notes actually change decisions?",
-        "riley": "Council decisions can be sound when they are specific and efficient, and a short, rule-based staff note on service load, hazard status, and staffing should be written into the record before votes to help the town weigh pressures without slowing routine business.",
-        "casey": "Approvals and policy choices need reasoning on the record that names the pressures they were read against, because a general preference or claim of underuse does not show that the council weighed the town's needs, and a note must come before the vote to matter.",
-        "resolution": "The hosts agreed that a staff note on service draw, hazard status, and staffing should be written seven days before meetings and tested over several months to see whether approvals are ever narrowed or conditioned, but they left open whether such a note changes decisions or only documents them, to be answered at the next approval.",
-        "topics": [
-          "Council development permit reasoning and written service-load notes for the Lakeview Avenue approval in Williams Lake",
-          "Healthcare staffing, the Williams Lake Social Collective mixer, and the Cariboo Living Healthcare Landing Program's retention measurement",
-          "Pear Lake post-fire slope hazard report, its preliminary status, sequencing of detailed assessments, and ownership of private-land risk",
-          "Quesnel's 2027 water and sewer fee increases and how predictable utility rises affect household budgets"
-        ],
-        "sources": [
-          {
-            "title": "Williams Lake Social Collective helps healthcare professionals build ties",
-            "url": "https://wltribune.com/2026/11/24/williams-lake-social-collective-helps-healthcare-professionals-build-ties/"
-          },
-          {
-            "title": "2 residential units, renovated commercial space approved at Williams Lake property",
-            "url": "https://wltribune.com/2026/11/24/2-residential-units-renovated-commercial-space-approved-at-williams-lake-property/"
-          },
-          {
-            "title": "Williams Lake Salvation Army launches holiday Kettle Campaign with $75,000 goal",
-            "url": "https://wltribune.com/2026/11/27/williams-lake-salvation-army-launches-holiday-kettle-campaign-with-75000-goal/"
-          },
-          {
-            "title": "Post-wildfire risks identified in Pear Lake fire report",
-            "url": "https://wltribune.com/2026/11/13/post-wildfire-risks-identified-in-pear-lake-fire-report/"
-          },
-          {
-            "title": "Water and sewer fees will be going up in Quesnel",
-            "url": "https://www.mycariboonow.com/317619/news/municipal-news/city-of-quesnel/water-and-sewer-fees-will-be-going-up-in-quesnel/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "drift",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "kept"
-    },
-    "theme": "Cariboo Local Affairs"
   }
 ]

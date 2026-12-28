@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-27) — 6 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-28) — 6 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -83,7 +83,7 @@ close one; it comes back only if the reviews raise it 2 more times._
       timeout and the single slow job are what pushed the script onto the real-time path.
       Closing this means raising the batch timeout or splitting the storyboard batch so one slow
       job does not force the whole script to fall back. (signal
-      `degraded:script/storyboard-batch`; seen in 2 reviews, latest 2026-12-25)
+      `degraded:script/storyboard-batch`; seen in 3 reviews, latest 2026-12-28)
 - [ ] **One roundup claim aired without support because claim-check found no usable rewrite.**
       The script/claim-check degradation records 1 claim aired without support, either because
       no usable rewrite existed or because the story's lead sentence was the claim. Citation
@@ -91,7 +91,7 @@ close one; it comes back only if the reviews raise it 2 more times._
       roundup rather than the deep dives, which matched 4 of 4. The mechanism the facts give is
       the rewrite path failing on a lead sentence. Closing this means the claim-check path
       should drop or hold a claim it cannot source instead of airing it. (signal
-      `degraded:script/claim-check`; seen in 2 reviews, latest 2026-12-27)
+      `degraded:script/claim-check`; seen in 3 reviews, latest 2026-12-28)
 
 <!-- reviews:end -->
 
