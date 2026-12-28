@@ -7563,6 +7563,13 @@ _GENERIC_SUBJECT_PAIRS = frozenset({
     'this year', 'next year', 'per cent',
     # "66-Million-Year-Old Skull" and a 2.6-million-year-old elephant are two stories.
     'million year', 'billion year', 'year old',
+    # Stock phrases that joined separate stories as one subject (the weekly triage,
+    # 2026-12-27): the health minister in Kamloops and at 100 Mile's hospital
+    # (12-26); AI cattle monitors, Swedish grain storage and winter grazing, each
+    # "farmers weigh" (11-17); three towns' results, each "elected mayor" (10-24),
+    # where one subject also breaks LOCAL ELECTION RACES. A named office alone
+    # stays a subject: "forests minister" joined two reports of one grant.
+    'health minister', 'farmers weigh', 'elected mayor',
 })
 # Plus the short function words `_PRIOR_COVERAGE_STOPWORDS` leaves to its length cut.
 _SUBJECT_STOPWORDS = _PRIOR_COVERAGE_STOPWORDS | frozenset({

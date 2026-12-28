@@ -9236,6 +9236,26 @@ class TestSameSubjectAndKicker:
         assert not pg._shares_subject(a, b)
         assert not pg._shares_subject(c, d)
 
+    def test_a_stock_phrase_is_not_a_subject(self):
+        """Roadmap split-topic (11-17, 11-22, 12-26): every sighting was separate
+        stories sharing a stock phrase, not one subject aired twice."""
+        import podcast_generator as pg
+        pairs = [
+            ("[CFJC Today Kamloops] Health Minister Peterson could see involuntary care as "
+             "part of solution in Kamloops",
+             "[Williams Lake Tribune] New premier, health minister visit 100 Mile District "
+             "General Hospital"),
+            ("[dagenslantbruk.se] Swedish farmers weigh more grain storage after large 2025 harvest",
+             "[farmanddairy.com] Farmers weigh grazing and feed-loss trade-offs for winter livestock"),
+            ("[Williams Lake Tribune] Surinderpal Rathor re-elected mayor of Williams Lake",
+             "[Quesnel Cariboo Observer] Coralee Oakes elected mayor of Quesnel"),
+        ]
+        for a, b in pairs:
+            assert not pg._shares_subject({"title": a}, {"title": b}), a
+        # A named office still joins two reports of one story.
+        assert pg._shares_subject({"title": "Forests minister announces wildfire grant"},
+                                  {"title": "Why the forests minister chose Quesnel"})
+
     def test_kicker_never_repeats_an_earlier_subject(self, monkeypatch):
         import podcast_generator as pg
         monkeypatch.setattr(pg, "_infer_discipline", lambda a, cfg: (None, None))

@@ -905,6 +905,20 @@ stories the pool offered and aired, whether the roundup opened local, which subj
 separate places, and whether the deep dive reached the Cariboo. `episode_review.run_signals`
 turns those into `no-local-roundup`, `split-topic` and `deep-dive-non-local`.
 
+**A stock phrase is not a subject (2026-12-28, the weekly triage's diagnosis).** `split-topic`
+had three sightings, and none was one subject aired twice. Each time, separate stories shared an
+adjacent headline word pair (`_title_subject_keys`):
+- "health minister" (Kamloops involuntary care, a visit to 100 Mile's hospital; 12-26);
+- "farmers weigh" (AI cattle monitors, Swedish grain storage, winter grazing; 11-17);
+- "million year" / "year old" (11-22, already generic).
+
+"health minister", "farmers weigh" and "elected mayor" joined `_GENERIC_SUBJECT_PAIRS`. The last
+had joined three towns' results on 10-19 and 10-24, where one subject also cuts against LOCAL
+ELECTION RACES. The same test feeds `_subjects_together`, the kicker choice and `episode_cuts`.
+Replayed over every stored episode, 10 story pairs on four nights stop sharing a subject, all of
+them separate stories, and none of the pairs that remain changes. A named office alone stays a
+subject: "forests minister" once joined two reports of one grant.
+
 **The deep dive reaches the Cariboo on air too (2026-11-25).** `deep-dive-non-local` read
 only the deep dive's sources (a local story, a Cariboo pick's angle, an aired local story
 riding along). After #568 set aside one-source local picks, it fired on five of six themed
