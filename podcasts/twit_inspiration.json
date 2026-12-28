@@ -1638,6 +1638,38 @@
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
         "https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12"
       ]
+    },
+    "TWiT-1653-902-864152": {
+      "title": "IM 902: It's a Toy! - From Math Breakthroughs to Cyber Risks",
+      "pub_date": "Wed, 23 Dec 2026 18:43:50 PST",
+      "episode_url": "https://twit.tv/shows/intelligent-machines/episodes/902",
+      "harvested_at": "2026-12-27T12:49:44.960852+00:00",
+      "question": "Is AGI genuinely approaching, or is the industry overstating AI milestones like OpenAI's claimed Millennium Prize solution for marketing purposes?",
+      "perspectives": [
+        "Skeptics like Gary Marcus argue many AI milestones are marketing spin, and bold AGI timelines lack rigorous evidence behind them.",
+        "Industry-leaning voices argue recent capability jumps, including research-level mathematics, are real signals that transformative AI is near."
+      ],
+      "open_questions": [
+        "What independent verification standard should a claimed solution to a Millennium Prize problem meet before it is accepted as genuine?",
+        "If a company's AI produces a novel proof, how do we distinguish true mathematical reasoning from pattern-matching against training data?"
+      ],
+      "topics": [
+        "OpenAI claimed Millennium Prize problem solution",
+        "AGI timelines and benchmark credibility",
+        "Anthropic's Claude safety commitments"
+      ],
+      "discussed_links": [
+        "https://cloud.typography.com/6494954/686486/css/fonts.css",
+        "https://fonts.googleapis.com/css?family=Source+Serif+Pro:400,600",
+        "https://podcasts.apple.com/us/podcast/intelligent-machines-audio/id326120877",
+        "http://pcasts.in/twig",
+        "https://twit.memberful.com/account/feeds?id=9064",
+        "http://garymarcus.com/",
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "https://www.businessinsider.com/anthropic-claude-constitution-hard-restraints-dont-kill-humanity-2026-12",
+        "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+        "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize"
+      ]
     }
   }
 }
