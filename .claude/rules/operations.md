@@ -59,3 +59,5 @@ paths:
 - **A failed run's review names why it stopped**: the job's exit code (`EXIT_MEANINGS`, kept in step with `EXIT_*` by a test) and the pipeline's credit-wall line ride in the `run-failed` evidence (2026-12-11).
 - **The run reviewed is the one whose `generate-podcast` job ran** (`_generating_run`), never just the first green one: a late check can turn the shipping run red while later rungs no-op green (2026-12-27).
 - Once the review is live on Pages, the review job dispatches `super-rss-feed`'s `refresh-editorial.yml` (scheduler PAT), so it reaches `feed-local` that morning rather than with the next nightly.
+
+**Branch cleanup** (`cleanup-branches.yml`) deletes a `claude/*` branch only when it adds nothing to `main` or its tip is a closed PR's head; no open PR is not enough (2026-12-27).

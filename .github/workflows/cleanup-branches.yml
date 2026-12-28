@@ -19,29 +19,42 @@ jobs:
     # default; same fix already applied to ingest-emails.yml and tests.yml.
     timeout-minutes: 10
     steps:
-      - name: Delete stale claude/ branches
+      - name: Delete finished claude/ branches
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Via env, never ${{ }} in the script body: a branch name is attacker-chosen text.
           HEAD_REF: ${{ github.head_ref }}
           EVENT_NAME: ${{ github.event_name }}
+          OWNER: ${{ github.repository_owner }}
         run: |
+          repo="repos/${GITHUB_REPOSITORY}"
           if [ "$EVENT_NAME" = "pull_request" ]; then
             branch="$HEAD_REF"
             echo "Deleting closed PR branch: $branch"
-            gh api "repos/${{ github.repository }}/git/refs/heads/$branch" -X DELETE \
+            gh api "$repo/git/refs/heads/$branch" -X DELETE \
               && echo "Deleted $branch" || echo "Branch already deleted or protected"
           else
             echo "Scanning for stale claude/ branches..."
-            branches=$(gh api "repos/${{ github.repository }}/branches?per_page=100" --paginate -q '.[].name' | grep '^claude/' || true)
+            branches=$(gh api "$repo/branches?per_page=100" --paginate -q '.[].name' | grep '^claude/' || true)
             for branch in $branches; do
-              open_prs=$(gh api "repos/${{ github.repository }}/pulls?head=${{ github.repository_owner }}:${branch}&state=open" -q 'length')
-              if [ "$open_prs" = "0" ]; then
-                echo "Deleting stale branch (no open PR): $branch"
-                gh api "repos/${{ github.repository }}/git/refs/heads/$branch" -X DELETE \
+              # Delete only work that is safe elsewhere: the branch is contained in
+              # main, or its tip is the head of a closed PR (a squash merge never
+              # looks merged to git). "No open PR" alone deleted unmerged work
+              # three minutes after its push (2026-12-27). A failed lookup keeps
+              # the branch: neither test can pass on an empty answer.
+              prs=$(gh api "$repo/pulls?head=${OWNER}:${branch}&state=all&per_page=100" -q '.[] | "\(.state) \(.head.sha)"') \
+                || { echo "Keeping $branch (PR lookup failed)"; continue; }
+              if grep -q '^open ' <<<"$prs"; then
+                echo "Keeping $branch (has open PR)"; continue
+              fi
+              tip=$(gh api "$repo/git/ref/heads/$branch" -q '.object.sha') || tip=""
+              ahead=$(gh api "$repo/compare/main...$branch" -q '.ahead_by') || ahead=""
+              if [ "$ahead" = "0" ] || { [ -n "$tip" ] && grep -qx "closed $tip" <<<"$prs"; }; then
+                echo "Deleting $branch (merged, or its PR is closed)"
+                gh api "$repo/git/refs/heads/$branch" -X DELETE \
                   && echo "Deleted $branch" || echo "Failed to delete $branch"
               else
-                echo "Keeping $branch (has open PR)"
+                echo "::notice::Keeping $branch: ${ahead:-unknown} commit(s) not in main and no PR for them"
               fi
             done
           fi
