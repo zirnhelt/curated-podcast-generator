@@ -14396,6 +14396,11 @@ def _meta_moment_seams(script: str) -> dict:
 # header carries it, so the Sunday check can tell a quiet week from a failure.
 _META_MOMENT_STATE = {"quiet": False}
 
+# The retry after a refused or declined Haiku draft runs on Sonnet (the producer,
+# 2026-12-28): on 2026-12-27 Haiku's retry declined to write the segment at all.
+# One small call on those Sundays only, about 3 cents.
+META_MOMENT_RETRY_MODEL = os.getenv("CLAUDE_META_MOMENT_RETRY_MODEL") or "claude-sonnet-5-5"
+
 # A reply that opens by declining ("I can't write this segment...") is a NONE in
 # prose. Anchored to the start: a draft that merely contains the words is not one.
 _META_MOMENT_DECLINE_RE = re.compile(
@@ -14459,11 +14464,16 @@ def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> st
         feedback = (f"A first draft of this segment was refused: {detail}. Cite only lines "
                     "copied from the list, and name nothing that is not in it.\n\n"
                     if kind in ("guard", "declined") else "")
-        block, kind, detail = _meta_moment_attempt(client, retry_log, feedback, seams)
+        # A NONE retried only for the upstream changes stays on Haiku: it was the
+        # list that changed, not the model's ability to write from it.
+        retry_model = META_MOMENT_RETRY_MODEL if kind in ("guard", "declined") else HAIKU_MODEL
+        block, kind, detail = _meta_moment_attempt(client, retry_log, feedback, seams,
+                                                   model=retry_model)
         if block:
             degrade("script/meta-moment/retry",
                     f"first draft failed ({first}); the retry"
-                    f"{' with upstream changes' if retry_log != changelog else ''} aired")
+                    f"{' with upstream changes' if retry_log != changelog else ''}"
+                    f" on {retry_model} aired")
             return block
     # The first refusal is the one that explains the rest: on 2026-12-27 only the
     # retry's reason reached the run report, and the draft that set it off was lost.
@@ -14485,9 +14495,10 @@ def _splice_meta_moment(script: str, block: str) -> "str | None":
 
 
 def _meta_moment_attempt(client: object, changelog: str, feedback: str = "",
-                         seams: "dict | None" = None) -> tuple:
-    """One Haiku call → (block, kind, detail). `kind` is "", "none", "declined",
-    "guard" or "error"; the caller decides whether a retry is worth it and degrades."""
+                         seams: "dict | None" = None, model: str = HAIKU_MODEL) -> tuple:
+    """One call, on Haiku unless `model` says otherwise → (block, kind, detail).
+    `kind` is "", "none", "declined", "guard" or "error"; the caller decides
+    whether a retry is worth it and degrades."""
     subjects = [line[2:].strip() for line in changelog.splitlines() if line.startswith("- ")]
     hosts_config = CONFIG.get('hosts', {})
     riley_bio = hosts_config.get('riley', {}).get('full_bio', 'Riley, optimistic tech host')
@@ -14623,16 +14634,25 @@ def _meta_moment_attempt(client: object, changelog: str, feedback: str = "",
         f"{upstream_note}{feedback}This week's changes:\n{changelog}"
     )
     try:
-        response = api_retry(lambda: client.messages.create(
-            model=HAIKU_MODEL,
-            thinking=thinking_off(HAIKU_MODEL),
-            # Sized for the 320-400 word target plus speaker markers and the
-            # COVERED lines above them. 1000 was enough for Haiku 4.5; Haiku 5.5
-            # spends ~30% more tokens on the same text, and on 2026-10-11 both
-            # calls stopped at exactly 1000 with no dialogue written.
-            max_tokens=2500,
-            messages=[{"role": "user", "content": prompt}],
-        ))
+        # Sized for the 320-400 word target plus speaker markers and the
+        # COVERED lines above them. 1000 was enough for Haiku 4.5; Haiku 5.5
+        # spends ~30% more tokens on the same text, and on 2026-10-11 both
+        # calls stopped at exactly 1000 with no dialogue written.
+        if model == HAIKU_MODEL:
+            response = api_retry(lambda: client.messages.create(
+                model=HAIKU_MODEL,
+                thinking=thinking_off(HAIKU_MODEL),
+                max_tokens=2500,
+                messages=[{"role": "user", "content": prompt}],
+            ))
+        else:
+            # A Sonnet or Opus call goes through send_claude (refusal retry) with
+            # quick_call's thinking setting for that model.
+            response = api_retry(lambda: send_claude(
+                client, model=model,
+                messages=[{"role": "user", "content": prompt}],
+                **quick_call(model, 2500),
+            ))
         _log_claude_usage(response)
         raw = message_text(response).strip()
     except Exception as exc:

@@ -8416,6 +8416,27 @@ class TestProtectTheMetaMoment:
         monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append(name))
         return pg, recorded
 
+    @pytest.mark.parametrize("first", [
+        "I can't write this segment as requested.",  # a decline
+        TestGenerateMetaMomentText._DIALOGUE,         # a guard drop: no COVERED line
+    ])
+    def test_a_refused_haiku_draft_retries_on_sonnet(self, monkeypatch, first):
+        # 2026-12-27: Haiku's retry declined too, and the Sunday aired without it.
+        client = self._client(first, TestGenerateMetaMomentText._REPLY)
+        pg, recorded = self._wire(monkeypatch, client)
+        assert pg.generate_meta_moment_text(self._LOG).startswith("**META MOMENT**")
+        calls = client.messages.create.call_args_list
+        assert [c.kwargs["model"] for c in calls] == [pg.HAIKU_MODEL, pg.META_MOMENT_RETRY_MODEL]
+        assert calls[1].kwargs["thinking"] == pg.thinking_off(pg.META_MOMENT_RETRY_MODEL)
+        assert recorded == ["script/meta-moment/retry"]
+
+    def test_a_none_retried_for_upstream_changes_stays_on_haiku(self, monkeypatch):
+        client = self._client("NONE", TestGenerateMetaMomentText._REPLY)
+        pg, _ = self._wire(monkeypatch, client, ["Keep Canadian politics in the pool"])
+        pg.generate_meta_moment_text(self._LOG)
+        assert [c.kwargs["model"] for c in client.messages.create.call_args_list] == [
+            pg.HAIKU_MODEL, pg.HAIKU_MODEL]
+
     def test_none_retries_with_upstream_and_airs(self, monkeypatch):
         # 2026-09-06: a busy week came back NONE and upstream was never asked.
         client = self._client("NONE", self._GOOD)
