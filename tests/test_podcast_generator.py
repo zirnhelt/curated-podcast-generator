@@ -4519,7 +4519,7 @@ class TestMetaMomentSeamsAndAttribution:
         assert len(recorded) == 1 and recorded[0][0] == "script/meta-moment"
         assert recorded[0][1].startswith("first draft: the dialogue named ")
         assert "Zorblax" in recorded[0][1]
-        assert "retry: the reply was neither NONE nor" in recorded[0][1]
+        assert "retry: the model declined to write the segment" in recorded[0][1]
 
     def test_a_borrowed_name_takes_the_retry_with_its_reason(self, monkeypatch):
         import podcast_generator as pg
@@ -8439,6 +8439,51 @@ class TestProtectTheMetaMoment:
         assert pg.generate_meta_moment_text(self._LOG).startswith("**META MOMENT**")
         assert "first draft of this segment was refused" in self._prompt(client, 1)
         assert recorded == ["script/meta-moment/retry"]
+
+    _DECLINE = ("I can't write this segment as requested. The commit list doesn't name "
+                "any of the specific shows, people, or Nations the segment would need.")
+
+    @pytest.mark.parametrize("replies,quiet", [
+        (["NONE"], True),
+        ([_DECLINE, "NONE"], True),
+        # 2026-12-27: a refused draft, then a refusal to write.
+        ([TestGenerateMetaMomentText._DIALOGUE, _DECLINE], True),
+        ([_DECLINE, TestGenerateMetaMomentText._DIALOGUE], False),  # a guard drop
+        (["1. Rework intro.\n2. ...", "1. Rework intro.\n2. ..."], False),  # format failure
+        ([TestGenerateMetaMomentText._REPLY], False),  # it aired
+    ])
+    def test_only_the_models_final_word_makes_a_quiet_week(self, monkeypatch, replies, quiet):
+        pg, recorded = self._wire(monkeypatch, self._client(*replies))
+        monkeypatch.setitem(pg._META_MOMENT_STATE, "quiet", not quiet)
+        aired = pg.generate_meta_moment_text(self._LOG)
+        assert pg._META_MOMENT_STATE["quiet"] is quiet
+        assert aired or recorded == ["script/meta-moment"]  # quiet still gets its row
+
+    def test_an_empty_commit_list_is_not_a_quiet_week(self, monkeypatch):
+        # A failed `git log` looks the same, so it must still turn the run red.
+        pg, _ = self._wire(monkeypatch, self._client())
+        monkeypatch.setitem(pg._META_MOMENT_STATE, "quiet", True)
+        pg.generate_meta_moment_text("")
+        assert pg._META_MOMENT_STATE["quiet"] is False
+
+    @pytest.mark.parametrize("body,quiet,code", [
+        ("**RILEY:** Hi.\n", True, 0),
+        ("**RILEY:** Hi.\n", False, 1),
+        ("**META MOMENT**\n**RILEY:** Hi.\n", False, 0),
+    ])
+    def test_sunday_check_reads_the_header(self, monkeypatch, tmp_path, body, quiet, code):
+        """Runs the workflow's own shell against a script the pipeline saved."""
+        import subprocess
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path / "podcasts")
+        (tmp_path / "podcasts").mkdir()
+        path = pg.save_script_to_file(body, "Theme", meta_moment_quiet=quiet)
+        assert not pg.parse_script_into_segments(Path(path).read_text())["meta_moment"] or not quiet
+        wf = (Path(__file__).parent.parent / ".github/workflows/daily-podcast.yml").read_text()
+        step = wf.split("- name: Check the Sunday Meta Moment aired")[1].split("run: |\n")[1]
+        step = step.split("\n\n")[0].replace("${{ steps.stamp.outputs.date }}",
+                                              pg.get_pacific_now().strftime("%Y-%m-%d Sunday"))
+        assert subprocess.run(["bash", "-ec", step], cwd=tmp_path).returncode == code
 
     def test_second_refusal_is_final(self, monkeypatch):
         uncited = TestGenerateMetaMomentText._DIALOGUE

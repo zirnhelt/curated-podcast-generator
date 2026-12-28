@@ -482,8 +482,12 @@ list") had been in the prompt the whole time.
   - **A Sunday without the segment goes red.** The last step of the generate job, after
     the deploy, greps the day's script for `**META MOMENT**`. A warning on a green run
     reaches nobody (the exit-79 lesson); a failed run emails the producer that morning.
-    NONE still counts as missing here: a genuinely quiet week is rare enough now that
-    it is worth a look.
+    NONE counted as missing here until 2026-12-27, when the producer chose to accept a
+    quiet week. If the model's final answer, after the retry, is NONE or an outright
+    refusal to write, the script header carries `# Meta Moment: quiet week` and the run
+    stays green. The `script/meta-moment` row is still written, so the review still shows
+    it. An empty commit list, a failed call, a cut reply or a guard drop stays red: none of
+    those is a verdict on the week.
   - The deepen fetch names `origin main` and carries a timeout: fetching every branch
     through a proxy stalled for over a minute, and the script stage has a 35-minute cap.
 - **Every week hears from the feed's weekly run (2026-10-05).** `super-rss-feed`'s weekly
