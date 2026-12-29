@@ -1079,6 +1079,23 @@ list because Greenland's news names them too. The headline test skips a B.C. out
 that never says B.C. (a Fernie council story from My East Kootenay Now); a list of B.C.
 outlets would catch it, and is the next step if one goes missing.
 
+
+**Canada, not only B.C. (2026-12-29, the producer's call on that day's note).** A Working Lands
+roundup aired 11 stories from foreign farm and trade outlets. Meanwhile the budget cut Canadian ones,
+among them a Canadian Forest Industries story on a forestry court ruling (p92) and an NWT rare
+earths valuation (p97). The swap covered only B.C. stories, and the theme floor held the foreign
+theme stories. The swap now:
+- keeps any cut Canadian story at p`ROUNDUP_BC_KEEP_MIN_PCT`+, B.C. ones first;
+- lets a Canadian theme story take a foreign theme story's place (and slot) at the floor, which
+  leaves the floor where it was. A non-theme Canadian story still cannot take the theme block
+  under it.
+
+The cut reason says "made room for a Canadian story" when the kept story isn't B.C. The limit is
+the Canadian test (`_outside_canada`): it reads headline and summary names and `.ca` hosts, so a
+Canadian outlet on a `.com` host whose headline names no place (RealAgriculture, The Northern
+Miner) still reads as outside Canada. It wasn't replayed: the citations keep what aired, not the
+night's whole pool.
+
 ## Sunday's focuses match their subject (2026-12-01, the producer's call on 11-29's note)
 
 On 2026-11-29 Earth Systems & Climate Science matched two fossil stories, potatoes grown in lunar
