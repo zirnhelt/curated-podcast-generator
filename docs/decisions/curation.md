@@ -1282,3 +1282,25 @@ checked, as written (before any repair).
 **Still to learn from live nights:** how often Haiku cuts something true, and whether `CLAIM_CUT_MAX` (8)
 is right; it is a first guess. Don't overlap this with the Sonnet 5.6 polish trial (operations.md), which
 is judged on source fidelity too.
+
+## A borrowed focus never repeats the fortnight's deep dive (2026-12-29, the producer's call on that day's note)
+
+On 2026-12-29 a 30-outlet story on Chile's Mapocho pollution moved a Tourism & the Outdoor
+Economy week to Mining & Energy (`pick_focus_for_pool`). The deep dive aired Chile, Brazil and US
+rare earths stories, and Mining & Energy had led the deep dive a week earlier, on 12-22: its lens
+sat 0.58 from that question. The producer had approved on 12-08 that the no-repeat veto covers a
+high-impact move, but #688 built it only inside the thin-focus switch.
+
+`_repeats_recent_deep_dive` now vetoes a borrowed sibling in both other borrowing paths:
+- **The high-impact move** skips to the next sibling the story hits, and with none left the week
+  keeps its focus.
+- **`pick_focus_for_cluster`'s keyword sibling search** never borrows such a sibling, so the starved
+  search that follows a vetoed move cannot hand the day to it either.
+
+The calendar's own focus is never vetoed, and with no fit record (Cohere off) nothing changes.
+`FOCUS_FIT_REPEAT_MAX` stays 0.5. Replayed over the 8 nights since 12-09 the focus moved, it
+vetoes 3: Maker & Repair on 12-09 and 12-16 (borrowed on consecutive Wednesdays, 0.52 and 0.59)
+and Mining & Energy on 12-29. On each, the thin-focus switch finds a clearly stronger,
+non-repeating thread: Homestead & Off-Grid (1.27 and 1.16 times the week's own), and Agriculture
+& Ranching (1.46). Not built: requiring a high-impact story to be Canadian before it moves the
+day, offered as an option in the same proposal.
