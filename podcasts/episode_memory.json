@@ -1,23 +1,4 @@
 {
-  "2026-11-23": {
-    "timestamp": 1795422001.223814,
-    "topics": [
-      "[Pique Newsmagazine] Doerkson says indefinite halt at pulp m",
-      "[Quesnel Cariboo Observer] Faces behind the counter: Quesnel",
-      "[100 Mile Free Press] Free counselling now available through",
-      "[Quesnel Cariboo Observer] SHOP LOCAL: Discover one-of-a-kin",
-      "[100 Mile Free Press] Student Vote sees minority Conservativ",
-      "[NYT Top Stories] How a Crash Into a Cruise Ship in New Orle",
-      "[Hyperallergic] Restitution Claim on $180M Van Gogh Shakes U",
-      "[ArchDaily] Brazil in Focus: This Month in Architecture, Cul"
-    ],
-    "themes": [
-      "rural development"
-    ],
-    "date": "2026-11-23",
-    "focus": "visual-arts-heritage",
-    "focus_name": "Visual Arts & Heritage"
-  },
   "2026-11-24": {
     "timestamp": 1795508135.187891,
     "topics": [
@@ -743,5 +724,26 @@
     "date": "2026-12-28",
     "focus": "music-performance",
     "focus_name": "Music & Live Performance"
+  },
+  "2026-12-29": {
+    "timestamp": 1798532115.940109,
+    "topics": [
+      "[Williams Lake Tribune] Cariboo Regional District seeks comp",
+      "[Quesnel Cariboo Observer] Quesnel mayor, councillors set fo",
+      "[100 Mile Free Press] Memo identifies properties at risk aft",
+      "[Canadian Forest Industries] TLA Calls for urgent action to ",
+      "[Canadian Forest Industries] Canfor announces agreement to s",
+      "[NYT Business] U.S. Firms Seek New Sources for Rare Earths A",
+      "[mining.com] Chile warns Mapocho pollution is not contained ",
+      "[Mining.com] Brazil court orders halt to almost $1 billion i"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-29",
+    "focus": "mining-energy",
+    "focus_name": "Mining & Energy"
   }
 }
