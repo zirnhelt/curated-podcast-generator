@@ -5081,6 +5081,41 @@ class TestCurateRoundupPool:
         assert {"Zebra gardening in Denmark 0", "Zebra gardening in Denmark 1"} <= {
             a["title"] for a in kept}
 
+    def test_a_canadian_story_outlasts_one_from_outside_canada(self):
+        """Episode note 2026-12-29: foreign farm stories aired while the budget cut a
+        Canadian forestry ruling and an NWT rare earths story (the producer's call)."""
+        import podcast_generator as pg
+        pool = self._bc_pool()
+        pool[-1] = {"title": "[Canadian Forest Industries] Court confirms Ontario mill's restructuring",
+                    "url": "https://www.woodbusiness.ca/x", "_is_bonus": True,
+                    "_theme_score": 92, "_boosted_score": 10}
+        assert not pg._is_bc_story(pool[-1]) and not pg._outside_canada(pool[-1])
+        kept, dropped = _curate_roundup_pool(pool, _FAKE_THEME, 6)
+        assert any(a["title"].startswith("[Canadian Forest Industries]") for a in kept)
+        out = {a["title"]: a["_cut_reason"] for a in dropped}
+        assert out["Zebra gardening in Denmark 0"] == "made room for a Canadian story"
+
+    def test_a_canadian_theme_story_takes_a_foreign_theme_slot_at_the_floor(self):
+        import podcast_generator as pg
+        protected = [{"title": f"Zebra gardening in Peru {i}", "url": f"https://pe{i}.com",
+                      "_roundup_block": "theme", "_theme_score": 70 + i}
+                     for i in range(pg.ROUNDUP_THEME_FLOOR)]
+        canadian = {"title": "Zebra gardening across Canada", "url": "https://ca.ca",
+                    "_roundup_block": "theme", "_theme_score": 93,
+                    "_cut_reason": "over the airtime budget"}
+        fill, dropped = [], [canadian]
+        kept = pg._bc_before_abroad(protected, fill, dropped)
+        assert kept == [canadian]
+        assert sum(a["_roundup_block"] == "theme" for a in protected + fill) == pg.ROUNDUP_THEME_FLOOR
+        assert dropped[0]["title"] == "Zebra gardening in Peru 0"
+        # A non-theme Canadian story still cannot push the theme block under its floor.
+        protected = [dict(a) for a in protected[:0]] + [
+            {"title": f"Zebra gardening in Peru {i}", "url": f"https://pe{i}.com",
+             "_roundup_block": "theme", "_theme_score": 70 + i}
+            for i in range(pg.ROUNDUP_THEME_FLOOR)]
+        other = dict(canadian, _roundup_block="standalone", title="Ottawa reviews arena rules")
+        assert pg._bc_before_abroad(protected, [], [other]) == []
+
     def test_bc_and_canada_are_read_from_whole_names(self):
         import podcast_generator as pg
         assert pg._is_bc_story({"title": "[The Tyee] Act Will Hit BC’s Environment Hardest"})

@@ -7987,16 +7987,24 @@ def _outside_canada(article: dict) -> bool:
 
 
 def _bc_before_abroad(protected: list, fill: list, dropped: list) -> list:
-    """Swap budget-cut B.C. stories at p`ROUNDUP_BC_KEEP_MIN_PCT`+ for kept stories from outside Canada.
+    """Swap budget-cut Canadian stories at p`ROUNDUP_BC_KEEP_MIN_PCT`+ for kept stories
+    from outside Canada, B.C. ones first.
 
     The weakest outside-Canada story goes first, from any block but the local one and
     the kicker; a story imported for today is never cut, and the theme blocks keep their
-    `ROUNDUP_THEME_FLOOR`. A kept B.C. story whose subject-area pair was cut airs as a
-    standalone. Mutates the three lists; returns the B.C. stories it kept.
+    `ROUNDUP_THEME_FLOOR`, which a Canadian theme story taking a foreign theme story's
+    place does not lower. A kept story whose subject-area pair was cut airs as a
+    standalone. Mutates the three lists; returns the stories it kept.
+
+    Canada, not only B.C., since 2026-12-29 (the producer's call on that day's note): a
+    Working Lands roundup aired 11 foreign farm and trade stories while the budget cut a
+    Canadian forestry court ruling (p92) and an NWT rare earths valuation (p97), and the
+    theme floor held the foreign theme stories in place.
     """
     keep = sorted((a for a in dropped if a.get('_cut_reason') in _BUDGET_CUT_REASONS
-                   and _is_bc_story(a) and (a.get('_theme_score') or 0) >= ROUNDUP_BC_KEEP_MIN_PCT),
-                  key=lambda a: -(a.get('_theme_score') or 0))
+                   and not _outside_canada(a)
+                   and (a.get('_theme_score') or 0) >= ROUNDUP_BC_KEEP_MIN_PCT),
+                  key=lambda a: (not _is_bc_story(a), -(a.get('_theme_score') or 0)))
     if not keep:
         return []
     theme_blocks = ('theme', 'theme_adjacent')
@@ -8009,23 +8017,30 @@ def _bc_before_abroad(protected: list, fill: list, dropped: list) -> list:
     for out in abroad:
         if len(kept) == len(keep):
             break
-        if out['_roundup_block'] in theme_blocks:
+        story = keep[len(kept)]
+        # A theme story for a theme story leaves the floor where it was.
+        if out['_roundup_block'] in theme_blocks and story.get('_roundup_block') not in theme_blocks:
             if theme_left <= ROUNDUP_THEME_FLOOR:
                 continue
             theme_left -= 1
-        story = keep[len(kept)]
-        (protected if out in protected else fill).remove(out)
-        dropped.append(_cut_for([out], "made room for a B.C. story")[0])
+        bc = _is_bc_story(story)
+        home = protected if out in protected else fill
+        spot = home.index(out)
+        home.remove(out)
+        dropped.append(_cut_for([out], "made room for a B.C. story" if bc
+                                else "made room for a Canadian story")[0])
         dropped.remove(story)
         story.pop('_cut_reason', None)
         mates = [i for i, a in enumerate(fill) if a['_roundup_block'] == story['_roundup_block']]
-        if mates:
+        if out['_roundup_block'] in theme_blocks and story.get('_roundup_block') in theme_blocks:
+            home.insert(spot, story)   # takes the foreign theme story's place in its block
+        elif mates:
             fill.insert(mates[-1] + 1, story)
         else:
             story['_roundup_block'] = 'standalone'
             fill.append(story)
         kept.append(story)
-        print(f"   🍁 B.C. story kept: {story.get('title', '')[:60]} "
+        print(f"   🍁 {'B.C.' if bc else 'Canadian'} story kept: {story.get('title', '')[:60]} "
               f"(cut instead: {out.get('title', '')[:50]})")
     return kept
 
