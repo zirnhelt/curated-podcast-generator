@@ -291,6 +291,14 @@ class TestStarvedFocusTakesTheCluster:
         bonus = [_story("[Nieman Lab] Newsroom closes", bonus=True)]
         assert pg.pick_focus_for_cluster(cal, 0, theme, bonus) == (cal, theme, bonus)
 
+    def test_a_starved_week_never_borrows_a_sibling_that_repeats_a_deep_dive(self):
+        cal = _monday_focus("film-screen")
+        theme, bonus = self._nov16()
+        fit = {"cycle": [], "stories": [],
+               "repeat": {"small-town-journalism": {"max": 0.65, "date": "2026-11-09"}}}
+        focus, theme_out, bonus_out = pg.pick_focus_for_cluster(cal, 0, theme, bonus, fit=fit)
+        assert focus["slug"] != "small-town-journalism"
+
     def test_deferred_and_suppressed_stories_do_not_count(self):
         cal = _monday_focus("film-screen")
         theme, bonus = self._nov16()
@@ -2506,6 +2514,38 @@ class TestPickFocusForPool:
         assert picked is story
         assert focus["slug"] == "agriculture-ranching"
         assert focus["cycle_length"] == cal["cycle_length"]
+
+    @staticmethod
+    def _fit(repeats):
+        return {"cycle": [], "stories": [],
+                "repeat": {slug: {"max": m, "date": "2026-12-22"} for slug, m in repeats.items()}}
+
+    def test_a_sibling_that_repeats_a_recent_deep_dive_is_vetoed(self):
+        """2026-12-29: a 30-outlet Chile story moved a Tourism week to Mining & Energy,
+        whose deep dive had aired on 12-22 (approved veto, 2026-12-08)."""
+        cal = _tuesday_focus("forestry")
+        story = _wide("H5N1 hits dairy herds as cattle ranching losses mount", kite=14, raw=78)
+        focus, picked = pg.pick_focus_for_pool(
+            cal, 1, [story], fit=self._fit({"agriculture-ranching": 0.58}))
+        assert focus is cal and picked is story
+        focus, _ = pg.pick_focus_for_pool(
+            cal, 1, [story], fit=self._fit({"agriculture-ranching": 0.42}))
+        assert focus["slug"] == "agriculture-ranching"
+        # No fit record (Cohere off): the move stands, as before.
+        focus, _ = pg.pick_focus_for_pool(cal, 1, [story])
+        assert focus["slug"] == "agriculture-ranching"
+
+    def test_a_vetoed_sibling_gives_way_to_the_next_one_the_story_hits(self):
+        cal = _tuesday_focus("forestry")
+        cycle = load_super_cycles_config()["1"]["cycle"]
+        others = [f for f in cycle if f["slug"] not in ("forestry", "agriculture-ranching")]
+        second = others[0]
+        word = pg._build_focus_keywords(second)[0]
+        story = _wide(f"Cattle ranching and {word} hit by H5N1 losses", kite=14, raw=78)
+        assert pg._focus_hit_count(story, pg._build_focus_keywords(second))
+        focus, _ = pg.pick_focus_for_pool(
+            cal, 1, [story], fit=self._fit({"agriculture-ranching": 0.6}))
+        assert focus["slug"] == second["slug"]
 
     def test_story_already_on_calendar_focus_keeps_it(self):
         cal = _tuesday_focus("agriculture-ranching")

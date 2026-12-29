@@ -9116,9 +9116,24 @@ def _focus_matches(focus: dict, theme_articles: list, bonus_articles: list) -> t
              and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW])
 
 
+def _repeats_recent_deep_dive(focus: dict, fit: dict | None) -> dict | None:
+    """The past deep dive `focus`'s lens sits within `FOCUS_FIT_REPEAT_MAX` of, from
+    focus fit's record (`{"max", "date"}`), or None (no fit record, or no repeat).
+
+    The no-repeat veto (the producer, 2026-12-08: it covers a high-impact move too). On
+    2026-12-29 a 30-outlet Chile story moved a Tourism week to Mining & Energy, whose
+    lens sat 0.58 from 12-22's Mining & Energy deep dive, and the deep dive aired Chile,
+    Brazil and US rare earths. A borrowed focus never repeats the past fortnight's deep
+    dive; the calendar's own focus is the week's plan and is never vetoed.
+    """
+    near = ((fit or {}).get('repeat') or {}).get(focus.get('slug')) or {}
+    return near if near.get('max', 0) >= FOCUS_FIT_REPEAT_MAX else None
+
+
 def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
                         articles: list, bonus_articles: list | None = None,
-                        count: int = DEEP_DIVE_COUNT) -> tuple[dict | None, dict | None]:
+                        count: int = DEEP_DIVE_COUNT,
+                        fit: dict | None = None) -> tuple[dict | None, dict | None]:
     """Return (focus, high-impact story) for today's pool.
 
     The calendar focus stands unless an on-theme story has broad coverage
@@ -9133,6 +9148,10 @@ def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
     climate week with eight climate stories in the pool).
     The calendar position is untouched: next week rotates as scheduled.
     Deterministic on the pool, so a re-run picks the same focus.
+
+    A sibling that repeats a deep dive from the past `FOCUS_FIT_REPEAT_DAYS`
+    (`_repeats_recent_deep_dive`, from `fit`) is skipped for the next one the story
+    hits; with none left, the week keeps its focus (2026-12-29).
     """
     if not calendar_focus:
         return calendar_focus, None
@@ -9155,7 +9174,17 @@ def pick_focus_for_pool(calendar_focus: dict | None, weekday: int,
     cycle = load_super_cycles_config().get(str(weekday), {}).get('cycle', [])
     hits = [(_focus_hit_count(story, _build_focus_keywords(f)), i, f)
             for i, f in enumerate(cycle) if f.get('slug') != calendar_focus.get('slug')]
-    best = max(hits, key=lambda h: (h[0], -h[1]), default=(0, 0, None))
+    best = (0, 0, None)
+    for hit in sorted(hits, key=lambda h: (-h[0], h[1])):
+        if not hit[0]:
+            break
+        near = _repeats_recent_deep_dive(hit[2], fit)
+        if near:
+            print(f"  🔬 Focus fit: {hit[2].get('name')} vetoed for the high-impact move, it "
+                  f"repeats the {near.get('date')} deep dive ({near['max']:.2f})")
+            continue
+        best = hit
+        break
     if not best[0]:
         return calendar_focus, story
     focus = dict(best[2])
@@ -9442,6 +9471,11 @@ def pick_focus_for_cluster(focus: dict | None, weekday: int, theme_articles: lis
     best = None
     for i, sibling in enumerate(cycle):
         if sibling.get('slug') == focus.get('slug'):
+            continue
+        near = _repeats_recent_deep_dive(sibling, fit)
+        if near:
+            print(f"  🔬 Focus fit: {sibling.get('name')} vetoed for the starved week, it "
+                  f"repeats the {near.get('date')} deep dive ({near['max']:.2f})")
             continue
         m_theme, m_bonus = matches(sibling)
         size = len(m_theme) + len(m_bonus)
@@ -16647,7 +16681,8 @@ def run_script_stage() -> tuple[str, str] | None:
                 # A high-impact story moves a short week to the sibling focus it
                 # belongs to, before routing and selection.
                 picked_focus, high_impact = pick_focus_for_pool(
-                    today_focus, today_weekday, theme_articles, bonus_articles)
+                    today_focus, today_weekday, theme_articles, bonus_articles,
+                    fit=_FOCUS_FIT_STATE.get("fit"))
                 if high_impact:
                     print(f"📣 High-impact story ({high_impact.get('_kite_sources')} outlets): "
                           f"{high_impact.get('title', '')[:70]}")
