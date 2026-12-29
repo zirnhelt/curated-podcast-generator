@@ -1,5 +1,342 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "Episode Review — Working Lands & Industry, December 29, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-29.html",
+    "content_html": "<p class=\"meta\">Theme: Working Lands &amp; Industry. Focus: Mining &amp; Energy (moved from Tourism &amp; the Outdoor Economy, week 4 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52478335492\">52478335492</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/pronunciation</code> fell back. Search the run log for <code>Degraded 'script/pronunciation'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 name(s) with no entry in config/pronunciations.json: T'enneh</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>The primary run was missed and only the second fallback ran, but the review run itself is still running</h3>\n<p>This review is itself the third scheduled attempt. The primary run at 1:05 AM Pacific completed and generated the episode, as did the first fallback at 2:05 AM Pacific. The second fallback at 3:05 AM Pacific is the run writing this review and has no finish time yet. So the episode was produced twice across two completed runs, and the schedule carried a redundant attempt that did not need to fire.</p>\n<p>Both completed runs show a conclusion of success, and both ran with zero minutes late. Nothing in the facts marks the second completed run as a replacement for a failure, so the duplicate scheduling is the thing to check against the Cloudflare trigger configuration.</p>\n\n<h3>The cold open ran at 99 words after the first draft came back at 79 words</h3>\n<p>The pipeline judged the first cold open too long at 79 words and asked once for a shorter one. The shorter try came back at 99 words, which is longer than the draft it was meant to replace, and the first draft aired. The retry produced no shorter text, and the longer first draft went out unchanged.</p>\n<p>The retry was a single attempt with no further check on length, so a second request that grows the text is accepted as a fix. Add a length comparison in the cold-open step that keeps the shorter candidate, or stop asking for a shorter version when the first try already passes the threshold.</p>\n\n<h3>One Mongolian-to-English name had no pronunciation entry and was read without one</h3>\n<p>The name T'enneh appears in the script with no entry in config/pronunciations.json, so the audio was rendered without a pronunciation guide for it. The listener hears the name with the default reading, and this is the only degradation recorded in the script segment. Add the entry to the pronunciations file and rerun the render for this name.</p>\n\n<h3>The roundup pool held 18 stories and 21 were cut by the airtime budget</h3>\n<p>The pool kept 18 stories, 15 from the theme feed and 3 local, and the airtime budget (NEWS_ROUNDUP_COUNT) cut 21 from it. This is designed behaviour: the pool is larger than one segment can air and a cut story can resurface on a better-matched day. The four local stories available produced three local stories in the aired roundup, and the roundup opened with a local item. Of the 33 theme articles loaded, 18 remain unused on-theme candidates for later nights.</p>\n<p>The local shortfall is one story: four were available and three aired. Raise the local allocation in NEWS_ROUNDUP_COUNT if the local share of the roundup should match what was available.</p>\n\n<h3>The focus cycle held back one article, and one folded report was kept with its story</h3>\n<p>The current focus is Tourism &amp; the Outdoor Economy, in week 4 of a 4-week cycle. Routing released zero articles to this focus and held one, a Dezeen piece bound for Wildfire &amp; Climate Resilience with a release date of 2027-01-08. The held article is not in the focus routed tonight, so nothing from it reached the episode.</p>\n<p>Storyboard folding merged three reports into their stories and kept one of them with its story, so two of the three folded reports were not carried through. The roundup pairs placed 15 against 14 in plan order, one more than the plan specified, and all 14 bridges were named.</p>\n\n<h3>Citation alignment ran higher in the roundup than in the deep dives</h3>\n<p>Roundup citations matched 14 of 18, while deep-dive citations matched 2 of 4. The four deep dives were on the rare-earths, Chile, Brazil and Canfor stories, and the deep dive count of 4 covered those; the debate question asks whether the party that profits from a natural resource should be named as the payer for harms in advance. The deep-dive citation gap is the lower of the two ratios and the one to look at first, since it covers the longer segment.</p>\n<p>Check the deep-dive citation pass against its source list, which had four sources, to see whether the two unmatched citations are attribution errors or sources the pass did not pick up.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan's shape, but the Pear Lake debris-flow item is aired and the Cariboo beat is blurred into the open-range compensation debate. The deep dive also adds a fuller Los Bronces case, a Lheidli deal tangent, and a new regulatory/financing argument not in the plan.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>57</td></tr>\n<tr><td>Kept after dedup</td><td>45</td></tr>\n<tr><td>Held / released</td><td>0 released, 1 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:15, local:3</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 1.0, 3181 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 49% of the words</td></tr>\n<tr><td>Audio</td><td>20.9 min</td></tr>\n<tr><td>Audio size</td><td>19.1 MB</td></tr>\n<tr><td>Citations matched</td><td>14/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>335 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>116,895</td></tr>\n<tr><td>API calls</td><td>134 total: openai-tts 84 · kagi-extract 20 · claude 13 · brave-search 8 · cohere 5 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.19 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.77 at list price: OpenAI TTS $0.302 · Anthropic $0.185 · Brave Answers $0.164 · Kagi Extract $0.080 · Brave Search $0.040 · Cohere $0.001</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$4.62 left, about 15 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-29T10:06:35+00:00",
+    "metrics": {
+      "audio_minutes": 20.9,
+      "script_words": 3181,
+      "tell_hits": 0,
+      "roundup_cite_pct": 77.8,
+      "deep_dive_cite_pct": 50.0,
+      "cost_usd": 0.772,
+      "cost_by_service": {
+        "anthropic": 0.1851,
+        "brave-search": 0.04,
+        "kagi-extract": 0.08,
+        "brave-answers": 0.164,
+        "cohere": 0.0009,
+        "openai-tts": 0.3024
+      },
+      "calls_by_service": {
+        "claude": 13,
+        "brave-search": 8,
+        "kagi-extract": 20,
+        "brave-answers": 4,
+        "cohere": 5,
+        "openai-tts": 84
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "1 thing to look at before tomorrow's run.",
+      "theme": "Working Lands & Industry",
+      "kpis": [
+        [
+          "Episode",
+          "20.9 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,181",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "14/18 · 2/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.77",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~15 episodes",
+          "$4.62 estimated"
+        ],
+        [
+          "Done at",
+          "1:24 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/pronunciation",
+          "todo": "script/pronunciation fell back.",
+          "evidence": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: T'enneh",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-28",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Music & Live Performance",
+          "week": 2,
+          "of": 5,
+          "next": "Visual Arts & Heritage",
+          "event": null
+        },
+        {
+          "date": "2026-12-29",
+          "day": "Tue",
+          "today": true,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-30",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Homestead & Off-Grid Tech",
+          "week": 2,
+          "of": 5,
+          "next": "Digital Life & Security",
+          "event": null
+        },
+        {
+          "date": "2026-12-31",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2027-01-01",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2027-01-02",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2027-01-03",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Earth Systems & Climate Science",
+          "week": 3,
+          "of": 5,
+          "next": "Discovery, Health & How Science Works",
+          "event": null
+        }
+      ],
+      "anchor": "the Quesnel FireSmart application",
+      "focus": {
+        "name": "Mining & Energy",
+        "centred": true,
+        "moved_from": "Tourism & the Outdoor Economy"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.woodbusiness.ca/tla-calls-for-urgent-action-to-protect-mackenzies-forest-sector/",
+          "title": "[Canadian Forest Industries] TLA Calls for urgent action to protect Mackenzie’s forest sector",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.northernminer.com/news/bunker-hill-drills-high-grade-lead-zinc-in-idaho/1003903432/",
+          "title": "[The Northern Miner] Bunker Hill drills high-grade lead, zinc in Idaho",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.mining.com/codelco-rules-out-closing-chuquicamata-copper-complex/",
+          "title": "[Mining.com] Codelco rules out closing Chuquicamata copper complex",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.woodbusiness.ca/canfor-announces-agreement-to-sell-georgia-sawmills/",
+          "title": "[Canadian Forest Industries] Canfor announces agreement to sell Georgia sawmills",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.northernminer.com/news/rio-tinto-earmarks-4b-for-copper-growth/1003903414/",
+          "title": "[The Northern Miner] Rio Tinto earmarks $4B for copper growth",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.northernminer.com/news/avalon-pegs-nechalacho-rare-earths-value-at-2-4b/1003903449/",
+          "title": "[The Northern Miner] Avalon pegs Nechalacho rare earths value at $2.4B",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.realagriculture.com/2026/12/the-truth-about-the-journey-from-lab-to-farm-with-vive-crop-protection-truth-about-ag-ep-74/",
+          "title": "[RealAgriculture] The truth about the journey from lab to farm with Vive Crop Protection | Truth About Ag, Ep 74",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.realagriculture.com/2026/12/thinking-beyond-the-farm-gate-reframing-the-future-of-ag-realag-on-the-weekend-dec-26-27-26/",
+          "title": "[RealAgriculture] Thinking beyond the farm gate & reframing the future of ag | RealAg on the Weekend Dec 26 & 27/26",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.mining.com/oceanagold-targets-rare-earth-recovery-from-south-carolina-mine-water/",
+          "title": "[Mining.com] OceanaGold targets rare earth recovery from South Carolina mine water",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.tarimdanhaber.com/rekolte-artti-ama-ureticinin-yuzu-gulmedi-tarlada-bolluk-var-fiyatta-maliyet-makasi-aciliyor",
+          "title": "[tarimdanhaber.com] Farm costs outpace crop prices as harvests diverge across regions",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.dagenslantbruk.se/lantbrukarna-har-medvind-men-avvaktar-a-ndajpy-investeringar",
+          "title": "[dagenslantbruk.se] Swedish farmers remain optimistic but hold back investment",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://phys.org/news/2026-12-arizona-host-rapid-response-sterile.html",
+          "title": "[phys.org] Screwworm cases top 320 as USDA expands Southwest fly response",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.woodbusiness.ca/court-confirms-mercer-internationals-recapitalization-transaction/",
+          "title": "[Canadian Forest Industries] Court confirms Mercer International’s recapitalization transaction",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.realagriculture.com/2026/12/balancing-predators-pests-and-economic-thresholds-in-canola-canola-school/",
+          "title": "[RealAgriculture] Balancing predators, pests, and economic thresholds in canola | Canola School",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.dagenslantbruk.se/lajpyga-spannmajpylspriser-pressar-svenska-jordbruksfa-retag",
+          "title": "[dagenslantbruk.se] Sweden’s 2025 grain harvest forecast at 5.9 million tonnes",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        }
+      ],
+      "deep_dive": {
+        "question": "Should the party that profits from a natural resource be named as the payer for harms in advance, and who answers when no payer is named?",
+        "riley": "Riley argues that the operator should be named by rule as the first payer for harms like mine spills or open-range livestock losses, with the state enforcing that rule, so that the obligation exists before any damage occurs.",
+        "casey": "Casey argues that the operator should carry the first dollar of costs, but that the public and state are being pushed into back-up insurer roles, and that the sources leave unanswered who actually pays farmers, ranchers, and the public when harms occur.",
+        "resolution": "The hosts did not reach agreement on whether the operator or the state should carry the first dollar of costs, with Riley favouring operator liability by rule and state enforcement and Casey favouring operator-first-payment with the state acting only as a check. They agreed on the diagnosis that affected people lack a say in the terms and that a settled payer rule must exist before harm occurs, an",
+        "topics": [
+          "Los Bronces copper mine discharges and irrigation losses in Chile",
+          "Regulatory suspension power, reporting timelines, and criminal complaints against Anglo American",
+          "Canfor timber rights transfers to Lheidli T'enneh and Carrier Lumber and the share-in model",
+          "Cariboo open-range livestock losses and compensation schedules for ranchers",
+          "Who should be named as the payer in advance for resource-related harms"
+        ],
+        "sources": [
+          {
+            "title": "Chile warns Mapocho pollution is not contained and anticipates water cuts",
+            "url": "https://www.mining.com/kast-calls-anglo-american-ceo-duncan-wanblad-to-chile-over-los-bronces-spill/"
+          },
+          {
+            "title": "Canfor plans to sell Prince George timber rights to Carrier for $20 million",
+            "url": "https://www.biv.com/news/resources-agriculture/canfor-to-sell-a-portion-of-forest-tenure-to-carrier-lumber-13166296"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Working Lands & Industry",
+    "signals": {
+      "degraded:script/pronunciation": "degrade() row: 1 name(s) with no entry in config/pronunciations.json: T'enneh"
+    }
+  },
+  {
     "date": "2026-12-28",
     "title": "Episode Review — Arts, Culture & Digital Storytelling, December 28, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-28.html",
@@ -9505,318 +9842,5 @@
       "theme": "kept"
     },
     "theme": "Arts, Culture & Digital Storytelling"
-  },
-  {
-    "date": "2026-11-29",
-    "title": "Episode Review — Science, Wonder & the Natural World, November 29, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-11-29.html",
-    "content_html": "<p class=\"meta\">Theme: Science, Wonder &amp; the Natural World. Focus: Earth Systems &amp; Climate Science (week 3 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46240943470\">46240943470</a>.</p>\n\n<div class=\"verdict lvl-good\"><span class=\"icon\" aria-hidden=\"true\">✓</span><div><strong>Shipped clean</strong>Nothing broke and nothing fell back.</div></div>\n\n<h2>What to do</h2>\n<p>Nothing. The run needs no follow-up.</p>\n\n<h2>What happened</h2>\n<h3>Two of five held articles released; five still held by focus routing</h3>\n<p>Focus routing released 2 articles and held 5. The two released were a lemur study held since 2026-11-23 and a cactus drought study held since 2026-11-24. The five still held were targeted at Wildfire &amp; Climate Resilience, Agriculture &amp; Ranching (two), Digital Life &amp; Security, and Health, Wellness &amp; Aging. Tonight's focus was Earth Systems &amp; Climate Science, so none of the held items matched it.</p>\n<p>Of the 83 articles loaded, 43 were theme and 38 were bonus. Deduplication filtered 63. Those figures leave the held backlog in place and make it the constraint on what can air.</p>\n\n<h3>Roundup cut 38 stories by airtime budget, and 19 on-theme candidates went unused</h3>\n<p>The roundup pool kept 18 stories (13 theme, 5 local). The airtime budget cut 38 from that pool. This is by design: the pool is larger than one segment can air, and a cut story can resurface on a better-matched day. The episode still carried 4 deep dives, and 19 on-theme candidates were never aired.</p>\n<p>Roundup citations matched 10 of 18. The deep-dive citations matched 4 of 4. The gap sits entirely in the roundup, so check whether the citation matcher is failing on roundup-style source titles before blaming the sources.</p>\n\n<h3>Script shipped at 3625 words after a 3086-word first draft</h3>\n<p>The first draft came in at 3086 words against a 3400-word target and went back for one expand pass. The shipped script is 3625 words, above target. Audio runtime is 23.9 minutes.</p>\n\n<h3>Three short TTS segments were retried; three stayed short and the longer take was kept</h3>\n<p>Three TTS takes came back shorter than their word count predicted. Each was retried once, and all three retries remained short. The longer of the two takes was kept in each case, so no content was dropped from the episode. The short takes could still mean slightly clipped delivery in those spots, so listen to them on the next review.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan closely, but the deep dive drifts from the plan's landing and the bridges and stories are reordered. The main gap is the deep dive adds an extended BepiColombo and Sentinel-1 segment that the plan folded into beats, and the Cariboo beat is recast as a logbook question rather than the planned ground-observer argument.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>83</td></tr>\n<tr><td>Kept after dedup</td><td>63</td></tr>\n<tr><td>Held / released</td><td>2 released, 5 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.92, 3625 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 48% of the words</td></tr>\n<tr><td>Audio</td><td>23.9 min</td></tr>\n<tr><td>Audio size</td><td>21.9 MB</td></tr>\n<tr><td>Citations matched</td><td>10/18 roundup, 4/4 deep dive</td></tr>\n<tr><td>Feed</td><td>305 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>85,225</td></tr>\n<tr><td>API calls</td><td>125 total: openai-tts 100 · claude 12 · cohere 5 · brave-answers 4 · brave-search 3 · kagi-extract 1</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.68 at list price: OpenAI TTS $0.346 · Brave Answers $0.164 · Anthropic $0.151 · Brave Search $0.015 · Kagi Extract $0.004 · Cohere $0.003</td></tr>\n</tbody>\n</table>",
-    "published": "2026-11-29T10:06:04+00:00",
-    "metrics": {
-      "audio_minutes": 23.9,
-      "script_words": 3625,
-      "tell_hits": 0,
-      "roundup_cite_pct": 55.6,
-      "deep_dive_cite_pct": 100.0,
-      "cost_usd": 0.684
-    },
-    "summary": {
-      "level": "good",
-      "label": "Shipped clean",
-      "summary": "Nothing broke and nothing fell back.",
-      "theme": "Science, Wonder & the Natural World",
-      "kpis": [
-        [
-          "Episode",
-          "23.9 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,625",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "10/18 · 4/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.68",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:26 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [],
-      "cycle": [
-        {
-          "date": "2026-11-23",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Music & Live Performance",
-          "week": 2,
-          "of": 5,
-          "next": "Visual Arts & Heritage",
-          "event": null
-        },
-        {
-          "date": "2026-11-24",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Mining & Energy",
-          "week": 3,
-          "of": 4,
-          "next": "Tourism & the Outdoor Economy",
-          "event": null
-        },
-        {
-          "date": "2026-11-25",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Homestead & Off-Grid Tech",
-          "week": 2,
-          "of": 5,
-          "next": "Digital Life & Security",
-          "event": null
-        },
-        {
-          "date": "2026-11-26",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Economic Development",
-          "week": 3,
-          "of": 4,
-          "next": "Guardians & Land Stewardship",
-          "event": null
-        },
-        {
-          "date": "2026-11-27",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Recreation & Backcountry Access",
-          "week": 3,
-          "of": 4,
-          "next": "Conservation & the Environment",
-          "event": null
-        },
-        {
-          "date": "2026-11-28",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-11-29",
-          "day": "Sun",
-          "today": true,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Earth Systems & Climate Science",
-          "week": 3,
-          "of": 5,
-          "next": "Discovery, Health & How Science Works",
-          "event": null
-        }
-      ],
-      "anchor": "Is staying put a virtue or a failure of nerve?",
-      "focus": {
-        "name": "Sky & Cosmos",
-        "centred": true,
-        "moved_from": "Earth Systems & Climate Science"
-      },
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://www.sciencedaily.com/releases/2026/11/261125045259.htm",
-          "title": "[ScienceDaily] Scientists discover mysterious lakes more than a mile beneath the Red Sea",
-          "source": "",
-          "theme_pct": 100,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://nautil.us/this-well-known-butterfly-is-actually-three-species-in-disguise-1286972/",
-          "title": "[Nautilus] This Well-Known Butterfly is Actually Three Species in Disguise",
-          "source": "",
-          "theme_pct": 98,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.livescience.com/archaeology/human-evolution/scientists-may-have-discovered-new-branch-on-the-human-family-tree-100-000-year-old-tooth-in-china-suggests",
-          "title": "[livescience.com] Four Guangxi fossil teeth point to Denisovans and another ancient lineage",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.wired.com/story/dark-matter-might-have-its-own-periodic-table-of-invisible-particles/",
-          "title": "[WIRED] Dark Matter Might Have Its Own Periodic Table of Invisible Particles",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://physicsworld.com/a/traces-of-deepest-known-explosive-volcanism-found-near-the-challenger-deep/",
-          "title": "[physicsworld.com] Scientists propose supercritical fluids drove deep Mariana volcanic eruptions",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.404media.co/the-birds-are-listening-scientists-used-seabirds-to-track-hidden-ships/",
-          "title": "[404 Media] The Birds Are Listening: Scientists Used Seabirds to Track Hidden Ships",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.sciencedaily.com/releases/2026/11/261128193114.htm",
-          "title": "[ScienceDaily] Earth’s tectonic engine may have switched on 2.5 billion years ago",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.wired.com/story/scientists-tried-to-kill-this-dirt-but-it-wouldnt-die/",
-          "title": "[WIRED] Scientists Tried to Kill This Dirt, but It Wouldn’t Die",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://phys.org/news/2026-11-robot-submarine-exploring-world-deepest.html",
-          "title": "[phys.org] Deep-sea robot finds deepest volcanic deposits near Challenger Deep",
-          "source": "",
-          "theme_pct": 92,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://nautil.us/the-scientist-who-wants-to-save-cranberries-1287118/",
-          "title": "[Nautilus] The Scientist Who Wants to Save Cranberries",
-          "source": "",
-          "theme_pct": 91,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://scienceblog.com/galaxy-simulations-suggest-the-norma-arm-is-a-bar-driven-star-forming-shock-front-not-a-spiral-arm-reinterpreting-masers-once-attributed-to-spiral-structure/",
-          "title": "[scienceblog.com] Milky Way study recasts part of Norma arm as star-forming bar shock",
-          "source": "",
-          "theme_pct": 91,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.sciencealert.com/forget-planet-nine-hints-of-a-second-secret-world-emerge-from-the-edge-of-the-solar-system",
-          "title": "[ScienceAlert] Astronomers Find Signs of a SECOND Earth-Like World in The Space Beyond Neptune",
-          "source": "",
-          "theme_pct": 91,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.wired.com/story/el-nino-record-california-marine-heat-wave/",
-          "title": "[WIRED] El Niño Is Driving a Record Marine Heat Wave Off the California Coast",
-          "source": "",
-          "theme_pct": 90,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://newatlas.com/space/planet-size-twice-earth-solar-systems-darkness/",
-          "title": "[New Atlas] Planet twice the size of Earth detected in the Solar System’s darkness",
-          "source": "",
-          "theme_pct": 89,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.scientificamerican.com/article/lightning-strikes-could-more-than-double-by-2100-thanks-to-climate-change/",
-          "title": "[Scientific American] Lightning strikes could more than double by 2100 thanks to climate change",
-          "source": "",
-          "theme_pct": 89,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "Who should hold the record of long-term observation — the patient observer who stays with one site, or the larger instruments and labs that confirm and extend the findings — and what would show that staying has earned its place?",
-        "riley": "Long-term staying is the engine of science: wide surveys and sustained watches build censuses and patterns that one-time visits cannot, and the method and data must be funded as a durable record, not a project.",
-        "casey": "Discoveries and records depend on people and institutions who keep following up, and a consistent method can outlast its builder only if it is written down and someone keeps running it; the costs of ground work and sustained funding are routinely underestimated.",
-        "resolution": "They agreed that the long record must be funded as a record and that the method must be written down, but did not settle who should hold it; Riley said the answer is the logbook and asked to revisit once someone has kept one for a decade.",
-        "topics": [
-          "Euclid quasar discovery and the division of labour between survey and follow-up telescopes",
-          "BepiColombo's arrival at Mercury and the setbacks along its route",
-          "Sentinel-1 satellite measurements of coastal subsidence in African cities",
-          "Local long-term observation in the Cariboo region and the funding of data continuity",
-          "Who maintains long-term records after the observer leaves"
-        ],
-        "sources": [
-          {
-            "title": "Euclid survey identifies ancient quasar, Webb measures black-hole mass",
-            "url": "https://www.space.com/astronomy/black-holes/dark-universe-detective-telescope-discovers-most-distant-and-ancient-supermassive-black-hole-powered-quasar"
-          },
-          {
-            "title": "European-Japanese BepiColombo enters Mercury orbit ahead of two-probe science mission",
-            "url": "https://apnews.com/article/mercury-bepicolombo-space-planet-esa-0c80bbf2039ed4f6ee4a34426b3594a0"
-          },
-          {
-            "title": "ESA's Euclid telescope finds record quasar beyond its survey reach",
-            "url": "https://skyandtelescope.org/astronomy-news/record-breaking-black-hole-beacon-shines-from-the-early-universe/"
-          },
-          {
-            "title": "Satellite study finds sinking African cities face higher coastal flood risks",
-            "url": "https://phys.org/news/2026-11-satellite-reveal-worsen-africa-coastal.html"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "kept"
-    },
-    "theme": "Science, Wonder & the Natural World"
   }
 ]

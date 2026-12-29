@@ -779,19 +779,20 @@
       "title": "The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.",
       "detail": "The script step degraded with one name lacking a pronunciation entry (Esk'et) on 2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or substituting. The same nation name is expected to recur through the election coverage. Closing this means adding the Esk'et entry to config/pronunciations.json and having the script step fail or flag, rather than pass through, any name with no mapping.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-11-12",
       "seen": [
         "2026-11-12",
         "2026-11-13",
         "2026-11-19",
         "2026-11-30",
-        "2026-12-06"
+        "2026-12-06",
+        "2026-12-29"
       ],
       "signal": "degraded:script/pronunciation",
-      "signal_seen": "2026-12-06",
-      "last_seen": "2026-12-06"
+      "signal_seen": "2026-12-29",
+      "last_seen": "2026-12-29"
     },
     {
       "id": "local-story-missed-roundup-despite-theme-availability",
@@ -846,8 +847,8 @@
       "title": "Farmers-weigh subject aired in separate places rather than as one story.",
       "detail": "The roundup split the subject 'farmers weigh' across segments, so the same story reached listeners in two places instead of one coherent pass. The facts record the split in roundup_shape but do not say whether the duplication was intentional or whether the storyboard placed the pieces apart. The likely fix is to have the storyboard step group stories sharing a subject into one roundup slot or to mark the split explicitly so it does not read as repetition.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-11-17",
       "seen": [
         "2026-11-17",
@@ -1132,5 +1133,5 @@
       "last_seen": "2026-12-27"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }

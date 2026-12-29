@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-28) — 6 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-29) — 6 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -54,13 +54,13 @@ close one; it comes back only if the reviews raise it 2 more times._
       36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy
       timeout or rate limit) or a code issue that the third attempt avoided by accident. (signal
       `run-failed`; seen in 2 reviews, latest 2026-12-27)
-- [ ] **Farmers-weigh subject aired in separate places rather than as one story.** The roundup
-      split the subject 'farmers weigh' across segments, so the same story reached listeners in
-      two places instead of one coherent pass. The facts record the split in roundup_shape but
-      do not say whether the duplication was intentional or whether the storyboard placed the
-      pieces apart. The likely fix is to have the storyboard step group stories sharing a
-      subject into one roundup slot or to mark the split explicitly so it does not read as
-      repetition. (signal `split-topic`; seen in 2 reviews, latest 2026-12-26)
+- [ ] **The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.**
+      The script step degraded with one name lacking a pronunciation entry (Esk'et) on
+      2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or
+      substituting. The same nation name is expected to recur through the election coverage.
+      Closing this means adding the Esk'et entry to config/pronunciations.json and having the
+      script step fail or flag, rather than pass through, any name with no mapping. (signal
+      `degraded:script/pronunciation`; seen in 2 reviews, latest 2026-12-29)
 - [ ] **Fallback schedule fired alongside a successful primary, producing three attempts for one
       date.** On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet
       fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the
