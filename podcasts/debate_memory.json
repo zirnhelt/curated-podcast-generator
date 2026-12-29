@@ -1,32 +1,4 @@
 {
-  "2026-09-29": {
-    "timestamp": 1790670009.037963,
-    "date": "2026-09-29",
-    "theme": "Working Lands & Industry",
-    "focus": "mining-energy",
-    "anchor": "small-better-or-excuse",
-    "central_question": "Does provincial policy adequately support small resource operators, or does optimizing for headline export numbers create a two-tier system where small operators absorb disproportionate risk?",
-    "riley_position": "Small operators are being structurally disadvantaged by policies that treat all operations under one flat regulatory standard while capital and technology benefits scale unevenly; smaller players can access new equipment like sensor-based ore sorting but cannot compete for trained engineers or absorb the same compliance costs as majors.",
-    "riley_key_evidence": [
-      "EDM Resources' ore sorting tests showed potential 57% capital cost reduction, opening processing infrastructure to junior operators",
-      "Fourteen accredited North American mining schools produce flat or shrinking enrollment while processing plants are being built faster than workforce training can supply",
-      "Provincial policy focuses only on export volume targets (doubling LNG, doubling mineral exports) without distinguishing between value capture by majors versus small contractors"
-    ],
-    "casey_position": "The regulatory and policy framework fails to distinguish between institutional small operations (like Nation-owned CCR with governance backing) and structurally exposed solo operators, while major licensees can outbid small operations for scarce talent and absorb compliance costs that smaller players cannot meet.",
-    "casey_key_evidence": [
-      "Majors can offer relocation packages and competitive salaries to pull engineers away from small operations entirely, concentrating talent regardless of overall workforce shortage",
-      "Five hundred billion in investment commitments from Canada's Investment Summit exist on paper but don't automatically fund infrastructure, housing, or support needed in rural communities absorbing that growth",
-      "B.C.'s reclamation bonding and safety inspection regime applies one flat standard across all operator sizes, transparent design choices that have gone unexamined for three governments"
-    ],
-    "resolution": "The debate remained unresolved as an open policy question; Riley and Casey identified that the actual issue lies in whether B.C.'s inspection and bonding standards scale by operator size in practice, and explicitly asked listeners to submit records, corrections, and operational experiences to help chase this story further.",
-    "topics_covered": [
-      "Workforce shortage in rare earth processing versus equipment cost scaling",
-      "Distinction between Nation-owned small operators with institutional backing versus solo contractors bearing all risk",
-      "Provincial election promises focusing on output doubling without addressing who captures value or how small operators participate",
-      "Technology democratization (sensor-based ore sorting, AI safety monitoring) and whether benefits reach operators below major-licensee scale",
-      "Gap between investment commitments and actual rural infrastructure funding for communities hosting resource sector growth"
-    ]
-  },
   "2026-09-30": {
     "timestamp": 1790790044.670669,
     "date": "2026-09-30",
@@ -2499,6 +2471,34 @@
       "SOCAN's copyright lawsuit against Suno and training data consent",
       "Gatekeeping by professional bodies, platforms, and labels, including the Egypt syndicate case",
       "Historical precedent of silent-film musicians and local Cariboo musicians"
+    ]
+  },
+  "2026-12-29": {
+    "timestamp": 1798532118.346978,
+    "date": "2026-12-29",
+    "theme": "Working Lands & Industry",
+    "focus": "mining-energy",
+    "anchor": "quesnel-fireSmart-funding",
+    "central_question": "Should the party that profits from a natural resource be named as the payer for harms in advance, and who answers when no payer is named?",
+    "riley_position": "Riley argues that the operator should be named by rule as the first payer for harms like mine spills or open-range livestock losses, with the state enforcing that rule, so that the obligation exists before any damage occurs.",
+    "riley_key_evidence": [
+      "Chile's environmental regulator ordered a ten-day suspension of Los Bronces operations after a December 19th spill of about 340 litres per second and summoned four Anglo American executives on December 22nd.",
+      "Canfor agreed to transfer 300,000 cubic metres a year of harvest rights to Tano T'enneh Enterprises for $30 million, and to sell 250,000 cubic metres a year to Carrier Lumber for $20 million, together nearly one-fifth of its logging rights in the area.",
+      "The Cariboo Regional District asked the Ministry of Finance on December 4th for compensation for ranchers whose cattle die in collisions on authorized open range, with the cost of a cow reportedly rising from about $2,000 to five times that."
+    ],
+    "casey_position": "Casey argues that the operator should carry the first dollar of costs, but that the public and state are being pushed into back-up insurer roles, and that the sources leave unanswered who actually pays farmers, ranchers, and the public when harms occur.",
+    "casey_key_evidence": [
+      "Authorities say they were not told about the discharges until November 29th, after they began on November 25th, and Chile's State Defence Council has filed a criminal complaint against the general manager and environmental manager alleging environmental crimes and incomplete information.",
+      "Canfor reported a $76.6-million operating loss, and ThinkPol estimated the two timber deals at about $50 million, suggesting the seller is raising cash while keeping its mills supplied.",
+      "The Los Bronces discharges left about 19 irrigation intakes closed across roughly 12,000 hectares, and the Pe\u00f1aflor mayor asked for a farmer compensation plan, but the sources do not name who would write that cheque."
+    ],
+    "resolution": "The hosts did not reach agreement on whether the operator or the state should carry the first dollar of costs, with Riley favouring operator liability by rule and state enforcement and Casey favouring operator-first-payment with the state acting only as a check. They agreed on the diagnosis that affected people lack a say in the terms and that a settled payer rule must exist before harm occurs, and they left the core question open.",
+    "topics_covered": [
+      "Los Bronces copper mine discharges and irrigation losses in Chile",
+      "Regulatory suspension power, reporting timelines, and criminal complaints against Anglo American",
+      "Canfor timber rights transfers to Lheidli T'enneh and Carrier Lumber and the share-in model",
+      "Cariboo open-range livestock losses and compensation schedules for ranchers",
+      "Who should be named as the payer in advance for resource-related harms"
     ]
   }
 }

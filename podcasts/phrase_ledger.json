@@ -1,14 +1,6 @@
 {
   "episodes": [
     {
-      "date": "2026-12-08",
-      "words": 4000,
-      "counts": {
-        "mainly": 2,
-        "nearly": 2
-      }
-    },
-    {
       "date": "2026-12-09",
       "words": 3538,
       "counts": {
@@ -166,15 +158,16 @@
       "counts": {
         "partly": 2
       }
+    },
+    {
+      "date": "2026-12-29",
+      "words": 3181,
+      "counts": {
+        "mainly": 2,
+        "whitefly": 2
+      }
     }
   ],
-  "burned": {
-    "nearly": {
-      "first_flagged": "2026-12-26",
-      "clean_streak": 2,
-      "rate_per_1k": 0.32,
-      "count": 23
-    }
-  },
-  "updated": "2026-12-28"
+  "burned": {},
+  "updated": "2026-12-29"
 }

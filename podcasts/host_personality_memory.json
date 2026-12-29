@@ -150,11 +150,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-25",
-        "clue": "structural-lens:x \u2014 Concedes Casey's point on Tassal's empty pens",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-26",
         "clue": "community-trust:+ Rathor's public admission gives residents something to work from",
         "occurrences": 1
@@ -165,8 +160,13 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-28",
-        "clue": "community-trust:+ \u2014 Listener choice should decide who counts",
+        "date": "2026-12-29",
+        "clue": "community-trust:+ \u2014 Insists on public say via Giddens approval",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-29",
+        "clue": "evidence-bar:~ \u2014 Regulator's own measurements reduce reliance on company claims",
         "occurrences": 1
       }
     ],
@@ -325,11 +325,6 @@
     "personality_clues": [
       {
         "date": "2026-10-31",
-        "clue": "community-trust:~ Says volunteer standing should stay separate from votes",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-10-31",
         "clue": "structural-lens:x Concedes stake differs from standing for students",
         "occurrences": 1
       },
@@ -404,9 +399,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-15",
-        "clue": "structural-lens:~ \u2014 fibre supply and buyers matter more than tariffs",
-        "occurrences": 1
+        "date": "2026-12-29",
+        "clue": "structural-lens:~ \u2014 Separates rancher loss from mine operator liability",
+        "occurrences": 2
       },
       {
         "date": "2026-12-28",
@@ -469,8 +464,13 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-28",
-        "clue": "funding-risk:+ \u2014 Warns SOCAN's damages claim may not be proven",
+        "date": "2026-12-29",
+        "clue": "funding-risk:+ \u2014 Questions whether compensation comes from ranchers or public",
+        "occurrences": 2
+      },
+      {
+        "date": "2026-12-29",
+        "clue": "evidence-bar:+ \u2014 Wants to know what protects jobs if prices stay down",
         "occurrences": 1
       }
     ],
