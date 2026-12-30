@@ -41,19 +41,10 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-10-01..2026-12-29) — 6 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-11-12..2026-12-30) — 6 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **Script generation failed in the primary and first fallback run but succeeded in the
-      second fallback.** The Generate episode script step failed after 92 seconds in both the
-      primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run
-      36840498673), causing both runs to conclude as failures. The same step succeeded in
-      Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state
-      what caused the failures or what changed between attempts. Check the error logs from runs
-      36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy
-      timeout or rate limit) or a code issue that the third attempt avoided by accident. (signal
-      `run-failed`; seen in 2 reviews, latest 2026-12-27)
 - [ ] **The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.**
       The script step degraded with one name lacking a pronunciation entry (Esk'et) on
       2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or
@@ -61,6 +52,13 @@ close one; it comes back only if the reviews raise it 2 more times._
       Closing this means adding the Esk'et entry to config/pronunciations.json and having the
       script step fail or flag, rather than pass through, any name with no mapping. (signal
       `degraded:script/pronunciation`; seen in 2 reviews, latest 2026-12-29)
+- [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
+      three deep dive lines still retold the roundup after polish, including the Arc A750
+      tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove
+      the overlap, so the same specific figures aired twice in one episode. The deep dive prompt
+      should be tightened so it does not re-explain roundup items, or a check should reject deep
+      dive sentences that repeat a roundup card's specific numbers before the script is
+      accepted. (signal `degraded:script/roundup-echo`; seen in 2 reviews, latest 2026-12-30)
 - [ ] **Fallback schedule fired alongside a successful primary, producing three attempts for one
       date.** On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet
       fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the

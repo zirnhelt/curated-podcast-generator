@@ -585,8 +585,8 @@
       "title": "Script generation failed in the primary and first fallback run but succeeded in the second fallback.",
       "detail": "The Generate episode script step failed after 92 seconds in both the primary run (1:05 AM Pacific, run 36834215592) and Fallback 1 (2:05 AM Pacific, run 36840498673), causing both runs to conclude as failures. The same step succeeded in Fallback 2 (3:05 AM Pacific, run 36846937721) in the same duration. The facts do not state what caused the failures or what changed between attempts. Check the error logs from runs 36834215592 and 36840498673 to identify whether the breakage was transient (a retry-worthy timeout or rate limit) or a code issue that the third attempt avoided by accident.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-10-01",
       "seen": [
         "2026-10-01",
@@ -864,18 +864,19 @@
       "title": "Deep dive lines repeat roundup card figures after the polish pass.",
       "detail": "On 2026-11-18, three deep dive lines still retold the roundup after polish, including the Arc A750 tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove the overlap, so the same specific figures aired twice in one episode. The deep dive prompt should be tightened so it does not re-explain roundup items, or a check should reject deep dive sentences that repeat a roundup card's specific numbers before the script is accepted.",
       "source": "review",
-      "status": "retired",
-      "occurrences": 1,
+      "status": "open",
+      "occurrences": 2,
       "first_seen": "2026-11-18",
       "seen": [
         "2026-11-18",
         "2026-12-09",
         "2026-12-10",
-        "2026-12-17"
+        "2026-12-17",
+        "2026-12-30"
       ],
       "signal": "degraded:script/roundup-echo",
-      "signal_seen": "2026-12-17",
-      "last_seen": "2026-12-17"
+      "signal_seen": "2026-12-30",
+      "last_seen": "2026-12-30"
     },
     {
       "id": "deep-dive-non-local-no-cariboo-angle",
@@ -1021,8 +1022,8 @@
       "title": "The script shipped 120 words under its 3400-word target after a single expand pass.",
       "detail": "The first draft came in at 2725 words against a 3400-word target and was sent back for one expand pass, which shipped at 3280 words. The gap of 120 words is inside what the facts call intended for a thin day, but the expand step has no second length check to confirm the target was reached. Closing this means deciding whether the target is a floor or a guide, and if a floor, adding a bounded second expand pass or a length check that fails the expansion when it lands below SHORT_EPISODE_WORDS.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-15",
       "seen": [
         "2026-12-15"
@@ -1122,8 +1123,8 @@
       "title": "The meta-moment segment degraded because the model refused the brief and the refusal was not caught as a non-dialogue reply.",
       "detail": "The reply was neither NONE nor a RILEY/CASEY dialogue, so the segment was dropped from the episode, and the reply began with a refusal stating the commit list named no specific shows, people or Nations. The brief asked for dialogue about changes that were largely internal such as logging, retries, budgets and file layout, which the commit list cannot supply convincingly. The facts do not say whether the brief or the commit context is the cause, so the closing change is to rewrite the meta-moment brief so it does not request material the commit list cannot provide, and to treat a refusal as an explicit skip rather than a malformed dialogue.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-27",
       "seen": [
         "2026-12-27"
@@ -1133,5 +1134,5 @@
       "last_seen": "2026-12-27"
     }
   ],
-  "updated": "2026-12-29"
+  "updated": "2026-12-30"
 }
