@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 import yaml
 
-__version__ = "1.0.5"
+__version__ = "1.0.6"
 
 ROOT = Path(__file__).resolve().parent
 EVOLUTION_DIR = ROOT / "evolution"
@@ -497,7 +497,7 @@ def retry_blocked(ledger: list[dict], knob: str, direction: int, today: date) ->
 
 
 # ── Evaluator ────────────────────────────────────────────────────────────────
-# Grades are {date, overall}; health rows are {date, failed, repair_minutes,
+# Grades are {date, overall, grader_version}; health rows are {date, failed, repair_minutes,
 # cost_per_episode}. Thresholds are the spec's (design §5).
 
 GRADE_FLOOR_DROP = 0.3          # points on the 1-5 scale
@@ -516,6 +516,27 @@ def baseline_window(series: list[dict], merged_at: date, excluded: set[date], da
     """The `days` before the merge day, minus days inside another change's window."""
     start = merged_at - timedelta(days=days)
     return [r for r in series if start <= _day(r) < merged_at and _day(r) not in excluded]
+
+
+GRADER_SERIES_DEFAULT = "1"   # rows written before grades.jsonl carried grader_version
+
+
+def grade_series(row: dict) -> str:
+    """The grader version a grade row was scored under; a row without one is series 1."""
+    v = row.get("grader_version")
+    return GRADER_SERIES_DEFAULT if v in (None, "") or isinstance(v, bool) else str(v)
+
+
+def same_series(grades: list[dict], merged_at: date, today: date) -> list[dict]:
+    """Only the rows of one grader series, so a rubric or input change never reads as a
+    quality jump or drop. The series is the newest graded row's after the merge (else the
+    newest before it); a baseline with none of that series leaves the change inconclusive."""
+    after = [r for r in grades if merged_at < _day(r) <= today]
+    pool = after or [r for r in grades if _day(r) <= merged_at]
+    if not pool:
+        return grades
+    current = grade_series(max(pool, key=_day))
+    return [r for r in grades if grade_series(r) == current]
 
 
 def _mean(values: list[float]) -> Optional[float]:
@@ -588,6 +609,7 @@ def decide(entry: dict, grades: list[dict], health: list[dict], grader_sd: float
     """
     merged = date.fromisoformat(str(entry["merged_at"])[:10])
     excluded = excluded or set()
+    grades = same_series(grades, merged, today)
     signal = entry.get("signal", "both")
     use_grade = signal in GRADE_SIGNALS
     use_health = signal in ("run_health", "both")
@@ -1295,7 +1317,6 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
         _atomic_write_text(HEALTH_PATH, "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n"
                                                 for r in health))
     grades = load_grades(env)
-    sd = grader_sd(grades)
     entries = current_entries(read_ledger(LEDGER_PATH))
     closed = []
     for entry in entries:
@@ -1305,11 +1326,13 @@ def evaluate(today: Optional[date] = None) -> list[dict]:
         conf = collect_confounders(repo, datetime.combine(merged, datetime.min.time(), timezone.utc), env,
                                    exclude=tuple(x for x in (entry.get("merge_sha"),) if x))
         excluded = _excluded_days(entries, entry["id"], env["measurement_days"])
-        verdict, reason = decide(entry, grades, health, sd, today, conf, excluded, env["measurement_days"])
+        series = same_series(grades, merged, today)   # the noise, baseline and after of one grader
+        verdict, reason = decide(entry, series, health, grader_sd(series), today, conf, excluded,
+                                 env["measurement_days"])
         if verdict == "continue":
             continue
-        base = _aggregate(baseline_window(grades, merged, excluded), baseline_window(health, merged, excluded))
-        after_rows = [r for r in grades if merged < _day(r) <= today]
+        base = _aggregate(baseline_window(series, merged, excluded), baseline_window(health, merged, excluded))
+        after_rows = [r for r in series if merged < _day(r) <= today]
         after = _aggregate(after_rows, [r for r in health if merged < _day(r) <= today])
         row = dict(entry, baseline=base, after=after, confounders=conf, reason=reason,
                    decided_at=_now_iso(), status="closed")

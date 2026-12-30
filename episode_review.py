@@ -1718,19 +1718,33 @@ def judge_storyboard_fidelity(plan: dict | None, script: str) -> dict | None:
 # meaningless (the weekly reviewer's model drifted twice in 2026). In shadow mode
 # each episode is graded twice; the pair difference is the grader's own noise,
 # which sets the revert threshold (evolution_policy.grader_sd).
+#
+# GRADER_VERSION names the series. Bump it whenever the rubric or the grader's
+# inputs change: every row carries it, and evolution_policy compares only rows of
+# one series (rows without it are series 1). Version 2 (2026-12-30) gives the
+# grader the night's source list and claim-check counts: series 1 saw only the
+# script and scored source_fidelity 3 on 17 of 26 nights whatever the sources said.
+# Change it only outside a measurement window, like GRADER_MODEL.
 
 GRADER_MODEL = "claude-haiku-5-5"
+GRADER_VERSION = 2
 GRADER_MAX_TOKENS = 600
 GRADER_SCRIPT_CHARS = 60000
+# The source list's cap (outlet and title lines). The claim-check line rides outside it.
+GRADER_SOURCES_CHARS = 4000
+GRADER_SOURCE_TITLE_CHARS = 160
 GRADES_FILE = Path("podcasts/grades.jsonl")
 TUNABLES_FILE = Path("evolution/tunables.yaml")
 GRADE_DIMENSIONS = ("mission", "source_fidelity", "theme_adherence", "rural_lens",
                     "host_differentiation", "show_values")
 _GRADER_RUBRIC = """You grade one episode script of Cariboo Signals, a daily two-host news show for
-the Cariboo region of rural British Columbia. Score each dimension 1-5 (5 best), as integers:
+the Cariboo region of rural British Columbia. You get the script and, in <sources>, the outlets
+and titles the run gave it, with a claim check that matched the script's claims against the
+source text. Score each dimension 1-5 (5 best), as integers:
 
 mission: helps a rural listener understand the day's stories and why they matter to them.
-source_fidelity: every claim is attributed to and supported by a named source; nothing invented.
+source_fidelity: claims are attributed to the listed sources and nothing is invented. Judge
+attribution against <sources>; take the claim check's counts as the evidence of support.
 theme_adherence: the deep dive serves the day's theme and the episode keeps to its segments.
 rural_lens: the stories are read through rural and Cariboo life, not a big-city default.
 host_differentiation: the two hosts hold distinct views and voices instead of agreeing in turn.
@@ -1745,19 +1759,83 @@ _GRADE_SCHEMA = {
 }
 
 
-def grade_episode(script: str, theme: str, client) -> dict | None:
-    """Six 1-5 scores plus their mean as `overall`, or None (no script, refusal, bad JSON)."""
+def _source_line(article: dict) -> str:
+    """One "outlet: title" line, the feed's "[Outlet] " prefix dropped, on one line and capped."""
+    title = " ".join(str(article.get("title") or "").split())
+    bracket = re.match(r"\[([^\]]{1,80})\]\s*", title)
+    outlet = " ".join(str(article.get("source") or "").split()) or (bracket.group(1) if bracket else "")
+    if bracket:
+        title = title[bracket.end():]
+    title = title[:GRADER_SOURCE_TITLE_CHARS]
+    return f"- {outlet[:80]}: {title}" if outlet else f"- {title}"
+
+
+def grader_sources(date: str) -> str:
+    """What the grader judges source_fidelity against: the night's aired sources and claim check.
+
+    Outlet and title only, no URLs or bodies, split into roundup and deep dive (an article the
+    citations mark `discussed: false` did not air and is left out), plus the deep dive's
+    answered research questions; capped at GRADER_SOURCES_CHARS. "" when the night has no
+    citations. Third-party text, so each line is flattened to one line.
+    """
+    segments = _citations_key(date, "segments", dict) or {}
+    groups: list[tuple[str, list[str]]] = []
+    for key, label in (("news_roundup", "Roundup"), ("deep_dive", "Deep dive")):
+        seg = segments.get(key) if isinstance(segments.get(key), dict) else {}
+        rows = [a for a in seg.get("articles") or [] if isinstance(a, dict) and a.get("discussed") is not False]
+        groups.append((label, [_source_line(a) for a in rows if a.get("title")]))
+    block = str((_citations_key(date, "research", dict) or {}).get("block") or "")
+    questions = [" ".join(q.split())[:GRADER_SOURCE_TITLE_CHARS]
+                 for q in re.findall(r"RESEARCH QUESTION:\s*(.+)", block)]
+    groups.append(("Deep-dive research questions answered from web lookups", [f"- {q}" for q in questions]))
+    claims = load_claims(date)
+    if not any(lines for _, lines in groups) and not claims:
+        return ""
+    out: list[str] = []
+    used = 0
+    for label, lines in groups:
+        if not lines:
+            continue
+        kept = []
+        for line in lines:
+            if used + len(line) + 1 > GRADER_SOURCES_CHARS:
+                break
+            kept.append(line)
+            used += len(line) + 1
+        if len(kept) < len(lines):
+            kept.append(f"- ({len(lines) - len(kept)} more not listed)")
+        out.append(f"{label}:\n" + "\n".join(kept))
+    if claims:
+        out.append(f"Claim check: {claims['checked']} claims checked, {claims['matched']} matched their "
+                   f"source, {claims['cleared']} supported in other words, {claims['fixed']} fixed from "
+                   f"the source, {claims['cut']} cut, {claims['left']} aired without support.")
+    else:
+        out.append("Claim check: not available tonight.")
+    return "\n\n".join(out)
+
+
+def grade_episode(script: str, theme: str, client, sources: str = "", cache: bool = False) -> dict | None:
+    """Six 1-5 scores plus their mean as `overall`, or None (no script, refusal, bad JSON).
+
+    `sources` is `grader_sources`' block. `cache` marks the whole prompt for caching, for a
+    night graded twice: the rubric alone is under Haiku 5.5's 512-token minimum, so a mark on
+    the system prompt cached nothing, and a lone pass would only pay the write premium.
+    """
     if not script:
         return None
+    listed = sources or "No source list was available tonight."
+    block: dict[str, Any] = {"type": "text",
+                             "text": f"Today's theme: {theme or 'unknown'}\n\n<sources>\n{listed}\n</sources>"
+                                     f"\n\n<script>\n{script[:GRADER_SCRIPT_CHARS]}\n</script>"}
+    if cache:
+        block["cache_control"] = {"type": "ephemeral"}
     try:
         resp = client.messages.create(
             model=GRADER_MODEL,
             thinking=thinking_off(GRADER_MODEL),
             max_tokens=GRADER_MAX_TOKENS,
-            system=[{"type": "text", "text": _GRADER_RUBRIC, "cache_control": {"type": "ephemeral"}}],
-            messages=[{"role": "user",
-                       "content": f"Today's theme: {theme or 'unknown'}\n\n<script>\n"
-                                  f"{script[:GRADER_SCRIPT_CHARS]}\n</script>"}],
+            system=_GRADER_RUBRIC,
+            messages=[{"role": "user", "content": [block]}],
             output_config=json_output_config(_GRADE_SCHEMA),
         )
         usage = getattr(resp, "usage", None)
@@ -1787,6 +1865,7 @@ def record_grade(date: str, theme: str, grades: list[dict], path: Path | None = 
         "weekday": datetime.strptime(date, "%Y-%m-%d").strftime("%A"),
         "theme": theme,
         "model": GRADER_MODEL,
+        "grader_version": GRADER_VERSION,
         "overall": round(first["overall"], 3),
         "dims": {d: first[d] for d in GRADE_DIMENSIONS if d in first},
         "n": len(grades),
@@ -1821,9 +1900,10 @@ def evolution_mode() -> str:
 def grade_and_record(date: str, theme: str, script: str, client) -> dict | None:
     """Grade the episode (twice in shadow mode) and record it. Never raises."""
     passes = 2 if evolution_mode() == "shadow" else 1
+    sources = grader_sources(date)
     grades = []
     for _ in range(passes):
-        g = grade_episode(script, theme, client)
+        g = grade_episode(script, theme, client, sources=sources, cache=passes > 1)
         if g is None:
             break
         grades.append(g)

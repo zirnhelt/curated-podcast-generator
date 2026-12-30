@@ -11,7 +11,7 @@ import evolution_policy as ev
 
 ROOT = Path(__file__).resolve().parent.parent
 # Bump together with super-rss-feed's copy; a mismatch means the copies diverged.
-SHARED_MODULE_VERSION = "1.0.5"
+SHARED_MODULE_VERSION = "1.0.6"
 
 
 @pytest.fixture
