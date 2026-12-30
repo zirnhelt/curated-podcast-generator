@@ -1300,6 +1300,10 @@ checked, as written (before any repair).
 is right; it is a first guess. Don't overlap this with the Sonnet 5.6 polish trial (operations.md), which
 is judged on source fidelity too.
 
+## The every-story Extract pass skips pages the free fetch read (2026-12-30)
+
+Since 12-24 the second Kagi Extract pass read every final roundup story's page for the claim check: 18-20 pages a night where 5 had been usual. About 14 a night came back "read" but not "used": no longer than the body the story already held, because the free fetch had read the same page. That fetch kept only 2,000 characters as the body and threw the rest away. It now keeps the page's prose to `CLAIM_SOURCE_CHARS` as `_page_text`, and the every-story pass skips a story whose free prose reaches `KAGI_SKIP_FREE_PROSE_CHARS` (1,500): the claim check reads the same page either way. The thin-story pass and Kagi News clusters (never free-fetched) are unchanged. A claim fix credits Kagi only when Kagi's own page was there (`_page_via_kagi`), not any `_page_text`. Pages whose upstream excerpt came from super-rss-feed's own Extract are not skipped: the feed doesn't mark them, and the excerpt is cut at 2,000 characters.
+
 ## A borrowed focus never repeats the fortnight's deep dive (2026-12-29, the producer's call on that day's note)
 
 On 2026-12-29 a 30-outlet story on Chile's Mapocho pollution moved a Tourism & the Outdoor

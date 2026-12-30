@@ -151,6 +151,22 @@ class TestTTSDurationRetry:
         assert client.audio.speech.calls == 2
         assert _duration_of(out) == 4000
 
+    def test_silent_longer_retry_falls_back_to_the_first_take(self, monkeypatch, tmp_path):
+        # A short first take's retry came back longer and silent: it used to be
+        # kept on length alone, shipping dead air the first-take check exists
+        # to stop.
+        monkeypatch.setattr(pg, "_RUN_SEGMENTS", [])
+        client = FakeClient([(4000, AUDIBLE_DBFS), (8000, SILENT_DBFS)])
+        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+
+        out = tmp_path / "seg.mp3"
+        pg.generate_tts_for_segment(TEXT, "riley", str(out))
+
+        assert client.audio.speech.calls == 2
+        kept = FakeAudioSegmentCls.from_mp3(str(out))
+        assert len(kept) == 4000 and kept.max_dBFS == AUDIBLE_DBFS
+        assert any(r["name"] == "render/tts-silent-retry" for r in pg._RUN_SEGMENTS)
+
     def test_speed_multiplier_scales_expected_duration(self, monkeypatch, tmp_path):
         # speed=1.1 means ~10% shorter audio is expected and should not
         # itself trip the "possible word omission" retry.
