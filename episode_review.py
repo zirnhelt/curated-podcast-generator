@@ -1895,7 +1895,7 @@ def evolution_section(today: Any) -> str:
 _PRICE_CONSTANTS = {
     ("podcast", "anthropic"): "podcast_generator._CLAUDE_PRICES",
     ("podcast", "openai"): "podcast_generator._OPENAI_TTS_USD_PER_M_CHARS",
-    ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT",
+    ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT and _BRAVE_ANSWERS_USD",
     ("podcast", "kagi"): "podcast_generator._FLAT_USD_PER_UNIT",
     ("curator", "anthropic"): "super-rss-feed api_usage.HAIKU_PRICING",
 }

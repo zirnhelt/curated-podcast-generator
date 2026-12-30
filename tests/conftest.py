@@ -172,3 +172,18 @@ def _storyboard_in_real_time(monkeypatch):
 def _producer_address(monkeypatch):
     """The producer's address comes from the PRODUCER_EMAILS secret; tests use a placeholder."""
     monkeypatch.setenv("PRODUCER_EMAILS", "producer.test@gmail.com")
+
+
+@pytest.fixture(autouse=True)
+def _fresh_lookup_reuse(monkeypatch):
+    """Start every test with no research results, free-fetch prose or reuse counts.
+
+    Fact resolution reuses what an earlier research search returned, and the Kagi
+    pass skips a page the free fetch read: a result left over from another test
+    would answer a question, or skip a page, that the test meant to pay for.
+    """
+    import podcast_generator
+
+    monkeypatch.setattr(podcast_generator, "_RESEARCH_RESULTS", {})
+    monkeypatch.setattr(podcast_generator, "_FREE_FETCH_PROSE", {})
+    monkeypatch.setattr(podcast_generator, "_LOOKUPS_REUSED", {})

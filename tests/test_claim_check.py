@@ -250,6 +250,68 @@ def test_every_story_is_read_once_and_a_cluster_keeps_its_body(pg, monkeypatch):
     assert kite["_body"] == "y" * 450 and kite["_page_text"].startswith("The regional")
 
 
+def _free_page(pg, monkeypatch, prose):
+    """The free fetch reads *prose* as the page's own paragraphs; Kagi records each page sent."""
+    html = "".join(f"<p>{sentence}</p>" for sentence in prose)
+    monkeypatch.setattr(pg, "_fetch_page_html", lambda url: html if "free" in url else "")
+    monkeypatch.setenv("KAGI_API_KEY", "k")
+    sent = []
+
+    def post(url, **kw):
+        page = kw["json"]["pages"][0]["url"]
+        sent.append(page)
+        return SimpleNamespace(raise_for_status=lambda: None,
+                               json=lambda: {"data": [{"url": page, "markdown": STORY}]})
+    monkeypatch.setattr(pg.requests, "post", post)
+    return sent
+
+
+def test_a_page_the_free_fetch_read_is_not_paid_for_again(pg, monkeypatch):
+    """Dec 25-30: the every-story pass sent 18-20 pages a night, ~14 no longer than the body."""
+    long_page = [f"Sentence {i} of the council story says the board met and voted on it." for i in range(60)]
+    sent = _free_page(pg, monkeypatch, long_page)
+    read = {"title": "R", "url": "https://free.test/r"}
+    other = {"title": "O", "url": "https://other.test/o", "_body": "x" * 450}
+    pg._enrich_articles_with_body([read, other], use_brave=False)
+    assert len(read["_body"]) == 2000 and len(read["_page_text"]) > 3000  # the whole page, not the body
+    pg._extract_roundup_stories([read, other], every=True)
+    assert sent == ["https://other.test/o"]
+    assert pg._LOOKUPS_REUSED == {"kagi-extract": 1}
+    assert "Sentence 59" in pg._claim_story(read).text  # the claim check reads past the body
+    assert "_page_via_kagi" not in read and other["_page_via_kagi"] is True
+
+
+def test_a_short_free_page_is_still_read_by_kagi(pg, monkeypatch):
+    short_page = ["The board met on Tuesday and voted to fund the new fire hall for the district."] * 5
+    sent = _free_page(pg, monkeypatch, short_page)
+    story = {"title": "S", "url": "https://free.test/s"}
+    pg._enrich_articles_with_body([story], use_brave=False)
+    assert 200 < len(story["_page_text"]) < pg.KAGI_SKIP_FREE_PROSE_CHARS
+    pg._extract_roundup_stories([story], every=True)
+    assert sent == ["https://free.test/s"] and story["_page_text"].startswith("The regional")
+    assert pg._LOOKUPS_REUSED == {}
+
+
+def test_the_thin_pass_is_unchanged_by_free_prose(pg, monkeypatch):
+    sent = _free_page(pg, monkeypatch, [])
+    thin = {"title": "T", "url": "https://x.test/t", "_page_text": "p" * 2000}
+    pg._extract_roundup_stories([thin])
+    assert sent == ["https://x.test/t"]
+
+
+@pytest.mark.parametrize("via_kagi, credited", [(False, False), (True, True)])
+def test_a_fix_credits_kagi_only_when_its_page_was_there(pg, degraded, monkeypatch, via_kagi, credited):
+    reply_with(pg, monkeypatch, {"verdicts": [
+        {"id": 0, "verdict": "fix", "replacement": "Mayor Ron Paull backed it."},
+        {"id": 1, "verdict": "supported", "replacement": ""},
+        {"id": 2, "verdict": "cut", "replacement": ""}]})
+    stories = [dict(article(FIRE), _page_text=FIRE.text), article(SCHOOL)]
+    if via_kagi:
+        stories[0]["_page_via_kagi"] = True
+    pg.check_claims(SCRIPT, stories, [], theme="Arts", today="2026-12-24")
+    assert pg._KAGI_EXTRACT_STATE["used"] is credited
+
+
 def test_the_fact_check_sees_what_the_writer_saw(pg):
     body = "z" * 1100 + " Walt Cobb"
     assert "Walt Cobb" in pg._build_verified_sources([{"title": "A", "summary": "s", "_body": body}], [])
