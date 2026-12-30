@@ -514,6 +514,13 @@ _MEANS: dict[str, str] = {
     "youtube_status": ("YouTube's own report on the video this run uploaded, asked after the "
                        "upload. ok = processed and watchable; processing = not finished, not a "
                        "fault; failed or missing = nobody can watch it."),
+    "runs": ("every workflow run that started today, one per ladder rung. The Worker "
+             "dispatches every rung and the cron backstop runs regardless, so later rungs "
+             "always start and exit green. generated = true marks the one run that made the "
+             "episode; stood_down = true means that run's generate job was skipped because "
+             "the episode already existed, which is by design, not a second build. Only a "
+             "run with generated = false and stood_down = false that is not a failure ran "
+             "the generate job a second time."),
     # Raised as a lost-articles problem on five nights before this was here.
     "roundup_dropped": ("stories cut from the roundup pool by the airtime budget "
                         "(NEWS_ROUNDUP_COUNT). By design: the pool is larger than one segment "
@@ -601,6 +608,14 @@ def _scrub_html(fragment: str) -> str:
 # Rendering
 # ---------------------------------------------------------------------------
 
+def _run_outcome(run: dict) -> str:
+    """The run's conclusion, saying when a green rung only stood down."""
+    outcome = run.get("conclusion") or run.get("status") or "—"
+    if run.get("stood_down") and run.get("conclusion") == "success":
+        return f"{outcome} (stood down: episode already made)"
+    return outcome
+
+
 def render_run_table(runs: list[dict]) -> str:
     if not runs:
         return ""
@@ -609,7 +624,7 @@ def render_run_table(runs: list[dict]) -> str:
         late = f"{r['minutes_late']:+d} min" if r.get("minutes_late") is not None else "—"
         rows.append(
             f"<tr><td>{escape(r['trigger'])}</td><td>{escape(r['created'])}</td>"
-            f"<td>{late}</td><td>{escape(r.get('conclusion') or r.get('status') or '—')}</td></tr>")
+            f"<td>{late}</td><td>{escape(_run_outcome(r))}</td></tr>")
     return ("<h3>The day's triggers</h3>\n<table>\n"
             "<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n"
             f"<tbody>\n{chr(10).join(rows)}\n</tbody>\n</table>")
@@ -1895,7 +1910,7 @@ def evolution_section(today: Any) -> str:
 _PRICE_CONSTANTS = {
     ("podcast", "anthropic"): "podcast_generator._CLAUDE_PRICES",
     ("podcast", "openai"): "podcast_generator._OPENAI_TTS_USD_PER_M_CHARS",
-    ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT",
+    ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT and _BRAVE_ANSWERS_USD",
     ("podcast", "kagi"): "podcast_generator._FLAT_USD_PER_UNIT",
     ("curator", "anthropic"): "super-rss-feed api_usage.HAIKU_PRICING",
 }
@@ -2920,9 +2935,28 @@ def _generating_run(session: requests.Session, runs: list[dict]) -> dict | None:
     """
     ordered = ([r for r in runs if r.get("conclusion") == "success"]
                + [r for r in reversed(runs) if r.get("conclusion") == "failure"])
-    chosen = next((r for r in ordered if _job_ran(session, r["run_id"])), None)
-    if chosen:
-        chosen["generated"] = True
+    ran: dict[int, bool] = {}
+
+    def job_ran(run: dict) -> bool:
+        ran[run["run_id"]] = _job_ran(session, run["run_id"])
+        return ran[run["run_id"]]
+
+    chosen = next((r for r in ordered if job_ran(r)), None)
+    # Every run says whether it made the episode, and a finished one whether its
+    # generate-podcast job stood down: unmarked, three green rungs read to the
+    # narrative as three builds (2026-12-29).
+    for r in runs:
+        r["generated"] = r is chosen
+        if r is chosen or r.get("conclusion") not in ("success", "failure"):
+            continue
+        if r["run_id"] not in ran:
+            try:
+                job_ran(r)
+            except requests.RequestException as exc:
+                # ponytail: an unread rung stays unlabelled rather than costing the review its log
+                print(f"  ⚠️  Run {r['run_id']}: jobs unreadable ({exc}) — left unlabelled")
+                continue
+        r["stood_down"] = not ran[r["run_id"]]
     return chosen
 
 
