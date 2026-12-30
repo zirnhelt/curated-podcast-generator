@@ -892,6 +892,31 @@ class TestServiceSpend:
         assert payload["usd"]["openai-tts"] == 60.0
         assert payload["usd"]["brave-search"] == 0.005
 
+    def test_answers_is_priced_on_its_query_fee_plus_tokens(self, monkeypatch):
+        """$4/1000 queries plus $5 per million tokens; the flat $0.041 only without usage."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_api_call_counts", {})
+        monkeypatch.setattr(pg, "_api_input_token_totals", {})
+        monkeypatch.setattr(pg, "_api_cost_by_service", {})
+        assert pg._service_usd("brave-answers", "tokens", 7400) == pytest.approx(0.041)
+        assert pg._service_usd("brave-answers", "tokens", 2000) == pytest.approx(0.014)
+        assert pg._service_usd("brave-answers", "tokens", 0) == pytest.approx(0.041)
+        pg._log_api_call("brave-answers", "tokens", 2000)
+        pg._log_api_call("brave-answers", "tokens", 0)
+        assert pg._api_call_counts["brave-answers"] == 2
+        assert pg._api_cost_by_service["brave-answers"] == pytest.approx(0.055)
+
+    def test_reused_lookups_are_reported_and_the_review_still_parses(self, monkeypatch):
+        import episode_review
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_api_call_counts", {"claude": 1})
+        assert "reused" not in pg._format_daily_cost_summary()
+        monkeypatch.setattr(pg, "_LOOKUPS_REUSED", {"kagi-extract": 9, "brave-answers": 2})
+        summary = pg._format_daily_cost_summary()
+        assert summary.endswith("💰 Lookups reused, not paid for: brave-answers 2, kagi-extract 9")
+        facts = episode_review.scan_log(summary)
+        assert facts["spend"][1] == "{'claude': 1}" and facts["spend_usd"]
+
     def test_unknown_tts_model_is_uncosted_not_zero_priced_wrongly(self, monkeypatch):
         import podcast_generator as pg
         monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
@@ -8411,6 +8436,85 @@ class TestScriptQuestionAnswers:
         monkeypatch.setattr(pg, "message_text", lambda r: '{"queries": []}')
         pg._resolve_script_questions_with_brave("**RILEY:** Hello.", "key", _Client())
         assert "Tesla" not in seen["prompt"] and "e.g." not in seen["prompt"].split("SCRIPT:")[0].split("Give at most")[1]
+
+    @staticmethod
+    def _detect(monkeypatch, queries):
+        import json
+        import podcast_generator as pg
+        resp = type("R", (), {"usage": None})()
+        monkeypatch.setattr(pg, "api_retry", lambda fn: resp)
+        monkeypatch.setattr(pg, "message_text", lambda r: json.dumps({"queries": queries}))
+        asked = []
+        monkeypatch.setattr(pg, "_brave_summarize", lambda q: asked.append(q) or "A paid answer.")
+        monkeypatch.setattr(pg, "_brave_deep_dive_rate_limit", lambda *a, **k: [])
+        return asked
+
+    def test_a_question_the_research_already_searched_is_not_asked_again(self, monkeypatch):
+        """2026-12-26: the mayor's letter was asked of Answers after the research
+        pass had searched it with nearly the same words."""
+        import podcast_generator as pg
+        monkeypatch.setitem(pg._RESEARCH_RESULTS,
+                            "Williams Lake Mayor Surinderpal Rathor character reference Jasbir Singh "
+                            "Pawar resignation calls", "Rathor wrote a character reference in 2025.")
+        repeat = "Williams Lake mayor Surinderpal Rathor letter Jasbir Singh Pawar sentencing"
+        fresh = "Quesnel Central Mountain Air five-year agreement Quesnel Regional Airport terms"
+        script = ("**RILEY:** Williams Lake mayor Surinderpal Rathor wrote a letter for Jasbir Singh "
+                  "Pawar before sentencing. Quesnel signed a five-year agreement with Central Mountain "
+                  "Air for Quesnel Regional Airport. What are the terms?")
+        asked = self._detect(monkeypatch, [repeat, fresh])
+        out = pg._resolve_script_questions_with_brave(script, "key", object())
+        assert asked == [fresh]
+        assert f"Q: {repeat}\nResearch (tonight's pass): Rathor wrote a character reference" in out
+        assert "Answer: A paid answer." in out
+        assert pg._LOOKUPS_REUSED == {"brave-answers": 1}
+        assert [r["query"] for r in pg._RESEARCH_LOG if r.get("kind") == "question"][-1:] == [fresh]
+
+    def test_a_fact_the_research_block_states_is_not_asked(self, monkeypatch):
+        """2026-12-27: the Global Burden of Disease figures were in the block already."""
+        import podcast_generator as pg
+        block = ("PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n\n"
+                 "RESEARCH QUESTION: How solid is the claim that infectious-disease deaths are falling?\n"
+                 "Findings: The analysis covers 101 pathogens. The figures come from the Global Burden "
+                 "of Disease Study 2023, published in The Lancet Infectious Diseases. They were "
+                 "responsible for 18.3 million deaths in 2023, down from 20.5 million in 1990.\n")
+        query = "Global Burden of Disease infectious disease deaths 2023 Lancet Infectious Diseases 18.3 million"
+        script = ("**CASEY:** The Global Burden of Disease study in the Lancet Infectious Diseases says "
+                  "infectious disease deaths hit 18.3 million in 2023. How many in 1990?")
+        asked = self._detect(monkeypatch, [query])
+        out = pg._resolve_script_questions_with_brave(script, "key", object(), research_block=block)
+        assert asked == []
+        assert out == (f"Q: {query}\nResearch (tonight's pass): The figures come from the Global "
+                       "Burden of Disease Study 2023, published in The Lancet Infectious Diseases. They "
+                       "were responsible for 18.3 million deaths in 2023, down from 20.5 million in 1990.")
+
+    def test_question_lines_sources_and_short_queries_never_answer(self):
+        import podcast_generator as pg
+        query = "Deezer survey 97 percent listeners cannot tell AI-generated music"
+        block = ("RESEARCH QUESTION: Can 97 percent of Deezer survey listeners tell AI-generated music?\n"
+                 "Sources: https://example.test/deezer-survey-97-percent-listeners-cannot-tell-ai-generated-music\n")
+        assert pg._answer_from_research(query, block) == ""
+        assert pg._answer_from_research("Deezer price", "Deezer price is $11.") == ""  # too few words to tell
+        pg._RESEARCH_RESULTS["Deezer survey listeners AI music"] = "Search result."
+        assert pg._answer_from_research(query, "") == ""  # 4 of 9 words: under the share
+
+    def test_research_searches_keep_what_they_returned(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setenv("BRAVE_SEARCH_API_KEY", "key")
+        monkeypatch.setattr(pg, "_brave_deep_dive_open", lambda: True)
+        monkeypatch.setattr(pg, "_brave_deep_dive_rate_limit", lambda *a, **k: [
+            {"title": "T", "description": "Snippet.", "url": "https://x.test/a"}])
+        monkeypatch.setattr(pg, "_brave_summarize", lambda q: "Synthesized.")
+        hits = pg._web_search_tool_executor({"query": "mill closure jobs"})
+        answer = pg._web_search_tool_executor({"query": "mill closure date", "mode": "answer"})
+        assert pg._web_search_tool_executor({"query": ""}) == "Web search is not available."
+        assert pg._RESEARCH_RESULTS == {"mill closure jobs": hits, "mill closure date": answer}
+        assert answer == "Synthesized." and "Snippet." in hits
+
+    def test_both_polish_paths_hand_over_the_research_block(self):
+        from pathlib import Path
+        src = (Path(__file__).resolve().parent.parent / "podcast_generator.py").read_text()
+        assert "research_block=brave_context" in src
+        assert "research_block=research_insights" in src
 
     def test_question_limit_fits_the_answers_budget(self):
         import podcast_generator as pg
