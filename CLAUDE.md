@@ -28,7 +28,7 @@ The values behind both curators (this show and `super-rss-feed`) are in
 > | 6650–8725 | Feed fetch, roundup curation and sequencing, deep-dive selection | `fetch_podcast_feed`, `_sequence_roundup`, `pick_cariboo_deep_dive`, `select_deep_dive_from_feed` |
 > | 8725–9720 | Phrase ledger, script scoring, citations | `load_phrase_ledger`, `score_script`, `generate_citations_file` |
 > | 9720–10485 | Storyboard and script writing | `storyboard_script`, `apply_storyboard_order`, `generate_podcast_script` |
-> | 10485–11375 | Pacing, segment parsing, OpenAI TTS | `parse_script_into_segments`, `generate_tts_for_segment` |
+> | 10485–11375 | Pacing, segment parsing, per-turn TTS (Chirp, OpenAI) | `parse_script_into_segments`, `generate_tts_for_segment` |
 > | 11375–12000 | Meta Moment, territory check | `generate_meta_moment_text`, `scrub_territory_claims` |
 > | 12000–12940 | Audio assembly, R2 | `generate_audio_from_script`, `sync_site_to_r2` |
 > | 12940–13630 | Transcripts, RSS, script file | `generate_podcast_rss_feed`, `save_script_to_file` |
@@ -117,7 +117,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 4. Cluster same-story articles; super-cycle routing (release matured held articles, hold off-theme ones for their day); select roundup stories and deep-dive articles
 5. Claude storyboards the roundup and deep dive (`storyboard_script`), writes the two-host script to that plan, then polishes it (a discarded polish airs the draft and `degrade()`s `script/polish`; the outcome is `episode.models.polish`). Length rules: `.claude/rules/operations.md`. Then `check_claims` matches every roundup and deep-dive figure, date, name and quote to its source (`claim_check.py`, `.claude/rules/curation.md`)
 6. Write citations JSON and every memory/state file; save the script to `podcasts/podcast_script_{date}_{theme}.txt` — **end of the script stage**; the workflow commits here
-7. OpenAI TTS renders each speaker turn in parallel
+7. Google Chirp 3 HD renders each speaker turn (OpenAI is the fallback until it shuts down 2027-01-06)
 8. pydub assembles: cold open (before the music) → intro → welcome → interval → news roundup → interval → deep dive → outro
 9. Transcript + RSS entry, commit, deploy to `gh-pages`
 
@@ -206,7 +206,7 @@ Tuning changes inside a defined envelope merge on their own, are measured, and r
 | `operations.md` | `podcast_generator.py`, `episode_review.py`, `config_loader.py`, `.github/`, `cloudflare/` | [operations.md](docs/decisions/operations.md) |
 | `curation.md` | `podcast_generator.py`, `dedup_articles.py`, `claim_check.py`, `cohere_enrichment.py`, theme/cycle/feed config | [curation.md](docs/decisions/curation.md) |
 | `editorial-voice.md` | `podcast_generator.py`, `weekly_anchor.py`, `native_land.py`, `email_ingest.py`, `standing_notes.py`, prompt/host/tell config | [editorial-voice.md](docs/decisions/editorial-voice.md) |
-| `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `pronunciations.json` | [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |
+| `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `pronunciations.json` | [chirp-tts.md](docs/decisions/chirp-tts.md), [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |
 | `api-cost.md` | `podcast_generator.py`, `episode_review.py`, `review_scripts.py`, `standing_notes.py`, `config_loader.py`, workflows | [operations.md](docs/decisions/operations.md) |
 | `configuration.md` | `config/`, `config_loader.py`, `podcasts/` | — |
 | `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `generate_bespoke.py`, `seed.py`, `psa_selector.py` | — |

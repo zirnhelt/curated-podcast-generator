@@ -1050,6 +1050,8 @@ _SPEECH_RATE_FITS = {
     "tts-1": (369, 642),
     "tts-1-hd": (369, 642),
     "gpt-4o-mini-tts": (372, 660),
+    # One episode's takes (2026-12-30) fit 337/57 on the deep dive and 410/1748
+    # on the news; tts-1's row falls between them. Provisional: refit after ten.
     "chirp3-hd": (369, 642),
 }
 _BORROWED_SPEECH_RATE_FIT = _SPEECH_RATE_FITS["tts-1"]
