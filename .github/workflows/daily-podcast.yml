@@ -379,13 +379,16 @@ jobs:
             podcasts/native_land_cache.json
 
       # Not fatal: a missed push can let one email air twice; failing here would
-      # cost the whole episode before render.
-      - name: Commit the email queue to curator-data
+      # cost the whole episode before render. claims_left.json is the claim check's
+      # left claims with their text: private, so it never rides the public commit.
+      - name: Commit the email queue and left claims to curator-data
         uses: ./.github/actions/commit-push
         with:
           working-directory: _data
-          message: Mark used emails - ${{ steps.stamp.outputs.date }} [skip ci]
-          paths: podcasts/email_queue.json
+          message: Mark used emails, record left claims - ${{ steps.stamp.outputs.date }} [skip ci]
+          paths: |
+            podcasts/email_queue.json
+            podcasts/claims_left.json
 
       # The audio half is three steps, not one. They fail for different reasons
       # — back-catalogue TTS, today's TTS, and publishing surfaces (R2

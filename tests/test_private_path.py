@@ -115,6 +115,22 @@ def test_queue_never_committed_or_deployed_publicly():
                     assert '_data' in line, (wf, name, line)
 
 
+LEFT_CLAIMS = 'podcasts/claims_left.json'
+
+
+def test_left_claims_are_git_ignored_and_committed_only_to_curator_data():
+    """The claim check's left claims carry their text (2026-12-29): private only."""
+    assert subprocess.run(['git', 'check-ignore', '-q', '--no-index', LEFT_CLAIMS], cwd=REPO).returncode == 0
+    staged = []
+    for wf, name, job in _jobs():
+        for step in job.get('steps', []):
+            w = step.get('with') or {}
+            if 'commit-push' in str(step.get('uses', '')) and 'claims_left' in str(w.get('paths', '')):
+                staged.append((wf, w.get('working-directory')))
+            assert 'claims_left' not in str(step.get('run', '')), (wf, name, step.get('name'))
+    assert staged == [('daily-podcast.yml', '_data')]
+
+
 def test_review_scripts_step_uses_private_token():
     found = False
     for wf, name, job in _jobs():
