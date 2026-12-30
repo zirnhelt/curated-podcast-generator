@@ -162,6 +162,52 @@ def test_rows_never_repeat_an_unsupported_claim():
     assert "Lenardon" not in json.dumps(counts) and counts["rows"][0]["outcome"] == "cut"
 
 
+def test_a_roundup_fix_may_not_borrow_a_neighbouring_storys_name():
+    """The model sees SCHOOL to spot a misplaced turn; its name can't fix FIRE's sentence."""
+    r = check()
+    assert r.mismatches[0].stories == [FIRE, SCHOOL] and r.mismatches[0].own == 1
+    out, counts = cc.apply_verdicts(SCRIPT, r, {
+        0: {"verdict": "fix", "replacement": "Cheryl Lenardon backed it."}}, cut_max=5)
+    assert out == SCRIPT and counts["fixed"] == 0
+    out, counts = cc.apply_verdicts(SCRIPT, r, {
+        0: {"verdict": "fix", "replacement": "Mayor Ron Paull backed it."}}, cut_max=5)
+    assert counts["fixed"] == 1
+
+
+def test_a_deep_dive_fix_may_use_any_of_the_days_sources():
+    script = "**DEEP DIVE**\n\n**RILEY:** That hall got the nod from Mayor Walt Cobb."
+    r = cc.find_mismatches(script, [FIRE, SCHOOL], [])
+    assert r.mismatches[0].own is None
+    _, counts = cc.apply_verdicts(script, r, {
+        0: {"verdict": "fix", "replacement": "That hall got the nod from Mayor Ron Paull."}}, cut_max=5)
+    assert counts["fixed"] == 1
+
+
+@pytest.mark.parametrize("verdicts, cut_max, reasons", [
+    ({}, 5, {"no_verdict": 3}),
+    ({0: {"verdict": "fix", "replacement": "Mayor Walt Cobb backed it."}}, 5,
+     {"fix_rejected": 1, "no_verdict": 2}),
+    ({i: {"verdict": "cut"} for i in range(3)}, 2, {"cut_limit": 3}),
+])
+def test_every_left_claim_has_a_reason_code(verdicts, cut_max, reasons):
+    _, counts = cc.apply_verdicts(SCRIPT, check(), verdicts, cut_max=cut_max)
+    assert counts["left_reasons"] == reasons
+    assert sum(reasons.values()) == counts["left"]
+    assert {r["reason"] for r in counts["rows"] if r["outcome"] == "left"} == set(reasons)
+    assert "Lenardon" not in json.dumps(counts["left_reasons"])
+
+
+def test_a_lead_sentence_left_is_coded():
+    script = "**NEWS ROUNDUP**\n\n**CASEY:** Quesnel council approved a $9 million fire hall. Mayor Ron Paull backed it."
+    _, counts = cc.apply_verdicts(script, check(script), {0: {"verdict": "cut"}}, cut_max=5)
+    assert counts["left_reasons"] == {"lead_sentence": 1}
+
+
+def test_nothing_left_records_no_reasons():
+    _, counts = cc.apply_verdicts(SCRIPT, check(), {i: {"verdict": "supported"} for i in range(3)}, cut_max=5)
+    assert counts["left_reasons"] == {} and all("reason" not in r for r in counts["rows"])
+
+
 # --- The pass in podcast_generator ---------------------------------------------
 
 STORY = "The regional district board voted to fund the new fire hall on Tuesday. " * 10
@@ -250,6 +296,22 @@ def test_every_story_is_read_once_and_a_cluster_keeps_its_body(pg, monkeypatch):
     assert kite["_body"] == "y" * 450 and kite["_page_text"].startswith("The regional")
 
 
+def test_the_judge_reads_research_past_the_old_cap(pg, monkeypatch):
+    calls = reply_with(pg, monkeypatch, {"verdicts": []})
+    extra = "x" * 9000 + " DEEP DIVE RESEARCH TAIL"
+    pg.check_claims(SCRIPT, [article(FIRE), article(SCHOOL)], [], extra=extra, today="2026-12-24")
+    assert "DEEP DIVE RESEARCH TAIL" in calls[0]["messages"][0]["content"]
+    assert pg.CLAIM_EXTRA_CHARS == 24000
+
+
+def test_the_stage_puts_the_deep_dive_research_first(pg):
+    import inspect
+    src = inspect.getsource(pg.run_script_stage)
+    call = src[src.index("script, claims = check_claims("):]
+    call = call[:call.index("active_thought_seeds")]
+    assert call.index("brave_context") < call.index("additional_research")
+
+
 def test_the_fact_check_sees_what_the_writer_saw(pg):
     body = "z" * 1100 + " Walt Cobb"
     assert "Walt Cobb" in pg._build_verified_sources([{"title": "A", "summary": "s", "_body": body}], [])
@@ -278,3 +340,11 @@ def test_the_score_sits_beside_the_grade_and_never_in_it(tmp_path):
     assert scored.pop("claims") == {"score": 97.0, "checked": 200, "matched": 180, "cleared": 14,
                                     "fixed": 3, "cut": 2, "left": 1}
     assert scored == plain
+
+
+def test_the_grade_row_carries_left_reason_counts_only(tmp_path):
+    import episode_review as er
+    claims = {**CLAIMS, "left_reasons": {"fix_rejected": 1},
+              "rows": [{"story": "Fire hall", "kinds": ["name"], "outcome": "left", "reason": "fix_rejected"}]}
+    row = er.claim_score(claims)
+    assert row["left_reasons"] == {"fix_rejected": 1} and "rows" not in row

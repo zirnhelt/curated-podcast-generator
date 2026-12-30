@@ -8788,6 +8788,84 @@ class TestRoundupEchoes:
             assert "we mentioned up top" in prompt
 
 
+class TestRoundupEchoRepair:
+    """After polish an echo used to only degrade. One Haiku call now rewrites the
+    echoing sentences, and the result airs only when the echo count drops."""
+
+    SCRIPT = TestRoundupEchoes.SCRIPT
+    ECHO = "Researchers followed 87,577 adults who wore wrist devices that measured light."
+    CALLBACK = "That light study we mentioned up top makes the case for long records."
+
+    def _reply(self, monkeypatch, rewrites=None, error=None, stop="end_turn"):
+        import podcast_generator as pg
+        calls, rows = [], []
+
+        def send(client, **kw):
+            calls.append(kw)
+            if error:
+                raise error
+            return _response(stop, [_text_block(json.dumps({"rewrites": rewrites or []}))])
+        monkeypatch.setattr(pg, "get_anthropic_client", lambda: MagicMock())
+        monkeypatch.setattr(pg, "send_claude", send)
+        monkeypatch.setattr(pg, "api_retry", lambda f: f())
+        monkeypatch.setattr(pg, "_log_claude_usage", lambda r: None)
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: rows.append(name))
+        return calls, rows
+
+    def test_only_the_echoing_sentence_changes(self, monkeypatch):
+        import podcast_generator as pg
+        calls, rows = self._reply(monkeypatch, [{"n": 1, "text": self.CALLBACK}])
+        echoes = pg.find_roundup_echoes(self.SCRIPT)
+        out, left = pg.repair_roundup_echoes(self.SCRIPT, echoes)
+        assert out == self.SCRIPT.replace(self.ECHO, self.CALLBACK)
+        assert left == 0 and rows == []
+        (call,) = calls
+        assert call["model"] == pg.HAIKU_MODEL
+        assert call["thinking"] == pg.thinking_off(pg.HAIKU_MODEL)
+        assert call["max_tokens"] == pg.ROUNDUP_ECHO_REPAIR_MAX_TOKENS
+        assert self.ECHO in call["messages"][0]["content"]
+
+    def test_a_rewrite_that_still_retells_is_not_kept(self, monkeypatch):
+        import podcast_generator as pg
+        self._reply(monkeypatch, [{"n": 1, "text": "They followed 87,577 adults with wrist devices."}])
+        echoes = pg.find_roundup_echoes(self.SCRIPT)
+        assert pg.repair_roundup_echoes(self.SCRIPT, echoes) == (self.SCRIPT, 1)
+
+    @pytest.mark.parametrize("text", [
+        "",
+        "That light study we mentioned up top makes the case for long records, and much more besides here.",
+        "That study.\n**RILEY:** New turn.",
+        "That [pause:500] study we mentioned.",
+    ])
+    def test_an_unusable_rewrite_changes_nothing(self, monkeypatch, text):
+        import podcast_generator as pg
+        self._reply(monkeypatch, [{"n": 1, "text": text}, {"n": 9, "text": "x."}])
+        echoes = pg.find_roundup_echoes(self.SCRIPT)
+        assert pg.repair_roundup_echoes(self.SCRIPT, echoes) == (self.SCRIPT, 1)
+
+    def test_a_failed_or_truncated_call_keeps_the_polish_and_degrades(self, monkeypatch):
+        import podcast_generator as pg
+        echoes = pg.find_roundup_echoes(self.SCRIPT)
+        _, rows = self._reply(monkeypatch, error=ValueError("boom"))
+        assert pg.repair_roundup_echoes(self.SCRIPT, echoes) == (self.SCRIPT, 1)
+        _, rows2 = self._reply(monkeypatch, [{"n": 1, "text": self.CALLBACK}], stop="max_tokens")
+        assert pg.repair_roundup_echoes(self.SCRIPT, echoes) == (self.SCRIPT, 1)
+        assert rows == ["script/roundup-echo"] and rows2 == ["script/roundup-echo"]
+
+    def test_no_echo_costs_no_call(self, monkeypatch):
+        import podcast_generator as pg
+        calls, _ = self._reply(monkeypatch)
+        assert pg.repair_roundup_echoes(self.SCRIPT, []) == (self.SCRIPT, 0)
+        assert calls == []
+
+    def test_the_stage_repairs_before_it_degrades(self):
+        import inspect
+        import podcast_generator as pg
+        src = inspect.getsource(pg.run_script_stage)
+        repair = src.index("repair_roundup_echoes(script, _echoes_after)")
+        assert repair < src.index('degrade("script/roundup-echo"') < src.index("check_claims(")
+
+
 class TestCandidateProfiles:
     """2026-10-10: the Tribune profiled most of the council field that week and
     the research cited directory sites instead. The roll call reads them."""
@@ -10349,7 +10427,7 @@ class TestStoryboardBatch:
                           "beats": [{"claim": "a"}, {"claim": "b"}]}}
 
     def _run(self, monkeypatch, batch_result=None, ended=True, submit_error=None,
-             realtime=None, off=None):
+             realtime=None, off=None, research=""):
         import podcast_generator as pg
         monkeypatch.setattr(pg, "STORYBOARD_BATCH", off != "STORYBOARD_BATCH")
         monkeypatch.setattr(pg, "USE_BATCH_API", off != "USE_BATCH_API")
@@ -10374,9 +10452,54 @@ class TestStoryboardBatch:
         monkeypatch.setattr(pg, "create_message", create_message)
         monkeypatch.setattr(pg, "_truncated", lambda r: r.stop_reason == "max_tokens")
         plan = pg.storyboard_script([{"title": "s"}], "1. s", "deep", "Theme", "lens",
-                                    "", "", "Monday")
+                                    "", "", "Monday", research=research)
         rows = {r["name"]: r["error"] for r in pg._RUN_SEGMENTS}
         return plan, client, realtime_calls, rows, polled
+
+    RESEARCH = ("PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\n"
+                "RESEARCH QUESTION: Who repairs the fleet?\n"
+                "Findings: The Tyee reports 14 shops closed since 2024.\n")
+
+    @staticmethod
+    def _prompt(params):
+        return params["messages"][0]["content"]
+
+    def test_the_plan_sees_the_research_in_batch_and_in_real_time(self, monkeypatch):
+        """The prompt's evidence and Cariboo beat may rest on the research; until
+        2026-12-30 only the writer saw it."""
+        _, client, _, _, _ = self._run(
+            monkeypatch, {"text": json.dumps(self.PLAN), "truncated": False}, research=self.RESEARCH)
+        (request,) = client.messages.batches.create.call_args.kwargs["requests"]
+        batch_prompt = self._prompt(request["params"])
+        assert "14 shops closed since 2024" in batch_prompt
+        assert batch_prompt.index("DEEP DIVE raw material") < batch_prompt.index("RESEARCH for the deep dive")
+        _, _, realtime_calls, _, _ = self._run(
+            monkeypatch, {"text": json.dumps(self.PLAN), "truncated": False},
+            off="STORYBOARD_BATCH", research=self.RESEARCH)
+        assert self._prompt(realtime_calls[0]) == batch_prompt
+
+    def test_no_research_leaves_the_prompt_as_it_was(self, monkeypatch):
+        import podcast_generator as pg
+        _, client, _, _, _ = self._run(monkeypatch, {"text": json.dumps(self.PLAN), "truncated": False})
+        (request,) = client.messages.batches.create.call_args.kwargs["requests"]
+        assert "RESEARCH for the deep dive" not in self._prompt(request["params"])
+        assert "deep\n\nPick ONE central question" in self._prompt(request["params"])
+        assert pg._storyboard_research_block("  \n") == ""
+
+    def test_long_research_is_capped_on_a_whole_line(self, monkeypatch):
+        import podcast_generator as pg
+        line = "Findings: " + "x" * 90 + "\n"
+        block = pg._storyboard_research_block(line * 100 + "Findings: TAIL")
+        assert "TAIL" not in block
+        assert all(l == line.strip() for l in block.splitlines() if l.startswith("Findings"))
+        assert len(block) <= pg.STORYBOARD_RESEARCH_CHARS + 400
+
+    def test_the_stage_hands_the_storyboard_the_writers_research(self):
+        import inspect
+        import podcast_generator as pg
+        src = inspect.getsource(pg.generate_podcast_script)
+        call = src[src.index("storyboard_script("):]
+        assert "research=brave_context" in call[:call.index("storyboard = format_storyboard")]
 
     def test_a_finished_batch_is_the_plan(self, monkeypatch):
         import podcast_generator as pg

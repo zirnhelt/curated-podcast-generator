@@ -6950,6 +6950,82 @@ def find_roundup_echoes(script: str) -> list[tuple[str, str]]:
     return echoes
 
 
+# The repair after polish: one Haiku call, the sentences only. 30 echoes at
+# ~60 tokens a rewrite fit; an ordinary night sends 1-4.
+ROUNDUP_ECHO_REPAIR_MAX = 30
+ROUNDUP_ECHO_REPAIR_MAX_TOKENS = 3000
+_ROUNDUP_ECHO_REPAIR_SCHEMA = {
+    "type": "object",
+    "properties": {"rewrites": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"n": {"type": "integer"}, "text": {"type": "string"}},
+        "required": ["n", "text"], "additionalProperties": False}}},
+    "required": ["rewrites"],
+    "additionalProperties": False,
+}
+
+
+def repair_roundup_echoes(script: str, echoes: list[tuple[str, str]]) -> tuple[str, int]:
+    """Rewrite the polished Deep Dive's roundup echoes as callbacks; (script, echoes left).
+
+    The polish is told about the draft's echoes and still lets some through, and
+    until 2026-12-30 that only `degrade()`d. One Haiku call rewrites each echoing
+    sentence and Python swaps it in place, inside the Deep Dive only, so nothing
+    outside those sentences can change. The result is kept only when
+    `find_roundup_echoes` counts fewer echoes; otherwise the polished script stands.
+    A sentence the matcher saw with a [tag] removed, or that appears twice, is left alone.
+    """
+    tmpl = (CONFIG['prompts'].get('aired_ledger') or {}).get('repair_template')
+    span = _script_sections(script).get("DEEP DIVE")
+    client = get_anthropic_client() if echoes and tmpl and span else None
+    if not client:
+        return script, len(echoes)
+    start, end = span
+    section = script[start:end]
+    items = [(dd, ru) for dd, ru in echoes if section.count(dd) == 1][:ROUNDUP_ECHO_REPAIR_MAX]
+    if not items:
+        return script, len(echoes)
+    lines = "\n".join(f'{i}. "{dd}"\n   roundup: "{_clip(ru, 160)}"'
+                      for i, (dd, ru) in enumerate(items, 1))
+    try:
+        response = api_retry(lambda: send_claude(
+            client, model=HAIKU_MODEL, thinking=thinking_off(HAIKU_MODEL),
+            max_tokens=ROUNDUP_ECHO_REPAIR_MAX_TOKENS,
+            messages=[{"role": "user", "content": tmpl.format(lines=lines)}],
+            output_config=_json_output(_ROUNDUP_ECHO_REPAIR_SCHEMA)))
+        _log_claude_usage(response)
+        if _truncated(response):
+            degrade("script/roundup-echo", "echo repair truncated; polished script kept")
+            return script, len(echoes)
+        rows = json.loads(message_text(response)).get("rewrites") or []
+    except Exception as e:
+        _abort_if_billing_wall(e)
+        degrade("script/roundup-echo",
+                f"echo repair failed ({type(e).__name__}); polished script kept")
+        return script, len(echoes)
+    swapped = 0
+    for row in rows:
+        n, text = row.get("n"), str(row.get("text") or "").strip()
+        if not isinstance(n, int) or not 1 <= n <= len(items):
+            continue
+        old = items[n - 1][0]
+        # A callback is shorter than the retelling and stays inside its turn.
+        if (not text or len(text) >= len(old) or any(t in text for t in ("\n", "**", "["))
+                or section.count(old) != 1):
+            continue
+        if not text.endswith((".", "!", "?", '"', "'", "”", "’")):
+            text += "."
+        section = section.replace(old, text, 1)
+        swapped += 1
+    repaired = script[:start] + section + script[end:]
+    left = len(find_roundup_echoes(repaired))
+    if swapped and left < len(echoes):
+        print(f"  🔁 Roundup echo repair: {swapped} sentence(s) rewritten as callbacks, "
+              f"{len(echoes)} → {left} echo(es)")
+        return repaired, left
+    return script, len(echoes)
+
+
 def _aired_repeats_addendum(script: str, research: str | None = None) -> str:
     """Polish-prompt addendum naming the draft's lines that restate the past
     week, plus the research findings that already aired. Never fails the
@@ -9583,6 +9659,39 @@ def _clears_charter_floor(article: dict) -> bool:
     return _is_local_article(article) or pct is None or pct >= DEEP_DIVE_PICK_MIN_PCT
 
 
+def _fills_deep_dive(article: dict, head: list) -> bool:
+    """Whether a theme-ranking article may fill a deep-dive slot beside `head`.
+
+    It must be the same story or subject as one already in (by meaning,
+    `SAME_STORY_MIN_SIMILARITY`, or a shared headline subject, `_shares_subject`),
+    or a keyword match at the charter floor. On 2026-12-30 a Pentagon printer-ban
+    deep dive was filled with three hobby builds, and the script used none of
+    them. One that fails airs in the roundup pool instead.
+    """
+    if any(_same_story_by_meaning(h, article) or _shares_subject(h, article) for h in head):
+        return True
+    matched = (article.get('_keyword_matches', 0) > 0
+               or article.get('_held_from') or article.get('_recalled_from'))
+    return bool(matched) and _clears_charter_floor(article)
+
+
+def _deep_dive_fill(head: list, ranked: list, count: int) -> list:
+    """Up to `count - len(head)` articles from `ranked` that `_fills_deep_dive`."""
+    room = count - len(head)
+    if room <= 0:
+        return []
+    fill, skipped = [], []
+    for a in ranked:
+        if a in head or len(fill) >= room:
+            continue
+        (fill if _fills_deep_dive(a, head) else skipped).append(a)
+    if skipped and len(fill) < room:
+        print(f"  🧩 Deep dive fill: {len(skipped)} unrelated article(s) under the charter "
+              f"floor left to the roundup: "
+              + "; ".join(a.get('title', '')[:50] for a in skipped[:3]))
+    return fill
+
+
 def recent_local_roundup(today: date, days: int = RECENT_LOCAL_DAYS) -> list:
     """Local roundup stories from the past `days` episodes, newest first.
 
@@ -10175,12 +10284,13 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
         need = min(FOCUS_MIN_MATCHES, count)
         if len(focus_fit) >= need:
             deep_dive = focus_fit[:count]
-            # The focus leads; the theme ranking fills what it can't.
-            deep_dive += [a for a in strong_match + weak_match
-                          if a not in deep_dive][:count - len(deep_dive)]
+            # The focus leads; the theme ranking fills what it can, with related
+            # or on-charter stories only (`_fills_deep_dive`).
+            _fill = _deep_dive_fill(deep_dive, strong_match + weak_match, count)
+            deep_dive += _fill
             focus_centred = True
             print(f"  🎯 Focus '{focus['name']}': {len(focus_fit)} matching article(s) — deep dive centered on focus"
-                  + (f" ({count - min(len(focus_fit), count)} filled from the theme ranking)"
+                  + (f" ({len(_fill)} filled from the theme ranking)"
                      if len(focus_fit) < count else ""))
         elif len(focus_strong) >= need:
             print(f"  🎯 focus_fallback: {len(focus_strong)} article(s) matched focus "
@@ -10203,7 +10313,8 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
         rerank_pool = strong_match
         deep_dive = strong_match[:count]
         if len(deep_dive) < count:
-            deep_dive.extend(weak_match[:count - len(deep_dive)])
+            # A weak match has no keyword hit: it fills only as the same story or subject.
+            deep_dive.extend(_deep_dive_fill(deep_dive, weak_match, count))
     else:
         # Feed provided no keyword matches — apply local theme scoring
         used_local_scoring = True
@@ -11862,6 +11973,11 @@ STORYBOARD_MAX_TOKENS = 32000
 # more if the batch had already finished. PODCAST_STORYBOARD_BATCH=0 (or
 # PODCAST_USE_BATCH=0) plans in real time.
 STORYBOARD_BATCH = os.getenv("PODCAST_STORYBOARD_BATCH", "1") != "0"
+# The deep dive's research block (the agent's findings plus any ballot pass) as
+# the storyboard sees it. The plan's evidence and its Cariboo beat may rest on
+# "the research", and until 2026-12-30 the storyboard never saw it: the writer
+# got the findings, the plan didn't. About 1K tokens on Sonnet at batch price.
+STORYBOARD_RESEARCH_CHARS = 4000
 STORYBOARD_BATCH_TIMEOUT = runtime_int("storyboard_batch_timeout_s", "PODCAST_STORYBOARD_BATCH_TIMEOUT", 300)
 # The citations record what the script was told to follow; set per run.
 _storyboard_used: dict | None = None
@@ -11948,15 +12064,36 @@ def _storyboard_via_batch(client, params: dict) -> dict | None:
     return result
 
 
+def _storyboard_research_block(research: str) -> str:
+    """The deep dive's research for the storyboard prompt, whole lines up to
+    `STORYBOARD_RESEARCH_CHARS`, or "" when there is none.
+
+    A cut keeps whole lines so no finding loses its outlet halfway through.
+    """
+    research = (research or "").strip()
+    tmpl = CONFIG['prompts'].get('storyboard_research') or {}
+    if not research or not tmpl.get('template'):
+        return ""
+    if len(research) > STORYBOARD_RESEARCH_CHARS:
+        # ponytail: a line cut, not a parse of RESEARCH QUESTION blocks; the
+        # agent's block is one finding per few lines.
+        head = research[:STORYBOARD_RESEARCH_CHARS]
+        research = head.rsplit("\n", 1)[0] if "\n" in head else head
+    return tmpl['template'].format(research=research)
+
+
 def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text: str,
                       theme_name: str, theme_lens: str, anchor_block: str,
-                      debate_history: str, weekday: str, week_so_far: str = "") -> dict | None:
+                      debate_history: str, weekday: str, week_so_far: str = "",
+                      research: str = "") -> dict | None:
     """Plan both main segments in one structured call; None when it can't.
 
     The roundup's plan is an airing order, a point and a bridge per story. The
     order upstream is a draft: the storyboard moves same-subject stories together
     and folds same-story reports into one (`apply_storyboard_order`). The deep
     dive's plan is one question and beats that each say why the next one follows.
+    `research` is the block the script writer is handed for the deep dive; the
+    batch request and the real-time fallback carry the same prompt.
     """
     client = get_anthropic_client()
     if not client:
@@ -11968,7 +12105,7 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
         riley_style=hosts['riley']['debate_style'],
         casey_style=hosts['casey']['debate_style'],
         story_count=len(roundup_articles), numbered_news=numbered_news,
-        deep_dive_text=deep_dive_text,
+        deep_dive_text=deep_dive_text, deep_dive_research=_storyboard_research_block(research),
     )
     output_config = {"effort": THINKING_EFFORT, **_json_output(_STORYBOARD_SCHEMA)}
     params = {
@@ -12613,7 +12750,8 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                 format_debate_memory_for_prompt(debate_memory, theme_name, today_focus=focus)
                 if debate_memory else "",
                 weekday, week_so_far=week_so_far_block(get_pacific_now().date(),
-                                                     anchor_id=(lens or {}).get('id')))
+                                                     anchor_id=(lens or {}).get('id')),
+                research=brave_context or "")
             storyboard = format_storyboard_for_prompt(_storyboard_used, roundup_articles)
             draft = roundup_articles
             roundup_articles = apply_storyboard_order(_storyboard_used, roundup_articles)
@@ -14158,7 +14296,11 @@ def scrub_territory_claims(script_text: str, findings: list) -> str:
 CLAIM_CHECK_MODEL = HAIKU_MODEL
 CLAIM_CHECK_MAX_ITEMS = 60  # sentences one call judges; an ordinary night flags about 30
 CLAIM_CUT_MAX = 8           # more cuts than this means the sources are missing, not the facts
-CLAIM_EXTRA_CHARS = 8000
+# The judge's background, the deep dive's research first: at 8000, with the
+# fact-resolution answers ahead of it, the research could fall off the end and
+# its true claims read as unsupported. 24000 is ~6K tokens of Haiku input,
+# about $0.0006 a night at most.
+CLAIM_EXTRA_CHARS = 24000
 
 _CLAIM_CHECK_SYSTEM = """You check sentences from a two-host radio news script against their sources, before air.
 Each sentence has claims (a figure, date, name or quote) that a text match did not find in its sources. Most are fine: the source says it in other words. Decide each one:
@@ -17140,13 +17282,21 @@ def run_script_stage() -> tuple[str, str] | None:
                 degrade("script/aired-check",
                         f"polish raised the past week's repeated lines from "
                         f"{_aired_draft} to {_aired_after}")
+
+        with segment("script/roundup-echo", critical=False):
             # The same check inside the episode: the polish was handed every
-            # deep dive line that retells the roundup and told to cut it to a callback.
+            # deep dive line that retells the roundup and told to cut it to a
+            # callback. What survives gets one sentence-only repair; `script` is
+            # reassigned only when the repair lowered the count.
             _echoes_after = find_roundup_echoes(script)
+            if _echoes_after:
+                script, _ = repair_roundup_echoes(script, _echoes_after)
+                _echoes_after = find_roundup_echoes(script)
             if len(_echoes_after) > ROUNDUP_ECHO_SLACK:
                 degrade("script/roundup-echo",
                         f"{len(_echoes_after)} deep dive line(s) still retell the roundup "
-                        f"after polish, e.g. \"{_clip(_echoes_after[0][0], 120)}\"")
+                        f"after polish and the echo repair, "
+                        f"e.g. \"{_clip(_echoes_after[0][0], 120)}\"")
 
         with segment("script/structure", critical=False):
             # The render splits the script on its section headers; without the
@@ -17197,7 +17347,7 @@ def run_script_stage() -> tuple[str, str] | None:
             script, claims = check_claims(
                 script, news_articles, deep_dive_articles, theme=today_theme, today=date_key,
                 extra="\n".join(str(t) for t in (
-                    additional_research, brave_context, *_POLISH_FINDINGS, anchor_block_for_polish,
+                    brave_context, additional_research, *_POLISH_FINDINGS, anchor_block_for_polish,
                     evolving_context, psa_info, email_corrections, email_feedback, twit_items,
                     active_thought_seeds) if t))
 

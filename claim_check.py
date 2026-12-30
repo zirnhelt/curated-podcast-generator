@@ -281,6 +281,7 @@ class Mismatch:
     stories: list[Story]       # what the model reads
     section: str               # roundup | deep_dive
     lead: bool                 # a roundup turn's first sentence: a cut would orphan the story
+    own: int | None = None     # roundup: how many of `stories`, from the front, are its own story
 
 
 @dataclass
@@ -367,16 +368,27 @@ def find_mismatches(script: str, roundup: list[Story], deep_dive: list[Story], e
                 line=line, sentence=sentence, claims=missing,
                 matched=[c for c in found if c not in missing],
                 stories=read[:SOURCES_PER_TURN + 2], section=section,
-                lead=section == "roundup" and n == 0 and len(sentences) > 1))
+                lead=section == "roundup" and n == 0 and len(sentences) > 1,
+                own=len(sources) if section == "roundup" else None))
     return result
 
 
 def _fix_holds(m: Mismatch, fix: str, extra: Evidence, exempt: frozenset[str]) -> bool:
-    """A rewrite may say only what the sources, or the sentence's matched claims, carry."""
+    """A rewrite may say only what the sources, or the sentence's matched claims, carry.
+
+    A roundup sentence's sources are its own story's: the neighbours the model was
+    shown (to spot a misplaced turn) can't support a rewrite, or a fix could borrow
+    another town's name, the error the own-story rule exists for.
+    """
     if not fix or "\n" in fix or "**" in fix or "[" in fix or len(fix) > 2 * len(m.sentence) + 40:
         return False
-    return all(c in m.matched or extra.supports(c) or any(s.evidence.supports(c) for s in m.stories)
+    stories = m.stories[:m.own] if m.own is not None else m.stories
+    return all(c in m.matched or extra.supports(c) or any(s.evidence.supports(c) for s in stories)
                for c in extract_claims(fix, exempt))
+
+
+# Why a claim aired unsupported, counted in `left_reasons` (codes and counts, never text).
+LEFT_REASONS = ("no_verdict", "fix_rejected", "lead_sentence", "cut_limit", "sentence_changed")
 
 
 def apply_verdicts(script: str, result: CheckResult, verdicts: dict[int, dict], cut_max: int,
@@ -385,10 +397,12 @@ def apply_verdicts(script: str, result: CheckResult, verdicts: dict[int, dict], 
 
     Counts are claims, not sentences. `left` is what aired unsupported: no usable verdict,
     a rewrite that brought its own unsupported claim, or a cut that would orphan a story.
+    `left_reasons` counts those claims by `LEFT_REASONS` code; each left row carries its code.
     """
     lines = script.split("\n")
     counts = {"checked": result.checked, "matched": result.matched,
               "cleared": 0, "fixed": 0, "cut": 0, "left": 0}
+    reasons = dict.fromkeys(LEFT_REASONS, 0)
     rows = []
     background = Evidence(extra)
     cuts = sum(1 for v in verdicts.values() if v.get("verdict") == "cut")
@@ -396,28 +410,42 @@ def apply_verdicts(script: str, result: CheckResult, verdicts: dict[int, dict], 
     removed = set()
     for i, m in enumerate(result.mismatches):
         verdict = verdicts.get(i) or {}
-        kind, outcome, aired = verdict.get("verdict"), "left", ""
+        kind, outcome, aired, reason = verdict.get("verdict"), "left", "", ""
         if kind == "supported":
             outcome = "cleared"
-        elif m.sentence in lines[m.line]:
+        elif kind not in ("fix", "cut"):
+            reason = "no_verdict"
+        elif m.sentence not in lines[m.line]:
+            reason = "sentence_changed"  # an earlier fix or cut on the line took it
+        else:
             fix = str(verdict.get("replacement") or "").strip()
             if kind == "fix" and _fix_holds(m, fix, background, exempt):
                 lines[m.line] = lines[m.line].replace(m.sentence, fix, 1)
                 outcome, aired = "fixed", fix
-            elif kind == "cut" and not m.lead and not too_many:
+            elif kind == "fix":
+                reason = "fix_rejected"
+            elif m.lead:
+                reason = "lead_sentence"
+            elif too_many:
+                reason = "cut_limit"
+            else:
                 line = lines[m.line].replace(m.sentence, "", 1)
                 lines[m.line] = re.sub(r"(?<=\S) {2,}", " ", line).rstrip()
                 if not _TAG_RE.sub("", _TURN_RE.sub("", lines[m.line].strip())).strip():
                     removed.add(m.line)  # a reaction that was only this sentence
                 outcome = "cut"
         counts[outcome] += len(m.claims)
+        if outcome == "left":
+            reasons[reason] += len(m.claims)
         # What was cut or left is never named: the citations are public, and an
         # unsupported claim about a person must not outlive its removal there.
         rows.append({"story": m.stories[0].title if m.section == "roundup" and m.stories else "Deep dive",
                      "kinds": sorted({c.kind for c in m.claims}), "outcome": outcome,
-                     **({"aired": aired} if aired else {})})
+                     **({"aired": aired} if aired else {}),
+                     **({"reason": reason} if outcome == "left" else {})})
     if cuts and too_many:
         counts["cuts_refused"] = cuts
+    counts["left_reasons"] = {k: n for k, n in reasons.items() if n}
     kept = []
     for i, line in enumerate(lines):
         if i in removed or (not line.strip() and i - 1 in removed):

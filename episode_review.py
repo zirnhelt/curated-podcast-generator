@@ -2008,8 +2008,17 @@ def load_claims(date: str) -> dict[str, Any] | None:
 
 
 def claim_score(claims: dict[str, Any] | None) -> dict[str, Any] | None:
-    """The numbers alone, for grades.jsonl: beside the grade, never part of `overall`."""
-    return {k: claims.get(k) for k in ("score", *_CLAIM_COUNTS)} if claims else None
+    """The numbers alone, for grades.jsonl: beside the grade, never part of `overall`.
+
+    `left_reasons` is codes and counts (claim_check.LEFT_REASONS), never claim text.
+    """
+    if not claims:
+        return None
+    row = {k: claims.get(k) for k in ("score", *_CLAIM_COUNTS)}
+    reasons = claims.get("left_reasons")
+    if isinstance(reasons, dict):
+        row["left_reasons"] = {str(k): v for k, v in reasons.items() if isinstance(v, int)}
+    return row
 
 
 def render_claims(claims: dict[str, Any] | None) -> str:
