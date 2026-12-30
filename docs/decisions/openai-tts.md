@@ -1,4 +1,6 @@
-# OpenAI TTS: the nightly provider
+# OpenAI TTS: the nightly provider until 2026-12-30
+
+**Superseded by [chirp-tts.md](chirp-tts.md).** OpenAI shuts these models down on 2027-01-06; until then they are the fallback. The per-take checks, pacing and pronunciation sections below still apply to Chirp.
 
 *Moved verbatim from CLAUDE.md on 2026-09-23. CLAUDE.md keeps the standing rules; this file keeps the incidents and the reasoning behind them. Read it before changing the code it describes.*
 

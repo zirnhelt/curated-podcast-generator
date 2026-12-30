@@ -19,13 +19,14 @@ on:
           - deep_dive
           - all
       providers:
-        description: 'gemini renders Gemini only; all also renders OpenAI for comparison'
+        description: 'gemini renders Gemini only; all also renders OpenAI for comparison; chirp renders Google Chirp 3 HD voice pairs next to OpenAI (needs GEMINI_TTS_CLOUD_SA_KEY)'
         required: false
         default: gemini
         type: choice
         options:
           - gemini
           - all
+          - chirp
       probe_gemini:
         description: 'Diagnose instead of render: ask Gemini the same text with progressively less prompt around it, to find which element it rejects. Produces no audio.'
         required: false
@@ -42,7 +43,7 @@ on:
         default: false
         type: boolean
       voice_pairs:
-        description: 'Voice pairs for probe_voices, as Riley/Casey comma-separated (e.g. Kore/Iapetus,Schedar/Charon). Blank uses the candidate list in evaluate_tts.py.'
+        description: 'Voice pairs for probe_voices or providers=chirp, as Riley/Casey comma-separated (e.g. Kore/Iapetus,Schedar/Charon). Blank uses the candidate list in evaluate_tts.py.'
         required: false
         default: ''
         type: string
@@ -83,8 +84,8 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-lock.txt
 
-      - name: Authenticate to Google Cloud (cloud backend)
-        if: ${{ inputs.backend == 'cloud' }}
+      - name: Authenticate to Google Cloud (cloud backend, Chirp)
+        if: ${{ inputs.backend == 'cloud' || inputs.providers == 'chirp' }}
         env:
           GEMINI_TTS_CLOUD_SA_KEY: ${{ secrets.GEMINI_TTS_CLOUD_SA_KEY }}
         run: |
@@ -92,7 +93,7 @@ jobs:
           # key. Write the key to a file and point GOOGLE_APPLICATION_CREDENTIALS
           # at it (the same variable google.auth reads). Never echoed.
           if [ -z "$GEMINI_TTS_CLOUD_SA_KEY" ]; then
-            echo "::error::backend=cloud needs the GEMINI_TTS_CLOUD_SA_KEY secret — a service-account key with the Text-to-Speech API enabled"
+            echo "::error::backend=cloud and providers=chirp need the GEMINI_TTS_CLOUD_SA_KEY secret — a service-account key with the Text-to-Speech API enabled"
             exit 1
           fi
           printf '%s' "$GEMINI_TTS_CLOUD_SA_KEY" > "${RUNNER_TEMP}/gcp-tts-sa.json"
@@ -112,7 +113,7 @@ jobs:
           # (pro primary, flash fallback) — which is exactly the pair to measure.
           GEMINI_TTS_MODEL: ${{ inputs.backend == 'studio' && vars.GEMINI_TTS_MODEL || '' }}
           GEMINI_TTS_FALLBACK_MODEL: ${{ inputs.backend == 'studio' && vars.GEMINI_TTS_FALLBACK_MODEL || '' }}
-          OPENAI_API_KEY: ${{ inputs.providers == 'all' && secrets.OPENAI_API_KEY || '' }}
+          OPENAI_API_KEY: ${{ inputs.providers != 'gemini' && secrets.OPENAI_API_KEY || '' }}
           TTS_PROVIDERS: ${{ inputs.providers }}
           TTS_SECTION: ${{ inputs.section }}
           TTS_PROBE: ${{ inputs.probe_gemini }}
@@ -151,11 +152,14 @@ jobs:
           SKIP_FLAGS=""
           if [ "$TTS_PROVIDERS" = "gemini" ]; then
             SKIP_FLAGS="--skip-openai"
+          elif [ "$TTS_PROVIDERS" = "chirp" ]; then
+            SKIP_FLAGS="--skip-gemini --audition-chirp"
+            [ -n "$TTS_VOICE_PAIRS" ] && SKIP_FLAGS="$SKIP_FLAGS --voice-pairs $TTS_VOICE_PAIRS"
           fi
           python evaluate_tts.py --section "$TTS_SECTION" $SKIP_FLAGS --output-dir tts-eval
 
       - name: Upload audio artifact
-        if: ${{ !inputs.probe_gemini && !inputs.probe_models }}
+        if: ${{ !cancelled() && !inputs.probe_gemini && !inputs.probe_models }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: tts-eval-${{ inputs.section }}-${{ inputs.probe_voices && 'voices' || inputs.providers }}

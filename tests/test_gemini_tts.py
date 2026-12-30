@@ -1747,8 +1747,14 @@ class TestProviderResolution:
         monkeypatch.setattr(pg, "_tts_providers_rendered", list(rendered))
         return pg
 
-    def test_default_is_openai(self, monkeypatch):
+    def test_default_is_chirp(self, monkeypatch):
         pg = self._fresh(monkeypatch)
+        assert pg.get_active_tts_provider() == "chirp"
+        assert pg.get_tts_credit() == "Google Chirp TTS"
+
+    def test_openai_on_request(self, monkeypatch):
+        pg = self._fresh(monkeypatch)
+        monkeypatch.setattr(pg, "TTS_PROVIDER", "openai")
         assert pg.get_active_tts_provider() == "openai"
         assert "OpenAI" in pg.get_tts_credit()
 

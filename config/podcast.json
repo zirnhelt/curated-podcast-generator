@@ -60,7 +60,7 @@
     "community": "Rural Cariboo region, BC — Secwépemc, Tŝilhqot'in, and Dakelh territories",
     "ai_generated": true,
     "ai_role": "primary",
-    "ai_tools": ["Claude", "OpenAI TTS"],
+    "ai_tools": ["Claude", "Google Chirp TTS"],
     "track": "A",
     "disqualified": false,
     "scores": {

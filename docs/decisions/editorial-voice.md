@@ -659,6 +659,15 @@ the script prompts ban, so a forced local tie now scores below none. Humour lost
 3 light moments" quota. Dimension 13, Show Values, scores the manifesto's show values and
 whether the wildcard kicker earned its place.
 
+**Generational outlook (2026-12-30, the producer's call).** Auditioning new voices, the producer
+heard "millennial podcast voices" and chose Gen Z for Riley and Gen X for Casey. Each card gained
+five lines and the system prompt a GENERATIONS paragraph. The hosts are AI, so a generation is a way
+of seeing and never a biography: Riley takes connected tech as plumbing and asks about the exit;
+Casey is unsurprised and compares the new thing to what it replaced. The paragraph keeps ages,
+labels, remembered decades and slang off the air, because those are the easy version and would
+invent a past. The polish and the weekly review hold the same line. Not yet heard on air: watch for
+Riley's exit question or Casey's comparison turning into a nightly tic.
+
 Both cards shipped together on 2026-10-18. Holding Casey's until after the 2026-10-24 vote was
 considered and declined by the producer: the card carries no civic positions, so the timing
 does not matter.
