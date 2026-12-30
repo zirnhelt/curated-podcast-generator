@@ -9,10 +9,12 @@ Usage:
     python evaluate_tts.py --section all --output-dir /tmp/tts-eval
     python evaluate_tts.py --section news --skip-openai
     python evaluate_tts.py --section deep_dive --skip-gemini
+    python evaluate_tts.py --section deep_dive --skip-gemini --audition-chirp
 
 Requirements:
     OPENAI_API_KEY                           — for OpenAI path
     GEMINI_API_KEY                           — for Gemini path (GEMINI_TTS_MODEL to override model)
+    GOOGLE_APPLICATION_CREDENTIALS           — for Chirp 3 HD (Text-to-Speech API enabled)
 
 Gemini backend (all Gemini paths, probes included) follows GEMINI_TTS_BACKEND:
     studio (default) — GEMINI_API_KEY, the generativelanguage preview surface
@@ -23,11 +25,14 @@ Gemini backend (all Gemini paths, probes included) follows GEMINI_TTS_BACKEND:
 """
 
 import argparse
+import base64
+import io
 import json
 import os
 import sys
 import tempfile
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -61,63 +66,153 @@ def _load_segments(script_text: str) -> dict:
     return parse_script_into_segments(script_text)
 
 
+def _spoken_text(text: str) -> str:
+    """The text the render path would send: cues out, names respelled, numbers as words."""
+    from config_loader import load_pronunciations, strip_stage_directions
+    from podcast_generator import speak_numbers
+
+    clean = strip_stage_directions(text)
+    for word, alias in load_pronunciations().items():
+        clean = clean.replace(word, alias)
+    return speak_numbers(clean)
+
+
+def _stitch_section(
+    seg_list: list[dict],
+    section_name: str,
+    out_path: Path,
+    synthesize: Callable[[str, str], bytes],
+) -> tuple[Path, float, float]:
+    """Render a section turn by turn the way the nightly does, and export it.
+
+    `synthesize(text, speaker)` returns encoded audio for one chunk. Everything
+    else (chunking, gaps, loudness, panning) is the pipeline's own, so two
+    providers rendered through here differ only in the voice.
+
+    Returns (output_path, duration_s, elapsed_s).
+    """
+    from pydub import AudioSegment
+    from podcast_generator import (
+        HOST_PAN,
+        PANNED_SECTIONS,
+        TARGET_SPEECH_DBFS,
+        TTS_CHUNK_GAP_MS,
+        _append_with_gap,
+        _is_silent_take,
+        _split_at_sentences,
+        normalize_segment,
+        trim_tts_silence,
+        turn_gap_ms,
+    )
+
+    t0 = time.time()
+    combined = AudioSegment.empty()
+    prev_speaker = prev_text = None
+    for seg in seg_list:
+        speaker = seg["speaker"]
+        speech = None
+        for chunk in _split_at_sentences(seg["text"]):
+            take = AudioSegment.from_file(io.BytesIO(synthesize(_spoken_text(chunk), speaker)))
+            if _is_silent_take(take):
+                raise RuntimeError(f"silent take for {speaker} ({len(chunk)} chars)")
+            take = trim_tts_silence(normalize_segment(take, TARGET_SPEECH_DBFS))
+            speech = take if speech is None else (
+                speech + AudioSegment.silent(duration=TTS_CHUNK_GAP_MS) + take
+            )
+        if speech is None:
+            continue
+        if section_name in PANNED_SECTIONS and HOST_PAN.get(speaker) is not None:
+            speech = speech.pan(HOST_PAN[speaker])
+        gap = turn_gap_ms(seg, prev_speaker, prev_text, section_name)
+        combined = _append_with_gap(combined, speech, gap)
+        prev_speaker, prev_text = speaker, seg["text"]
+
+    combined.export(str(out_path), format="mp3")
+    return out_path, len(combined) / 1000, time.time() - t0
+
+
 def _generate_openai_section(
     seg_list: list[dict],
     section_name: str,
     output_dir: Path,
 ) -> tuple[Path, float, float]:
-    """Generate per-segment OpenAI TTS and stitch into one file.
-
-    Returns (output_path, duration_s, elapsed_s).
-    """
+    """Render the section on the pipeline's OpenAI model and voices."""
     from openai import OpenAI
-    from pydub import AudioSegment
-    from podcast_generator import (
-        normalize_segment,
-        trim_tts_silence,
-        heuristic_gap_ms,
-        _append_with_gap,
-        _openai_speech_request,
-        OPENAI_TTS_MODEL,
-        TARGET_SPEECH_DBFS,
-    )
-    from config_loader import load_pronunciations
+    from podcast_generator import OPENAI_TTS_MODEL, _openai_speech_request, api_retry
 
     client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     print(f"    OpenAI model: {OPENAI_TTS_MODEL}")
-    t0 = time.time()
-    combined = AudioSegment.empty()
-    prev_speaker = None
 
-    from config_loader import strip_stage_directions
+    def synthesize(text: str, speaker: str) -> bytes:
+        # Same request the render path builds: model, voice, and either `speed`
+        # or `instructions`.
+        request, _ = _openai_speech_request(speaker)
+        return api_retry(lambda: client.audio.speech.create(input=text, **request)).content
 
-    with tempfile.TemporaryDirectory() as tmpdir:
-        for i, seg in enumerate(seg_list):
-            clean = strip_stage_directions(seg["text"])
-            for word, alias in load_pronunciations().items():
-                clean = clean.replace(word, alias)
+    return _stitch_section(
+        seg_list, section_name, output_dir / f"openai_{section_name}.mp3", synthesize
+    )
 
-            # Same request the render path builds — model, voice, and either
-            # `speed` or `instructions`. Hand-rolling a tts-1 request here meant
-            # the one tool for auditioning a model swap rendered neither the
-            # model under test nor the hosts' configured pace.
-            request, _ = _openai_speech_request(seg["speaker"])
-            resp = client.audio.speech.create(input=clean, **request)
-            tmp_mp3 = Path(tmpdir) / f"seg_{i:03d}.mp3"
-            tmp_mp3.write_bytes(resp.content)
-            speech = normalize_segment(
-                trim_tts_silence(AudioSegment.from_mp3(str(tmp_mp3))), TARGET_SPEECH_DBFS
+
+# Google Chirp 3 HD: per-turn synthesis like tts-1, on the Cloud TTS surface the
+# parked Gemini backend already authenticates to.
+CHIRP_TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
+# Riley/Casey. Each candidate voice appears once, so two renders cover all four.
+CHIRP_PAIR_CANDIDATES: tuple[tuple[str, str], ...] = (
+    ("Kore", "Charon"),
+    ("Leda", "Iapetus"),
+)
+
+
+def _chirp_payload(text: str, voice: str, speed: float) -> dict:
+    """text:synthesize body for one Chirp 3 HD chunk."""
+    return {
+        "input": {"text": text},
+        "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
+        "audioConfig": {"audioEncoding": "LINEAR16", "speakingRate": speed},
+    }
+
+
+def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
+    """One Chirp 3 HD call. Returns a WAV; raises with Google's own error text."""
+    import requests
+    from gemini_tts import _cloud_access_token
+
+    resp = requests.post(
+        CHIRP_TTS_URL,
+        headers={"Authorization": f"Bearer {_cloud_access_token()}"},
+        json=_chirp_payload(text, voice, speed),
+        timeout=(10, 60),
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
+    return base64.b64decode(resp.json()["audioContent"])
+
+
+def _audition_chirp(
+    seg_list: list[dict], section_name: str, pairs: list[tuple[str, str]], output_dir: Path
+) -> bool:
+    """Render the section once per Chirp voice pair. True when every pair rendered."""
+    from podcast_generator import api_retry, get_speed_for_host
+
+    ok = True
+    for pair in pairs:
+        voices = dict(zip(_host_keys(), pair))
+
+        def synthesize(text: str, speaker: str) -> bytes:
+            return api_retry(
+                lambda: _chirp_synthesize(text, voices[speaker], get_speed_for_host(speaker))
             )
-            gap = seg.get("gap_ms")
-            if gap is None:
-                gap = heuristic_gap_ms(seg["text"], prev_speaker, seg["speaker"], section=section_name)
-            combined = _append_with_gap(combined, speech, gap)
-            prev_speaker = seg["speaker"]
 
-    elapsed = time.time() - t0
-    out_path = output_dir / f"openai_{section_name}.mp3"
-    combined.export(str(out_path), format="mp3")
-    return out_path, len(combined) / 1000, elapsed
+        label = "-".join(pair)
+        out = output_dir / f"chirp_{label}_{section_name}.mp3"
+        try:
+            path, dur, elapsed = _stitch_section(seg_list, section_name, out, synthesize)
+            print(f"  ✅ Chirp {label:<16} {dur:>6.1f}s  {elapsed:>5.1f}s to render  {path}")
+        except Exception as e:
+            ok = False
+            print(f"  ❌ Chirp {label:<16} {type(e).__name__}: {e}")
+    return ok
 
 
 def _generate_gemini_section(
@@ -400,10 +495,12 @@ def _host_keys() -> list[str]:
     return list(load_hosts_config())
 
 
-def _parse_voice_pairs(raw: str | None) -> list[tuple[str, str]]:
+def _parse_voice_pairs(
+    raw: str | None, default: tuple[tuple[str, str], ...] = VOICE_PAIR_CANDIDATES
+) -> list[tuple[str, str]]:
     """`--voice-pairs "Kore/Iapetus,Schedar/Charon"` → [(Kore, Iapetus), ...]."""
     if not raw:
-        return list(VOICE_PAIR_CANDIDATES)
+        return list(default)
     pairs = []
     for item in raw.split(","):
         names = [n.strip() for n in item.split("/") if n.strip()]
@@ -441,8 +538,12 @@ def main():
     )
     parser.add_argument(
         "--voice-pairs",
-        help="Voice pairs for --probe-voices as Riley/Casey, comma-separated "
-             "(default: the candidates in VOICE_PAIR_CANDIDATES)",
+        help="Voice pairs for --probe-voices or --audition-chirp as Riley/Casey, "
+             "comma-separated (default: that mode's candidate list)",
+    )
+    parser.add_argument(
+        "--audition-chirp", action="store_true",
+        help="Also render the section on Google Chirp 3 HD, once per voice pair",
     )
     parser.add_argument(
         "--probe-repeats", type=int, default=3,
@@ -508,6 +609,7 @@ def main():
                 )
         return
 
+    chirp_ok = True
     for section in sections_to_eval:
         seg_list = all_segments.get(section, [])
         if not seg_list:
@@ -545,6 +647,14 @@ def main():
                       f"{gemini_tts.GEMINI_TTS_BACKEND} backend")
 
         _print_report(section, openai_result, gemini_result)
+
+        if args.audition_chirp:
+            pairs = _parse_voice_pairs(args.voice_pairs, CHIRP_PAIR_CANDIDATES)
+            chirp_ok = _audition_chirp(seg_list, section, pairs, output_dir) and chirp_ok
+
+    if not chirp_ok:
+        print("\n❌ At least one Chirp pair did not render")
+        sys.exit(1)
 
     print(f"\n✅ Evaluation complete. Files in: {output_dir}")
     print("Listen to the output files and compare naturalness at speaker transitions.")
