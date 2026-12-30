@@ -8245,7 +8245,11 @@ def _cut_for(articles: list, reason: str) -> list:
 # Tyee's Building Canada Strong Act story (p93) while two Denmark stories aired, and
 # the script never told either of them.
 ROUNDUP_BC_KEEP_MIN_PCT = 80
-_BUDGET_CUT_REASONS = ("over the airtime budget", "no room left for a pair from its subject area")
+# The closer's cut is a budget cut too: it happens only when the arc fills the segment. On
+# 2026-12-30 a Canadian astronaut's spacewalk was the night's one standalone, so it became
+# the kicker, and that cut was the one the Canada-first swap could not see.
+_BUDGET_CUT_REASONS = ("over the airtime budget", "no room left for a pair from its subject area",
+                       "no room left for the closing story")
 _BC_RE = re.compile(r"(?<![A-Za-z])(?:B\.C\.|BC|British Columbia)(?![A-Za-z])")
 # ponytail: names, not a gazetteer. Inuit is left out: Greenland's news names them too.
 _CANADA_RE = re.compile(

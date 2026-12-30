@@ -5151,6 +5151,27 @@ class TestCurateRoundupPool:
         out = {a["title"]: a["_cut_reason"] for a in dropped}
         assert out["Zebra gardening in Denmark 0"] == "made room for a Canadian story"
 
+    def test_a_canadian_closer_cut_for_room_outlasts_a_foreign_story(self):
+        """2026-12-30: a Canadian astronaut's spacewalk (p86) was the only standalone, so it
+        became the kicker; the arc filled the budget and it was cut as "no room left for the
+        closing story", which the Canada-first swap did not read as a budget cut."""
+        import podcast_generator as pg
+        theme = [{"title": f"Zebra gardening in Denmark {i}", "url": f"https://dk{i}.eu",
+                  "_keyword_matches": 1, "_theme_score": 94 + i, "_boosted_score": 90 - i}
+                 for i in range(5)]
+        local = {"title": "[Williams Lake Tribune] Arena roof approved", "url": "https://l1.com",
+                 "authors": [{"name": "Williams Lake Tribune"}], "_boosted_score": 40}
+        iss = {"title": "[straitstimes.com] ISS astronauts begin pump replacement",
+               "summary": "Canadian Space Agency astronaut Joshua Kutryk spent six hours outside.",
+               "url": "https://www.straitstimes.com/world/iss", "_is_bonus": True,
+               "_theme_score": 86, "_theme_score_raw": 38, "_boosted_score": 10}
+        assert not pg._outside_canada(iss)
+        kept, dropped = _curate_roundup_pool(theme + [local, iss], _FAKE_THEME, 6)
+        assert iss in kept and iss["_roundup_block"] == "standalone" and "_cut_reason" not in iss
+        assert len(kept) == 6 and kept[0] is local
+        assert {a["title"]: a["_cut_reason"] for a in dropped} == {
+            "Zebra gardening in Denmark 0": "made room for a Canadian story"}
+
     def test_a_canadian_theme_story_takes_a_foreign_theme_slot_at_the_floor(self):
         import podcast_generator as pg
         protected = [{"title": f"Zebra gardening in Peru {i}", "url": f"https://pe{i}.com",

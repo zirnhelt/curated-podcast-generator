@@ -1096,6 +1096,15 @@ Canadian outlet on a `.com` host whose headline names no place (RealAgriculture,
 Miner) still reads as outside Canada. It wasn't replayed: the citations keep what aired, not the
 night's whole pool.
 
+**The closer's cut counts (2026-12-30, the first night on the swap).** A Straits Times story on a
+Canadian Space Agency astronaut's spacewalk (p86) was kept by the swap in the first curation pass,
+the one with spares. Then it became the second pass's only standalone, so it was its kicker. The
+15 theme and 3 local stories filled the 18 slots, and it was cut as "no room left for the closing
+story". That reason wasn't in `_BUDGET_CUT_REASONS`, so the swap skipped it. The roundup aired 15
+theme stories from outside Canada, and the first pass's swap had cut a TechRadar story for nothing.
+The closer's cut is now a budget cut. It happens only when the arc fills the segment, so the fit
+swap, which only replaces tail stories, is unchanged.
+
 ## Sunday's focuses match their subject (2026-12-01, the producer's call on 11-29's note)
 
 On 2026-11-29 Earth Systems & Climate Science matched two fossil stories, potatoes grown in lunar
