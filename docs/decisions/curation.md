@@ -1366,3 +1366,13 @@ On 2026-12-28 the roundup aired a Quesnel gas station's fine for a fuel leak fro
 - Inside the 8-day window, every cited link is still covered, as before. Past it, a row the script never told (`discussed` false) did not air, so its link may return. Older rows without the flag count as aired.
 - Saturday's week recall reads the feed's copies from before dedup, so it is unchanged.
 - Story-level repeats past 8 days (the same story from another outlet's link) are a separate question for the producer.
+
+## A left claim's text is kept, privately (2026-12-29, the producer's call on merge #691)
+
+The claim check leaves a claim on air when it can neither cut nor rewrite it: 1 on 12-25, 1 on 12-27 and 3 on 12-28. Its text is never written down, because the citations, the review and the run log are public, and an unsupported claim about a person must not outlive its removal there. That left no way to tell a real error from a source the check never saw.
+
+- `check_claims` keeps each left claim's sentence, its unsupported claims (kind and text), its story and its `left_reasons` code (`_left_claim_rows`, from `apply_verdicts`' rows). These go into `_CLAIMS_LEFT_STATE`, never into the public counts.
+- `record_left_claims` writes them to curator-data's `podcasts/claims_left.json`, keyed by episode date. A re-run replaces its own date, and nights older than 90 days drop off. It writes only under `CURATOR_DATA_DIR`: when that is unset, the private path resolves into this public repo.
+- The run log prints the count only.
+- The nightly's curator-data commit (the email queue's step) stages the file. The file is git-ignored here, and a test holds both.
+- A night whose verdicts never came back records nothing: unjudged, every text miss reads as left, and most of those are fine.
