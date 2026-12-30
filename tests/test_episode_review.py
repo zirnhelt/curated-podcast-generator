@@ -1739,6 +1739,25 @@ class TestGeneratingRun:
         got = episode_review._generating_run(self._session({1: "failure", 2: "failure"}), runs)
         assert got["run_id"] == 2
 
+    def test_every_run_says_whether_it_built_or_stood_down(self):
+        # 2026-12-29: three green rungs, one build; the narrative counted three.
+        runs = self._runs("success", "success", "success", None)
+        episode_review._generating_run(
+            self._session({1: "success", 2: "skipped", 3: "skipped"}), runs)
+        assert [r["generated"] for r in runs] == [True, False, False, False]
+        assert [r.get("stood_down") for r in runs] == [None, True, True, None]
+        table = episode_review.render_run_table(runs)
+        assert table.count("stood down") == 2
+        labelled = episode_review.label_facts({"runs": runs})["runs"]
+        assert labelled["value"] is runs
+        assert "stood_down" in labelled["means"] and "by design" in labelled["means"]
+
+    def test_a_second_real_build_is_not_called_standing_down(self):
+        runs = self._runs("success", "success")
+        episode_review._generating_run(self._session({1: "success", 2: "success"}), runs)
+        assert runs[1] == {**runs[1], "generated": False, "stood_down": False}
+        assert "stood down" not in episode_review.render_run_table(runs)
+
     def test_page_credits_the_run_that_made_the_episode(self):
         runs = self._runs("failure", "success")
         episode_review._generating_run(self._session({1: "failure", 2: "skipped"}), runs)

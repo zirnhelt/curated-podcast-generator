@@ -95,9 +95,13 @@ jobs:
         run: |
           TODAY=$(TZ='America/Vancouver' date '+%Y-%m-%d')
           echo "Checking for episode dated $TODAY in live RSS feed..."
-          FEED=$(curl -sf --max-time 10 \
-            "https://zirnhelt.github.io/curated-podcast-generator/podcast-feed.xml" || echo "")
-          if echo "$FEED" | grep -q "$TODAY"; then
+          # A failed fetch is "unknown", not "absent": generate-podcast still
+          # starts, and its check against origin/main decides.
+          if ! FEED=$(curl -sf --max-time 10 \
+            "https://zirnhelt.github.io/curated-podcast-generator/podcast-feed.xml"); then
+            echo "episode_exists=unknown" >> "$GITHUB_OUTPUT"
+            echo "::warning::Could not fetch the live feed — the generate job's git check decides"
+          elif echo "$FEED" | grep -q "$TODAY"; then
             echo "episode_exists=true" >> "$GITHUB_OUTPUT"
             echo "✅ Episode for $TODAY already exists — skipping generation"
           else
@@ -233,6 +237,8 @@ jobs:
           # no input at all, so `inputs.tts_provider` is empty there rather than
           # defaulted — only an explicit tts_provider=gemini enables Gemini.
           USE_GEMINI_TTS: ${{ inputs.tts_provider == 'gemini' && 'true' || '' }}
+          # Boolean input; empty on the cron backstop, which passes no inputs.
+          FORCE: ${{ inputs.force }}
         run: |
           case "${{ github.event.schedule }}" in
             '5 8 * * *') label="Primary (1:05 AM Pacific)" ;;
@@ -262,7 +268,9 @@ jobs:
           TODAY=$(TZ='America/Vancouver' date '+%Y-%m-%d')
           git fetch origin main || echo "::warning::Could not fetch origin/main — idempotency check falls back to the checked-out feed"
           FEED_AT_HEAD=$(git show origin/main:podcast-feed.xml 2>/dev/null || cat podcast-feed.xml)
-          if [ "${{ github.event_name }}" = "schedule" ] && echo "$FEED_AT_HEAD" | grep -q "$TODAY"; then
+          # Every run but a forced one: the Worker dispatches the whole ladder as
+          # workflow_dispatch, so a schedule-only check guarded just the backstop.
+          if [ "${FORCE:-false}" != "true" ] && echo "$FEED_AT_HEAD" | grep -q "$TODAY"; then
             echo "✅ Episode for $TODAY already committed to git — skipping duplicate generation."
             echo "generated=false" >> "$GITHUB_OUTPUT"
             exit 0

@@ -484,18 +484,27 @@ def api_retry(func, max_retries=3, base_delay=2):
 
 # List prices for the non-Claude services, so the review can say what a night
 # cost and not only how many calls it made. Brave Search is $5/1000 (shared cap
-# with super-rss-feed); Answers is the refit $0.041 a query; Kagi Extract is
-# $0.004 a page, confirmed against Kagi's usage page 2026-10-17 (10 pages =
-# $0.040). OpenAI is per million characters; a model with no row is uncosted.
-# Gemini TTS is parked and uncosted.
+# with super-rss-feed); Kagi Extract is $0.004 a page, confirmed against Kagi's
+# usage page 2026-10-17 (10 pages = $0.040). Answers bills $4/1000 queries plus
+# $5 per million tokens (_BRAVE_ANSWERS_USD), priced off the total_tokens each
+# call logs; the refit $0.041 a query is the figure for a call whose usage block
+# was missing. OpenAI is per million characters; a model with no row is
+# uncosted. Gemini TTS is parked and uncosted.
 _FLAT_USD_PER_UNIT = {"brave-search": 0.005, "brave-answers": 0.041, "kagi-extract": 0.004}
+_BRAVE_ANSWERS_USD = {"query": 0.004, "token": 5e-6}
 _OPENAI_TTS_USD_PER_M_CHARS = {"tts-1": 15.0, "tts-1-hd": 30.0}
 _api_cost_by_service: dict[str, float] = {}
+# Lookups answered from what the run already had, by the service not paid
+# (Answers questions the research pass asked, Extract pages the free fetch read);
+# reported under the cost snapshot (_format_daily_cost_summary).
+_LOOKUPS_REUSED: dict[str, int] = {}
 
 
 def _service_usd(service: str, unit: str, count: int) -> float:
     if service == "openai-tts":
         return count * _OPENAI_TTS_USD_PER_M_CHARS.get(OPENAI_TTS_MODEL, 0.0) / 1e6
+    if service == "brave-answers" and unit == "tokens" and count > 0:
+        return _BRAVE_ANSWERS_USD["query"] + count * _BRAVE_ANSWERS_USD["token"]
     # Kagi bills the page and logs it once per page; Brave bills the call.
     return _FLAT_USD_PER_UNIT.get(service, 0.0) * (count if unit == "pages" else 1)
 
@@ -609,12 +618,14 @@ def _format_daily_cost_summary() -> str:
     anthropic_input = _api_input_token_totals.get("claude", 0)
     call_counts = dict(_api_call_counts)
     t = _api_usage_totals
+    reused = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_REUSED.items()) if v)
     return (
         f"💰 Daily cost snapshot — Anthropic input tokens: {anthropic_input:,} | "
         f"API call counts: {call_counts}\n"
         f"💰 Anthropic est. ${_api_cost_usd:.2f} at list price — cache write {t['cache_write']:,}, "
         f"cache read {t['cache_read']:,}, output {t['output']:,} "
         f"(~{t['thinking_est']:,} thinking, estimated)"
+        + (f"\n💰 Lookups reused, not paid for: {reused}" if reused else "")
     )
 
 
@@ -1061,6 +1072,11 @@ KAGI_EXTRACT_CALL_LIMIT = int(os.getenv("PODCAST_KAGI_EXTRACT_CALL_LIMIT", "24")
 # 24 since 2026-12-24: every roundup story's page, not only the thin ones (18, plus
 # up to 5 thin spares the airtime cap then drops). About 6 cents more a night.
 KAGI_EXTRACT_WORKERS = 6
+# The every-story pass skips a page the free fetch already read as prose of at
+# least this length (`_page_text`, kept to CLAIM_SOURCE_CHARS): Dec 25-30 it sent
+# 18-20 pages a night and ~14 of them came back no longer than what the story
+# already held ("read", not "used", in the research log).
+KAGI_SKIP_FREE_PROSE_CHARS = 1500
 #
 # A themes.json `event_focus` carrying a `research` brief turns the research pass
 # from a judgement call into a roster sweep — one search per candidate per
@@ -2047,6 +2063,12 @@ def _article_prose(html: str) -> str:
                     if len(p.split()) >= ARTICLE_PARAGRAPH_MIN_WORDS and not _is_affiliate_disclosure(p))
 
 
+# The prose the free fetch read, by URL, up to CLAIM_SOURCE_CHARS: the body keeps
+# 2000 chars, and _enrich_articles_with_body keeps this as the story's `_page_text`
+# so the claim check reads the whole page without paying Kagi for it again.
+_FREE_FETCH_PROSE: dict[str, str] = {}
+
+
 def _fetch_article_text(url: str) -> str:
     """An article's prose paragraphs, or the page's visible text when it has too
     few <p> to tell; "" on failure."""
@@ -2054,7 +2076,10 @@ def _fetch_article_text(url: str) -> str:
     if not html:
         return ""
     prose = _article_prose(html)
-    return prose if len(prose) > 200 else _html_text(html)
+    if len(prose) > 200:
+        _FREE_FETCH_PROSE[url] = prose[:CLAIM_SOURCE_CHARS]
+        return prose
+    return _html_text(html)
 
 
 def _fetch_article_body(url, brave_key=None, title=None):
@@ -2126,6 +2151,9 @@ def _enrich_articles_with_body(articles, label="", max_articles=None, use_brave=
         a["_fetched"] = True
         if len(body) > len(existing):
             a["_body"] = body
+        prose = _FREE_FETCH_PROSE.get(url, "")
+        if len(prose) > len(a.get("_page_text") or ""):
+            a["_page_text"] = prose
 
 
 def _anti_keyword_penalty(text_lower, theme):
@@ -3198,6 +3226,10 @@ _BRAVE_SEARCH_STATE = {"search_calls": 0, "search_ts": 0.0, "deep_calls": 0, "de
 # citations file: on 2026-09-26 nobody could tell which searches the election
 # pass had run, because they printed only under PODCAST_DEBUG_AGENT.
 _RESEARCH_LOG: list = []
+# What each research search returned, by query (the text the agent read), so
+# fact resolution can hand the polish the night's own result instead of paying
+# Answers to ask the same thing again (_answer_from_research).
+_RESEARCH_RESULTS: dict[str, str] = {}
 
 # One wall per meter. Search and Answers billed against a single monthly usage
 # limit until 2026-08-29, when Answers moved onto its own plan with its own
@@ -3880,17 +3912,20 @@ def _web_search_tool_executor(tool_input, meter="deep_dive", window=None):
         if not hits:
             return ("No results inside the campaign window; search again without `recent` "
                     "for older pages." if recent else "No results found.")
-        return _format_search_hits(hits)
+        _RESEARCH_RESULTS[query] = _format_search_hits(hits)
+        return _RESEARCH_RESULTS[query]
 
     if tool_input.get("mode") == "answer" or not _brave_deep_dive_open():
         answer = _brave_summarize(query)   # its own subscription, its own key
         if answer:
+            _RESEARCH_RESULTS[query] = answer
             return answer
 
     hits = _brave_deep_dive_rate_limit(query, brave_key, count=AGENT_SEARCH_RESULTS)
     if not hits:
         return "No results found."
-    return _format_search_hits(hits)
+    _RESEARCH_RESULTS[query] = _format_search_hits(hits)
+    return _RESEARCH_RESULTS[query]
 
 
 def _budgeted(executor, allowance: int, what: str):
@@ -4580,7 +4615,9 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     and before any Brave title search, so a story whose own page renders here never
     spends from the shared Search cap. Then (`every`) on the rest of the final
     roundup, so the claim check has the page and not only the text the free fetch
-    got (the producer, 2026-12-24). No story is asked twice.
+    got (the producer, 2026-12-24). No story is asked twice, and the second pass
+    skips a story whose free fetch already kept KAGI_SKIP_FREE_PROSE_CHARS of the
+    page's prose as `_page_text`: the claim check has that page already.
     The page is the story's own, so no `_body_via`. It is kept whole as `_page_text`
     (CLAIM_SOURCE_CHARS) and its head becomes the body when longer, except on a Kagi
     News cluster, whose multi-outlet body stands. Capped by KAGI_EXTRACT_CALL_LIMIT
@@ -4599,9 +4636,17 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     if not key or KAGI_EXTRACT_CALL_LIMIT <= 0:
         return 0
     left = KAGI_EXTRACT_CALL_LIMIT - _KAGI_EXTRACT_STATE["pages"]
-    chosen = [a for a in articles
+    wanted = [a for a in articles
               if a.get("url") and not a.get("_extract_asked")
-              and (every or len(a.get("_body", "") or "") < NEWS_BODY_RICH_CHARS)][:max(left, 0)]
+              and (every or len(a.get("_body", "") or "") < NEWS_BODY_RICH_CHARS)]
+    if every:
+        read_free = [a for a in wanted
+                     if len(a.get("_page_text") or "") >= KAGI_SKIP_FREE_PROSE_CHARS]
+        if read_free:
+            _LOOKUPS_REUSED["kagi-extract"] = _LOOKUPS_REUSED.get("kagi-extract", 0) + len(read_free)
+            print(f"  ⏭️  Kagi Extract: {len(read_free)} roundup page(s) already read by the free fetch")
+            wanted = [a for a in wanted if not any(a is r for r in read_free)]
+    chosen = wanted[:max(left, 0)]
     if not chosen:
         return 0
     # Extract takes https:// only.
@@ -4643,8 +4688,9 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
         read += 1
         row["result"] = "read"
         prose = _markdown_prose(page.get("markdown") or "")
-        if prose:
+        if prose and len(prose[:CLAIM_SOURCE_CHARS]) >= len(a.get("_page_text") or ""):
             a["_page_text"] = prose[:CLAIM_SOURCE_CHARS]
+            a["_page_via_kagi"] = True
         text = prose[:2000]
         if len(text) > len(a.get("_body", "") or "") and not a.get("_kite_sources"):
             a["_body"] = text
@@ -4976,13 +5022,75 @@ def _question_in_script(query: str, script: str) -> bool:
     return sum(map(present, words)) * 2 >= len(words)
 
 
-def _resolve_script_questions_with_brave(script, brave_key, client):
+# Fact resolution re-asked the night's research. Dec 17-30 the four detected
+# questions a night were sent to Answers (~$0.041 each) while one to three of
+# them repeated a query the deep-dive pass had already searched, or asked a fact
+# its block already states (25 of 56 at these settings). Such a question is
+# answered from that research instead. Each share is of the question's content
+# words (_lookup_words) found in the other text.
+QUESTION_RESEARCHED_MIN_SHARE = 0.6   # in an earlier research query of the run
+QUESTION_ANSWERED_MIN_SHARE = 0.8     # in one line of the research block
+QUESTION_OVERLAP_MIN_WORDS = 4        # fewer can't be told apart: always ask
+# The polish saw answer[:500] per question; a reused one gets the same room.
+QUESTION_ANSWER_CHARS = 500
+_LOOKUP_STOPWORDS = _QUESTION_FILLER | frozenset({
+    "the", "and", "for", "are", "was", "how", "why", "who", "its", "into", "about",
+    "after", "over", "than", "their", "says", "said", "per",
+})
+
+
+def _lookup_words(text: str) -> set[str]:
+    """Lower-case content words: three letters or more, or any word with a digit."""
+    # ponytail: a set of normalised words, no stemming or embeddings.
+    return {w for w in re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", text.lower())
+            if (len(w) >= 3 or any(c.isdigit() for c in w)) and w not in _LOOKUP_STOPWORDS}
+
+
+def _word_share(want: set[str], text: str) -> float:
+    return len(want & _lookup_words(text)) / len(want) if want else 0.0
+
+
+def _answer_from_research(query: str, research_block: str = "") -> str:
+    """The run's own research for a detected question, or "" when it still needs a lookup.
+
+    A line of the research block that holds QUESTION_ANSWERED_MIN_SHARE of the
+    question's words is its answer (from the sentence that holds the most of
+    them); otherwise the result of an earlier research query that shares
+    QUESTION_RESEARCHED_MIN_SHARE of them. Question lines and URLs never match.
+    """
+    want = _lookup_words(query)
+    if len(want) < QUESTION_OVERLAP_MIN_WORDS:
+        return ""
+    best, line = 0.0, ""
+    for raw in (research_block or "").splitlines():
+        text = re.sub(r"https?://\S+", "", raw).strip()
+        if text and not text.endswith("?"):
+            share = _word_share(want, text)
+            if share > best:
+                best, line = share, text
+    if best >= QUESTION_ANSWERED_MIN_SHARE:
+        sentences = re.split(r"(?<=[.!?])\s+", line)
+        hits = [len(want & _lookup_words(s)) for s in sentences]
+        return " ".join(sentences[hits.index(max(hits)):])[:QUESTION_ANSWER_CHARS]
+    best, found = 0.0, ""
+    for prior, result in _RESEARCH_RESULTS.items():
+        share = _word_share(want, prior)
+        if result and share > best:
+            best, found = share, result
+    return found[:QUESTION_ANSWER_CHARS] if best >= QUESTION_RESEARCHED_MIN_SHARE else ""
+
+
+def _resolve_script_questions_with_brave(script, brave_key, client, research_block: str = ""):
     """Detect unanswered factual questions in the script and answer them via Brave.
 
     Uses Haiku to extract specific measurable questions that were asked but not
     answered in the dialogue, then searches Brave for each answer.  Returns a
     formatted Q&A block to inject as additional_research into the polish prompt,
     or an empty string if nothing was found / Brave is not configured.
+
+    A question the night's research already looked up (*research_block*, the
+    deep-dive pass's searches in _RESEARCH_RESULTS) is answered from that
+    research, with no Brave call (_answer_from_research).
     """
     if not brave_key or not client or not script:
         return ""
@@ -5039,6 +5147,12 @@ def _resolve_script_questions_with_brave(script, brave_key, client):
 
     results = []
     for query in queries[:SCRIPT_QUESTION_LIMIT]:
+        known = _answer_from_research(query, research_block)
+        if known:
+            print(f"  ⏭️  Question already researched tonight, no Answers call: {query!r}")
+            _LOOKUPS_REUSED["brave-answers"] = _LOOKUPS_REUSED.get("brave-answers", 0) + 1
+            results.append(f"Q: {query}\nResearch (tonight's pass): {known}")
+            continue
         _RESEARCH_LOG.append({"kind": "question", "query": query})
         # Try the Summarizer first — it returns a synthesized prose answer which is
         # more directly useful for factual gap-fill than raw snippet concatenation.
@@ -5256,7 +5370,8 @@ def submit_post_processing_batch(script, theme_name, news_articles, deep_dive_ar
     verified_sources = _build_verified_sources(news_articles, deep_dive_articles)
     if additional_research is None:
         brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
-        additional_research = _resolve_script_questions_with_brave(script, brave_key, client)
+        additional_research = _resolve_script_questions_with_brave(
+            script, brave_key, client, research_block=research_insights or "")
 
     # Build combined polish+factcheck prompt
     pf_template = prompts.get('polish_and_factcheck', {}).get('template')
@@ -6948,6 +7063,82 @@ def find_roundup_echoes(script: str) -> list[tuple[str, str]]:
         if hit:
             echoes.append((sentence, hit))
     return echoes
+
+
+# The repair after polish: one Haiku call, the sentences only. 30 echoes at
+# ~60 tokens a rewrite fit; an ordinary night sends 1-4.
+ROUNDUP_ECHO_REPAIR_MAX = 30
+ROUNDUP_ECHO_REPAIR_MAX_TOKENS = 3000
+_ROUNDUP_ECHO_REPAIR_SCHEMA = {
+    "type": "object",
+    "properties": {"rewrites": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"n": {"type": "integer"}, "text": {"type": "string"}},
+        "required": ["n", "text"], "additionalProperties": False}}},
+    "required": ["rewrites"],
+    "additionalProperties": False,
+}
+
+
+def repair_roundup_echoes(script: str, echoes: list[tuple[str, str]]) -> tuple[str, int]:
+    """Rewrite the polished Deep Dive's roundup echoes as callbacks; (script, echoes left).
+
+    The polish is told about the draft's echoes and still lets some through, and
+    until 2026-12-30 that only `degrade()`d. One Haiku call rewrites each echoing
+    sentence and Python swaps it in place, inside the Deep Dive only, so nothing
+    outside those sentences can change. The result is kept only when
+    `find_roundup_echoes` counts fewer echoes; otherwise the polished script stands.
+    A sentence the matcher saw with a [tag] removed, or that appears twice, is left alone.
+    """
+    tmpl = (CONFIG['prompts'].get('aired_ledger') or {}).get('repair_template')
+    span = _script_sections(script).get("DEEP DIVE")
+    client = get_anthropic_client() if echoes and tmpl and span else None
+    if not client:
+        return script, len(echoes)
+    start, end = span
+    section = script[start:end]
+    items = [(dd, ru) for dd, ru in echoes if section.count(dd) == 1][:ROUNDUP_ECHO_REPAIR_MAX]
+    if not items:
+        return script, len(echoes)
+    lines = "\n".join(f'{i}. "{dd}"\n   roundup: "{_clip(ru, 160)}"'
+                      for i, (dd, ru) in enumerate(items, 1))
+    try:
+        response = api_retry(lambda: send_claude(
+            client, model=HAIKU_MODEL, thinking=thinking_off(HAIKU_MODEL),
+            max_tokens=ROUNDUP_ECHO_REPAIR_MAX_TOKENS,
+            messages=[{"role": "user", "content": tmpl.format(lines=lines)}],
+            output_config=_json_output(_ROUNDUP_ECHO_REPAIR_SCHEMA)))
+        _log_claude_usage(response)
+        if _truncated(response):
+            degrade("script/roundup-echo", "echo repair truncated; polished script kept")
+            return script, len(echoes)
+        rows = json.loads(message_text(response)).get("rewrites") or []
+    except Exception as e:
+        _abort_if_billing_wall(e)
+        degrade("script/roundup-echo",
+                f"echo repair failed ({type(e).__name__}); polished script kept")
+        return script, len(echoes)
+    swapped = 0
+    for row in rows:
+        n, text = row.get("n"), str(row.get("text") or "").strip()
+        if not isinstance(n, int) or not 1 <= n <= len(items):
+            continue
+        old = items[n - 1][0]
+        # A callback is shorter than the retelling and stays inside its turn.
+        if (not text or len(text) >= len(old) or any(t in text for t in ("\n", "**", "["))
+                or section.count(old) != 1):
+            continue
+        if not text.endswith((".", "!", "?", '"', "'", "”", "’")):
+            text += "."
+        section = section.replace(old, text, 1)
+        swapped += 1
+    repaired = script[:start] + section + script[end:]
+    left = len(find_roundup_echoes(repaired))
+    if swapped and left < len(echoes):
+        print(f"  🔁 Roundup echo repair: {swapped} sentence(s) rewritten as callbacks, "
+              f"{len(echoes)} → {left} echo(es)")
+        return repaired, left
+    return script, len(echoes)
 
 
 def _aired_repeats_addendum(script: str, research: str | None = None) -> str:
@@ -9583,6 +9774,39 @@ def _clears_charter_floor(article: dict) -> bool:
     return _is_local_article(article) or pct is None or pct >= DEEP_DIVE_PICK_MIN_PCT
 
 
+def _fills_deep_dive(article: dict, head: list) -> bool:
+    """Whether a theme-ranking article may fill a deep-dive slot beside `head`.
+
+    It must be the same story or subject as one already in (by meaning,
+    `SAME_STORY_MIN_SIMILARITY`, or a shared headline subject, `_shares_subject`),
+    or a keyword match at the charter floor. On 2026-12-30 a Pentagon printer-ban
+    deep dive was filled with three hobby builds, and the script used none of
+    them. One that fails airs in the roundup pool instead.
+    """
+    if any(_same_story_by_meaning(h, article) or _shares_subject(h, article) for h in head):
+        return True
+    matched = (article.get('_keyword_matches', 0) > 0
+               or article.get('_held_from') or article.get('_recalled_from'))
+    return bool(matched) and _clears_charter_floor(article)
+
+
+def _deep_dive_fill(head: list, ranked: list, count: int) -> list:
+    """Up to `count - len(head)` articles from `ranked` that `_fills_deep_dive`."""
+    room = count - len(head)
+    if room <= 0:
+        return []
+    fill, skipped = [], []
+    for a in ranked:
+        if a in head or len(fill) >= room:
+            continue
+        (fill if _fills_deep_dive(a, head) else skipped).append(a)
+    if skipped and len(fill) < room:
+        print(f"  🧩 Deep dive fill: {len(skipped)} unrelated article(s) under the charter "
+              f"floor left to the roundup: "
+              + "; ".join(a.get('title', '')[:50] for a in skipped[:3]))
+    return fill
+
+
 def recent_local_roundup(today: date, days: int = RECENT_LOCAL_DAYS) -> list:
     """Local roundup stories from the past `days` episodes, newest first.
 
@@ -10175,12 +10399,13 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
         need = min(FOCUS_MIN_MATCHES, count)
         if len(focus_fit) >= need:
             deep_dive = focus_fit[:count]
-            # The focus leads; the theme ranking fills what it can't.
-            deep_dive += [a for a in strong_match + weak_match
-                          if a not in deep_dive][:count - len(deep_dive)]
+            # The focus leads; the theme ranking fills what it can, with related
+            # or on-charter stories only (`_fills_deep_dive`).
+            _fill = _deep_dive_fill(deep_dive, strong_match + weak_match, count)
+            deep_dive += _fill
             focus_centred = True
             print(f"  🎯 Focus '{focus['name']}': {len(focus_fit)} matching article(s) — deep dive centered on focus"
-                  + (f" ({count - min(len(focus_fit), count)} filled from the theme ranking)"
+                  + (f" ({len(_fill)} filled from the theme ranking)"
                      if len(focus_fit) < count else ""))
         elif len(focus_strong) >= need:
             print(f"  🎯 focus_fallback: {len(focus_strong)} article(s) matched focus "
@@ -10203,7 +10428,8 @@ def select_deep_dive_from_feed(theme_articles, theme_name, count=DEEP_DIVE_COUNT
         rerank_pool = strong_match
         deep_dive = strong_match[:count]
         if len(deep_dive) < count:
-            deep_dive.extend(weak_match[:count - len(deep_dive)])
+            # A weak match has no keyword hit: it fills only as the same story or subject.
+            deep_dive.extend(_deep_dive_fill(deep_dive, weak_match, count))
     else:
         # Feed provided no keyword matches — apply local theme scoring
         used_local_scoring = True
@@ -11862,6 +12088,11 @@ STORYBOARD_MAX_TOKENS = 32000
 # more if the batch had already finished. PODCAST_STORYBOARD_BATCH=0 (or
 # PODCAST_USE_BATCH=0) plans in real time.
 STORYBOARD_BATCH = os.getenv("PODCAST_STORYBOARD_BATCH", "1") != "0"
+# The deep dive's research block (the agent's findings plus any ballot pass) as
+# the storyboard sees it. The plan's evidence and its Cariboo beat may rest on
+# "the research", and until 2026-12-30 the storyboard never saw it: the writer
+# got the findings, the plan didn't. About 1K tokens on Sonnet at batch price.
+STORYBOARD_RESEARCH_CHARS = 4000
 STORYBOARD_BATCH_TIMEOUT = runtime_int("storyboard_batch_timeout_s", "PODCAST_STORYBOARD_BATCH_TIMEOUT", 300)
 # The citations record what the script was told to follow; set per run.
 _storyboard_used: dict | None = None
@@ -11948,15 +12179,36 @@ def _storyboard_via_batch(client, params: dict) -> dict | None:
     return result
 
 
+def _storyboard_research_block(research: str) -> str:
+    """The deep dive's research for the storyboard prompt, whole lines up to
+    `STORYBOARD_RESEARCH_CHARS`, or "" when there is none.
+
+    A cut keeps whole lines so no finding loses its outlet halfway through.
+    """
+    research = (research or "").strip()
+    tmpl = CONFIG['prompts'].get('storyboard_research') or {}
+    if not research or not tmpl.get('template'):
+        return ""
+    if len(research) > STORYBOARD_RESEARCH_CHARS:
+        # ponytail: a line cut, not a parse of RESEARCH QUESTION blocks; the
+        # agent's block is one finding per few lines.
+        head = research[:STORYBOARD_RESEARCH_CHARS]
+        research = head.rsplit("\n", 1)[0] if "\n" in head else head
+    return tmpl['template'].format(research=research)
+
+
 def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text: str,
                       theme_name: str, theme_lens: str, anchor_block: str,
-                      debate_history: str, weekday: str, week_so_far: str = "") -> dict | None:
+                      debate_history: str, weekday: str, week_so_far: str = "",
+                      research: str = "") -> dict | None:
     """Plan both main segments in one structured call; None when it can't.
 
     The roundup's plan is an airing order, a point and a bridge per story. The
     order upstream is a draft: the storyboard moves same-subject stories together
     and folds same-story reports into one (`apply_storyboard_order`). The deep
     dive's plan is one question and beats that each say why the next one follows.
+    `research` is the block the script writer is handed for the deep dive; the
+    batch request and the real-time fallback carry the same prompt.
     """
     client = get_anthropic_client()
     if not client:
@@ -11968,7 +12220,7 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
         riley_style=hosts['riley']['debate_style'],
         casey_style=hosts['casey']['debate_style'],
         story_count=len(roundup_articles), numbered_news=numbered_news,
-        deep_dive_text=deep_dive_text,
+        deep_dive_text=deep_dive_text, deep_dive_research=_storyboard_research_block(research),
     )
     output_config = {"effort": THINKING_EFFORT, **_json_output(_STORYBOARD_SCHEMA)}
     params = {
@@ -12613,7 +12865,8 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                 format_debate_memory_for_prompt(debate_memory, theme_name, today_focus=focus)
                 if debate_memory else "",
                 weekday, week_so_far=week_so_far_block(get_pacific_now().date(),
-                                                     anchor_id=(lens or {}).get('id')))
+                                                     anchor_id=(lens or {}).get('id')),
+                research=brave_context or "")
             storyboard = format_storyboard_for_prompt(_storyboard_used, roundup_articles)
             draft = roundup_articles
             roundup_articles = apply_storyboard_order(_storyboard_used, roundup_articles)
@@ -12769,11 +13022,22 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                     {"role": "user", "content": expand_prompt},
                 ],
             }
-            response = api_retry(lambda: create_message(client, stream=True, **retry_request))
+            # A failed expand pass keeps the complete draft in hand: the floor
+            # below still decides whether it ships. Ending the night here threw
+            # away the most expensive call in the pipeline over an optional pass.
+            try:
+                response = api_retry(lambda: create_message(client, stream=True, **retry_request))
+            except Exception as e:
+                _abort_if_billing_wall(e)
+                degrade("script/expand-failed",
+                        f"expand pass raised {type(e).__name__}: {e}; kept the {word_count}-word draft")
+                break
             _log_claude_usage(response)
             if _truncated(response):
-                print("❌ Script expansion retry truncated at max_tokens.")
-                return None
+                print("⚠️ Script expansion retry truncated at max_tokens — keeping the draft.")
+                degrade("script/expand-truncated",
+                        f"expand pass hit max_tokens; kept the {word_count}-word draft")
+                break
             if short:
                 expanded = _splice_sections(script, message_text(response), list(short))
             else:
@@ -13489,7 +13753,14 @@ def generate_tts_for_segment(text, speaker, output_file):
                 f"({ratio:.0%}) — possible word omission, retrying once"
             )
             retry_content = _synthesize()
-            retry_ms = len(AudioSegment.from_file(io.BytesIO(retry_content), format="mp3"))
+            retry_take = AudioSegment.from_file(io.BytesIO(retry_content), format="mp3")
+            retry_ms = len(retry_take)
+            # The take on disk already passed the silence check above, so a
+            # silent retry falls back to it: longer is no use if it is dead air.
+            if _is_silent_take(retry_take):
+                degrade("render/tts-silent-retry",
+                        f"duration retry for {speaker} came back silent; kept the first take")
+                retry_ms = 0
             if retry_ms > actual_ms:
                 with open(output_file, "wb") as f:
                     f.write(retry_content)
@@ -14158,7 +14429,11 @@ def scrub_territory_claims(script_text: str, findings: list) -> str:
 CLAIM_CHECK_MODEL = HAIKU_MODEL
 CLAIM_CHECK_MAX_ITEMS = 60  # sentences one call judges; an ordinary night flags about 30
 CLAIM_CUT_MAX = 8           # more cuts than this means the sources are missing, not the facts
-CLAIM_EXTRA_CHARS = 8000
+# The judge's background, the deep dive's research first: at 8000, with the
+# fact-resolution answers ahead of it, the research could fall off the end and
+# its true claims read as unsupported. 24000 is ~6K tokens of Haiku input,
+# about $0.0006 a night at most.
+CLAIM_EXTRA_CHARS = 24000
 
 _CLAIM_CHECK_SYSTEM = """You check sentences from a two-host radio news script against their sources, before air.
 Each sentence has claims (a figure, date, name or quote) that a text match did not find in its sources. Most are fine: the source says it in other words. Decide each one:
@@ -14255,7 +14530,7 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
     checked, counts = claim_check.apply_verdicts(
         script, result, verdicts or {}, CLAIM_CUT_MAX, extra=extra, exempt=exempt)
     judged = verdicts is not None
-    if counts["fixed"] and any(a.get("_page_text") for a in news_articles):
+    if counts["fixed"] and any(a.get("_page_via_kagi") for a in news_articles):
         _KAGI_EXTRACT_STATE["used"] = True  # its page may be where the fix came from: credit it
     counts["score"] = (round(100 * (counts["matched"] + counts["cleared"]) / counts["checked"], 1)
                        if judged and counts["checked"] else None)
@@ -17079,7 +17354,8 @@ def run_script_stage() -> tuple[str, str] | None:
                 # (the batch path can't run an agentic tool loop).
                 _ar_client = get_anthropic_client()
                 additional_research = _resolve_script_questions_with_brave(
-                    script, os.getenv("BRAVE_SEARCH_API_KEY"), _ar_client
+                    script, os.getenv("BRAVE_SEARCH_API_KEY"), _ar_client,
+                    research_block=brave_context,
                 ) if _ar_client else ""
 
                 batch_script, batch_debate = run_post_processing_batch(
@@ -17140,13 +17416,21 @@ def run_script_stage() -> tuple[str, str] | None:
                 degrade("script/aired-check",
                         f"polish raised the past week's repeated lines from "
                         f"{_aired_draft} to {_aired_after}")
+
+        with segment("script/roundup-echo", critical=False):
             # The same check inside the episode: the polish was handed every
-            # deep dive line that retells the roundup and told to cut it to a callback.
+            # deep dive line that retells the roundup and told to cut it to a
+            # callback. What survives gets one sentence-only repair; `script` is
+            # reassigned only when the repair lowered the count.
             _echoes_after = find_roundup_echoes(script)
+            if _echoes_after:
+                script, _ = repair_roundup_echoes(script, _echoes_after)
+                _echoes_after = find_roundup_echoes(script)
             if len(_echoes_after) > ROUNDUP_ECHO_SLACK:
                 degrade("script/roundup-echo",
                         f"{len(_echoes_after)} deep dive line(s) still retell the roundup "
-                        f"after polish, e.g. \"{_clip(_echoes_after[0][0], 120)}\"")
+                        f"after polish and the echo repair, "
+                        f"e.g. \"{_clip(_echoes_after[0][0], 120)}\"")
 
         with segment("script/structure", critical=False):
             # The render splits the script on its section headers; without the
@@ -17197,7 +17481,7 @@ def run_script_stage() -> tuple[str, str] | None:
             script, claims = check_claims(
                 script, news_articles, deep_dive_articles, theme=today_theme, today=date_key,
                 extra="\n".join(str(t) for t in (
-                    additional_research, brave_context, *_POLISH_FINDINGS, anchor_block_for_polish,
+                    brave_context, additional_research, *_POLISH_FINDINGS, anchor_block_for_polish,
                     evolving_context, psa_info, email_corrections, email_feedback, twit_items,
                     active_thought_seeds) if t))
 

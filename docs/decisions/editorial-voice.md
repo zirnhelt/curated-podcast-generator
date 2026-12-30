@@ -1117,3 +1117,15 @@ that survive are rewritten by the sentence-level scrub (a few hundred Haiku toke
 a bare "<outlet> reports." at the end of a turn can't be matched as a phrase, so it is counted as the
 soft pattern `outlet_signoff` (allowance 0) for the review to see.
 
+
+## The storyboard sees the research, and echoes get one repair (2026-12-30, proposal)
+
+The storyboard prompt let a beat's evidence and the Cariboo beat rest on "the research", but the
+call never carried it: only the script writer got the deep dive's research block. It now gets the
+same block, whole lines up to `STORYBOARD_RESEARCH_CHARS` (4000), in both the batch request and
+its real-time fallback (`storyboard_research` in `prompts.json`).
+
+`find_roundup_echoes` used to only `degrade()` the echoes that survived polish. Now one Haiku call
+(`repair_roundup_echoes`, `aired_ledger.repair_template`) rewrites just those sentences as short
+callbacks, swapped in place inside the Deep Dive, and the result is kept only when the echo count
+drops. A failed or truncated call degrades `script/roundup-echo` and keeps the polished script.

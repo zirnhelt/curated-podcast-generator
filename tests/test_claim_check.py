@@ -162,6 +162,52 @@ def test_rows_never_repeat_an_unsupported_claim():
     assert "Lenardon" not in json.dumps(counts) and counts["rows"][0]["outcome"] == "cut"
 
 
+def test_a_roundup_fix_may_not_borrow_a_neighbouring_storys_name():
+    """The model sees SCHOOL to spot a misplaced turn; its name can't fix FIRE's sentence."""
+    r = check()
+    assert r.mismatches[0].stories == [FIRE, SCHOOL] and r.mismatches[0].own == 1
+    out, counts = cc.apply_verdicts(SCRIPT, r, {
+        0: {"verdict": "fix", "replacement": "Cheryl Lenardon backed it."}}, cut_max=5)
+    assert out == SCRIPT and counts["fixed"] == 0
+    out, counts = cc.apply_verdicts(SCRIPT, r, {
+        0: {"verdict": "fix", "replacement": "Mayor Ron Paull backed it."}}, cut_max=5)
+    assert counts["fixed"] == 1
+
+
+def test_a_deep_dive_fix_may_use_any_of_the_days_sources():
+    script = "**DEEP DIVE**\n\n**RILEY:** That hall got the nod from Mayor Walt Cobb."
+    r = cc.find_mismatches(script, [FIRE, SCHOOL], [])
+    assert r.mismatches[0].own is None
+    _, counts = cc.apply_verdicts(script, r, {
+        0: {"verdict": "fix", "replacement": "That hall got the nod from Mayor Ron Paull."}}, cut_max=5)
+    assert counts["fixed"] == 1
+
+
+@pytest.mark.parametrize("verdicts, cut_max, reasons", [
+    ({}, 5, {"no_verdict": 3}),
+    ({0: {"verdict": "fix", "replacement": "Mayor Walt Cobb backed it."}}, 5,
+     {"fix_rejected": 1, "no_verdict": 2}),
+    ({i: {"verdict": "cut"} for i in range(3)}, 2, {"cut_limit": 3}),
+])
+def test_every_left_claim_has_a_reason_code(verdicts, cut_max, reasons):
+    _, counts = cc.apply_verdicts(SCRIPT, check(), verdicts, cut_max=cut_max)
+    assert counts["left_reasons"] == reasons
+    assert sum(reasons.values()) == counts["left"]
+    assert {r["reason"] for r in counts["rows"] if r["outcome"] == "left"} == set(reasons)
+    assert "Lenardon" not in json.dumps(counts["left_reasons"])
+
+
+def test_a_lead_sentence_left_is_coded():
+    script = "**NEWS ROUNDUP**\n\n**CASEY:** Quesnel council approved a $9 million fire hall. Mayor Ron Paull backed it."
+    _, counts = cc.apply_verdicts(script, check(script), {0: {"verdict": "cut"}}, cut_max=5)
+    assert counts["left_reasons"] == {"lead_sentence": 1}
+
+
+def test_nothing_left_records_no_reasons():
+    _, counts = cc.apply_verdicts(SCRIPT, check(), {i: {"verdict": "supported"} for i in range(3)}, cut_max=5)
+    assert counts["left_reasons"] == {} and all("reason" not in r for r in counts["rows"])
+
+
 # --- The pass in podcast_generator ---------------------------------------------
 
 STORY = "The regional district board voted to fund the new fire hall on Tuesday. " * 10
@@ -250,6 +296,84 @@ def test_every_story_is_read_once_and_a_cluster_keeps_its_body(pg, monkeypatch):
     assert kite["_body"] == "y" * 450 and kite["_page_text"].startswith("The regional")
 
 
+def test_the_judge_reads_research_past_the_old_cap(pg, monkeypatch):
+    calls = reply_with(pg, monkeypatch, {"verdicts": []})
+    extra = "x" * 9000 + " DEEP DIVE RESEARCH TAIL"
+    pg.check_claims(SCRIPT, [article(FIRE), article(SCHOOL)], [], extra=extra, today="2026-12-24")
+    assert "DEEP DIVE RESEARCH TAIL" in calls[0]["messages"][0]["content"]
+    assert pg.CLAIM_EXTRA_CHARS == 24000
+
+
+def test_the_stage_puts_the_deep_dive_research_first(pg):
+    import inspect
+    src = inspect.getsource(pg.run_script_stage)
+    call = src[src.index("script, claims = check_claims("):]
+    call = call[:call.index("active_thought_seeds")]
+    assert call.index("brave_context") < call.index("additional_research")
+
+
+def _free_page(pg, monkeypatch, prose):
+    """The free fetch reads *prose* as the page's own paragraphs; Kagi records each page sent."""
+    html = "".join(f"<p>{sentence}</p>" for sentence in prose)
+    monkeypatch.setattr(pg, "_fetch_page_html", lambda url: html if "free" in url else "")
+    monkeypatch.setenv("KAGI_API_KEY", "k")
+    sent = []
+
+    def post(url, **kw):
+        page = kw["json"]["pages"][0]["url"]
+        sent.append(page)
+        return SimpleNamespace(raise_for_status=lambda: None,
+                               json=lambda: {"data": [{"url": page, "markdown": STORY}]})
+    monkeypatch.setattr(pg.requests, "post", post)
+    return sent
+
+
+def test_a_page_the_free_fetch_read_is_not_paid_for_again(pg, monkeypatch):
+    """Dec 25-30: the every-story pass sent 18-20 pages a night, ~14 no longer than the body."""
+    long_page = [f"Sentence {i} of the council story says the board met and voted on it." for i in range(60)]
+    sent = _free_page(pg, monkeypatch, long_page)
+    read = {"title": "R", "url": "https://free.test/r"}
+    other = {"title": "O", "url": "https://other.test/o", "_body": "x" * 450}
+    pg._enrich_articles_with_body([read, other], use_brave=False)
+    assert len(read["_body"]) == 2000 and len(read["_page_text"]) > 3000  # the whole page, not the body
+    pg._extract_roundup_stories([read, other], every=True)
+    assert sent == ["https://other.test/o"]
+    assert pg._LOOKUPS_REUSED == {"kagi-extract": 1}
+    assert "Sentence 59" in pg._claim_story(read).text  # the claim check reads past the body
+    assert "_page_via_kagi" not in read and other["_page_via_kagi"] is True
+
+
+def test_a_short_free_page_is_still_read_by_kagi(pg, monkeypatch):
+    short_page = ["The board met on Tuesday and voted to fund the new fire hall for the district."] * 5
+    sent = _free_page(pg, monkeypatch, short_page)
+    story = {"title": "S", "url": "https://free.test/s"}
+    pg._enrich_articles_with_body([story], use_brave=False)
+    assert 200 < len(story["_page_text"]) < pg.KAGI_SKIP_FREE_PROSE_CHARS
+    pg._extract_roundup_stories([story], every=True)
+    assert sent == ["https://free.test/s"] and story["_page_text"].startswith("The regional")
+    assert pg._LOOKUPS_REUSED == {}
+
+
+def test_the_thin_pass_is_unchanged_by_free_prose(pg, monkeypatch):
+    sent = _free_page(pg, monkeypatch, [])
+    thin = {"title": "T", "url": "https://x.test/t", "_page_text": "p" * 2000}
+    pg._extract_roundup_stories([thin])
+    assert sent == ["https://x.test/t"]
+
+
+@pytest.mark.parametrize("via_kagi, credited", [(False, False), (True, True)])
+def test_a_fix_credits_kagi_only_when_its_page_was_there(pg, degraded, monkeypatch, via_kagi, credited):
+    reply_with(pg, monkeypatch, {"verdicts": [
+        {"id": 0, "verdict": "fix", "replacement": "Mayor Ron Paull backed it."},
+        {"id": 1, "verdict": "supported", "replacement": ""},
+        {"id": 2, "verdict": "cut", "replacement": ""}]})
+    stories = [dict(article(FIRE), _page_text=FIRE.text), article(SCHOOL)]
+    if via_kagi:
+        stories[0]["_page_via_kagi"] = True
+    pg.check_claims(SCRIPT, stories, [], theme="Arts", today="2026-12-24")
+    assert pg._KAGI_EXTRACT_STATE["used"] is credited
+
+
 def test_the_fact_check_sees_what_the_writer_saw(pg):
     body = "z" * 1100 + " Walt Cobb"
     assert "Walt Cobb" in pg._build_verified_sources([{"title": "A", "summary": "s", "_body": body}], [])
@@ -278,3 +402,11 @@ def test_the_score_sits_beside_the_grade_and_never_in_it(tmp_path):
     assert scored.pop("claims") == {"score": 97.0, "checked": 200, "matched": 180, "cleared": 14,
                                     "fixed": 3, "cut": 2, "left": 1}
     assert scored == plain
+
+
+def test_the_grade_row_carries_left_reason_counts_only(tmp_path):
+    import episode_review as er
+    claims = {**CLAIMS, "left_reasons": {"fix_rejected": 1},
+              "rows": [{"story": "Fire hall", "kinds": ["name"], "outcome": "left", "reason": "fix_rejected"}]}
+    row = er.claim_score(claims)
+    assert row["left_reasons"] == {"fix_rejected": 1} and "rows" not in row
