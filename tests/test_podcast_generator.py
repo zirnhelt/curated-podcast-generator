@@ -1966,6 +1966,37 @@ class TestGenerateScriptTruncationGuard:
         assert self._run(monkeypatch, client) is None
         assert client.messages.stream.call_count == 2
 
+    def test_truncated_expand_keeps_a_publishable_draft(self, monkeypatch):
+        # A complete draft over MIN_SCRIPT_WORDS must not be thrown away (and
+        # the night ended) because the optional expand pass hit max_tokens.
+        import podcast_generator as pg
+        from podcast_generator import MIN_SCRIPT_WORDS, TARGET_SCRIPT_WORDS
+        monkeypatch.setattr(pg, "_RUN_SEGMENTS", [])
+        mid_script = "**RILEY:** hi\n**CASEY:** hello\n" + ("word " * 3000)
+        assert MIN_SCRIPT_WORDS <= len(mid_script.split()) < TARGET_SCRIPT_WORDS
+        client = _stream_client([
+            _response("end_turn", [_text_block(mid_script)]),
+            _response("max_tokens", [_text_block("partial expansion")]),
+        ])
+
+        assert self._run(monkeypatch, client) == mid_script
+        assert client.messages.stream.call_count == 2
+        rows = [r for r in pg._RUN_SEGMENTS if r["name"] == "script/expand-truncated"]
+        assert rows and rows[0]["status"] == "degraded"
+
+    def test_failed_expand_call_keeps_a_publishable_draft(self, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_RUN_SEGMENTS", [])
+        mid_script = "**RILEY:** hi\n**CASEY:** hello\n" + ("word " * 3000)
+        client = _stream_client([_response("end_turn", [_text_block(mid_script)])])
+        first = client.messages.stream.return_value
+        client.messages.stream.return_value = None
+        client.messages.stream.side_effect = [first, ValueError("server said no")]
+
+        assert self._run(monkeypatch, client) == mid_script
+        rows = [r for r in pg._RUN_SEGMENTS if r["name"] == "script/expand-failed"]
+        assert rows and "ValueError" in rows[0]["error"]
+
     def test_accepts_normal_length_script(self, monkeypatch):
         full_script = "**RILEY:** word\n**CASEY:** word\n" + ("word " * 3700)
         client = _stream_client([_response("end_turn", [_text_block(full_script)])])
@@ -10501,3 +10532,67 @@ class TestLetterWriter:
             assert pg._writer_tag({"title": title, "url": "u"}) == ""
         assert "This is a letter" in pg._writer_tag(
             {"title": "Letter to the editor: Fix the Horsefly Road", "url": "u"})
+
+
+class TestDailyWorkflowIdempotency:
+    """The two "is today's episode already out?" checks in daily-podcast.yml.
+
+    The Cloudflare Worker dispatches every ladder rung as workflow_dispatch, so
+    a git check gated on event_name == 'schedule' guarded only the cron
+    backstop, and a failed Pages fetch read as "absent".
+    """
+
+    TODAY = "2026-12-30"
+
+    @staticmethod
+    def _steps() -> dict:
+        import yaml
+        wf = yaml.safe_load((Path(__file__).parent.parent
+                             / ".github/workflows/daily-podcast.yml").read_text())
+        return {s.get("id"): s for job in wf["jobs"].values() for s in job["steps"] if s.get("id")}
+
+    def _bin(self, tmp_path, name: str, body: str) -> None:
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir(exist_ok=True)
+        stub = bin_dir / name
+        stub.write_text(f"#!/bin/bash\n{body}\n")
+        stub.chmod(0o755)
+
+    def _env(self, tmp_path, **extra) -> dict:
+        import os
+        bin_dir = tmp_path / "bin"
+        bin_dir.mkdir(exist_ok=True)
+        self._bin(tmp_path, "date", f"echo {self.TODAY}")
+        out = tmp_path / "out"
+        out.write_text("")
+        return {**os.environ, "PATH": f"{bin_dir}:{os.environ['PATH']}",
+                "GITHUB_OUTPUT": str(out), **extra}
+
+    @pytest.mark.parametrize("curl,expected", [
+        ("exit 22", "episode_exists=unknown"),
+        (f"echo '<pubDate>{TODAY}</pubDate>'", "episode_exists=true"),
+        ("echo '<rss></rss>'", "episode_exists=false"),
+    ])
+    def test_check_episode_treats_a_failed_fetch_as_unknown(self, tmp_path, curl, expected):
+        import subprocess
+        self._bin(tmp_path, "curl", curl)
+        env = self._env(tmp_path)
+        run = subprocess.run(["bash", "-e", "-c", self._steps()["check"]["run"]],
+                             cwd=tmp_path, env=env, capture_output=True, text=True)
+        assert run.returncode == 0, run.stderr
+        assert (tmp_path / "out").read_text().strip() == expected
+
+    @pytest.mark.parametrize("force,skips", [("", True), ("false", True), ("true", False)])
+    def test_git_check_guards_every_run_that_is_not_forced(self, tmp_path, force, skips):
+        import subprocess
+        step = self._steps()["generate"]
+        assert "FORCE" in step["env"] and "inputs.force" in step["env"]["FORCE"]
+        script = step["run"].split("set +e")[0].replace("${{ github.event.schedule }}", "")
+        assert "${{" not in script  # every input reaches the shell through env:
+        self._bin(tmp_path, "git", f'[ "$1" = show ] && echo "<pubDate>{self.TODAY}</pubDate>"; exit 0')
+        env = self._env(tmp_path, FORCE=force)
+        run = subprocess.run(["bash", "-e", "-c", script + "\necho PROCEEDED\n"],
+                             cwd=tmp_path, env=env, capture_output=True, text=True)
+        assert run.returncode == 0, run.stderr
+        assert ("PROCEEDED" not in run.stdout) is skips
+        assert ("generated=false" in (tmp_path / "out").read_text()) is skips

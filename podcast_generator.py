@@ -12769,11 +12769,22 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                     {"role": "user", "content": expand_prompt},
                 ],
             }
-            response = api_retry(lambda: create_message(client, stream=True, **retry_request))
+            # A failed expand pass keeps the complete draft in hand: the floor
+            # below still decides whether it ships. Ending the night here threw
+            # away the most expensive call in the pipeline over an optional pass.
+            try:
+                response = api_retry(lambda: create_message(client, stream=True, **retry_request))
+            except Exception as e:
+                _abort_if_billing_wall(e)
+                degrade("script/expand-failed",
+                        f"expand pass raised {type(e).__name__}: {e}; kept the {word_count}-word draft")
+                break
             _log_claude_usage(response)
             if _truncated(response):
-                print("❌ Script expansion retry truncated at max_tokens.")
-                return None
+                print("⚠️ Script expansion retry truncated at max_tokens — keeping the draft.")
+                degrade("script/expand-truncated",
+                        f"expand pass hit max_tokens; kept the {word_count}-word draft")
+                break
             if short:
                 expanded = _splice_sections(script, message_text(response), list(short))
             else:
@@ -13489,7 +13500,14 @@ def generate_tts_for_segment(text, speaker, output_file):
                 f"({ratio:.0%}) — possible word omission, retrying once"
             )
             retry_content = _synthesize()
-            retry_ms = len(AudioSegment.from_file(io.BytesIO(retry_content), format="mp3"))
+            retry_take = AudioSegment.from_file(io.BytesIO(retry_content), format="mp3")
+            retry_ms = len(retry_take)
+            # The take on disk already passed the silence check above, so a
+            # silent retry falls back to it: longer is no use if it is dead air.
+            if _is_silent_take(retry_take):
+                degrade("render/tts-silent-retry",
+                        f"duration retry for {speaker} came back silent; kept the first take")
+                retry_ms = 0
             if retry_ms > actual_ms:
                 with open(output_file, "wb") as f:
                     f.write(retry_content)
