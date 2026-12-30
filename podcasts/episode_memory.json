@@ -1,24 +1,4 @@
 {
-  "2026-11-24": {
-    "timestamp": 1795508135.187891,
-    "topics": [
-      "[My Cariboo Now] Osiris Copper to target copper-gold mine ex",
-      "[Williams Lake Tribune] Company ordered to stop using inelig",
-      "[100 Mile Free Press] Hundreds of South Cariboo residents co",
-      "[BC Wildfire Service] Pile burning near 99 Mile Bike Trails",
-      "[100 Mile Free Press] Up to 70 per cent of Clinton Community",
-      "[farmer.pl] Polish farmers warn shrinking margins are reshap",
-      "[ABC News] Sale of prime farmland for carbon projects sparks",
-      "[agritechinsights.com] Farmers test soil and heat-tolerant c"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption"
-    ],
-    "date": "2026-11-24",
-    "focus": "agriculture-ranching",
-    "focus_name": "Agriculture & Ranching"
-  },
   "2026-11-25": {
     "timestamp": 1795594599.230222,
     "topics": [
@@ -745,5 +725,25 @@
     "date": "2026-12-29",
     "focus": "mining-energy",
     "focus_name": "Mining & Energy"
+  },
+  "2026-12-30": {
+    "timestamp": 1798618570.221285,
+    "topics": [
+      "[My Cariboo Now] Avalanche Warning continues for parts of th",
+      "[Quesnel Cariboo Observer] Quesnel SAR volunteered more than",
+      "[100 Mile Free Press] \u2018No point dilly-dallying\u2019: B.C.\u2019s Doer",
+      "[Popular Mechanics] You Bought It. You Own It. So Why Can\u2019t ",
+      "[Hackaday] Overbuilding a Tape Dispenser with Hand Tools",
+      "[Tom's Hardware] Pentagon bans US military from buying Bambu",
+      "[Hackster News] Go Wireless Without Switching Keyboards",
+      "[LoRaMeshDevices] Turn Your Raspberry Pi into a Meshtastic N"
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption"
+    ],
+    "date": "2026-12-30",
+    "focus": "maker-repair",
+    "focus_name": "Maker & Repair"
   }
 }

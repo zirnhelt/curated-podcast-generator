@@ -95,18 +95,8 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-18",
-        "clue": "community-trust:~ \u2014 shared tank idea adds neighbourhood nuance",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-17",
         "clue": "community-trust:x \u2014 Concedes implementation gap is real, Cabinet holds power",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-12-27",
-        "clue": "tech-optimism:+ \u2014 praises Third Thumb's lab design and prosthetic potential",
         "occurrences": 2
       },
       {
@@ -117,11 +107,6 @@
       {
         "date": "2026-12-20",
         "clue": "evidence-bar:+ \u2014 insists Roman pilot checks must pass before claims",
-        "occurrences": 2
-      },
-      {
-        "date": "2026-12-27",
-        "clue": "structural-lens:+ \u2014 stresses staffing and transport as hireable, schedulable fixes",
         "occurrences": 2
       },
       {
@@ -464,13 +449,13 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-29",
-        "clue": "funding-risk:+ \u2014 Questions whether compensation comes from ranchers or public",
+        "date": "2026-12-30",
+        "clue": "evidence-bar:+ \u2014 demands published design and maintenance answers before endorsing",
         "occurrences": 2
       },
       {
-        "date": "2026-12-29",
-        "clue": "evidence-bar:+ \u2014 Wants to know what protects jobs if prices stay down",
+        "date": "2026-12-30",
+        "clue": "pilot-skepticism:~ \u2014 notes one bounty covers first win, not ongoing upkeep",
         "occurrences": 1
       }
     ],
