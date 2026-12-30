@@ -331,3 +331,32 @@ class TestCohereEmbeddings:
         monkeypatch.setattr(ce, "COHERE_ENABLED", False)
         assert ce.cluster_articles([{"title": "a"}, {"title": "b"}]) is None
         assert ce.rerank_for_deep_dive("Theme", [{"title": "a"}], 1) is None
+
+
+class TestClosestPastStory:
+    """2026-12-30: the update check's cutoff (0.88) was never fitted, and it embedded the past
+    side as a bare title. It now reads "title summary" on both sides and logs the night's
+    closest pairs, matched or not, so the cutoff can be refit from them."""
+
+    def test_past_rows_carry_their_summary_and_whether_they_aired(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 2, "https://example.com/a", discussed=False)
+        row = load_recent_citations()[0]
+        assert row["discussed"] is False and "summary" in row
+
+    def test_closest_pairs_are_logged_and_a_match_names_its_past_story(self, monkeypatch, capsys):
+        import cohere_enrichment as ce
+        monkeypatch.setattr(ce, "COHERE_ENABLED", True)
+        monkeypatch.setattr(ce, "_embed", lambda texts, purpose="": [[1.0, 0.0], [0.0, 1.0],
+                                                                      [0.99, 0.1], [0.6, 0.8]])
+        new = [{"title": "Gas station fined again", "url": "https://n/1"},
+               {"title": "Arena budget", "url": "https://n/2"}]
+        past = [{"title": "Gas station fined", "url": "https://p/1", "summary": "105,000 litres",
+                 "episode_date": "2026-12-12", "discussed": True},
+                {"title": "Council meets", "url": "https://p/2", "episode_date": "2026-12-11"}]
+        out = ce.detect_evolving_stories(new, past)
+        assert out[0]["original_url"] == "https://p/1" and out[0]["original_discussed"] is True
+        assert out[0]["original_summary"] == "105,000 litres" and out[1] is None
+        log = capsys.readouterr().out
+        assert "Closest past story, top 2 of 2" in log
+        assert log.index("Gas station fined again") < log.index("Arena budget")

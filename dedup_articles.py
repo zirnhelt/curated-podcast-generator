@@ -67,9 +67,13 @@ def load_recent_citations(days=8):
                         # Collect all articles from this episode
                         for segment_name, segment_data in data.get('segments', {}).items():
                             for article in segment_data.get('articles', []):
+                                # The summary too, so the update check embeds "title summary" on
+                                # both sides (the reader's clusters do); `discussed` says it aired.
                                 recent_citations.append({
                                     'url': article['url'],
                                     'title': article['title'],
+                                    'summary': article.get('summary', ''),
+                                    'discussed': article.get('discussed'),
                                     'episode_date': episode_date,
                                     'segment': segment_name
                                 })
@@ -126,6 +130,9 @@ def _find_evolving_stories(articles, recent_citations, similarity_threshold=0.70
                     'article': article,
                     'original_date': past_article['episode_date'],
                     'original_title': past_article['title'],
+                    'original_url': past_article['url'],
+                    'original_summary': past_article.get('summary', ''),
+                    'original_discussed': past_article.get('discussed'),
                     'similarity': similarity,
                 })
                 break

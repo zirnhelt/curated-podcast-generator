@@ -8898,6 +8898,61 @@ class TestAiredLedger:
             assert "unless it appears under ALREADY ON AIR THIS WEEK" in prompt
 
 
+class TestStaleRepeats:
+    """The producer's call, 2026-12-30: the Lhtako Gas fine aired on 12-12, again on 12-17
+    from a third outlet's link, and on 12-28. A same-story report that adds nothing to what
+    aired is dropped; one that adds a fact airs as an update."""
+
+    PAST_TITLE = "[My Cariboo Now] Quesnel gas station gets large fine for breaking environmental laws"
+    SCRIPT = (
+        "**NEWS ROUNDUP**\n\n"
+        "**RILEY:** [pause:1200] A Quesnel gas station gets large fine for breaking environmental "
+        "laws: Lhtako Gas pleaded guilty after about 105,000 litres of fuel leaked.\n\n"
+        "**CASEY:** And the $800,000 fine goes to a government fund.\n\n"
+        "**RILEY:** [pause:1200] Williams Lake council approved a budget of $14 million.\n"
+    )
+
+    @pytest.fixture
+    def pg(self, tmp_path, monkeypatch):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        (tmp_path / "podcast_script_2026-12-12_cariboo_local_affairs.txt").write_text(
+            self.SCRIPT, encoding="utf-8")
+        return pg
+
+    def _match(self, summary, discussed=True):
+        article = {"title": "[Pique] B.C. gas station fined over fuel leak", "url": "https://p.example/a",
+                   "summary": summary}
+        return article, {"article": article, "original_date": "2026-12-12", "similarity": 0.9,
+                         "original_title": self.PAST_TITLE, "original_discussed": discussed,
+                         "original_summary": "A gas station near Quesnel pleaded guilty."}
+
+    def test_a_report_with_nothing_new_is_dropped(self, pg):
+        article, ev = self._match("Lhtako Gas in Quesnel pleaded guilty; 105,000 litres leaked "
+                                  "and the fine is $800,000.")
+        assert pg.drop_stale_repeats([article], [ev]) == ([], [])
+
+    def test_a_report_with_a_new_fact_airs_as_an_update(self, pg):
+        for summary in ("Lhtako Gas will pay the $800,000 over eight years.",
+                        "The Tsilhqot'in Nation commented on the 105,000-litre leak."):
+            article, ev = self._match(summary)
+            assert pg.drop_stale_repeats([article], [ev]) == ([article], [ev]), summary
+
+    def test_the_telling_ends_at_the_next_story(self, pg):
+        assert "$14 million" not in pg._aired_story_text("2026-12-12", self.PAST_TITLE)
+        article, ev = self._match("Lhtako Gas in Quesnel was fined $800,000; council's budget is $14 million.")
+        assert pg.drop_stale_repeats([article], [ev])[0] == [article]
+
+    def test_untold_unchecked_or_missing_stays(self, pg):
+        article, ev = self._match("Lhtako Gas in Quesnel was fined $800,000.", discussed=False)
+        assert pg.drop_stale_repeats([article], [ev])[0] == [article]
+        article, ev = self._match("The station pleaded guilty.")  # nothing checkable
+        assert pg.drop_stale_repeats([article], [ev])[0] == [article]
+        article, ev = self._match("Lhtako Gas in Quesnel was fined $800,000.")
+        ev["original_date"] = "2026-12-13"  # no script that day
+        assert pg.drop_stale_repeats([article], [ev])[0] == [article]
+
+
 class TestRoundupEchoes:
     """2026-11-01: the deep dive retold the dementia study, the Cow Moose award
     and Helen Sandy's exhibit figure for figure, minutes after the roundup told

@@ -7091,6 +7091,67 @@ def _recent_aired(today: str, days: int) -> list[tuple[str, str, set[str]]]:
     return aired
 
 
+def _aired_story_text(episode_date: str, title: str) -> str:
+    """What one past episode said about a story: the turn that told it and the turns after it,
+    up to the next story or section. "" when the script is missing or never told it."""
+    for path in sorted(PODCASTS_DIR.glob(f"podcast_script_{episode_date}_*.txt")):
+        try:
+            script = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        pos = _script_match_position({"title": title}, script.lower())
+        if pos is None:
+            continue
+        lines = script[script.rfind("\n", 0, pos) + 1:].splitlines()
+        told = lines[:1]
+        for line in lines[1:]:
+            if "[pause:" in line or _SECTION_HEADER_RE.match(line.strip()):
+                break
+            told.append(line)
+        return "\n".join(told)
+    return ""
+
+
+def _new_facts(article: dict, aired: str) -> tuple[list, list]:
+    """(claims, new): the article's figures, dates, names and quotes, and those `aired` lacks."""
+    text = ". ".join(t for t in (_headline(article), str(article.get('summary') or ''),
+                                 str(article.get('_excerpt') or '')) if t)
+    evidence = claim_check.Evidence(aired)
+    claims = [c for s in claim_check.split_sentences(text) for c in claim_check.extract_claims(s)
+              if not (c.kind == "name" and len(c.text) < 3)]  # a sentence-initial "A" is no name
+    return claims, [c for c in claims if not evidence.supports(c)]
+
+
+def drop_stale_repeats(articles: list, evolving: list) -> tuple[list, list]:
+    """Drop a same-story report that adds nothing to what aired; returns (articles, evolving).
+
+    The producer's call, 2026-12-30: the Lhtako Gas fine aired on 12-12, then again on 12-17
+    from a third outlet's link, from cold open to deep dive. An `evolving` match whose past
+    story aired is dropped when every figure, date, name and quote the new report carries
+    (headline, summary, excerpt) is in that episode's telling or the past story's own headline
+    and summary; with anything new, or with
+    nothing checkable, it stays and airs as an update. Local reads only, no API call.
+    """
+    stale = set()
+    for ev in evolving:
+        if ev.get('original_discussed') is False:
+            continue  # listed, never told: not a repeat
+        told = _aired_story_text(ev.get('original_date', ''), ev.get('original_title', ''))
+        if not told:
+            continue
+        # What aired: the telling, plus the past story's own headline and summary.
+        claims, new = _new_facts(ev['article'], "\n".join(
+            (ev.get('original_title', ''), ev.get('original_summary') or '', told)))
+        if claims and not new:
+            stale.add(id(ev['article']))
+            print(f"   ♻️  Same story, nothing new since {ev.get('original_date')}: "
+                  f"{ev['article'].get('title', '')[:70]}")
+    if not stale:
+        return articles, evolving
+    return ([a for a in articles if id(a) not in stale],
+            [ev for ev in evolving if id(ev['article']) not in stale])
+
+
 def _air_day(date_key: str) -> str:
     d = date.fromisoformat(date_key)
     return f"{d:%A} {d:%B} {d.day}"
@@ -17093,7 +17154,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 scored_articles = get_article_scores(current_articles, scoring_data)
                 scored_articles = apply_blocklist(scored_articles)
                 scored_articles = apply_bad_news_filter(scored_articles, today_weekday)
-                scored_articles, evolving_stories = deduplicate_articles(scored_articles)
+                scored_articles, evolving_stories = drop_stale_repeats(*deduplicate_articles(scored_articles))
 
                 if len(scored_articles) < MIN_FRESH_ARTICLES:
                     print(
@@ -17138,7 +17199,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 # Deduplicate all articles against recent episodes
                 all_feed_articles = theme_articles + bonus_articles
                 feed_before_dedup = list(all_feed_articles)
-                all_feed_articles, evolving_stories = deduplicate_articles(all_feed_articles)
+                all_feed_articles, evolving_stories = drop_stale_repeats(*deduplicate_articles(all_feed_articles))
 
                 if len(all_feed_articles) < MIN_FRESH_ARTICLES:
                     # Curated feed came back too thin (e.g. a low-volume theme day) —
@@ -17158,7 +17219,7 @@ def run_script_stage() -> tuple[str, str] | None:
                         legacy_candidates = [
                             a for a in legacy_scored if a.get('url', '') not in existing_urls
                         ]
-                        legacy_fresh, legacy_evolving = deduplicate_articles(legacy_candidates)
+                        legacy_fresh, legacy_evolving = drop_stale_repeats(*deduplicate_articles(legacy_candidates))
                         bonus_articles = bonus_articles + legacy_fresh
                         all_feed_articles = all_feed_articles + legacy_fresh
                         evolving_stories = evolving_stories + legacy_evolving
