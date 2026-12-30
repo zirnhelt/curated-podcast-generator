@@ -1349,6 +1349,15 @@ sentence, cut limit, sentence already changed), counted in `claims.left_reasons`
 `grades.jsonl`, never with its text. A roundup fix may use only its own story's sources: the
 neighbours the judge is shown to spot a misplaced turn no longer support a rewrite.
 
+## A link that aired never airs again (2026-12-29, the producer's call on 12-28's note)
+
+On 2026-12-28 the roundup aired a Quesnel gas station's fine for a fuel leak from the same Pique link it had aired on 12-12. The story had also aired on 12-12 from a second outlet and on 12-17 from a third. The exact-link check in `deduplicate_articles` read only `load_recent_citations`' 8 days, and the upstream pool was still carrying the article 17 days after it was published. On the morning of 12-30, Sunday's live feed still carried that link and a 12-04 one.
+
+- `load_aired_urls` reads every past citations file, and `deduplicate_articles` skips any link the roundup or the deep dive aired, at any age. It is local reads only, with no API call. Over the 336 stored episodes, 33 links had aired twice more than 8 days apart, 9 of them in December.
+- Inside the 8-day window, every cited link is still covered, as before. Past it, a row the script never told (`discussed` false) did not air, so its link may return. Older rows without the flag count as aired.
+- Saturday's week recall reads the feed's copies from before dedup, so it is unchanged.
+- Story-level repeats past 8 days (the same story from another outlet's link) are a separate question for the producer.
+
 ## A left claim's text is kept, privately (2026-12-29, the producer's call on merge #691)
 
 The claim check leaves a claim on air when it can neither cut nor rewrite it: 1 on 12-25, 1 on 12-27 and 3 on 12-28. Its text is never written down, because the citations, the review and the run log are public, and an unsupported claim about a person must not outlive its removal there. That left no way to tell a real error from a source the check never saw.
