@@ -2689,3 +2689,88 @@ class TestFocusFitShadow:
         record = pg.focus_record({"name": "Agriculture & Ranching"}, {"name": "Agriculture & Ranching"},
                                  [], fit=fit)
         assert record["fit"] == fit
+
+
+# ---------------------------------------------------------------------------
+# Deep-dive fill: related or on-charter only
+# ---------------------------------------------------------------------------
+
+# The 2026-12-30 deep dive, from its citations: a Pentagon printer-ban lead and
+# three hobby builds the script never used (all three set aside by the storyboard).
+PENTAGON = {"title": "[Tom's Hardware] Pentagon bans US military from buying Bambu Lab, "
+                     "Creality, and Elegoo 3D printers",
+            "url": "https://www.tomshardware.com/3d-printing/pentagon-bans",
+            "summary": "The Pentagon just released a memo detailing how Section 849 of the 2026 "
+                       "NDAA, which bans certain 3D printers from military use, should be implemented.",
+            "ai_score": 62}
+HOBBY_1230 = [
+    {"title": "[Hackster News] Go Wireless Without Switching Keyboards",
+     "url": "https://www.hackster.io/news/go-wireless", "ai_score": 42,
+     "summary": "A Raspberry Pi Pico 2 W gave a Logitech mechanical keyboard a wireless upgrade."},
+    {"title": "[LoRaMeshDevices] Turn Your Raspberry Pi into a Meshtastic Node with the Elecrow MeshStick",
+     "url": "https://www.lorameshdevices.com/blog/meshstick", "ai_score": 59,
+     "summary": "Pair it with the Elecrow MeshStick and Meshtastic software."},
+    {"title": "[Adafruit Blog] Controlling CNC with a USB HID keyboard jog pendant",
+     "url": "https://blog.adafruit.com/2026/12/28/jog-pendant", "ai_score": 40,
+     "summary": "A board that shows up to the computer as a USB keyboard."},
+]
+BAMBU_FOLLOWUP = {"title": "[The Verge] Bambu Lab says owners are unaffected by the military purchase ban",
+                  "url": "https://www.theverge.com/bambu-ban", "ai_score": 55,
+                  "summary": "The printer maker says consumer sales continue."}
+
+REPAIR = "Repair Culture & Practical Tech"
+
+
+def _scored(a, kw=0, pct=None, boosted=None):
+    return {**a, "_keyword_matches": kw, "_theme_score": pct,
+            "_boosted_score": a["ai_score"] if boosted is None else boosted}
+
+
+class TestDeepDiveFill:
+    @pytest.fixture(autouse=True)
+    def _no_pick(self, monkeypatch):
+        # The Cariboo bar is a model call; these tests are about the ranked fill.
+        monkeypatch.setattr(pg, "DEEP_DIVE_PICK_ENABLED", False)
+
+    def test_unrelated_weak_matches_stay_in_the_roundup(self):
+        lead = _scored(PENTAGON, kw=2, pct=92)
+        hobby = [_scored(a, kw=0, pct=80) for a in HOBBY_1230]
+        follow = _scored(BAMBU_FOLLOWUP, kw=0, pct=60)
+        deep_dive, news = pg.select_deep_dive_from_feed([lead, *hobby, follow], REPAIR, count=4)
+        assert [a["url"] for a in deep_dive] == [lead["url"], follow["url"]]
+        assert {a["url"] for a in news} == {a["url"] for a in hobby}
+
+    def test_focus_fill_takes_on_charter_or_related_stories_only(self):
+        focus = {"slug": "maker-repair", "name": "Maker & Repair", "lens": "making and fixing",
+                 "keywords": ["3D printer", "3D printers", "soldering"]}
+        lead = _scored(PENTAGON, kw=1, pct=92)
+        second = _scored({"title": "[Hackaday] Soldering a 3D printer hot end back to life",
+                          "url": "https://hackaday.com/hot-end", "ai_score": 60, "summary": ""},
+                         kw=1, pct=85)
+        on_charter = _scored({"title": "[iFixit] Dishwasher pump swap guide", "url": "https://ifixit.com/pump",
+                              "ai_score": 58, "summary": ""}, kw=2, pct=78)
+        under_floor = _scored({"title": "[Wired] Smart ring battery review", "url": "https://wired.com/ring",
+                               "ai_score": 70, "summary": ""}, kw=1, pct=40)
+        weak = _scored(HOBBY_1230[0], kw=0, pct=90)
+        deep_dive, news = pg.select_deep_dive_from_feed(
+            [lead, second, under_floor, on_charter, weak], REPAIR, count=4, focus=focus)
+        urls = [a["url"] for a in deep_dive]
+        assert set(urls[:2]) == {lead["url"], second["url"]}
+        assert urls[2:] == [on_charter["url"]]
+        assert {a["url"] for a in news} == {under_floor["url"], weak["url"]}
+        assert all(a["_focus_centred"] for a in deep_dive)
+
+    def test_same_subject_or_same_story_fills_whatever_its_score(self, monkeypatch):
+        head = [_scored(PENTAGON, kw=1, pct=92)]
+        assert pg._fills_deep_dive(_scored(BAMBU_FOLLOWUP, kw=0, pct=10), head)
+        hobby = _scored(HOBBY_1230[1], kw=0, pct=10)
+        assert not pg._fills_deep_dive(hobby, head)
+        monkeypatch.setattr(pg, "_same_story_by_meaning", lambda a, b: True)
+        assert pg._fills_deep_dive(hobby, head)
+
+    def test_a_shorter_deep_dive_still_counts_its_research(self):
+        """Fewer rows lean on the research findings for the <3-source Opus rule."""
+        rows = [_scored(PENTAGON, kw=2, pct=92)]
+        research = "RESEARCH QUESTION: q\nFindings: a\n\nRESEARCH QUESTION: r\nFindings: b\n"
+        assert pg._deep_dive_source_count(rows, research) == 3
+        assert pg._deep_dive_source_count(rows, "") == 1

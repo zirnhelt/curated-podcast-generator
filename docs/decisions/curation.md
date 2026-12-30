@@ -1325,3 +1325,26 @@ and Mining & Energy on 12-29. On each, the thin-focus switch finds a clearly str
 non-repeating thread: Homestead & Off-Grid (1.27 and 1.16 times the week's own), and Agriculture
 & Ranching (1.46). Not built: requiring a high-impact story to be Canadian before it moves the
 day, offered as an option in the same proposal.
+
+## The deep dive's fill is related or on-charter (2026-12-30, proposal)
+
+Once the focus (or the strong keyword matches) had placed its stories, the rest of the deep
+dive was padded to `DEEP_DIVE_COUNT` straight from the theme ranking, zero-keyword stories and
+stories under the charter floor included. `_fills_deep_dive` now admits a fill story only when it
+is the same story or subject as one already in (`_same_story_by_meaning`, `_shares_subject`) or a
+keyword match at the charter floor (`_clears_charter_floor`); the rest stay in the roundup pool.
+The focus head and the Cariboo bar are unchanged. 2026-12-30 itself (a Pentagon printer ban beside
+three hobby builds the script never used) was all focus matches, so this rule alone would not have
+changed it: requiring every row to share the lead's subject would have dropped 147 of the 149
+non-lead rows of 2026-11-01..12-30, 112 of which aired. Fewer rows lean on the research findings
+for `select_review_model`'s <3-source test: since 11-18 a deep dive cut by two rows never fell
+under 3, one cut to a single row would have on 3 of 43 nights.
+
+## The claim check reads the research first and says why a claim was left (2026-12-30, proposal)
+
+The judge's background was cut at 8000 characters with the fact-resolution answers ahead of the
+deep dive's research; it is now research first, cut at 24000 (`CLAIM_EXTRA_CHARS`). Each claim
+left unsupported carries a reason code (`claim_check.LEFT_REASONS`: no verdict, rejected fix, lead
+sentence, cut limit, sentence already changed), counted in `claims.left_reasons` and in
+`grades.jsonl`, never with its text. A roundup fix may use only its own story's sources: the
+neighbours the judge is shown to spot a misplaced turn no longer support a rewrite.
