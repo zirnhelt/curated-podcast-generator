@@ -50,6 +50,8 @@ paths:
 
 **A link that aired never airs again** (`load_aired_urls`, read by `deduplicate_articles`): every past episode's roundup and deep-dive links, at any age; past the 8-day window a row the script never told (`discussed` false) doesn't count (the producer, 2026-12-29).
 
+**A same-story repeat that adds nothing new is dropped** (`drop_stale_repeats`, after every `deduplicate_articles`): an evolving-story match (Cohere, `EMBED_DEDUP_THRESHOLD` 0.88, 8 days, "title summary" on both sides) whose past story aired is dropped when every figure, date, name and quote in its headline, summary and excerpt is in that telling or the past story's own headline and summary; anything new, or nothing checkable, airs as an update. The night's closest pairs are logged (`_log_closest_past`): refit the cutoff and widen the window to 30 days from those lines, never by guess (the producer, 2026-12-30).
+
 **News roundup.** The story count comes from airtime (`NEWS_ROUNDUP_COUNT`, ~70 words each), not appetite. A story that can't get its floor is cut, never compressed.
 - `NEWS_ROUNDUP_COUNT` bounds the **whole segment, bonus picks included**. `all_articles` is the curated pool; never concatenate the pre-curation `bonus_articles` back in.
 - Blocks air in order: `local` → `theme` / `theme_adjacent` → discipline groups → `standalone` → `kicker`. No discipline cluster takes more than `ROUNDUP_CLUSTER_MAX` (3) slots outside the arc blocks.

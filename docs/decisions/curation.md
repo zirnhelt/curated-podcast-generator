@@ -1376,3 +1376,21 @@ The claim check leaves a claim on air when it can neither cut nor rewrite it: 1 
 - The run log prints the count only.
 - The nightly's curator-data commit (the email queue's step) stages the file. The file is git-ignored here, and a test holds both.
 - A night whose verdicts never came back records nothing: unjudged, every text miss reads as left, and most of those are fine.
+
+## A same-story repeat that adds nothing is dropped (2026-12-30, the producer's call on 12-28's note)
+
+The producer counted the Lhtako Gas fine on air at least five times, and the scripts agree:
+- the 12-12 roundup told it from Pique and My Cariboo Now;
+- on 12-17 the Williams Lake Tribune's report opened the cold open, the roundup and a deep-dive callback;
+- on 12-28 Pique's link aired again.
+
+#710 stops the 12-28 repeat (same link). The 12-17 one came under a new link, and the check meant to frame it as an update ("we covered this on the 12th") found nothing: `🔄 Evolving stories: 0`, as it had on every night read.
+
+That check (`detect_evolving_stories`) compares Cohere embeddings at `EMBED_DEDUP_THRESHOLD` (0.88), a number never fitted, and it embedded the past side as a bare title, because `load_recent_citations` dropped the summary. The Cariboo bar's same-story cutoff, fitted from three weeks of logs, is 0.70.
+
+- **Both sides now embed "title summary"**, the way the producer's reader app clusters stories. Past rows carry `summary` and `discussed`, and a match carries `original_url`, `original_summary` and `original_discussed`.
+- **The night's 8 closest new-to-past pairs are logged**, matched or not (`_log_closest_past`). The cutoff gets refit from those lines, the way `SAME_STORY_MIN_SIMILARITY` was, and the window widens from 8 days to 30 then. Both wait on about a week of lines.
+- **`drop_stale_repeats` runs after every `deduplicate_articles`.** For a match whose past story aired, it reads that episode's telling: the turn the title matches, up to the next story or section. It drops the new report when every figure, date, name and quote in its headline, summary and excerpt is in that telling or the past story's headline and summary. With anything new, or nothing checkable, the report stays and airs as an update.
+- **Replayed on the case:** 12-17's Tribune report stays, since it adds that the station is First Nation-owned and the order date. 12-28's Pique copy, arriving under another link, is dropped. It is local reads only, with no API call. Saturday's week recall reads the feed's copies from before dedup, so it is unchanged.
+
+**The reader's clusters were looked at and not used live.** The reader app (`cariboo-signals-reader`) clusters the same super-rss-feed items, by URL, with local MiniLM embeddings at 0.70, but only inside a 48-hour window. 12-12's and 12-17's reports were three days apart, so it would not have joined them. It also runs on the homelab behind Tailscale, and it pushes to curator-data at 3 AM, after the 1:05 run. What was borrowed is its method: symmetric "title summary" texts and a cutoff fitted from evidence.
