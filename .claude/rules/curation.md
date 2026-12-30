@@ -48,6 +48,8 @@ paths:
 - The event vocabulary is never folded into `_build_theme_subject_keywords`: "campaign" and "ballot" would admit US politics.
 - **When a Saturday deep dive looks wrong, check the upstream theme score in `super-rss-feed` before touching the ranking.**
 
+**A link that aired never airs again** (`load_aired_urls`, read by `deduplicate_articles`): every past episode's roundup and deep-dive links, at any age; past the 8-day window a row the script never told (`discussed` false) doesn't count (the producer, 2026-12-29).
+
 **News roundup.** The story count comes from airtime (`NEWS_ROUNDUP_COUNT`, ~70 words each), not appetite. A story that can't get its floor is cut, never compressed.
 - `NEWS_ROUNDUP_COUNT` bounds the **whole segment, bonus picks included**. `all_articles` is the curated pool; never concatenate the pre-curation `bonus_articles` back in.
 - Blocks air in order: `local` → `theme` / `theme_adjacent` → discipline groups → `standalone` → `kicker`. No discipline cluster takes more than `ROUNDUP_CLUSTER_MAX` (3) slots outside the arc blocks.

@@ -99,6 +99,48 @@ class TestLoadRecentCitations:
         assert load_recent_citations() == []
 
 
+def _write_aired(directory, days_ago, url, discussed=True, segment="news_roundup"):
+    date_str = (datetime.now() - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+    row = {"url": url, "title": f"[Pique] Story aired {date_str}"}
+    if discussed is not None:
+        row["discussed"] = discussed
+    payload = {"episode": {"date": date_str}, "segments": {segment: {"articles": [row]}}}
+    (directory / f"citations_{date_str}_some_theme.json").write_text(json.dumps(payload),
+                                                                     encoding="utf-8")
+
+
+class TestAiredLinksNeverReturn:
+    """2026-12-28: a gas station's fine aired from the same link it had on 12-12; the
+    exact-link check read 8 days and the upstream pool still carried the article."""
+
+    def _dedup(self, url):
+        kept, _ = dedup_articles.deduplicate_articles(
+            [{"url": url, "title": "[Pique] B.C. gas station fined for a multi-year leak"}])
+        return kept
+
+    def test_a_link_that_aired_weeks_ago_is_skipped(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 16, "https://example.com/gas-station-fine")
+        assert load_recent_citations() == []
+        assert self._dedup("https://example.com/gas-station-fine") == []
+
+    def test_a_deep_dive_link_counts_and_an_old_row_without_the_flag_counts(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 40, "https://example.com/a", segment="deep_dive")
+        _write_aired(tmp_path, 200, "https://example.com/b", discussed=None)
+        assert dedup_articles.load_aired_urls() == {"https://example.com/a", "https://example.com/b"}
+
+    def test_a_link_cited_but_never_told_can_return_after_the_window(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 16, "https://example.com/untold", discussed=False)
+        assert len(self._dedup("https://example.com/untold")) == 1
+
+    def test_inside_the_window_a_cited_link_is_skipped_told_or_not(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 3, "https://example.com/untold", discussed=False)
+        assert self._dedup("https://example.com/untold") == []
+
+
 def _make_client(clusters):
     """Return a mock Anthropic client whose messages.create returns the given clusters."""
     response = MagicMock()
