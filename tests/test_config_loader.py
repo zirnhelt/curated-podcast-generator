@@ -315,6 +315,19 @@ class TestUnaliasedIndigenousNames:
         line = "**CASEY:** A Mi'kmaw scholar spoke for the Mi'kmaq of Nova Scotia."
         assert pg.unaliased_indigenous_names(line) == []
 
+    def test_tenneh_is_covered_derived_from_lheidli_tenneh(self):
+        """2026-12-29: T'enneh aired unmapped in a development corporation's name.
+        Derived from the table's Lheidli T'enneh entry at the producer's decision."""
+        import podcast_generator as pg
+        from config_loader import load_pronunciations
+        line = "**CASEY:** Tano T'enneh Enterprises is the Lheidli T'enneh First Nation's arm."
+        assert pg.unaliased_indigenous_names(line) == []
+        table = load_pronunciations()
+        assert table["T'enneh"] == "Denay"
+        for word, alias in table.items():
+            line = line.replace(word, alias)
+        assert "Tano Denay Enterprises" in line and "Claytclay Denay First Nation" in line
+
     def test_a_new_name_is_reported_and_english_is_not(self):
         import podcast_generator as pg
         line = ("**RILEY:** The Lhoosk'uz Dené Nation's chief said it's Riley's call; "
