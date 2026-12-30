@@ -46,6 +46,7 @@ except ImportError:
 from config_loader import (
     runtime_int,
     private_path,
+    DATA_DIR_ENV,
     HAIKU_MODEL,
     SONNET_MODEL,
     quick_call,
@@ -14601,7 +14602,52 @@ CLAIM_CUT_MAX = 8           # more cuts than this means the sources are missing,
 # about $0.0006 a night at most.
 CLAIM_EXTRA_CHARS = 24000
 
-_CLAIM_CHECK_SYSTEM = """You check sentences from a two-host radio news script against their sources, before air.
+# A left claim's text never reaches anything public (citations, review, log), so no one
+# could tell a real error from a missing source. Its sentence, claims, story and reason
+# go to the private curator-data repo instead (the producer's call, 2026-12-29).
+CLAIMS_LEFT_FILE = "podcasts/claims_left.json"
+CLAIMS_LEFT_KEEP_DAYS = 90
+_CLAIMS_LEFT_STATE: dict = {}
+
+
+def _left_claim_rows(mismatches: list, rows: list) -> list[dict]:
+    """The left claims with their text, from `apply_verdicts`' rows (one per mismatch, in order).
+
+    Private only: `record_left_claims` writes these to curator-data, never to the citations.
+    """
+    return [{"section": m.section, "story": row["story"], "sentence": m.sentence,
+             "claims": [{"kind": c.kind, "text": c.text} for c in m.claims],
+             "reason": row.get("reason", "")}
+            for m, row in zip(mismatches, rows) if row.get("outcome") == "left"]
+
+
+def record_left_claims(date_key: str, rows: list) -> int:
+    """Write the night's left claims to curator-data's `CLAIMS_LEFT_FILE`; returns how many.
+
+    Only under `CURATOR_DATA_DIR`: unset, the private path resolves into this public
+    repo, so nothing is written. A re-run replaces its own date; older than
+    `CLAIMS_LEFT_KEEP_DAYS` is dropped. The log carries the count, never the text.
+    """
+    if not os.environ.get(DATA_DIR_ENV):
+        print("   🔒 Left claims not recorded: no private data checkout")
+        return 0
+    path = private_path(CLAIMS_LEFT_FILE)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError, ValueError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    cutoff = (date.fromisoformat(date_key) - timedelta(days=CLAIMS_LEFT_KEEP_DAYS)).isoformat()
+    data = {d: v for d, v in data.items() if d >= cutoff}
+    data[date_key] = rows
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_json(path, dict(sorted(data.items())))
+    print(f"   🔒 {len(rows)} left claim(s) recorded privately")
+    return len(rows)
+
+
+_CLAIM_CHECK_SYSTEM ="""You check sentences from a two-host radio news script against their sources, before air.
 Each sentence has claims (a figure, date, name or quote) that a text match did not find in its sources. Most are fine: the source says it in other words. Decide each one:
 
 supported: the sources say it another way (a rounded or converted figure, a weekday that falls on that date, an acronym, a short form of a name), or it is simple arithmetic on their figures, or it is a widely known public fact, or it is not a claim about the world.
@@ -14696,6 +14742,8 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
     checked, counts = claim_check.apply_verdicts(
         script, result, verdicts or {}, CLAIM_CUT_MAX, extra=extra, exempt=exempt)
     judged = verdicts is not None
+    if judged:  # unjudged, every text miss reads as left and most are fine: nothing is recorded
+        _CLAIMS_LEFT_STATE["rows"] = _left_claim_rows(result.mismatches, counts["rows"])
     if counts["fixed"] and any(a.get("_page_via_kagi") for a in news_articles):
         _KAGI_EXTRACT_STATE["used"] = True  # its page may be where the fix came from: credit it
     counts["score"] = (round(100 * (counts["matched"] + counts["cleared"]) / counts["checked"], 1)
@@ -17647,6 +17695,7 @@ def run_script_stage() -> tuple[str, str] | None:
                     print("✅ Roundup re-sequenced into block order")
 
         claims = None  # the fallback; set before the block
+        _CLAIMS_LEFT_STATE.clear()
         with segment("script/claim-check", critical=False):
             # After the last pass that rewrites whole sections and before the cold
             # open, so the teaser is written from checked text.
@@ -17761,6 +17810,10 @@ def run_script_stage() -> tuple[str, str] | None:
                 focus=focus_record(calendar_focus, today_focus, deep_dive_articles,
                                    fit=_FOCUS_FIT_STATE.get("fit")),
             )
+
+        if "rows" in _CLAIMS_LEFT_STATE:  # the check ran and its verdicts came back
+            with segment("script/claims-private", critical=False):
+                record_left_claims(date_key, _CLAIMS_LEFT_STATE["rows"])
 
         with segment("script/day-specific-inserts", critical=False):
             # Thursday: brief spoken acknowledgment that the show hasn't yet spoken
