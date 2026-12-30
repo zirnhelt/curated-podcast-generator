@@ -59,7 +59,7 @@ close one; it comes back only if the reviews raise it 2 more times._
       should be tightened so it does not re-explain roundup items, or a check should reject deep
       dive sentences that repeat a roundup card's specific numbers before the script is
       accepted. (signal `degraded:script/roundup-echo`; seen in 2 reviews, latest 2026-12-30)
-- [ ] **Fallback schedule fired alongside a successful primary, producing three attempts for one
+- [x] **Fallback schedule fired alongside a successful primary, producing three attempts for one
       date.** On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet
       fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the
       scheduler produced three attempts for one day. The fallbacks are meant to fire only when
@@ -67,7 +67,7 @@ close one; it comes back only if the reviews raise it 2 more times._
       once against the same episode. Closing this means confirming the Cloudflare scheduler
       trigger is gated on the primary's absence rather than firing unconditionally, and making
       the publish step idempotent per date. (seen in 2 reviews, latest 2026-12-21)
-- [ ] **The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the
+- [x] **The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the
       episode.** The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific with success,
       yet the Fallback 1 run at 2:05 AM Pacific and Fallback 2 at 3:05 AM Pacific also ran for
       the same date, so the episode was built twice. Both fallbacks reported 0 minutes late,
