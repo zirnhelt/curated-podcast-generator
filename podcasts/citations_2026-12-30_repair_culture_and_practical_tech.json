@@ -1,0 +1,1403 @@
+{
+  "episode": {
+    "date": "2026-12-30",
+    "formatted_date": "Wednesday, December 30, 2026",
+    "theme": "Repair Culture & Practical Tech",
+    "title": "Cariboo Signals - Repair Culture & Practical Tech",
+    "description": "<p>Riley and Casey explore technology and society in rural communities. Today's focus: Repair Culture & Practical Tech.</p><p><b>THIS WEEK WE'RE FOLLOWING:</b> the Quesnel FireSmart application</p><p><b>NEWS ROUNDUP:</b> We break down Avalanche Warning continues for parts of the Cariboo region and You Bought It. You Own It. So Why Can’t You Fix It? Meet the Man Fighting to Change That., plus 12 more stories, and explore what these developments mean for communities like ours.</p><p><b>RURAL CONNECTIONS:</b> Should owners retain the right to repair and modify their own devices, and who should bear the costs and oversight of purchasing bans and digital locks that restrict repair? Topics include: Pentagon 3D printer purchasing ban and its domicile-based proxy test, Digital locks on appliances such as GE fridge filters and the FULU bounty, The Freedom to Fix Act and the legal exposure of repair tools, Rural and volunteer-group costs of equipment repair and who pays, Publishing of repair designs and documentation to make fixes reproducible.</p><p><b>Hosts:</b> Riley (Tech optimist with an engineering background) and Casey (Community-first skeptic of tech promises).</p><p><b>COMMUNITY SPOTLIGHT:</b> New Focus Society</p><p><b>Sources discussed:</b></p><ul><li>George Henderson (My Cariboo Now): <a href=\"https://www.mycariboonow.com/318333/news/weather/avalanche-warning-continues-for-parts-of-the-cariboo-region/\">[My Cariboo Now] Avalanche Warning continues for parts of th...</a></li><li>Bill Donahue (Popular Mechanics): <a href=\"https://www.popularmechanics.com/culture/a74782111/right-to-repair-kyle-wiens-ifixit/\">[Popular Mechanics] You Bought It. You Own It. So Why Can’t ...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/27/overbuilding-a-tape-dispenser-with-hand-tools/\">[Hackaday] Overbuilding a Tape Dispenser with Hand Tools</a></li><li>Yoav Liberman (Popular Woodworking): <a href=\"https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/\">[Popular Woodworking] More Than a Spatula: Introducing Kids ...</a></li><li>Cool Tools: <a href=\"https://kk.org/cooltools/gars-tips-tools-issue-218/\">[Cool Tools] Gar’s Tips &amp; Tools – Issue #218</a></li><li>3dprinting.com: <a href=\"https://3dprinting.com/news/eu-funded-discmam-metal-3d-printing-project-validates-on-site-defence-repairs/\">[3dprinting.com] 3D-printing projects target part security, ...</a></li><li>Jay Peters (The Verge): <a href=\"https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust\">[The Verge] FTC and DOJ say that reverse acquihires need to ...</a></li><li>Elizabeth Chamberlain (iFixit): <a href=\"https://www.ifixit.com/News/121504/bipartisan-freedom-to-fix-act-introduced-in-the-us-house-of-representatives\">[iFixit] Bipartisan Freedom to Fix Act Introduced in the US ...</a></li><li>Florian Beckmann (smarthomeassistent.de): <a href=\"https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/\">[smarthomeassistent.de] Homebridge 2.6 upgrades cameras for ...</a></li><li>community.home-assistant.io: <a href=\"https://community.home-assistant.io/t/voice-system-changeover/1041539\">[community.home-assistant.io] Open-source tool boosts microp...</a></li><li>Shane Downing (Tom's Hardware): <a href=\"https://www.tomshardware.com/pc-components/ssds/kioxia-is-teaching-off-the-shelf-ssds-to-self-heal-at-up-to-150-c-in-orbit-japan-backed-project-targets-orbiting-data-centers-and-cosmic-ray-resilience\">[Tom's Hardware] Kioxia is teaching off-the-shelf SSDs to se...</a></li><li>Kate O'Flaherty (WIRED): <a href=\"https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/\">[WIRED] You’ll Need to Update Your Phone More Often Now</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/18/project-pigeon-a-smart-network-video-recorder/\">[Adafruit Blog] Project Pigeon, a smart network video record...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/\">[Adafruit Blog] BDPM is bench DC power meter for the bench</a></li><li>Jowi Morales (Tom's Hardware): <a href=\"https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver\">[Tom's Hardware] Pentagon bans US military from buying Bambu...</a></li></ul><p><b>Additional sources provided:</b></p><ul><li>Laisa Conde (Quesnel Cariboo Observer): <a href=\"https://quesnelobserver.com/2026/12/29/quesnel-sar-volunteered-more-than-5500-hours-through-2026/\">[Quesnel Cariboo Observer] Quesnel SAR volunteered more than...</a></li><li>100 Mile Free Press: <a href=\"https://100milefreepress.net/2026/12/28/no-point-dilly-dallying-b-c-s-doerkson-charges-into-new-year-with-massive-mandate/\">[100 Mile Free Press] ‘No point dilly-dallying’: B.C.’s Doer...</a></li><li>Hackaday: <a href=\"https://hackaday.com/2026/12/27/hidden-in-the-noise-diy-motorcycle-imu-learnings/\">[Hackaday] Hidden in the Noise: DIY Motorcycle IMU Learnings</a></li><li>Christopher Schwarz (Popular Woodworking): <a href=\"https://www.popularwoodworking.com/techniques/a_better_way_to_sharpen_scrapers/\">[Popular Woodworking] A Better Way to Sharpen Scrapers</a></li><li>Hackster News: <a href=\"https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745\">[Hackster News] Go Wireless Without Switching Keyboards</a></li><li>Vivian van Zyl (LoRaMeshDevices): <a href=\"https://www.lorameshdevices.com/blog/meshtastic/turn-your-raspberry-pi-into-a-meshtastic-node-with-the-elecrow-meshstick.html\">[LoRaMeshDevices] Turn Your Raspberry Pi into a Meshtastic N...</a></li><li>Adafruit Blog: <a href=\"https://blog.adafruit.com/2026/12/28/controlling-cnc-with-a-usb-hid-keyboard-jog-pendant/\">[Adafruit Blog] Controlling CNC with a USB HID keyboard jog ...</a></li></ul><p><b>Credits</b><br>Theme Song: Cariboo Signals by Suno<br>Content Curation &amp; Script: Claude (Anthropic)<br>Script Review Model: claude-sonnet-5-6<br>Today's Voices: OpenAI TTS<br>Web Search: Brave Search API<br>Weather Data: Open-Meteo<br>Content Enrichment: Cohere<br>Page Extraction: Kagi Extract<br>News Summaries: Kagi News (CC BY-NC 4.0)<br>Cover Art: ChatGPT (OpenAI)<br>Automation: GitHub Actions<br>Hosting: Cloudflare Pages<br>Producer: Erich Zirnhelt<br>Community Engagement: Cariboo Signals covers Secwépemc, Tŝilhqot'in, and Dakelh territories. We have not spoken directly with regional First Nations communications staff and welcome that conversation.<br>&#169; 2026 Erich Zirnhelt. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\">CC BY-NC 4.0</a>.</p>",
+    "generated_at": "2026-12-30T01:16:04.380645-07:00",
+    "models": {
+      "script": "claude-haiku-5-5",
+      "review": "claude-sonnet-5-6",
+      "polish": "batch",
+      "summary": "claude-haiku-5-5"
+    },
+    "quality": {
+      "word_count": 3190,
+      "voice_ratio_casey_riley": 0.77,
+      "casey_share_deep_dive_pct": 42,
+      "pattern_hits": {
+        "i_want_to_announcements": 0,
+        "heres_opener": 0,
+        "pre_validation": 0,
+        "contrastive_negation": 0,
+        "debate_club_vocab": 0,
+        "structural_announcements": 0,
+        "sourcing_meta_commentary": 0,
+        "ai_vocabulary_tics": 0,
+        "serves_as_dodge": 0,
+        "pedagogical_voice": 0,
+        "filler_transitions": 0,
+        "signposted_conclusion": 0,
+        "cliched_idioms": 0,
+        "dismissive_concession": 0,
+        "false_exclusivity": 0,
+        "patronizing_analogy": 0,
+        "futuristic_invitation": 0,
+        "vague_attribution": 0,
+        "dramatic_countdown": 0,
+        "closing_url_repetition": 0,
+        "worth_gerund": 0,
+        "roundup_seam": 1,
+        "thats_closer": 0,
+        "false_ranges": 0,
+        "meta_linguistic": 0,
+        "source_gap_narration": 0,
+        "outlet_signoff": 0,
+        "hard_banned": 0
+      },
+      "total_hits": 0,
+      "rhythm": {
+        "em_dashes_per_1k": 0.0,
+        "short_turns": 16,
+        "turns": 86,
+        "avg_turn_words": 35.6,
+        "antithesis_hits": 0,
+        "over_budget": []
+      },
+      "deep_dive_article_quality": "rich",
+      "deep_dive_articles_with_body": 4
+    },
+    "anchor": {
+      "id": "quesnel-fireSmart-funding",
+      "question": "the Quesnel FireSmart application"
+    },
+    "lens": {
+      "id": "money",
+      "question": "Who pays, and who gets paid?"
+    },
+    "focus": {
+      "name": "Maker & Repair",
+      "centred": true,
+      "moved_from": "Homestead & Off-Grid Tech",
+      "fit": {
+        "cycle": [
+          "maker-repair",
+          "homestead-offgrid",
+          "digital-life-security",
+          "vehicles-field-gear",
+          "remote-work-broadband"
+        ],
+        "stories": [
+          {
+            "url": "https://hackaday.com/2026/12/27/overbuilding-a-tape-dispenser-with-hand-tools/",
+            "scores": [
+              0.316,
+              0.189,
+              0.183,
+              0.221,
+              0.16
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/28/open-source-laser-powder-bed-fusion-machine/",
+            "scores": [
+              0.282,
+              0.208,
+              0.124,
+              0.231,
+              0.171
+            ]
+          },
+          {
+            "url": "https://3dprinting.com/news/eu-funded-discmam-metal-3d-printing-project-validates-on-site-defence-repairs/",
+            "scores": [
+              0.246,
+              0.158,
+              0.247,
+              0.17,
+              0.139
+            ]
+          },
+          {
+            "url": "https://www.popularwoodworking.com/techniques/a_better_way_to_sharpen_scrapers/",
+            "scores": [
+              0.24,
+              0.125,
+              0.114,
+              0.193,
+              0.135
+            ]
+          },
+          {
+            "url": "https://forum.bambulab.com/t/3d-printing-room-free-browser-print-simulator-for-bambu-lab-h3c/265032#post_5",
+            "scores": [
+              0.265,
+              0.161,
+              0.203,
+              0.165,
+              0.127
+            ]
+          },
+          {
+            "url": "https://community.home-assistant.io/t/voice-system-changeover/1041539",
+            "scores": [
+              0.13,
+              0.184,
+              0.139,
+              0.078,
+              0.145
+            ]
+          },
+          {
+            "url": "https://www.fastcompany.com/91663648/six-figure-jobs-without-college-degree-highest-paying-trade-in-demand",
+            "scores": [
+              0.232,
+              0.155,
+              0.195,
+              0.235,
+              0.281
+            ]
+          },
+          {
+            "url": "https://www.lorameshdevices.com/blog/meshtastic/turn-your-raspberry-pi-into-a-meshtastic-node-with-the-elecrow-meshstick.html",
+            "scores": [
+              0.206,
+              0.251,
+              0.123,
+              0.16,
+              0.151
+            ]
+          },
+          {
+            "url": "https://www.popularmechanics.com/culture/a74782111/right-to-repair-kyle-wiens-ifixit/",
+            "scores": [
+              0.447,
+              0.237,
+              0.235,
+              0.287,
+              0.216
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/pc-components/ssds/kioxia-is-teaching-off-the-shelf-ssds-to-self-heal-at-up-to-150-c-in-orbit-japan-backed-project-targets-orbiting-data-centers-and-cosmic-ray-resilience",
+            "scores": [
+              0.221,
+              0.18,
+              0.154,
+              0.137,
+              0.134
+            ]
+          },
+          {
+            "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+            "scores": [
+              0.199,
+              0.143,
+              0.201,
+              0.161,
+              0.142
+            ]
+          },
+          {
+            "url": "https://makezine.com/article/maker-news/youtube-secret-santa-makers-keep-on-giving/",
+            "scores": [
+              0.233,
+              0.166,
+              0.192,
+              0.15,
+              0.158
+            ]
+          },
+          {
+            "url": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
+            "scores": [
+              0.277,
+              0.167,
+              0.133,
+              0.229,
+              0.157
+            ]
+          },
+          {
+            "url": "https://kk.org/cooltools/gars-tips-tools-issue-218/",
+            "scores": [
+              0.374,
+              0.288,
+              0.267,
+              0.295,
+              0.248
+            ]
+          },
+          {
+            "url": "https://www.dezeen.com/2026/12/23/cocoanut-bayou-house-damien-blumetti-architect-florida/",
+            "scores": [
+              0.167,
+              0.184,
+              0.085,
+              0.102,
+              0.141
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/desktops/pc-building/premium-build-atlas-eyrie-building-a-boutique-home-server-with-consumer-components",
+            "scores": [
+              0.292,
+              0.297,
+              0.254,
+              0.204,
+              0.252
+            ]
+          },
+          {
+            "url": "https://www.ifixit.com/News/121479/your-first-year-with-every-gift-under-the-tree",
+            "scores": [
+              0.256,
+              0.19,
+              0.209,
+              0.221,
+              0.16
+            ]
+          },
+          {
+            "url": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
+            "scores": [
+              0.226,
+              0.098,
+              0.137,
+              0.173,
+              0.098
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/hackster-gift-guide-2026-best-dev-boards-7-picks-cardputerzero-to-the-1-xiao-8471263e3e7b",
+            "scores": [
+              0.218,
+              0.164,
+              0.179,
+              0.148,
+              0.15
+            ]
+          },
+          {
+            "url": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/",
+            "scores": [
+              0.138,
+              0.224,
+              0.219,
+              0.106,
+              0.203
+            ]
+          },
+          {
+            "url": "https://hackaday.com/2026/12/27/hidden-in-the-noise-diy-motorcycle-imu-learnings/",
+            "scores": [
+              0.207,
+              0.201,
+              0.155,
+              0.228,
+              0.146
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/18/project-pigeon-a-smart-network-video-recorder/",
+            "scores": [
+              0.149,
+              0.299,
+              0.246,
+              0.143,
+              0.253
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/",
+            "scores": [
+              0.207,
+              0.222,
+              0.098,
+              0.203,
+              0.091
+            ]
+          },
+          {
+            "url": "https://blog.adafruit.com/2026/12/28/controlling-cnc-with-a-usb-hid-keyboard-jog-pendant/",
+            "scores": [
+              0.242,
+              0.192,
+              0.178,
+              0.233,
+              0.14
+            ]
+          },
+          {
+            "url": "https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/",
+            "scores": [
+              0.284,
+              0.197,
+              0.16,
+              0.172,
+              0.18
+            ]
+          },
+          {
+            "url": "https://www.popularwoodworking.com/end-grain/end-grain-the-myth-of-original-design/",
+            "scores": [
+              0.321,
+              0.187,
+              0.196,
+              0.195,
+              0.207
+            ]
+          },
+          {
+            "url": "https://www.straitstimes.com/world/astronauts-conduct-6-hour-spacewalk-in-bid-to-repair-critical-space-station-cooling-system",
+            "scores": [
+              0.22,
+              0.127,
+              0.103,
+              0.236,
+              0.122
+            ]
+          },
+          {
+            "url": "https://www.ifixit.com/News/121504/bipartisan-freedom-to-fix-act-introduced-in-the-us-house-of-representatives",
+            "scores": [
+              0.197,
+              0.17,
+              0.13,
+              0.084,
+              0.153
+            ]
+          },
+          {
+            "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+            "scores": [
+              0.141,
+              0.134,
+              0.149,
+              0.124,
+              0.119
+            ]
+          },
+          {
+            "url": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
+            "scores": [
+              0.151,
+              0.159,
+              0.149,
+              0.186,
+              0.122
+            ]
+          },
+          {
+            "url": "https://www.dezeen.com/2026/12/28/pavillon-models-metal-quebec-chalet-on-memory-of-destroyed-1970s-cottage/",
+            "scores": [
+              0.177,
+              0.173,
+              0.112,
+              0.214,
+              0.118
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745",
+            "scores": [
+              0.207,
+              0.215,
+              0.178,
+              0.172,
+              0.207
+            ]
+          },
+          {
+            "url": "https://www.techradar.com/pro/developer-turns-a-usd20-microcontroller-board-into-a-4g-base-station-for-an-iphone-just-dont-expect-more-than-dial-up-speeds",
+            "scores": [
+              0.156,
+              0.251,
+              0.187,
+              0.152,
+              0.229
+            ]
+          },
+          {
+            "url": "https://www.hackster.io/news/throwing-shade-with-an-esp32-26263806f5b4",
+            "scores": [
+              0.212,
+              0.311,
+              0.229,
+              0.204,
+              0.215
+            ]
+          }
+        ],
+        "repeat": {
+          "maker-repair": {
+            "max": 0.428,
+            "date": "2026-12-23"
+          },
+          "homestead-offgrid": {
+            "max": 0.458,
+            "date": "2026-12-18"
+          },
+          "digital-life-security": {
+            "max": 0.341,
+            "date": "2026-12-24"
+          },
+          "vehicles-field-gear": {
+            "max": 0.388,
+            "date": "2026-12-22"
+          },
+          "remote-work-broadband": {
+            "max": 0.376,
+            "date": "2026-12-18"
+          }
+        }
+      }
+    }
+  },
+  "segments": {
+    "news_roundup": {
+      "title": "News Roundup",
+      "articles": [
+        {
+          "title": "[community.home-assistant.io] Open-source tool boosts microphone levels on older Echo speakers for Home Assistant",
+          "url": "https://community.home-assistant.io/t/voice-system-changeover/1041539",
+          "source": "community.home-assistant.io",
+          "author": "",
+          "ai_score": 59,
+          "date_published": "2026-12-29T00:52:22+00:00",
+          "summary": "Since version 0.5.2, the free, open-source project overdub has boosted the level of quiet voice commands on older Amazon Echo devices before forwarding them to Assist, Home Assistant’s voice assistant...",
+          "discussed": true,
+          "mention_offset_frac": 0.0063
+        },
+        {
+          "title": "[Popular Mechanics] You Bought It. You Own It. So Why Can’t You Fix It? Meet the Man Fighting to Change That.",
+          "url": "https://www.popularmechanics.com/culture/a74782111/right-to-repair-kyle-wiens-ifixit/",
+          "source": "Popular Mechanics",
+          "author": "Bill Donahue",
+          "ai_score": 56,
+          "date_published": "2026-12-24T17:20:47+00:00",
+          "summary": "The right-to-repair movement is practically as old as manufacturing itself.",
+          "discussed": true,
+          "mention_offset_frac": 0.0114
+        },
+        {
+          "title": "[My Cariboo Now] Avalanche Warning continues for parts of the Cariboo region",
+          "url": "https://www.mycariboonow.com/318333/news/weather/avalanche-warning-continues-for-parts-of-the-cariboo-region/",
+          "source": "My Cariboo Now",
+          "author": "George Henderson",
+          "ai_score": 80,
+          "date_published": "2026-12-29T18:32:52+00:00",
+          "summary": "A Special Public Avalanche Warning has been extended for the BC Interior.",
+          "discussed": true,
+          "mention_offset_frac": 0.0189
+        },
+        {
+          "title": "[The Verge] FTC and DOJ say that reverse acquihires need to go through antitrust review",
+          "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+          "source": "The Verge",
+          "author": "Jay Peters",
+          "ai_score": 65,
+          "date_published": "2026-12-18T22:37:33+00:00",
+          "summary": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC...",
+          "discussed": true,
+          "mention_offset_frac": 0.0303
+        },
+        {
+          "title": "[Quesnel Cariboo Observer] Quesnel SAR volunteered more than 5,500 hours through 2026",
+          "url": "https://quesnelobserver.com/2026/12/29/quesnel-sar-volunteered-more-than-5500-hours-through-2026/",
+          "source": "Quesnel Cariboo Observer",
+          "author": "Laisa Conde",
+          "ai_score": 80,
+          "date_published": "2026-12-30T06:04:06.814987+00:00",
+          "summary": "Quesnel Search and Rescue volunteers contributed more than 5,500 hours to emergency response, training and community service throughout 2026. According to a QSAR press release, the organization’s 36 a...",
+          "discussed": false
+        },
+        {
+          "title": "[WIRED] You’ll Need to Update Your Phone More Often Now",
+          "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+          "source": "WIRED",
+          "author": "Kate O'Flaherty",
+          "ai_score": 50,
+          "date_published": "2026-12-26T10:00:00+00:00",
+          "summary": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It may get more annoying.",
+          "discussed": true,
+          "mention_offset_frac": 0.1457
+        },
+        {
+          "title": "[Adafruit Blog] BDPM is bench DC power meter for the bench",
+          "url": "https://blog.adafruit.com/2026/12/28/bdpm-is-bench-dc-power-meter-for-the-bench/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 45,
+          "date_published": "2026-12-28T16:35:13+00:00",
+          "summary": "fritzenlab has built BDPM, a bench DC power meter. It measures DC voltage and current, calculates power and shows the readings on a 16×2 LCD. An INA219 chip does the measurement. It’s a high-side sens...",
+          "discussed": true,
+          "mention_offset_frac": 0.2198
+        },
+        {
+          "title": "[iFixit] Bipartisan Freedom to Fix Act Introduced in the US House of Representatives",
+          "url": "https://www.ifixit.com/News/121504/bipartisan-freedom-to-fix-act-introduced-in-the-us-house-of-representatives",
+          "source": "iFixit",
+          "author": "Elizabeth Chamberlain",
+          "ai_score": 63,
+          "date_published": "2026-12-23T20:10:04+00:00",
+          "summary": "Yesterday, Reps. Marie Gluesenkamp Perez (D-WA) and Thomas Massie (R-KY) introduced the Freedom to Fix Act. The bipartisan bill would let you bypass digital locks to fix your stuff. It…",
+          "discussed": true,
+          "mention_offset_frac": 0.2585
+        },
+        {
+          "title": "[Popular Woodworking] More Than a Spatula: Introducing Kids to Woodworking",
+          "url": "https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/",
+          "source": "Popular Woodworking",
+          "author": "Yoav Liberman",
+          "ai_score": 46,
+          "date_published": "2026-12-29T16:56:21+00:00",
+          "summary": "My son Asher, who is approaching his twelfth birthday, and I were recently trying to come up with a gift for James, an enthusiastic cook in our family. When Asher... Source",
+          "discussed": true,
+          "mention_offset_frac": 0.3155
+        },
+        {
+          "title": "[Popular Woodworking] A Better Way to Sharpen Scrapers",
+          "url": "https://www.popularwoodworking.com/techniques/a_better_way_to_sharpen_scrapers/",
+          "source": "Popular Woodworking",
+          "author": "Christopher Schwarz",
+          "ai_score": 49,
+          "date_published": "2026-12-23T18:00:00+00:00",
+          "summary": "We compared 14 methods to find the fastest way to prepare this useful tool. Source",
+          "discussed": false
+        },
+        {
+          "title": "[3dprinting.com] 3D-printing projects target part security, field repairs and plant-derived resins",
+          "url": "https://3dprinting.com/news/eu-funded-discmam-metal-3d-printing-project-validates-on-site-defence-repairs/",
+          "source": "3dprinting.com",
+          "author": "",
+          "ai_score": 41,
+          "date_published": "2026-12-24T16:10:24+00:00",
+          "summary": "UK company Instruct3D won public funding for an 18-month project to embed cryptographic keys in metal parts, an EU-backed consortium completed technical validation of a field-repair workflow, and a Pe...",
+          "discussed": true,
+          "mention_offset_frac": 0.3689
+        },
+        {
+          "title": "[smarthomeassistent.de] Homebridge 2.6 upgrades cameras for Apple’s new iOS 27 features",
+          "url": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/",
+          "source": "smarthomeassistent.de",
+          "author": "Florian Beckmann",
+          "ai_score": 60,
+          "date_published": "2026-12-21T08:25:45+00:00",
+          "summary": "With version 2.6.0, the open-source software Homebridge supports new iOS 27 camera features in Apple Home. These include live video in multiple quality levels, remote access via WebRTC, and recordings...",
+          "discussed": true,
+          "mention_offset_frac": 0.5707
+        },
+        {
+          "title": "[Adafruit Blog] Project Pigeon, a smart network video recorder",
+          "url": "https://blog.adafruit.com/2026/12/18/project-pigeon-a-smart-network-video-recorder/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 40,
+          "date_published": "2026-12-18T21:50:42+00:00",
+          "summary": "Roni Bandini’s WiFi camera system reported people on his roof when the visitor was a pigeon, so he built his own network video recorder and published it on Hackster.io. Eight cameras feed the recorder...",
+          "discussed": true,
+          "mention_offset_frac": 0.642
+        },
+        {
+          "title": "[Tom's Hardware] Kioxia is teaching off-the-shelf SSDs to self-heal at up to 150°C in orbit",
+          "url": "https://www.tomshardware.com/pc-components/ssds/kioxia-is-teaching-off-the-shelf-ssds-to-self-heal-at-up-to-150-c-in-orbit-japan-backed-project-targets-orbiting-data-centers-and-cosmic-ray-resilience",
+          "source": "Tom's Hardware",
+          "author": "Shane Downing",
+          "ai_score": 60,
+          "date_published": "2026-12-23T13:00:00+00:00",
+          "summary": "Kioxia won JAXA funding to develop SSD firmware that uses high temperatures in low-Earth orbit to restore worn flash memory.",
+          "discussed": true,
+          "mention_offset_frac": 0.7229
+        },
+        {
+          "title": "[Hackaday] Overbuilding a Tape Dispenser with Hand Tools",
+          "url": "https://hackaday.com/2026/12/27/overbuilding-a-tape-dispenser-with-hand-tools/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 46,
+          "date_published": "2026-12-27T12:00:20+00:00",
+          "summary": "Of all the many kinds of tape in a hacker’s tool bag, duck tape remains the most versatile. We all have a repair or two bodged together with duck tape …read more",
+          "discussed": true,
+          "mention_offset_frac": 0.7652
+        },
+        {
+          "title": "[Cool Tools] Gar’s Tips & Tools – Issue #218",
+          "url": "https://kk.org/cooltools/gars-tips-tools-issue-218/",
+          "source": "Cool Tools",
+          "author": "",
+          "ai_score": 40,
+          "date_published": "2026-12-26T16:00:00+00:00",
+          "summary": "Access to tools, techniques, and shop tales from the diverse worlds of DIY",
+          "discussed": true,
+          "mention_offset_frac": 0.7988
+        },
+        {
+          "title": "[100 Mile Free Press] ‘No point dilly-dallying’: B.C.’s Doerkson charges into new year with massive mandate",
+          "url": "https://100milefreepress.net/2026/12/28/no-point-dilly-dallying-b-c-s-doerkson-charges-into-new-year-with-massive-mandate/",
+          "source": "100 Mile Free Press",
+          "author": "",
+          "ai_score": 75,
+          "date_published": "2026-12-30T06:04:06.815217+00:00",
+          "summary": "New premier has laid out an ambitious, and some say controversial, agenda",
+          "discussed": false
+        },
+        {
+          "title": "[Hackaday] Hidden in the Noise: DIY Motorcycle IMU Learnings",
+          "url": "https://hackaday.com/2026/12/27/hidden-in-the-noise-diy-motorcycle-imu-learnings/",
+          "source": "Hackaday",
+          "author": "",
+          "ai_score": 53,
+          "date_published": "2026-12-27T21:00:17+00:00",
+          "summary": "It’s well known that modern cars and motorcycles incorporate inertial measurement units (IMUs) — these precise near real-time measurements allow the vehicles computer to assist with traction control, ...",
+          "discussed": false
+        }
+      ]
+    },
+    "deep_dive": {
+      "title": "Cariboo Connections - Repair Culture & Practical Tech",
+      "articles": [
+        {
+          "title": "[Tom's Hardware] Pentagon bans US military from buying Bambu Lab, Creality, and Elegoo 3D printers",
+          "url": "https://www.tomshardware.com/3d-printing/pentagon-bans-us-military-from-buying-bambu-lab-creality-and-elegoo-3d-printers-bars-military-purchases-of-popular-chinese-brands-with-no-expiration-date-no-general-waiver",
+          "source": "Tom's Hardware",
+          "author": "Jowi Morales",
+          "ai_score": 62,
+          "date_published": "2026-12-24T15:20:00+00:00",
+          "summary": "The Pentagon just released a memo detailing how Section 849 of the 2026 NDAA, which bans certain 3D printers from military use, should be implemented.",
+          "discussed": true
+        },
+        {
+          "title": "[Hackster News] Go Wireless Without Switching Keyboards",
+          "url": "https://www.hackster.io/news/go-wireless-without-switching-keyboards-70620582f745",
+          "source": "Hackster News",
+          "author": "",
+          "ai_score": 42,
+          "date_published": "2026-12-19T23:29:38+00:00",
+          "summary": "A Raspberry Pi Pico 2 W gave a Logitech mechanical keyboard a wireless upgrade, complete with rotary encoders, an LCD, and a web UI.",
+          "discussed": false
+        },
+        {
+          "title": "[LoRaMeshDevices] Turn Your Raspberry Pi into a Meshtastic Node with the Elecrow MeshStick",
+          "url": "https://www.lorameshdevices.com/blog/meshtastic/turn-your-raspberry-pi-into-a-meshtastic-node-with-the-elecrow-meshstick.html",
+          "source": "LoRaMeshDevices",
+          "author": "Vivian van Zyl",
+          "ai_score": 59,
+          "date_published": "2026-12-29T01:14:30+00:00",
+          "summary": "A Raspberry Pi can do more than run a desktop or host a small server. Pair it with the Elecrow MeshStick and Meshtastic software, and it can become a stationary node on a LoRa mesh network, with a web...",
+          "discussed": false
+        },
+        {
+          "title": "[Adafruit Blog] Controlling CNC with a USB HID keyboard jog pendant",
+          "url": "https://blog.adafruit.com/2026/12/28/controlling-cnc-with-a-usb-hid-keyboard-jog-pendant/",
+          "source": "Adafruit Blog",
+          "author": "",
+          "ai_score": 40,
+          "date_published": "2026-12-28T14:45:16+00:00",
+          "summary": "Erich Styger has built a jog pendant for his CNC machine. Writing on MCU on Eclipse, he describes a board that shows up to the computer as a USB keyboard and sends the shortcut keys Carbide Motion use...",
+          "discussed": false
+        }
+      ],
+      "discussion": {
+        "central_question": "Should owners retain the right to repair and modify their own devices, and who should bear the costs and oversight of purchasing bans and digital locks that restrict repair?",
+        "riley_position": "Purchasing rules and digital locks are a blunt tool, and owners should hold the right to repair and build their own gear, with makers required to publish designs and security standards that small buyers can read.",
+        "riley_key_evidence": [
+          "The Pentagon memo implementing a ban on certain 3D printers from China-domiciled suppliers, derived from Section 849 of the 2026 defense authorization act, dated December 16th",
+          "The GE fridge filter chip gate: a $13 compatible filter versus GE's $55 filter, and a FULU bounty won by Manav Sharma for $14,282",
+          "Hackaday's tape dispenser build and the DISCMAM repair process reported as about 64 percent less time than conventional manual methods in an EU-backed validation"
+        ],
+        "casey_position": "Purchasing bans and digital locks shift costs onto individual owners and small buyers who lack audit capacity, and the sources leave unanswered who pays, who keeps repairs working, and who is accountable.",
+        "casey_key_evidence": [
+          "The U.S. Agriculture Department barred printers from seven Chinese manufacturers, and Senator Tom Cotton urged a Department of Energy ban on Chinese-made 3D printers",
+          "The UK Ministry of Defence internal investigation into British Army use of Bambu Lab printers during a training exercise in Kenya, reported in April",
+          "The Freedom to Fix Act was introduced in the U.S. House by Reps. Marie Gluesenkamp Perez and Thomas Massie, but the sources do not say it has passed or has a committee path"
+        ],
+        "resolution": "The two agreed that a purchasing rule sorts risk by who has audit capacity and that publishing security requirements matters, but they disagreed on whether larger-buyer rules solve small-buyer problems. Riley argued the owner should hold repair rights with makers publishing designs, while Casey noted publishing has not yet been committed to by anyone in these stories.",
+        "topics_covered": [
+          "Pentagon 3D printer purchasing ban and its domicile-based proxy test",
+          "Digital locks on appliances such as GE fridge filters and the FULU bounty",
+          "The Freedom to Fix Act and the legal exposure of repair tools",
+          "Rural and volunteer-group costs of equipment repair and who pays",
+          "Publishing of repair designs and documentation to make fixes reproducible"
+        ]
+      }
+    },
+    "weather": {
+      "title": "Weather Check",
+      "locations": [
+        {
+          "name": "Horsefly Lake",
+          "temp": 0,
+          "conditions": "overcast",
+          "high": 4,
+          "low": -3
+        },
+        {
+          "name": "100 Mile House",
+          "temp": -1,
+          "conditions": "overcast",
+          "high": 2,
+          "low": -2
+        },
+        {
+          "name": "Williams Lake",
+          "temp": 1,
+          "conditions": "overcast",
+          "high": 5,
+          "low": 0
+        },
+        {
+          "name": "Quesnel",
+          "temp": 1,
+          "conditions": "overcast",
+          "high": 5,
+          "low": -2
+        },
+        {
+          "name": "Alexis Creek",
+          "temp": -3,
+          "conditions": "clear skies",
+          "high": 2,
+          "low": -6
+        }
+      ],
+      "source": "Open-Meteo"
+    },
+    "community_spotlight": {
+      "title": "Community Spotlight",
+      "org_name": "New Focus Society",
+      "description": "Quesnel nonprofit providing inclusive childcare and immigrant settlement services — supporting local families and newcomers in building roots in the North Cariboo",
+      "website": "",
+      "psa_angle": "",
+      "event_name": ""
+    }
+  },
+  "credits": {
+    "theme_song": "Cariboo Signals by Suno",
+    "theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/cariboo-signals-full.mp3",
+    "bespoke_theme_song": "String Theory Kickoff by Suno",
+    "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
+    "content_curation": "Claude (Anthropic)",
+    "script_generation": "Claude (Anthropic)",
+    "text_to_speech_openai": "OpenAI TTS",
+    "text_to_speech_gemini": "Gemini TTS",
+    "cover_art": "ChatGPT (OpenAI)",
+    "weather_data": "Open-Meteo",
+    "content_enrichment": "Cohere",
+    "page_extraction": "Kagi Extract",
+    "news_summaries": "Kagi News (CC BY-NC 4.0)",
+    "producer": "Erich Zirnhelt",
+    "coordination": "Erich Zirnhelt",
+    "hosting": "Cloudflare Pages",
+    "automation": "GitHub Actions",
+    "project": "github.com/zirnhelt/curated-podcast-generator",
+    "license": "CC BY-NC 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "copyright_holder": "Erich Zirnhelt",
+    "copyright_year": "2026",
+    "text_to_speech": "OpenAI TTS"
+  },
+  "research": {
+    "block": "PRE-RESEARCHED INSIGHTS FOR THE DEEP DIVE\nThese analytical threads were identified before generation. Use the findings to ground Riley's and Casey's arguments with real evidence — develop them as substantive exchanges, not a citation list. Cite naturally.\n\nRESEARCH QUESTION: What exactly does the Pentagon's Section 849 memo ban, and does it name specific brands?\nFindings: Section 849 of the FY2026 NDAA (signed December 18, 2025) prohibits the Secretary of Defense from procuring a \"covered additive manufacturing machine.\" The implementing memo, signed December 16, 2026 by John M. Tenaglia (Principal Director of Defense Pricing, Contracting, and Acquisition Policy) and issued as class deviation 2027-O0002, tells contracting officers they \"must not procure covered additive manufacturing machines, unless an exception applies.\" Coverage extends to related services and equipment from a covered company. A supplier is covered if it appears on the Consolidated Screening List or the Section 1260H civil-military fusion list, or if it is domiciled in China, Russia, Iran, or North Korea (or under \"unmitigated foreign ownership, control, or influence,\" as determined by the Secretary of Defense). Exceptions cover intelligence, electronic warfare, and \"information warfare operations, testing, analysis, or training.\" The memo has no expiration date and no general waiver, and it stands until rescinded. Brand names are not written into the law or memo; Bambu Lab, Creality, and Elegoo fall under it because they are China-based companies. Note the Tom's Hardware article body in the input was garbled, so rely on the summary and corroborating reports (3D Printing Industry, December 23, 2026; TMC Insight; Chip Dispatch; VoxelMatters, which reported the rule took effect December 18, 2026).\nSuggested angle: Riley can argue the rule is a clean, rules-based procurement standard: it targets ownership and jurisdiction rather than taste in brands, and it pushes defense buyers toward auditable supply chains. Casey can press on the breadth: a domicile-based test catches companies regardless of where a given machine was designed or what data it actually sends, and the exemptions are carved out for exactly the sensitive missions where the risk is highest. Good question for both: is a domicile test a security measure or a proxy? Riley can also raise the practical point that the ban is about new purchases, so existing fleets are not automatically affected, while Casey can counter that \"no expiration date\" makes this a durable policy, not a temporary stopgap.\n\nRESEARCH QUESTION: Is the restriction spreading beyond the Pentagon, and what concerns are driving it?\nFindings: The USDA has reportedly barred buying or using printers from seven Chinese manufacturers, including Bambu Lab. Senator Tom Cotton has urged the Department of Energy to ban Chinese-made 3D printers; DOE's Los Alamos National Laboratory falls outside Section 849. In the UK, the Ministry of Defence opened an internal investigation (reported April 2026) into the British Army's use of Bambu Lab FDM printers to fabricate components during a training exercise in Kenya, after The Telegraph reported the use in November 2025. The stated worry centers on a Chinese law that could compel the company to hand data to the state, plus questions about cloud-connected hardware in defense use. Note: one result suggests the Kenya exercise was later cancelled (military.africa, 2026), which I could not fully verify.\nSuggested angle: This is where the debate gets sharpest. Casey can argue the pattern shows a real, cross-government concern about cloud-connected machines that are effectively networked endpoints inside sensitive facilities. Riley can respond that the UK investigation is about whether current purchasing meets security requirements, meaning the fix is standards and certification, not blanket exclusion, and that Western printers also run cloud software. The question of \"which security requirements should cloud-connected AM hardware meet\" is a constructive middle ground for both to argue over.\n\n",
+    "log": [
+      {
+        "kind": "kagi-extract",
+        "story": "[My Cariboo Now] Avalanche Warning continues for parts of the Cariboo region",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Hackster News] Throwing Shade with an ESP32",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] Project Pigeon, a smart network video recorder",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Adafruit Blog] BDPM is bench DC power meter for the bench",
+        "result": "used"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Quesnel Cariboo Observer] Quesnel SAR volunteered more than 5,500 hours through 2026",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[100 Mile Free Press] ‘No point dilly-dallying’: B.C.’s Doerkson charges into new year with massive mandate",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Popular Mechanics] You Bought It. You Own It. So Why Can’t You Fix It? Meet the Man Fighting to Change That.",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Hackaday] Overbuilding a Tape Dispenser with Hand Tools",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Popular Woodworking] More Than a Spatula: Introducing Kids to Woodworking",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Cool Tools] Gar’s Tips & Tools – Issue #218",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Hackaday] Hidden in the Noise: DIY Motorcycle IMU Learnings",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[3dprinting.com] 3D-printing projects target part security, field repairs and plant-derived resins",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[The Verge] FTC and DOJ say that reverse acquihires need to go through antitrust review",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[iFixit] Bipartisan Freedom to Fix Act Introduced in the US House of Representatives",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[smarthomeassistent.de] Homebridge 2.6 upgrades cameras for Apple’s new iOS 27 features",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[community.home-assistant.io] Open-source tool boosts microphone levels on older Echo speakers for Home Assistant",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Popular Woodworking] A Better Way to Sharpen Scrapers",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[Tom's Hardware] Kioxia is teaching off-the-shelf SSDs to self-heal at up to 150°C in orbit",
+        "result": "read"
+      },
+      {
+        "kind": "kagi-extract",
+        "story": "[WIRED] You’ll Need to Update Your Phone More Often Now",
+        "result": "read"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Pentagon memo Section 849 NDAA 2026 ban Bambu Lab Creality Elegoo 3D printers",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "agent-search",
+        "query": "Section 849 FY2026 NDAA covered 3D printers Chinese manufacturers prohibition details",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "page",
+        "url": "https://3dprintingindustry.com/news/pentagon-memo-blocks-purchases-of-certain-foreign-linked-3d-printers-with-three-exceptions-290653/"
+      },
+      {
+        "kind": "agent-search",
+        "query": "British Army Bambu Lab printers drones Kenya exercise Ministry of Defence investigation",
+        "pass": "deep_dive"
+      },
+      {
+        "kind": "question",
+        "query": "Reports say the U.S. Agriculture Department barred buying or using printers from seven Chinese manufacturers Bambu Lab cost"
+      },
+      {
+        "kind": "question",
+        "query": "Senator Tom Cotton Department of Energy ban Chinese-made 3D printers"
+      },
+      {
+        "kind": "question",
+        "query": "UK Ministry of Defence investigation British Army Bambu Lab printers Kenya training exercise"
+      },
+      {
+        "kind": "question",
+        "query": "Freedom to Fix Act Gluesenkamp Perez Massie passed committee status"
+      }
+    ]
+  },
+  "storyboard": {
+    "roundup": {
+      "opening_frame": "A winter-hazard and local-government day at home, then a day of people fixing, building and keeping their own gear running.",
+      "stories": [
+        {
+          "n": 1,
+          "merge_with": [],
+          "point": "Avalanche Canada has extended its Special Public Avalanche Warning for the BC Interior through Monday, January 4, because a slab up to 100 centimetres thick sits over buried weak layers and avalanches may be triggered remotely.",
+          "bridge_to_next": "Both are about people who go out in dangerous backcountry conditions and the volunteers who respond, so the next is Quesnel Search and Rescue."
+        },
+        {
+          "n": 2,
+          "merge_with": [],
+          "point": "Quesnel Search and Rescue's 36 active members logged 5,578 hours and 41 minutes across 332 activities in 2026, including 32 incidents and tasks and 149 training exercises, according to the Quesnel Cariboo Observer.",
+          "bridge_to_next": "clean pivot"
+        },
+        {
+          "n": 3,
+          "merge_with": [],
+          "point": "B.C.'s new premier Lorne Doerkson, sworn in Nov. 20, is laying out an ambitious and in some views controversial agenda, according to the 100 Mile Free Press.",
+          "bridge_to_next": "clean pivot to the theme stories, starting with the right-to-repair fight, which is the topic of two stories."
+        },
+        {
+          "n": 4,
+          "merge_with": [],
+          "point": "Kyle Wiens of iFixit, who started tinkering with broken appliances as a boy, has built a career on the idea that if you own something you should be able to fix it, according to Popular Mechanics.",
+          "bridge_to_next": "The next story is about the same repair-rights topic: iFixit and a bill in the US House to let owners bypass digital locks."
+        },
+        {
+          "n": 11,
+          "merge_with": [],
+          "point": "Reps. Marie Gluesenkamp Perez and Thomas Massie introduced the bipartisan Freedom to Fix Act, which would let owners bypass digital locks to repair and let people make and share the tools; iFixit cites a $14,282 bounty won by Manav Sharma for a circuit that fools a GE fridge's filter check.",
+          "bridge_to_next": "From repair rights to a repair done in practice: 3D-printed field repair."
+        },
+        {
+          "n": 9,
+          "merge_with": [],
+          "point": "3dprinting.com reports an EU-backed consortium validated a field-repair workflow that mended a damaged Unimog shaft flange, with the DISCMAM repair process taking about 64% less time than manual methods; Instruct3D and a Penn State team are working on part authentication and plant-derived resins.",
+          "bridge_to_next": "clean pivot to a different repair, on older home hardware."
+        },
+        {
+          "n": 13,
+          "merge_with": [],
+          "point": "The open-source overdub project boosts quiet voice commands on older Echo speakers before passing them to Home Assistant; in developer Bryce Boe's nine-recording test, speech recognition returned text for all nine against four of nine failing without it, though the test is small and Alexa alarms, reminders and music are lost in intercept mode.",
+          "bridge_to_next": "Home Assistant and Homebridge are both open-source smart-home software, so the next story is Homebridge."
+        },
+        {
+          "n": 12,
+          "merge_with": [],
+          "point": "Homebridge 2.6.0, released December 20, supports new iOS 27 camera features, but each plugin developer must add the new support and it needs Node.js 22.20 or later.",
+          "bridge_to_next": "clean pivot to a home-built camera recorder."
+        },
+        {
+          "n": 17,
+          "merge_with": [],
+          "point": "Roni Bandini built his own network video recorder after his WiFi cameras flagged people on his roof when it was a pigeon; it runs YOLO11n detection on a LattePanda Mu with eight cameras and a gas sensor, per the Adafruit Blog.",
+          "bridge_to_next": "Both are home-built electronics projects, so next is another bench build."
+        },
+        {
+          "n": 18,
+          "merge_with": [],
+          "point": "fritzenlab built BDPM, a bench DC power meter using an INA219 chip and an ESP32-C6 that reads voltage and current every 10 ms and shows them on a 16x2 LCD, per the Adafruit Blog.",
+          "bridge_to_next": "clean pivot to a motorcycle data build."
+        },
+        {
+          "n": 8,
+          "merge_with": [],
+          "point": "Tendai Bhebhe wired MPU6050 IMU modules into a datalogger on a 2003 Suzuki GSX-R1000, and a second look at the data, with some AI help, revealed engine RPM and that the rear sprocket had been changed from factory specs, per Hackaday.",
+          "bridge_to_next": "clean pivot to a hand-built tool."
+        },
+        {
+          "n": 5,
+          "merge_with": [],
+          "point": "A maker built a heavy-duty duck tape dispenser from mild steel pipe using only hand tools, a hacksaw, files and a hand-crank drill press, per Hackaday.",
+          "bridge_to_next": "Both are about caring for hand tools, so the next story is scraper sharpening."
+        },
+        {
+          "n": 14,
+          "merge_with": [],
+          "point": "Popular Woodworking compared 14 published scraper-sharpening methods dating to 1875; they agree on filing, stoning and burnishing a hook but disagree on the details.",
+          "bridge_to_next": "Both are woodworking and tool know-how, so next is the guide to tools and the kids' woodworking piece."
+        },
+        {
+          "n": 6,
+          "merge_with": [],
+          "point": "A Popular Woodworking writer and his nearly twelve-year-old son made a wooden spatula as a gift, to bring real tools into a screen-heavy childhood and document it online.",
+          "bridge_to_next": "clean pivot to a tool roundup."
+        },
+        {
+          "n": 7,
+          "merge_with": [],
+          "point": "Cool Tools' Gar's Tips & Tools issue 218 offers a last-minute gift guide of notebooks, small precision tools and magnification for makers.",
+          "bridge_to_next": "clean pivot to phones and updates."
+        },
+        {
+          "n": 16,
+          "merge_with": [],
+          "point": "WIRED reports that AI-driven discovery of software flaws means more frequent phone updates: Apple addressed 798 iOS vulnerabilities in 2026 against 356 in 2025, and Google fixed 755 Android bugs against 555.",
+          "bridge_to_next": "clean pivot to the antitrust story."
+        },
+        {
+          "n": 10,
+          "merge_with": [],
+          "point": "The FTC and DOJ say reverse acquihires, where a company hires a startup's talent and licenses its technology, must still be reported for antitrust review, per The Verge; this is from earlier this week.",
+          "bridge_to_next": "clean pivot to the last story."
+        },
+        {
+          "n": 15,
+          "merge_with": [],
+          "point": "Kioxia won JAXA funding to develop SSD firmware that uses the heat of low-Earth orbit, up to 150°C, to restore worn flash memory in off-the-shelf drives, per Tom's Hardware.",
+          "bridge_to_next": "handoff"
+        }
+      ],
+      "handoff": "Repair is mostly about who is allowed to fix what, and who has to carry the cost when a part, a lock or a manual is missing.",
+      "kicker_repeats": 0
+    },
+    "deep_dive": {
+      "central_question": "When a ban or a lock decides which machines you can buy or open, who pays, and who gets paid, and what can a handy owner do when the choice is made for them? The Pentagon's 3D printer ban, set against the Freedom to Fix Act, and what that leaves for a Cariboo workshop.",
+      "riley_holds": "Riley holds that owners can protect themselves by choosing hardware whose parts, files and radios they control, and that a lawful right to make and share repair tools would put the savings in the owner's hands.",
+      "casey_holds": "Casey holds that the cost of a ban or a lock lands first on the buyer and the repairer while the maker or the lock-holder keeps the margin, and that a bill is not a fix until it passes.",
+      "beats": [
+        {
+          "claim": "The Pentagon's memo turns a law into a purchasing rule: military buyers cannot purchase Bambu Lab, Creality or Elegoo printers, so the cost of switching lands on the buyers, and the money moves to other suppliers.",
+          "evidence": "Tom's Hardware reports the Pentagon memo on how Section 849 of the 2026 NDAA bans certain 3D printers from military use, naming Bambu Lab, Creality and Elegoo. The article text provided is garbled, so the beat sticks to the headline and summary and states no further figures. Framed as a US policy call-out, not ours to vote on.",
+          "pushback": "Casey says that is a US military purchasing rule, so a Cariboo household is not directly bound, and the sources here say nothing about what it does to civilian prices or parts.",
+          "leads_to_next": "If a ban reshuffles who sells printers, the question for an owner is whether they can fix what they already have, which is the lock question."
+        },
+        {
+          "claim": "A digital lock moves the repair bill from the maker to the owner: the fridge filter example shows what an owner pays and who gets paid.",
+          "evidence": "iFixit says some GE fridges check for a chip on the filter and stop dispensing water and ice if a compatible filter is installed; a $13 filter versus a $55 GE one.",
+          "pushback": "Casey says the iFixit piece is an advocate's account, and the example is a fridge filter, not a major repair, so it does not show the lock's full cost.",
+          "leads_to_next": "If the lock is what costs the owner, the next question is who got paid for beating it, and who is protected."
+        },
+        {
+          "claim": "The one named payout in the material went to a repairer, but it was paid through a nonprofit bounty rather than the maker, so the cost of the fix fell outside the maker's invoice.",
+          "evidence": "iFixit reports that FULU, the nonprofit headed by Louis Rossmann, put a bounty on a fix and Manav Sharma won $14,282 for a small circuit board that tells the fridge the filter checks out.",
+          "pushback": "Casey says a bounty paid once to one engineer does not help the neighbour who cannot build a circuit board, and the sources do not say where FULU's money comes from.",
+          "leads_to_next": "A one-off bounty leaves the law question: does the Freedom to Fix Act change who can share a fix?"
+        },
+        {
+          "claim": "The Freedom to Fix Act would move the legal risk off the person who shares the tool, so the person who made a fix could be paid or credited rather than sued.",
+          "evidence": "iFixit says the bipartisan bill from Reps. Marie Gluesenkamp Perez and Thomas Massie would let owners bypass digital locks to repair, make and share the tools to do it, and permanently protect repair, maintenance and cybersecurity research, whereas now you can legally get past a lock in some cases yet risk a lawsuit for giving your neighbour the tool.",
+          "pushback": "Casey notes the bill has only been introduced, per iFixit, and the sources do not say it has passed or has a committee path.",
+          "leads_to_next": "With the law unsettled, the practical question is what an owner can do with parts they can make themselves."
+        },
+        {
+          "claim": "Where the law is unsettled, an owner can reduce what they pay by repairing or building with hand tools and open software, and the savings stay in the household.",
+          "evidence": "Hackaday shows a maker building a heavy-duty tape dispenser from mild steel with a hacksaw, files and a hand-crank drill press. The roundup's 3D-printing story reports the DISCMAM field-repair process took about 64% less time than manual methods (3dprinting.com), a figure from an EU-backed project, not a household.",
+          "pushback": "Riley's own evidence is two different scales, a hobby tool and a consortium repair of a Unimog flange, so the 64% figure shows what the process could save industry, not a home owner.",
+          "leads_to_next": "If household repair is real but small-scale, the last question is what a rural place gets from it."
+        },
+        {
+          "claim": "A rural household that can fix its own gear keeps the repair money local, but the ban and the lock show it can still be cut off by rules set elsewhere.",
+          "evidence": "The Freedom to Fix Act would protect making and sharing repair tools (iFixit); the Pentagon ban shows a purchase rule can change what is on the market (Tom's Hardware); Quesnel Search and Rescue's 5,578 volunteer hours (Quesnel Cariboo Observer) show volunteer groups in the Cariboo already carry equipment and training costs.",
+          "pushback": "Riley says that is a stretch: the SAR story does not mention gear repair, so the link is a likely effect, not a fact about Quesnel SAR.",
+          "leads_to_next": "The question lands on who holds the right to open the box."
+        }
+      ],
+      "set_aside": [
+        "Hackster News on a Raspberry Pi Pico 2 W giving a Logitech keyboard wireless: a build, not about who pays or gets paid.",
+        "LoRaMeshDevices on the Elecrow MeshStick and Meshtastic: a setup guide with no cost or ownership dispute.",
+        "Adafruit Blog on the CNC USB HID jog pendant: a build with no payer or lock."
+      ],
+      "cariboo_beat": "The fifth and sixth beats bring it home: reasoning from how this plays out in rural places, a Cariboo shop or ranch that can open and fix its own gear keeps the repair cost local, while a lock or a purchasing rule set elsewhere can raise it, a likely effect, not a stated fact about any named business. The one local anchor is Quesnel Search and Rescue's 5,578 volunteer hours in the Quesnel Cariboo Observer, which shows a Cariboo organisation that runs on its own volunteer labour; the sources do not say its gear is locked or banned.",
+      "landing": "Held open: the Freedom to Fix Act would protect making and sharing repair tools but it is only introduced, and the Pentagon memo shows a ban can reshape what is on the market in a single stroke; if the sharing of a fix like Manav Sharma's is protected by law, who should pay the next person who writes one, the owner, the maker or the nonprofit bounty?"
+    }
+  },
+  "storyboard_aired": {
+    "roundup": [
+      {
+        "title": "[My Cariboo Now] Avalanche Warning continues for parts of the Cariboo region",
+        "turn": 1,
+        "merged": false
+      },
+      {
+        "title": "[Quesnel Cariboo Observer] Quesnel SAR volunteered more than 5,500 hours through 2026",
+        "turn": 2,
+        "merged": false
+      },
+      {
+        "title": "[100 Mile Free Press] ‘No point dilly-dallying’: B.C.’s Doerkson charges into new year with massive mandate",
+        "turn": 4,
+        "merged": false
+      },
+      {
+        "title": "[Popular Mechanics] You Bought It. You Own It. So Why Can’t You Fix It? Meet the Man Fighting to Change That.",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[iFixit] Bipartisan Freedom to Fix Act Introduced in the US House of Representatives",
+        "turn": 5,
+        "merged": false
+      },
+      {
+        "title": "[3dprinting.com] 3D-printing projects target part security, field repairs and plant-derived resins",
+        "turn": 9,
+        "merged": false
+      },
+      {
+        "title": "[community.home-assistant.io] Open-source tool boosts microphone levels on older Echo speakers for Home Assistant",
+        "turn": 11,
+        "merged": false
+      },
+      {
+        "title": "[smarthomeassistent.de] Homebridge 2.6 upgrades cameras for Apple’s new iOS 27 features",
+        "turn": 13,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] Project Pigeon, a smart network video recorder",
+        "turn": 15,
+        "merged": false
+      },
+      {
+        "title": "[Adafruit Blog] BDPM is bench DC power meter for the bench",
+        "turn": 16,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] Hidden in the Noise: DIY Motorcycle IMU Learnings",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[Hackaday] Overbuilding a Tape Dispenser with Hand Tools",
+        "turn": 18,
+        "merged": false
+      },
+      {
+        "title": "[Popular Woodworking] A Better Way to Sharpen Scrapers",
+        "turn": null,
+        "merged": false
+      },
+      {
+        "title": "[Popular Woodworking] More Than a Spatula: Introducing Kids to Woodworking",
+        "turn": 10,
+        "merged": false
+      },
+      {
+        "title": "[Cool Tools] Gar’s Tips & Tools – Issue #218",
+        "turn": 19,
+        "merged": false
+      },
+      {
+        "title": "[WIRED] You’ll Need to Update Your Phone More Often Now",
+        "turn": 17,
+        "merged": false
+      },
+      {
+        "title": "[The Verge] FTC and DOJ say that reverse acquihires need to go through antitrust review",
+        "turn": 22,
+        "merged": false
+      },
+      {
+        "title": "[Tom's Hardware] Kioxia is teaching off-the-shelf SSDs to self-heal at up to 150°C in orbit",
+        "turn": 23,
+        "merged": false
+      }
+    ],
+    "beats": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+    ]
+  },
+  "cuts": [
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularmechanics.com/culture/a74782111/right-to-repair-kyle-wiens-ifixit/",
+      "title": "[Popular Mechanics] You Bought It. You Own It. So Why Can’t You Fix It? Meet the Man Fighting to Change That.",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.ifixit.com/News/121504/bipartisan-freedom-to-fix-act-introduced-in-the-us-house-of-representatives",
+      "title": "[iFixit] Bipartisan Freedom to Fix Act Introduced in the US House of Representatives",
+      "source": "",
+      "theme_pct": 100,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://kk.org/cooltools/gars-tips-tools-issue-218/",
+      "title": "[Cool Tools] Gar’s Tips & Tools – Issue #218",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.ifixit.com/News/121479/your-first-year-with-every-gift-under-the-tree",
+      "title": "[iFixit] Your First Year With Every Gift Under the Tree",
+      "source": "",
+      "theme_pct": 99,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://hackaday.com/2026/12/27/overbuilding-a-tape-dispenser-with-hand-tools/",
+      "title": "[Hackaday] Overbuilding a Tape Dispenser with Hand Tools",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.adafruit.com/2026/12/18/project-pigeon-a-smart-network-video-recorder/",
+      "title": "[Adafruit Blog] Project Pigeon, a smart network video recorder",
+      "source": "",
+      "theme_pct": 98,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularwoodworking.com/projects/more-than-a-spatula-introducing-kids-to-woodworking/",
+      "title": "[Popular Woodworking] More Than a Spatula: Introducing Kids to Woodworking",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularwoodworking.com/techniques/a_better_way_to_sharpen_scrapers/",
+      "title": "[Popular Woodworking] A Better Way to Sharpen Scrapers",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.popularwoodworking.com/end-grain/end-grain-the-myth-of-original-design/",
+      "title": "[Popular Woodworking] The Myth of Original Design",
+      "source": "",
+      "theme_pct": 97,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.smarthomeassistent.de/homebridge-2-6-ios-27-kameras/",
+      "title": "[smarthomeassistent.de] Homebridge 2.6 upgrades cameras for Apple’s new iOS 27 features",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://community.home-assistant.io/t/voice-system-changeover/1041539",
+      "title": "[community.home-assistant.io] Open-source tool boosts microphone levels on older Echo speakers for Home Assistant",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+      "title": "[WIRED] You’ll Need to Update Your Phone More Often Now",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://www.fastcompany.com/91663648/six-figure-jobs-without-college-degree-highest-paying-trade-in-demand",
+      "title": "[Fast Company] You can make 6 figures with these skilled blue-collar jobs—and the highest-paying one is sorely needed",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://blog.bambulab.com/flexible-strips-rigid-structures-how-y-zipper-takes-shape-with-3d-printing/",
+      "title": "[Bambu Lab Blog] Flexible strips, rigid structures: how Y-zipper takes shape with 3D printing",
+      "source": "",
+      "theme_pct": 95,
+      "reason": "not picked for the deep dive"
+    },
+    {
+      "kind": "deep_dive",
+      "url": "https://3dprinting.com/news/eu-funded-discmam-metal-3d-printing-project-validates-on-site-defence-repairs/",
+      "title": "[3dprinting.com] 3D-printing projects target part security, field repairs and plant-derived resins",
+      "source": "",
+      "theme_pct": 94,
+      "reason": "aired in the roundup; not picked for the deep dive",
+      "aired": true
+    }
+  ],
+  "claims": {
+    "checked": 196,
+    "matched": 187,
+    "cleared": 1,
+    "fixed": 1,
+    "cut": 7,
+    "left": 0,
+    "rows": [
+      {
+        "story": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "cleared"
+      },
+      {
+        "story": "Kioxia is teaching off-the-shelf SSDs to self-heal at up to 150°C in orbit",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "cut"
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "fixed",
+        "aired": "The Pentagon's memo bars buying covered 3D printers, and China-based makers like Bambu Lab, Creality and Elegoo fall under that ban because of where they are domiciled."
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "cut"
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "figure"
+        ],
+        "outcome": "cut"
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "cut"
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "figure"
+        ],
+        "outcome": "cut"
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "cut"
+      },
+      {
+        "story": "Deep dive",
+        "kinds": [
+          "name"
+        ],
+        "outcome": "cut"
+      }
+    ],
+    "score": 95.9
+  }
+}

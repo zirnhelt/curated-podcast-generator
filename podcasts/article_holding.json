@@ -207,48 +207,8 @@
     "target_weekday": 2,
     "target_focus_slug": "homestead-offgrid",
     "target_focus_name": "Homestead & Off-Grid Tech",
-    "status": "held"
-  },
-  "https://thetyee.ca/News/2026/12/24/BC-Communities-Mining-Revenues/": {
-    "article": {
-      "id": "https://thetyee.ca/News/2026/12/24/BC-Communities-Mining-Revenues/",
-      "url": "https://thetyee.ca/News/2026/12/24/BC-Communities-Mining-Revenues/",
-      "title": "[The Tyee] 10 BC Communities Want a Bigger Slice of Mining Revenues",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthetyee.ca%2FNews%2F2026%2F12%2F24%2FBC-Communities-Mining-Revenues%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nResource projects can increase costs for nearby towns. Those communities say they need to see more benefits.",
-      "summary": "Resource projects can increase costs for nearby towns. Those communities say they need to see more benefits.",
-      "_excerpt": "Resource projects can increase costs for nearby towns. Those communities say they need to see more benefits.",
-      "date_published": "2026-12-24T06:12:43.564640+00:00",
-      "authors": [
-        {
-          "name": "The Tyee",
-          "url": "https://thetyee.ca"
-        }
-      ],
-      "ai_score": 87,
-      "_quality": 80,
-      "_relevance": 90,
-      "_local": 85,
-      "_theme_score": 90,
-      "_theme_score_raw": 24,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 75,
-      "_keyword_matches": 0,
-      "_category": "local",
-      "_source_category": "local",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://thetyee.ca/News/2026/12/23/DowntownValemountSnow.jpg",
-      "_boosted_score": 87,
-      "_no_deep_dive": true
-    },
-    "held_date": "2026-12-24",
-    "target_date": "2026-12-29",
-    "target_weekday": 1,
-    "target_focus_slug": "tourism-outdoor-economy",
-    "target_focus_name": "Tourism & the Outdoor Economy",
-    "status": "aired_early"
+    "status": "released",
+    "release_date": "2026-12-30"
   },
   "https://www.realagriculture.com/2026/12/a-2026-recap-record-demand-and-anne-wasko-signs-off-beef-market-update/": {
     "article": {
@@ -509,7 +469,8 @@
     "target_weekday": 2,
     "target_focus_slug": "homestead-offgrid",
     "target_focus_name": "Homestead & Off-Grid Tech",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-30"
   },
   "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html": {
     "article": {
@@ -674,6 +635,289 @@
       "_boosted_score": 44
     },
     "held_date": "2026-12-28",
+    "target_date": "2027-01-10",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/": {
+    "article": {
+      "id": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/",
+      "url": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/",
+      "title": "[APTN News] In the line of wildfire: The growing toll of the climate crisis for First Nations",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aptnnews.ca%2Fnational-news%2Fin-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wildfires have forced Sharnelle Paul and her family from their home three times in the...</p>",
+      "summary": "Wildfires have forced Sharnelle Paul and her family from their home three times in the...",
+      "_excerpt": "Wildfires have forced Sharnelle Paul and her family from their home three times in the... The post In the line of wildfire: The growing toll of the climate crisis for First Nations appeared first on APTN News .",
+      "date_published": "2026-12-29T18:42:12+00:00",
+      "authors": [
+        {
+          "name": "APTN News",
+          "url": "https://www.aptnnews.ca"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 67,
+      "_relevance": 80,
+      "_local": 20,
+      "_theme_score": 53,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 55,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 65
+    },
+    "held_date": "2026-12-30",
+    "target_date": "2026-12-31",
+    "target_weekday": 3,
+    "target_focus_slug": "guardians-stewardship",
+    "target_focus_name": "Guardians & Land Stewardship",
+    "status": "held"
+  },
+  "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest": {
+    "article": {
+      "id": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
+      "url": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
+      "title": "[theguardian.com] Amazon volunteer brigade battles five-kilometer fire as drought worsens",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theguardian.com%2Fsociety%2F2026%2Fdec%2F12%2Famazonian-fire-brigade-fighting-rainforest\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nVolunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency. The brigade\u2019s 21 core volunteers work with government firefighters and rangers to protect 1.2 million hectares, while Indigenous and riverine communities have formed 12 additional brigades in the lower Tapaj\u00f3s region in recent years.\n\nThe report links worsening fire conditions to land clearing, global warming, prolonged dry seasons and this year\u2019s record-breaking El Ni\u00f1o; firefighter Daniel Gutierrez Govino said there had been no rain since July. Brazil\u2019s environment minister reported 3,000 fires nationwide last month, nearly half in Amazonian states, as the government deployed more than 600 personnel, bulldozers and 18 aircraft.",
+      "summary": "Volunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency. The brigade\u2019s 21 core volunteers work with government firefighters and rangers",
+      "_excerpt": "Volunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency (theguardian.com). The brigade\u2019s 21 core volunteers work with government firefighters and rangers to protect 1.2 million hectares, while Indigenous and riverine communities have formed 12 additional brigades in the lower Tapaj\u00f3s region in recent years (theguardian.com). The report links worsening fire conditions to land clearing, global warming, prolonged dry seasons and this year\u2019s record-breaking El Ni\u00f1o; firefighter Daniel Gutierrez Govino said there had been no rain since July (theguardian.com). Brazil\u2019s environment minister reported 3,000 fires nationwide last month, nearly half in Amazonian states, as the government deployed more than 600 personnel, bulldozers and 18 aircraft (theguardian.com). Rapid response: Community brigades can reach fires before public authorities, which sometimes take two days to arrive, Govino said (theguardian.com). Fire prevention: Outside fire season, brigade members work with federal environmental authorities on a fire boat tour, teaching riverine communities how to manage fires used to clear fields and burn rubbish (theguardian.com). Fire monitoring: Even after flames are extinguished, embers can reignite in a breeze, so firefighters need to monitor burnt areas for several days (theguardian.com).",
+      "date_published": "2026-12-12T07:00:29+00:00",
+      "authors": [
+        {
+          "name": "theguardian.com",
+          "url": "https://www.theguardian.com"
+        }
+      ],
+      "ai_score": 36,
+      "_quality": 60,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 53,
+      "_theme_score_raw": 6,
+      "_kite_sources": 2,
+      "_kite_context": "Where: Alter do Ch\u00e3o, Par\u00e1, Brazil\nPerspective: Global Greengrants Fund UK: Executive director Dr Nisha Owen said Amazon communities should not also have to fight for resources to protect forests. The fund plans to support the Alter do Ch\u00e3o brigade with money from a charity appeal (theguardian.com). (The Guardian)\nQuote: \"The humid forest should not be burning.\" (Erika Berenguer, forest expert at Oxford University and Lancaster University, The Guardian)",
+      "_composite_podcast": 46,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://kagiproxy.com/img/lOM2IHfe8x5HUzXv2fk1viNlZ-SZon5d24p7fE0vV2_feSMho_Gxy_2vFUVfr5hmoZb4I6Rr7umWilgFGpAsrMIla1W8t2JpWbBuHEEH_9oouvWjp7aOXLtEMX1qTZP2V6OCcbY4r8yN5ASNuCOGhdPUNJL0hBvyjgnZPk8q4UuH6oAMO14epwynZ1Y8s9DJgjJmnErmDTGf3ZBcDvXpKlE4at2oe69XNXfBcR50zcjaU-w3EdBpLqqQBH62ZNycxywoB_9Y3gQlRNjuOET1",
+      "_boosted_score": 36,
+      "_body": "Volunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency (theguardian.com). The brigade\u2019s 21 core volunteers work with government firefighters and rangers to protect 1.2 million hectares, while Indigenous and riverine communities have formed 12 additional brigades in the lower Tapaj\u00f3s region in recent years (theguardian.com). The report links worsening fire conditions to land clearing, global warming, prolonged dry seasons and this year\u2019s record-breaking El Ni\u00f1o; firefighter Daniel Gutierrez Govino said there had been no rain since July (theguardian.com). Brazil\u2019s environment minister reported 3,000 fires nationwide last month, nearly half in Amazonian states, as the government deployed more than 600 personnel, bulldozers and 18 aircraft (theguardian.com). Rapid response: Community brigades can reach fires before public authorities, which sometimes take two days to arrive, Govino said (theguardian.com). Fire prevention: Outside fire season, brigade members work with federal environmental authorities on a fire boat tour, teaching riverine communities how to manage fires used to clear fields and burn rubbish (theguardian.com). Fire monitoring: Even after flames are extinguished, embers can reignite in a breeze, so firefighters need to monitor burnt areas for several days (theguardian.com)."
+    },
+    "held_date": "2026-12-30",
+    "target_date": "2027-01-01",
+    "target_weekday": 4,
+    "target_focus_slug": "conservation-environment",
+    "target_focus_name": "Conservation & the Environment",
+    "status": "held"
+  },
+  "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/": {
+    "article": {
+      "id": "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/",
+      "url": "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/",
+      "title": "[Small Farm Canada] Could Switchgrass Be a Good Fit for Your Small Farm?",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-switchgrass-be-a-good-fit-for-your-small-farm%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSwitchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "summary": "Switchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "_excerpt": "Switchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "date_published": "2026-12-30T05:00:00+00:00",
+      "authors": [
+        {
+          "name": "Small Farm Canada",
+          "url": "https://www.smallfarmcanada.ca"
+        }
+      ],
+      "ai_score": 63,
+      "_quality": 62,
+      "_relevance": 80,
+      "_local": 15,
+      "_theme_score": 73,
+      "_theme_score_raw": 22,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 45,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.smallfarmcanada.ca/downloads/5414/download/pexels-daniel-franco-25130847-6749961.jpg?cb=bc130cf7171f01c8ac794c1b997c1b00",
+      "_boosted_score": 63
+    },
+    "held_date": "2026-12-30",
+    "target_date": "2027-01-05",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html": {
+    "article": {
+      "id": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+      "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+      "title": "[thehackernews.com] China-linked hackers used flood appeals to target over 200 recipients",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fthehackernews.com%2F2026%2F12%2Fchina-linked-hackers-use-nepal-tibet.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA cyberespionage group that security firm Volexity tracks as StormBamboo sent flood-related phishing emails to more than 200 targets, mainly Tibetan and Nepalese organizations, seeking to install the Sliver remote-access implant. The emails, sent about a week after floods struck Nepal and Tibet on Aug. 26, 2026, asked recipients to help verify casualties and missing people.\n\nThe messages came from a compromised Nepal\u2019s Bagmati Provincial Government account and linked to files hosted on hacked Indian websites, giving the requests an appearance of legitimacy. A TAR.GZ archive containing a ZIP archive delivered the HEADACHE loader, which downloaded Sliver and used a domain for command-and-control communications. Volexity said StormBamboo used the same loader to deliver Sliver in at least five campaigns between March 26 and Sept. 2, 2026.",
+      "summary": "A cyberespionage group that security firm Volexity tracks as StormBamboo sent flood-related phishing emails to more than 200 targets, mainly Tibetan and Nepalese organizations, seeking to install the Sliver remote-access implant. The emails, sent about a week after floods struck Nepal and Tibet on",
+      "_excerpt": "A cyberespionage group that security firm Volexity tracks as StormBamboo sent flood-related phishing emails to more than 200 targets, mainly Tibetan and Nepalese organizations, seeking to install the Sliver remote-access implant (thehackernews.com, tibetanreview.net). The emails, sent about a week after floods struck Nepal and Tibet on Aug. 26, 2026, asked recipients to help verify casualties and missing people (thehackernews.com, reddit.com). The messages came from a compromised Nepal\u2019s Bagmati Provincial Government account and linked to files hosted on hacked Indian websites, giving the requests an appearance of legitimacy (thehackernews.com, reddit.com). A TAR.GZ archive containing a ZIP archive delivered the HEADACHE loader, which downloaded Sliver and used a domain for command-and-control communications (thehackernews.com, tibetanreview.net). Volexity said StormBamboo used the same loader to deliver Sliver in at least five campaigns between March 26 and Sept. 2, 2026 (thehackernews.com, reddit.com). Behavioral detection: Hunt for executables launched by explorer.exe from temporary extraction folders, and check for indicators Volexity published (reddit.com). Broader operations: Other 2026 campaigns included a fake VPN site, a compromised Tibetan news website and a Word document posing as a Taipei City Hospital employee\u2019s CV (thehackernews.com). Attribution caveat: Volexity assesses StormBamboo as China-linked; this is the firm\u2019s assessment, not a government finding (reddit.com, thehackernews.com).",
+      "date_published": "2026-12-13T06:14:43+00:00",
+      "authors": [
+        {
+          "name": "thehackernews.com",
+          "url": "https://thehackernews.com"
+        }
+      ],
+      "ai_score": 38,
+      "_quality": 68,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 38,
+      "_theme_score_raw": 4,
+      "_kite_sources": 3,
+      "_kite_context": "Quote: \"StormBamboo aims to run a consistently high number of phishing campaigns at once while dedicating extra effort to specific, targeted operations against hardened targets.\" (Volexity, The Hacker News)\nBackground: Volexity says StormBamboo has been active since at least 2012, although researchers first documented it publicly in 2020 (thehackernews.com, tibetanreview.net). Researchers formerly called the group StormCloud, and it overlaps with clusters other researchers",
+      "_composite_podcast": 42,
+      "_keyword_matches": 0,
+      "_category": "ai-tech",
+      "_source_category": "ai-tech",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 38,
+      "_body": "A cyberespionage group that security firm Volexity tracks as StormBamboo sent flood-related phishing emails to more than 200 targets, mainly Tibetan and Nepalese organizations, seeking to install the Sliver remote-access implant (thehackernews.com, tibetanreview.net). The emails, sent about a week after floods struck Nepal and Tibet on Aug. 26, 2026, asked recipients to help verify casualties and missing people (thehackernews.com, reddit.com). The messages came from a compromised Nepal\u2019s Bagmati Provincial Government account and linked to files hosted on hacked Indian websites, giving the requests an appearance of legitimacy (thehackernews.com, reddit.com). A TAR.GZ archive containing a ZIP archive delivered the HEADACHE loader, which downloaded Sliver and used a domain for command-and-control communications (thehackernews.com, tibetanreview.net). Volexity said StormBamboo used the same loader to deliver Sliver in at least five campaigns between March 26 and Sept. 2, 2026 (thehackernews.com, reddit.com). Behavioral detection: Hunt for executables launched by explorer.exe from temporary extraction folders, and check for indicators Volexity published (reddit.com). Broader operations: Other 2026 campaigns included a fake VPN site, a compromised Tibetan news website and a Word document posing as a Taipei City Hospital employee\u2019s CV (thehackernews.com). Attribution caveat: Volexity assesses StormBamboo as China-linked; this is the firm\u2019s assessment, not a government finding (reddit.com, thehackernews.com)."
+    },
+    "held_date": "2026-12-30",
+    "target_date": "2027-01-06",
+    "target_weekday": 2,
+    "target_focus_slug": "digital-life-security",
+    "target_focus_name": "Digital Life & Security",
+    "status": "held"
+  },
+  "https://www.scientificamerican.com/article/a-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy/": {
+    "article": {
+      "id": "https://www.scientificamerican.com/article/a-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy/",
+      "url": "https://www.scientificamerican.com/article/a-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy/",
+      "title": "[Scientific American] A telescope that films the sky just kick-started a new era of astronomy",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fa-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>The Vera C. Rubin Observatory began a 10-year science survey this year that will shape our view of the cosmos</p>",
+      "summary": "The Vera C. Rubin Observatory began a 10-year science survey this year that will shape our view of the cosmos",
+      "_excerpt": "The Vera C. Rubin Observatory began a 10-year science survey this year that will shape our view of the cosmos",
+      "date_published": "2026-12-29T11:00:00+00:00",
+      "authors": [
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com"
+        }
+      ],
+      "ai_score": 61,
+      "_quality": 87,
+      "_relevance": 72,
+      "_local": 0,
+      "_theme_score": 47,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 38,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "_boosted_score": 61
+    },
+    "held_date": "2026-12-30",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/": {
+    "article": {
+      "id": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
+      "url": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
+      "title": "[Small Farm Canada] More Grazing Land Without Buying More Land",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fmore-grazing-land-without-buying-more-land%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nLooking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "summary": "Looking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "_excerpt": "Looking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "date_published": "2026-12-29T16:08:06+00:00",
+      "authors": [
+        {
+          "name": "Small Farm Canada",
+          "url": "https://www.smallfarmcanada.ca"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 50,
+      "_relevance": 78,
+      "_local": 15,
+      "_theme_score": 64,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 38,
+      "_keyword_matches": 0,
+      "_category": "homestead",
+      "_source_category": "homestead",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.smallfarmcanada.ca/downloads/5413/download/pexels-asemirski-23677216.jpg?cb=a585020aa50c4ec7124c6ccb68a6a88d",
+      "_boosted_score": 60
+    },
+    "held_date": "2026-12-30",
+    "target_date": "2027-01-05",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://www.medicaldaily.com/stop-her2-trial-stopping-her2-treatment-482351": {
+    "article": {
+      "id": "https://www.medicaldaily.com/stop-her2-trial-stopping-her2-treatment-482351",
+      "url": "https://www.medicaldaily.com/stop-her2-trial-stopping-her2-treatment-482351",
+      "title": "[medicaldaily.com] Blood test findings add detail to trial of pausing HER2 therapy",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.medicaldaily.com%2Fstop-her2-trial-stopping-her2-treatment-482351\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nIn a study of stopping HER2-targeted treatment for metastatic breast cancer, all 19 patients with no detectable circulating tumor DNA (ctDNA) in their blood when they stopped therapy remained free of progression at one year and beyond. The phase 2 STOP-HER2 study enrolled patients whose cancer had been controlled for at least three years on first-line treatment.\n\nThe trial was small and nonrandomized, and patients chose whether to stop treatment; the results do not change standard care. Researchers plan 10 years of follow-up and a study in a broader patient group before considering whether the approach can become routine.",
+      "summary": "In a study of stopping HER2-targeted treatment for metastatic breast cancer, all 19 patients with no detectable circulating tumor DNA (ctDNA) in their blood when they stopped therapy remained free of progression at one year and beyond. The phase 2 STOP-HER2 study enrolled patients whose cancer had",
+      "_excerpt": "In a study of stopping HER2-targeted treatment for metastatic breast cancer, all 19 patients with no detectable circulating tumor DNA (ctDNA) in their blood when they stopped therapy remained free of progression at one year and beyond (medicaldaily.com). The phase 2 STOP-HER2 study enrolled patients whose cancer had been controlled for at least three years on first-line treatment (medicaldaily.com, healio.com). The trial was small and nonrandomized, and patients chose whether to stop treatment; the results do not change standard care (medicaldaily.com). Researchers plan 10 years of follow-up and a study in a broader patient group before considering whether the approach can become routine (medicaldaily.com). Trial benchmark: Researchers set a target of at least 68% progression-free at one year; the lower end of the reported estimate was 80.6%, above that threshold (medicaldaily.com). Long disease control: For patients who stopped treatment, the median interval from metastatic diagnosis to entering the study was 6.5 years (medicaldaily.com).",
+      "date_published": "2026-12-12T03:41:45+00:00",
+      "authors": [
+        {
+          "name": "medicaldaily.com",
+          "url": "https://www.medicaldaily.com"
+        }
+      ],
+      "ai_score": 43,
+      "_quality": 65,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 38,
+      "_theme_score_raw": 4,
+      "_kite_sources": 3,
+      "_kite_context": "Where: San Antonio, TX, United States\nPerspective: Ann H. Partridge, a breast oncologist at Dana-Farber Cancer Institute, said stopping treatment could reduce treatment-related toxicity and time spent receiving therapy for patients with unusually durable responses (healio.com). (Healio)\nQuote: \"The vast majority of patients within a very reasonable follow-up of over a year did not appear to have progression of their disease, even when they were no longer receiving the anti-HER2 therapy\" (Ann H. Partridge, breast oncologist and director of the Young and Strong Program at Dana-Farber Cancer Institute, Healio)",
+      "_composite_podcast": 36,
+      "_keyword_matches": 0,
+      "_category": "wellness",
+      "_source_category": "wellness",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 43,
+      "_body": "In a study of stopping HER2-targeted treatment for metastatic breast cancer, all 19 patients with no detectable circulating tumor DNA (ctDNA) in their blood when they stopped therapy remained free of progression at one year and beyond (medicaldaily.com). The phase 2 STOP-HER2 study enrolled patients whose cancer had been controlled for at least three years on first-line treatment (medicaldaily.com, healio.com). The trial was small and nonrandomized, and patients chose whether to stop treatment; the results do not change standard care (medicaldaily.com). Researchers plan 10 years of follow-up and a study in a broader patient group before considering whether the approach can become routine (medicaldaily.com). Trial benchmark: Researchers set a target of at least 68% progression-free at one year; the lower end of the reported estimate was 80.6%, above that threshold (medicaldaily.com). Long disease control: For patients who stopped treatment, the median interval from metastatic diagnosis to entering the study was 6.5 years (medicaldaily.com)."
+    },
+    "held_date": "2026-12-30",
     "target_date": "2027-01-10",
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",

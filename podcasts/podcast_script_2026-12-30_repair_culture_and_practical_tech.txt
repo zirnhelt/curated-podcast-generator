@@ -1,0 +1,188 @@
+# Cariboo Signals Podcast Script - 2026-12-30
+# Theme: Repair Culture & Practical Tech
+# Brave: yes
+# Weather: Open-Meteo
+# Kagi: yes
+# Anchor: the Quesnel FireSmart application
+# Generated: 2026-12-30 01:16:10 MST
+
+**COLD OPEN**
+**RILEY:** Good to have you back on a Wednesday, when the Cariboo's makers and menders swap their war stories. Today we've got a Pentagon ban on certain 3D printers, a fridge that refuses a cheap filter, and a Quesnel search crew that logged over 5,578 volunteer hours in 2026. Our Deep Dive asks who should be allowed to open the box, and whether the person who helps you fix it can do so without a lawsuit.
+
+**WELCOME**
+
+**RILEY:** Welcome to Cariboo Signals, an AI-generated review of the latest tech news and ideas that impact our rural communities. I'm Riley. It's Wednesday, December 30th, 2026. Today's theme is Repair Culture & Practical Tech. Reaching you from the heart of the Cariboo, the homeland of the Secwépemc, Tŝilhqot'in, and Dakelh nations.
+
+**CASEY:** [pause:1000] And I'm Casey. Today we look at what it takes to fix your own gear and keep it running, especially when the nearest repair counter is a long drive away. Out at Horsefly Lake this morning it's overcast and around zero, with a high of 4 and a low of minus 3, and light drizzle in the forecast, though the chance of precipitation is only two percent. Across the Cariboo, 100 Mile House is around minus 1 under overcast, Williams Lake and Quesnel are both around 1 under overcast, and Alexis Creek is around minus 3 with clear skies.
+
+**RILEY:** First, the news from around the Cariboo.
+
+**NEWS ROUNDUP**
+
+**CASEY:** Winter hazards and a volunteer tally close to home today, then a long run of people fixing, building and keeping their own gear going.
+
+**RILEY:** [pause:1200] The avalanche warning for the B.C. Interior that we told you about on Friday still runs through Monday, January 4th. Avalanche Canada's senior forecaster Mike Conlan says the snowpack has changed little since it was issued, and reports are still coming in of large avalanches catching people by surprise. Slides can be triggered from a distance. The advice for holiday trips is to stick to slopes below 30 degrees and stay out from under large slopes.
+
+**CASEY:** [pause:1200] Quesnel Search and Rescue's 36 active members logged 5,578 hours and 41 minutes across 2026, according to the Quesnel Cariboo Observer, working from the group's own press release. Those hours covered 332 activities, including 32 incidents and tasks, 149 training exercises and 151 meetings and events. Four members received Lifetime Service Awards.
+
+**RILEY:** About 155 hours per member for the year, or roughly three a week.
+
+**RILEY:** [pause:1200] Lorne Doerkson, sworn in as B.C.'s 38th premier on November 20th, is now laying out an agenda the 100 Mile Free Press calls ambitious, and some call controversial. The paper traces his unusual path to the legislature: bareback riding on the rodeo circuit, 20 years in newspaper publishing with Black Press Media, then the auto industry and politics.
+
+**CASEY:** [pause:1200] Popular Mechanics profiles Kyle Wiens of iFixit, who has built a career on the idea that if you own something, you should be able to fix it. As a kid, his grandfather bought him broken appliances at Goodwill, and he took them apart. Later, at university, a broken power port on his iBook stalled him, because the repair manuals were nowhere online. He knew what they looked like, having used them while working at an Apple authorized service centre.
+
+**RILEY:** [pause:1200] iFixit reports that Representatives Marie Gluesenkamp Perez and Thomas Massie have introduced the Freedom to Fix Act in the U.S. House. It would let owners bypass digital locks to repair their gear, and it would protect making and sharing the tools to do it. iFixit's example is a GE fridge that checks for a chip on its water filter, and a $14,282 bounty, run by the nonprofit FULU, that Manav Sharma won for a small circuit board that gets past the check.
+
+**CASEY:** Introduced is the stage to remember. It isn't law.
+
+**CASEY:** [pause:1200] Popular Woodworking compared 14 methods for sharpening a card scraper, published as far back as 1875. They agree on three steps: file the edge, stone off the file marks, then turn a hook with a hardened rod called a burnisher. They disagree on the details, like the angle of the file and what kind of file to use.
+
+**RILEY:** [pause:1200] 3dprinting.com reports that an EU-backed consortium finished technical validation of a field-repair workflow that mended a damaged Unimog shaft flange, and that in benchmark tests the process took about 64 percent less time overall than conventional manual methods. Separately, UK company Instruct3D won public funding to embed cryptographic keys in metal parts, so a part can prove its own authenticity. A Penn State-led team also received $6.4 million from the U.S. Defense Advanced Research Projects Agency to study making printing resins from lignin, found in wood and farm residue.
+
+**CASEY:** [pause:1200] In Popular Woodworking, a father and his son Asher, who's nearly twelve, made a wooden kitchen spatula as a gift for a family cook. The father says woodworking is no longer taught in many schools, and he wants real tools and materials in a child's hands when so much of the day goes to screens. They're also documenting the project online.
+
+**RILEY:** [pause:1200] overdub is a free, open-source project that boosts quiet voice commands on older Amazon Echo speakers before passing them to Home Assistant, the open-source home control system. In developer Bryce Boe's nine-recording test, speech recognition returned no text for five recordings without the adjustment, and text for all nine with it. In the mode that handles commands this way, Alexa alarms, reminders and music stop working, and timers don't work through either system.
+
+**CASEY:** Nine recordings is a reason to try it, though your kitchen may give different results.
+
+**CASEY:** [pause:1200] Homebridge 2.6.0, which brings non-Apple gear into Apple Home, adds support for the new iOS 27 camera features, including live video at several quality levels, remote viewing, and recordings the camera uploads itself. The stable version came out December 20th. Each plugin developer has to add the support, and cameras already set up keep working as before. The features need an HEVC-capable camera and an Apple home hub on version 27.
+
+**RILEY:** Check the hub version before you buy another camera.
+
+**RILEY:** [pause:1200] Roni Bandini's WiFi camera system kept reporting people on his roof when the visitor was a pigeon. So he built his own network video recorder. The Adafruit Blog reports it takes eight cameras and runs a small object-spotting model called YOLO11n right on the machine, drawing a box around people or dogs and saving snapshots. A gas sensor also tracks carbon monoxide and nitrogen dioxide.
+
+**CASEY:** [pause:1200] fritzenlab built BDPM, a bench power meter. It measures DC voltage and current, works out the power, and shows the readings on a small two-line screen. The Adafruit Blog says the builder removed two small resistors from the display's add-on board, because the sensor board already carried a pair.
+
+**RILEY:** [pause:1200] Tendai Bhebhe wired off-the-shelf motion sensors into a data logger on a 2003 Suzuki GSX-R1000, a sport bike without the electronic aids newer ones have. Hackaday reports that a second look at the data, with some AI help, turned up the engine speed, and showed the rear sprocket had been changed from factory specs.
+
+**CASEY:** [pause:1200] A Hackaday maker built a tape dispenser for heavy rolls of duct tape out of mild steel pipe. It was cut with a hacksaw, files and a hand-crank drill press, and the blade is spring steel, filed for teeth, then tempered and sharpened on a diamond stone.
+
+**RILEY:** [pause:1200] Cool Tools' Gar's Tips & Tools, issue 218, is a last-minute gift guide for makers: pocket notebooks, small precision tools and magnifiers, mostly gear the column has praised in recent years. Its case for magnifiers is that seeing what you're working on is one of the easiest ways to improve the work.
+
+**CASEY:** [pause:1200] WIRED reports that AI tools are speeding up the discovery of software flaws, and that's changing phone updates. Apple said in June it would shorten the time between finding a security hole and patching it, with security-only fixes released as needed. Apple addressed 798 iOS vulnerabilities in 2026, against 356 in 2025. Google's Android bulletins list 755, up from 555.
+
+**RILEY:** Apple's count more than doubled in a year, so don't let those update prompts pile up.
+
+**RILEY:** [pause:1200] The U.S. Federal Trade Commission and Justice Department have issued a policy statement on reverse acquihires, where a company hires a startup's staff and licenses its technology. The Verge, citing Bloomberg, reported on December 18th that those deals still have to be reported for antitrust review, and failing to do so could bring legal action. That could apply to arrangements like Microsoft's 2024 deal with Inflection AI.
+
+**CASEY:** [pause:1200] Tom's Hardware reports that Kioxia won funding from JAXA, Japan's space agency, to develop firmware for off-the-shelf solid-state drives. The idea is to use high temperatures in low-Earth orbit, up to 150 degrees Celsius, to restore worn flash memory.
+
+**RILEY:** We'll get to who's allowed to open the box in the Deep Dive.
+
+**COMMUNITY SPOTLIGHT**
+
+**RILEY:** New Focus Society is a nonprofit in Quesnel that offers inclusive childcare and immigrant settlement services. It helps local families, and newcomers building roots in the North Cariboo, find their footing. If you know a family who could use that kind of support, or you want to help a group doing this work, pass their name along.
+
+**CASEY:** A childcare spot can decide whether a parent is able to work. That reaches well past one household.
+
+**CASEY:** Now the Deep Dive, starting with a U.S. ban and a U.S. bill that pull in different directions.
+
+**DEEP DIVE: CARIBOO CONNECTIONS - Repair Culture & Practical Tech**
+
+**RILEY:** When a ban or a lock decides which machines you can buy or open, a handy owner has to work inside somebody else's decision. Start with the ban. The U.S. Pentagon has told its contracting officers they must not buy covered 3D printers unless an exception applies. Tom's Hardware's headline names Bambu Lab, Creality and Elegoo. The law behind it is Section 849 of the 2026 U.S. defence authorization act, and the memo putting it into practice is dated December 16th.
+
+**CASEY:** A Cariboo household isn't bound by any of that. Whether it moves civilian prices here is an open question.
+
+**RILEY:** It doesn't bind us. What I'd look at is how the rule is built. According to 3D Printing Industry, a supplier is covered if it's on certain U.S. government lists, or if it's domiciled in China, Russia, Iran or North Korea. Those three brands are China-based, so the rule catches them without writing a single brand into the memo.
+
+**CASEY:** A domicile test is a stand-in. It catches the company whether or not the machine on the bench has ever phoned home.
+
+**RILEY:** Buyers use a stand-in when they can't audit every machine. It's aimed at ownership and jurisdiction, which a contracting officer can check on paper.
+
+**CASEY:** Then look at the exceptions. Intelligence, electronic warfare and information warfare work, including testing and training, can still buy covered machines. Those are some of the most sensitive jobs there are.
+
+**RILEY:** My reading is that people testing for a threat may need the actual machine in front of them. You can't study a printer you're forbidden to buy.
+
+**CASEY:** Possibly. But there's no expiration date and no general waiver. It stands until someone rescinds it.
+
+**RILEY:** It also works on new purchases. A machine already in a military shop isn't automatically pulled.
+
+**CASEY:** So who pays, and who gets paid, when a rule like that lands? The buyer pays for the switch, in new suppliers and new training. Some other manufacturer picks up the sale. How big that bill is, I'd very much like to know.
+
+**RILEY:** The buyer also gets a supply chain it can trace. That has value, even if it never shows up as a line item.
+
+**CASEY:** And finding that new supplier takes time from whoever has to order the next machine. That doesn't show up as a line item either.
+
+**RILEY:** [overlap:-100] The Pentagon isn't alone in deciding it's worth it.
+
+**CASEY:** No, it isn't. The U.S. Agriculture Department moved in July 2025, barring the purchase or use of printers from seven China-based makers, Bambu Lab among them. These are low-cost machines, under $2,500. The Pentagon's memo bars buying covered 3D printers, and China-based makers like Bambu Lab, Creality and Elegoo fall under that ban because of where they are domiciled.
+
+**RILEY:** That's more specific than a domicile test. It names what might leave the building.
+
+**CASEY:** It also covers use, which goes further than the Pentagon's purchasing rule. And on December 18th, Senator Tom Cotton urged the U.S. Energy Secretary to ban Chinese-made printers across the department's national labs. That followed a Fox News report that Los Alamos had used a Bambu Lab machine on defence-sponsored research.
+
+**RILEY:** Los Alamos sits under the Energy Department, so Section 849 doesn't reach it. That's the hole Cotton wants closed.
+
+**CASEY:** Britain has its own version. The UK Ministry of Defence opened an internal investigation after British soldiers used Bambu Lab printers on an exercise in Kenya. The worry is a Chinese intelligence law that could compel a company to hand over data.
+
+**RILEY:** Look at why those soldiers did it, though. They printed five drone airframes at roughly £400 each, against about £2,000 to buy one off the shelf. That's practical tech doing exactly what people hope it will.
+
+**CASEY:** And if the cheap machine gets ruled out, somebody pays the difference.
+
+**RILEY:** Or the military finds a printer that meets a published security standard. Test what a machine sends and where it goes, and certify the ones that pass. Cloud-connected hardware from any country could be held to it.
+
+**CASEY:** A U.S. agency or a British ministry can staff that testing.
+
+**RILEY:** Which is the argument for publishing the results in plain language, so the shop can borrow the ministry's homework.
+
+**CASEY:** I'd take that. It still wouldn't tell the shop whether it can repair the machine it picks.
+
+**RILEY:** Then go to the lock. A purchasing rule shapes which printer an agency can buy. A lock shapes which repair you can make on something you already own, and the fridge filter is the cleanest example.
+
+**CASEY:** Go on.
+
+**RILEY:** iFixit's account is that some GE fridges check the water filter for a chip. Put in a compatible filter without GE's approval and the fridge stops dispensing water and ice. The compatible filter is $13. GE's is $55.
+
+**CASEY:** iFixit is an advocate, and nobody's kitchen is a national security matter. The owner pays it.
+
+**RILEY:** And somebody did get paid to beat it. The bounty we mentioned up top went to Manav Sharma, and the group behind it, FULU, is headed by repair shop owner and YouTuber Louis Rossmann. The money for the fix came through a nonprofit, with GE's invoice nowhere in it.
+
+**CASEY:** One payout, to one engineer who can design a circuit board. A neighbour who can't is still buying the $55 filter.
+
+**RILEY:** Unless the neighbour can get the board from someone who can.
+
+**CASEY:** And if GE changes how the fridge checks the chip, who updates Sharma's board? A bounty pays once. Maintenance keeps going.
+
+**RILEY:** The fix has to be written down well enough that the next person can rebuild it and adjust it. That's what turns one winner's board into a repair other people can make.
+
+**CASEY:** Did the bounty require him to publish the design? I'd want that answered before calling it everybody's repair.
+
+**RILEY:** Even with a published design, there's the legal side. iFixit says that under U.S. copyright law, you can legally get past a lock in some cases and still risk a lawsuit for giving your neighbour the tool you used.
+
+**CASEY:** So the person most able to help is the one exposed.
+
+**RILEY:** That's the part the Freedom to Fix Act goes after. iFixit says it has spent more than a decade fighting for the right to share those tools. The bill would permanently protect repair, maintenance and cybersecurity research, so whoever writes the next fix could be credited, or even paid, without that lawsuit hanging over them.
+
+**CASEY:** If it passes. It's been referred to the U.S. House Judiciary Committee, with no vote. This Congress is nearly out of time, and Massie's own term ends on January 3rd, four days from now.
+
+**RILEY:** Backers are already looking for cosponsors so it can come back in the next Congress.
+
+**CASEY:** Which means starting over. The GE lock doesn't expire on January 3rd, and neither does the Pentagon memo.
+
+**RILEY:** [overlap:-100] An owner doesn't need Congress to pick up a tool, though. Think of that duct tape dispenser from the roundup. Nobody had to unlock anything to cut steel pipe and make a blade, and the money saved by building it stays at home.
+
+**CASEY:** [overlap:-100] Nobody's locking the hacksaw, I'll give you that. A hacksaw also won't talk a GE fridge into accepting a $13 filter.
+
+**RILEY:** It won't. But the habit carries over. Someone who has filed teeth into spring steel is less afraid to open an appliance, trace a fault and ask what the part actually does.
+
+**CASEY:** And pays for the cracked part and the lost Saturday along the way. Sharma got $14,282.
+
+**RILEY:** So pool it. The failed attempts get paid for once.
+
+**CASEY:** That needs the person, and it needs them to be allowed to hand the board across the table. Under the law iFixit describes, that handoff is still the risky step.
+
+**RILEY:** Which is why the bill matters out here. Where the repair counter is a long drive off, a neighbour who can legally share a fix keeps both the money and the skill close to home.
+
+**CASEY:** Close to home, on terms set in Washington.
+
+**RILEY:** True, and the owner can still choose what to learn and what to buy next. Ask before purchasing whether a machine takes ordinary parts and runs without the maker's permission.
+
+**CASEY:** A good question at the counter. It does nothing for the fridge already humming in the kitchen.
+
+**RILEY:** For that fridge, I'd have the maker stop locking out a filter that works. Failing that, protect the person who shares the way around it, and let bounties like FULU's pay for the hard first version.
+
+**CASEY:** And the second version? The update, the newer model, the person who answers the phone when it stops dispensing? A bounty covered the first win. Who gets paid after that is still unproven.
+
+**RILEY:** It is, and I'd like to hear from anyone in the Cariboo who has been that second person, for a fridge, a printer or a tractor shed full of gear. Write to us at feedback at cariboo signals dot c-a, and have a great rest of your Wednesday.
+
+**CASEY:** Tell us what it cost you, too, including the Saturday. And if your filter is due, check what's on it before you pay.

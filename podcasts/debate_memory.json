@@ -1,37 +1,4 @@
 {
-  "2026-09-30": {
-    "timestamp": 1790790044.670669,
-    "date": "2026-09-30",
-    "theme": "Repair Culture & Practical Tech",
-    "focus": "digital-life-security",
-    "anchor": "small-better-or-excuse",
-    "central_question": "Is a household running its own encryption and digital security really self-reliance, or is it just unpaid labor that someone has shifted onto individuals?",
-    "riley_position": "The tools for household digital security are now free and accessible, making self-reliance genuinely possible; the problem is a skill gap rather than a cost barrier, and small-scale setups may actually be safer than large institutions since they're less visible targets and don't accumulate massive data pools.",
-    "riley_key_evidence": [
-      "TechRadar story of a 220 million traveler record breach from a misconfigured provider system showing that institutions with dedicated security teams fail at scale",
-      "AirPods 5 teardown showing Apple finally broke a decade of zero repairability scores, proving that pressure on design practices creates measurable change",
-      "ShinyHunters hacking into Cl0p ransomware gang demonstrates that criminal operations attack each other, meaning the threat landscape is fragmented rather than monolithic"
-    ],
-    "casey_position": "Free tools don't solve the actual problem of ongoing maintenance and knowledge preservation; rural households often lack anyone who understands encryption at all, and when the one person who set up a system leaves, the knowledge vanishes, creating a hidden countdown clock that nobody's watching.",
-    "casey_key_evidence": [
-      "No NDP or Green candidates had filed yet in either Cariboo riding as of the reporting date, showing election readiness varies by party",
-      "Rural communities like Wells have no local IT support infrastructure, so relying on one knowledgeable person creates a single point of failure",
-      "The airline breach involved nine years of passport data despite dedicated IT staff, proving that scale doesn't guarantee competence and that institutions also fail at basic security hygiene"
-    ],
-    "resolution": "Riley and Casey agreed that the actual failure point isn't household versus institution\u2014it's whether anyone tests the recovery process before an emergency happens, a testable claim that applies equally to both. They proposed the library could hold sealed copies of recovery instructions, and invited listeners to conduct their own restore tests and report the results.",
-    "topics_covered": [
-      "Cost versus skill gap in household digital security adoption",
-      "Repairability and right-to-repair as design ethics in consumer electronics",
-      "Large institutional security failures versus small-scale household setups and visibility as a risk factor",
-      "Knowledge preservation and documentation in small rural communities and repair shops",
-      "Testing and verification of backup and recovery systems before emergencies occur"
-    ],
-    "calls_to_action": [
-      "Write down recovery keys somewhere durable and document the encryption setup so a second person could follow it without calling the original builder\u2014then try having someone else restore from the backup without assistance as a real test.",
-      "The Cariboo Regional District Library could potentially hold sealed copies of household recovery key instructions, functioning as a digital fire safe for encryption documentation.",
-      "If you have a story about how your digital security setup handles recovery testing, send it to feedback at cariboosignals.ca\u2014listeners are invited to conduct their own restore tests and report the actual results to the show."
-    ]
-  },
   "2026-10-02": {
     "timestamp": 1790928848.293481,
     "date": "2026-10-02",
@@ -2499,6 +2466,34 @@
       "Canfor timber rights transfers to Lheidli T'enneh and Carrier Lumber and the share-in model",
       "Cariboo open-range livestock losses and compensation schedules for ranchers",
       "Who should be named as the payer in advance for resource-related harms"
+    ]
+  },
+  "2026-12-30": {
+    "timestamp": 1798618572.266388,
+    "date": "2026-12-30",
+    "theme": "Repair Culture & Practical Tech",
+    "focus": "maker-repair",
+    "anchor": "quesnel-fireSmart-funding",
+    "central_question": "Should owners retain the right to repair and modify their own devices, and who should bear the costs and oversight of purchasing bans and digital locks that restrict repair?",
+    "riley_position": "Purchasing rules and digital locks are a blunt tool, and owners should hold the right to repair and build their own gear, with makers required to publish designs and security standards that small buyers can read.",
+    "riley_key_evidence": [
+      "The Pentagon memo implementing a ban on certain 3D printers from China-domiciled suppliers, derived from Section 849 of the 2026 defense authorization act, dated December 16th",
+      "The GE fridge filter chip gate: a $13 compatible filter versus GE's $55 filter, and a FULU bounty won by Manav Sharma for $14,282",
+      "Hackaday's tape dispenser build and the DISCMAM repair process reported as about 64 percent less time than conventional manual methods in an EU-backed validation"
+    ],
+    "casey_position": "Purchasing bans and digital locks shift costs onto individual owners and small buyers who lack audit capacity, and the sources leave unanswered who pays, who keeps repairs working, and who is accountable.",
+    "casey_key_evidence": [
+      "The U.S. Agriculture Department barred printers from seven Chinese manufacturers, and Senator Tom Cotton urged a Department of Energy ban on Chinese-made 3D printers",
+      "The UK Ministry of Defence internal investigation into British Army use of Bambu Lab printers during a training exercise in Kenya, reported in April",
+      "The Freedom to Fix Act was introduced in the U.S. House by Reps. Marie Gluesenkamp Perez and Thomas Massie, but the sources do not say it has passed or has a committee path"
+    ],
+    "resolution": "The two agreed that a purchasing rule sorts risk by who has audit capacity and that publishing security requirements matters, but they disagreed on whether larger-buyer rules solve small-buyer problems. Riley argued the owner should hold repair rights with makers publishing designs, while Casey noted publishing has not yet been committed to by anyone in these stories.",
+    "topics_covered": [
+      "Pentagon 3D printer purchasing ban and its domicile-based proxy test",
+      "Digital locks on appliances such as GE fridge filters and the FULU bounty",
+      "The Freedom to Fix Act and the legal exposure of repair tools",
+      "Rural and volunteer-group costs of equipment repair and who pays",
+      "Publishing of repair designs and documentation to make fixes reproducible"
     ]
   }
 }
