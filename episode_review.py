@@ -305,7 +305,7 @@ _MULTI: dict[str, str] = {
 _SPEND_LINE = r"💰 Spend by service: (\{.*\})"
 
 _SERVICE_LABELS = {"anthropic": "Anthropic", "brave-search": "Brave Search",
-                   "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS",
+                   "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS", "chirp-tts": "Google Chirp TTS",
                    "kagi-extract": "Kagi Extract", "cohere": "Cohere"}
 
 # Things worth counting rather than listing — nine near-identical warnings are
@@ -492,7 +492,7 @@ _FIELDS: dict[str, list[str]] = {
 EXIT_MEANINGS: dict[int, str] = {
     75: "the Anthropic usage limit was reached; it lifts itself",
     76: "the upstream feed had no usable articles",
-    77: "the render failed and there is no audio",
+    77: "no text-to-speech provider could render, so there is no audio",
     78: "the audio is safe but a publish surface failed",
     79: "a provider is out of credits; only a top-up restores service",
 }

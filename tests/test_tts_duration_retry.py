@@ -18,6 +18,13 @@ import pytest
 
 import podcast_generator as pg
 
+
+@pytest.fixture(autouse=True)
+def _openai_provider(monkeypatch):
+    """These tests are about the OpenAI path; don't reach it through Chirp's fallback."""
+    monkeypatch.setattr(pg, "TTS_PROVIDER", "openai")
+    monkeypatch.setattr(pg, "_tts_provider_used", None)
+
 AUDIBLE_DBFS = -3.0   # what a real tts-1 take peaks at
 SILENT_DBFS = -90.0   # what digital silence reads as
 

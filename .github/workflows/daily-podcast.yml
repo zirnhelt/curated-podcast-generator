@@ -19,11 +19,12 @@ on:
   workflow_dispatch:
     inputs:
       tts_provider:
-        description: 'TTS provider — openai (default); gemini uses Gemini multi-speaker with OpenAI fallback (parked: see docs/decisions/gemini-tts.md)'
+        description: 'TTS provider — chirp (default, Google Chirp 3 HD); openai stops working 2027-01-06; gemini uses Gemini multi-speaker with OpenAI fallback (parked: see docs/decisions/gemini-tts.md)'
         required: false
-        default: openai
+        default: chirp
         type: choice
         options:
+          - chirp
           - openai
           - gemini
       force:
@@ -192,6 +193,21 @@ jobs:
           echo "Download complete"
         continue-on-error: true
 
+      # Google service account for the nightly voices (Chirp 3 HD, and Gemini's
+      # cloud backend). Before the script stage, whose preflight checks that a TTS
+      # provider answers before any money is spent. A missing secret warns and
+      # leaves the run on the OpenAI fallback. The key is never echoed.
+      - name: Authenticate to Google Cloud (TTS)
+        env:
+          GEMINI_TTS_CLOUD_SA_KEY: ${{ secrets.GEMINI_TTS_CLOUD_SA_KEY }}
+        run: |
+          if [ -z "$GEMINI_TTS_CLOUD_SA_KEY" ]; then
+            echo "::warning::GEMINI_TTS_CLOUD_SA_KEY is empty — Chirp is unavailable and the episode falls back to OpenAI"
+            exit 0
+          fi
+          printf '%s' "$GEMINI_TTS_CLOUD_SA_KEY" > "${RUNNER_TEMP}/gcp-tts-sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=${RUNNER_TEMP}/gcp-tts-sa.json" >> "$GITHUB_ENV"
+
       # Generation runs in two stages so the expensive half is durable before
       # the fragile half starts. Script generation is where the API spend lives
       # (Sonnet script + polish + fact-check + cold open); audio generation is
@@ -203,6 +219,8 @@ jobs:
         # 20 of these minutes can be the polish batch wait (BATCH_POLL_TIMEOUT).
         timeout-minutes: 45
         env:
+          # Only for the TTS preflight: is the fallback alive if Chirp is not?
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
           BRAVE_ANSWERS_API_KEY: ${{ secrets.BRAVE_ANSWERS_API_KEY }}
@@ -229,9 +247,10 @@ jobs:
           # the polish prompt is provider-gated — only Gemini performs `[tag]`
           # stage directions, so _stage_direction_addendum() would omit them and
           # the credit written into citations would name the wrong provider.
-          # OpenAI is the nightly default. Scheduled runs (the cron backstop) pass
+          # Chirp is the nightly default. Scheduled runs (the cron backstop) pass
           # no input at all, so `inputs.tts_provider` is empty there rather than
-          # defaulted — only an explicit tts_provider=gemini enables Gemini.
+          # defaulted — only an explicit openai or gemini changes the provider.
+          TTS_PROVIDER: ${{ inputs.tts_provider == 'openai' && 'openai' || '' }}
           USE_GEMINI_TTS: ${{ inputs.tts_provider == 'gemini' && 'true' || '' }}
         run: |
           case "${{ github.event.schedule }}" in
@@ -291,7 +310,7 @@ jobs:
           # Red is what triggers GitHub's failed-run notification, so the
           # alerting is the exit code, not a service to build.
           if [ "$rc" -eq 79 ]; then
-            echo "::error::A provider is out of credits — no episode generated today. Top up Anthropic, OpenAI or Gemini to restore service."
+            echo "::error::A provider is out of credits — no episode generated today. Top up Anthropic, OpenAI or Google Cloud to restore service."
             echo "generated=false" >> "$GITHUB_OUTPUT"
             exit 1
           fi
@@ -365,24 +384,6 @@ jobs:
       # credentials, disk, network) — and used to share a single failure
       # boundary, so a broken R2 sync cost a full 40-minute re-render to retry.
       # Each stage writes its per-segment table to the job summary.
-      # Cloud TTS backend only: write the service-account key to a file and point
-      # GOOGLE_APPLICATION_CREDENTIALS at it (the variable google.auth reads) for
-      # the render steps below. Gated on the backend variable, so the nightly is
-      # untouched until it is set to 'cloud'. A missing secret warns and lets the
-      # render fall to OpenAI rather than costing the day's episode; the key is
-      # never echoed. Enablement checklist: docs/decisions/gemini-tts.md → the GEMINI_TTS_BACKEND switch.
-      - name: Authenticate to Google Cloud (cloud TTS backend)
-        if: steps.generate.outputs.generated == 'true' && vars.GEMINI_TTS_BACKEND == 'cloud'
-        env:
-          GEMINI_TTS_CLOUD_SA_KEY: ${{ secrets.GEMINI_TTS_CLOUD_SA_KEY }}
-        run: |
-          if [ -z "$GEMINI_TTS_CLOUD_SA_KEY" ]; then
-            echo "::warning::GEMINI_TTS_BACKEND=cloud but GEMINI_TTS_CLOUD_SA_KEY is empty — Gemini is unavailable and the episode renders on OpenAI"
-            exit 0
-          fi
-          printf '%s' "$GEMINI_TTS_CLOUD_SA_KEY" > "${RUNNER_TEMP}/gcp-tts-sa.json"
-          echo "GOOGLE_APPLICATION_CREDENTIALS=${RUNNER_TEMP}/gcp-tts-sa.json" >> "$GITHUB_ENV"
-
       - name: Recover orphaned episodes
         if: steps.generate.outputs.generated == 'true'
         timeout-minutes: 15
@@ -420,9 +421,10 @@ jobs:
           # sides are falsy, and would name a model no surface has.
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_BACKEND == 'cloud' && vars.GEMINI_TTS_CLOUD_MODEL || vars.GEMINI_TTS_BACKEND != 'cloud' && vars.GEMINI_TTS_MODEL || '' }}
           GEMINI_TTS_FALLBACK_MODEL: ${{ vars.GEMINI_TTS_BACKEND == 'cloud' && vars.GEMINI_TTS_CLOUD_FALLBACK_MODEL || vars.GEMINI_TTS_BACKEND != 'cloud' && vars.GEMINI_TTS_FALLBACK_MODEL || '' }}
-          # OpenAI is the nightly default. Scheduled runs (the cron backstop) pass
+          # Chirp is the nightly default. Scheduled runs (the cron backstop) pass
           # no input at all, so `inputs.tts_provider` is empty there rather than
-          # defaulted — only an explicit tts_provider=gemini enables Gemini.
+          # defaulted — only an explicit openai or gemini changes the provider.
+          TTS_PROVIDER: ${{ inputs.tts_provider == 'openai' && 'openai' || '' }}
           USE_GEMINI_TTS: ${{ inputs.tts_provider == 'gemini' && 'true' || '' }}
         run: |
           echo "Re-rendering any past episodes whose audio never landed..."
@@ -467,9 +469,10 @@ jobs:
           # sides are falsy, and would name a model no surface has.
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_BACKEND == 'cloud' && vars.GEMINI_TTS_CLOUD_MODEL || vars.GEMINI_TTS_BACKEND != 'cloud' && vars.GEMINI_TTS_MODEL || '' }}
           GEMINI_TTS_FALLBACK_MODEL: ${{ vars.GEMINI_TTS_BACKEND == 'cloud' && vars.GEMINI_TTS_CLOUD_FALLBACK_MODEL || vars.GEMINI_TTS_BACKEND != 'cloud' && vars.GEMINI_TTS_FALLBACK_MODEL || '' }}
-          # OpenAI is the nightly default. Scheduled runs (the cron backstop) pass
+          # Chirp is the nightly default. Scheduled runs (the cron backstop) pass
           # no input at all, so `inputs.tts_provider` is empty there rather than
-          # defaulted — only an explicit tts_provider=gemini enables Gemini.
+          # defaulted — only an explicit openai or gemini changes the provider.
+          TTS_PROVIDER: ${{ inputs.tts_provider == 'openai' && 'openai' || '' }}
           USE_GEMINI_TTS: ${{ inputs.tts_provider == 'gemini' && 'true' || '' }}
         run: |
           echo "Starting daily podcast audio render..."

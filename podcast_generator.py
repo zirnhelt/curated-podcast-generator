@@ -11,6 +11,7 @@ import io
 import ipaddress
 import os
 import sys
+import base64
 import json
 import glob
 import math
@@ -62,6 +63,7 @@ from config_loader import (
     load_super_cycles_config,
     load_ai_tells_config,
     format_static_tell_block,
+    get_chirp_voice_for_host,
     get_voice_for_host,
     get_voice_instructions_for_host,
     get_speed_for_host,
@@ -380,6 +382,69 @@ def _abort_if_billing_wall(exc: Exception, provider: str = "Anthropic") -> None:
     sys.exit(EXIT_CREDITS_EXHAUSTED if _credit_wall(exc) else EXIT_BUDGET_EXHAUSTED)
 
 
+def _tts_refusal(exc: Exception) -> str | None:
+    """Why exc means this TTS provider will not render today, else None.
+
+    A money wall, or a request the provider refuses outright: a retired model
+    (OpenAI's tts-1 answers 404 from 2027-01-06), a revoked key, a disabled API.
+    Timeouts and 5xx are None: the render may well get through.
+    """
+    if reason := _billing_wall(exc):
+        return reason
+    text = str(exc)
+    if re.search(r"(?:Error code:|HTTP) 40[0134]\b", text) or "credentials" in text or "invalid_grant" in text:
+        return " ".join(text.split())[:200]
+    return None
+
+
+def _probe_openai_tts() -> Exception | None:
+    """One ~1-character OpenAI synthesis; the exception if it failed."""
+    try:
+        get_openai_client().audio.speech.create(input=".", **_openai_speech_request("riley")[0])
+    except Exception as e:
+        return e
+    return None
+
+
+def _probe_chirp() -> Exception | None:
+    """One tiny Chirp synthesis per host voice; the first exception if any failed."""
+    try:
+        for host in ("riley", "casey"):
+            api_retry(lambda: _chirp_synthesize("Check.", get_chirp_voice_for_host(host), 1.0),
+                      max_retries=2, base_delay=1)
+    except Exception as e:
+        return e
+    return None
+
+
+def _check_chirp_budget() -> None:
+    """Preflight for a Chirp night: go if Chirp answers, or OpenAI does, or it is unclear.
+
+    Aborts before the script stage spends anything only when every provider
+    refuses outright.
+    """
+    client = get_openai_client()
+    if not chirp_available() and not client:
+        return  # no TTS configured at all: a local script-stage run
+    chirp_exc = (_probe_chirp() if chirp_available()
+                 else RuntimeError("no Google credentials configured"))
+    if chirp_exc is None:
+        return
+    print(f"⚠️  Chirp TTS did not answer the pre-flight check: {chirp_exc}")
+    openai_exc = _probe_openai_tts() if client else RuntimeError("no OpenAI credentials configured")
+    if openai_exc is None:
+        degrade("script/budget-preflight",
+                f"Chirp TTS unavailable ({chirp_exc}); OpenAI is the only provider left")
+        return
+    if _tts_refusal(chirp_exc) and _tts_refusal(openai_exc):
+        print(f"🛑 No TTS provider can render today. Chirp: {_tts_refusal(chirp_exc)}. "
+              f"OpenAI: {_tts_refusal(openai_exc)}.")
+        print("   Skipping today's episode: no script, no Brave enrichment, no TTS spend.")
+        sys.exit(EXIT_CREDITS_EXHAUSTED if _credit_wall(chirp_exc) or _credit_wall(openai_exc)
+                 else EXIT_RENDER_FAILED)
+    print("⚠️  TTS preflight inconclusive — continuing.")
+
+
 def _check_tts_budget() -> None:
     """Preflight the TTS providers, aborting only if none of them can render.
 
@@ -391,13 +456,16 @@ def _check_tts_budget() -> None:
     were both out of credits, and nothing discovered that until the render
     stage, one stage too late.
 
-    OpenAI is the universal fallback (every other provider degrades to it), so
-    its being healthy is enough to know the day can ship — that is the common
+    Chirp nights are _check_chirp_budget's. Below is the OpenAI and Gemini path:
+    OpenAI is the fallback there, so its being healthy is enough to know the day can ship — that is the common
     case and it costs one ~1-character synthesis, well under a hundredth of a
     cent. The configured primary is only probed when OpenAI is already walled,
     because aborting a day that Gemini would have rendered is worse than the
     wasted run this exists to prevent.
     """
+    if get_active_tts_provider() == "chirp":
+        _check_chirp_budget()
+        return
     client = get_openai_client()
     if not client:
         return
@@ -488,6 +556,9 @@ def api_retry(func, max_retries=3, base_delay=2):
 # $0.004 a page, confirmed against Kagi's usage page 2026-10-17 (10 pages =
 # $0.040). OpenAI is per million characters; a model with no row is uncosted.
 # Gemini TTS is parked and uncosted.
+# ponytail: Chirp 3 HD is $30/M characters after 1M free a month and the show
+# uses about 640K, so it is priced at what it costs: nothing. Price it if the
+# monthly volume ever nears the allowance.
 _FLAT_USD_PER_UNIT = {"brave-search": 0.005, "brave-answers": 0.041, "kagi-extract": 0.004}
 _OPENAI_TTS_USD_PER_M_CHARS = {"tts-1": 15.0, "tts-1-hd": 30.0}
 _api_cost_by_service: dict[str, float] = {}
@@ -979,15 +1050,21 @@ _SPEECH_RATE_FITS = {
     "tts-1": (369, 642),
     "tts-1-hd": (369, 642),
     "gpt-4o-mini-tts": (372, 660),
+    "chirp3-hd": (369, 642),
 }
 _BORROWED_SPEECH_RATE_FIT = _SPEECH_RATE_FITS["tts-1"]
 _borrowed_fit_reported = False
 
 
+def _tts_model() -> str:
+    """The _SPEECH_RATE_FITS key for the voice being rendered."""
+    return "chirp3-hd" if get_active_tts_provider() == "chirp" else OPENAI_TTS_MODEL
+
+
 def _speech_rate_fit() -> tuple[int, int]:
     """(ms/word, intercept) for the active model, degrading once if borrowed."""
     global _borrowed_fit_reported
-    fit = _SPEECH_RATE_FITS.get(OPENAI_TTS_MODEL)
+    fit = _SPEECH_RATE_FITS.get(_tts_model())
     if fit:
         return fit
     if not _borrowed_fit_reported:
@@ -1392,10 +1469,13 @@ MUSIC_BED_OVERLAP_MS = 2000
 # between the two rather than near either.
 SILENT_TAKE_DBFS = -50.0
 
-# TTS provider feature flag — gemini > openai (see get_active_tts_provider).
-# Gemini is parked as of 2026-09-23 (docs/decisions/gemini-tts.md): OpenAI is the
-# nightly provider and Gemini runs only on an explicit tts_provider=gemini dispatch.
+# TTS provider: 'chirp' (Google Chirp 3 HD, the nightly) or 'openai'. OpenAI
+# retires every speech model on 2027-01-06 (docs/decisions/chirp-tts.md); until
+# then it is the fallback. Gemini is parked (docs/decisions/gemini-tts.md) and
+# runs only on an explicit tts_provider=gemini dispatch.
+TTS_PROVIDER = os.getenv("TTS_PROVIDER") or "chirp"
 USE_GEMINI_TTS = bool(os.getenv("USE_GEMINI_TTS"))           # full switch to Gemini multi-speaker
+CHIRP_TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 # Routing pin: the provider every *remaining* section should render with. Set
 # when a fallback re-routes the run (Gemini failure → OpenAI) so the rest
@@ -1411,7 +1491,7 @@ _tts_providers_rendered: list[str] = []
 
 
 def get_active_tts_provider() -> str:
-    """Active TTS provider key: 'gemini' | 'openai'.
+    """Active TTS provider key: 'chirp' | 'gemini' | 'openai'.
 
     Single source of truth for provider-dependent behaviour (rendering,
     credits) so published credits can never drift from the audio path.
@@ -1422,7 +1502,7 @@ def get_active_tts_provider() -> str:
         return _tts_provider_used
     if USE_GEMINI_TTS:
         return "gemini"
-    return "openai"
+    return "openai" if TTS_PROVIDER == "openai" else "chirp"
 
 
 def record_tts_render(provider: str) -> None:
@@ -1502,6 +1582,24 @@ def _report_anchor_degradations(name: str) -> None:
     """
     for detail in anchor_drain_degradations():
         degrade(name, detail)
+
+
+def _run_chirp_canary() -> bool:
+    """Pin OpenAI for the whole episode if Chirp won't answer, before any audio exists.
+
+    False when neither provider can be used.
+    """
+    global _tts_provider_used
+    exc = _probe_chirp() if chirp_available() else RuntimeError("no Google credentials configured")
+    if exc is None:
+        return True
+    print(f"  ⚠️  Chirp TTS pre-flight check failed: {exc}")
+    if not get_openai_client():
+        return False
+    _tts_provider_used = "openai"
+    degrade("render/chirp-canary",
+            f"Chirp TTS did not answer the pre-flight check ({exc}); whole episode on OpenAI")
+    return True
 
 
 def _run_gemini_canary() -> None:
@@ -13416,18 +13514,79 @@ def speak_numbers(text: str) -> str:
         return text
 
 
-def generate_tts_for_segment(text, speaker, output_file):
-    """Generate TTS audio for a text segment via OpenAI.
+def chirp_available() -> bool:
+    """Whether a Google service account is configured. Cheap: no I/O, no token."""
+    return bool(os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
 
+
+def _chirp_payload(text: str, voice: str, speed: float) -> dict:
+    """text:synthesize body for one Chirp 3 HD take."""
+    return {
+        "input": {"text": text},
+        "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
+        "audioConfig": {"audioEncoding": "LINEAR16", "speakingRate": speed},
+    }
+
+
+def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
+    """One Chirp 3 HD take as MP3 bytes. Raises with Google's own error text.
+
+    Asked for as WAV and encoded here: the API's own MP3 is 32 kbps, and MP3 is
+    what every caller of the OpenAI path already reads.
+    """
+    from gemini_tts import _cloud_access_token
+
+    resp = requests.post(
+        CHIRP_TTS_URL,
+        headers={"Authorization": f"Bearer {_cloud_access_token()}"},
+        json=_chirp_payload(text, voice, speed),
+        timeout=(10, 60),
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
+    wav = base64.b64decode(resp.json()["audioContent"])
+    mp3 = io.BytesIO()
+    AudioSegment.from_file(io.BytesIO(wav), format="wav").export(mp3, format="mp3", bitrate="192k")
+    return mp3.getvalue()
+
+
+def generate_tts_for_segment(text, speaker, output_file):
+    """Generate TTS audio for a text segment on the active per-turn provider.
+
+    A Chirp take that fails after its retries moves this turn and the rest of
+    the episode to OpenAI: a mixed episode, which the credits name.
     Raises SilentTakeError if two consecutive takes come back silent.
     """
-    client = get_openai_client()
-    if not client:
+    global _tts_provider_used
+    if get_active_tts_provider() == "chirp":
+        try:
+            return _render_take(text, speaker, output_file)
+        except SilentTakeError:
+            raise
+        except Exception as e:
+            if not get_openai_client():
+                raise
+            print(f"  ⚠️  Chirp TTS failed ({e}) — OpenAI for the rest of the episode")
+            degrade("render/tts-provider-fallback",
+                    f"Chirp failed on a {speaker} turn ({type(e).__name__}: {e}); turns already "
+                    "rendered keep their voices, the rest of the episode is OpenAI")
+            _tts_provider_used = "openai"
+    return _render_take(text, speaker, output_file)
+
+
+def _render_take(text: str, speaker: str, output_file: str) -> None:
+    """One checked take from the active provider, written to output_file as MP3."""
+    chirp = get_active_tts_provider() == "chirp"
+    client = None if chirp else get_openai_client()
+    if not chirp and not client:
         raise ValueError("OPENAI_API_KEY not found")
 
-    request, speed = _openai_speech_request(speaker)
+    if chirp:
+        voice, speed = get_chirp_voice_for_host(speaker), get_speed_for_host(speaker)
+    else:
+        request, speed = _openai_speech_request(speaker)
 
-    # Drop Gemini-only delivery cues (OpenAI would read them aloud), then apply
+    # Drop Gemini-only delivery cues (the others would read them aloud), then apply
     # shared pronunciation substitutions
     clean = strip_stage_directions(text)
     for word, alias in load_pronunciations().items():
@@ -13437,6 +13596,11 @@ def generate_tts_for_segment(text, speaker, output_file):
     # TTS timeouts are network blips, not API overload — 2 retries with a short
     # base delay is enough; the pre-split in _render_section keeps each call small.
     def _synthesize() -> bytes:
+        if chirp:
+            content = api_retry(lambda: _chirp_synthesize(clean, voice, speed),
+                                max_retries=2, base_delay=1)
+            _log_api_call("chirp-tts", "chars", len(clean))
+            return content
         response = api_retry(lambda: client.audio.speech.create(
             input=clean, **request
         ), max_retries=2, base_delay=1)
@@ -14790,6 +14954,9 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
         # either the whole render step or the episode's voice consistency.
         gemini_set_render_deadline(GEMINI_RENDER_DEADLINE_S)
         _run_gemini_canary()
+    elif get_active_tts_provider() == "chirp":
+        if not _run_chirp_canary():
+            return None
     elif not get_openai_client():
         return None
     
@@ -14931,7 +15098,7 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         _tts_provider_used = "openai"
                         # fall through to the OpenAI per-segment path below
 
-                # OpenAI: per-segment calls with heuristic gap stitching
+                # Chirp and OpenAI: per-segment calls with heuristic gap stitching
                 prev_speaker = None
                 prev_text = None
                 pending_overlap_ms = overlap_ms
@@ -14980,7 +15147,7 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         gap = turn_gap_ms(segment, prev_speaker, prev_text, prefix)
                     turn_start_ms = max(len(combined) + gap, 0)
                     combined = _append_with_gap(combined, speech, gap)
-                    record_tts_render("openai")
+                    record_tts_render(get_active_tts_provider())
                     video_timeline.append({
                         "speaker": segment['speaker'],
                         "section": prefix,
@@ -15081,7 +15248,7 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                     f" Find us at {_pc_cfg.get('url_spoken', 'cariboo signals dot c-a')}."
                 )
 
-            def _render_credits_openai() -> "AudioSegment":
+            def _render_credits_line() -> "AudioSegment":
                 credits_file = os.path.join(tmpdir, "credits.mp3")
                 generate_tts_for_segment(_build_credits_text(), "riley", credits_file)
                 return normalize_segment(
@@ -15111,12 +15278,12 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         print(f"  ⚠️  {_credits_provider.title()} credits failed ({ce}) — degrading to OpenAI")
                         _tts_provider_used = "openai"
                         _credits_provider = "openai"
-                        credits_audio = _render_credits_openai()
+                        credits_audio = _render_credits_line()
                 else:
-                    credits_audio = _render_credits_openai()
+                    credits_audio = _render_credits_line()
                 combined += AudioSegment.silent(duration=600) + credits_audio
                 video_timeline.append({
-                    "speaker": "riley" if _credits_provider == "openai" else None,
+                    "speaker": None if _credits_provider == "gemini" else "riley",
                     "section": "credits",
                     "start_ms": len(combined) - len(credits_audio),
                     "dur_ms": len(credits_audio),
@@ -15198,13 +15365,16 @@ def generate_audio_tts_only(script, output_filename, _force_openai=False):
     # failed music-path attempt produced — so its providers must not be credited.
     _tts_providers_rendered.clear()
 
-    provider = "openai" if _force_openai else get_active_tts_provider()
+    global _tts_provider_used
+    if _force_openai:
+        _tts_provider_used = "openai"
+    provider = get_active_tts_provider()
     if provider == "gemini":
         if not gemini_available():
             print("❌ Gemini TTS enabled but not configured (studio needs "
                   "GEMINI_API_KEY; cloud needs GOOGLE_APPLICATION_CREDENTIALS)")
             return None
-    elif not get_openai_client():
+    elif provider == "openai" and not get_openai_client():
         print("❌ OPENAI_API_KEY not found in environment")
         return None
 
@@ -15289,6 +15459,7 @@ def generate_audio_tts_only(script, output_filename, _force_openai=False):
                         gap = turn_gap_ms(segment, prev_speaker, prev_text,
                                           _TTS_ONLY_PACING.get(title, "deep_dive"))
                         combined = _append_with_gap(combined, speech, gap)
+                        record_tts_render(get_active_tts_provider())
                         video_timeline.append({
                             "speaker": segment['speaker'], "section": title,
                             "start_ms": len(combined) - len(speech), "dur_ms": len(speech),
@@ -15326,9 +15497,8 @@ def generate_audio_tts_only(script, output_filename, _force_openai=False):
         print(f"   Duration: {duration_minutes:.1f} minutes")
         print(f"   File size: {file_size_mb:.1f} MB")
 
-        global _tts_provider_used
-        _tts_provider_used = provider
-        record_tts_render(provider)
+        _tts_provider_used = get_active_tts_provider()
+        record_tts_render(_tts_provider_used)
         return output_filename
 
     except Exception as e:

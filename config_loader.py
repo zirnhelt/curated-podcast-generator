@@ -468,6 +468,11 @@ def get_voice_for_host(host_key):
     return load_hosts_config()[host_key]["voice"]
 
 
+def get_chirp_voice_for_host(host_key: str) -> str:
+    """Get Google Chirp 3 HD voice name for a host."""
+    return load_hosts_config()[host_key]["chirp_voice"]
+
+
 def get_gemini_voice_for_host(host_key):
     """Get Gemini TTS prebuilt voice name for a host."""
     return load_hosts_config()[host_key]["gemini_voice"]

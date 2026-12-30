@@ -25,10 +25,11 @@ Gemini backend (all Gemini paths, probes included) follows GEMINI_TTS_BACKEND:
 """
 
 import argparse
-import base64
 import io
 import json
 import os
+import re
+import statistics
 import sys
 import tempfile
 import time
@@ -100,6 +101,7 @@ def _stitch_section(
         _append_with_gap,
         _is_silent_take,
         _split_at_sentences,
+        get_speed_for_host,
         normalize_segment,
         trim_tts_silence,
         turn_gap_ms,
@@ -108,13 +110,18 @@ def _stitch_section(
     t0 = time.time()
     combined = AudioSegment.empty()
     prev_speaker = prev_text = None
+    pace: list[tuple[int, float]] = []  # (words, speed-normalised ms) per take
     for seg in seg_list:
         speaker = seg["speaker"]
         speech = None
         for chunk in _split_at_sentences(seg["text"]):
-            take = AudioSegment.from_file(io.BytesIO(synthesize(_spoken_text(chunk), speaker)))
+            spoken = _spoken_text(chunk)
+            take = AudioSegment.from_file(io.BytesIO(synthesize(spoken, speaker)))
             if _is_silent_take(take):
                 raise RuntimeError(f"silent take for {speaker} ({len(chunk)} chars)")
+            words = len(re.findall(r"\b\w+\b", spoken))
+            if words >= 10:  # the floor the render's own duration check uses
+                pace.append((words, len(take) * get_speed_for_host(speaker)))
             take = trim_tts_silence(normalize_segment(take, TARGET_SPEECH_DBFS))
             speech = take if speech is None else (
                 speech + AudioSegment.silent(duration=TTS_CHUNK_GAP_MS) + take
@@ -128,6 +135,12 @@ def _stitch_section(
         prev_speaker, prev_text = speaker, seg["text"]
 
     combined.export(str(out_path), format="mp3")
+    if len({w for w, _ in pace}) > 1:
+        # A row for podcast_generator._SPEECH_RATE_FITS: (slope, -intercept).
+        slope, intercept = statistics.linear_regression(*zip(*pace))
+        flagged = sum(ms < 0.80 * (w * slope + intercept) for w, ms in pace)
+        print(f"    speech-rate fit: {slope:.0f} ms/word {intercept:+.0f} ms over "
+              f"{len(pace)} takes; {flagged} under the 0.80 retry floor")
     return out_path, len(combined) / 1000, time.time() - t0
 
 
@@ -154,9 +167,6 @@ def _generate_openai_section(
     )
 
 
-# Google Chirp 3 HD: per-turn synthesis like tts-1, on the Cloud TTS surface the
-# parked Gemini backend already authenticates to.
-CHIRP_TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 # Riley/Casey. Each candidate voice appears once, so two renders cover all four.
 CHIRP_PAIR_CANDIDATES: tuple[tuple[str, str], ...] = (
     ("Kore", "Charon"),
@@ -164,36 +174,11 @@ CHIRP_PAIR_CANDIDATES: tuple[tuple[str, str], ...] = (
 )
 
 
-def _chirp_payload(text: str, voice: str, speed: float) -> dict:
-    """text:synthesize body for one Chirp 3 HD chunk."""
-    return {
-        "input": {"text": text},
-        "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
-        "audioConfig": {"audioEncoding": "LINEAR16", "speakingRate": speed},
-    }
-
-
-def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
-    """One Chirp 3 HD call. Returns a WAV; raises with Google's own error text."""
-    import requests
-    from gemini_tts import _cloud_access_token
-
-    resp = requests.post(
-        CHIRP_TTS_URL,
-        headers={"Authorization": f"Bearer {_cloud_access_token()}"},
-        json=_chirp_payload(text, voice, speed),
-        timeout=(10, 60),
-    )
-    if resp.status_code != 200:
-        raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
-    return base64.b64decode(resp.json()["audioContent"])
-
-
 def _audition_chirp(
     seg_list: list[dict], section_name: str, pairs: list[tuple[str, str]], output_dir: Path
 ) -> bool:
     """Render the section once per Chirp voice pair. True when every pair rendered."""
-    from podcast_generator import api_retry, get_speed_for_host
+    from podcast_generator import _chirp_synthesize, api_retry, get_speed_for_host
 
     ok = True
     for pair in pairs:
