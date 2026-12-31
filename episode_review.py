@@ -264,6 +264,9 @@ _SINGLE: dict[str, tuple[str, list[type]]] = {
     "storyboard_flow": (r"🧩 Storyboard flow: roundup in plan order (\d+)/(\d+), bridges named (\d+)/(\d+); "
                         r"deep dive beats aired (\d+)/(\d+)", [int, int, int, int, int, int]),
     "storyboard_folds": (r"🧩 Storyboard flow: .*?; folds kept (\d+)/(\d+)", [int, int]),
+    "deep_dive_opener": (r"🍁 Deep dive opens on: (.+) \((close to home|Canada|outside Canada)\); "
+                         r"(\d+) Canadian or local source", [str, str, int]),
+    "lookups_reused": (r"💰 Lookups reused, not paid for: (.+)", [str]),
     "anchor": (r"❓ This week's question: (.+)", [str]),
     "debate_question": (r"Debate question: (.+)", [str]),
     "psa": (r"🏘️  Community Spotlight: (.+)", [str]),
@@ -470,6 +473,7 @@ _FIELDS: dict[str, list[str]] = {
     "storyboard_flow": ["roundup_pairs_in_plan_order", "roundup_pairs_placed", "bridges_named",
                         "bridges_total", "deep_dive_beats_aired", "deep_dive_beats_planned"],
     "storyboard_folds": ["folded_reports_kept_with_their_story", "folded_reports"],
+    "deep_dive_opener": ["planned_opening_story", "where_it_is_from", "canadian_or_local_sources"],
     "theme_fit": ["theme_block_off_charter", "off_charter_titles", "deep_dive_lead_charter",
                   "deep_dive_sources", "unused_on_theme_candidates"],
     "spend": ["anthropic_input_tokens", "api_calls_by_service"],
@@ -508,6 +512,7 @@ _MEANS: dict[str, str] = {
                          "kept, so nothing is dropped from the episode."),
     "brave_enriched": ("articles whose body was too thin to script from, topped up from Brave "
                        "search results."),
+    "lookups_reused": "paid lookups the run skipped, by service, because it already had the answer.",
     "short_script": ("the first draft came in under target and was sent back for one expand "
                      "pass. quality.script_words is what shipped. A thin day shipping under "
                      "target is intended; it is a problem only under SHORT_EPISODE_WORDS."),
@@ -1511,6 +1516,31 @@ def _kept_in_order(idx: list[int], rank: dict[int, int]) -> set[int]:
     return set(max(best, key=len, default=[]))
 
 
+def _plan_leads(aired: dict | None) -> list[tuple[str, int | None]]:
+    """(title, first roundup turn) per planned story, in plan order; None never aired.
+
+    A folded same-story report rides with its lead and gives it the earlier turn.
+    """
+    leads: list[tuple[str, int | None]] = []
+    for r in (aired or {}).get("roundup") or []:
+        turn = r.get("turn") if isinstance(r.get("turn"), int) else None
+        if r.get("merged") and leads:
+            title, t = leads[-1]
+            leads[-1] = (title, turn if t is None else t if turn is None else min(t, turn))
+        else:
+            leads.append((str(r.get("title") or ""), turn))
+    return leads
+
+
+def _aired_order(leads: list[tuple[str, int | None]]) -> list[int]:
+    """Plan positions in the order they aired; the ones that never aired come last."""
+    return sorted(range(len(leads)), key=lambda i: (leads[i][1] is None, leads[i][1] or 0, i))
+
+
+def _is_named(bridge: Any) -> bool:
+    return isinstance(bridge, str) and bridge.strip().lower() not in _NO_BRIDGE
+
+
 def render_plan_diagram(plan: dict | None, aired: dict | None, fidelity: dict | None) -> str:
     """The planned roundup order beside the aired one, and the deep dive's beats (page only).
 
@@ -1520,16 +1550,9 @@ def render_plan_diagram(plan: dict | None, aired: dict | None, fidelity: dict | 
     """
     if not plan or not isinstance(aired, dict) or not aired.get("roundup"):
         return ""
-    leads: list[tuple[str, int | None]] = []
-    for r in aired["roundup"]:
-        turn = r.get("turn") if isinstance(r.get("turn"), int) else None
-        if r.get("merged") and leads:
-            title, t = leads[-1]
-            leads[-1] = (title, turn if t is None else t if turn is None else min(t, turn))
-        else:
-            leads.append((str(r.get("title") or ""), turn))
+    leads = _plan_leads(aired)
     n = len(leads)
-    order = sorted(range(n), key=lambda i: (leads[i][1] is None, leads[i][1] or 0, i))
+    order = _aired_order(leads)
     aired_rank = {i: rank for rank, i in enumerate(order)}
     stayed = _kept_in_order([i for i in range(n) if leads[i][1] is not None], aired_rank)
     fid = fidelity if isinstance(fidelity, dict) else {}
@@ -1554,7 +1577,7 @@ def render_plan_diagram(plan: dict | None, aired: dict | None, fidelity: dict | 
     bridge_grade = (_FIDELITY_GRADES["bridges"].get((fid.get("roundup") or {}).get("bridges"), "none")
                     if isinstance(fid.get("roundup"), dict) else "none")
     for i, st in enumerate(stories[:max(n - 1, 0)]):
-        if isinstance(st, dict) and (st.get("bridge_to_next") or "").strip().lower() not in _NO_BRIDGE:
+        if isinstance(st, dict) and _is_named(st.get("bridge_to_next")):
             y = ys(i) + _PLAN_CHIP_H
             parts.append(f'<path d="M-4,{y - 6} L-4,{y + _PLAN_ROW - _PLAN_CHIP_H + 6}" '
                          f'class="bridge adh-{bridge_grade}"><title>{escape(st["bridge_to_next"])}</title></path>')
@@ -1586,6 +1609,147 @@ def render_plan_diagram(plan: dict | None, aired: dict | None, fidelity: dict | 
             "on the left marks a named bridge.</p>\n" + svg)
 
 
+# How much of the plan names a shared thing, for the summary's first sentence. A clean pivot
+# is never a defect (DO NOT MANUFACTURE CONNECTIONS): these words describe the plan's shape,
+# and `run_signals` never reads them.
+PLAN_LINKED_RATIO = 0.5
+PLAN_PARTLY_LINKED_RATIO = 0.25
+
+
+def _story_name(title: str, cap: int = 90) -> str:
+    """A feed title as the summary quotes it: no outlet tag, capped, escaped."""
+    text = re.sub(r"^\[[^\]]*\]\s*", "", title or "").strip()
+    return "“" + escape(text if len(text) <= cap else text[:cap - 1].rstrip() + "…") + "”"
+
+
+def _count(n: int, one: str, many: str | None = None) -> str:
+    return f"{n} {one if n == 1 else many or one + 's'}"
+
+
+def _lead_in_line(plan: dict, leads: list[tuple[str, int | None]]) -> str:
+    """How the roundup reached the deep dive: the plan's `closes_on` story against the last
+    one aired. A plan from before 2026-12-31 has no `closes_on`, and is not faulted for it."""
+    order = [i for i in _aired_order(leads) if leads[i][1] is not None]
+    if not order:
+        return ""
+    closed = f"the roundup closed on {_story_name(leads[order[-1]][0])}"
+    n = plan["roundup"].get("closes_on")
+    stories = plan["roundup"].get("stories") or []
+    at = next((i for i, st in enumerate(stories[:len(leads)]) if isinstance(st, dict) and isinstance(n, int)
+               and n in [st.get("n"), *(st.get("merge_with") or [])]), None)
+    if at is None:
+        return f"{closed[0].upper()}{closed[1:]}. This plan doesn't say which story should lead into it."
+    chosen = _story_name(leads[at][0])
+    if at not in order:
+        return f"The plan chose {chosen} to lead into it, but that story never aired; {closed}."
+    after = len(order) - 1 - order.index(at)
+    if not after:
+        return f"The roundup closed on {chosen}, the story the plan chose to lead into it."
+    return (f"The plan chose {chosen} to lead into it, but {_count(after, 'story', 'stories')} "
+            f"followed it and {closed}.")
+
+
+def _fidelity_reading(judged: dict) -> str:
+    """The model's reading as its fixed grades only. Its prose stays in the detail: on
+    2026-12-31 it called the plan's second story an addition."""
+    status = [b.get("status") for b in judged.get("beats") or [] if isinstance(b, dict)]
+    counts = [(status.count("aired"), "as planned"), (status.count("changed"), "changed"),
+              (status.count("dropped"), "dropped")]
+    beats = ", ".join(f"{n} {word}" for n, word in counts if n)
+    if beats:
+        first, _, rest = beats.partition(" ")
+        beats = f"{_count(int(first), 'beat')} {rest}"
+    grades = ", ".join(f"{name} {escape(str(judged[key])[:20])}" for key, name in
+                       (("question", "question"), ("stances", "stances"),
+                        ("cariboo_beat", "Cariboo beat"), ("landing", "landing")) if judged.get(key))
+    detail = "; ".join(p for p in (beats, grades) if p)
+    return (f"A model's reading, {escape(str(judged.get('verdict', ''))[:20])}"
+            + (f": {detail}" if detail else "") + ".")
+
+
+def render_storyboard_summary(plan: dict | None, aired: dict | None, facts: dict[str, Any],
+                              fidelity: dict | None, *, link: bool = False) -> str:
+    """The storyboard in a few lines: did it run, what was planned, what aired.
+
+    The sections under it measure whether the script followed the plan. On 2026-12-31 they
+    read 9/9 in order and "loosely kept" for a plan with 14 clean pivots in 16 links and three
+    stories that never aired, and nothing said so. Counted from the citations and the job log;
+    only the reading in the last line is a model's. Shown, never a signal. `link` points at the
+    detail, which only the page has.
+    """
+    fallback = next((str(d[1]) for d in facts.get("degradations") or []
+                     if isinstance(d, list) and len(d) == 2 and d[0] == "script/storyboard"), "")
+    head = "<h2>The storyboard in short</h2>"
+    stories = ((plan or {}).get("roundup") or {}).get("stories") or []
+    if not stories:
+        return (f"{head}\n<p><strong>There was no storyboard.</strong> {escape(fallback[:200])}</p>"
+                if fallback and not plan else "")
+    leads = _plan_leads(aired)
+    flow = facts.get("storyboard_flow")
+    flow = flow if isinstance(flow, list) and len(flow) == 6 else None
+    rows: list[tuple[str, str]] = []
+
+    named = [i for i, st in enumerate(stories[:-1]) if isinstance(st, dict) and _is_named(st.get("bridge_to_next"))]
+    links = len(stories) - 1
+    share = len(named) / links if links else 0
+    shape = ("linked most of its stories" if share >= PLAN_LINKED_RATIO
+             else "linked some of its stories" if share >= PLAN_PARTLY_LINKED_RATIO
+             else "was mostly a list of separate stories")
+    lede = f"The plan {shape}"
+    text = (f"{len(named)} of {links} links {'names' if len(named) == 1 else 'name'} something the two "
+            "stories share"
+            + (("; the other is a clean pivot." if links - len(named) == 1
+                  else f"; the other {links - len(named)} are clean pivots.") if links > len(named) else "."))
+    order = [i for i in _aired_order(leads) if leads[i][1] is not None]
+    beside = set(zip(order, order[1:]))
+    if named and order:
+        text += (f" On air, both stories aired back to back for "
+                 f"{sum((i, i + 1) in beside for i in named)} of the {len(named)} named.")
+    if links:
+        rows.append(("Links in the plan", text))
+
+    if order:
+        missing = [i for i in range(len(leads)) if leads[i][1] is None]
+        rank = {i: r for r, i in enumerate(order)}
+        moved = sorted(set(order) - _kept_in_order(sorted(order), rank))
+        total = len(leads)
+        did = [f"left out {len(missing)}" if missing else "", f"moved {len(moved)}" if moved else ""]
+        did = " and ".join(d for d in did if d)
+        lede += (f", and the script {did} of its {total} stories" if did
+                 else f", and the script aired all {total} stories in order")
+        names = lambda idx: ", ".join(_story_name(leads[i][0]) for i in idx)  # noqa: E731
+        text = (f"{len(order)} of {total} planned stories aired. Left out: {names(missing)}." if missing
+                else f"All {total} planned stories aired.")
+        text += (f" {len(moved)} came up out of the plan's order: {names(moved)}." if moved
+                 else f" The {len(order)} that aired kept the plan's order.")
+        rows.append(("On air", text))
+        rows.append(("Into the deep dive", _lead_in_line(plan, leads)))
+        if fallback:
+            rows.append(("Fell back", f"{escape(fallback[:200])}."))
+    elif "order not applied" in fallback:
+        lede = "The storyboard's roundup order was not used"
+        rows.append(("Why", f"{escape(fallback[:200])}."))
+    else:
+        rows.append(("On air", "Which planned stories aired is not recorded for this night."))
+
+    beats = [bool(b) for b in (aired or {}).get("beats") or []]
+    done, planned = (sum(beats), len(beats)) if beats else (flow[4], flow[5]) if flow else (0, 0)
+    deep = []
+    opener = facts.get("deep_dive_opener")
+    if isinstance(opener, list) and len(opener) == 3:
+        deep.append(f"Planned to open on {_story_name(opener[0])} ({escape(opener[1])}).")
+    if planned:
+        deep.append(f"{done} of {_count(planned, 'planned beat')} reached the script.")
+    if fidelity:
+        deep.append(_fidelity_reading(fidelity))
+    if deep:
+        rows.append(("Deep dive", " ".join(deep)))
+    items = "".join(f"<li><strong>{k}:</strong> {v}</li>" for k, v in rows if v)
+    foot = ('\n<p class="note"><a href="#storyboard">The plan and the checks behind this</a> are further down.</p>'
+            if link else "")
+    return f"{head}\n<p><strong>{lede}.</strong></p>\n<ul>{items}</ul>{foot}"
+
+
 def render_plan(plan: dict | None, facts: dict[str, Any]) -> str:
     """The storyboard the script was written to, for the producer to judge its flow.
 
@@ -1600,8 +1764,8 @@ def render_plan(plan: dict | None, facts: dict[str, Any]) -> str:
     flow = facts.get("storyboard_flow")
     stats = ""
     if isinstance(flow, list) and len(flow) == 6:
-        stats = (f"<p class=\"note\">Roundup: {flow[0]}/{flow[1]} adjacent stories aired in the plan's "
-                 f"order; {flow[2]}/{flow[3]} bridges name a shared thing (the rest are clean "
+        stats = (f"<p class=\"note\">Roundup: {flow[0]}/{flow[1]} adjacent stories that both aired kept the "
+                 f"plan's order; {flow[2]}/{flow[3]} bridges name a shared thing (the rest are clean "
                  f"pivots). Deep dive: {flow[4]}/{flow[5]} planned beats aired.</p>")
     folds = facts.get("storyboard_folds")
     if isinstance(folds, list) and len(folds) == 2 and folds[1]:
@@ -1610,8 +1774,7 @@ def render_plan(plan: dict | None, facts: dict[str, Any]) -> str:
     bridges = "".join(
         f"<li>{escape(st.get('bridge_to_next', ''))}</li>"
         for st in rd.get("stories") or []
-        if isinstance(st, dict) and (st.get("bridge_to_next") or "").strip().lower()
-        not in ("clean pivot", "handoff", ""))
+        if isinstance(st, dict) and _is_named(st.get("bridge_to_next")))
     rows = [
         "<h2>The plan</h2>", stats,
         f"<p><strong>Roundup frame:</strong> {escape(rd.get('opening_frame', ''))}</p>" if rd.get("opening_frame") else "",
@@ -1666,7 +1829,8 @@ _FIDELITY_SCHEMA = {
         "landing": {"type": "string", "enum": _FIDELITY_STATUS,
                     "description": "Whether the deep dive ended where the plan's landing says."},
         "additions": {"type": "array", "items": {"type": "string"},
-                      "description": "Material the script argues that the plan did not plan, under 20 words each."},
+                      "description": "Deep-dive material the plan did not plan, under 20 words each; "
+                                     "never a roundup story."},
     },
     "required": ["verdict", "summary", "roundup", "question", "stances", "beats",
                  "cariboo_beat", "landing", "additions"],
@@ -1966,15 +2130,13 @@ def _fidelity_lede(judged: dict) -> str:
             f"{escape(str(judged.get('summary', ''))[:400])}</p>")
 
 
-def render_fidelity(judged: dict | None, *, full: bool = True) -> str:
-    """The fidelity judgement as HTML. `full=False` is the verdict line alone, for the RSS copy.
+def render_fidelity(judged: dict | None) -> str:
+    """The fidelity judgement as HTML (page only; the summary carries its grades).
 
     Every string came from a model reading third-party text, so all of it is escaped.
     """
     if not judged:
         return ""
-    if not full:
-        return _fidelity_lede(judged)
     s = lambda v, cap=200: escape(str(v or "")[:cap])  # noqa: E731
     rd = judged.get("roundup") if isinstance(judged.get("roundup"), dict) else {}
     rows = [("Roundup frame", s(rd.get("frame"))), ("Roundup order", s(rd.get("order"))),
@@ -2002,10 +2164,11 @@ def render_fidelity(judged: dict | None, *, full: bool = True) -> str:
 # The research log's paid kinds, by the service that billed them. Pages read, candidate
 # profiles and a reused ballot pass cost nothing and stay off the page.
 _RESEARCH_SERVICES = (
-    ("Brave Search", {"agent-search": "research pass", "roll-call": "election roll call",
-                      "body-search": "roundup body backfill"}),
-    ("Brave Answers", {"question": "fact question"}),
-    ("Kagi Extract", {"kagi-extract": "roundup page read"}),
+    ("brave-search", {"agent-search": "research pass", "roll-call": "election roll call",
+                      "body-search": "roundup body backfill",
+                      "page-search": "stand-in for a thin page"}),
+    ("brave-answers", {"question": "fact question"}),
+    ("kagi-extract", {"kagi-extract": "roundup page read"}),
 )
 
 
@@ -2063,14 +2226,19 @@ def load_research(date: str) -> list[dict]:
     return [r for r in log if isinstance(r, dict)] if isinstance(log, list) else []
 
 
-def render_research(rows: list[dict]) -> str:
+def render_research(rows: list[dict], facts: dict[str, Any] | None = None) -> str:
     """What Brave and Kagi were spent on, one list per service, for the producer.
 
     Page only. Each line is the query or story and why it was looked up; the outcome
-    when the log has one.
+    when the log has one. The run's own call count rides beside a list that is shorter
+    than it (2026-12-31 listed 7 of 13 searches and called it 7), and the lookups the run
+    answered from what it already had (`_LOOKUPS_REUSED`) close the section.
     """
+    facts = facts or {}
+    calls = facts.get("calls_by_service") or {}
     sections = []
-    for service, kinds in _RESEARCH_SERVICES:
+    for key, kinds in _RESEARCH_SERVICES:
+        service = _SERVICE_LABELS[key]
         items = []
         for r in rows:
             why = kinds.get(r.get("kind"))
@@ -2084,8 +2252,19 @@ def render_research(rows: list[dict]) -> str:
                 how = f"{r['results']} results"
             items.append(f"<li>{escape(what)} <span class=\"note\">— {escape(why)}"
                          f"{', ' + escape(how) if how else ''}</span></li>")
-        if items:
+        unlisted = max(int(calls.get(key) or 0) - len(items), 0)
+        if unlisted:
+            sections.append(f"<p><strong>{service}</strong> ({calls[key]} calls, {len(items)} listed). "
+                            f"{unlisted} {'is' if unlisted == 1 else 'are'} not in the run's lookup log.</p>"
+                            + (f"<ul>{''.join(items)}</ul>" if items else ""))
+        elif items:
             sections.append(f"<p><strong>{service}</strong> ({len(items)})</p><ul>{''.join(items)}</ul>")
+    reused = str(facts.get("lookups_reused") or "")
+    if reused:
+        for key, label in _SERVICE_LABELS.items():
+            reused = reused.replace(key, label)
+        sections.append(f"<p><strong>Not paid for:</strong> {escape(reused[:200])} "
+                        "<span class=\"note\">— lookups answered from what the run already had.</span></p>")
     return "\n".join(["<h2>Research spend</h2>", *sections]) if sections else ""
 
 
@@ -2098,8 +2277,8 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     """Return (title, content_html, page_html).
 
     content_html goes into the RSS feed, which super-rss-feed reads as text, so
-    it carries the verdict, the actions, the prose and the storyboard-fidelity
-    line but no charts. `fidelity` is `judge_storyboard_fidelity`'s judgement.
+    it carries the verdict, the actions, the prose and the storyboard summary
+    but no charts. `fidelity` is `judge_storyboard_fidelity`'s judgement.
     """
     runs = published_runs(runs)
     theme = facts.get("theme_feed") or facts.get("theme_configured") or ""
@@ -2129,18 +2308,22 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
     detail = f"<h2>What happened</h2>\n{narrative}" if narrative else ""
     tables = "\n\n".join(t for t in [render_run_table(runs), render_numbers_table(facts)] if t)
 
+    plan, aired = load_storyboard(date), load_storyboard_aired(date)
+    # The summary leads; everything it rests on sits together further down.
+    storyboard = "\n\n".join(p for p in [
+        render_plan_diagram(plan, aired, fidelity), render_plan(plan, facts), render_fidelity(fidelity),
+        render_adherence_heatmap(history or [], adherence or {}, date, theme)] if p)
+
     content = "\n\n".join(p for p in [lede, banner, evolution, actions, detail,
-                                      render_fidelity(fidelity, full=False), tables] if p)
+                                      render_storyboard_summary(plan, aired, facts, fidelity), tables] if p)
     page_body = "\n\n".join(p for p in [
-        lede, banner, evolution, render_kpis(facts, runs), render_cycle(rows, week_anchor(date, facts)),
-        render_adherence_heatmap(history or [], adherence or {}, date, theme),
-        actions, render_charts(facts),
+        lede, banner, evolution, render_kpis(facts, runs),
+        render_storyboard_summary(plan, aired, facts, fidelity, link=True),
+        render_cycle(rows, week_anchor(date, facts)), actions, render_charts(facts),
         render_trends(history or [], review_metrics(facts), date), detail,
-        render_plan_diagram(load_storyboard(date), load_storyboard_aired(date), fidelity),
-        render_plan(load_storyboard(date), facts),
-        render_fidelity(fidelity),
+        f'<section id="storyboard">\n{storyboard}\n</section>' if storyboard else "",
         render_claims(load_claims(date)),
-        render_research(load_research(date)),
+        render_research(load_research(date), facts),
         f"<details><summary>Raw numbers</summary>\n{tables}\n</details>" if tables else ""] if p)
     page = PAGE.format(title=escape(title), published=_human_date(date),
                        site=SITE_URL, content=page_body)
