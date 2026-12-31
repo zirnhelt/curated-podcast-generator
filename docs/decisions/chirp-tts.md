@@ -32,6 +32,15 @@ producer over Kore/Charon from a full deep dive: "not a perfect replacement but 
   period before the apostrophe appears to end the initialism, so the pronunciation table sends
   "BC's". Plain "B.C." is unchanged, and so are scripts and transcripts.
 
+## Riley, one semitone down (2026-12-31)
+
+The producer found the first Chirp episode a touch sing-song, kept the voices, and asked for Riley
+lower. ffmpeg's `rubberband` at -1 semitone was the right pitch but had audible artifacts. Slowing
+the clip like tape was clean, so `_chirp_synthesize` asks Chirp for speech 5.9% faster and plays it
+5.9% slower: same pace, one semitone lower, slightly deeper tone. It lowers the melody without
+flattening it. The approved sample was slowed finished audio; Chirp at 1.059x was not auditioned.
+Chirp's own `pitch` field is untested. The OpenAI fallback voice is not shifted.
+
 ## How it is wired
 
 - Auth is the service account the Gemini cloud trial left behind (`GEMINI_TTS_CLOUD_SA_KEY`),
