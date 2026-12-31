@@ -1170,3 +1170,28 @@ in Maine, with APTN's story on wildfire and First Nations in the same material.
 About 600 more prompt tokens on the storyboard call, under a cent a night. The planner's own choices
 can't be tested without a paid call: watch the "bridges named" count, the "Deep dive opens on" line and
 the plan on the review page for the first week.
+
+## One storyboard summary leads the review (2026-12-31, the producer's ask)
+
+The producer read 12-31's review and could not tell how the storyboard had done. The page spread it
+over four sections (the heatmap, plan vs. aired, the plan, the fidelity table), and every number in
+them measured whether the script followed the plan: 9/9 adjacent stories in order, "loosely kept".
+Nothing said that 14 of 16 links were clean pivots or that three planned stories never aired. The
+9/9 counted only neighbours that both aired, so each missing story also hid the pairs around it.
+
+- **`render_storyboard_summary`** sits under the headline numbers and in the RSS article. It says, in
+  order: the plan's shape, what aired and what was left out by name, whether the story the plan chose
+  (`closes_on`) closed the roundup, and the deep dive's opener and beats. A missing or rejected plan
+  says that first, with the reason it fell back.
+- **Counted, not judged.** It reads `storyboard`, `storyboard_aired` and the job log. A plan is
+  "linked most", "linked some" or "mostly a list" by the share of named links (`PLAN_LINKED_RATIO`,
+  `PLAN_PARTLY_LINKED_RATIO`). That describes a shape; a clean pivot is still not a defect, and none
+  of it is a signal.
+- **The judge's grades, not its prose.** On 12-31 Haiku called the plan's second story (the dog
+  seizure) an addition. The summary takes only its fixed grades, the RSS copy no longer carries its
+  sentence, and its prompt now leaves the roundup's story list to the code.
+- **The detail is one section** (`#storyboard`): the diagram, the plan, the fidelity table and the
+  heatmap, together, below the narrative.
+
+No new model call; the judge's prompt grew by about 40 tokens. Citations from before 12-31's rules
+have no `closes_on`, so those nights name the story the roundup closed on and fault nothing.
