@@ -41,7 +41,7 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-12..2026-12-30) — 6 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-11-12..2026-12-30) — 3 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
@@ -59,29 +59,6 @@ close one; it comes back only if the reviews raise it 2 more times._
       should be tightened so it does not re-explain roundup items, or a check should reject deep
       dive sentences that repeat a roundup card's specific numbers before the script is
       accepted. (signal `degraded:script/roundup-echo`; seen in 2 reviews, latest 2026-12-30)
-- [x] **Fallback schedule fired alongside a successful primary, producing three attempts for one
-      date.** On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet
-      fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the
-      scheduler produced three attempts for one day. The fallbacks are meant to fire only when
-      the primary is missing, and the facts do not show whether the publish step ran more than
-      once against the same episode. Closing this means confirming the Cloudflare scheduler
-      trigger is gated on the primary's absence rather than firing unconditionally, and making
-      the publish step idempotent per date. (seen in 2 reviews, latest 2026-12-21)
-- [x] **The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the
-      episode.** The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific with success,
-      yet the Fallback 1 run at 2:05 AM Pacific and Fallback 2 at 3:05 AM Pacific also ran for
-      the same date, so the episode was built twice. Both fallbacks reported 0 minutes late,
-      which points at the schedule definition rather than run timing. Closing this means
-      checking the Cloudflare scheduler's primary trigger configuration and confirming it fires
-      at its slot, and making fallbacks conditional on the primary's absence. (seen in 2
-      reviews, latest 2026-12-21)
-- [ ] **The storyboard batch ran past its 300-second timeout and the storyboard was planned in
-      real time.** The storyboard batch did not finish in 300s and was planned in real time
-      instead, while the script step took 1961.0 seconds, the longest step of the run. The batch
-      timeout and the single slow job are what pushed the script onto the real-time path.
-      Closing this means raising the batch timeout or splitting the storyboard batch so one slow
-      job does not force the whole script to fall back. (signal
-      `degraded:script/storyboard-batch`; seen in 3 reviews, latest 2026-12-28)
 - [ ] **One roundup claim aired without support because claim-check found no usable rewrite.**
       The script/claim-check degradation records 1 claim aired without support, either because
       no usable rewrite existed or because the story's lead sentence was the claim. Citation

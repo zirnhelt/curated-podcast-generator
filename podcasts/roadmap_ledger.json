@@ -1035,8 +1035,8 @@
       "title": "Focus routing released no articles during the Remote Work & Broadband focus week.",
       "detail": "On 2026-12-16 (cycle week 5 of 5, focus Remote Work & Broadband) focus routing released 0 articles and held 3, targeting Music & Live Performance, Mining & Energy and Sky & Cosmos. None of the held items matches the current focus, so the focus week aired with none of its own routed articles. The mechanism that selects held items for release is not visible in the facts, so the cause cannot be stated. Closing this would mean checking whether the release queue ever matches the active focus when the held targets differ from it.",
       "source": "review",
-      "status": "pending",
-      "occurrences": 1,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-16",
       "seen": [
         "2026-12-16"
@@ -1048,8 +1048,8 @@
       "title": "Fallback schedule fired alongside a successful primary, producing three attempts for one date.",
       "detail": "On 2026-12-19 the primary run at 1:05 AM Pacific completed with success, yet fallback 1 at 2:05 AM and fallback 2 at 3:05 AM were also created and ran, so the scheduler produced three attempts for one day. The fallbacks are meant to fire only when the primary is missing, and the facts do not show whether the publish step ran more than once against the same episode. Closing this means confirming the Cloudflare scheduler trigger is gated on the primary's absence rather than firing unconditionally, and making the publish step idempotent per date.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "done",
+      "occurrences": 0,
       "first_seen": "2026-12-19",
       "seen": [
         "2026-12-19",
@@ -1062,8 +1062,8 @@
       "title": "The Cloudflare primary trigger did not fire on time, leaving two fallbacks to build the episode.",
       "detail": "The primary run at 1:05 AM Pacific finished at 1:24 AM Pacific with success, yet the Fallback 1 run at 2:05 AM Pacific and Fallback 2 at 3:05 AM Pacific also ran for the same date, so the episode was built twice. Both fallbacks reported 0 minutes late, which points at the schedule definition rather than run timing. Closing this means checking the Cloudflare scheduler's primary trigger configuration and confirming it fires at its slot, and making fallbacks conditional on the primary's absence.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "done",
+      "occurrences": 0,
       "first_seen": "2026-12-20",
       "seen": [
         "2026-12-20",
@@ -1076,8 +1076,8 @@
       "title": "The storyboard batch ran past its 300-second timeout and the storyboard was planned in real time.",
       "detail": "The storyboard batch did not finish in 300s and was planned in real time instead, while the script step took 1961.0 seconds, the longest step of the run. The batch timeout and the single slow job are what pushed the script onto the real-time path. Closing this means raising the batch timeout or splitting the storyboard batch so one slow job does not force the whole script to fall back.",
       "source": "review",
-      "status": "open",
-      "occurrences": 3,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-12-22",
       "seen": [
         "2026-12-22",
@@ -1115,7 +1115,7 @@
         "2026-12-28"
       ],
       "signal": "degraded:script/claim-check",
-      "signal_seen": "2026-12-28",
+      "signal_seen": "2026-12-31",
       "last_seen": "2026-12-28"
     },
     {
@@ -1132,7 +1132,50 @@
       "signal": "degraded:script/meta-moment",
       "signal_seen": "2026-12-27",
       "last_seen": "2026-12-27"
+    },
+    {
+      "id": "focus-fallback-week-four-zero-matches",
+      "title": "Guardians & Land Stewardship focus matched zero articles and the pipeline fell back to base theme selection.",
+      "detail": "On 2026-12-31 the scheduled focus (week 4 of a 4-week cycle) matched 0 articles, below the minimum of 2, so the run used base theme selection under Indigenous Lands & Innovation. Ten focus-routed articles were held and none released, and five of the held ones were routed to Earth Systems & Climate Science. This matches the already-tracked guardians-focus-starved-held-queue-unreleased item, so the recurrence should be recorded against that id rather than a new one. The matching threshold or the article-to-focus tagging for this focus is the place to check.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-31",
+      "seen": [
+        "2026-12-31"
+      ],
+      "last_seen": "2026-12-31"
+    },
+    {
+      "id": "roundup-theme-floor-shortfall-on-theme-day",
+      "title": "News roundup carried 2 on-theme stories against a floor of 3 on a theme day.",
+      "detail": "The roundup kept 2 on-theme stories against a configured floor of 3, although 9 theme articles reached the roundup pool on 2026-12-31. The degradation message directs checking the upstream theme score before changing selection, so the next step is to inspect how theme scores are assigned to the 9 pooled articles. This is the signal degraded:script/curate.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-31",
+      "seen": [
+        "2026-12-31"
+      ],
+      "signal": "degraded:script/curate",
+      "signal_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
+    },
+    {
+      "id": "deep-dive-lead-off-charter-p53",
+      "title": "The deep dive led with a story scoring p53 on the day's charter.",
+      "detail": "The deep dive lead on 2026-12-31 sat at p53 on today's charter, and the deep dive used four sources. Two on-theme candidates went unused. The fact that the lead was off-charter while on-theme candidates remained points at deep-dive lead selection rather than editorial taste. Check how deep-dive leads are ranked against the charter score when on-theme candidates are available.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2026-12-31",
+      "seen": [
+        "2026-12-31"
+      ],
+      "signal": "off-theme-deep-dive",
+      "signal_seen": "2026-12-31",
+      "last_seen": "2026-12-31"
     }
   ],
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }
