@@ -28,6 +28,9 @@ producer over Kore/Charon from a full deep dive: "not a perfect replacement but 
 - **After 2027-01-06 there is no fallback.** Until then a failed canary pins the episode to
   OpenAI, and a failed turn moves the rest of it there. Afterwards the episode is lost until the
   recover stage re-renders it.
+- **"B.C.'s" came out as "B C ess"** (2026-12-31, the first Chirp episode, producer's ear). The
+  period before the apostrophe appears to end the initialism, so the pronunciation table sends
+  "BC's". Plain "B.C." is unchanged, and so are scripts and transcripts.
 
 ## How it is wired
 
