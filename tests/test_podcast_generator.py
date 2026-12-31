@@ -8447,6 +8447,20 @@ class TestSparseFilterBudget:
         assert pg._RESEARCH_LOG == [
             {"kind": "body-search", "story": "Mill reopens", "result": "no results"}]
 
+    def test_a_stand_in_search_for_a_thin_page_is_logged(self, monkeypatch):
+        """2026-12-31: six deep-dive searches ran unlogged, so the review listed 7 of 13."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "BRAVE_SEARCH_CALL_LIMIT", 2)
+        monkeypatch.setattr(pg, "_fetch_article_text", lambda url: "")
+        found = {"Mill reopens": [{"description": "Short snippet."}], "https://x.test/m": []}
+        monkeypatch.setattr(pg, "_brave_search", lambda q, *a, **k: found.get(q, []))
+        pg._fetch_article_body("https://x.test/m", brave_key="test-key", title="Mill reopens")
+        pg._fetch_article_body("https://x.test/n", brave_key="test-key", title="Over budget")
+        assert pg._RESEARCH_LOG == [
+            {"kind": "page-search", "query": "Mill reopens", "story": "Mill reopens", "result": "used"},
+            {"kind": "page-search", "query": "https://x.test/m", "story": "Mill reopens",
+             "result": "no results"}]
+
     def test_a_body_search_logs_what_it_bought(self, monkeypatch):
         import podcast_generator as pg
         monkeypatch.setattr(pg, "_brave_search", lambda *a, **k: [

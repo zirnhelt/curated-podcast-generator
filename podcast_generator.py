@@ -2221,10 +2221,17 @@ def _fetch_article_body(url, brave_key=None, title=None):
         queries.append(url)        # URL search as fallback
         best = body
         for q in queries:
-            for r in _brave_search_rate_limit(q, brave_key, count=2):
+            sent = _BRAVE_SEARCH_STATE["search_calls"]
+            hits = _brave_search_rate_limit(q, brave_key, count=2)
+            before = len(best)
+            for r in hits:
                 desc = r.get("description", "")
                 if len(desc) > len(best):
                     best = desc
+            if _BRAVE_SEARCH_STATE["search_calls"] > sent:  # a walled or spent meter sent nothing
+                _RESEARCH_LOG.append({"kind": "page-search", "query": q, "story": (title or url)[:200],
+                                      "result": "used" if len(best) > before else
+                                                "nothing longer" if hits else "no results"})
             if len(best) >= _BRAVE_MIN:
                 break
         if len(best) > len(body):

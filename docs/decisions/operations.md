@@ -679,6 +679,13 @@ went out: the wrapper answers `[]` for a walled or spent meter as well. `render_
 the paid rows under their service on the review page (not the RSS copy); pages read, candidate
 profiles and a reused ballot pass cost nothing and stay off it.
 
+**The list says what it misses (2026-12-31).** The page showed "Brave Search (7)" on a night the run
+counted 13. The other six were the deep dive's thin pages: `_fetch_article_body` searches a story's
+title, then its address, when the free fetch comes back short, and it never logged either. It now
+logs a `page-search` row per call sent, and `render_research` prints the run's own call count
+(`calls_by_service`) whenever the list is shorter. The lookups #705 answers from what the run already
+had were only in the job log; the section now ends with them.
+
 ## Third-party text in the episode notes, and fetches of outside URLs (2026-10-03)
 
 The episode description is HTML inside a CDATA section of the public RSS feed, and it quoted

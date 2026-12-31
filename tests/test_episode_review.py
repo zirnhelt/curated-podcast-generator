@@ -1059,6 +1059,8 @@ class TestStoryboardFidelity:
         for field in ("plan_json", "script", "tell_block"):
             assert "{" + field + "}" in template
         assert "clean pivot" in template  # a plain move-on is faithful, never a miss
+        # 2026-12-31: it called the plan's second story "not in the plan". Code matches the stories.
+        assert "never list a roundup story as an addition" in template
 
     def test_the_page_renders_it_escaped(self):
         html = episode_review.render_fidelity(self.JUDGED)
@@ -1066,15 +1068,14 @@ class TestStoryboardFidelity:
         assert "loosely kept" in html and "&lt;cost&gt;" in html and "<cost>" not in html
         assert "Beat 3" in html and "argued cost &amp; not law" in html
         assert "a tariff aside" in html
-        lede = episode_review.render_fidelity(self.JUDGED, full=False)
-        assert "loosely kept" in lede and "<table>" not in lede
         assert episode_review.render_fidelity(None) == ""
 
-    def test_the_article_carries_the_verdict_line(self, monkeypatch):
-        monkeypatch.setattr(episode_review, "load_storyboard", lambda d: None)
+    def test_the_article_carries_the_verdict(self, monkeypatch):
         monkeypatch.setattr(episode_review, "load_research", lambda d: [])
+        monkeypatch.setattr(episode_review, "load_storyboard",
+                            lambda d: {"roundup": {"stories": [{"n": 1}]}, "deep_dive": {}})
         _, content, page = episode_review.build_review("2026-11-25", [], {}, "", fidelity=self.JUDGED)
-        assert "Script vs. storyboard: loosely kept." in content
+        assert "loosely kept" in content
         assert "Did the script keep" not in content  # the table is the page's
         assert "Did the script keep to the plan?" in page and "<th>Beat 3</th>" in page
 
@@ -1568,6 +1569,212 @@ class TestPlanDiagram:
         monkeypatch.setattr(episode_review, "CITATIONS_GLOB", str(tmp_path / "citations_{date}_*.json"))
         (tmp_path / "citations_2026-11-27_x.json").write_text(json.dumps({"storyboard_aired": self.AIRED}))
         assert episode_review.load_storyboard_aired("2026-11-27") == self.AIRED
+
+
+class TestStoryboardSummary:
+    """2026-12-31: the page scored the storyboard 9/9 in order and "loosely kept" while 14 of
+    its 16 links were clean pivots and three planned stories never aired. One summary now
+    says what the plan was, what reached air, and how the roundup led into the deep dive."""
+
+    @staticmethod
+    def night(turns, bridges, **roundup):
+        """A plan of len(turns) stories: story k is n=k+1, titled "[Outlet] Story k+1"."""
+        plan = {"roundup": {"stories": [{"n": i + 1, "merge_with": [], "bridge_to_next": b}
+                                        for i, b in enumerate([*bridges, "handoff"])], **roundup},
+                "deep_dive": {"beats": [{}, {}]}}
+        aired = {"roundup": [{"title": f"[Outlet] Story {i + 1}", "turn": t, "merged": False}
+                             for i, t in enumerate(turns)], "beats": [True, True]}
+        return plan, aired
+
+    @staticmethod
+    def text(html):
+        import html as h
+        return re.sub(r"\s+", " ", h.unescape(re.sub(r"<[^>]+>", " ", html))).strip()
+
+    def render(self, plan, aired, facts=None, fidelity=None, **kw):
+        return self.text(episode_review.render_storyboard_summary(plan, aired, facts or {}, fidelity, **kw))
+
+    def test_a_list_of_pivots_is_called_a_list(self):
+        plan, aired = self.night([0, 1, 2, 3, 4, 5], ["clean pivot"] * 4 + ["both about water"])
+        out = self.render(plan, aired)
+        assert "The plan was mostly a list of separate stories" in out
+        assert "1 of 5 links names something the two stories share; the other 4 are clean pivots" in out
+
+    def test_a_linked_plan_is_called_linked(self):
+        plan, aired = self.night([0, 1, 2, 3], ["a", "b", "clean pivot"])
+        assert "The plan linked most of its stories" in self.render(plan, aired)
+
+    def test_one_pivot_reads_as_one(self):
+        plan, aired = self.night([0, 1, 2], ["a", "clean pivot"])
+        assert "1 of 2 links names something the two stories share; the other is a clean pivot." in self.render(plan, aired)
+
+    def test_a_partly_linked_plan(self):
+        plan, aired = self.night([0, 1, 2, 3], ["a", "clean pivot", "clean pivot"])
+        assert "The plan linked some of its stories" in self.render(plan, aired)
+
+    def test_a_link_to_a_story_that_never_aired_is_not_heard(self):
+        plan, aired = self.night([0, None, 2, 3], ["a", "clean pivot", "c"])
+        out = self.render(plan, aired)
+        assert "both stories aired back to back for 1 of the 2 named" in out
+
+    def test_stories_left_out_are_named(self):
+        plan, aired = self.night([0, None, 2, None], ["clean pivot"] * 3)
+        out = self.render(plan, aired)
+        assert "the script left out 2 of its 4 stories" in out
+        assert "“Story 2”" in out and "“Story 4”" in out and "[Outlet]" not in out
+        assert "The 2 that aired kept the plan's order" in out
+
+    def test_a_moved_story_is_named(self):
+        plan, aired = self.night([9, 1, 2, 3], ["clean pivot"] * 3)
+        out = self.render(plan, aired)
+        assert "All 4 planned stories aired" in out
+        assert "1 came up out of the plan's order: “Story 1”" in out
+        assert "the script moved 1 of its 4 stories" in out
+
+    def test_a_kept_plan_says_so(self):
+        plan, aired = self.night([0, 1, 2], ["a", "b"])
+        assert "and the script aired all 3 stories in order" in self.render(plan, aired)
+
+    def test_a_folded_report_rides_with_its_lead(self):
+        plan, aired = self.night([0, 1], ["a"])
+        aired["roundup"].insert(1, {"title": "[Two] Same thing", "turn": None, "merged": True})
+        out = self.render(plan, aired)
+        assert "aired all 2 stories in order" in out and "Same thing" not in out
+
+    def test_the_lead_in_closed_the_roundup(self):
+        plan, aired = self.night([0, 1, 2], ["a", "b"], closes_on=3)
+        assert ("The roundup closed on “Story 3”, the story the plan chose to lead into it"
+                in self.render(plan, aired))
+
+    def test_the_lead_in_aired_early(self):
+        plan, aired = self.night([0, 1, 2, 3], ["a", "b", "c"], closes_on=2)
+        assert ("The plan chose “Story 2” to lead into it, but 2 stories followed it "
+                "and the roundup closed on “Story 4”") in self.render(plan, aired)
+
+    def test_the_lead_in_never_aired(self):
+        plan, aired = self.night([0, 1, None], ["a", "b"], closes_on=3)
+        assert ("The plan chose “Story 3” to lead into it, but that story never aired; "
+                "the roundup closed on “Story 2”") in self.render(plan, aired)
+
+    def test_a_folded_lead_in_counts_as_its_story(self):
+        plan, aired = self.night([0, 1], ["a"], closes_on=7)
+        plan["roundup"]["stories"][1]["merge_with"] = [7]
+        aired["roundup"].append({"title": "[Two] Same thing", "turn": None, "merged": True})
+        assert "The roundup closed on “Story 2”, the story the plan chose" in self.render(plan, aired)
+
+    def test_a_plan_from_before_the_lead_in_rule(self):
+        plan, aired = self.night([0, 1, 2], ["a", "b"])
+        assert ("The roundup closed on “Story 3”. This plan doesn't say which story should lead into it"
+                in self.render(plan, aired))
+
+    def test_where_the_deep_dive_opens(self):
+        plan, aired = self.night([0, 1], ["a"])
+        facts = episode_review.scan_log(
+            "🍁 Deep dive opens on: [APTN News] In the line (of) wildfire (Canada); "
+            "2 Canadian or local source(s) in the material")
+        assert facts["deep_dive_opener"] == ["[APTN News] In the line (of) wildfire", "Canada", 2]
+        assert "Planned to open on “In the line (of) wildfire” (Canada)" in self.render(plan, aired, facts)
+        assert "Planned to open" not in self.render(plan, aired)
+
+    def test_the_beats_and_the_models_reading(self):
+        plan, aired = self.night([0, 1], ["a"])
+        fid = {"verdict": "loosely kept", "summary": "adds a <dog> story",
+               "beats": [{"beat": 1, "status": "aired"}, {"beat": 2, "status": "changed"}],
+               "question": "asked", "stances": "held", "cariboo_beat": "changed", "landing": "dropped"}
+        out = self.render(plan, aired, fidelity=fid)
+        assert "2 of 2 planned beats reached the script" in out
+        assert ("A model's reading, loosely kept: 1 beat as planned, 1 changed; question asked, "
+                "stances held, Cariboo beat changed, landing dropped") in out
+        assert "dog" not in out  # its prose can be wrong about the roundup; the counts are not
+        assert "model" not in self.render(plan, aired)
+
+    def test_a_fallback_is_the_first_thing_said(self):
+        facts = {"degradations": [["script/curate", "x"],
+                                  ["script/storyboard", "no storyboard; the script was <written> unplanned"]]}
+        out = episode_review.render_storyboard_summary(None, None, facts, None)
+        assert "There was no storyboard" in out and "&lt;written&gt;" in out
+
+    def test_a_rejected_order(self):
+        plan, _ = self.night([0, 1], ["a"])
+        facts = {"degradations": [["script/storyboard", "roundup order not applied: a local story moved"]],
+                 "storyboard_flow": [9, 12, 1, 1, 2, 2]}
+        out = self.render(plan, None, facts)
+        assert "The storyboard's roundup order was not used" in out and "a local story moved" in out
+        assert "2 of 2 planned beats reached the script" in out  # the flow line still counted them
+
+    def test_a_partial_fallback_is_shown_beside_what_aired(self):
+        plan, aired = self.night([0, 1], ["a"])
+        out = self.render(plan, aired, {"degradations": [["script/storyboard", "deep dive plan has 1 beat(s)"]]})
+        assert "Fell back: deep dive plan has 1 beat(s)." in out and "all 2 stories in order" in out
+
+    def test_an_older_night_without_airing_data(self):
+        plan, _ = self.night([0, 1], ["a"])
+        out = self.render(plan, None, {"storyboard_flow": [9, 12, 1, 1, 1, 2]})
+        assert "1 of 1 links names" in out and "not recorded" in out
+        assert "1 of 2 planned beats reached the script" in out
+
+    def test_nothing_to_say(self):
+        assert episode_review.render_storyboard_summary(None, None, {}, None) == ""
+        assert episode_review.render_storyboard_summary({"roundup": {"stories": []}}, None, {}, None) == ""
+
+    def test_everything_third_party_is_escaped(self):
+        plan, aired = self.night([0, None], ["a"])
+        aired["roundup"][1]["title"] = "[X] <script>alert(1)</script>"
+        assert "<script>" not in episode_review.render_storyboard_summary(plan, aired, {}, None)
+
+    def test_it_leads_the_page_and_the_article(self, monkeypatch):
+        plan, aired = self.night([0, None, 2], ["a", "clean pivot"])
+        monkeypatch.setattr(episode_review, "load_storyboard", lambda d: plan)
+        monkeypatch.setattr(episode_review, "load_storyboard_aired", lambda d: aired)
+        monkeypatch.setattr(episode_review, "load_research", lambda d: [])
+        _, content, page = episode_review.build_review(
+            "2026-12-31", [], {}, "<p>Narrative.</p>", adherence={"order": "kept"},
+            fidelity=TestStoryboardFidelity.JUDGED)
+        assert "The storyboard in short" in content and "The storyboard in short" in page
+        assert "#storyboard" in page and "#storyboard" not in content  # the feed copy has no such anchor
+        # The detail sits together below it, in one place.
+        order = [page.index(h) for h in ("The storyboard in short", "This week's rotation",
+                                         "What happened", 'id="storyboard"', "Plan vs. aired", "The plan</h2>",
+                                         "Did the script keep to the plan?", "Plan and theme, night by night")]
+        assert order == sorted(order)
+
+    def test_it_is_never_a_signal(self):
+        assert not any("summary" in k or "opener" in k for k in episode_review.run_signals(
+            {"deep_dive_opener": ["x", "outside Canada", 0], "storyboard_flow": [9, 12, 0, 17, 5, 5]}))
+
+
+class TestLookupCounts:
+    """The research list says how many paid lookups it covers, and what the run didn't pay for."""
+
+    ROWS = [{"kind": "agent-search", "query": "mill closure", "pass": "deep"},
+            {"kind": "question", "query": "How many jobs?"}]
+
+    def test_reused_lookups_are_read_and_shown(self):
+        facts = episode_review.scan_log("💰 Lookups reused, not paid for: brave-answers 2, kagi-extract 8")
+        assert facts["lookups_reused"] == "brave-answers 2, kagi-extract 8"
+        html = episode_review.render_research(self.ROWS, facts)
+        assert "Not paid for" in html and "Brave Answers 2, Kagi Extract 8" in html
+        assert "Not paid for" not in episode_review.render_research(self.ROWS, {})
+
+    def test_reused_lookups_show_on_a_night_with_no_paid_ones(self):
+        assert "Kagi Extract 3" in episode_review.render_research([], {"lookups_reused": "kagi-extract 3"})
+
+    def test_calls_missing_from_the_list_are_counted(self):
+        facts = {"calls_by_service": {"brave-search": 13, "brave-answers": 1}}
+        html = episode_review.render_research(self.ROWS, facts)
+        assert "<strong>Brave Search</strong> (13 calls, 1 listed)" in html
+        assert "12 are not in the run's lookup log" in html
+        assert "<strong>Brave Answers</strong> (1)" in html
+
+    def test_a_service_with_calls_and_no_rows_is_still_shown(self):
+        html = episode_review.render_research([], {"calls_by_service": {"kagi-extract": 2}})
+        assert "<strong>Kagi Extract</strong> (2 calls, 0 listed)" in html
+
+    def test_a_stand_in_search_for_an_unreadable_page_is_listed(self):
+        html = episode_review.render_research(
+            [{"kind": "page-search", "query": "https://x.test/a", "story": "Lost page", "result": "nothing longer"}])
+        assert "<strong>Brave Search</strong> (1)" in html
+        assert "https://x.test/a" in html and "stand-in for a thin page" in html
 
 
 class TestOpenAIBalance:
