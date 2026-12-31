@@ -2655,8 +2655,7 @@ def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -
     except (OSError, ValueError, KeyError, TypeError):
         return None
     spend: dict[str, float] = dict(ledger.get("spend") or {})
-    by_service = facts.get("spend_by_service") or {}
-    tonight = sum(by_service.get(k, 0.0) for k in ("openai-tts", "openai-stt"))
+    tonight = sum(v for k, v in (facts.get("spend_by_service") or {}).items() if k.startswith("openai-"))
     if tonight > 0 and date >= since:
         spend[date] = round(tonight, 4)
         atomic_write_json(path, {**ledger, "spend": dict(sorted(spend.items()))})
