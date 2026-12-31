@@ -308,7 +308,7 @@ _MULTI: dict[str, str] = {
 _SPEND_LINE = r"💰 Spend by service: (\{.*\})"
 
 _SERVICE_LABELS = {"anthropic": "Anthropic", "brave-search": "Brave Search",
-                   "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS", "chirp-tts": "Google Chirp TTS",
+                   "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS", "openai-stt": "OpenAI transcription", "chirp-tts": "Google Chirp TTS",
                    "kagi-extract": "Kagi Extract", "cohere": "Cohere"}
 
 # Things worth counting rather than listing — nine near-identical warnings are
@@ -512,6 +512,8 @@ _MEANS: dict[str, str] = {
                          "kept, so nothing is dropped from the episode."),
     "brave_enriched": ("articles whose body was too thin to script from, topped up from Brave "
                        "search results."),
+    "listening": ("where a transcript of the finished cold open and weather differs from what the "
+                  "voice was sent. The transcriber can be the one that is wrong."),
     "lookups_reused": "paid lookups the run skipped, by service, because it already had the answer.",
     "short_script": ("the first draft came in under target and was sent back for one expand "
                      "pass. quality.script_words is what shipped. A thin day shipping under "
@@ -714,7 +716,7 @@ def render_numbers_table(facts: dict[str, Any]) -> str:
 # number is drawn from the facts rather than restated by a model.
 
 # Signals that are worth a look but never make the night "needs attention".
-_MINOR_SIGNALS = {"ai-tells-shipped", "voice-ratio"}
+_MINOR_SIGNALS = {"ai-tells-shipped", "voice-ratio", "listening-mismatch", "degraded:listen/check"}
 
 # What to do about each signal: where to look, in one line. A degrade() row
 # gets the generic line with its segment named.
@@ -733,6 +735,9 @@ _ACTIONS: dict[str, str] = {
     "openai-balance-low": "Top up OpenAI credits (or turn on auto-recharge), then set "
                           "<code>start_usd</code> and <code>start_date</code> in "
                           "<code>podcasts/openai_balance.json</code> to the new balance and today.",
+    "listening-mismatch": "Play the cold open and the weather: the transcript does not match what the "
+                          "voice was sent. If a name or number is misread, give it a respelling in "
+                          "<code>config/pronunciations.json</code>.",
     "voice-ratio": "One host carried the episode. Check the turn split in the script.",
     "storyboard-drift": "The script did not keep to its storyboard. Compare the plan below with the "
                         "script: a dropped beat or a reordered roundup is the script or polish "
@@ -924,7 +929,7 @@ def _stacked_bar(parts: list[tuple[str, float]]) -> str:
 
 # Colour follows the service, never its rank: Anthropic is the same slice colour every night.
 _SERVICE_SLOTS = {"anthropic": 1, "openai-tts": 2, "brave-answers": 3, "kagi-extract": 4,
-                  "brave-search": 5, "cohere": 6}
+                  "brave-search": 5, "cohere": 6, "openai-stt": 7}
 
 
 def _pie_chart(by_service: dict[str, float]) -> str:
@@ -2220,6 +2225,68 @@ def render_claims(claims: dict[str, Any] | None) -> str:
     return f"<h2>Claims against sources</h2>\n<p>{lede}. {counts}.</p>{listing}"
 
 
+LISTENING_WORDS_ALERT = 3  # this many words out, or any number, makes it a signal
+
+
+def load_listening(date: str) -> dict[str, Any] | None:
+    """The cold open and weather listening check from the day's citations JSON, or None."""
+    return _citations_key(date, "listening", dict)
+
+
+def _listening_clips(check: dict[str, Any] | None) -> list[dict]:
+    clips = (check or {}).get("clips")
+    return [c for c in clips if isinstance(c, dict)] if isinstance(clips, list) else []
+
+
+def _difference_line(d: dict) -> str:
+    """One difference in plain words (unescaped)."""
+    script, heard, after = (str(d.get(k) or "")[:120] for k in ("script", "heard", "after"))
+    text = {"missing": f"“{script}” was not heard", "repeated": f"“{heard}” was heard twice",
+            "extra": f"“{heard}” was heard but is not in the script"}.get(
+        str(d.get("kind")), f"“{script}” was heard as “{heard}”")
+    return text + (f", after “{after}”" if after else "")
+
+
+def listening_fact(check: dict[str, Any] | None) -> list[str]:
+    """The differences worth acting on, or []: any number, or LISTENING_WORDS_ALERT words in all.
+
+    One odd word is as likely the transcriber's as the voice's, so it stays on the page.
+    """
+    diffs = [(c, d) for c in _listening_clips(check) for d in c.get("differences") or []
+             if isinstance(d, dict)]
+    out = sum(max(len(str(d.get(k) or "").split()) for k in ("script", "heard")) for _, d in diffs)
+    if out < LISTENING_WORDS_ALERT and not any(d.get("number") for _, d in diffs):
+        return []
+    return [f"{c.get('part')}: {_difference_line(d)}" for c, d in diffs]
+
+
+def render_listening(check: dict[str, Any] | None) -> str:
+    """What a transcriber heard in the cold open and the weather, against the script."""
+    items = []
+    for c in _listening_clips(check):
+        diffs = [d for d in c.get("differences") or [] if isinstance(d, dict)]
+        spelled = [s for s in c.get("spellings") or [] if isinstance(s, dict)]
+        who = f"{escape(str(c.get('part')))} ({escape(str(c.get('speaker')).title())})"
+        lines = "".join(f"<li>{escape(_difference_line(d))}</li>" for d in diffs)
+        items.append(
+            f"<p><strong>{who}:</strong> "
+            + (f"{len(diffs)} difference{'s' if len(diffs) != 1 else ''} in {c.get('words')} words."
+               if diffs else f"all {c.get('words')} words matched.") + "</p>"
+            + (f"<ul>{lines}</ul>" if lines else "")
+            + ("<p class=\"note\">Close enough to be spelling, worth an ear: "
+               + ", ".join(f"“{escape(str(s.get('script')))}” written “{escape(str(s.get('heard')))}”"
+                           for s in spelled) + ".</p>" if spelled else "")
+            + f"<details><summary>What was heard</summary><p>{escape(str(c.get('heard') or ''))}</p></details>")
+    notes = [n for n in (check or {}).get("missing") or [] if isinstance(n, str)]
+    if notes and isinstance((check or {}).get("clips"), list):
+        items.append(f"<p class=\"note\">Not checked. {escape('; '.join(notes))}.</p>")
+    if not items:
+        return ""
+    return ("<h2>Listening check</h2>\n" + "\n".join(items)
+            + "\n<p class=\"note\">The finished audio, transcribed and compared with what the voice was "
+              "sent. A mispronounced word the transcriber still recognised reads as a match.</p>")
+
+
 def load_research(date: str) -> list[dict]:
     """The paid lookups the run made (`_RESEARCH_LOG` in the generator), for review.html."""
     log = (_citations_key(date, "research", dict) or {}).get("log")
@@ -2323,6 +2390,7 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
         render_trends(history or [], review_metrics(facts), date), detail,
         f'<section id="storyboard">\n{storyboard}\n</section>' if storyboard else "",
         render_claims(load_claims(date)),
+        render_listening(load_listening(date)),
         render_research(load_research(date), facts),
         f"<details><summary>Raw numbers</summary>\n{tables}\n</details>" if tables else ""] if p)
     page = PAGE.format(title=escape(title), published=_human_date(date),
@@ -2565,14 +2633,14 @@ def _finding_schema(signals: dict[str, str]) -> dict:
 
 
 # The OpenAI prepaid balance is not readable through the API, so it is estimated:
-# the balance at the last top-up minus the TTS spend the review already parses
+# the balance at the last top-up minus the OpenAI spend the review already parses
 # from each night's log. `start_usd`/`start_date` are set by hand after a top-up.
 OPENAI_BALANCE_FILE = Path("podcasts/openai_balance.json")
 OPENAI_LOW_EPISODES = 3  # warn at this many episodes left or fewer
 
 
 def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -> list[float] | None:
-    """[remaining USD, episodes left] after recording the night's TTS spend; None with no ledger.
+    """[remaining USD, episodes left] after recording the night's OpenAI spend; None with no ledger.
 
     A night that spent nothing (a failed render) is not recorded, so it never
     counts as a free episode in the per-episode average.
@@ -2585,7 +2653,8 @@ def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -
     except (OSError, ValueError, KeyError, TypeError):
         return None
     spend: dict[str, float] = dict(ledger.get("spend") or {})
-    tonight = (facts.get("spend_by_service") or {}).get("openai-tts", 0.0)
+    by_service = facts.get("spend_by_service") or {}
+    tonight = sum(by_service.get(k, 0.0) for k in ("openai-tts", "openai-stt"))
     if tonight > 0 and date >= since:
         spend[date] = round(tonight, 4)
         atomic_write_json(path, {**ledger, "spend": dict(sorted(spend.items()))})
@@ -2633,7 +2702,7 @@ def run_signals(facts: dict[str, Any]) -> dict[str, str]:
             signals["ai-tells-shipped"] = f"{hits} AI-tell pattern hit(s) in the shipped script"
     bal = facts.get("openai_balance")
     if isinstance(bal, list) and len(bal) == 2 and bal[1] <= OPENAI_LOW_EPISODES:
-        signals["openai-balance-low"] = f"about {bal[1]} episode(s) of TTS left (${bal[0]:.2f} estimated)"
+        signals["openai-balance-low"] = f"about {bal[1]} episode(s) of OpenAI credit left (${bal[0]:.2f} estimated)"
     share = facts.get("casey_deep_dive_word_pct")
     if isinstance(share, int) and not VOICE_SHARE_BAND[0] <= share <= VOICE_SHARE_BAND[1]:
         signals["voice-ratio"] = f"Casey spoke {share}% of the deep dive's words"
@@ -2674,6 +2743,8 @@ def run_signals(facts: dict[str, Any]) -> dict[str, str]:
             drift.append(f"{in_order}/{placed} roundup pairs aired in the plan's order")
         if drift:
             signals["storyboard-drift"] = "the script left its storyboard: " + "; ".join(drift)
+    if facts.get("listening"):
+        signals["listening-mismatch"] = "; ".join(facts["listening"])[:300]
     yt = facts.get("youtube_status")
     if isinstance(yt, list) and len(yt) == 2 and yt[0] in ("failed", "missing"):
         signals["youtube-failed"] = f"YouTube {yt[0]}: {yt[1]}"
@@ -3302,6 +3373,9 @@ def main() -> int:
     bal = openai_balance(date, facts)
     if bal:
         facts["openai_balance"] = bal
+    listening = listening_fact(load_listening(date))
+    if listening:
+        facts["listening"] = listening
     narrative = "" if args.no_llm else generate_narrative(facts)
     fidelity = None if args.no_llm else judge_storyboard_fidelity(load_storyboard(date),
                                                                   load_script(date))
