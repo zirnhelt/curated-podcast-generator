@@ -1138,3 +1138,35 @@ its real-time fallback (`storyboard_research` in `prompts.json`).
 (`repair_roundup_echoes`, `aired_ledger.repair_template`) rewrites just those sentences as short
 callbacks, swapped in place inside the Deep Dive, and the result is kept only when the echo count
 drops. A failed or truncated call degrades `script/roundup-echo` and keeps the polished script.
+
+## The roundup runs by thread, and the deep dive opens at home (2026-12-31, the producer's call)
+
+The producer heard 12-31's roundup as a list: 14 of its 16 planned bridges were "clean pivot". Four
+B.C. government stories (the court directives, the loan freeze, the BC Housing tower, the premier)
+aired apart. The hand-off named the Yirralka Rangers story, which aired eight stories before the
+end, and the roundup closed on a hacked appliance app. The flow line scored it 9/9, because it
+measures whether the script followed the plan, not whether the plan flowed. The deep dive then opened
+in Maine, with APTN's story on wildfire and First Nations in the same material.
+
+- **Threads.** The storyboard was told to keep the draft order except for one subject or topic. Behind
+  the local block it now orders the stories by thread: two or more that share something concrete it can
+  name. Local stories still lead, in their listed order. A story that shares nothing still gets a
+  clean pivot; DO NOT MANUFACTURE CONNECTIONS stands.
+- **The closer.** The plan names the story that leads into the deep dive (`closes_on`) and
+  `_close_on_lead_in` moves it, with its same-subject neighbours, to the end. This reverses the older
+  rule that a story never goes last to set up the deep dive, for the planner only: the writer and the
+  reorder pass still may not move one. The week's niche closer keeps the last word (the producer's
+  rule), with the lead-in right before it. The ordinary kicker airs last only when no story leads in.
+- **Airing block and curation block are two fields.** `apply_storyboard_order` used to overwrite
+  `_roundup_block` with the block a story landed in. With free ordering, a theme story at the end would
+  have relabelled the whole roundup "theme", for the writer and for `theme_fit_line`. The airing block
+  is now `_air_block`. The order check holds the local block first and the closer last, and a repair
+  uses the planned order; it was handed the draft order before.
+- **The opener.** `_deep_dive_places` tells the planner which sources are close to home, Canadian or
+  from abroad, with the roundup's own tests (`_is_local_article`, `_outside_canada`). Beat 1 rests on
+  one from here when it can carry the question. It is a preference: on a technology day the strongest
+  story may be foreign. `opens_on` is logged and never flagged.
+
+About 600 more prompt tokens on the storyboard call, under a cent a night. The planner's own choices
+can't be tested without a paid call: watch the "bridges named" count, the "Deep dive opens on" line and
+the plan on the review page for the first week.

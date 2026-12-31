@@ -1394,3 +1394,23 @@ That check (`detect_evolving_stories`) compares Cohere embeddings at `EMBED_DEDU
 - **Replayed on the case:** 12-17's Tribune report stays, since it adds that the station is First Nation-owned and the order date. 12-28's Pique copy, arriving under another link, is dropped. It is local reads only, with no API call. Saturday's week recall reads the feed's copies from before dedup, so it is unchanged.
 
 **The reader's clusters were looked at and not used live.** The reader app (`cariboo-signals-reader`) clusters the same super-rss-feed items, by URL, with local MiniLM embeddings at 0.70, but only inside a 48-hour window. 12-12's and 12-17's reports were three days apart, so it would not have joined them. It also runs on the homelab behind Tailscale, and it pushes to curator-data at 3 AM, after the 1:05 run. What was borrowed is its method: symmetric "title summary" texts and a cutoff fitted from evidence.
+
+## Grim headlines go before the plan (2026-12-31, the producer's call)
+
+On 2026-12-31 the storyboard planned a Quesnel jailing, the Jared Lowndes inquest and an avalanche
+death, and the script told none of them. The likeliest cause is the writer's BAD NEWS POLICY, which
+the storyboard never saw; no log line confirms it. The bridges around them led nowhere.
+
+`apply_bad_news_filter` already runs before curation, where a dropped story's slot goes to the next in
+line, but its phrases missed all three headlines. 25 were added, chosen from what the writer left out. Over the
+year's stored citations (8,204 listed stories) the new phrases catch 27 more: the script had told 3 of
+them, all by June, and none of the 19 since July. "Died after" and "dead after" were left out: they caught a GPS-jamming story
+the show told and "Indian Democracy Isn't Dead After All".
+
+- **Saturday's exemption no longer counts place names.** A story scoring 3 theme points is kept, and on
+  the local day "Williams Lake" and "Prince George" alone made 4.
+- **The storyboard carries the policy too**, for a headline the list misses: it still lists the story,
+  but rests no thread, closer or hand-off on it.
+- An inquest whose headline scores as the day's own theme is still kept, as before.
+- Crime is filtered upstream first (`super-rss-feed` → `excluded_content`). "Behind bars" is missing
+  there; here it is only the last gate.
