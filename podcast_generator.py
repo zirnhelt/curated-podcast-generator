@@ -570,6 +570,10 @@ _api_cost_by_service: dict[str, float] = {}
 # (Answers questions the research pass asked, Extract pages the free fetch read);
 # reported under the cost snapshot (_format_daily_cost_summary).
 _LOOKUPS_REUSED: dict[str, int] = {}
+# Paid lookups the run decided not to make, by reason: a thin spare no slot needed
+# (_research_roundup_cut), a page from an outlet that always refuses Kagi
+# (_kagi_refusing_hosts). Reported on the line after.
+_LOOKUPS_SKIPPED: dict[str, int] = {}
 
 
 def _service_usd(service: str, unit: str, count: int) -> float:
@@ -691,6 +695,7 @@ def _format_daily_cost_summary() -> str:
     call_counts = dict(_api_call_counts)
     t = _api_usage_totals
     reused = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_REUSED.items()) if v)
+    skipped = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_SKIPPED.items()) if v)
     return (
         f"💰 Daily cost snapshot — Anthropic input tokens: {anthropic_input:,} | "
         f"API call counts: {call_counts}\n"
@@ -698,6 +703,7 @@ def _format_daily_cost_summary() -> str:
         f"cache read {t['cache_read']:,}, output {t['output']:,} "
         f"(~{t['thinking_est']:,} thinking, estimated)"
         + (f"\n💰 Lookups reused, not paid for: {reused}" if reused else "")
+        + (f"\n💰 Lookups skipped: {skipped}" if skipped else "")
     )
 
 
@@ -1150,13 +1156,18 @@ BRAVE_DEEP_DIVE_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_DEEP_DIVE_COOLDOW
 # reply for all six pages sent on 2026-11-19. Unset key = off.
 KAGI_EXTRACT_CALL_LIMIT = int(os.getenv("PODCAST_KAGI_EXTRACT_CALL_LIMIT", "24"))  # 0=disabled
 # 24 since 2026-12-24: every roundup story's page, not only the thin ones (18, plus
-# up to 5 thin spares the airtime cap then drops). About 6 cents more a night.
+# room for the spares that replace a dropped story). About 6 cents more a night.
 KAGI_EXTRACT_WORKERS = 6
 # The every-story pass skips a page the free fetch already read as prose of at
 # least this length (`_page_text`, kept to CLAIM_SOURCE_CHARS): Dec 25-30 it sent
 # 18-20 pages a night and ~14 of them came back no longer than what the story
 # already held ("read", not "used", in the research log).
 KAGI_SKIP_FREE_PROSE_CHARS = 1500
+# An outlet Kagi Extract was refused by this many times in the window, and never read,
+# is not asked (_kagi_refusing_hosts). A skipped page logs nothing, so the refusals age
+# out of the window and the outlet gets another try about once a month.
+KAGI_REFUSED_WINDOW_DAYS = 30
+KAGI_REFUSED_MIN = 3
 #
 # A themes.json `event_focus` carrying a `research` brief turns the research pass
 # from a judgement call into a roster sweep — one search per candidate per
@@ -1327,9 +1338,10 @@ DEEP_DIVE_RERANK_POOL = 12
 # of the segment.
 ROUNDUP_CLUSTER_MAX = 3
 
-# Paid body backfill (Brave title search) runs after the roundup is curated, on
-# the cut plus this many spares, so a story the sparse filter drops has a
-# replacement. It used to run over up to 40 pre-curation candidates: on
+# Paid body backfill (Kagi Extract, then a Brave title search) runs after the roundup
+# is curated. This many spares are curated beside the cut, so a story the sparse
+# filter drops has a replacement, and a spare is researched only once it takes a slot
+# (_research_roundup_cut). It used to run over up to 40 pre-curation candidates: on
 # 2026-09-26 the 12-call budget ran out on stories the airtime cap then cut
 # (38 of 53), and survivors kept their stubs. The free direct fetch and the
 # feed excerpt still run over the whole pool, because curation reads `_body`
@@ -4709,6 +4721,44 @@ def _kagi_extract_page(url: str, key: str) -> tuple[list, Exception | None]:
         return [], e
 
 
+def _url_host(url: str) -> str:
+    return urlparse(url or "").netloc.lower().removeprefix("www.")
+
+
+def _kagi_refusing_hosts(today: date) -> set[str]:
+    """Outlets that refused Kagi Extract KAGI_REFUSED_MIN+ times in the past
+    KAGI_REFUSED_WINDOW_DAYS and were never read, from the citations' research logs.
+
+    Per host, not per feed: "NYT Business" and "NYT Top Stories" are one site. One page
+    read in the window keeps an outlet in (APTN News refuses about half). A timeout or
+    a failed request is not a refusal.
+    """
+    refused, read = Counter(), set()
+    for path in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
+        m = re.match(r"citations_(\d{4}-\d{2}-\d{2})_", os.path.basename(path))
+        if not m or not 0 < (today - date.fromisoformat(m.group(1))).days <= KAGI_REFUSED_WINDOW_DAYS:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            rows = [r for r in data["research"]["log"] if r.get("kind") == "kagi-extract"]
+            # Rows before 2027-01-01 carry no host: take it from the story's own link.
+            listed = [a for s in data["segments"].values() for a in s.get("articles") or []]
+            hosts = {a["title"][:200]: _url_host(a.get("url"))
+                     for a in listed + (data.get("cuts") or [])}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        for r in rows:
+            host = r.get("host") or hosts.get(r.get("story"))
+            if not host:
+                continue
+            if r.get("result") == "refused":
+                refused[host] += 1
+            elif r.get("result") in ("read", "used"):
+                read.add(host)
+    return {h for h, n in refused.items() if n >= KAGI_REFUSED_MIN and h not in read}
+
+
 def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     """Read roundup stories' own pages through Kagi Extract; return pages read.
 
@@ -4718,7 +4768,9 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     roundup, so the claim check has the page and not only the text the free fetch
     got (the producer, 2026-12-24). No story is asked twice, and the second pass
     skips a story whose free fetch already kept KAGI_SKIP_FREE_PROSE_CHARS of the
-    page's prose as `_page_text`: the claim check has that page already.
+    page's prose as `_page_text`: the claim check has that page already. Neither pass
+    asks an outlet that always refuses (_kagi_refusing_hosts): its story takes the
+    path a refusal leads to anyway.
     The page is the story's own, so no `_body_via`. It is kept whole as `_page_text`
     (CLAIM_SOURCE_CHARS) and its head becomes the body when longer, except on a Kagi
     News cluster, whose multi-outlet body stands. Capped by KAGI_EXTRACT_CALL_LIMIT
@@ -4747,6 +4799,18 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
             _LOOKUPS_REUSED["kagi-extract"] = _LOOKUPS_REUSED.get("kagi-extract", 0) + len(read_free)
             print(f"  ⏭️  Kagi Extract: {len(read_free)} roundup page(s) already read by the free fetch")
             wanted = [a for a in wanted if not any(a is r for r in read_free)]
+    if wanted:
+        if "refusing" not in _KAGI_EXTRACT_STATE:  # one read of the citations a run
+            _KAGI_EXTRACT_STATE["refusing"] = _kagi_refusing_hosts(get_pacific_now().date())
+        hopeless = [a for a in wanted if _url_host(a["url"]) in _KAGI_EXTRACT_STATE["refusing"]]
+        for a in hopeless:
+            a["_extract_asked"] = True  # settled for the run: the second pass must not recount it
+        if hopeless:
+            _LOOKUPS_SKIPPED["kagi-extract (outlet always refuses)"] = (
+                _LOOKUPS_SKIPPED.get("kagi-extract (outlet always refuses)", 0) + len(hopeless))
+            print(f"  ⏭️  Kagi Extract: {len(hopeless)} page(s) not asked for, the outlet always refuses "
+                  f"({', '.join(sorted({_url_host(a['url']) for a in hopeless}))})")
+            wanted = [a for a in wanted if not a.get("_extract_asked")]
     chosen = wanted[:max(left, 0)]
     if not chosen:
         return 0
@@ -4764,7 +4828,8 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
         _KAGI_EXTRACT_STATE["pages"] += 1
         _log_api_call("kagi-extract", "pages", 1)
         # What each page bought, for the review's research section.
-        row = {"kind": "kagi-extract", "story": a.get("title", "")[:200], "result": "unmatched"}
+        row = {"kind": "kagi-extract", "story": a.get("title", "")[:200],
+               "host": _url_host(url), "result": "unmatched"}
         _RESEARCH_LOG.append(row)
         if failure is not None:
             row["result"] = "failed"
@@ -4839,11 +4904,11 @@ def _research_roundup_story(article: dict, brave_key: str) -> bool:
     if not results:
         return False
     want = _significant_words(title)
-    own_host = urlparse(article.get("url", "")).netloc.lower().removeprefix("www.")
+    own_host = _url_host(article.get("url", ""))
     best, best_via = article.get("_body", "") or "", None
     for r in results:
         desc = r.get("description", "") or ""
-        host = urlparse(r.get("url", "")).netloc.lower().removeprefix("www.")
+        host = _url_host(r.get("url", ""))
         same_story = bool(want) and len(want & _significant_words(r.get("title", ""))) * 2 >= len(want)
         text = ""
         if same_story and r.get("url"):
@@ -4862,7 +4927,7 @@ def _research_roundup_story(article: dict, brave_key: str) -> bool:
     return True
 
 
-def _filter_sparse_news_articles(articles: list) -> list:
+def _filter_sparse_news_articles(articles: list, floor: int = 3) -> tuple[list, bool]:
     """Research every curated roundup story before the script is written; cut what
     still has nothing.
 
@@ -4877,9 +4942,12 @@ def _filter_sparse_news_articles(articles: list) -> list:
 
     The search used to call `_brave_search` directly, outside every budget, over
     the whole ~80-article pool: 40-55 Search requests a day in September 2026
-    against per-run ceilings that add up to 28. It runs on the curated roundup
-    (plus ROUNDUP_BACKFILL_SPARES), never on the whole candidate pool: on
+    against per-run ceilings that add up to 28. It runs on stories that hold a
+    roundup slot (_research_roundup_cut), never on the whole candidate pool: on
     2026-09-26 the 12-call budget ran out on stories the airtime cap then cut.
+
+    `floor`: when fewer than this many survive, everything is kept (3 stories make
+    a roundup). Returns (kept, whether Brave text was used).
     """
     brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
     kept, skipped = [], []
@@ -4906,12 +4974,48 @@ def _filter_sparse_news_articles(articles: list) -> list:
         for t in skipped:
             print(f"     - {t[:80]}")
 
-    # Safety floor: never drop the list below 3 articles
-    if len(kept) < 3 and skipped:
+    # Safety floor: never drop the list below `floor` articles
+    if len(kept) < floor and skipped:
         print("  ⚠️  Too few articles after sparse filter — restoring full list")
         return articles, brave_used
 
     return kept, brave_used
+
+
+def _research_roundup_cut(candidates: list, theme_name: str,
+                          pool_size: int) -> tuple[list, list, bool]:
+    """Cut the curated candidates to `pool_size`, paying only for stories that hold a slot.
+
+    `candidates` is the cut plus ROUNDUP_BACKFILL_SPARES. Each round researches the
+    stories in the cut that it has not reached yet; one with no retrievable detail leaves
+    the pool and the cut is made again, so the spare that takes its slot is researched
+    then. Ends when the cut holds no new story: none airs unresearched. The
+    spares used to be researched with the rest, and in December 2026 that bought 39
+    Kagi pages and 11 Brave searches for stories no episode carried.
+
+    Returns (roundup, stories cut for room, whether Brave text was used).
+    """
+    pool, researched, brave_used = list(candidates), set(), False
+    # The free steps still cover the spares: the cut reads `_body` for theme words.
+    _enrich_articles_with_body(pool, label="roundup cut and spares", use_brave=False)
+    _fill_body_from_excerpt(pool)
+    while True:
+        cut, spares = _curate_roundup_pool(pool, theme_name, pool_size)
+        fresh = [a for a in cut if id(a) not in researched]
+        if not fresh:
+            break
+        # The three-story floor counts everything still in the pool, not this round's few.
+        kept, used = _filter_sparse_news_articles(fresh, floor=3 - (len(pool) - len(fresh)))
+        brave_used = brave_used or used
+        researched.update(id(a) for a in fresh)
+        sparse = {id(a) for a in fresh} - {id(a) for a in kept}
+        pool = [a for a in pool if id(a) not in sparse]
+    held = sum(1 for a in spares if id(a) not in researched
+               and len(a.get("_body", "") or "") < NEWS_BODY_RICH_CHARS)
+    if held:
+        _LOOKUPS_SKIPPED["thin spare stories"] = held
+        print(f"  ⏭️  {held} thin spare(s) not researched: no slot opened for them")
+    return cut, spares, brave_used
 
 
 def _assess_deep_dive_article_quality(deep_dive_articles):
@@ -17548,12 +17652,12 @@ def run_script_stage() -> tuple[str, str] | None:
             # reach citations, so dedup lets them resurface on a better-matched
             # theme day.
             _pool_size = SATURDAY_NEWS_ROUNDUP_COUNT if today_weekday == 5 else NEWS_ROUNDUP_COUNT
-            # Curate with spares, search only those for thin bodies, then cut to
-            # size: a sparse story's slot goes to the next one in line.
+            # Curate with spares, then cut to size, researching only what holds a
+            # slot: a sparse story's slot goes to the next one in line.
             news_articles, _roundup_dropped = _curate_roundup_pool(
                 news_articles, today_theme, _pool_size + ROUNDUP_BACKFILL_SPARES)
-            news_articles, _sparse_brave_used = _filter_sparse_news_articles(news_articles)
-            news_articles, _spares_dropped = _curate_roundup_pool(news_articles, today_theme, _pool_size)
+            news_articles, _spares_dropped, _sparse_brave_used = _research_roundup_cut(
+                news_articles, today_theme, _pool_size)
             _roundup_dropped = _roundup_dropped + _spares_dropped
             _extract_roundup_stories(news_articles, every=True)
             _blocks = Counter(a.get('_roundup_block') for a in news_articles)

@@ -444,7 +444,7 @@ mid-pass `NONE` attribution read `_brave_research_available()` rather than a sin
 
 | Budget | Path | Nature |
 |--------|------|--------|
-| `BRAVE_SEARCH_CALL_LIMIT` | `_filter_sparse_news_articles` thin-body backfill | **Speculative** — runs over the curated roundup plus `ROUNDUP_BACKFILL_SPARES` (~20), of which ~15 air |
+| `BRAVE_SEARCH_CALL_LIMIT` | `_filter_sparse_news_articles` thin-body backfill | **Bounded by the cut** — runs on the thin stories holding a roundup slot; a spare only once it takes one (`_research_roundup_cut`, 2026-12-31) |
 | `BRAVE_DEEP_DIVE_CALL_LIMIT` | research, deep-dive enrichment, script-question resolution | **Demand-driven** — runs on material already selected |
 | `BRAVE_ANSWERS_CALL_LIMIT` | `_brave_summarize` — the same demand-driven paths, on the other plan | **Credit-bound** — one small monthly credit to spread over ~30 days of runs |
 

@@ -187,3 +187,4 @@ def _fresh_lookup_reuse(monkeypatch):
     monkeypatch.setattr(podcast_generator, "_RESEARCH_RESULTS", {})
     monkeypatch.setattr(podcast_generator, "_FREE_FETCH_PROSE", {})
     monkeypatch.setattr(podcast_generator, "_LOOKUPS_REUSED", {})
+    monkeypatch.setattr(podcast_generator, "_LOOKUPS_SKIPPED", {})

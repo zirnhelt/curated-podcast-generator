@@ -1313,6 +1313,16 @@ is judged on source fidelity too.
 
 Since 12-24 the second Kagi Extract pass read every final roundup story's page for the claim check: 18-20 pages a night where 5 had been usual. About 14 a night came back "read" but not "used": no longer than the body the story already held, because the free fetch had read the same page. That fetch kept only 2,000 characters as the body and threw the rest away. It now keeps the page's prose to `CLAIM_SOURCE_CHARS` as `_page_text`, and the every-story pass skips a story whose free prose reaches `KAGI_SKIP_FREE_PROSE_CHARS` (1,500): the claim check reads the same page either way. The thin-story pass and Kagi News clusters (never free-fetched) are unchanged. A claim fix credits Kagi only when Kagi's own page was there (`_page_via_kagi`), not any `_page_text`. Pages whose upstream excerpt came from super-rss-feed's own Extract are not skipped: the feed doesn't mark them, and the excerpt is cut at 2,000 characters.
 
+## Spares wait for a slot, and an outlet that always refuses Kagi is not asked (2026-12-31)
+
+On 2026-12-31 two New York Times stories were refused by Kagi Extract, searched on Brave, then cut for airtime. The producer asked for both kinds of waste to stop.
+
+**Spares.** The roundup was curated to the cut plus `ROUNDUP_BACKFILL_SPARES` (5), every thin story in it was researched, and only then was it cut to size. In December 2026 that spent 39 of 255 Extract pages and 11 of 41 title searches on stories no episode carried. `_research_roundup_cut` now cuts first and researches only the stories holding a slot. One with no retrievable detail leaves the pool and the cut is made again, so the spare that takes its slot is researched before it airs. It stops when every story in the cut has been researched, so an aired story is never thinner than before. The free page fetch and the feed's excerpt still cover the spares, because the cut reads bodies for theme words; what a spare loses is the chance to climb into the cut on text that was bought for it.
+
+**Refusing outlets.** From 11-18 to 12-31, nytimes.com refused Kagi 24 times and theatlantic.com 11, and neither was ever read. aptnnews.ca was refused about as often as it was read. `_kagi_refusing_hosts` counts per host (the NYT arrives as several feeds) over the stored research logs: `KAGI_REFUSED_MIN` (3) refusals and no page read in `KAGI_REFUSED_WINDOW_DAYS` (30) means the outlet isn't asked. No state file, and the way back is built in: a skipped page logs no row, so the old refusals leave the window and the outlet gets a few pages to prove itself about once a month. Replayed over December this skips 20 pages, none of which had been read; a 14-day window skips 12. Extract rows now carry `host`; for older rows it comes from the story's link in the same file, and a story with no link there is not counted.
+
+A skipped story goes where a refusal already sent it, the Brave title search, so this adds no searches. Kagi's price page ($4/1000 pages) and docs don't say whether a refused page is billed, so the second change may save only the wait. The run log counts both (`_LOOKUPS_SKIPPED`, "Lookups skipped").
+
 ## A borrowed focus never repeats the fortnight's deep dive (2026-12-29, the producer's call on that day's note)
 
 On 2026-12-29 a 30-outlet story on Chile's Mapocho pollution moved a Tourism & the Outdoor
