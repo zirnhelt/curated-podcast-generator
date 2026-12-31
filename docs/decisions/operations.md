@@ -928,12 +928,12 @@ Haiku writes the script and Haiku grades it. Over the first 27 graded nights the
 
 ## The bespoke show is retired (2026-12-31, the producer's call)
 
-The bespoke show ("Deep Dives") made one long-form debate episode, on 2026-03-15. Its only voice was OpenAI's `tts-1`, which shuts off on 2027-01-06. Offered a move to Chirp or retirement, the producer chose retirement.
+The bespoke show ("Deep Dives") published one long-form debate episode, on 2026-03-15 (two earlier renders from that weekend were pulled from the feed, and their files are still on `gh-pages`). Its only voice was OpenAI's `tts-1`, which shuts off on 2027-01-06. Offered a move to Chirp or retirement, the producer chose retirement.
 
 **What went.** `generate_bespoke.py`, its workflow, its settings (`config/bespoke_config.json`), its debate memory, the three theme cuts only it mixed in (`bespoke-theme-*.mp3`), and the trigger in `seed.py` and `seed-content.yml` that started it once three pending seeds shared a tag. `seed-content.yml` no longer needs `actions: write`.
 
 **What stays, and why.**
-- What a listener can already reach: `bespoke.html`, `bespoke-feed.xml`, `Deepdives.png`, `string-theory-kickoff.mp3`, the credits, and the episode's script, citations and notes in `podcasts/bespoke/`. The audio is on R2, not in the repo. `refresh-html-pages.yml` and `security-audit.yml` still cover the page.
+- What a listener can already reach: `bespoke.html`, `bespoke-feed.xml`, `Deepdives.png`, `string-theory-kickoff.mp3`, the credits, and the episode's script, citations and notes in `podcasts/bespoke/`. The audio is on R2 and `gh-pages`, not on `main`. `refresh-html-pages.yml` and `security-audit.yml` still cover the page.
 - `config/bespoke_hosts.json`. The daily show seeds each host's `bespoke_anchors` from it, so removing it would change Riley and Casey.
 - The seed `tag`, as a plain label. The producer's iOS Shortcut picks from `tags.txt` and sends the field, and GitHub refuses a `workflow_dispatch` carrying an input the workflow doesn't declare: dropping it would lose his seeds without a word.
 - The `config/bespoke_config.json` line in `evolution/tunables.yaml`. Only the producer edits that file, and a forbidden path with no file behind it does nothing.
