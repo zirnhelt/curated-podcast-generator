@@ -97,6 +97,7 @@ from gemini_tts import (
 from dedup_articles import deduplicate_articles, format_evolving_story_context, cluster_and_rescore_corpus, load_recent_citations
 import claim_check
 import cohere_enrichment
+import outside_grader
 # Territory confirmation for on-air nation names — see native_land.py.
 # Imported plainly rather than lazily: the module makes no network call
 # at import time and the check has to be reachable from the script stage.
@@ -605,6 +606,13 @@ def _log_api_call(service: str, unit: str, count: int) -> None:
         _api_cost_by_service[service] = _api_cost_by_service.get(service, 0.0) + usd
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     print(f"  [api] {ts} service={service} {unit}={count}")
+
+
+def _log_outside_grade(tokens: dict[str, int]) -> None:
+    """Meter the outside grader's call, priced on its input and output tokens."""
+    _log_api_call("openai-grader", "tokens", tokens["input"] + tokens["output"])
+    _api_cost_by_service["openai-grader"] = (
+        _api_cost_by_service.get("openai-grader", 0.0) + outside_grader.usd(tokens))
 
 
 # USD per million tokens (input, output, cache read), first-party list prices
@@ -14934,17 +14942,20 @@ def _left_claim_rows(mismatches: list, rows: list) -> list[dict]:
             for m, row in zip(mismatches, rows) if row.get("outcome") == "left"]
 
 
-def record_left_claims(date_key: str, rows: list) -> int:
+def record_left_claims(date_key: str, rows: list, rel: str = CLAIMS_LEFT_FILE,
+                       what: str = "left claim(s)") -> int:
     """Write the night's left claims to curator-data's `CLAIMS_LEFT_FILE`; returns how many.
+
+    The outside grader's private lines are kept the same way, in their own file (`rel`).
 
     Only under `CURATOR_DATA_DIR`: unset, the private path resolves into this public
     repo, so nothing is written. A re-run replaces its own date; older than
     `CLAIMS_LEFT_KEEP_DAYS` is dropped. The log carries the count, never the text.
     """
     if not os.environ.get(DATA_DIR_ENV):
-        print("   🔒 Left claims not recorded: no private data checkout")
+        print(f"   🔒 {len(rows)} {what} not recorded: no private data checkout")
         return 0
-    path = private_path(CLAIMS_LEFT_FILE)
+    path = private_path(rel)
     try:
         data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (OSError, ValueError):
@@ -14956,7 +14967,7 @@ def record_left_claims(date_key: str, rows: list) -> int:
     data[date_key] = rows
     path.parent.mkdir(parents=True, exist_ok=True)
     _atomic_write_json(path, dict(sorted(data.items())))
-    print(f"   🔒 {len(rows)} left claim(s) recorded privately")
+    print(f"   🔒 {len(rows)} {what} recorded privately")
     return len(rows)
 
 
@@ -15071,6 +15082,38 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
         degrade("script/claim-check", f"{counts['left']} claim(s) aired without support "
                                       "(no usable rewrite, or the story's lead sentence)")
     return checked, counts
+
+
+def grade_outside(script: str, date_key: str, theme: str, articles: list, extra: str = "") -> dict | None:
+    """The outside grader's row for tonight's script, recorded, or None. Never raises.
+
+    `articles` are what the claim check read, so the grader judges fidelity on the text the
+    writer had; `extra` is the background. Listener mail and the producer's seeds stay out of
+    it: this call goes to OpenAI. Every failure degrades and the night has no outside score. A
+    billing wall is no exception (no `_abort_if_billing_wall`): the script is already saved,
+    and the render checks its own voice.
+    """
+    name = "script/outside-grade"
+    client = get_openai_client()
+    if not client:
+        degrade(name, "no outside score: no OpenAI client")
+        return None
+    sources = "\n\n".join(
+        f"{s.outlet}: {s.title}\n{s.text.strip()[:CLAIM_SOURCE_CHARS]}" for s in map(_claim_story, articles))
+    try:
+        reply, tokens = outside_grader.ask(
+            script, theme, f"{sources}\n\n[BACKGROUND]\n{extra[:CLAIM_EXTRA_CHARS]}", client)
+        _log_outside_grade(tokens)
+        graded = outside_grader.parse_grade(reply, script)
+        row = outside_grader.record(date_key, theme, graded)
+        private = outside_grader.split_private(graded)[1]
+        if private:
+            record_left_claims(date_key, private, outside_grader.PRIVATE_FILE, "outside-grade line(s)")
+    except Exception as e:
+        degrade(name, f"no outside score: {type(e).__name__}: {str(e)[:160]}")
+        return None
+    print(f"🧑‍⚖️ Outside grade: {row['overall']:.2f} ({row['model']})")
+    return row
 
 
 def _report_cohere_degradations(name: str) -> None:
@@ -18244,6 +18287,14 @@ def run_script_stage() -> tuple[str, str] | None:
             _ledger = update_phrase_ledger(script, date_key)
             _burned = len(_ledger.get('burned', {}))
             print(f"📓 Phrase ledger updated — {_burned} phrase(s) currently burned")
+
+        with segment("script/outside-grade", critical=False):
+            # Last, with everything above on disk: nothing waits on it. The claim check's
+            # background without the listener mail, which goes to no second company.
+            grade_outside(script, date_key, today_theme, news_articles + deep_dive_articles,
+                          "\n".join(str(t) for t in (
+                              brave_context, additional_research, *_POLISH_FINDINGS,
+                              anchor_block_for_polish, evolving_context, psa_info, twit_items) if t))
     else:
         print(f"🔄 Script already exists, reusing: {script_filename}")
 

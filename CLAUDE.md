@@ -206,7 +206,7 @@ Tuning changes inside a defined envelope merge on their own, are measured, and r
 
 | Rule file (`.claude/rules/`) | Loads when you touch | Decision record |
 |---|---|---|
-| `operations.md` | `podcast_generator.py`, `episode_review.py`, `config_loader.py`, `.github/`, `cloudflare/` | [operations.md](docs/decisions/operations.md) |
+| `operations.md` | `podcast_generator.py`, `episode_review.py`, `outside_grader.py`, `config_loader.py`, `.github/`, `cloudflare/` | [operations.md](docs/decisions/operations.md) |
 | `curation.md` | `podcast_generator.py`, `dedup_articles.py`, `claim_check.py`, `cohere_enrichment.py`, theme/cycle/feed config | [curation.md](docs/decisions/curation.md) |
 | `editorial-voice.md` | `podcast_generator.py`, `weekly_anchor.py`, `native_land.py`, `email_ingest.py`, `standing_notes.py`, prompt/host/tell config | [editorial-voice.md](docs/decisions/editorial-voice.md) |
 | `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `pronunciations.json` | [chirp-tts.md](docs/decisions/chirp-tts.md), [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |

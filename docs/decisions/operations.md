@@ -909,3 +909,19 @@ The 12-27 episode shipped at 1:24 AM, then "Check the Sunday Meta Moment aired",
 ## The branch cleanup deletes only finished work (2026-12-27)
 
 "Cleanup Merged Branches" never asked whether a branch was merged: its daily scan deleted every `claude/*` branch without an open PR. On 12-27 it deleted an unmerged branch under three minutes after its push; the commit survived only in the session's container. The scan now deletes a branch that adds nothing to `main`, or whose tip is the head of a closed PR (squash merges never look merged to git). Anything else, a failed lookup included, is kept with a notice. The cost is that abandoned branches with no PR stay until someone deletes them.
+
+## A second grader from outside, beside Haiku's (2026-12-31, the producer's request)
+
+Haiku writes the script and Haiku grades it. Over the first 27 graded nights the grade hardly moved: show_values was 4 on 26, mission on 25, host_differentiation on 22. source_fidelity was scored without the sources. The producer asked for the script to be graded outside, and approved a second grader shown beside Haiku's rather than replacing it.
+
+`outside_grader.py` asks `gpt-6-luna` for the same six scores and, for any at 3 or lower, the script line behind it. A quote that is not in the script is blanked.
+
+**Why the script stage and not the review job.** The writer worked from page text of up to 8,000 characters a story. Only 200-character summaries reach the citations, and judging fidelity on those would call true claims invented. Keeping the full text for the review job would mean committing other outlets' articles, or uploading them as an artifact of a public repo. In the script stage the text is already in memory, the claim check has just read it, and the OpenAI key is there. The call is the stage's last step, after every file is written, with one try and a 90-second limit.
+
+**What stays private.** The review is public, and the claim check never publishes a claim it doubts. The line behind a low source_fidelity score follows that rule: it goes to curator-data (`podcasts/outside_grade_lines.json`, 90 days) and the page says so. Lines behind the other five are shown.
+
+**What it is not sent.** Listener mail and the producer's seeds, which the claim check does read: they would be going to a second company. The prompt tells it not to mark the script down for listener mail.
+
+**Haiku stays in charge.** The evolution policy's undo rule rests on the Haiku series, so the outside scores live in their own file and feed nothing. The two-week comparison counts only nights on which Haiku also had the sources: rows with `grader_version` 2 or later, which PR #707 adds. Until then the page shows both scores and counts no night. After 14 the page says it is time to pick, with each grader's averages and how often they differed per dimension.
+
+**Cost.** About 40K tokens in and 1K out: half a cent a night, $0.15 a month. The prepaid balance estimate now counts every `openai-*` service, not only TTS.

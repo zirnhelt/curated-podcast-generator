@@ -223,7 +223,8 @@ jobs:
         # 20 of these minutes can be the polish batch wait (BATCH_POLL_TIMEOUT).
         timeout-minutes: 45
         env:
-          # Only for the TTS preflight: is the fallback alive if Chirp is not?
+          # The TTS preflight (is the fallback alive if Chirp is not?) and the outside
+          # grade at the end of the stage (outside_grader.py).
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
@@ -366,6 +367,7 @@ jobs:
           paths: |
             podcasts/podcast_script_*.txt
             podcasts/citations_*.json
+            podcasts/outside_grades.jsonl
             podcasts/episode_memory.json
             podcasts/host_personality_memory.json
             podcasts/debate_memory.json
@@ -389,6 +391,7 @@ jobs:
           paths: |
             podcasts/email_queue.json
             podcasts/claims_left.json
+            podcasts/outside_grade_lines.json
 
       # The audio half is three steps, not one. They fail for different reasons
       # — back-catalogue TTS, today's TTS, and publishing surfaces (R2
