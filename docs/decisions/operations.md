@@ -932,8 +932,10 @@ The bespoke show ("Deep Dives") published one long-form debate episode, on 2026-
 
 **What went.** `generate_bespoke.py`, its workflow, its settings (`config/bespoke_config.json`), its debate memory, the three theme cuts only it mixed in (`bespoke-theme-*.mp3`), and the trigger in `seed.py` and `seed-content.yml` that started it once three pending seeds shared a tag. `seed-content.yml` no longer needs `actions: write`.
 
+**The web page went too, the same day and on the producer's word.** `bespoke.html`, its credits block in `config/credits.json`, and its lines in `refresh-html-pages.yml` and `security-audit.yml` are gone. No other page linked to it, and it held the site's only link to the feed. Deleting it from `main` leaves the live copies up (`gh-pages` deploys keep old files, and nothing prunes R2), so `take-down-bespoke-page.yml` removes both, once, when it lands on `main`. Delete that workflow after it has run.
+
 **What stays, and why.**
-- What a listener can already reach: `bespoke.html`, `bespoke-feed.xml`, `Deepdives.png`, `string-theory-kickoff.mp3`, the credits, and the episode's script, citations and notes in `podcasts/bespoke/`. The audio is on R2 and `gh-pages`, not on `main`. `refresh-html-pages.yml` and `security-audit.yml` still cover the page.
+- The March episode for anyone subscribed: `bespoke-feed.xml`, its cover `Deepdives.png`, its audio (on R2 and `gh-pages`, not on `main`), and its script, citations and notes in `podcasts/bespoke/`. The full theme song and its credit lines stay with it.
 - `config/bespoke_hosts.json`. The daily show seeds each host's `bespoke_anchors` from it, so removing it would change Riley and Casey.
 - The seed `tag`, as a plain label. The producer's iOS Shortcut picks from `tags.txt` and sends the field, and GitHub refuses a `workflow_dispatch` carrying an input the workflow doesn't declare: dropping it would lose his seeds without a word.
 - The `config/bespoke_config.json` line in `evolution/tunables.yaml`. Only the producer edits that file, and a forbidden path with no file behind it does nothing.
