@@ -218,7 +218,11 @@ class Evidence:
         if claim.kind == "quote":
             return f" {claim.key[0]} " in self._flat
         if claim.kind == "name":
-            return all(self._has_word(w) for w in claim.key)
+            # An outlet that arrives as its domain (lethbridgeherald.com, thetyee.ca) is one
+            # word in the source: its name's words, run together, are that word (2026-12-31).
+            joined = "".join(claim.key)
+            return (all(self._has_word(w) for w in claim.key)
+                    or (len(claim.key) > 1 or len(joined) > 3) and not {joined, f"the{joined}"}.isdisjoint(self._words))
         value, unit = claim.key
         pool = {v for v, u in self._typed if u == unit} if unit else self._values
         if value in pool:

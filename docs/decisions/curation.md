@@ -1424,3 +1424,11 @@ the show told and "Indian Democracy Isn't Dead After All".
 - An inquest whose headline scores as the day's own theme is still kept, as before.
 - Crime is filtered upstream first (`super-rss-feed` → `excluded_content`). "Behind bars" is missing
   there; here it is only the last gate.
+
+## An outlet credited by name matches its domain (2026-12-31)
+
+The night's one left claim (`script/claim-check`, the roadmap item seen on 3 nights) was read in the new private log (`claims_left.json`). It was a roundup sentence crediting the Lethbridge Herald with two other outlets for the story. The story's outlet arrived as `lethbridgeherald.com`, so the story's evidence held the single word `lethbridgeherald` and no `lethbridge` or `herald`. The two other outlets matched through the Kagi cluster's text, the judge's rewrite was refused (`fix_rejected`), and a correct credit aired counted as unsupported.
+
+`Evidence.supports` now accepts a name whose words, run together with or without a leading "the", are one word of the source: `lethbridgeherald.com`, `straitstimes.com`, `thetyee.ca`. A single word needs more than three letters. A different outlet ("Calgary Herald") still misses.
+
+Across November and December the hosts credited a domain-only outlet by name on 15 nights (The Guardian, Dagens Lantbruk, Global News, Farm Progress and others). Each credit went to the judge as unsupported, where it could be cleared, cut or left. It is local Python only, with fewer claims sent to the judge.
