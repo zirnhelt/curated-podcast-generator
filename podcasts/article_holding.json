@@ -166,50 +166,6 @@
     "target_focus_name": "Language & Culture",
     "status": "aired_early"
   },
-  "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust": {
-    "article": {
-      "id": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
-      "title": "[The Verge] FTC and DOJ say that reverse acquihires need to go through antitrust review",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theverge.com%2Fpolicy%2F1059671%2Fftc-doj-reverse-acquihires-antitrust\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nDeals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\" saying that the deals still need to be reported [\u2026]",
-      "summary": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\"",
-      "_excerpt": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\" saying that the deals still need to be reported [\u2026]",
-      "date_published": "2026-12-18T22:37:33+00:00",
-      "authors": [
-        {
-          "name": "The Verge",
-          "url": "https://www.theverge.com"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 76,
-      "_theme_score_raw": 22,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 69,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "Apple News",
-      "_boosted_score": 65
-    },
-    "held_date": "2026-12-23",
-    "target_date": "2026-12-30",
-    "target_weekday": 2,
-    "target_focus_slug": "homestead-offgrid",
-    "target_focus_name": "Homestead & Off-Grid Tech",
-    "status": "released",
-    "release_date": "2026-12-30"
-  },
   "https://www.realagriculture.com/2026/12/a-2026-recap-record-demand-and-anne-wasko-signs-off-beef-market-update/": {
     "article": {
       "id": "https://www.realagriculture.com/2026/12/a-2026-recap-record-demand-and-anne-wasko-signs-off-beef-market-update/",
@@ -427,57 +383,12 @@
     "target_focus_name": "Digital Life & Security",
     "status": "held"
   },
-  "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html": {
-    "article": {
-      "id": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
-      "url": "https://www.nytimes.com/2026/12/23/business/spacex-starlink-ukraine-drones.html",
-      "title": "[NYT Business] SpaceX Says It Throttled Starlink in Ukraine Over Drone Use",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfd4\ufe0f <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.nytimes.com%2F2026%2F12%2F23%2Fbusiness%2Fspacex-starlink-ukraine-drones.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nElon Musk\u2019s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
-      "summary": "Elon Musk\u2019s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
-      "_excerpt": "Elon Musk\u2019s rocket company acknowledged it set limits on Ukrainian use of its satellite internet after discovering the service was being used to deploy military drones.",
-      "date_published": "2026-12-23T22:02:22+00:00",
-      "authors": [
-        {
-          "name": "NYT Business",
-          "url": "https://www.nytimes.com/section/business"
-        }
-      ],
-      "ai_score": 63,
-      "_quality": 0,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 78,
-      "_theme_score_raw": 8,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 55,
-      "_keyword_matches": 0,
-      "_category": "news",
-      "_source_category": "news",
-      "_is_bonus": true,
-      "_niche": false,
-      "_thin_body": true,
-      "image": "https://static01.nyt.com/images/2026/12/23/multimedia/23biz-spacex-ukraine-vgtw/23biz-spacex-ukraine-vgtw-mediumSquareAt3X.jpg",
-      "tags": [
-        "subscriber-access"
-      ],
-      "_subscriber_access": "New York Times",
-      "_boosted_score": 63
-    },
-    "held_date": "2026-12-26",
-    "target_date": "2026-12-30",
-    "target_weekday": 2,
-    "target_focus_slug": "homestead-offgrid",
-    "target_focus_name": "Homestead & Off-Grid Tech",
-    "status": "released",
-    "release_date": "2026-12-30"
-  },
   "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html": {
     "article": {
       "id": "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html",
       "url": "https://english.elpais.com/climate/2026-12-10/warmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html",
       "title": "[english.elpais.com] Copernicus says November was first month more than 2\u00b0C above pre-industrial levels",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udfa8 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fenglish.elpais.com%2Fclimate%2F2026-12-10%2Fwarmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period.\n\nCopernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70%. Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fenglish.elpais.com%2Fclimate%2F2026-12-10%2Fwarmest-november-on-record-is-setting-the-stage-for-2026-to-end-on-a-milestone-note.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nThe European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period.\n\nCopernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70%. Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027.",
       "summary": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally",
       "_excerpt": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period (eureporter.co, aljazeera.com). Copernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70% (eureporter.co, elpais.com). Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027 (eureporter.co). Daily readings: Global temperatures reached or exceeded 2\u00b0C above pre-industrial levels on 15 days in November, including 12 consecutive days from Nov. 19 to 30; the daily anomaly peaked at 2.30\u00b0C on Nov. 28 (eureporter.co, fishfocus.co.uk). Ocean records: Global sea-surface temperature averaged 20.92\u00b0C, 0.77\u00b0C above the 1991\u20132020 average; the Ni\u00f1o 3.4 region\u2019s anomaly reached 3.30\u00b0C, its highest in the ERA5 dataset (eureporter.co, stiripesurse.ro). Europe's contrast: European land areas recorded their 15th-warmest November at 0.70\u00b0C above the 1991\u20132020 average, with colder-than-average conditions in much of central and northern Europe but warmth in the Mediterranean and northeast (eureporter.co, fishfocus.co.uk). River disruption: Below-average river flows persisted across central and eastern Europe despite some improvement from October, and record-low levels on major rivers disrupted navigation (eureporter.co, fishfocus.co.uk).",
       "date_published": "2026-12-10T11:26:20+00:00",
@@ -491,11 +402,11 @@
       "_quality": 70,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 33,
-      "_theme_score_raw": 4,
+      "_theme_score": 53,
+      "_theme_score_raw": 3,
       "_kite_sources": 13,
       "_kite_context": "Perspective: European Commission: Timo Pesonen, director-general for defence industry and space, argued that the EU should continue investing in Copernicus infrastructure and said open, independent climate data help societies respond to change (today.it, eureporter.co). (Today.it)\nPerspective: Climate scientists and campaigners: Scientists and campaigners expressed concern that the annual U.N. climate negotiations ended without a political agreement, leaving too little action to curb human-caused warming (ebc.com.br, aljazeera.com). (Ag\u00eancia Brasil)\nQuote: \"This exceptionally strong El Ni\u00f1o contributing to this warmth will come and go, but the underlying, human-induced warming trend will persist, and these exceedances will become more frequent.\" (Carlo Buontempo, director of the Copernicus Climate Change Service, EU Reporter)\nTimeline: June 2026: El Ni\u00f1o began, with conditions expected to persist into spring (elpais.com)\nTimeline: 19 November 2026: Global daily temperatures began a 12-day run above 2\u00b0C (eureporter.co)\nTimeline: 28 November 2026: Daily global temperature anomaly reached 2.30\u00b0C, November's highest (eureporter.co)\nTimeline: 10 December 2026: Copernicus published its November climate assessment (stiripesurse.ro, eureporter.co)",
-      "_composite_podcast": 36,
+      "_composite_podcast": 54,
       "_keyword_matches": 0,
       "_category": "climate",
       "_source_category": "climate",
@@ -503,14 +414,14 @@
       "_niche": false,
       "image": "https://kagiproxy.com/img/Mi1H-uY-2blUvD7SKcrASKFPhm9WQH8ZkXvc3WaI9VfaW-R9X1lxnbDql5qlaAF620yRE6KioaUQmSgAs8w18VmRnMIZSrE993aq8vxxWzA6U1iiFBw04FldkFnejfXRf9ZJeCklYEj2hnQFzKV2oVAPWmLrkfWGJHfU0Xo3fp6CmUQ0M9EuZzyUFxNCKZo98-jPXwD-HX1n7o25NYPoPh8uNzPqG4Olky46Cv0",
       "_cross_theme": {
-        "day": "saturday",
-        "label": "Cariboo Local Affairs",
-        "shown_at": "2026-12-26T06:08:16.678776+00:00"
+        "day": "monday",
+        "label": "Arts, Culture & Digital Storytelling",
+        "shown_at": "2026-12-28T06:08:59.797704+00:00"
       },
       "_boosted_score": 47,
       "_body": "The European Union\u2019s Copernicus Climate Change Service said November 2026 was the first month on record with global average temperatures more than 2\u00b0C above pre-industrial levels, at 2.05\u00b0C. The monthly reading does not mean the Paris Agreement\u2019s long-term temperature threshold has been formally crossed; that target is assessed over a longer period (eureporter.co, aljazeera.com). Copernicus said human-caused warming and an exceptionally strong El Ni\u00f1o contributed to the record. With 11 months of data, 2026 ranks as the second-warmest year on record. The service puts the chance that it will equal or exceed the warmest year, 2024, at more than 70% (eureporter.co, elpais.com). Copernicus plans to publish its annual climate highlights for 2026 on Jan. 14, 2027 (eureporter.co). Daily readings: Global temperatures reached or exceeded 2\u00b0C above pre-industrial levels on 15 days in November, including 12 consecutive days from Nov. 19 to 30; the daily anomaly peaked at 2.30\u00b0C on Nov. 28 (eureporter.co, fishfocus.co.uk). Ocean records: Global sea-surface temperature averaged 20.92\u00b0C, 0.77\u00b0C above the 1991\u20132020 average; the Ni\u00f1o 3.4 region\u2019s anomaly reached 3.30\u00b0C, its highest in the ERA5 dataset (eureporter.co, stiripesurse.ro). Europe's contrast: European land areas recorded their 15th-warmest November at 0.70\u00b0C above the 1991\u20132020 average, with colder-than-average conditions in much of central and northern Europe but warmth in the Mediterranean and northeast (eureporter.co, fishfocus.co.uk). River disruption: Below-average river flows persisted across central and eastern Europe despite some improvement from October, and record-low levels on major rivers disrupted navigation (eureporter.co, fishfocus.co.uk)."
     },
-    "held_date": "2026-12-28",
+    "held_date": "2026-12-31",
     "target_date": "2027-01-03",
     "target_weekday": 6,
     "target_focus_slug": "earth-systems",
@@ -678,54 +589,15 @@
     "target_weekday": 3,
     "target_focus_slug": "guardians-stewardship",
     "target_focus_name": "Guardians & Land Stewardship",
-    "status": "held"
-  },
-  "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest": {
-    "article": {
-      "id": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
-      "url": "https://www.theguardian.com/society/2026/dec/12/amazonian-fire-brigade-fighting-rainforest",
-      "title": "[theguardian.com] Amazon volunteer brigade battles five-kilometer fire as drought worsens",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.theguardian.com%2Fsociety%2F2026%2Fdec%2F12%2Famazonian-fire-brigade-fighting-rainforest\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nVolunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency. The brigade\u2019s 21 core volunteers work with government firefighters and rangers to protect 1.2 million hectares, while Indigenous and riverine communities have formed 12 additional brigades in the lower Tapaj\u00f3s region in recent years.\n\nThe report links worsening fire conditions to land clearing, global warming, prolonged dry seasons and this year\u2019s record-breaking El Ni\u00f1o; firefighter Daniel Gutierrez Govino said there had been no rain since July. Brazil\u2019s environment minister reported 3,000 fires nationwide last month, nearly half in Amazonian states, as the government deployed more than 600 personnel, bulldozers and 18 aircraft.",
-      "summary": "Volunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency. The brigade\u2019s 21 core volunteers work with government firefighters and rangers",
-      "_excerpt": "Volunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency (theguardian.com). The brigade\u2019s 21 core volunteers work with government firefighters and rangers to protect 1.2 million hectares, while Indigenous and riverine communities have formed 12 additional brigades in the lower Tapaj\u00f3s region in recent years (theguardian.com). The report links worsening fire conditions to land clearing, global warming, prolonged dry seasons and this year\u2019s record-breaking El Ni\u00f1o; firefighter Daniel Gutierrez Govino said there had been no rain since July (theguardian.com). Brazil\u2019s environment minister reported 3,000 fires nationwide last month, nearly half in Amazonian states, as the government deployed more than 600 personnel, bulldozers and 18 aircraft (theguardian.com). Rapid response: Community brigades can reach fires before public authorities, which sometimes take two days to arrive, Govino said (theguardian.com). Fire prevention: Outside fire season, brigade members work with federal environmental authorities on a fire boat tour, teaching riverine communities how to manage fires used to clear fields and burn rubbish (theguardian.com). Fire monitoring: Even after flames are extinguished, embers can reignite in a breeze, so firefighters need to monitor burnt areas for several days (theguardian.com).",
-      "date_published": "2026-12-12T07:00:29+00:00",
-      "authors": [
-        {
-          "name": "theguardian.com",
-          "url": "https://www.theguardian.com"
-        }
-      ],
-      "ai_score": 36,
-      "_quality": 60,
-      "_relevance": 0,
-      "_local": 0,
-      "_theme_score": 53,
-      "_theme_score_raw": 6,
-      "_kite_sources": 2,
-      "_kite_context": "Where: Alter do Ch\u00e3o, Par\u00e1, Brazil\nPerspective: Global Greengrants Fund UK: Executive director Dr Nisha Owen said Amazon communities should not also have to fight for resources to protect forests. The fund plans to support the Alter do Ch\u00e3o brigade with money from a charity appeal (theguardian.com). (The Guardian)\nQuote: \"The humid forest should not be burning.\" (Erika Berenguer, forest expert at Oxford University and Lancaster University, The Guardian)",
-      "_composite_podcast": 46,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": "https://kagiproxy.com/img/lOM2IHfe8x5HUzXv2fk1viNlZ-SZon5d24p7fE0vV2_feSMho_Gxy_2vFUVfr5hmoZb4I6Rr7umWilgFGpAsrMIla1W8t2JpWbBuHEEH_9oouvWjp7aOXLtEMX1qTZP2V6OCcbY4r8yN5ASNuCOGhdPUNJL0hBvyjgnZPk8q4UuH6oAMO14epwynZ1Y8s9DJgjJmnErmDTGf3ZBcDvXpKlE4at2oe69XNXfBcR50zcjaU-w3EdBpLqqQBH62ZNycxywoB_9Y3gQlRNjuOET1",
-      "_boosted_score": 36,
-      "_body": "Volunteer firefighters are battling a blaze stretching about 5 kilometers across Brazil\u2019s Alter do Ch\u00e3o environmental protection area in Par\u00e1, where smoke recently prompted nearby Santar\u00e9m to declare a health emergency (theguardian.com). The brigade\u2019s 21 core volunteers work with government firefighters and rangers to protect 1.2 million hectares, while Indigenous and riverine communities have formed 12 additional brigades in the lower Tapaj\u00f3s region in recent years (theguardian.com). The report links worsening fire conditions to land clearing, global warming, prolonged dry seasons and this year\u2019s record-breaking El Ni\u00f1o; firefighter Daniel Gutierrez Govino said there had been no rain since July (theguardian.com). Brazil\u2019s environment minister reported 3,000 fires nationwide last month, nearly half in Amazonian states, as the government deployed more than 600 personnel, bulldozers and 18 aircraft (theguardian.com). Rapid response: Community brigades can reach fires before public authorities, which sometimes take two days to arrive, Govino said (theguardian.com). Fire prevention: Outside fire season, brigade members work with federal environmental authorities on a fire boat tour, teaching riverine communities how to manage fires used to clear fields and burn rubbish (theguardian.com). Fire monitoring: Even after flames are extinguished, embers can reignite in a breeze, so firefighters need to monitor burnt areas for several days (theguardian.com)."
-    },
-    "held_date": "2026-12-30",
-    "target_date": "2027-01-01",
-    "target_weekday": 4,
-    "target_focus_slug": "conservation-environment",
-    "target_focus_name": "Conservation & the Environment",
-    "status": "held"
+    "status": "released",
+    "release_date": "2026-12-31"
   },
   "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/": {
     "article": {
       "id": "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/",
       "url": "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/",
       "title": "[Small Farm Canada] Could Switchgrass Be a Good Fit for Your Small Farm?",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-switchgrass-be-a-good-fit-for-your-small-farm%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSwitchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fcould-switchgrass-be-a-good-fit-for-your-small-farm%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nSwitchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
       "summary": "Switchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
       "_excerpt": "Switchgrass remains a relatively small crop in Canada, but its versatility is attracting attention. From livestock bedding and biomass to erosion control and wildlife habitat, this perennial grass offers several potential advantages for small farm op",
       "date_published": "2026-12-30T05:00:00+00:00",
@@ -740,7 +612,7 @@
       "_relevance": 80,
       "_local": 15,
       "_theme_score": 73,
-      "_theme_score_raw": 22,
+      "_theme_score_raw": 4,
       "_kite_sources": 0,
       "_kite_context": "",
       "_composite_podcast": 45,
@@ -751,9 +623,14 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://www.smallfarmcanada.ca/downloads/5414/download/pexels-daniel-franco-25130847-6749961.jpg?cb=bc130cf7171f01c8ac794c1b997c1b00",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-30T06:09:49.253476+00:00"
+      },
       "_boosted_score": 63
     },
-    "held_date": "2026-12-30",
+    "held_date": "2026-12-31",
     "target_date": "2027-01-05",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
@@ -849,7 +726,7 @@
       "id": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
       "url": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
       "title": "[Small Farm Canada] More Grazing Land Without Buying More Land",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fmore-grazing-land-without-buying-more-land%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nLooking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.smallfarmcanada.ca%2Fnews%2Fmore-grazing-land-without-buying-more-land%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nLooking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
       "summary": "Looking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
       "_excerpt": "Looking for more grazing land without purchasing additional acreage? Community pastures across Canada offer small livestock producers access to shared grazing opportunities while supporting healthier grasslands and sustainable farm management.",
       "date_published": "2026-12-29T16:08:06+00:00",
@@ -863,11 +740,11 @@
       "_quality": 50,
       "_relevance": 78,
       "_local": 15,
-      "_theme_score": 64,
-      "_theme_score_raw": 12,
+      "_theme_score": 73,
+      "_theme_score_raw": 4,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 38,
+      "_composite_podcast": 44,
       "_keyword_matches": 0,
       "_category": "homestead",
       "_source_category": "homestead",
@@ -875,9 +752,14 @@
       "_niche": false,
       "_thin_body": true,
       "image": "https://www.smallfarmcanada.ca/downloads/5413/download/pexels-asemirski-23677216.jpg?cb=a585020aa50c4ec7124c6ccb68a6a88d",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-30T06:09:49.253476+00:00"
+      },
       "_boosted_score": 60
     },
-    "held_date": "2026-12-30",
+    "held_date": "2026-12-31",
     "target_date": "2027-01-05",
     "target_weekday": 1,
     "target_focus_slug": "agriculture-ranching",
@@ -922,6 +804,389 @@
     "target_weekday": 6,
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.mycariboonow.com/318329/news/weather/near-record-breaking-temperatures-in-the-quesnel-area/": {
+    "article": {
+      "id": "https://www.mycariboonow.com/318329/news/weather/near-record-breaking-temperatures-in-the-quesnel-area/",
+      "url": "https://www.mycariboonow.com/318329/news/weather/near-record-breaking-temperatures-in-the-quesnel-area/",
+      "title": "[My Cariboo Now] Near record breaking temperatures in the Quesnel area",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.mycariboonow.com%2F318329%2Fnews%2Fweather%2Fnear-record-breaking-temperatures-in-the-quesnel-area%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"\" class=\"attachment-large size-large wp-post-image\" height=\"522\" src=\"https://i0.wp.com/www.mycariboonow.com/wp-content/uploads/2026/12/warm-weather-in-quesnel.jpg?fit=696%2C522&amp;quality=89&amp;ssl=1\" width=\"696\"/>Environment and Climate Change Canada says Quesnel was almost in record territory on Monday (December 28) when it comes to how warm it got.</p>",
+      "summary": "Environment and Climate Change Canada says Quesnel was almost in record territory on Monday (December 28) when it comes to how warm it got.",
+      "_excerpt": "Environment and Climate Change Canada says Quesnel was almost in record territory on Monday (December 28) when it comes to how warm it got. The post Near record breaking temperatures in the Quesnel area appeared first on My Cariboo Now .",
+      "date_published": "2026-12-29T19:24:10+00:00",
+      "authors": [
+        {
+          "name": "My Cariboo Now",
+          "url": "https://www.mycariboonow.com"
+        }
+      ],
+      "ai_score": 85,
+      "_quality": 60,
+      "_relevance": 88,
+      "_local": 100,
+      "_theme_score": 80,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 84,
+      "_keyword_matches": 1,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": false,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 85,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "aired_early"
+  },
+  "https://wltribune.com/2026/12/29/williams-lake-endowment-fund-grows-to-over-664000/": {
+    "article": {
+      "id": "https://wltribune.com/2026/12/29/williams-lake-endowment-fund-grows-to-over-664000/",
+      "url": "https://wltribune.com/2026/12/29/williams-lake-endowment-fund-grows-to-over-664000/",
+      "title": "[Williams Lake Tribune] Williams Lake Endowment Fund grows to over $664,000",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwltribune.com%2F2026%2F12%2F29%2Fwilliams-lake-endowment-fund-grows-to-over-664000%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nWilliams Lake city council will be further deliberating on what it will annually allocate into the Williams Lake Endowment Fund that since its establishment has grown to more than $664,000. The Endowment Fund, according to the city\u2019s manager of economic development, Beth Veenkamp, was established by the city in 2021 under the umbrella of the Prince George Community Foundation. Its purpose is to establish a long-term retractable community investment fund that would remain under city control to benefit future generations, and once sufficiently established provide annual support to community",
+      "summary": "Williams Lake city council will be further deliberating on what it will annually allocate into the Williams Lake Endowment Fund that since its establishment has grown to more than $664,000. The Endowment Fund, according to the city\u2019s manager of economic development, Beth Veenkamp, was established",
+      "_excerpt": "Williams Lake city council will be further deliberating on what it will annually allocate into the Williams Lake Endowment Fund that since its establishment has grown to more than $664,000. The Endowment Fund, according to the city\u2019s manager of economic development, Beth Veenkamp, was established by the city in 2021 under the umbrella of the Prince George Community Foundation. Its purpose is to establish a long-term retractable community investment fund that would remain under city control to benefit future generations, and once sufficiently established provide annual support to community organizations, programs and capital projects. As of Aug. 31, 2026, the fund, combined with investment growth and additional donations from local residents, businesses and community supporters, had grown to $634,419. \u201cSince then we\u2019ve had a $25,000 corporate donation as well as a $5,000 private donation that just came in two days ago,\u201d Veenkamp said at a Dec. 15. regular city council meeting, with Mayor Surinderpal Rathor calling it an excellent job approaching now close to $700,000. When established, council committed to investing $50,000 annually from the city\u2019s share of Williams Lake Community Forest dividends which was matched through the the Northern Development Initiative Trust and supplemented by a private $50,000 donation. In 2022, Veenkamp noted the same private donor contributed an additional $50,000. Council reaffirmed its commitment in late 2023 to contribute $50,000 from Community Forest shareholder dividends and made subsequent contributions in 2024, 2025 and 2026. \u201cI think we want to continue to contribute,\u201d said Coun. Scott Nelson. \u201cWe don\u2019t just know how much at this point in time.\u201d Nelson\u2019s motion to refer the recommendation council determine an annual amount to allocate as an investment into the Endowment Fund to the finance committee for further discussion was unanimously endorsed. In her report, Veenkamp further noted when the fund was originally established",
+      "date_published": "2026-12-30T06:04:06.814735+00:00",
+      "authors": [
+        {
+          "name": "Williams Lake Tribune",
+          "url": "https://wltribune.com"
+        }
+      ],
+      "ai_score": 88,
+      "_quality": 75,
+      "_relevance": 88,
+      "_local": 100,
+      "_theme_score": 80,
+      "_theme_score_raw": 5,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 86,
+      "_keyword_matches": 0,
+      "_category": "local",
+      "_source_category": "local",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Williams Lake Tribune",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-30T06:09:49.253476+00:00"
+      },
+      "_boosted_score": 88,
+      "_no_deep_dive": true
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-21",
+    "target_weekday": 3,
+    "target_focus_slug": "economic-development",
+    "target_focus_name": "Economic Development",
+    "status": "aired_early"
+  },
+  "https://www.realagriculture.com/2026/12/with-alto-train-bearing-down-karine-bercier-fights-for-her-farm-and-landowner-rights/": {
+    "article": {
+      "id": "https://www.realagriculture.com/2026/12/with-alto-train-bearing-down-karine-bercier-fights-for-her-farm-and-landowner-rights/",
+      "url": "https://www.realagriculture.com/2026/12/with-alto-train-bearing-down-karine-bercier-fights-for-her-farm-and-landowner-rights/",
+      "title": "[RealAgriculture] With Alto train bearing down, Karine Bercier fights for her farm and landowner rights",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.realagriculture.com%2F2026%2F12%2Fwith-alto-train-bearing-down-karine-bercier-fights-for-her-farm-and-landowner-rights%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nFor St. Isidore, Ont., farmer Karine Bercier, the impact of the proposed Alto high-speed rail line from Quebec City to Toronto extends well beyond the farmland that will be lost to the project. Bercier and her family operate a 3,000-acre cash crop farm and a seed cleaning business that cleans, treats, bags and distributes seed... Read More",
+      "summary": "For St. Isidore, Ont., farmer Karine Bercier, the impact of the proposed Alto high-speed rail line from Quebec City to Toronto extends well beyond the farmland that will be lost to the project. Bercier and her family operate a 3,000-acre cash crop farm and a seed cleaning business that cleans,",
+      "_excerpt": "For St. Isidore, Ont., farmer Karine Bercier, the impact of the proposed Alto high-speed rail line from Quebec City to Toronto extends well beyond the farmland that will be lost to the project. Bercier and her family operate a 3,000-acre cash crop farm and a seed cleaning business that cleans, treats, bags and distributes seed... Read More",
+      "date_published": "2026-12-22T14:26:11+00:00",
+      "authors": [
+        {
+          "name": "RealAgriculture",
+          "url": "https://www.realagriculture.com"
+        }
+      ],
+      "ai_score": 55,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 92,
+      "_theme_score_raw": 12,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 79,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_cross_theme": {
+        "day": "tuesday",
+        "label": "Working Lands & Industry",
+        "shown_at": "2026-12-29T06:10:50.698411+00:00"
+      },
+      "_boosted_score": 55
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-05",
+    "target_weekday": 1,
+    "target_focus_slug": "agriculture-ranching",
+    "target_focus_name": "Agriculture & Ranching",
+    "status": "held"
+  },
+  "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/": {
+    "article": {
+      "id": "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
+      "url": "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
+      "title": "[New Atlas] New process unlocks more value out of wood waste",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fmaterials%2Fborate-assisted-fractionation-lignin-wood%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Wood chips, lignin (brown powder) and pulp illustrate how a new process could help pulp mills produce valuable chemicals and materials alongside paper\" src=\"https://assets.newatlas.com/dims4/default/5de01bb/2147483647/strip/true/crop/7728x5152+0+0/resize/1440x960!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F02%2F9e%2F37b94b474b30b3f9f831dfd51ca8%2Ffes30685.jpg\"/><p>Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood.</p><p><a href=\"https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/materials/\">Materials</a>, <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/epfl/\" rel=\"tag\">EPFL</a>, <a href=\"https://newatlas.com/tag/university-of-british-columbia/\" rel=\"tag\">University of British Columbia</a>, <a href=\"https://newatlas.com/tag/wood/\" rel=\"tag\">Wood</a></p></p>",
+      "summary": "Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood. Continue Reading Category: Materials , Engineering Tags: EPFL",
+      "_excerpt": "Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood. Continue Reading Category: Materials , Engineering Tags: EPFL , University of British Columbia , Wood",
+      "date_published": "2026-12-31T03:56:06+00:00",
+      "authors": [
+        {
+          "name": "New Atlas",
+          "url": "https://newatlas.com"
+        }
+      ],
+      "ai_score": 60,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 73,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 67,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 60
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-11",
+    "target_weekday": 0,
+    "target_focus_slug": "words-journalism",
+    "target_focus_name": "Books, Libraries & Podcasting",
+    "status": "held"
+  },
+  "https://www.piquenewsmagazine.com/environment/bcs-extreme-weather-fuelled-by-both-el-nino-and-climate-change-report-13183138": {
+    "article": {
+      "id": "https://www.piquenewsmagazine.com/environment/bcs-extreme-weather-fuelled-by-both-el-nino-and-climate-change-report-13183138",
+      "url": "https://www.piquenewsmagazine.com/environment/bcs-extreme-weather-fuelled-by-both-el-nino-and-climate-change-report-13183138",
+      "title": "[Pique Newsmagazine] B.C.'s extreme weather fuelled by both El Ni\u00f1o and climate change: report",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.piquenewsmagazine.com%2Fenvironment%2Fbcs-extreme-weather-fuelled-by-both-el-nino-and-climate-change-report-13183138\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA new report says climate change drove four in five studied extreme weather events in 2026, amplifying a record-breaking El Ni\u00f1o",
+      "summary": "A new report says climate change drove four in five studied extreme weather events in 2026, amplifying a record-breaking El Ni\u00f1o",
+      "_excerpt": "A new report says climate change drove four in five studied extreme weather events in 2026, amplifying a record-breaking El Ni\u00f1o",
+      "date_published": "2026-12-30T23:30:00+00:00",
+      "authors": [
+        {
+          "name": "Pique Newsmagazine",
+          "url": "https://www.piquenewsmagazine.com"
+        }
+      ],
+      "ai_score": 74,
+      "_quality": 70,
+      "_relevance": 80,
+      "_local": 60,
+      "_theme_score": 84,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 63,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": "https://www.vmcdn.ca/f/files/via/images/weather/tree-down-bc-hyrdro-2021-storm-season-power-outages.jpg;w=960",
+      "_boosted_score": 74
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/": {
+    "article": {
+      "id": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+      "url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026/",
+      "title": "[MIT Technology Review] Here are the climate highs and lows of 2026",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.technologyreview.com%2F2026%2F12%2F30%2F1153957%2Fclimate-good-news-bad-news-2026%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nCovering climate change in any given year requires making sense of a mishmash of advances and setbacks. We\u2019re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts. But 2026 was a particularly whiplash-inducing year. Renewable power smashed records around the world, and support for climate action is growing in\u2026",
+      "summary": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We\u2019re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts. But 2026 was a particularly whiplash-inducing year. Renewable",
+      "_excerpt": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We\u2019re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts. But 2026 was a particularly whiplash-inducing year. Renewable power smashed records around the world, and support for climate action is growing in\u2026",
+      "date_published": "2026-12-30T10:00:00+00:00",
+      "authors": [
+        {
+          "name": "MIT Technology Review",
+          "url": "https://www.technologyreview.com"
+        }
+      ],
+      "ai_score": 58,
+      "_quality": 78,
+      "_relevance": 70,
+      "_local": 0,
+      "_theme_score": 53,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 57,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 58
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/": {
+    "article": {
+      "id": "https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/",
+      "url": "https://www.scientificamerican.com/article/el-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast/",
+      "title": "[Scientific American] El Ni\u00f1o is causing Earth\u2019s CO2 levels to rise twice as fast",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fel-nino-is-causing-earths-co2-levels-to-rise-twice-as-fast%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Drought and wildfires are releasing massive amounts of greenhouse gases into the atmosphere</p>",
+      "summary": "Drought and wildfires are releasing massive amounts of greenhouse gases into the atmosphere",
+      "_excerpt": "Drought and wildfires are releasing massive amounts of greenhouse gases into the atmosphere",
+      "date_published": "2026-12-09T11:30:00+00:00",
+      "authors": [
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com"
+        }
+      ],
+      "ai_score": 50,
+      "_quality": 83,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 73,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 54,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "_boosted_score": 50
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/": {
+    "article": {
+      "id": "https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/",
+      "url": "https://www.scientificamerican.com/article/november-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming/",
+      "title": "[Scientific American] November just \u2018shattered\u2019 another dire temperature record\u2014the first month above 2 degrees C of warming",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.scientificamerican.com%2Farticle%2Fnovember-just-shattered-another-dire-temperature-record-the-first-month-above-2-degrees-c-of-warming%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>The planet has surpassed two degrees Celsius above preindustrial levels for the first time on record, a milestone driven by El Ni\u00f1o</p>",
+      "summary": "The planet has surpassed two degrees Celsius above preindustrial levels for the first time on record, a milestone driven by El Ni\u00f1o",
+      "_excerpt": "The planet has surpassed two degrees Celsius above preindustrial levels for the first time on record, a milestone driven by El Ni\u00f1o",
+      "date_published": "2026-12-03T15:00:00+00:00",
+      "authors": [
+        {
+          "name": "Scientific American",
+          "url": "https://www.scientificamerican.com"
+        }
+      ],
+      "ai_score": 39,
+      "_quality": 75,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 73,
+      "_theme_score_raw": 4,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 54,
+      "_keyword_matches": 0,
+      "_category": "climate",
+      "_source_category": "climate",
+      "_is_bonus": true,
+      "_niche": false,
+      "_thin_body": true,
+      "image": null,
+      "tags": [
+        "subscriber-access"
+      ],
+      "_subscriber_access": "Apple News+",
+      "_boosted_score": 39
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-03",
+    "target_weekday": 6,
+    "target_focus_slug": "earth-systems",
+    "target_focus_name": "Earth Systems & Climate Science",
+    "status": "held"
+  },
+  "https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/": {
+    "article": {
+      "id": "https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/",
+      "url": "https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/",
+      "title": "[Hackaday] DIY Drone Blaster from Microwave Oven Parts",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F28%2Fdiy-drone-blaster-from-microwave-oven-parts%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div><img alt=\"person standing next to microwave dish\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/DroneMicrowave-feature.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This <a class=\"read-more\" href=\"https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/\">\u2026read more</a>",
+      "summary": "This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This \u2026read more",
+      "_excerpt": "This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This \u2026read more",
+      "date_published": "2026-12-29T06:00:42+00:00",
+      "authors": [
+        {
+          "name": "Hackaday",
+          "url": "https://hackaday.com"
+        }
+      ],
+      "ai_score": 65,
+      "_quality": 0,
+      "_relevance": 0,
+      "_local": 0,
+      "_theme_score": 53,
+      "_theme_score_raw": 3,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 54,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": "https://hackaday.com/wp-content/uploads/2026/12/DroneMicrowave-feature.png",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-30T06:09:49.253476+00:00"
+      },
+      "_boosted_score": 65
+    },
+    "held_date": "2026-12-31",
+    "target_date": "2027-01-06",
+    "target_weekday": 2,
+    "target_focus_slug": "digital-life-security",
+    "target_focus_name": "Digital Life & Security",
     "status": "held"
   }
 }
