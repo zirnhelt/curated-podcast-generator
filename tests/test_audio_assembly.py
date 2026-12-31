@@ -10,7 +10,6 @@ import json
 
 import pytest
 
-import generate_bespoke
 import podcast_generator
 
 
@@ -35,10 +34,10 @@ class FakeSegment:
         return FakeSegment(duration)
 
 
-@pytest.fixture(params=[podcast_generator, generate_bespoke], ids=["daily", "bespoke"])
-def append_with_gap(request, monkeypatch):
-    monkeypatch.setattr(request.param, "AudioSegment", FakeSegment)
-    return request.param._append_with_gap
+@pytest.fixture
+def append_with_gap(monkeypatch):
+    monkeypatch.setattr(podcast_generator, "AudioSegment", FakeSegment)
+    return podcast_generator._append_with_gap
 
 
 class TestAppendWithGap:
@@ -66,8 +65,7 @@ class TestAppendWithGap:
         assert len(combined) == 3000
 
 
-def test_overlap_constants_match():
-    assert podcast_generator.MUSIC_SPEECH_OVERLAP_MS == generate_bespoke.MUSIC_SPEECH_OVERLAP_MS
+def test_interval_fade_covers_the_speech_overlap():
     # Interval chime fade window covers the whole speech overlap
     assert podcast_generator.INTERVAL_FADE_OUT_MS >= podcast_generator.MUSIC_SPEECH_OVERLAP_MS
 

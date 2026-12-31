@@ -11,7 +11,6 @@ from config_loader import (
     load_psa_organizations,
     load_psa_events,
     load_bespoke_hosts,
-    load_bespoke_config,
     load_notable_dates,
     get_voice_for_host,
     get_theme_for_day,
@@ -133,15 +132,6 @@ class TestConfigLoader:
     def test_load_bespoke_hosts_cached(self):
         a = load_bespoke_hosts()
         b = load_bespoke_hosts()
-        assert a is b
-
-    def test_load_bespoke_config(self):
-        cfg = load_bespoke_config()
-        assert isinstance(cfg, dict)
-
-    def test_load_bespoke_config_cached(self):
-        a = load_bespoke_config()
-        b = load_bespoke_config()
         assert a is b
 
     def test_load_notable_dates(self):
