@@ -15074,10 +15074,11 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
 def grade_outside(script: str, date_key: str, theme: str, articles: list, extra: str = "") -> dict | None:
     """The outside grader's row for tonight's script, recorded, or None. Never raises.
 
-    `articles` and `extra` are what the claim check read, so the grader judges fidelity on the
-    text the writer had. Every failure degrades and the night has no outside score. A billing
-    wall is no exception (no `_abort_if_billing_wall`): the script is already saved, and OpenAI
-    is not what voices it.
+    `articles` are what the claim check read, so the grader judges fidelity on the text the
+    writer had; `extra` is the background. Listener mail and the producer's seeds stay out of
+    it: this call goes to OpenAI. Every failure degrades and the night has no outside score. A
+    billing wall is no exception (no `_abort_if_billing_wall`): the script is already saved,
+    and the render checks its own voice.
     """
     name = "script/outside-grade"
     client = get_openai_client()
@@ -18040,17 +18041,16 @@ def run_script_stage() -> tuple[str, str] | None:
                     print("✅ Roundup re-sequenced into block order")
 
         claims = None  # the fallback; set before the block
-        claim_extra = "\n".join(str(t) for t in (
-            brave_context, additional_research, *_POLISH_FINDINGS, anchor_block_for_polish,
-            evolving_context, psa_info, email_corrections, email_feedback, twit_items,
-            active_thought_seeds) if t)
         _CLAIMS_LEFT_STATE.clear()
         with segment("script/claim-check", critical=False):
             # After the last pass that rewrites whole sections and before the cold
             # open, so the teaser is written from checked text.
             script, claims = check_claims(
                 script, news_articles, deep_dive_articles, theme=today_theme, today=date_key,
-                extra=claim_extra)
+                extra="\n".join(str(t) for t in (
+                    brave_context, additional_research, *_POLISH_FINDINGS, anchor_block_for_polish,
+                    evolving_context, psa_info, email_corrections, email_feedback, twit_items,
+                    active_thought_seeds) if t))
 
         _storyboard_aired = None  # the fallback; set before the block
         with segment("script/roundup-shape", critical=False):
@@ -18276,8 +18276,12 @@ def run_script_stage() -> tuple[str, str] | None:
             print(f"📓 Phrase ledger updated — {_burned} phrase(s) currently burned")
 
         with segment("script/outside-grade", critical=False):
-            # Last, with everything above on disk: nothing waits on it.
-            grade_outside(script, date_key, today_theme, news_articles + deep_dive_articles, claim_extra)
+            # Last, with everything above on disk: nothing waits on it. The claim check's
+            # background without the listener mail, which goes to no second company.
+            grade_outside(script, date_key, today_theme, news_articles + deep_dive_articles,
+                          "\n".join(str(t) for t in (
+                              brave_context, additional_research, *_POLISH_FINDINGS,
+                              anchor_block_for_polish, evolving_context, psa_info, twit_items) if t))
     else:
         print(f"🔄 Script already exists, reusing: {script_filename}")
 

@@ -146,6 +146,14 @@ def test_the_script_stage_grades_on_the_writers_text(pg, monkeypatch, tmp_path):
     assert pg._RUN_SEGMENTS == []
 
 
+def test_listener_mail_is_not_sent_to_a_second_company(pg):
+    import inspect
+    src = inspect.getsource(pg.run_script_stage)
+    call = src[src.index('segment("script/outside-grade"'):]
+    assert "grade_outside(" in call and "additional_research" in call
+    assert "email_" not in call and "thought_seeds" not in call
+
+
 @pytest.mark.parametrize("client", [None, FakeOpenAI("not json"),
                                     FakeOpenAI(RuntimeError("Error code: 429 - insufficient_quota"))])
 def test_a_failure_degrades_and_never_stops_the_episode(pg, monkeypatch, client):
