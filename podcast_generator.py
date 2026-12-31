@@ -7493,6 +7493,13 @@ def apply_bad_news_filter(articles, today_weekday):
         return articles
 
     themes_config = load_themes_config()
+    # On the geographic day every local story names a place, so place names say nothing
+    # about relevance there: "Williams Lake" and "Prince George" alone kept a fatal crash.
+    today = themes_config.get(str(today_weekday)) or {}
+    places = {k.lower() for k in today.get("place_keywords", [])}
+    if places:
+        themes_config = {**themes_config, str(today_weekday): {
+            **today, "keywords": [k for k in today.get("keywords", []) if k.lower() not in places]}}
 
     kept, removed = [], 0
     for article in articles:
@@ -7857,7 +7864,9 @@ ROUNDUP_ARC_BLOCKS = ('local', 'theme', 'theme_adjacent')
 ROUNDUP_BLOCK_RANK = {'local': 0, 'theme': 1, 'theme_adjacent': 1}
 ROUNDUP_TAIL_RANK = 2
 
-# The kicker closes the roundup, so it ranks after the tail.
+# The kicker closes the roundup, so it ranks after the tail. So does the story an
+# applied storyboard closes on ('closer'); the stories it orders freely ('planned')
+# share the tail's rank.
 ROUNDUP_KICKER_RANK = 3
 
 # Reorder calls before a mis-ordered roundup ships anyway; the second names the
@@ -7903,9 +7912,15 @@ ROUNDUP_THEME_OUTLET_MAX = 2
 
 def _roundup_block_rank(block: str) -> int:
     """Airing rank for a `_roundup_block` value; unknown blocks are the tail."""
-    if block == 'kicker':
+    if block in ('kicker', 'closer'):
         return ROUNDUP_KICKER_RANK
     return ROUNDUP_BLOCK_RANK.get(block, ROUNDUP_TAIL_RANK)
+
+
+def _air_block(article: dict) -> str | None:
+    """Where a story airs: the applied storyboard's block (`apply_storyboard_order`),
+    else its curation block."""
+    return article.get('_air_block') or article.get('_roundup_block')
 
 
 # Word pairs too common to name one subject: two stories sharing one are not
@@ -8900,6 +8915,9 @@ def check_roundup_order(script: str, ordered_articles: list, theme: str = "") ->
     roundup to set up a Deep Dive handoff, so the episode opened on-theme,
     wandered through three off-theme stories, then came back to a local wildfire.
 
+    Under an applied storyboard the stories after the local block air in its order,
+    so only the local block and the closer are held (`_air_block`).
+
     Compares by block rank (`_roundup_block_rank`) rather than arc membership, so
     a theme story opening ahead of the local block is caught too — on 2026-08-11
     the roundup opened on a ScienceDaily piece about dogs and reached the Cariboo
@@ -8931,7 +8949,7 @@ def check_roundup_order(script: str, ordered_articles: list, theme: str = "") ->
     # some later-ranked story already aired before it.
     earliest = {}
     for pos, a in placed:
-        rank = _roundup_block_rank(a.get('_roundup_block'))
+        rank = _roundup_block_rank(_air_block(a))
         earliest[rank] = min(earliest.get(rank, pos), pos)
 
     violations = []
@@ -8942,14 +8960,14 @@ def check_roundup_order(script: str, ordered_articles: list, theme: str = "") ->
     # `TypeError: '<' not supported between instances of 'dict' and 'dict'`,
     # swallowed by the non-critical segment, so nothing was checked or repaired.
     for pos, a in sorted(placed, key=lambda pair: pair[0]):
-        rank = _roundup_block_rank(a.get('_roundup_block'))
+        rank = _roundup_block_rank(_air_block(a))
         blockers = [(p, r) for r, p in earliest.items() if r > rank and p < pos]
         if not blockers:
             continue
         blocked_by_position, blocked_by_rank = min(blockers)
         violations.append({
             "title": a.get('title', ''),
-            "block": a.get('_roundup_block'),
+            "block": _air_block(a),
             "position": pos,
             "blocked_by_position": blocked_by_position,
             "blocked_by_rank": blocked_by_rank,
@@ -8986,11 +9004,12 @@ def repair_roundup_order(script: str, ordered_articles: list,
         'theme': "  ← today's theme",
         'theme_adjacent': "  ← today's theme",
         'kicker': '  ← the last word',
+        'closer': '  ← the last word',
     }
 
     def _required_line(i, a):
         title = re.sub(r'^\W*\[[^\]]*\]\s*', '', a.get('title', ''))
-        marker = _BLOCK_MARKERS.get(a.get('_roundup_block'), '')
+        marker = _BLOCK_MARKERS.get(_air_block(a), '')
         return f"{i}. [{_article_source_name(a)}] {title}{marker}"
 
     # Every curated story, bonus picks included — the reorder prompt forbids
@@ -12286,9 +12305,10 @@ _STORYBOARD_SCHEMA = {
                     "required": ["n", "merge_with", "point", "bridge_to_next"],
                 }},
                 "handoff": {"type": "string"},
+                "closes_on": {"type": "integer"},
                 "kicker_repeats": {"type": "integer"},
             },
-            "required": ["opening_frame", "stories", "handoff", "kicker_repeats"],
+            "required": ["opening_frame", "stories", "handoff", "closes_on", "kicker_repeats"],
         },
         "deep_dive": {
             "type": "object",
@@ -12307,10 +12327,11 @@ _STORYBOARD_SCHEMA = {
                     "required": ["claim", "evidence", "pushback", "leads_to_next"],
                 }},
                 "set_aside": {"type": "array", "items": {"type": "string"}},
+                "opens_on": {"type": "integer"},
                 "cariboo_beat": {"type": "string"},
                 "landing": {"type": "string"},
             },
-            "required": ["central_question", "riley_holds", "casey_holds", "beats",
+            "required": ["central_question", "riley_holds", "casey_holds", "beats", "opens_on",
                          "set_aside", "cariboo_beat", "landing"],
         },
     },
@@ -12363,15 +12384,47 @@ def _storyboard_research_block(research: str) -> str:
     return tmpl['template'].format(research=research)
 
 
+def _story_home(article: dict) -> str:
+    """'close to home', 'Canada' or 'outside Canada', by the tests the roundup uses."""
+    if _is_local_article(article):
+        return "close to home"
+    return "outside Canada" if _outside_canada(article) else "Canada"
+
+
+def _deep_dive_places(articles: list) -> str:
+    """The deep dive's stories numbered with where each is from, or "" without any.
+
+    The storyboard opens on a Cariboo or Canadian story when a strong one is there
+    (`opens_on`). On 2026-12-31 it opened in Maine with APTN's First Nations wildfire
+    story in the same material, and nothing in the prompt said which was which.
+    """
+    if not articles:
+        return ""
+    return "WHERE EACH STORY IS FROM:\n" + "\n".join(
+        f"{i}. {a.get('title', '')} ({_story_home(a)})" for i, a in enumerate(articles, 1)) + "\n"
+
+
+def _deep_dive_opener_line(plan: dict | None, articles: list) -> str:
+    """One log line saying which story the planned deep dive opens on and where it is
+    from; "" when the plan names none. Shown, never flagged: home first is a preference."""
+    n = ((plan or {}).get("deep_dive") or {}).get("opens_on")
+    if not isinstance(n, int) or not 1 <= n <= len(articles):
+        return ""
+    home = sum(1 for a in articles if _story_home(a) != "outside Canada")
+    return (f"🍁 Deep dive opens on: {articles[n - 1].get('title', '')[:80]} "
+            f"({_story_home(articles[n - 1])}); {home} Canadian or local source(s) in the material")
+
+
 def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text: str,
                       theme_name: str, theme_lens: str, anchor_block: str,
                       debate_history: str, weekday: str, week_so_far: str = "",
-                      research: str = "") -> dict | None:
+                      research: str = "", deep_dive_places: str = "") -> dict | None:
     """Plan both main segments in one structured call; None when it can't.
 
     The roundup's plan is an airing order, a point and a bridge per story. The
-    order upstream is a draft: the storyboard moves same-subject stories together
-    and folds same-story reports into one (`apply_storyboard_order`). The deep
+    order upstream is a draft: behind the local block the storyboard orders the
+    stories by thread, folds same-story reports into one (`apply_storyboard_order`)
+    and closes on the one that leads into the deep dive (`_close_on_lead_in`). The deep
     dive's plan is one question and beats that each say why the next one follows.
     `research` is the block the script writer is handed for the deep dive; the
     batch request and the real-time fallback carry the same prompt.
@@ -12386,7 +12439,8 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
         riley_style=hosts['riley']['debate_style'],
         casey_style=hosts['casey']['debate_style'],
         story_count=len(roundup_articles), numbered_news=numbered_news,
-        deep_dive_text=deep_dive_text, deep_dive_research=_storyboard_research_block(research),
+        deep_dive_text=deep_dive_text, deep_dive_places=deep_dive_places,
+        deep_dive_research=_storyboard_research_block(research),
     )
     output_config = {"effort": THINKING_EFFORT, **_json_output(_STORYBOARD_SCHEMA)}
     params = {
@@ -12414,6 +12468,7 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
                 f"deep dive plan has {len(plan['deep_dive']['beats'])} beat(s)")
     _locals_first(plan, roundup_articles)
     _subjects_together(plan, roundup_articles)
+    _close_on_lead_in(plan, roundup_articles)
     _unbookend_kicker(plan, roundup_articles)
     return plan
 
@@ -12519,6 +12574,60 @@ def _subjects_together(plan: dict, roundup_articles: list) -> None:
     print(f"🗂️  Storyboard: stor(ies) {moved} moved up beside an earlier story on the same subject")
 
 
+def _close_on_lead_in(plan: dict, roundup_articles: list) -> None:
+    """Move the story that leads into the deep dive to the end of the roundup.
+
+    On 2026-12-31 the hand-off named the Yirralka Rangers story, which aired eight
+    stories before the end; the roundup closed on a hacked appliance app. The plan
+    names the story (`closes_on`); this does the move, in the plan itself, as
+    `_unbookend_kicker` does. The stories on its subject beside it go with it, ahead of
+    it. The week's niche closer (`_niche_closer`) keeps the last word, with the lead-in
+    right before it. A local story never moves, nor does one whose subject the local
+    block already told: closing on that would bookend the show.
+    """
+    count = len(roundup_articles)
+    groups, _ = _storyboard_groups(plan, count)
+    n = plan.get("roundup", {}).get("closes_on")
+    if not groups or not isinstance(n, int) or not 1 <= n <= count:
+        return
+    stories = plan["roundup"]["stories"]
+    members = [[roundup_articles[i - 1] for i in g] for g in groups]
+    at = next(i for i, g in enumerate(groups) if n in g)
+
+    def is_local(i: int) -> bool:
+        return any(a.get('_roundup_block') == 'local' for a in members[i])
+
+    def is_niche(i: int) -> bool:
+        return any(a.get('_niche_closer') for a in members[i])
+
+    def shares(i: int) -> bool:
+        return any(_shares_subject(a, b) for a in members[i] for b in members[at])
+
+    spots = range(len(stories))
+    if is_local(at) or is_niche(at) or any(is_local(i) and shares(i) for i in spots):
+        return
+    run = {at}
+    for step in (-1, 1):
+        i = at + step
+        while i in spots and not is_local(i) and not is_niche(i) and shares(i):
+            run.add(i)
+            i += step
+    niche = [i for i in spots if is_niche(i)]
+    order = ([i for i in spots if i not in run and i not in niche]
+             + sorted(run - {at}) + [at] + niche)
+    if order == list(spots):
+        return
+    handoff = stories[-1].get("bridge_to_next", "")
+    for i, nxt in zip(order, order[1:] + [None]):
+        if nxt is None:
+            stories[i]["bridge_to_next"] = handoff
+        elif nxt != i + 1:
+            stories[i]["bridge_to_next"] = ("same subject, next angle"
+                                            if i in run and nxt in run else "clean pivot")
+    stories[:] = [stories[i] for i in order]
+    print(f"🗂️  Storyboard: story {n} leads into the deep dive; moved to close the roundup")
+
+
 def _unbookend_kicker(plan: dict, roundup_articles: list) -> None:
     """Move a kicker the plan says repeats an earlier story up beside that story.
 
@@ -12562,16 +12671,17 @@ def _unbookend_kicker(plan: dict, roundup_articles: list) -> None:
 def apply_storyboard_order(plan: dict | None, roundup_articles: list) -> list:
     """Reorder the roundup the way the storyboard planned it.
 
-    The storyboard may move same-subject stories together and fold same-story
-    reports into one (2026-10-28 aired six iPhone Duo stories as separate slots,
+    The storyboard orders the stories after the local block by thread and folds
+    same-story reports into one (2026-10-28 aired six iPhone Duo stories as separate slots,
     three first and three last, because the plan was told the order was fixed).
     Local news still opens the show: `storyboard_script` moves a non-local story
     planned among the local ones behind them (`_locals_first`), and a plan that
     still puts a local story after a non-local one is rejected and the draft
-    order airs. A story moved out of its
-    block takes the block of the stories it now sits among, so the rank-based
-    order check (`check_roundup_order`) measures the order the script was told to
-    follow. A folded story carries `_merged_into` and its lead's block.
+    order airs. Each story gets an `_air_block` for the prompt's headers and the
+    order check: 'local', 'planned', and for the last one 'closer' (it leads into the
+    deep dive) or 'kicker'. Its `_roundup_block`, what curation judged it to be, stays:
+    a regrouped roundup is not all on-theme, and `theme_fit_line` reads it afterwards.
+    A folded story carries `_merged_into` and its lead's `_air_block`.
 
     Returns the draft order unchanged, with a `script/storyboard` degradation,
     when the plan is missing or invalid.
@@ -12588,21 +12698,18 @@ def apply_storyboard_order(plan: dict | None, roundup_articles: list) -> list:
         degrade("script/storyboard", "roundup order not applied: a local story moved "
                 "behind a non-local one")
         return roundup_articles
-    blocks = ['local' if loc else m[0].get('_roundup_block', 'standalone')
-              for loc, m in zip(local, members)]
-    ranks = [_roundup_block_rank(b) for b in blocks]
-    # A group ranked above something that now airs after it takes the block of
-    # the lowest-ranked group after it. Never 'local': locals all lead.
-    final = list(blocks)
-    for i in range(len(blocks)):
-        later = ranks[i + 1:]
-        if later and ranks[i] > min(later):
-            final[i] = blocks[i + 1 + later.index(min(later))]
+    final = ['local' if loc else 'planned' for loc in local]
+    if final and final[-1] == 'planned':
+        closes_on = plan["roundup"].get("closes_on")
+        if closes_on in groups[-1] and not members[-1][0].get('_niche_closer'):
+            final[-1] = 'closer'
+        elif members[-1][0].get('_roundup_block') == 'kicker':
+            final[-1] = 'kicker'
     ordered = []
     for block, group in zip(final, members):
         lead = group[0]
         for a in group:
-            a['_roundup_block'] = block
+            a['_air_block'] = block
             if a is not lead:
                 a['_merged_into'] = lead.get('title', '')
         ordered.extend(group)
@@ -12704,7 +12811,8 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
         # Use _boosted_score (theme relevance from the feed) if available;
         # fall back to ai_score so legacy articles still show a value.
         score = a.get('_boosted_score', a.get('ai_score', 0))
-        theme_tag = ' [✓THEME]' if a.get('_keyword_matches', 0) > 0 else ''
+        theme_tag = (' [✓THEME]' if a.get('_keyword_matches', 0) > 0
+                     or a.get('_roundup_block') in ('theme', 'theme_adjacent') else '')
         # No [BONUS] tag: it marked a story as filler, and the prompt's matching
         # rule ("one sentence each") turned the tail into a headline crawl. A
         # story that survives curation is a story the show is covering, and where
@@ -12750,6 +12858,18 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
             return (f"◆ TODAY'S THEME ({count}) — second, strongest tie first, "
                     f"consecutively. Enter on a half-sentence pivot carried by "
                     f"the subject matter itself. {_NEVER_ANNOUNCE}")
+        if block == 'planned':
+            return (f"◆ THE REST OF THE NEWS ({count}) — after the stories close "
+                    f"to home, in the storyboard's order, consecutively. Stories "
+                    f"that share a thread already sit together: bridge those on "
+                    f"the concrete thing they share, and pivot cleanly where the "
+                    f"storyboard says so. {_NEVER_ANNOUNCE}")
+        if block == 'closer':
+            return (f"◆ THE LAST WORD (1) — the final story of the roundup, last "
+                    f"because it leads into the Deep Dive. Give it a proper "
+                    f"telling, not a mention, and let the roundup's closing line "
+                    f"carry its thread forward. Never announce it as a closer or "
+                    f"say why it comes last. {_NEVER_ANNOUNCE}")
         if block == 'kicker':
             return (f"◆ THE LAST WORD (1) — the final story of the roundup and "
                     f"the note the segment goes out on, picked because it sits "
@@ -12768,14 +12888,14 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
     # folds into one tail, with cluster members left adjacent inside it.
 
     def _prompt_block(a):
-        """Map a `_roundup_block` to its prompt section."""
-        block = a.get('_roundup_block', 'standalone')
+        """Map a story's airing block to its prompt section."""
+        block = _air_block(a)
         if block == 'local':
             return 'close_to_home'
         if block in ('theme', 'theme_adjacent'):
             return 'todays_theme'
-        if block == 'kicker':
-            return 'kicker'
+        if block in ('kicker', 'planned', 'closer'):
+            return block
         return 'also_worth_noting'
 
     def _render_news_text(articles):
@@ -12797,6 +12917,7 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
 
     for a in roundup_articles:
         a.pop('_merged_into', None)
+        a.pop('_air_block', None)
     news_text = _render_news_text(roundup_articles)
 
     def _format_deep_dive_article(a):
@@ -13023,7 +13144,7 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
     if STORYBOARD_ENABLED and (roundup_articles or deep_dive_articles):
         with segment("script/storyboard", critical=False):
             numbered_news = "\n".join(
-                f"{i}. ({_prompt_block(a).replace('_', ' ')}) {_format_news_article(a)[2:]}"
+                f"{i}. ({'niche closer' if a.get('_niche_closer') else _prompt_block(a).replace('_', ' ')}) {_format_news_article(a)[2:]}"
                 for i, a in enumerate(roundup_articles, 1))
             _storyboard_used = storyboard_script(
                 roundup_articles, numbered_news, deep_dive_text, theme_name, theme_lens,
@@ -13032,7 +13153,10 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                 if debate_memory else "",
                 weekday, week_so_far=week_so_far_block(get_pacific_now().date(),
                                                      anchor_id=(lens or {}).get('id')),
-                research=brave_context or "")
+                research=brave_context or "",
+                deep_dive_places=_deep_dive_places(deep_dive_articles))
+            print(_deep_dive_opener_line(_storyboard_used, deep_dive_articles)
+                  or "🍁 Deep dive opens on: not named by the plan")
             storyboard = format_storyboard_for_prompt(_storyboard_used, roundup_articles)
             draft = roundup_articles
             roundup_articles = apply_storyboard_order(_storyboard_used, roundup_articles)
@@ -17742,7 +17866,10 @@ def run_script_stage() -> tuple[str, str] | None:
             # The prompt hands the model a fixed block order; it has been seen
             # resequencing anyway. Repair before the cold open so the teaser
             # describes the episode that actually airs.
-            _violations = check_roundup_order(script, news_articles, theme=today_theme)
+            # The order the script was told to follow: a repair to the draft order
+            # would undo the storyboard's.
+            _air_order = _storyboard_roundup or news_articles
+            _violations = check_roundup_order(script, _air_order, theme=today_theme)
             if _violations:
                 _worst = _violations[0]
                 print(f"🔀 Roundup out of order — {len(_violations)} story(ies) "
@@ -17751,7 +17878,7 @@ def run_script_stage() -> tuple[str, str] | None:
                       f"behind a rank-{_worst['blocked_by_rank']} story at turn "
                       f"{_worst['blocked_by_position']}; repairing...")
                 script, _violations = repair_roundup_until_ordered(
-                    script, news_articles, _violations, theme=today_theme)
+                    script, _air_order, _violations, theme=today_theme)
                 if _violations:
                     degrade("script/roundup-order",
                             f"{len(_violations)} story(ies) still aired after a later "

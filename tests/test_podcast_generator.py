@@ -2224,6 +2224,80 @@ class TestScriptStoryboard:
         assert self.planner_calls[-1]["max_tokens"] >= 1.5 * (15_419 + 3_000)
         assert rows and rows[0]["status"] == "ok"
 
+    # The Dec 31 deep dive's material, in the order the planner read it.
+    DEC_31 = [
+        {"title": "[NPR Health News] As famine looms, the world's youngest nation is losing hope",
+         "url": "https://www.npr.org/famine", "summary": "South Sudan."},
+        {"title": "[Small Farm Canada] New Funding Helps Indigenous Bison Herds Grow",
+         "url": "https://www.smallfarmcanada.ca/bison", "summary": "Prairie herds."},
+        {"title": "[Fast Company] Locals in a tiny Maine city push back on an undersea data center",
+         "url": "https://www.fastcompany.com/maine", "summary": "Eastport."},
+        {"title": "[My Cariboo Now] Quesnel files its FireSmart application",
+         "url": "https://www.mycariboonow.com/firesmart", "summary": "Quesnel council."},
+    ]
+
+    def test_the_planner_is_told_where_each_deep_dive_story_is_from(self, monkeypatch):
+        """2026-12-31 opened the deep dive in Maine with a First Nations wildfire story
+        in the same material: nothing told the planner which stories were from here."""
+        import podcast_generator as pg
+        block = pg._deep_dive_places(self.DEC_31)
+        assert re.findall(r"^(\d)\. .* \((close to home|Canada|outside Canada)\)$", block, re.M) == [
+            ("1", "outside Canada"), ("2", "Canada"), ("3", "outside Canada"), ("4", "close to home")]
+        assert pg._deep_dive_places([]) == ""
+
+    def test_the_log_says_where_the_deep_dive_opens(self):
+        import podcast_generator as pg
+        plan = self._plan()
+        plan["deep_dive"]["opens_on"] = 3
+        line = pg._deep_dive_opener_line(plan, self.DEC_31)
+        assert "Fast Company" in line and "outside Canada" in line
+        assert "2 Canadian or local source(s) in the material" in line
+        plan["deep_dive"]["opens_on"] = 4
+        assert "close to home" in pg._deep_dive_opener_line(plan, self.DEC_31)
+        for missing in (None, 0, 9):
+            plan["deep_dive"]["opens_on"] = missing
+            assert pg._deep_dive_opener_line(plan, self.DEC_31) == ""
+
+    def test_the_places_and_the_planned_blocks_reach_the_prompts(self, monkeypatch, tmp_path):
+        plan = self._plan()
+        plan["roundup"]["closes_on"] = 0
+        _, sent, _ = self._run(
+            monkeypatch, tmp_path,
+            lambda **kw: _response("end_turn", [_text_block(json.dumps(plan))]))
+        assert "1. Deep source (outside Canada)" in self.planner_calls[-1]["messages"][0]["content"]
+        assert "◆ THE REST OF THE NEWS (1)" in sent
+        assert "it sits furthest from today's theme" in sent.replace("\n", " ")
+        assert "ALSO WORTH NOTING (" not in sent and "TODAY'S THEME (" not in sent
+
+        plan["roundup"]["closes_on"] = 2
+        _, sent, _ = self._run(
+            monkeypatch, tmp_path,
+            lambda **kw: _response("end_turn", [_text_block(json.dumps(plan))]))
+        assert "it leads into the Deep Dive" in sent
+        assert "it sits furthest from today's theme" not in sent
+
+    def test_the_storyboard_threads_the_roundup_and_opens_the_deep_dive_at_home(self):
+        """The producer's three calls on 2026-12-31's episode."""
+        import config_loader
+        import podcast_generator as pg
+        template = config_loader.load_prompts_config()["script_storyboard"]["template"]
+        assert "Elsewhere keep the draft order" not in template
+        for rule in ("order the stories after them by thread", "closes_on", "niche closer",
+                     "Open close to home", "a preference, never a ban", "opens_on",
+                     "the script leaves out"):
+            assert rule in template, rule
+        roundup = pg._STORYBOARD_SCHEMA["properties"]["roundup"]
+        deep_dive = pg._STORYBOARD_SCHEMA["properties"]["deep_dive"]
+        assert "closes_on" in roundup["required"] and "opens_on" in deep_dive["required"]
+
+    def test_the_writer_is_not_told_a_block_order_the_plan_does_not_have(self):
+        import config_loader
+        prompts = config_loader.load_prompts_config()
+        for key in ("script_generation", "script_generation_system", "script_generation_user"):
+            template = prompts[key]["template"]
+            assert "then TODAY'S THEME, then ALSO WORTH NOTING" not in template, key
+            assert "CLOSE TO HOME" in template, key
+
     def test_a_truncated_plan_degrades_and_runs_unplanned(self, monkeypatch, tmp_path):
         _, sent, rows = self._run(
             monkeypatch, tmp_path,
@@ -2692,6 +2766,44 @@ class TestApplyBadNewsFilter:
         result = apply_bad_news_filter(arts, self.TUESDAY)
         assert len(result) == 1
         assert result[0]["title"].startswith("Solar")
+
+    def test_stories_the_writer_left_out_never_reach_the_plan(self):
+        # Planned into a roundup, then dropped by the writer's BAD NEWS POLICY, so the
+        # bridges around them led nowhere (2026-12-31, 12-24, 11-08, 10-27, 8-21).
+        grim = [
+            "[Quesnel Cariboo Observer] Quesnel man behind bars for breaking a door, threatening partner",
+            "[APTN News] \u2018Absolutely silencing\u2019: Jared Lowndes\u2019 family calls for change after inquest in B.C.",
+            "[Global News] Alberta boy dies after avalanche during B.C. snowmobiling trip",
+            "[Pique Newsmagazine] Inquest jury calls for more police training in crisis intervention",
+            "[My Cariboo Now] Former firefighter helps bus crash victims near Mackenzie",
+            "[Mining.com] Air strike kills at least 72 miners in Sudan, rights group says",
+            "[Williams Lake Tribune] 1 dead after aircraft collides with vehicles on Prince George road",
+        ]
+        for weekday in range(7):
+            assert apply_bad_news_filter([self._article(t) for t in grim], weekday) == [], weekday
+
+    def test_grim_words_in_ordinary_headlines_stay(self):
+        fine = [
+            "[NYT Top Stories] Indian Democracy Isn\u2019t Dead After All",
+            "[EarthSky] Lake Powell is shrinking toward \u2018dead pool\u2019 levels",
+            "[My Cariboo Now] Avalanche Warning continues for parts of the Cariboo region",
+            "[The Tyee] Why Do Workers Keep Dying on the Job?",
+            "[Boing Boing] Four died after a military exercise took GPS away over New Mexico",
+            "[Scientific American] Wall of floodwater sweeps away villages in Nepal, with hundreds missing",
+        ]
+        kept = apply_bad_news_filter([self._article(t) for t in fine], 3)
+        assert [a["title"] for a in kept] == fine
+
+    def test_a_filtered_story_gives_its_slot_to_one_cut_for_airtime(self):
+        # The filter runs before curation, so the next story in line fills the gap.
+        pool = _roundup_fixture_articles()
+        grim = dict(next(a for a in pool if a["title"] == "Celebrity fashion week highlights"),
+                    title="Coroner's inquest opens", url="https://grim.test")
+        size = len(pool)
+        kept, _ = _curate_roundup_pool(
+            apply_bad_news_filter([grim] + pool, 3), _FAKE_THEME, size)
+        assert len(kept) == size
+        assert "Coroner's inquest opens" not in {a["title"] for a in kept}
 
 
 class TestIsArticleUrl:
@@ -9619,13 +9731,98 @@ class TestApplyStoryboardOrder:
             "Williams Lake council farewells", "iPhone Duo teardown", "iPhone Duo screens crack",
             "Prusa hotend", "Norwegian tree house"]
         assert out[2]["_merged_into"] == "iPhone Duo teardown"
-        assert out[2]["_roundup_block"] == "theme"
-        assert out[4]["_roundup_block"] == "kicker"
+        assert out[2]["_air_block"] == "planned"
+        assert out[4]["_air_block"] == "kicker"
 
-    def test_a_story_moved_up_takes_the_block_it_lands_in(self):
+    def test_the_plan_sets_the_airing_block_and_leaves_the_curation_block(self):
+        # Relabelling a whole regrouped roundup "theme" would tell the writer a gadget
+        # story is on-theme, and the theme-fit line reads the curation block afterwards.
         import podcast_generator as pg
-        out = pg.apply_storyboard_order(self._plan([[1], [2], [4], [3], [5]]), self._arts())
-        assert [a["_roundup_block"] for a in out] == ["local", "theme", "theme", "theme", "kicker"]
+        plan = self._plan([[1], [5], [4], [3], [2]])
+        plan["roundup"]["closes_on"] = 2
+        out = pg.apply_storyboard_order(plan, self._arts())
+        assert [a["_air_block"] for a in out] == ["local", "planned", "planned", "planned", "closer"]
+        assert [a["_roundup_block"] for a in out] == ["local", "kicker", "standalone", "theme", "theme"]
+
+    def test_a_planned_order_is_not_a_misorder_but_a_buried_closer_is(self):
+        import podcast_generator as pg
+        plan = self._plan([[1], [4], [3], [2]])
+        plan["roundup"]["closes_on"] = 2
+        arts = _order_articles()
+        local, theme, tail = arts[1], arts[0], arts[2]
+        lead = {"title": "Rangers fence out feral pigs", "authors": [{"name": "ABC News"}],
+                "_roundup_block": "theme"}
+        out = pg.apply_storyboard_order(plan, [local, lead, theme, tail])
+        said = {id(local): "Williams Lake Tribune says 500 firefighters are at Pear Lake.",
+                id(tail): "WIRED reports ICE collected DNA from nearly a million people.",
+                id(theme): "The Northern Miner reports the AI boom lifts mining.",
+                id(lead): "ABC News reports rangers fence out feral pigs."}
+
+        def script(order):
+            return ("**NEWS ROUNDUP**\n" + "\n".join(f"**RILEY:** {said[id(a)]}" for a in order)
+                    + "\n**COMMUNITY SPOTLIGHT**\n")
+        assert check_roundup_order(script(out), out) == []
+        buried = check_roundup_order(script([local, lead, tail, theme]), out)
+        assert {v["block"] for v in buried} == {"planned"}
+
+    def _threads(self):
+        """The Dec 31 shape: the story the hand-off names aired mid-list."""
+        return [
+            {"title": "Endowment fund grows", "_roundup_block": "local"},
+            {"title": "Province widens its court arguments", "_roundup_block": "theme"},
+            {"title": "Rangers fence out feral pigs", "_roundup_block": "theme"},
+            {"title": "Student loan freeze defended", "_roundup_block": "standalone"},
+            {"title": "Moon hotel plans", "_roundup_block": "kicker"},
+        ]
+
+    def _closing_plan(self, order, closes_on):
+        plan = self._kicker_plan(order, repeats=0)
+        plan["roundup"]["closes_on"] = closes_on
+        return plan
+
+    def test_the_story_that_leads_into_the_deep_dive_closes(self):
+        import podcast_generator as pg
+        plan = self._closing_plan([1, 2, 3, 4, 5], closes_on=3)
+        pg._close_on_lead_in(plan, self._threads())
+        stories = plan["roundup"]["stories"]
+        assert [s["n"] for s in stories] == [1, 2, 4, 5, 3]
+        assert [s["bridge_to_next"] for s in stories] == [
+            "from 1", "clean pivot", "from 4", "clean pivot", "handoff"]
+
+    def test_a_same_subject_twin_moves_with_the_closer(self):
+        import podcast_generator as pg
+        arts = self._threads()
+        arts[1]["title"] = "Feral pigs reach the coast"
+        plan = self._closing_plan([1, 2, 3, 4, 5], closes_on=3)
+        pg._close_on_lead_in(plan, arts)
+        assert [s["n"] for s in plan["roundup"]["stories"]] == [1, 4, 5, 2, 3]
+
+    def test_the_weeks_niche_closer_keeps_the_last_word(self):
+        # "Niche interests close the roundup about once a week" is the producer's rule.
+        import podcast_generator as pg
+        arts = self._threads()
+        arts[4].update(_niche=True, _niche_closer=True)
+        plan = self._closing_plan([1, 2, 5, 3, 4], closes_on=3)
+        pg._close_on_lead_in(plan, arts)
+        assert [s["n"] for s in plan["roundup"]["stories"]] == [1, 2, 4, 3, 5]
+        assert plan["roundup"]["stories"][-1]["bridge_to_next"] == "handoff"
+        assert pg.apply_storyboard_order(plan, arts)[-1]["_air_block"] == "kicker"
+
+    def test_a_closer_that_cannot_close_leaves_the_plan_alone(self):
+        import podcast_generator as pg
+        # none named, already last, a local story, out of range
+        for closes_on in (0, 5, 1, 9):
+            plan = self._closing_plan([1, 2, 3, 4, 5], closes_on=closes_on)
+            before = json.loads(json.dumps(plan))
+            pg._close_on_lead_in(plan, self._threads())
+            assert plan == before, closes_on
+        # A story whose subject the local block already told would bookend the show.
+        arts = self._threads()
+        arts[0]["title"] = "Feral pigs seen near Horsefly"
+        plan = self._closing_plan([1, 3, 2, 4, 5], closes_on=3)
+        before = json.loads(json.dumps(plan))
+        pg._close_on_lead_in(plan, arts)
+        assert plan == before
 
     def test_local_behind_non_local_keeps_the_draft_and_degrades(self, monkeypatch):
         import podcast_generator as pg
@@ -9666,7 +9863,7 @@ class TestApplyStoryboardOrder:
             "from 1", "same subject, next angle", "from 2", "from 3", "handoff"]
         out = pg.apply_storyboard_order(plan, arts)
         assert out[2]["title"] == "Norwegian tree house"
-        assert out[2]["_roundup_block"] != "kicker"
+        assert out[2]["_air_block"] == "planned"
 
     def test_a_kicker_repeating_a_local_story_still_airs_after_every_local(self):
         import podcast_generator as pg
@@ -9790,6 +9987,7 @@ class TestApplyStoryboardOrder:
         monkeypatch.setattr(pg, "_locals_first", lambda plan, arts: calls.append("locals"))
         monkeypatch.setattr(pg, "_unbookend_kicker", lambda plan, arts: calls.append("kicker"))
         monkeypatch.setattr(pg, "_subjects_together", lambda plan, arts: calls.append("subjects"))
+        monkeypatch.setattr(pg, "_close_on_lead_in", lambda plan, arts: calls.append("closer"))
         monkeypatch.setattr(pg, "STORYBOARD_BATCH", False)
         plan = {"roundup": {"opening_frame": "f", "stories": [], "handoff": "h"},
                 "deep_dive": {"central_question": "q", "beats": [{"claim": "a"}, {"claim": "b"}]}}
@@ -9798,7 +9996,7 @@ class TestApplyStoryboardOrder:
                             lambda client, **kw: _response("end_turn", [_text_block(json.dumps(plan))]))
         monkeypatch.setattr(pg, "_truncated", lambda r: False)
         pg.storyboard_script([{"title": "s"}], "1. s", "deep", "Theme", "lens", "", "", "Monday")
-        assert calls == ["locals", "subjects", "kicker"]
+        assert calls == ["locals", "subjects", "closer", "kicker"]
 
     def test_folded_story_renders_under_its_lead(self, monkeypatch, tmp_path):
         import podcast_generator as pg
