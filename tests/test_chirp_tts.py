@@ -122,3 +122,13 @@ class TestTurnFallback:
 def test_hosts_have_the_chosen_voices():
     assert pg.get_chirp_voice_for_host("riley") == "Leda"
     assert pg.get_chirp_voice_for_host("casey") == "Iapetus"
+
+
+@pytest.mark.parametrize("apostrophe", ["'", "’"])
+def test_bc_possessive_loses_the_periods_chirp_spells_out(apostrophe):
+    # 2026-12-31: Chirp read "B.C.'s" as "B C ess".
+    from config_loader import load_pronunciations
+    text = f"On December 15th, B.C.{apostrophe}s Attorney General left B.C. today."
+    for word, alias in load_pronunciations().items():
+        text = text.replace(word, alias)
+    assert text == "On December 15th, BC's Attorney General left B.C. today."
