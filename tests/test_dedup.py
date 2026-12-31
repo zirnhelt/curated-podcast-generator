@@ -99,6 +99,48 @@ class TestLoadRecentCitations:
         assert load_recent_citations() == []
 
 
+def _write_aired(directory, days_ago, url, discussed=True, segment="news_roundup"):
+    date_str = (datetime.now() - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+    row = {"url": url, "title": f"[Pique] Story aired {date_str}"}
+    if discussed is not None:
+        row["discussed"] = discussed
+    payload = {"episode": {"date": date_str}, "segments": {segment: {"articles": [row]}}}
+    (directory / f"citations_{date_str}_some_theme.json").write_text(json.dumps(payload),
+                                                                     encoding="utf-8")
+
+
+class TestAiredLinksNeverReturn:
+    """2026-12-28: a gas station's fine aired from the same link it had on 12-12; the
+    exact-link check read 8 days and the upstream pool still carried the article."""
+
+    def _dedup(self, url):
+        kept, _ = dedup_articles.deduplicate_articles(
+            [{"url": url, "title": "[Pique] B.C. gas station fined for a multi-year leak"}])
+        return kept
+
+    def test_a_link_that_aired_weeks_ago_is_skipped(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 16, "https://example.com/gas-station-fine")
+        assert load_recent_citations() == []
+        assert self._dedup("https://example.com/gas-station-fine") == []
+
+    def test_a_deep_dive_link_counts_and_an_old_row_without_the_flag_counts(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 40, "https://example.com/a", segment="deep_dive")
+        _write_aired(tmp_path, 200, "https://example.com/b", discussed=None)
+        assert dedup_articles.load_aired_urls() == {"https://example.com/a", "https://example.com/b"}
+
+    def test_a_link_cited_but_never_told_can_return_after_the_window(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 16, "https://example.com/untold", discussed=False)
+        assert len(self._dedup("https://example.com/untold")) == 1
+
+    def test_inside_the_window_a_cited_link_is_skipped_told_or_not(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 3, "https://example.com/untold", discussed=False)
+        assert self._dedup("https://example.com/untold") == []
+
+
 def _make_client(clusters):
     """Return a mock Anthropic client whose messages.create returns the given clusters."""
     response = MagicMock()
@@ -289,3 +331,32 @@ class TestCohereEmbeddings:
         monkeypatch.setattr(ce, "COHERE_ENABLED", False)
         assert ce.cluster_articles([{"title": "a"}, {"title": "b"}]) is None
         assert ce.rerank_for_deep_dive("Theme", [{"title": "a"}], 1) is None
+
+
+class TestClosestPastStory:
+    """2026-12-30: the update check's cutoff (0.88) was never fitted, and it embedded the past
+    side as a bare title. It now reads "title summary" on both sides and logs the night's
+    closest pairs, matched or not, so the cutoff can be refit from them."""
+
+    def test_past_rows_carry_their_summary_and_whether_they_aired(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(dedup_articles, "PODCASTS_DIR", tmp_path)
+        _write_aired(tmp_path, 2, "https://example.com/a", discussed=False)
+        row = load_recent_citations()[0]
+        assert row["discussed"] is False and "summary" in row
+
+    def test_closest_pairs_are_logged_and_a_match_names_its_past_story(self, monkeypatch, capsys):
+        import cohere_enrichment as ce
+        monkeypatch.setattr(ce, "COHERE_ENABLED", True)
+        monkeypatch.setattr(ce, "_embed", lambda texts, purpose="": [[1.0, 0.0], [0.0, 1.0],
+                                                                      [0.99, 0.1], [0.6, 0.8]])
+        new = [{"title": "Gas station fined again", "url": "https://n/1"},
+               {"title": "Arena budget", "url": "https://n/2"}]
+        past = [{"title": "Gas station fined", "url": "https://p/1", "summary": "105,000 litres",
+                 "episode_date": "2026-12-12", "discussed": True},
+                {"title": "Council meets", "url": "https://p/2", "episode_date": "2026-12-11"}]
+        out = ce.detect_evolving_stories(new, past)
+        assert out[0]["original_url"] == "https://p/1" and out[0]["original_discussed"] is True
+        assert out[0]["original_summary"] == "105,000 litres" and out[1] is None
+        log = capsys.readouterr().out
+        assert "Closest past story, top 2 of 2" in log
+        assert log.index("Gas station fined again") < log.index("Arena budget")

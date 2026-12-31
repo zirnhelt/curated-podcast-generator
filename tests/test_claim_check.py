@@ -410,3 +410,48 @@ def test_the_grade_row_carries_left_reason_counts_only(tmp_path):
               "rows": [{"story": "Fire hall", "kinds": ["name"], "outcome": "left", "reason": "fix_rejected"}]}
     row = er.claim_score(claims)
     assert row["left_reasons"] == {"fix_rejected": 1} and "rows" not in row
+
+
+def test_left_claims_keep_their_text_privately_and_only_there(pg, degraded, monkeypatch, tmp_path):
+    """The producer's call, 2026-12-29: a left claim's text goes to curator-data, so a real
+    error can be told from a missing source; the public counts still carry none of it."""
+    monkeypatch.setattr(pg, "_CLAIMS_LEFT_STATE", {})
+    reply_with(pg, monkeypatch, {"verdicts": [
+        {"id": 0, "verdict": "fix", "replacement": "Mayor Walt Cobb backed it."},
+        {"id": 1, "verdict": "supported", "replacement": ""},
+        {"id": 2, "verdict": "supported", "replacement": ""}]})
+    out, counts = pg.check_claims(SCRIPT, [article(FIRE), article(SCHOOL)], [], today="2026-12-24")
+    left = pg._CLAIMS_LEFT_STATE["rows"]
+    assert counts["left"] == sum(len(r["claims"]) for r in left) == 1
+    assert left[0]["reason"] == "fix_rejected" and left[0]["section"] == "roundup"
+    assert "Lenardon backed it" in left[0]["sentence"]
+    assert "Lenardon" not in json.dumps(counts)
+    monkeypatch.setenv("CURATOR_DATA_DIR", str(tmp_path))
+    assert pg.record_left_claims("2026-12-24", left) == 1
+    stored = json.loads((tmp_path / "podcasts" / "claims_left.json").read_text())
+    assert stored == {"2026-12-24": left}
+
+
+def test_an_unjudged_night_records_nothing(pg, degraded, monkeypatch):
+    monkeypatch.setattr(pg, "_CLAIMS_LEFT_STATE", {})
+    reply_with(pg, monkeypatch, ValueError("boom"))
+    pg.check_claims(SCRIPT, [article(FIRE), article(SCHOOL)], [], today="2026-12-24")
+    assert "rows" not in pg._CLAIMS_LEFT_STATE
+
+
+def test_left_claims_replace_their_date_and_drop_old_nights(pg, monkeypatch, tmp_path):
+    monkeypatch.setenv("CURATOR_DATA_DIR", str(tmp_path))
+    path = tmp_path / "podcasts" / "claims_left.json"
+    path.parent.mkdir()
+    path.write_text(json.dumps({"2026-09-01": [{"sentence": "old"}], "2026-12-24": [{"sentence": "x"}],
+                                "2026-12-20": [{"sentence": "kept"}]}))
+    assert pg.record_left_claims("2026-12-24", []) == 0
+    assert json.loads(path.read_text()) == {"2026-12-20": [{"sentence": "kept"}], "2026-12-24": []}
+
+
+def test_without_the_private_checkout_nothing_is_written(pg, monkeypatch, tmp_path):
+    """Unset, the private path resolves into this public repo."""
+    monkeypatch.delenv("CURATOR_DATA_DIR", raising=False)
+    monkeypatch.setattr(pg, "private_path", lambda rel: tmp_path / rel)
+    assert pg.record_left_claims("2026-12-24", [{"sentence": "x"}]) == 0
+    assert not (tmp_path / "podcasts" / "claims_left.json").exists()

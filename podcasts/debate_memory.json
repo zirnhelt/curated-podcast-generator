@@ -1,33 +1,4 @@
 {
-  "2026-10-02": {
-    "timestamp": 1790928848.293481,
-    "date": "2026-10-02",
-    "theme": "Wild Spaces & Outdoor Life",
-    "focus": "recreation-access",
-    "anchor": "small-better-or-excuse",
-    "central_question": "Is a small, local volunteer search-and-rescue team adequate for remote Chilcotin country, or does it represent an underfunded system that needs structural changes?",
-    "riley_position": "Small, local teams work effectively when equipped with modern tools like satellite communicators and partnered with Indigenous land management expertise. Local knowledge and proximity reduce response times in ways larger budgets cannot replicate.",
-    "riley_key_evidence": [
-      "Satellite communicators shrink search areas from entire drainages to a few hundred meters, reducing volunteer hours per callout",
-      "Lower Similkameen Indian Band's phased cultural burn project demonstrates how Indigenous partners as operating leads (not just consultants) can manage complex land operations successfully",
-      "Local teams avoid the single-corridor highway problem where distant teams become worthless if roads are closed by fire or flooding"
-    ],
-    "casey_position": "Small volunteer teams are inherently fragile and vulnerable to key person dependencies, with no accountability measures or data tracking their actual capacity and performance. Without measurements, agreements, and succession planning, small systems fail when volunteers retire or burn out.",
-    "casey_key_evidence": [
-      "One retirement means local knowledge walks out the door with no replacement mechanism or documented institutional memory",
-      "No regional reports count volunteer-hours per callout or show trends, making it impossible to verify whether small-team operations actually work",
-      "Paid coordination and data tracking are necessary first steps; three people doing most of the work indicates a resilience problem, not a feature"
-    ],
-    "resolution": "Riley and Casey agreed to disagree but converged on one concrete action: publishing data about volunteer search-and-rescue capacity, callout hours, and team composition. They called on candidates in the October 24th provincial election to address volunteer SAR capacity and measurement standards, establishing data collection as the necessary next step.",
-    "topics_covered": [
-      "Volunteer search-and-rescue team capacity and sizing in remote Chilcotin",
-      "Satellite communication technology's impact on rescue response and volunteer hours",
-      "Indigenous partnership models in land management and prescribed burns versus consultation-only approaches",
-      "Volunteer burnout and staffing resilience when same people cover multiple emergency roles",
-      "Highway corridor vulnerabilities and remote team accessibility",
-      "Accountability measurement and data tracking for small-team emergency services"
-    ]
-  },
   "2026-10-03": {
     "timestamp": 1791015331.210307,
     "date": "2026-10-03",
@@ -2494,6 +2465,34 @@
       "The Freedom to Fix Act and the legal exposure of repair tools",
       "Rural and volunteer-group costs of equipment repair and who pays",
       "Publishing of repair designs and documentation to make fixes reproducible"
+    ]
+  },
+  "2026-12-31": {
+    "timestamp": 1798705000.036466,
+    "date": "2026-12-31",
+    "theme": "Indigenous Lands & Innovation",
+    "focus": "guardians-stewardship",
+    "anchor": "quesnel-fireSmart-funding",
+    "central_question": "Should Indigenous Nations hold a binding consent and veto role over developments on their traditional lands, and how should that consent be secured, funded, and sequenced relative to project design?",
+    "riley_position": "Riley argues that smaller, better-designed projects are a step forward and that Nation consent should be built into the design process and written into permit terms, with the developer paying for the Nation's review, so that a no has real force.",
+    "riley_key_evidence": [
+      "Passive-cooled sealed pods and tidal turbines with a single shore cable reduce the seabed footprint compared with the earlier, larger DeepGreen pitch.",
+      "The $4.5 million federal top-up for the Indigenous Prairie Bison Initiative is additional funding that now covers existing herds, not just new ones.",
+      "Marie-Josee Houle's report counts 165 emergency events in 2025 affecting 134 First Nations and over 40,000 evacuees, and Riley argues Nation-run fire monitoring with Nation-set alert thresholds builds on existing Indigenous knowledge."
+    ],
+    "casey_position": "Casey argues that a smaller design does not answer the question of consent, that the coverage shows no enforceable mechanism giving a Nation's no any force, and that the costs of review, drought losses, displacement, and litigation are unaccounted for on any invoice.",
+    "casey_key_evidence": [
+      "Eric Altvater of the Passamaquoddy Tribe says progress is 'sickening,' and residents still oppose the project despite the downsizing, while sources name no agreement or veto with the tribe.",
+      "Each eligible bison project is capped at $250,000, so $4.5 million funds at most about eighteen projects, and the two outlets report different program totals ($9.5 million vs. about $6.6 million) with no reserve line for bad years.",
+      "APTN reports Sharnelle Paul's family was forced out of their home three times, showing that early warning does not provide housing, and B.C. rescinded directives that had limited government lawyers' arguments against First Nations civil claims."
+    ],
+    "resolution": "The two did not fully converge: they agreed a Nation's no should be written into permit terms, that the reserve for bad years is missing, and that fire monitoring cannot be the whole answer, but Riley could state the principle of a written no without yet being able to write the clause, and they left the Passamaquoddy's view open for the Nation itself to give.",
+    "topics_covered": [
+      "Consent and veto mechanisms in seabed computing projects off Eastport, Maine",
+      "Federal funding for the Indigenous Prairie Bison Initiative and its per-project caps and missing reserve",
+      "Wildfire displacement, Nation-run monitoring, and the housing and infrastructure costs of evacuation",
+      "B.C.'s rescinding of directives on civil litigation involving Indigenous peoples",
+      "Sequencing of consent relative to project design and the effects on Cariboo communities"
     ]
   }
 }

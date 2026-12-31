@@ -1,47 +1,4 @@
 {
-  "2026-11-25": {
-    "timestamp": 1795594599.230222,
-    "topics": [
-      "[Williams Lake Tribune] Williams Lake non-profit helping red",
-      "[My Cariboo Now] Quesnel City Council seeks provincial help ",
-      "[My Cariboo Now] Cariboo-Chilcotin School District chooses n",
-      "[100 Mile Free Press] ALEXANDER: Local fun events coming soo",
-      "[Quesnel Cariboo Observer] Air quality warning issued for Qu",
-      "[The Tyee] BC\u2019s Housing Fix? Build a Wealth Fund out of Conc",
-      "[WIRED] Artex Is Criminals\u2019 New Favorite \u2018Point-and-Shoot\u2019 A",
-      "[WIRED] A Muslim Author Is Suing xAI After People Used Grok "
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact"
-    ],
-    "date": "2026-11-25",
-    "focus": "homestead-offgrid",
-    "focus_name": "Homestead & Off-Grid Tech"
-  },
-  "2026-11-26": {
-    "timestamp": 1795680951.745428,
-    "topics": [
-      "[Williams Lake Tribune] Doerkson orders B.C. public service ",
-      "[My Cariboo Now] B.C. government to remove SOGI 123 resource",
-      "[Quesnel Cariboo Observer] SHOP LOCAL: Family-owned City Fur",
-      "[Castanet.net",
-      "[Yellowhead Institute] Whither Albertan \u201cIndependence?\u201d How ",
-      "[winnipegfreepress.com] First Nations youth plan Dec. 8 prot",
-      "[Vancouver Sun] Decision on KSM mine in B.C.&#039;s northwes",
-      "[Mining.com] BHP Foundation,\u00a0Canada\u2019s First Nations Major Pr"
-    ],
-    "themes": [
-      "rural development",
-      "technology adoption",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-26",
-    "focus": "economic-development",
-    "focus_name": "Economic Development"
-  },
   "2026-11-27": {
     "timestamp": 1795767302.809161,
     "topics": [
@@ -745,5 +702,27 @@
     "date": "2026-12-30",
     "focus": "maker-repair",
     "focus_name": "Maker & Repair"
+  },
+  "2026-12-31": {
+    "timestamp": 1798704997.099845,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake Endowment Fund grows t",
+      "[My Cariboo Now] South Cariboo cracks BC SPCA\u2019s most memorab",
+      "[CKPG Today] Growing Concerns Over Seniors Care",
+      "[CKPG Today] CKPG News for December 30, 2026",
+      "[My Cariboo Now] Near record breaking temperatures in the Qu",
+      "[NPR Health News] As famine looms, the people of the world's",
+      "[Small Farm Canada] New Funding Helps Indigenous Bison Herds",
+      "[Fast Company] Locals in a tiny Maine city are pushing back "
+    ],
+    "themes": [
+      "rural development",
+      "technology adoption",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2026-12-31",
+    "focus": "guardians-stewardship",
+    "focus_name": "Guardians & Land Stewardship"
   }
 }

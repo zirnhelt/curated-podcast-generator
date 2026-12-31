@@ -7,6 +7,7 @@
     "bespoke_theme_song_url": "https://zirnhelt.github.io/curated-podcast-generator/string-theory-kickoff.mp3",
     "content_curation": "Claude (Anthropic)",
     "script_generation": "Claude (Anthropic)",
+    "text_to_speech_chirp": "Google Chirp TTS",
     "text_to_speech_openai": "OpenAI TTS",
     "text_to_speech_gemini": "Gemini TTS",
     "cover_art": "ChatGPT (OpenAI)",
@@ -37,7 +38,7 @@
       },
       {
         "label": "TTS Voices",
-        "value": "OpenAI or Gemini TTS — each episode's notes credit the provider used"
+        "value": "Google Chirp TTS (OpenAI TTS as backup) — each episode's notes credit the provider used"
       },
       {
         "label": "Cover Art",
@@ -79,12 +80,12 @@
     {
       "keywords": ["openai", "chatgpt", "open ai"],
       "name": "OpenAI",
-      "disclosure": "OpenAI's ChatGPT generated this show's cover art, and OpenAI TTS voices our hosts on some episodes"
+      "disclosure": "OpenAI's ChatGPT generated this show's cover art, and OpenAI TTS voiced our hosts on many earlier episodes"
     },
     {
       "keywords": ["gemini", "google"],
       "name": "Google",
-      "disclosure": "Google's Gemini text-to-speech voices our hosts on some episodes"
+      "disclosure": "Google's text-to-speech voices our hosts"
     },
     {
       "keywords": ["cohere"],
@@ -126,34 +127,5 @@
       "name": "MET Norway",
       "disclosure": "MET Norway's forecasts give Horsefly its weather figure on nights Open-Meteo does not answer (CC BY 4.0)"
     }
-  ],
-  "bespoke_html": {
-    "heading": "Credits",
-    "items": [
-      {
-        "label": "Theme Song",
-        "value": "<a href='string-theory-kickoff.mp3'>String Theory Kickoff by Suno</a>"
-      },
-      {
-        "label": "Script",
-        "value": "Claude (Anthropic)"
-      },
-      {
-        "label": "TTS Voices",
-        "value": "OpenAI or Gemini TTS — each episode's notes credit the provider used"
-      },
-      {
-        "label": "Sources",
-        "value": "Curated by listeners + Brave Search"
-      },
-      {
-        "label": "Producer",
-        "value": "Erich Zirnhelt"
-      },
-      {
-        "label": "License",
-        "value": "<a href='https://creativecommons.org/licenses/by-nc/4.0/'>CC BY-NC 4.0</a> © 2026 Erich Zirnhelt"
-      }
-    ]
-  }
+  ]
 }

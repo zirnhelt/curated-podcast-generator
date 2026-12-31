@@ -1096,6 +1096,15 @@ Canadian outlet on a `.com` host whose headline names no place (RealAgriculture,
 Miner) still reads as outside Canada. It wasn't replayed: the citations keep what aired, not the
 night's whole pool.
 
+**The closer's cut counts (2026-12-30, the first night on the swap).** A Straits Times story on a
+Canadian Space Agency astronaut's spacewalk (p86) was kept by the swap in the first curation pass,
+the one with spares. Then it became the second pass's only standalone, so it was its kicker. The
+15 theme and 3 local stories filled the 18 slots, and it was cut as "no room left for the closing
+story". That reason wasn't in `_BUDGET_CUT_REASONS`, so the swap skipped it. The roundup aired 15
+theme stories from outside Canada, and the first pass's swap had cut a TechRadar story for nothing.
+The closer's cut is now a budget cut. It happens only when the arc fills the segment, so the fit
+swap, which only replaces tail stories, is unchanged.
+
 ## Sunday's focuses match their subject (2026-12-01, the producer's call on 11-29's note)
 
 On 2026-11-29 Earth Systems & Climate Science matched two fossil stories, potatoes grown in lunar
@@ -1304,6 +1313,16 @@ is judged on source fidelity too.
 
 Since 12-24 the second Kagi Extract pass read every final roundup story's page for the claim check: 18-20 pages a night where 5 had been usual. About 14 a night came back "read" but not "used": no longer than the body the story already held, because the free fetch had read the same page. That fetch kept only 2,000 characters as the body and threw the rest away. It now keeps the page's prose to `CLAIM_SOURCE_CHARS` as `_page_text`, and the every-story pass skips a story whose free prose reaches `KAGI_SKIP_FREE_PROSE_CHARS` (1,500): the claim check reads the same page either way. The thin-story pass and Kagi News clusters (never free-fetched) are unchanged. A claim fix credits Kagi only when Kagi's own page was there (`_page_via_kagi`), not any `_page_text`. Pages whose upstream excerpt came from super-rss-feed's own Extract are not skipped: the feed doesn't mark them, and the excerpt is cut at 2,000 characters.
 
+## Spares wait for a slot, and an outlet that always refuses Kagi is not asked (2026-12-31)
+
+On 2026-12-31 two New York Times stories were refused by Kagi Extract, searched on Brave, then cut for airtime. The producer asked for both kinds of waste to stop.
+
+**Spares.** The roundup was curated to the cut plus `ROUNDUP_BACKFILL_SPARES` (5), every thin story in it was researched, and only then was it cut to size. In December 2026 that spent 39 of 255 Extract pages and 11 of 41 title searches on stories no episode carried. `_research_roundup_cut` now cuts first and researches only the stories holding a slot. One with no retrievable detail leaves the pool and the cut is made again, so the spare that takes its slot is researched before it airs. It stops when every story in the cut has been researched, so an aired story is never thinner than before. The free page fetch and the feed's excerpt still cover the spares, because the cut reads bodies for theme words; what a spare loses is the chance to climb into the cut on text that was bought for it.
+
+**Refusing outlets.** From 11-18 to 12-31, nytimes.com refused Kagi 24 times and theatlantic.com 11, and neither was ever read. aptnnews.ca was refused about as often as it was read. `_kagi_refusing_hosts` counts per host (the NYT arrives as several feeds) over the stored research logs: `KAGI_REFUSED_MIN` (3) refusals and no page read in `KAGI_REFUSED_WINDOW_DAYS` (30) means the outlet isn't asked. No state file, and the way back is built in: a skipped page logs no row, so the old refusals leave the window and the outlet gets a few pages to prove itself about once a month. Replayed over December this skips 20 pages, none of which had been read; a 14-day window skips 12. Extract rows now carry `host`; for older rows it comes from the story's link in the same file, and a story with no link there is not counted.
+
+A skipped story goes where a refusal already sent it, the Brave title search, so this adds no searches. Kagi's price page ($4/1000 pages) and docs don't say whether a refused page is billed, so the second change may save only the wait. The run log counts both (`_LOOKUPS_SKIPPED`, "Lookups skipped").
+
 ## A borrowed focus never repeats the fortnight's deep dive (2026-12-29, the producer's call on that day's note)
 
 On 2026-12-29 a 30-outlet story on Chile's Mapocho pollution moved a Tourism & the Outdoor
@@ -1348,3 +1367,60 @@ left unsupported carries a reason code (`claim_check.LEFT_REASONS`: no verdict, 
 sentence, cut limit, sentence already changed), counted in `claims.left_reasons` and in
 `grades.jsonl`, never with its text. A roundup fix may use only its own story's sources: the
 neighbours the judge is shown to spot a misplaced turn no longer support a rewrite.
+
+## A link that aired never airs again (2026-12-29, the producer's call on 12-28's note)
+
+On 2026-12-28 the roundup aired a Quesnel gas station's fine for a fuel leak from the same Pique link it had aired on 12-12. The story had also aired on 12-12 from a second outlet and on 12-17 from a third. The exact-link check in `deduplicate_articles` read only `load_recent_citations`' 8 days, and the upstream pool was still carrying the article 17 days after it was published. On the morning of 12-30, Sunday's live feed still carried that link and a 12-04 one.
+
+- `load_aired_urls` reads every past citations file, and `deduplicate_articles` skips any link the roundup or the deep dive aired, at any age. It is local reads only, with no API call. Over the 336 stored episodes, 33 links had aired twice more than 8 days apart, 9 of them in December.
+- Inside the 8-day window, every cited link is still covered, as before. Past it, a row the script never told (`discussed` false) did not air, so its link may return. Older rows without the flag count as aired.
+- Saturday's week recall reads the feed's copies from before dedup, so it is unchanged.
+- Story-level repeats past 8 days (the same story from another outlet's link) are a separate question for the producer.
+
+## A left claim's text is kept, privately (2026-12-29, the producer's call on merge #691)
+
+The claim check leaves a claim on air when it can neither cut nor rewrite it: 1 on 12-25, 1 on 12-27 and 3 on 12-28. Its text is never written down, because the citations, the review and the run log are public, and an unsupported claim about a person must not outlive its removal there. That left no way to tell a real error from a source the check never saw.
+
+- `check_claims` keeps each left claim's sentence, its unsupported claims (kind and text), its story and its `left_reasons` code (`_left_claim_rows`, from `apply_verdicts`' rows). These go into `_CLAIMS_LEFT_STATE`, never into the public counts.
+- `record_left_claims` writes them to curator-data's `podcasts/claims_left.json`, keyed by episode date. A re-run replaces its own date, and nights older than 90 days drop off. It writes only under `CURATOR_DATA_DIR`: when that is unset, the private path resolves into this public repo.
+- The run log prints the count only.
+- The nightly's curator-data commit (the email queue's step) stages the file. The file is git-ignored here, and a test holds both.
+- A night whose verdicts never came back records nothing: unjudged, every text miss reads as left, and most of those are fine.
+
+## A same-story repeat that adds nothing is dropped (2026-12-30, the producer's call on 12-28's note)
+
+The producer counted the Lhtako Gas fine on air at least five times, and the scripts agree:
+- the 12-12 roundup told it from Pique and My Cariboo Now;
+- on 12-17 the Williams Lake Tribune's report opened the cold open, the roundup and a deep-dive callback;
+- on 12-28 Pique's link aired again.
+
+#710 stops the 12-28 repeat (same link). The 12-17 one came under a new link, and the check meant to frame it as an update ("we covered this on the 12th") found nothing: `🔄 Evolving stories: 0`, as it had on every night read.
+
+That check (`detect_evolving_stories`) compares Cohere embeddings at `EMBED_DEDUP_THRESHOLD` (0.88), a number never fitted, and it embedded the past side as a bare title, because `load_recent_citations` dropped the summary. The Cariboo bar's same-story cutoff, fitted from three weeks of logs, is 0.70.
+
+- **Both sides now embed "title summary"**, the way the producer's reader app clusters stories. Past rows carry `summary` and `discussed`, and a match carries `original_url`, `original_summary` and `original_discussed`.
+- **The night's 8 closest new-to-past pairs are logged**, matched or not (`_log_closest_past`). The cutoff gets refit from those lines, the way `SAME_STORY_MIN_SIMILARITY` was, and the window widens from 8 days to 30 then. Both wait on about a week of lines.
+- **`drop_stale_repeats` runs after every `deduplicate_articles`.** For a match whose past story aired, it reads that episode's telling: the turn the title matches, up to the next story or section. It drops the new report when every figure, date, name and quote in its headline, summary and excerpt is in that telling or the past story's headline and summary. With anything new, or nothing checkable, the report stays and airs as an update.
+- **Replayed on the case:** 12-17's Tribune report stays, since it adds that the station is First Nation-owned and the order date. 12-28's Pique copy, arriving under another link, is dropped. It is local reads only, with no API call. Saturday's week recall reads the feed's copies from before dedup, so it is unchanged.
+
+**The reader's clusters were looked at and not used live.** The reader app (`cariboo-signals-reader`) clusters the same super-rss-feed items, by URL, with local MiniLM embeddings at 0.70, but only inside a 48-hour window. 12-12's and 12-17's reports were three days apart, so it would not have joined them. It also runs on the homelab behind Tailscale, and it pushes to curator-data at 3 AM, after the 1:05 run. What was borrowed is its method: symmetric "title summary" texts and a cutoff fitted from evidence.
+
+## Grim headlines go before the plan (2026-12-31, the producer's call)
+
+On 2026-12-31 the storyboard planned a Quesnel jailing, the Jared Lowndes inquest and an avalanche
+death, and the script told none of them. The likeliest cause is the writer's BAD NEWS POLICY, which
+the storyboard never saw; no log line confirms it. The bridges around them led nowhere.
+
+`apply_bad_news_filter` already runs before curation, where a dropped story's slot goes to the next in
+line, but its phrases missed all three headlines. 25 were added, chosen from what the writer left out. Over the
+year's stored citations (8,204 listed stories) the new phrases catch 27 more: the script had told 3 of
+them, all by June, and none of the 19 since July. "Died after" and "dead after" were left out: they caught a GPS-jamming story
+the show told and "Indian Democracy Isn't Dead After All".
+
+- **Saturday's exemption no longer counts place names.** A story scoring 3 theme points is kept, and on
+  the local day "Williams Lake" and "Prince George" alone made 4.
+- **The storyboard carries the policy too**, for a headline the list misses: it still lists the story,
+  but rests no thread, closer or hand-off on it.
+- An inquest whose headline scores as the day's own theme is still kept, as before.
+- Crime is filtered upstream first (`super-rss-feed` → `excluded_content`). "Behind bars" is missing
+  there; here it is only the last gate.

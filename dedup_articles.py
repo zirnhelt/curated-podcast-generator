@@ -2,7 +2,8 @@
 """
 Article Deduplication Module for Range Signals Podcast
 Checks last 8 days of citations to avoid repeating stories (8, not 7, so the
-same-weekday episode a week ago is always inside the window).
+same-weekday episode a week ago is always inside the window), and every past
+episode for a link that already aired (`load_aired_urls`).
 Detects evolving stories (same topic, different URL) for contextual references.
 """
 
@@ -66,9 +67,13 @@ def load_recent_citations(days=8):
                         # Collect all articles from this episode
                         for segment_name, segment_data in data.get('segments', {}).items():
                             for article in segment_data.get('articles', []):
+                                # The summary too, so the update check embeds "title summary" on
+                                # both sides (the reader's clusters do); `discussed` says it aired.
                                 recent_citations.append({
                                     'url': article['url'],
                                     'title': article['title'],
+                                    'summary': article.get('summary', ''),
+                                    'discussed': article.get('discussed'),
                                     'episode_date': episode_date,
                                     'segment': segment_name
                                 })
@@ -78,6 +83,34 @@ def load_recent_citations(days=8):
     
     print(f"📚 Loaded {len(recent_citations)} articles from last {days} days")
     return recent_citations
+
+
+AIRED_SEGMENTS = ('news_roundup', 'deep_dive')
+
+
+def load_aired_urls() -> set[str]:
+    """Every link a past episode aired, at any age.
+
+    The exact-link check used to read only `load_recent_citations`' 8 days, and the
+    upstream pool can carry an article for weeks: on 2026-12-28 a gas station's fine aired
+    from the same link it had on 12-12 (the producer's call, 2026-12-29). A row the script
+    never told (`discussed` false) did not air; older rows without the flag count as aired.
+    ponytail: one pass over the local citations files (~340, under a second), no index.
+    """
+    aired = set()
+    for filename in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
+        try:
+            with open(filename, 'r', encoding='utf-8') as f:
+                segments = json.load(f).get('segments', {})
+        except (OSError, ValueError) as e:
+            print(f"  ⚠️ Error loading {filename}: {e}")
+            continue
+        for name in AIRED_SEGMENTS:
+            for article in (segments.get(name) or {}).get('articles', []):
+                if article.get('url') and article.get('discussed') is not False:
+                    aired.add(article['url'])
+    return aired
+
 
 def _find_evolving_stories(articles, recent_citations, similarity_threshold=0.70):
     """Detect evolving stories using Cohere embeddings or string similarity fallback."""
@@ -97,6 +130,9 @@ def _find_evolving_stories(articles, recent_citations, similarity_threshold=0.70
                     'article': article,
                     'original_date': past_article['episode_date'],
                     'original_title': past_article['title'],
+                    'original_url': past_article['url'],
+                    'original_summary': past_article.get('summary', ''),
+                    'original_discussed': past_article.get('discussed'),
                     'similarity': similarity,
                 })
                 break
@@ -105,35 +141,40 @@ def _find_evolving_stories(articles, recent_citations, similarity_threshold=0.70
 
 def deduplicate_articles(new_articles, similarity_threshold=0.70):
     """
-    Deduplicate articles against recent history.
+    Deduplicate articles against recent history, and against every link that ever aired.
 
     Returns:
         - filtered_articles: Articles not previously covered
         - evolving_stories: Articles that are updates to previous coverage
     """
     recent_citations = load_recent_citations()
+    recent_urls = {c['url'] for c in recent_citations}
+    # Inside the window every cited link is covered; past it, only links that aired.
+    covered_urls = recent_urls | load_aired_urls()
 
-    if not recent_citations:
-        print("  ℹ️ No recent citations found, no deduplication needed")
+    if not covered_urls:
+        print("  ℹ️ No past citations found, no deduplication needed")
         return new_articles, []
-
-    covered_urls = {c['url'] for c in recent_citations}
 
     # Exact URL dedup — always fast, no API needed
     filtered_articles = []
-    skipped_count = 0
+    skipped_count = skipped_older = 0
     for article in new_articles:
-        if article.get('url', '') in covered_urls:
+        url = article.get('url', '')
+        if url in covered_urls:
             skipped_count += 1
+            skipped_older += url not in recent_urls
         else:
             filtered_articles.append(article)
 
     # Evolving story detection (Cohere semantic or string-similarity fallback)
-    evolving_stories = _find_evolving_stories(filtered_articles, recent_citations, similarity_threshold)
+    evolving_stories = (_find_evolving_stories(filtered_articles, recent_citations, similarity_threshold)
+                        if recent_citations else [])
 
     print(f"  ✅ Filtered: {len(filtered_articles)} articles")
     print(f"  🔄 Evolving stories: {len(evolving_stories)} updates to previous coverage")
-    print(f"  ⏭️  Skipped: {skipped_count} exact duplicates")
+    print(f"  ⏭️  Skipped: {skipped_count} exact duplicates"
+          + (f" ({skipped_older} aired more than 8 days ago)" if skipped_older else ""))
 
     return filtered_articles, evolving_stories
 

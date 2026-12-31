@@ -152,7 +152,7 @@ jobs:
         run: |
           echo "=== Checking escHtml() coverage in HTML files ==="
           FAIL=0
-          for f in index.html bespoke.html; do
+          for f in index.html; do
             if [ ! -f "$f" ]; then continue; fi
             # Confirm escHtml helper exists
             if ! grep -q "function escHtml" "$f"; then
@@ -205,7 +205,7 @@ jobs:
         run: |
           echo "=== Checking HTML files do not use unsafe-inline in script-src ==="
           FAIL=0
-          for f in index.html bespoke.html; do
+          for f in index.html; do
             if [ ! -f "$f" ]; then continue; fi
             # Extract script-src directive from CSP meta tag and check for unsafe-inline
             if grep -o "script-src[^;\"]*" "$f" | grep -q "unsafe-inline"; then

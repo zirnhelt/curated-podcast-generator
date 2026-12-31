@@ -136,26 +136,53 @@ def detect_evolving_stories(new_articles, past_articles):
     new_emb = embeddings[:len(new_texts)]
     past_emb = embeddings[len(new_texts):]
 
-    results = []
+    results, closest = [], []
     for article, emb in zip(new_articles, new_emb):
         article_url = article.get("url", "")
         best_sim, best_past = 0.0, None
         for past, p_emb in zip(past_articles, past_emb):
+            if past.get("url", "") == article_url:
+                continue  # its own earlier copy: the exact-link check's case, not a new report
             sim = _cosine(emb, p_emb)
             if sim > best_sim:
                 best_sim, best_past = sim, past
+        if best_past:
+            closest.append((best_sim, article, best_past))
 
-        if best_sim >= EMBED_DEDUP_THRESHOLD and best_past and article_url != best_past.get("url", ""):
+        if best_sim >= EMBED_DEDUP_THRESHOLD and best_past:
             results.append({
                 "article": article,
                 "original_date": best_past.get("episode_date", ""),
                 "original_title": best_past.get("title", ""),
+                "original_url": best_past.get("url", ""),
+                "original_summary": best_past.get("summary", ""),
+                "original_discussed": best_past.get("discussed"),
                 "similarity": best_sim,
             })
         else:
             results.append(None)
 
+    _log_closest_past(closest)
     return results
+
+
+# How many of the night's closest new-to-past pairs the log shows. The update cutoff
+# (EMBED_DEDUP_THRESHOLD, 0.88) was never fitted: on 2026-12-17 a third outlet's report of a
+# story told five days earlier found no match. These lines are what the cutoff is refit
+# from, the way SAME_STORY_MIN_SIMILARITY was (the producer's call, 2026-12-30).
+EVOLVING_LOG_PAIRS = 8
+
+
+def _log_closest_past(closest: list) -> None:
+    """Print the night's closest new-to-past pairs, matched or not. Titles only (public)."""
+    if not closest:
+        return
+    top = sorted(closest, key=lambda c: -c[0])[:EVOLVING_LOG_PAIRS]
+    print(f"  🔁 Closest past story, top {len(top)} of {len(closest)} "
+          f"(update cutoff {EMBED_DEDUP_THRESHOLD:.2f}):")
+    for sim, article, past in top:
+        print(f"     {sim:.3f}  {article.get('title', '')[:60]}  ~  "
+              f"{past.get('episode_date', '')} {past.get('title', '')[:60]}")
 
 
 # url -> the vector `cluster_articles` embedded for it this run, so later steps can

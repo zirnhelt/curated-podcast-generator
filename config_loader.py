@@ -94,9 +94,8 @@ def quick_call(model: str, max_tokens: int, output_config: dict | None = None) -
     return kwargs
 
 
-# Lives here for the same reason atomic_write_text does: generate_bespoke and
-# weekly_anchor both parse JSON out of Claude and neither may import the
-# pipeline.
+# Lives here for the same reason atomic_write_text does: weekly_anchor parses
+# JSON out of Claude and may not import the pipeline.
 def json_output_config(schema: dict) -> dict:
     """An `output_config` that constrains the reply to `schema`.
 
@@ -340,18 +339,10 @@ def load_disciplines_config():
 
 @lru_cache(maxsize=1)
 def load_bespoke_hosts():
-    """Load bespoke (long-form) host personalities (cached)."""
+    """The fuller host personalities written for the retired long-form show (cached).
+    The daily show's host memory is still seeded from them (`_build_bespoke_anchors`)."""
     with open(CONFIG_DIR / "bespoke_hosts.json", 'r') as f:
         return json.load(f)["default_bespoke"]
-
-@lru_cache(maxsize=1)
-def load_bespoke_config():
-    """Load bespoke episode generation config (cached). Returns {} if file absent."""
-    path = CONFIG_DIR / "bespoke_config.json"
-    if not path.exists():
-        return {}
-    with open(path, 'r') as f:
-        return json.load(f)
 
 @lru_cache(maxsize=1)
 def load_super_cycles_config():
@@ -419,11 +410,10 @@ def format_standing_notes_block(for_factcheck: bool = False) -> str:
 
 def format_static_tell_block():
     """The config-only half of the burned-phrase block: hard bans plus the rhythm
-    budget. Lives here so generate_bespoke.py can use it without importing the
+    budget. Lives here so episode_review.py can use it without importing the
     whole pipeline — same reason atomic_write_text does.
 
-    podcast_generator composes this with the dynamic ledger half; bespoke uses it
-    alone, since the ledger's rates are derived from daily scripts.
+    podcast_generator composes this with the dynamic ledger half.
     """
     tells = load_ai_tells_config()
     hard = [p for p in tells.get('hard_banned', []) if p.strip()]
@@ -466,6 +456,11 @@ def load_notable_dates():
 def get_voice_for_host(host_key):
     """Get TTS voice for a host."""
     return load_hosts_config()[host_key]["voice"]
+
+
+def get_chirp_voice_for_host(host_key: str) -> str:
+    """Get Google Chirp 3 HD voice name for a host."""
+    return load_hosts_config()[host_key]["chirp_voice"]
 
 
 def get_gemini_voice_for_host(host_key):

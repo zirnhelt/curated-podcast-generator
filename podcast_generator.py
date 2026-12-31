@@ -11,6 +11,7 @@ import io
 import ipaddress
 import os
 import sys
+import base64
 import json
 import glob
 import math
@@ -25,8 +26,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
 import re
+import listening_check
 import spoken_numbers
 import socket
+import subprocess
 import tempfile
 import zlib
 import httpx
@@ -45,6 +48,7 @@ except ImportError:
 from config_loader import (
     runtime_int,
     private_path,
+    DATA_DIR_ENV,
     HAIKU_MODEL,
     SONNET_MODEL,
     quick_call,
@@ -62,6 +66,7 @@ from config_loader import (
     load_super_cycles_config,
     load_ai_tells_config,
     format_static_tell_block,
+    get_chirp_voice_for_host,
     get_voice_for_host,
     get_voice_instructions_for_host,
     get_speed_for_host,
@@ -92,6 +97,7 @@ from gemini_tts import (
 from dedup_articles import deduplicate_articles, format_evolving_story_context, cluster_and_rescore_corpus, load_recent_citations
 import claim_check
 import cohere_enrichment
+import outside_grader
 # Territory confirmation for on-air nation names — see native_land.py.
 # Imported plainly rather than lazily: the module makes no network call
 # at import time and the check has to be reachable from the script stage.
@@ -380,6 +386,69 @@ def _abort_if_billing_wall(exc: Exception, provider: str = "Anthropic") -> None:
     sys.exit(EXIT_CREDITS_EXHAUSTED if _credit_wall(exc) else EXIT_BUDGET_EXHAUSTED)
 
 
+def _tts_refusal(exc: Exception) -> str | None:
+    """Why exc means this TTS provider will not render today, else None.
+
+    A money wall, or a request the provider refuses outright: a retired model
+    (OpenAI's tts-1 answers 404 from 2027-01-06), a revoked key, a disabled API.
+    Timeouts and 5xx are None: the render may well get through.
+    """
+    if reason := _billing_wall(exc):
+        return reason
+    text = str(exc)
+    if re.search(r"(?:Error code:|HTTP) 40[0134]\b", text) or "credentials" in text or "invalid_grant" in text:
+        return " ".join(text.split())[:200]
+    return None
+
+
+def _probe_openai_tts() -> Exception | None:
+    """One ~1-character OpenAI synthesis; the exception if it failed."""
+    try:
+        get_openai_client().audio.speech.create(input=".", **_openai_speech_request("riley")[0])
+    except Exception as e:
+        return e
+    return None
+
+
+def _probe_chirp() -> Exception | None:
+    """One tiny Chirp synthesis per host voice; the first exception if any failed."""
+    try:
+        for host in ("riley", "casey"):
+            api_retry(lambda: _chirp_synthesize("Check.", get_chirp_voice_for_host(host), 1.0),
+                      max_retries=2, base_delay=1)
+    except Exception as e:
+        return e
+    return None
+
+
+def _check_chirp_budget() -> None:
+    """Preflight for a Chirp night: go if Chirp answers, or OpenAI does, or it is unclear.
+
+    Aborts before the script stage spends anything only when every provider
+    refuses outright.
+    """
+    client = get_openai_client()
+    if not chirp_available() and not client:
+        return  # no TTS configured at all: a local script-stage run
+    chirp_exc = (_probe_chirp() if chirp_available()
+                 else RuntimeError("no Google credentials configured"))
+    if chirp_exc is None:
+        return
+    print(f"⚠️  Chirp TTS did not answer the pre-flight check: {chirp_exc}")
+    openai_exc = _probe_openai_tts() if client else RuntimeError("no OpenAI credentials configured")
+    if openai_exc is None:
+        degrade("script/budget-preflight",
+                f"Chirp TTS unavailable ({chirp_exc}); OpenAI is the only provider left")
+        return
+    if _tts_refusal(chirp_exc) and _tts_refusal(openai_exc):
+        print(f"🛑 No TTS provider can render today. Chirp: {_tts_refusal(chirp_exc)}. "
+              f"OpenAI: {_tts_refusal(openai_exc)}.")
+        print("   Skipping today's episode: no script, no Brave enrichment, no TTS spend.")
+        sys.exit(EXIT_CREDITS_EXHAUSTED if _credit_wall(chirp_exc) or _credit_wall(openai_exc)
+                 else EXIT_RENDER_FAILED)
+    print("⚠️  TTS preflight inconclusive — continuing.")
+
+
 def _check_tts_budget() -> None:
     """Preflight the TTS providers, aborting only if none of them can render.
 
@@ -391,13 +460,16 @@ def _check_tts_budget() -> None:
     were both out of credits, and nothing discovered that until the render
     stage, one stage too late.
 
-    OpenAI is the universal fallback (every other provider degrades to it), so
-    its being healthy is enough to know the day can ship — that is the common
+    Chirp nights are _check_chirp_budget's. Below is the OpenAI and Gemini path:
+    OpenAI is the fallback there, so its being healthy is enough to know the day can ship — that is the common
     case and it costs one ~1-character synthesis, well under a hundredth of a
     cent. The configured primary is only probed when OpenAI is already walled,
     because aborting a day that Gemini would have rendered is worse than the
     wasted run this exists to prevent.
     """
+    if get_active_tts_provider() == "chirp":
+        _check_chirp_budget()
+        return
     client = get_openai_client()
     if not client:
         return
@@ -490,6 +562,9 @@ def api_retry(func, max_retries=3, base_delay=2):
 # call logs; the refit $0.041 a query is the figure for a call whose usage block
 # was missing. OpenAI is per million characters; a model with no row is
 # uncosted. Gemini TTS is parked and uncosted.
+# ponytail: Chirp 3 HD is $30/M characters after 1M free a month and the show
+# uses about 640K, so it is priced at what it costs: nothing. Price it if the
+# monthly volume ever nears the allowance.
 _FLAT_USD_PER_UNIT = {"brave-search": 0.005, "brave-answers": 0.041, "kagi-extract": 0.004}
 _BRAVE_ANSWERS_USD = {"query": 0.004, "token": 5e-6}
 _OPENAI_TTS_USD_PER_M_CHARS = {"tts-1": 15.0, "tts-1-hd": 30.0}
@@ -498,9 +573,20 @@ _api_cost_by_service: dict[str, float] = {}
 # (Answers questions the research pass asked, Extract pages the free fetch read);
 # reported under the cost snapshot (_format_daily_cost_summary).
 _LOOKUPS_REUSED: dict[str, int] = {}
+# Paid lookups the run decided not to make, by reason: a thin spare no slot needed
+# (_research_roundup_cut), a page from an outlet that always refuses Kagi
+# (_kagi_refusing_hosts). Reported on the line after.
+_LOOKUPS_SKIPPED: dict[str, int] = {}
+
+
+# USD per audio minute, checked 2026-12-31 on OpenAI's gpt-transcribe model page.
+LISTEN_MODEL = "gpt-transcribe"
+_OPENAI_STT_USD_PER_MINUTE = 0.0045
 
 
 def _service_usd(service: str, unit: str, count: int) -> float:
+    if service == "openai-stt":
+        return count * _OPENAI_STT_USD_PER_MINUTE / 60
     if service == "openai-tts":
         return count * _OPENAI_TTS_USD_PER_M_CHARS.get(OPENAI_TTS_MODEL, 0.0) / 1e6
     if service == "brave-answers" and unit == "tokens" and count > 0:
@@ -520,6 +606,13 @@ def _log_api_call(service: str, unit: str, count: int) -> None:
         _api_cost_by_service[service] = _api_cost_by_service.get(service, 0.0) + usd
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     print(f"  [api] {ts} service={service} {unit}={count}")
+
+
+def _log_outside_grade(tokens: dict[str, int]) -> None:
+    """Meter the outside grader's call, priced on its input and output tokens."""
+    _log_api_call("openai-grader", "tokens", tokens["input"] + tokens["output"])
+    _api_cost_by_service["openai-grader"] = (
+        _api_cost_by_service.get("openai-grader", 0.0) + outside_grader.usd(tokens))
 
 
 # USD per million tokens (input, output, cache read), first-party list prices
@@ -619,6 +712,7 @@ def _format_daily_cost_summary() -> str:
     call_counts = dict(_api_call_counts)
     t = _api_usage_totals
     reused = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_REUSED.items()) if v)
+    skipped = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_SKIPPED.items()) if v)
     return (
         f"💰 Daily cost snapshot — Anthropic input tokens: {anthropic_input:,} | "
         f"API call counts: {call_counts}\n"
@@ -626,6 +720,7 @@ def _format_daily_cost_summary() -> str:
         f"cache read {t['cache_read']:,}, output {t['output']:,} "
         f"(~{t['thinking_est']:,} thinking, estimated)"
         + (f"\n💰 Lookups reused, not paid for: {reused}" if reused else "")
+        + (f"\n💰 Lookups skipped: {skipped}" if skipped else "")
     )
 
 
@@ -990,15 +1085,23 @@ _SPEECH_RATE_FITS = {
     "tts-1": (369, 642),
     "tts-1-hd": (369, 642),
     "gpt-4o-mini-tts": (372, 660),
+    # One episode's takes (2026-12-30) fit 337/57 on the deep dive and 410/1748
+    # on the news; tts-1's row falls between them. Provisional: refit after ten.
+    "chirp3-hd": (369, 642),
 }
 _BORROWED_SPEECH_RATE_FIT = _SPEECH_RATE_FITS["tts-1"]
 _borrowed_fit_reported = False
 
 
+def _tts_model() -> str:
+    """The _SPEECH_RATE_FITS key for the voice being rendered."""
+    return "chirp3-hd" if get_active_tts_provider() == "chirp" else OPENAI_TTS_MODEL
+
+
 def _speech_rate_fit() -> tuple[int, int]:
     """(ms/word, intercept) for the active model, degrading once if borrowed."""
     global _borrowed_fit_reported
-    fit = _SPEECH_RATE_FITS.get(OPENAI_TTS_MODEL)
+    fit = _SPEECH_RATE_FITS.get(_tts_model())
     if fit:
         return fit
     if not _borrowed_fit_reported:
@@ -1070,13 +1173,18 @@ BRAVE_DEEP_DIVE_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_DEEP_DIVE_COOLDOW
 # reply for all six pages sent on 2026-11-19. Unset key = off.
 KAGI_EXTRACT_CALL_LIMIT = int(os.getenv("PODCAST_KAGI_EXTRACT_CALL_LIMIT", "24"))  # 0=disabled
 # 24 since 2026-12-24: every roundup story's page, not only the thin ones (18, plus
-# up to 5 thin spares the airtime cap then drops). About 6 cents more a night.
+# room for the spares that replace a dropped story). About 6 cents more a night.
 KAGI_EXTRACT_WORKERS = 6
 # The every-story pass skips a page the free fetch already read as prose of at
 # least this length (`_page_text`, kept to CLAIM_SOURCE_CHARS): Dec 25-30 it sent
 # 18-20 pages a night and ~14 of them came back no longer than what the story
 # already held ("read", not "used", in the research log).
 KAGI_SKIP_FREE_PROSE_CHARS = 1500
+# An outlet Kagi Extract was refused by this many times in the window, and never read,
+# is not asked (_kagi_refusing_hosts). A skipped page logs nothing, so the refusals age
+# out of the window and the outlet gets another try about once a month.
+KAGI_REFUSED_WINDOW_DAYS = 30
+KAGI_REFUSED_MIN = 3
 #
 # A themes.json `event_focus` carrying a `research` brief turns the research pass
 # from a judgement call into a roster sweep — one search per candidate per
@@ -1247,9 +1355,10 @@ DEEP_DIVE_RERANK_POOL = 12
 # of the segment.
 ROUNDUP_CLUSTER_MAX = 3
 
-# Paid body backfill (Brave title search) runs after the roundup is curated, on
-# the cut plus this many spares, so a story the sparse filter drops has a
-# replacement. It used to run over up to 40 pre-curation candidates: on
+# Paid body backfill (Kagi Extract, then a Brave title search) runs after the roundup
+# is curated. This many spares are curated beside the cut, so a story the sparse
+# filter drops has a replacement, and a spare is researched only once it takes a slot
+# (_research_roundup_cut). It used to run over up to 40 pre-curation candidates: on
 # 2026-09-26 the 12-call budget ran out on stories the airtime cap then cut
 # (38 of 53), and survivors kept their stubs. The free direct fetch and the
 # feed excerpt still run over the whole pool, because curation reads `_body`
@@ -1408,10 +1517,13 @@ MUSIC_BED_OVERLAP_MS = 2000
 # between the two rather than near either.
 SILENT_TAKE_DBFS = -50.0
 
-# TTS provider feature flag — gemini > openai (see get_active_tts_provider).
-# Gemini is parked as of 2026-09-23 (docs/decisions/gemini-tts.md): OpenAI is the
-# nightly provider and Gemini runs only on an explicit tts_provider=gemini dispatch.
+# TTS provider: 'chirp' (Google Chirp 3 HD, the nightly) or 'openai'. OpenAI
+# retires every speech model on 2027-01-06 (docs/decisions/chirp-tts.md); until
+# then it is the fallback. Gemini is parked (docs/decisions/gemini-tts.md) and
+# runs only on an explicit tts_provider=gemini dispatch.
+TTS_PROVIDER = os.getenv("TTS_PROVIDER") or "chirp"
 USE_GEMINI_TTS = bool(os.getenv("USE_GEMINI_TTS"))           # full switch to Gemini multi-speaker
+CHIRP_TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 # Routing pin: the provider every *remaining* section should render with. Set
 # when a fallback re-routes the run (Gemini failure → OpenAI) so the rest
@@ -1427,7 +1539,7 @@ _tts_providers_rendered: list[str] = []
 
 
 def get_active_tts_provider() -> str:
-    """Active TTS provider key: 'gemini' | 'openai'.
+    """Active TTS provider key: 'chirp' | 'gemini' | 'openai'.
 
     Single source of truth for provider-dependent behaviour (rendering,
     credits) so published credits can never drift from the audio path.
@@ -1438,7 +1550,7 @@ def get_active_tts_provider() -> str:
         return _tts_provider_used
     if USE_GEMINI_TTS:
         return "gemini"
-    return "openai"
+    return "openai" if TTS_PROVIDER == "openai" else "chirp"
 
 
 def record_tts_render(provider: str) -> None:
@@ -1518,6 +1630,24 @@ def _report_anchor_degradations(name: str) -> None:
     """
     for detail in anchor_drain_degradations():
         degrade(name, detail)
+
+
+def _run_chirp_canary() -> bool:
+    """Pin OpenAI for the whole episode if Chirp won't answer, before any audio exists.
+
+    False when neither provider can be used.
+    """
+    global _tts_provider_used
+    exc = _probe_chirp() if chirp_available() else RuntimeError("no Google credentials configured")
+    if exc is None:
+        return True
+    print(f"  ⚠️  Chirp TTS pre-flight check failed: {exc}")
+    if not get_openai_client():
+        return False
+    _tts_provider_used = "openai"
+    degrade("render/chirp-canary",
+            f"Chirp TTS did not answer the pre-flight check ({exc}); whole episode on OpenAI")
+    return True
 
 
 def _run_gemini_canary() -> None:
@@ -1668,7 +1798,8 @@ DEBATE_MEMORY_RETENTION_DAYS = 90
 CTA_MEMORY_RETENTION_DAYS = 365
 
 # Host personality evolution settings — seeded from bespoke_hosts.json so that
-# the daily show inherits the richer character definitions used in long-form episodes.
+# the daily show keeps the richer character definitions written for the long-form show
+# (retired 2026-12-31; this file is the part of it the daily show still needs).
 def _build_bespoke_anchors() -> dict:
     hosts = load_bespoke_hosts()
     return {
@@ -2108,10 +2239,17 @@ def _fetch_article_body(url, brave_key=None, title=None):
         queries.append(url)        # URL search as fallback
         best = body
         for q in queries:
-            for r in _brave_search_rate_limit(q, brave_key, count=2):
+            sent = _BRAVE_SEARCH_STATE["search_calls"]
+            hits = _brave_search_rate_limit(q, brave_key, count=2)
+            before = len(best)
+            for r in hits:
                 desc = r.get("description", "")
                 if len(desc) > len(best):
                     best = desc
+            if _BRAVE_SEARCH_STATE["search_calls"] > sent:  # a walled or spent meter sent nothing
+                _RESEARCH_LOG.append({"kind": "page-search", "query": q, "story": (title or url)[:200],
+                                      "result": "used" if len(best) > before else
+                                                "nothing longer" if hits else "no results"})
             if len(best) >= _BRAVE_MIN:
                 break
         if len(best) > len(body):
@@ -4608,6 +4746,44 @@ def _kagi_extract_page(url: str, key: str) -> tuple[list, Exception | None]:
         return [], e
 
 
+def _url_host(url: str) -> str:
+    return urlparse(url or "").netloc.lower().removeprefix("www.")
+
+
+def _kagi_refusing_hosts(today: date) -> set[str]:
+    """Outlets that refused Kagi Extract KAGI_REFUSED_MIN+ times in the past
+    KAGI_REFUSED_WINDOW_DAYS and were never read, from the citations' research logs.
+
+    Per host, not per feed: "NYT Business" and "NYT Top Stories" are one site. One page
+    read in the window keeps an outlet in (APTN News refuses about half). A timeout or
+    a failed request is not a refusal.
+    """
+    refused, read = Counter(), set()
+    for path in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
+        m = re.match(r"citations_(\d{4}-\d{2}-\d{2})_", os.path.basename(path))
+        if not m or not 0 < (today - date.fromisoformat(m.group(1))).days <= KAGI_REFUSED_WINDOW_DAYS:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            rows = [r for r in data["research"]["log"] if r.get("kind") == "kagi-extract"]
+            # Rows before 2027-01-01 carry no host: take it from the story's own link.
+            listed = [a for s in data["segments"].values() for a in s.get("articles") or []]
+            hosts = {a["title"][:200]: _url_host(a.get("url"))
+                     for a in listed + (data.get("cuts") or [])}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        for r in rows:
+            host = r.get("host") or hosts.get(r.get("story"))
+            if not host:
+                continue
+            if r.get("result") == "refused":
+                refused[host] += 1
+            elif r.get("result") in ("read", "used"):
+                read.add(host)
+    return {h for h, n in refused.items() if n >= KAGI_REFUSED_MIN and h not in read}
+
+
 def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     """Read roundup stories' own pages through Kagi Extract; return pages read.
 
@@ -4617,7 +4793,9 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     roundup, so the claim check has the page and not only the text the free fetch
     got (the producer, 2026-12-24). No story is asked twice, and the second pass
     skips a story whose free fetch already kept KAGI_SKIP_FREE_PROSE_CHARS of the
-    page's prose as `_page_text`: the claim check has that page already.
+    page's prose as `_page_text`: the claim check has that page already. Neither pass
+    asks an outlet that always refuses (_kagi_refusing_hosts): its story takes the
+    path a refusal leads to anyway.
     The page is the story's own, so no `_body_via`. It is kept whole as `_page_text`
     (CLAIM_SOURCE_CHARS) and its head becomes the body when longer, except on a Kagi
     News cluster, whose multi-outlet body stands. Capped by KAGI_EXTRACT_CALL_LIMIT
@@ -4646,6 +4824,18 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
             _LOOKUPS_REUSED["kagi-extract"] = _LOOKUPS_REUSED.get("kagi-extract", 0) + len(read_free)
             print(f"  ⏭️  Kagi Extract: {len(read_free)} roundup page(s) already read by the free fetch")
             wanted = [a for a in wanted if not any(a is r for r in read_free)]
+    if wanted:
+        if "refusing" not in _KAGI_EXTRACT_STATE:  # one read of the citations a run
+            _KAGI_EXTRACT_STATE["refusing"] = _kagi_refusing_hosts(get_pacific_now().date())
+        hopeless = [a for a in wanted if _url_host(a["url"]) in _KAGI_EXTRACT_STATE["refusing"]]
+        for a in hopeless:
+            a["_extract_asked"] = True  # settled for the run: the second pass must not recount it
+        if hopeless:
+            _LOOKUPS_SKIPPED["kagi-extract (outlet always refuses)"] = (
+                _LOOKUPS_SKIPPED.get("kagi-extract (outlet always refuses)", 0) + len(hopeless))
+            print(f"  ⏭️  Kagi Extract: {len(hopeless)} page(s) not asked for, the outlet always refuses "
+                  f"({', '.join(sorted({_url_host(a['url']) for a in hopeless}))})")
+            wanted = [a for a in wanted if not a.get("_extract_asked")]
     chosen = wanted[:max(left, 0)]
     if not chosen:
         return 0
@@ -4663,7 +4853,8 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
         _KAGI_EXTRACT_STATE["pages"] += 1
         _log_api_call("kagi-extract", "pages", 1)
         # What each page bought, for the review's research section.
-        row = {"kind": "kagi-extract", "story": a.get("title", "")[:200], "result": "unmatched"}
+        row = {"kind": "kagi-extract", "story": a.get("title", "")[:200],
+               "host": _url_host(url), "result": "unmatched"}
         _RESEARCH_LOG.append(row)
         if failure is not None:
             row["result"] = "failed"
@@ -4738,11 +4929,11 @@ def _research_roundup_story(article: dict, brave_key: str) -> bool:
     if not results:
         return False
     want = _significant_words(title)
-    own_host = urlparse(article.get("url", "")).netloc.lower().removeprefix("www.")
+    own_host = _url_host(article.get("url", ""))
     best, best_via = article.get("_body", "") or "", None
     for r in results:
         desc = r.get("description", "") or ""
-        host = urlparse(r.get("url", "")).netloc.lower().removeprefix("www.")
+        host = _url_host(r.get("url", ""))
         same_story = bool(want) and len(want & _significant_words(r.get("title", ""))) * 2 >= len(want)
         text = ""
         if same_story and r.get("url"):
@@ -4761,7 +4952,7 @@ def _research_roundup_story(article: dict, brave_key: str) -> bool:
     return True
 
 
-def _filter_sparse_news_articles(articles: list) -> list:
+def _filter_sparse_news_articles(articles: list, floor: int = 3) -> tuple[list, bool]:
     """Research every curated roundup story before the script is written; cut what
     still has nothing.
 
@@ -4776,9 +4967,12 @@ def _filter_sparse_news_articles(articles: list) -> list:
 
     The search used to call `_brave_search` directly, outside every budget, over
     the whole ~80-article pool: 40-55 Search requests a day in September 2026
-    against per-run ceilings that add up to 28. It runs on the curated roundup
-    (plus ROUNDUP_BACKFILL_SPARES), never on the whole candidate pool: on
+    against per-run ceilings that add up to 28. It runs on stories that hold a
+    roundup slot (_research_roundup_cut), never on the whole candidate pool: on
     2026-09-26 the 12-call budget ran out on stories the airtime cap then cut.
+
+    `floor`: when fewer than this many survive, everything is kept (3 stories make
+    a roundup). Returns (kept, whether Brave text was used).
     """
     brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
     kept, skipped = [], []
@@ -4805,12 +4999,48 @@ def _filter_sparse_news_articles(articles: list) -> list:
         for t in skipped:
             print(f"     - {t[:80]}")
 
-    # Safety floor: never drop the list below 3 articles
-    if len(kept) < 3 and skipped:
+    # Safety floor: never drop the list below `floor` articles
+    if len(kept) < floor and skipped:
         print("  ⚠️  Too few articles after sparse filter — restoring full list")
         return articles, brave_used
 
     return kept, brave_used
+
+
+def _research_roundup_cut(candidates: list, theme_name: str,
+                          pool_size: int) -> tuple[list, list, bool]:
+    """Cut the curated candidates to `pool_size`, paying only for stories that hold a slot.
+
+    `candidates` is the cut plus ROUNDUP_BACKFILL_SPARES. Each round researches the
+    stories in the cut that it has not reached yet; one with no retrievable detail leaves
+    the pool and the cut is made again, so the spare that takes its slot is researched
+    then. Ends when the cut holds no new story: none airs unresearched. The
+    spares used to be researched with the rest, and in December 2026 that bought 39
+    Kagi pages and 11 Brave searches for stories no episode carried.
+
+    Returns (roundup, stories cut for room, whether Brave text was used).
+    """
+    pool, researched, brave_used = list(candidates), set(), False
+    # The free steps still cover the spares: the cut reads `_body` for theme words.
+    _enrich_articles_with_body(pool, label="roundup cut and spares", use_brave=False)
+    _fill_body_from_excerpt(pool)
+    while True:
+        cut, spares = _curate_roundup_pool(pool, theme_name, pool_size)
+        fresh = [a for a in cut if id(a) not in researched]
+        if not fresh:
+            break
+        # The three-story floor counts everything still in the pool, not this round's few.
+        kept, used = _filter_sparse_news_articles(fresh, floor=3 - (len(pool) - len(fresh)))
+        brave_used = brave_used or used
+        researched.update(id(a) for a in fresh)
+        sparse = {id(a) for a in fresh} - {id(a) for a in kept}
+        pool = [a for a in pool if id(a) not in sparse]
+    held = sum(1 for a in spares if id(a) not in researched
+               and len(a.get("_body", "") or "") < NEWS_BODY_RICH_CHARS)
+    if held:
+        _LOOKUPS_SKIPPED["thin spare stories"] = held
+        print(f"  ⏭️  {held} thin spare(s) not researched: no slot opened for them")
+    return cut, spares, brave_used
 
 
 def _assess_deep_dive_article_quality(deep_dive_articles):
@@ -6990,6 +7220,67 @@ def _recent_aired(today: str, days: int) -> list[tuple[str, str, set[str]]]:
     return aired
 
 
+def _aired_story_text(episode_date: str, title: str) -> str:
+    """What one past episode said about a story: the turn that told it and the turns after it,
+    up to the next story or section. "" when the script is missing or never told it."""
+    for path in sorted(PODCASTS_DIR.glob(f"podcast_script_{episode_date}_*.txt")):
+        try:
+            script = path.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        pos = _script_match_position({"title": title}, script.lower())
+        if pos is None:
+            continue
+        lines = script[script.rfind("\n", 0, pos) + 1:].splitlines()
+        told = lines[:1]
+        for line in lines[1:]:
+            if "[pause:" in line or _SECTION_HEADER_RE.match(line.strip()):
+                break
+            told.append(line)
+        return "\n".join(told)
+    return ""
+
+
+def _new_facts(article: dict, aired: str) -> tuple[list, list]:
+    """(claims, new): the article's figures, dates, names and quotes, and those `aired` lacks."""
+    text = ". ".join(t for t in (_headline(article), str(article.get('summary') or ''),
+                                 str(article.get('_excerpt') or '')) if t)
+    evidence = claim_check.Evidence(aired)
+    claims = [c for s in claim_check.split_sentences(text) for c in claim_check.extract_claims(s)
+              if not (c.kind == "name" and len(c.text) < 3)]  # a sentence-initial "A" is no name
+    return claims, [c for c in claims if not evidence.supports(c)]
+
+
+def drop_stale_repeats(articles: list, evolving: list) -> tuple[list, list]:
+    """Drop a same-story report that adds nothing to what aired; returns (articles, evolving).
+
+    The producer's call, 2026-12-30: the Lhtako Gas fine aired on 12-12, then again on 12-17
+    from a third outlet's link, from cold open to deep dive. An `evolving` match whose past
+    story aired is dropped when every figure, date, name and quote the new report carries
+    (headline, summary, excerpt) is in that episode's telling or the past story's own headline
+    and summary; with anything new, or with
+    nothing checkable, it stays and airs as an update. Local reads only, no API call.
+    """
+    stale = set()
+    for ev in evolving:
+        if ev.get('original_discussed') is False:
+            continue  # listed, never told: not a repeat
+        told = _aired_story_text(ev.get('original_date', ''), ev.get('original_title', ''))
+        if not told:
+            continue
+        # What aired: the telling, plus the past story's own headline and summary.
+        claims, new = _new_facts(ev['article'], "\n".join(
+            (ev.get('original_title', ''), ev.get('original_summary') or '', told)))
+        if claims and not new:
+            stale.add(id(ev['article']))
+            print(f"   ♻️  Same story, nothing new since {ev.get('original_date')}: "
+                  f"{ev['article'].get('title', '')[:70]}")
+    if not stale:
+        return articles, evolving
+    return ([a for a in articles if id(a) not in stale],
+            [ev for ev in evolving if id(ev['article']) not in stale])
+
+
 def _air_day(date_key: str) -> str:
     d = date.fromisoformat(date_key)
     return f"{d:%A} {d:%B} {d.day}"
@@ -7331,6 +7622,13 @@ def apply_bad_news_filter(articles, today_weekday):
         return articles
 
     themes_config = load_themes_config()
+    # On the geographic day every local story names a place, so place names say nothing
+    # about relevance there: "Williams Lake" and "Prince George" alone kept a fatal crash.
+    today = themes_config.get(str(today_weekday)) or {}
+    places = {k.lower() for k in today.get("place_keywords", [])}
+    if places:
+        themes_config = {**themes_config, str(today_weekday): {
+            **today, "keywords": [k for k in today.get("keywords", []) if k.lower() not in places]}}
 
     kept, removed = [], 0
     for article in articles:
@@ -7695,7 +7993,9 @@ ROUNDUP_ARC_BLOCKS = ('local', 'theme', 'theme_adjacent')
 ROUNDUP_BLOCK_RANK = {'local': 0, 'theme': 1, 'theme_adjacent': 1}
 ROUNDUP_TAIL_RANK = 2
 
-# The kicker closes the roundup, so it ranks after the tail.
+# The kicker closes the roundup, so it ranks after the tail. So does the story an
+# applied storyboard closes on ('closer'); the stories it orders freely ('planned')
+# share the tail's rank.
 ROUNDUP_KICKER_RANK = 3
 
 # Reorder calls before a mis-ordered roundup ships anyway; the second names the
@@ -7741,9 +8041,15 @@ ROUNDUP_THEME_OUTLET_MAX = 2
 
 def _roundup_block_rank(block: str) -> int:
     """Airing rank for a `_roundup_block` value; unknown blocks are the tail."""
-    if block == 'kicker':
+    if block in ('kicker', 'closer'):
         return ROUNDUP_KICKER_RANK
     return ROUNDUP_BLOCK_RANK.get(block, ROUNDUP_TAIL_RANK)
+
+
+def _air_block(article: dict) -> str | None:
+    """Where a story airs: the applied storyboard's block (`apply_storyboard_order`),
+    else its curation block."""
+    return article.get('_air_block') or article.get('_roundup_block')
 
 
 # Word pairs too common to name one subject: two stories sharing one are not
@@ -8145,7 +8451,11 @@ def _cut_for(articles: list, reason: str) -> list:
 # Tyee's Building Canada Strong Act story (p93) while two Denmark stories aired, and
 # the script never told either of them.
 ROUNDUP_BC_KEEP_MIN_PCT = 80
-_BUDGET_CUT_REASONS = ("over the airtime budget", "no room left for a pair from its subject area")
+# The closer's cut is a budget cut too: it happens only when the arc fills the segment. On
+# 2026-12-30 a Canadian astronaut's spacewalk was the night's one standalone, so it became
+# the kicker, and that cut was the one the Canada-first swap could not see.
+_BUDGET_CUT_REASONS = ("over the airtime budget", "no room left for a pair from its subject area",
+                       "no room left for the closing story")
 _BC_RE = re.compile(r"(?<![A-Za-z])(?:B\.C\.|BC|British Columbia)(?![A-Za-z])")
 # ponytail: names, not a gazetteer. Inuit is left out: Greenland's news names them too.
 _CANADA_RE = re.compile(
@@ -8734,6 +9044,9 @@ def check_roundup_order(script: str, ordered_articles: list, theme: str = "") ->
     roundup to set up a Deep Dive handoff, so the episode opened on-theme,
     wandered through three off-theme stories, then came back to a local wildfire.
 
+    Under an applied storyboard the stories after the local block air in its order,
+    so only the local block and the closer are held (`_air_block`).
+
     Compares by block rank (`_roundup_block_rank`) rather than arc membership, so
     a theme story opening ahead of the local block is caught too — on 2026-08-11
     the roundup opened on a ScienceDaily piece about dogs and reached the Cariboo
@@ -8765,7 +9078,7 @@ def check_roundup_order(script: str, ordered_articles: list, theme: str = "") ->
     # some later-ranked story already aired before it.
     earliest = {}
     for pos, a in placed:
-        rank = _roundup_block_rank(a.get('_roundup_block'))
+        rank = _roundup_block_rank(_air_block(a))
         earliest[rank] = min(earliest.get(rank, pos), pos)
 
     violations = []
@@ -8776,14 +9089,14 @@ def check_roundup_order(script: str, ordered_articles: list, theme: str = "") ->
     # `TypeError: '<' not supported between instances of 'dict' and 'dict'`,
     # swallowed by the non-critical segment, so nothing was checked or repaired.
     for pos, a in sorted(placed, key=lambda pair: pair[0]):
-        rank = _roundup_block_rank(a.get('_roundup_block'))
+        rank = _roundup_block_rank(_air_block(a))
         blockers = [(p, r) for r, p in earliest.items() if r > rank and p < pos]
         if not blockers:
             continue
         blocked_by_position, blocked_by_rank = min(blockers)
         violations.append({
             "title": a.get('title', ''),
-            "block": a.get('_roundup_block'),
+            "block": _air_block(a),
             "position": pos,
             "blocked_by_position": blocked_by_position,
             "blocked_by_rank": blocked_by_rank,
@@ -8820,11 +9133,12 @@ def repair_roundup_order(script: str, ordered_articles: list,
         'theme': "  ← today's theme",
         'theme_adjacent': "  ← today's theme",
         'kicker': '  ← the last word',
+        'closer': '  ← the last word',
     }
 
     def _required_line(i, a):
         title = re.sub(r'^\W*\[[^\]]*\]\s*', '', a.get('title', ''))
-        marker = _BLOCK_MARKERS.get(a.get('_roundup_block'), '')
+        marker = _BLOCK_MARKERS.get(_air_block(a), '')
         return f"{i}. [{_article_source_name(a)}] {title}{marker}"
 
     # Every curated story, bonus picks included — the reorder prompt forbids
@@ -11210,7 +11524,7 @@ def format_burned_phrases_for_prompt(ledger=None):
         reverse=True,
     )[:cfg['top_n_reported']]
 
-    # Static half (hard bans + rhythm budget) is shared with generate_bespoke.py
+    # Static half (hard bans + rhythm budget) is shared with episode_review.py
     # via config_loader; only the measured half is computed here.
     static = format_static_tell_block()
     if not static and not ranked:
@@ -12120,9 +12434,10 @@ _STORYBOARD_SCHEMA = {
                     "required": ["n", "merge_with", "point", "bridge_to_next"],
                 }},
                 "handoff": {"type": "string"},
+                "closes_on": {"type": "integer"},
                 "kicker_repeats": {"type": "integer"},
             },
-            "required": ["opening_frame", "stories", "handoff", "kicker_repeats"],
+            "required": ["opening_frame", "stories", "handoff", "closes_on", "kicker_repeats"],
         },
         "deep_dive": {
             "type": "object",
@@ -12141,10 +12456,11 @@ _STORYBOARD_SCHEMA = {
                     "required": ["claim", "evidence", "pushback", "leads_to_next"],
                 }},
                 "set_aside": {"type": "array", "items": {"type": "string"}},
+                "opens_on": {"type": "integer"},
                 "cariboo_beat": {"type": "string"},
                 "landing": {"type": "string"},
             },
-            "required": ["central_question", "riley_holds", "casey_holds", "beats",
+            "required": ["central_question", "riley_holds", "casey_holds", "beats", "opens_on",
                          "set_aside", "cariboo_beat", "landing"],
         },
     },
@@ -12197,15 +12513,47 @@ def _storyboard_research_block(research: str) -> str:
     return tmpl['template'].format(research=research)
 
 
+def _story_home(article: dict) -> str:
+    """'close to home', 'Canada' or 'outside Canada', by the tests the roundup uses."""
+    if _is_local_article(article):
+        return "close to home"
+    return "outside Canada" if _outside_canada(article) else "Canada"
+
+
+def _deep_dive_places(articles: list) -> str:
+    """The deep dive's stories numbered with where each is from, or "" without any.
+
+    The storyboard opens on a Cariboo or Canadian story when a strong one is there
+    (`opens_on`). On 2026-12-31 it opened in Maine with APTN's First Nations wildfire
+    story in the same material, and nothing in the prompt said which was which.
+    """
+    if not articles:
+        return ""
+    return "WHERE EACH STORY IS FROM:\n" + "\n".join(
+        f"{i}. {a.get('title', '')} ({_story_home(a)})" for i, a in enumerate(articles, 1)) + "\n"
+
+
+def _deep_dive_opener_line(plan: dict | None, articles: list) -> str:
+    """One log line saying which story the planned deep dive opens on and where it is
+    from; "" when the plan names none. Shown, never flagged: home first is a preference."""
+    n = ((plan or {}).get("deep_dive") or {}).get("opens_on")
+    if not isinstance(n, int) or not 1 <= n <= len(articles):
+        return ""
+    home = sum(1 for a in articles if _story_home(a) != "outside Canada")
+    return (f"🍁 Deep dive opens on: {articles[n - 1].get('title', '')[:80]} "
+            f"({_story_home(articles[n - 1])}); {home} Canadian or local source(s) in the material")
+
+
 def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text: str,
                       theme_name: str, theme_lens: str, anchor_block: str,
                       debate_history: str, weekday: str, week_so_far: str = "",
-                      research: str = "") -> dict | None:
+                      research: str = "", deep_dive_places: str = "") -> dict | None:
     """Plan both main segments in one structured call; None when it can't.
 
     The roundup's plan is an airing order, a point and a bridge per story. The
-    order upstream is a draft: the storyboard moves same-subject stories together
-    and folds same-story reports into one (`apply_storyboard_order`). The deep
+    order upstream is a draft: behind the local block the storyboard orders the
+    stories by thread, folds same-story reports into one (`apply_storyboard_order`)
+    and closes on the one that leads into the deep dive (`_close_on_lead_in`). The deep
     dive's plan is one question and beats that each say why the next one follows.
     `research` is the block the script writer is handed for the deep dive; the
     batch request and the real-time fallback carry the same prompt.
@@ -12220,7 +12568,8 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
         riley_style=hosts['riley']['debate_style'],
         casey_style=hosts['casey']['debate_style'],
         story_count=len(roundup_articles), numbered_news=numbered_news,
-        deep_dive_text=deep_dive_text, deep_dive_research=_storyboard_research_block(research),
+        deep_dive_text=deep_dive_text, deep_dive_places=deep_dive_places,
+        deep_dive_research=_storyboard_research_block(research),
     )
     output_config = {"effort": THINKING_EFFORT, **_json_output(_STORYBOARD_SCHEMA)}
     params = {
@@ -12248,6 +12597,7 @@ def storyboard_script(roundup_articles: list, numbered_news: str, deep_dive_text
                 f"deep dive plan has {len(plan['deep_dive']['beats'])} beat(s)")
     _locals_first(plan, roundup_articles)
     _subjects_together(plan, roundup_articles)
+    _close_on_lead_in(plan, roundup_articles)
     _unbookend_kicker(plan, roundup_articles)
     return plan
 
@@ -12353,6 +12703,60 @@ def _subjects_together(plan: dict, roundup_articles: list) -> None:
     print(f"🗂️  Storyboard: stor(ies) {moved} moved up beside an earlier story on the same subject")
 
 
+def _close_on_lead_in(plan: dict, roundup_articles: list) -> None:
+    """Move the story that leads into the deep dive to the end of the roundup.
+
+    On 2026-12-31 the hand-off named the Yirralka Rangers story, which aired eight
+    stories before the end; the roundup closed on a hacked appliance app. The plan
+    names the story (`closes_on`); this does the move, in the plan itself, as
+    `_unbookend_kicker` does. The stories on its subject beside it go with it, ahead of
+    it. The week's niche closer (`_niche_closer`) keeps the last word, with the lead-in
+    right before it. A local story never moves, nor does one whose subject the local
+    block already told: closing on that would bookend the show.
+    """
+    count = len(roundup_articles)
+    groups, _ = _storyboard_groups(plan, count)
+    n = plan.get("roundup", {}).get("closes_on")
+    if not groups or not isinstance(n, int) or not 1 <= n <= count:
+        return
+    stories = plan["roundup"]["stories"]
+    members = [[roundup_articles[i - 1] for i in g] for g in groups]
+    at = next(i for i, g in enumerate(groups) if n in g)
+
+    def is_local(i: int) -> bool:
+        return any(a.get('_roundup_block') == 'local' for a in members[i])
+
+    def is_niche(i: int) -> bool:
+        return any(a.get('_niche_closer') for a in members[i])
+
+    def shares(i: int) -> bool:
+        return any(_shares_subject(a, b) for a in members[i] for b in members[at])
+
+    spots = range(len(stories))
+    if is_local(at) or is_niche(at) or any(is_local(i) and shares(i) for i in spots):
+        return
+    run = {at}
+    for step in (-1, 1):
+        i = at + step
+        while i in spots and not is_local(i) and not is_niche(i) and shares(i):
+            run.add(i)
+            i += step
+    niche = [i for i in spots if is_niche(i)]
+    order = ([i for i in spots if i not in run and i not in niche]
+             + sorted(run - {at}) + [at] + niche)
+    if order == list(spots):
+        return
+    handoff = stories[-1].get("bridge_to_next", "")
+    for i, nxt in zip(order, order[1:] + [None]):
+        if nxt is None:
+            stories[i]["bridge_to_next"] = handoff
+        elif nxt != i + 1:
+            stories[i]["bridge_to_next"] = ("same subject, next angle"
+                                            if i in run and nxt in run else "clean pivot")
+    stories[:] = [stories[i] for i in order]
+    print(f"🗂️  Storyboard: story {n} leads into the deep dive; moved to close the roundup")
+
+
 def _unbookend_kicker(plan: dict, roundup_articles: list) -> None:
     """Move a kicker the plan says repeats an earlier story up beside that story.
 
@@ -12396,16 +12800,17 @@ def _unbookend_kicker(plan: dict, roundup_articles: list) -> None:
 def apply_storyboard_order(plan: dict | None, roundup_articles: list) -> list:
     """Reorder the roundup the way the storyboard planned it.
 
-    The storyboard may move same-subject stories together and fold same-story
-    reports into one (2026-10-28 aired six iPhone Duo stories as separate slots,
+    The storyboard orders the stories after the local block by thread and folds
+    same-story reports into one (2026-10-28 aired six iPhone Duo stories as separate slots,
     three first and three last, because the plan was told the order was fixed).
     Local news still opens the show: `storyboard_script` moves a non-local story
     planned among the local ones behind them (`_locals_first`), and a plan that
     still puts a local story after a non-local one is rejected and the draft
-    order airs. A story moved out of its
-    block takes the block of the stories it now sits among, so the rank-based
-    order check (`check_roundup_order`) measures the order the script was told to
-    follow. A folded story carries `_merged_into` and its lead's block.
+    order airs. Each story gets an `_air_block` for the prompt's headers and the
+    order check: 'local', 'planned', and for the last one 'closer' (it leads into the
+    deep dive) or 'kicker'. Its `_roundup_block`, what curation judged it to be, stays:
+    a regrouped roundup is not all on-theme, and `theme_fit_line` reads it afterwards.
+    A folded story carries `_merged_into` and its lead's `_air_block`.
 
     Returns the draft order unchanged, with a `script/storyboard` degradation,
     when the plan is missing or invalid.
@@ -12422,21 +12827,18 @@ def apply_storyboard_order(plan: dict | None, roundup_articles: list) -> list:
         degrade("script/storyboard", "roundup order not applied: a local story moved "
                 "behind a non-local one")
         return roundup_articles
-    blocks = ['local' if loc else m[0].get('_roundup_block', 'standalone')
-              for loc, m in zip(local, members)]
-    ranks = [_roundup_block_rank(b) for b in blocks]
-    # A group ranked above something that now airs after it takes the block of
-    # the lowest-ranked group after it. Never 'local': locals all lead.
-    final = list(blocks)
-    for i in range(len(blocks)):
-        later = ranks[i + 1:]
-        if later and ranks[i] > min(later):
-            final[i] = blocks[i + 1 + later.index(min(later))]
+    final = ['local' if loc else 'planned' for loc in local]
+    if final and final[-1] == 'planned':
+        closes_on = plan["roundup"].get("closes_on")
+        if closes_on in groups[-1] and not members[-1][0].get('_niche_closer'):
+            final[-1] = 'closer'
+        elif members[-1][0].get('_roundup_block') == 'kicker':
+            final[-1] = 'kicker'
     ordered = []
     for block, group in zip(final, members):
         lead = group[0]
         for a in group:
-            a['_roundup_block'] = block
+            a['_air_block'] = block
             if a is not lead:
                 a['_merged_into'] = lead.get('title', '')
         ordered.extend(group)
@@ -12538,7 +12940,8 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
         # Use _boosted_score (theme relevance from the feed) if available;
         # fall back to ai_score so legacy articles still show a value.
         score = a.get('_boosted_score', a.get('ai_score', 0))
-        theme_tag = ' [✓THEME]' if a.get('_keyword_matches', 0) > 0 else ''
+        theme_tag = (' [✓THEME]' if a.get('_keyword_matches', 0) > 0
+                     or a.get('_roundup_block') in ('theme', 'theme_adjacent') else '')
         # No [BONUS] tag: it marked a story as filler, and the prompt's matching
         # rule ("one sentence each") turned the tail into a headline crawl. A
         # story that survives curation is a story the show is covering, and where
@@ -12584,6 +12987,18 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
             return (f"◆ TODAY'S THEME ({count}) — second, strongest tie first, "
                     f"consecutively. Enter on a half-sentence pivot carried by "
                     f"the subject matter itself. {_NEVER_ANNOUNCE}")
+        if block == 'planned':
+            return (f"◆ THE REST OF THE NEWS ({count}) — after the stories close "
+                    f"to home, in the storyboard's order, consecutively. Stories "
+                    f"that share a thread already sit together: bridge those on "
+                    f"the concrete thing they share, and pivot cleanly where the "
+                    f"storyboard says so. {_NEVER_ANNOUNCE}")
+        if block == 'closer':
+            return (f"◆ THE LAST WORD (1) — the final story of the roundup, last "
+                    f"because it leads into the Deep Dive. Give it a proper "
+                    f"telling, not a mention, and let the roundup's closing line "
+                    f"carry its thread forward. Never announce it as a closer or "
+                    f"say why it comes last. {_NEVER_ANNOUNCE}")
         if block == 'kicker':
             return (f"◆ THE LAST WORD (1) — the final story of the roundup and "
                     f"the note the segment goes out on, picked because it sits "
@@ -12602,14 +13017,14 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
     # folds into one tail, with cluster members left adjacent inside it.
 
     def _prompt_block(a):
-        """Map a `_roundup_block` to its prompt section."""
-        block = a.get('_roundup_block', 'standalone')
+        """Map a story's airing block to its prompt section."""
+        block = _air_block(a)
         if block == 'local':
             return 'close_to_home'
         if block in ('theme', 'theme_adjacent'):
             return 'todays_theme'
-        if block == 'kicker':
-            return 'kicker'
+        if block in ('kicker', 'planned', 'closer'):
+            return block
         return 'also_worth_noting'
 
     def _render_news_text(articles):
@@ -12631,6 +13046,7 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
 
     for a in roundup_articles:
         a.pop('_merged_into', None)
+        a.pop('_air_block', None)
     news_text = _render_news_text(roundup_articles)
 
     def _format_deep_dive_article(a):
@@ -12857,7 +13273,7 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
     if STORYBOARD_ENABLED and (roundup_articles or deep_dive_articles):
         with segment("script/storyboard", critical=False):
             numbered_news = "\n".join(
-                f"{i}. ({_prompt_block(a).replace('_', ' ')}) {_format_news_article(a)[2:]}"
+                f"{i}. ({'niche closer' if a.get('_niche_closer') else _prompt_block(a).replace('_', ' ')}) {_format_news_article(a)[2:]}"
                 for i, a in enumerate(roundup_articles, 1))
             _storyboard_used = storyboard_script(
                 roundup_articles, numbered_news, deep_dive_text, theme_name, theme_lens,
@@ -12866,7 +13282,10 @@ def generate_podcast_script(all_articles,deep_dive_articles, theme_name, episode
                 if debate_memory else "",
                 weekday, week_so_far=week_so_far_block(get_pacific_now().date(),
                                                      anchor_id=(lens or {}).get('id')),
-                research=brave_context or "")
+                research=brave_context or "",
+                deep_dive_places=_deep_dive_places(deep_dive_articles))
+            print(_deep_dive_opener_line(_storyboard_used, deep_dive_articles)
+                  or "🍁 Deep dive opens on: not named by the plan")
             storyboard = format_storyboard_for_prompt(_storyboard_used, roundup_articles)
             draft = roundup_articles
             roundup_articles = apply_storyboard_order(_storyboard_used, roundup_articles)
@@ -13680,27 +14099,97 @@ def speak_numbers(text: str) -> str:
         return text
 
 
-def generate_tts_for_segment(text, speaker, output_file):
-    """Generate TTS audio for a text segment via OpenAI.
-
-    Raises SilentTakeError if two consecutive takes come back silent.
-    """
-    client = get_openai_client()
-    if not client:
-        raise ValueError("OPENAI_API_KEY not found")
-
-    request, speed = _openai_speech_request(speaker)
-
-    # Drop Gemini-only delivery cues (OpenAI would read them aloud), then apply
-    # shared pronunciation substitutions
+def _voice_text(text: str) -> str:
+    """A turn as the per-turn voices are sent it: no delivery cues (only Gemini performs
+    them; the others would read them aloud), names respelled, numbers as words."""
     clean = strip_stage_directions(text)
     for word, alias in load_pronunciations().items():
         clean = clean.replace(word, alias)
-    clean = speak_numbers(clean)
+    return speak_numbers(clean)
+
+
+def chirp_available() -> bool:
+    """Whether a Google service account is configured. Cheap: no I/O, no token."""
+    return bool(os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
+
+
+def _chirp_payload(text: str, voice: str, speed: float) -> dict:
+    """text:synthesize body for one Chirp 3 HD take."""
+    return {
+        "input": {"text": text},
+        "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
+        "audioConfig": {"audioEncoding": "LINEAR16", "speakingRate": speed},
+    }
+
+
+def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
+    """One Chirp 3 HD take as MP3 bytes. Raises with Google's own error text.
+
+    Asked for as WAV and encoded here: the API's own MP3 is 32 kbps, and MP3 is
+    what every caller of the OpenAI path already reads.
+    """
+    from gemini_tts import _cloud_access_token
+
+    resp = requests.post(
+        CHIRP_TTS_URL,
+        headers={"Authorization": f"Bearer {_cloud_access_token()}"},
+        json=_chirp_payload(text, voice, speed),
+        timeout=(10, 60),
+    )
+    if resp.status_code != 200:
+        raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
+    wav = base64.b64decode(resp.json()["audioContent"])
+    mp3 = io.BytesIO()
+    AudioSegment.from_file(io.BytesIO(wav), format="wav").export(mp3, format="mp3", bitrate="192k")
+    return mp3.getvalue()
+
+
+def generate_tts_for_segment(text, speaker, output_file):
+    """Generate TTS audio for a text segment on the active per-turn provider.
+
+    A Chirp take that fails after its retries moves this turn and the rest of
+    the episode to OpenAI: a mixed episode, which the credits name.
+    Raises SilentTakeError if two consecutive takes come back silent.
+    """
+    global _tts_provider_used
+    if get_active_tts_provider() == "chirp":
+        try:
+            return _render_take(text, speaker, output_file)
+        except SilentTakeError:
+            raise
+        except Exception as e:
+            if not get_openai_client():
+                raise
+            print(f"  ⚠️  Chirp TTS failed ({e}) — OpenAI for the rest of the episode")
+            degrade("render/tts-provider-fallback",
+                    f"Chirp failed on a {speaker} turn ({type(e).__name__}: {e}); turns already "
+                    "rendered keep their voices, the rest of the episode is OpenAI")
+            _tts_provider_used = "openai"
+    return _render_take(text, speaker, output_file)
+
+
+def _render_take(text: str, speaker: str, output_file: str) -> None:
+    """One checked take from the active provider, written to output_file as MP3."""
+    chirp = get_active_tts_provider() == "chirp"
+    client = None if chirp else get_openai_client()
+    if not chirp and not client:
+        raise ValueError("OPENAI_API_KEY not found")
+
+    if chirp:
+        voice, speed = get_chirp_voice_for_host(speaker), get_speed_for_host(speaker)
+    else:
+        request, speed = _openai_speech_request(speaker)
+
+    clean = _voice_text(text)
 
     # TTS timeouts are network blips, not API overload — 2 retries with a short
     # base delay is enough; the pre-split in _render_section keeps each call small.
     def _synthesize() -> bytes:
+        if chirp:
+            content = api_retry(lambda: _chirp_synthesize(clean, voice, speed),
+                                max_retries=2, base_delay=1)
+            _log_api_call("chirp-tts", "chars", len(clean))
+            return content
         response = api_retry(lambda: client.audio.speech.create(
             input=clean, **request
         ), max_retries=2, base_delay=1)
@@ -14435,7 +14924,55 @@ CLAIM_CUT_MAX = 8           # more cuts than this means the sources are missing,
 # about $0.0006 a night at most.
 CLAIM_EXTRA_CHARS = 24000
 
-_CLAIM_CHECK_SYSTEM = """You check sentences from a two-host radio news script against their sources, before air.
+# A left claim's text never reaches anything public (citations, review, log), so no one
+# could tell a real error from a missing source. Its sentence, claims, story and reason
+# go to the private curator-data repo instead (the producer's call, 2026-12-29).
+CLAIMS_LEFT_FILE = "podcasts/claims_left.json"
+CLAIMS_LEFT_KEEP_DAYS = 90
+_CLAIMS_LEFT_STATE: dict = {}
+
+
+def _left_claim_rows(mismatches: list, rows: list) -> list[dict]:
+    """The left claims with their text, from `apply_verdicts`' rows (one per mismatch, in order).
+
+    Private only: `record_left_claims` writes these to curator-data, never to the citations.
+    """
+    return [{"section": m.section, "story": row["story"], "sentence": m.sentence,
+             "claims": [{"kind": c.kind, "text": c.text} for c in m.claims],
+             "reason": row.get("reason", "")}
+            for m, row in zip(mismatches, rows) if row.get("outcome") == "left"]
+
+
+def record_left_claims(date_key: str, rows: list, rel: str = CLAIMS_LEFT_FILE,
+                       what: str = "left claim(s)") -> int:
+    """Write the night's left claims to curator-data's `CLAIMS_LEFT_FILE`; returns how many.
+
+    The outside grader's private lines are kept the same way, in their own file (`rel`).
+
+    Only under `CURATOR_DATA_DIR`: unset, the private path resolves into this public
+    repo, so nothing is written. A re-run replaces its own date; older than
+    `CLAIMS_LEFT_KEEP_DAYS` is dropped. The log carries the count, never the text.
+    """
+    if not os.environ.get(DATA_DIR_ENV):
+        print(f"   🔒 {len(rows)} {what} not recorded: no private data checkout")
+        return 0
+    path = private_path(rel)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError, ValueError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    cutoff = (date.fromisoformat(date_key) - timedelta(days=CLAIMS_LEFT_KEEP_DAYS)).isoformat()
+    data = {d: v for d, v in data.items() if d >= cutoff}
+    data[date_key] = rows
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _atomic_write_json(path, dict(sorted(data.items())))
+    print(f"   🔒 {len(rows)} {what} recorded privately")
+    return len(rows)
+
+
+_CLAIM_CHECK_SYSTEM ="""You check sentences from a two-host radio news script against their sources, before air.
 Each sentence has claims (a figure, date, name or quote) that a text match did not find in its sources. Most are fine: the source says it in other words. Decide each one:
 
 supported: the sources say it another way (a rounded or converted figure, a weekday that falls on that date, an acronym, a short form of a name), or it is simple arithmetic on their figures, or it is a widely known public fact, or it is not a claim about the world.
@@ -14530,6 +15067,8 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
     checked, counts = claim_check.apply_verdicts(
         script, result, verdicts or {}, CLAIM_CUT_MAX, extra=extra, exempt=exempt)
     judged = verdicts is not None
+    if judged:  # unjudged, every text miss reads as left and most are fine: nothing is recorded
+        _CLAIMS_LEFT_STATE["rows"] = _left_claim_rows(result.mismatches, counts["rows"])
     if counts["fixed"] and any(a.get("_page_via_kagi") for a in news_articles):
         _KAGI_EXTRACT_STATE["used"] = True  # its page may be where the fix came from: credit it
     counts["score"] = (round(100 * (counts["matched"] + counts["cleared"]) / counts["checked"], 1)
@@ -14544,6 +15083,38 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
         degrade("script/claim-check", f"{counts['left']} claim(s) aired without support "
                                       "(no usable rewrite, or the story's lead sentence)")
     return checked, counts
+
+
+def grade_outside(script: str, date_key: str, theme: str, articles: list, extra: str = "") -> dict | None:
+    """The outside grader's row for tonight's script, recorded, or None. Never raises.
+
+    `articles` are what the claim check read, so the grader judges fidelity on the text the
+    writer had; `extra` is the background. Listener mail and the producer's seeds stay out of
+    it: this call goes to OpenAI. Every failure degrades and the night has no outside score. A
+    billing wall is no exception (no `_abort_if_billing_wall`): the script is already saved,
+    and the render checks its own voice.
+    """
+    name = "script/outside-grade"
+    client = get_openai_client()
+    if not client:
+        degrade(name, "no outside score: no OpenAI client")
+        return None
+    sources = "\n\n".join(
+        f"{s.outlet}: {s.title}\n{s.text.strip()[:CLAIM_SOURCE_CHARS]}" for s in map(_claim_story, articles))
+    try:
+        reply, tokens = outside_grader.ask(
+            script, theme, f"{sources}\n\n[BACKGROUND]\n{extra[:CLAIM_EXTRA_CHARS]}", client)
+        _log_outside_grade(tokens)
+        graded = outside_grader.parse_grade(reply, script)
+        row = outside_grader.record(date_key, theme, graded)
+        private = outside_grader.split_private(graded)[1]
+        if private:
+            record_left_claims(date_key, private, outside_grader.PRIVATE_FILE, "outside-grade line(s)")
+    except Exception as e:
+        degrade(name, f"no outside score: {type(e).__name__}: {str(e)[:160]}")
+        return None
+    print(f"🧑‍⚖️ Outside grade: {row['overall']:.2f} ({row['model']})")
+    return row
 
 
 def _report_cohere_degradations(name: str) -> None:
@@ -15065,6 +15636,9 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
         # either the whole render step or the episode's voice consistency.
         gemini_set_render_deadline(GEMINI_RENDER_DEADLINE_S)
         _run_gemini_canary()
+    elif get_active_tts_provider() == "chirp":
+        if not _run_chirp_canary():
+            return None
     elif not get_openai_client():
         return None
     
@@ -15206,7 +15780,7 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         _tts_provider_used = "openai"
                         # fall through to the OpenAI per-segment path below
 
-                # OpenAI: per-segment calls with heuristic gap stitching
+                # Chirp and OpenAI: per-segment calls with heuristic gap stitching
                 prev_speaker = None
                 prev_text = None
                 pending_overlap_ms = overlap_ms
@@ -15255,7 +15829,7 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         gap = turn_gap_ms(segment, prev_speaker, prev_text, prefix)
                     turn_start_ms = max(len(combined) + gap, 0)
                     combined = _append_with_gap(combined, speech, gap)
-                    record_tts_render("openai")
+                    record_tts_render(get_active_tts_provider())
                     video_timeline.append({
                         "speaker": segment['speaker'],
                         "section": prefix,
@@ -15356,7 +15930,7 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                     f" Find us at {_pc_cfg.get('url_spoken', 'cariboo signals dot c-a')}."
                 )
 
-            def _render_credits_openai() -> "AudioSegment":
+            def _render_credits_line() -> "AudioSegment":
                 credits_file = os.path.join(tmpdir, "credits.mp3")
                 generate_tts_for_segment(_build_credits_text(), "riley", credits_file)
                 return normalize_segment(
@@ -15386,12 +15960,12 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         print(f"  ⚠️  {_credits_provider.title()} credits failed ({ce}) — degrading to OpenAI")
                         _tts_provider_used = "openai"
                         _credits_provider = "openai"
-                        credits_audio = _render_credits_openai()
+                        credits_audio = _render_credits_line()
                 else:
-                    credits_audio = _render_credits_openai()
+                    credits_audio = _render_credits_line()
                 combined += AudioSegment.silent(duration=600) + credits_audio
                 video_timeline.append({
-                    "speaker": "riley" if _credits_provider == "openai" else None,
+                    "speaker": None if _credits_provider == "gemini" else "riley",
                     "section": "credits",
                     "start_ms": len(combined) - len(credits_audio),
                     "dur_ms": len(credits_audio),
@@ -15473,13 +16047,16 @@ def generate_audio_tts_only(script, output_filename, _force_openai=False):
     # failed music-path attempt produced — so its providers must not be credited.
     _tts_providers_rendered.clear()
 
-    provider = "openai" if _force_openai else get_active_tts_provider()
+    global _tts_provider_used
+    if _force_openai:
+        _tts_provider_used = "openai"
+    provider = get_active_tts_provider()
     if provider == "gemini":
         if not gemini_available():
             print("❌ Gemini TTS enabled but not configured (studio needs "
                   "GEMINI_API_KEY; cloud needs GOOGLE_APPLICATION_CREDENTIALS)")
             return None
-    elif not get_openai_client():
+    elif provider == "openai" and not get_openai_client():
         print("❌ OPENAI_API_KEY not found in environment")
         return None
 
@@ -15564,6 +16141,7 @@ def generate_audio_tts_only(script, output_filename, _force_openai=False):
                         gap = turn_gap_ms(segment, prev_speaker, prev_text,
                                           _TTS_ONLY_PACING.get(title, "deep_dive"))
                         combined = _append_with_gap(combined, speech, gap)
+                        record_tts_render(get_active_tts_provider())
                         video_timeline.append({
                             "speaker": segment['speaker'], "section": title,
                             "start_ms": len(combined) - len(speech), "dur_ms": len(speech),
@@ -15601,9 +16179,8 @@ def generate_audio_tts_only(script, output_filename, _force_openai=False):
         print(f"   Duration: {duration_minutes:.1f} minutes")
         print(f"   File size: {file_size_mb:.1f} MB")
 
-        global _tts_provider_used
-        _tts_provider_used = provider
-        record_tts_render(provider)
+        _tts_provider_used = get_active_tts_provider()
+        record_tts_render(_tts_provider_used)
         return output_filename
 
     except Exception as e:
@@ -16869,7 +17446,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 scored_articles = get_article_scores(current_articles, scoring_data)
                 scored_articles = apply_blocklist(scored_articles)
                 scored_articles = apply_bad_news_filter(scored_articles, today_weekday)
-                scored_articles, evolving_stories = deduplicate_articles(scored_articles)
+                scored_articles, evolving_stories = drop_stale_repeats(*deduplicate_articles(scored_articles))
 
                 if len(scored_articles) < MIN_FRESH_ARTICLES:
                     print(
@@ -16914,7 +17491,7 @@ def run_script_stage() -> tuple[str, str] | None:
                 # Deduplicate all articles against recent episodes
                 all_feed_articles = theme_articles + bonus_articles
                 feed_before_dedup = list(all_feed_articles)
-                all_feed_articles, evolving_stories = deduplicate_articles(all_feed_articles)
+                all_feed_articles, evolving_stories = drop_stale_repeats(*deduplicate_articles(all_feed_articles))
 
                 if len(all_feed_articles) < MIN_FRESH_ARTICLES:
                     # Curated feed came back too thin (e.g. a low-volume theme day) —
@@ -16934,7 +17511,7 @@ def run_script_stage() -> tuple[str, str] | None:
                         legacy_candidates = [
                             a for a in legacy_scored if a.get('url', '') not in existing_urls
                         ]
-                        legacy_fresh, legacy_evolving = deduplicate_articles(legacy_candidates)
+                        legacy_fresh, legacy_evolving = drop_stale_repeats(*deduplicate_articles(legacy_candidates))
                         bonus_articles = bonus_articles + legacy_fresh
                         all_feed_articles = all_feed_articles + legacy_fresh
                         evolving_stories = evolving_stories + legacy_evolving
@@ -17139,12 +17716,12 @@ def run_script_stage() -> tuple[str, str] | None:
             # reach citations, so dedup lets them resurface on a better-matched
             # theme day.
             _pool_size = SATURDAY_NEWS_ROUNDUP_COUNT if today_weekday == 5 else NEWS_ROUNDUP_COUNT
-            # Curate with spares, search only those for thin bodies, then cut to
-            # size: a sparse story's slot goes to the next one in line.
+            # Curate with spares, then cut to size, researching only what holds a
+            # slot: a sparse story's slot goes to the next one in line.
             news_articles, _roundup_dropped = _curate_roundup_pool(
                 news_articles, today_theme, _pool_size + ROUNDUP_BACKFILL_SPARES)
-            news_articles, _sparse_brave_used = _filter_sparse_news_articles(news_articles)
-            news_articles, _spares_dropped = _curate_roundup_pool(news_articles, today_theme, _pool_size)
+            news_articles, _spares_dropped, _sparse_brave_used = _research_roundup_cut(
+                news_articles, today_theme, _pool_size)
             _roundup_dropped = _roundup_dropped + _spares_dropped
             _extract_roundup_stories(news_articles, every=True)
             _blocks = Counter(a.get('_roundup_block') for a in news_articles)
@@ -17457,7 +18034,10 @@ def run_script_stage() -> tuple[str, str] | None:
             # The prompt hands the model a fixed block order; it has been seen
             # resequencing anyway. Repair before the cold open so the teaser
             # describes the episode that actually airs.
-            _violations = check_roundup_order(script, news_articles, theme=today_theme)
+            # The order the script was told to follow: a repair to the draft order
+            # would undo the storyboard's.
+            _air_order = _storyboard_roundup or news_articles
+            _violations = check_roundup_order(script, _air_order, theme=today_theme)
             if _violations:
                 _worst = _violations[0]
                 print(f"🔀 Roundup out of order — {len(_violations)} story(ies) "
@@ -17466,7 +18046,7 @@ def run_script_stage() -> tuple[str, str] | None:
                       f"behind a rank-{_worst['blocked_by_rank']} story at turn "
                       f"{_worst['blocked_by_position']}; repairing...")
                 script, _violations = repair_roundup_until_ordered(
-                    script, news_articles, _violations, theme=today_theme)
+                    script, _air_order, _violations, theme=today_theme)
                 if _violations:
                     degrade("script/roundup-order",
                             f"{len(_violations)} story(ies) still aired after a later "
@@ -17475,6 +18055,7 @@ def run_script_stage() -> tuple[str, str] | None:
                     print("✅ Roundup re-sequenced into block order")
 
         claims = None  # the fallback; set before the block
+        _CLAIMS_LEFT_STATE.clear()
         with segment("script/claim-check", critical=False):
             # After the last pass that rewrites whole sections and before the cold
             # open, so the teaser is written from checked text.
@@ -17590,6 +18171,10 @@ def run_script_stage() -> tuple[str, str] | None:
                                    fit=_FOCUS_FIT_STATE.get("fit")),
             )
 
+        if "rows" in _CLAIMS_LEFT_STATE:  # the check ran and its verdicts came back
+            with segment("script/claims-private", critical=False):
+                record_left_claims(date_key, _CLAIMS_LEFT_STATE["rows"])
+
         with segment("script/day-specific-inserts", critical=False):
             # Thursday: brief spoken acknowledgment that the show hasn't yet spoken
             # directly with First Nations communications staff this episode.
@@ -17703,6 +18288,14 @@ def run_script_stage() -> tuple[str, str] | None:
             _ledger = update_phrase_ledger(script, date_key)
             _burned = len(_ledger.get('burned', {}))
             print(f"📓 Phrase ledger updated — {_burned} phrase(s) currently burned")
+
+        with segment("script/outside-grade", critical=False):
+            # Last, with everything above on disk: nothing waits on it. The claim check's
+            # background without the listener mail, which goes to no second company.
+            grade_outside(script, date_key, today_theme, news_articles + deep_dive_articles,
+                          "\n".join(str(t) for t in (
+                              brave_context, additional_research, *_POLISH_FINDINGS,
+                              anchor_block_for_polish, evolving_context, psa_info, twit_items) if t))
     else:
         print(f"🔄 Script already exists, reusing: {script_filename}")
 
@@ -17857,6 +18450,116 @@ def run_publish_stage(script_path: str = None, date_str: str = None) -> bool:
     return not degraded
 
 
+# The weather has no header of its own: it is the welcome turn or turns (sometimes both
+# hosts') carrying two different words from this list, or two of the towns it always
+# reads. On the 172 scripts with a WELCOME header, 2026-07 to 2026-12, that finds every
+# weather turn, and on a few nights a welcome turn beside it; 3 nights had none.
+_WEATHER_WORDS_RE = re.compile(
+    r"\b(overcast|cloud\w*|clear|fog\w*|smok\w*|drizzle|rain\w*|snow\w*|showers|precipitation"
+    r"|degrees|minus|high of|low of)\b", re.IGNORECASE)
+_WEATHER_TOWNS = ("100 Mile House", "Williams Lake", "Quesnel")
+LISTEN_PAD_MS = 150  # encoder delay and soft word edges; the gaps either side are longer
+
+
+def _is_weather_turn(text: str) -> bool:
+    return (len({w.lower() for w in _WEATHER_WORDS_RE.findall(text)}) >= 2
+            or sum(town in text for town in _WEATHER_TOWNS) >= 2)
+
+
+def _listening_clips(script: str, turns: list[dict]) -> tuple[list[dict], list[str]]:
+    """(clips to transcribe, parts that can't be checked and why).
+
+    Paired turn for turn with the render's timeline. A section that doesn't pair (a
+    silent turn was cut, or a voice that renders whole sections) is named, not guessed at:
+    a clip compared with the wrong text would report a perfect read as garbage.
+    """
+    parsed = parse_script_into_segments(script)
+    clips: list[dict] = []
+    missing: list[str] = []
+    for part, key, wanted in (("Cold open", "preamble", _is_spoken),
+                              ("Weather", "welcome", _is_weather_turn)):
+        said = parsed[key]
+        timed = [t for t in turns if _VTT_SECTION_KEYS.get(t.get("section")) == key]
+        if not any(wanted(p["text"]) for p in said):
+            missing.append(f"{part}: not in the script")
+        elif [p["speaker"] for p in said] != [t.get("speaker") for t in timed]:
+            missing.append(f"{part}: the timeline does not match the script turn for turn")
+        else:
+            clips += [{"part": part, "speaker": p["speaker"], "text": p["text"],
+                       "start_ms": t["start_ms"], "dur_ms": t["dur_ms"]}
+                      for p, t in zip(said, timed) if wanted(p["text"])]
+    return clips, missing
+
+
+def _cut_clip(audio_filename: str, start_ms: int, dur_ms: int) -> bytes:
+    """One turn of the finished episode, padded, as a small mono MP3."""
+    start = max(start_ms - LISTEN_PAD_MS, 0)
+    return subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", audio_filename, "-ss", f"{start / 1000:.3f}",
+         "-t", f"{(dur_ms + 2 * LISTEN_PAD_MS) / 1000:.3f}", "-ac", "1", "-b:a", "96k",
+         "-f", "mp3", "pipe:1"],
+        check=True, capture_output=True, timeout=60).stdout
+
+
+def _listen_to(audio_filename: str, clips: list[dict]) -> list[dict]:
+    """Transcribe each clip and compare it with what the voice was sent."""
+    client = get_openai_client()
+    if not client:
+        raise RuntimeError("OPENAI_API_KEY not set")
+    aliases = load_pronunciations()
+    heard_clips = []
+    for clip in clips:
+        audio = _cut_clip(audio_filename, clip["start_ms"], clip["dur_ms"])
+        # No prompt and no keywords: told to expect "Quesnel", the model would write
+        # "Quesnel" however it was said.
+        heard = api_retry(lambda: client.audio.transcriptions.create(
+            model=LISTEN_MODEL, file=("clip.mp3", audio)), max_retries=1, base_delay=2).text.strip()
+        seconds = (clip["dur_ms"] + 2 * LISTEN_PAD_MS) / 1000
+        _log_api_call("openai-stt", "seconds", math.ceil(seconds))
+        said = _voice_text(clip["text"])
+        found = listening_check.compare(said, heard, aliases)
+        print(f"👂 {clip['part']} ({clip['speaker']}): {len(found['differences'])} difference(s), "
+              f"{len(found['spellings'])} spelling(s)")
+        heard_clips.append({"part": clip["part"], "speaker": clip["speaker"],
+                            "seconds": round(seconds, 1), "words": len(listening_check.words(said)),
+                            "heard": heard, **found})
+    return heard_clips
+
+
+def run_listen_stage(script_path: str = None, date_str: str = None) -> None:
+    """Stage: listen back to the cold open and the weather, for the nightly review.
+
+    Report only. It runs after everything has shipped, never re-renders, and never
+    fails the run: whatever goes wrong is a `listen/check` row. Cut from the finished
+    mp3, so it hears what a listener does, and works on any episode whose audio is here.
+    """
+    with segment("listen/check", critical=False):
+        try:
+            _listen_back(script_path, date_str)
+        except Exception as e:  # degrade(), not a bare raise: only its line reaches the review
+            degrade("listen/check", f"{type(e).__name__}: {e}")
+
+
+def _listen_back(script_path: str | None, date_str: str | None) -> None:
+    """Check one episode and write the result into its citations JSON."""
+    script_filename = resolve_script_for_audio(script_path, date_str)
+    if not script_filename:
+        raise FileNotFoundError("no script to check the audio against")
+    audio_filename, date_key, safe_theme = _episode_paths(script_filename)
+    if not os.path.exists(audio_filename):
+        raise FileNotFoundError(f"{Path(audio_filename).name} is not here")
+    timeline = json.loads(Path(derive_episode_sidecar_path(
+        audio_filename, "video_timeline")).read_text(encoding="utf-8"))
+    clips, missing = _listening_clips(
+        Path(script_filename).read_text(encoding="utf-8"), timeline.get("turns") or [])
+    for note in missing:
+        print(f"👂 Not checked — {note}")
+    result = {"model": LISTEN_MODEL, "clips": _listen_to(audio_filename, clips), "missing": missing}
+    citations = PODCASTS_DIR / f"citations_{date_key}_{safe_theme}.json"
+    data = json.loads(citations.read_text(encoding="utf-8"))
+    _atomic_write_json(citations, {**data, "listening": result}, ensure_ascii=False)
+
+
 def run_audio_stage(script_path: str = None, date_str: str = None) -> bool:
     """Stage 2: render audio from a saved script and publish the episode.
 
@@ -17905,12 +18608,14 @@ def main(argv: list[str] = None) -> None:
     )
     parser.add_argument(
         "--stage",
-        choices=("all", "script", "audio", "render", "publish", "recover"),
+        choices=("all", "script", "audio", "render", "publish", "recover", "listen"),
         default="all",
         help="Which part to run: 'script' curates and writes the script, "
              "'render' turns it into audio, 'publish' writes the transcript, "
              "feeds and site and syncs to R2, 'recover' re-renders past "
-             "episodes whose audio never landed, 'audio' does "
+             "episodes whose audio never landed, 'listen' transcribes the cold "
+             "open and weather and compares them with the script (paid, about "
+             "half a cent), 'audio' does "
              "recover+render+publish, 'all' does everything (default).",
     )
     parser.add_argument(
@@ -17924,7 +18629,7 @@ def main(argv: list[str] = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    episode_stages = ("audio", "render", "publish")
+    episode_stages = ("audio", "render", "publish", "listen")
     if args.stage not in episode_stages and (args.date or args.script):
         parser.error(
             "--date and --script only apply to --stage "
@@ -17954,6 +18659,10 @@ def main(argv: list[str] = None) -> None:
         if args.stage == "publish":
             if not run_publish_stage(script_path=args.script, date_str=args.date):
                 sys.exit(EXIT_PUBLISH_DEGRADED)
+            return
+
+        if args.stage == "listen":
+            run_listen_stage(script_path=args.script, date_str=args.date)
             return
 
         # run_audio_stage's return value used to be discarded here, so a render

@@ -1,0 +1,70 @@
+name: Take Down Bespoke Page
+
+# One-off (2026-12-31): removes the retired show's bespoke.html from both places
+# it is served. Dropping it from main is not enough, because the gh-pages deploys
+# use keep_files and nothing prunes R2. Runs once, on the push that adds this
+# file; safe to run again by hand. Delete this file once both copies are gone.
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/take-down-bespoke-page.yml']
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+
+jobs:
+  take-down:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      # Only the one file, and no audio history: gh-pages is large.
+      - name: Check out the page on gh-pages
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: gh-pages
+          path: pages
+          filter: blob:none
+          sparse-checkout: /bespoke.html
+          sparse-checkout-cone-mode: false
+
+      - name: Remove it from the checkout
+        run: rm -f pages/bespoke.html
+
+      - name: Commit the removal to gh-pages
+        uses: ./.github/actions/commit-push
+        with:
+          working-directory: pages
+          branch: gh-pages
+          message: Take down the retired bespoke page
+          fatal: 'true'
+          paths: bespoke.html
+
+      - name: Remove it from R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL: https://${{ secrets.CF_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: aws s3 rm s3://cariboo-signals/bespoke.html
+
+      - name: Check both addresses
+        run: |
+          for url in https://podcast.cariboosignals.ca/bespoke.html \
+                     https://zirnhelt.github.io/curated-podcast-generator/bespoke.html; do
+            for attempt in $(seq 1 10); do
+              code=$(curl -sL -o /dev/null -w '%{http_code}' "$url" || true)
+              [ "$code" = "404" ] && break
+              sleep 30   # Pages takes a minute or two to rebuild
+            done
+            if [ "$code" = "404" ]; then
+              echo "gone: $url"
+            else
+              echo "::warning::$url still answers $code"
+            fi
+          done

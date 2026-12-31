@@ -444,7 +444,7 @@ mid-pass `NONE` attribution read `_brave_research_available()` rather than a sin
 
 | Budget | Path | Nature |
 |--------|------|--------|
-| `BRAVE_SEARCH_CALL_LIMIT` | `_filter_sparse_news_articles` thin-body backfill | **Speculative** — runs over the curated roundup plus `ROUNDUP_BACKFILL_SPARES` (~20), of which ~15 air |
+| `BRAVE_SEARCH_CALL_LIMIT` | `_filter_sparse_news_articles` thin-body backfill | **Bounded by the cut** — runs on the thin stories holding a roundup slot; a spare only once it takes one (`_research_roundup_cut`, 2026-12-31) |
 | `BRAVE_DEEP_DIVE_CALL_LIMIT` | research, deep-dive enrichment, script-question resolution | **Demand-driven** — runs on material already selected |
 | `BRAVE_ANSWERS_CALL_LIMIT` | `_brave_summarize` — the same demand-driven paths, on the other plan | **Credit-bound** — one small monthly credit to spread over ~30 days of runs |
 
@@ -679,6 +679,13 @@ went out: the wrapper answers `[]` for a walled or spent meter as well. `render_
 the paid rows under their service on the review page (not the RSS copy); pages read, candidate
 profiles and a reused ballot pass cost nothing and stay off it.
 
+**The list says what it misses (2026-12-31).** The page showed "Brave Search (7)" on a night the run
+counted 13. The other six were the deep dive's thin pages: `_fetch_article_body` searches a story's
+title, then its address, when the free fetch comes back short, and it never logged either. It now
+logs a `page-search` row per call sent, and `render_research` prints the run's own call count
+(`calls_by_service`) whenever the list is shorter. The lookups #705 answers from what the run already
+had were only in the job log; the section now ends with them.
+
 ## Third-party text in the episode notes, and fetches of outside URLs (2026-10-03)
 
 The episode description is HTML inside a CDATA section of the public RSS feed, and it quoted
@@ -902,3 +909,35 @@ The 12-27 episode shipped at 1:24 AM, then "Check the Sunday Meta Moment aired",
 ## The branch cleanup deletes only finished work (2026-12-27)
 
 "Cleanup Merged Branches" never asked whether a branch was merged: its daily scan deleted every `claude/*` branch without an open PR. On 12-27 it deleted an unmerged branch under three minutes after its push; the commit survived only in the session's container. The scan now deletes a branch that adds nothing to `main`, or whose tip is the head of a closed PR (squash merges never look merged to git). Anything else, a failed lookup included, is kept with a notice. The cost is that abandoned branches with no PR stay until someone deletes them.
+
+## A second grader from outside, beside Haiku's (2026-12-31, the producer's request)
+
+Haiku writes the script and Haiku grades it. Over the first 27 graded nights the grade hardly moved: show_values was 4 on 26, mission on 25, host_differentiation on 22. source_fidelity was scored without the sources. The producer asked for the script to be graded outside, and approved a second grader shown beside Haiku's rather than replacing it.
+
+`outside_grader.py` asks `gpt-6-luna` for the same six scores and, for any at 3 or lower, the script line behind it. A quote that is not in the script is blanked.
+
+**Why the script stage and not the review job.** The writer worked from page text of up to 8,000 characters a story. Only 200-character summaries reach the citations, and judging fidelity on those would call true claims invented. Keeping the full text for the review job would mean committing other outlets' articles, or uploading them as an artifact of a public repo. In the script stage the text is already in memory, the claim check has just read it, and the OpenAI key is there. The call is the stage's last step, after every file is written, with one try and a 90-second limit.
+
+**What stays private.** The review is public, and the claim check never publishes a claim it doubts. The line behind a low source_fidelity score follows that rule: it goes to curator-data (`podcasts/outside_grade_lines.json`, 90 days) and the page says so. Lines behind the other five are shown.
+
+**What it is not sent.** Listener mail and the producer's seeds, which the claim check does read: they would be going to a second company. The prompt tells it not to mark the script down for listener mail.
+
+**Haiku stays in charge.** The evolution policy's undo rule rests on the Haiku series, so the outside scores live in their own file and feed nothing. The two-week comparison counts only nights on which Haiku also had the sources: rows with `grader_version` 2 or later, which PR #707 adds. Until then the page shows both scores and counts no night. After 14 the page says it is time to pick, with each grader's averages and how often they differed per dimension.
+
+**Cost.** About 40K tokens in and 1K out: half a cent a night, $0.15 a month. The prepaid balance estimate now counts every `openai-*` service, not only TTS.
+
+## The bespoke show is retired (2026-12-31, the producer's call)
+
+The bespoke show ("Deep Dives") published one long-form debate episode, on 2026-03-15 (two earlier renders from that weekend were pulled from the feed, and their files are still on `gh-pages`). Its only voice was OpenAI's `tts-1`, which shuts off on 2027-01-06. Offered a move to Chirp or retirement, the producer chose retirement.
+
+**What went.** `generate_bespoke.py`, its workflow, its settings (`config/bespoke_config.json`), its debate memory, the three theme cuts only it mixed in (`bespoke-theme-*.mp3`), and the trigger in `seed.py` and `seed-content.yml` that started it once three pending seeds shared a tag. `seed-content.yml` no longer needs `actions: write`.
+
+**The web page went too, the same day and on the producer's word.** `bespoke.html`, its credits block in `config/credits.json`, and its lines in `refresh-html-pages.yml` and `security-audit.yml` are gone. No other page linked to it, and it held the site's only link to the feed. Deleting it from `main` leaves the live copies up (`gh-pages` deploys keep old files, and nothing prunes R2), so `take-down-bespoke-page.yml` removes both, once, when it lands on `main`. Delete that workflow after it has run.
+
+**What stays, and why.**
+- The March episode for anyone subscribed: `bespoke-feed.xml`, its cover `Deepdives.png`, its audio (on R2 and `gh-pages`, not on `main`), and its script, citations and notes in `podcasts/bespoke/`. The full theme song and its credit lines stay with it.
+- `config/bespoke_hosts.json`. The daily show seeds each host's `bespoke_anchors` from it, so removing it would change Riley and Casey.
+- The seed `tag`, as a plain label. The producer's iOS Shortcut picks from `tags.txt` and sends the field, and GitHub refuses a `workflow_dispatch` carrying an input the workflow doesn't declare: dropping it would lose his seeds without a word.
+- The `config/bespoke_config.json` line in `evolution/tunables.yaml`. Only the producer edits that file, and a forbidden path with no file behind it does nothing.
+
+**The trigger had been broken since March.** `check_bespoke_trigger` read `s.get("tag", "").lower()`, which fails on a seed stored with `"tag": null`, as every untagged seed has been since 2026-03-17. Any tagged seed then ended `seed.py` with an error before the workflow's commit step, so the seed was lost. No tagged seed has been saved since 2026-03-15. Removing the check fixes it, and `tests/test_seed.py` covers it.

@@ -659,6 +659,15 @@ the script prompts ban, so a forced local tie now scores below none. Humour lost
 3 light moments" quota. Dimension 13, Show Values, scores the manifesto's show values and
 whether the wildcard kicker earned its place.
 
+**Generational outlook (2026-12-30, the producer's call).** Auditioning new voices, the producer
+heard "millennial podcast voices" and chose Gen Z for Riley and Gen X for Casey. Each card gained
+five lines and the system prompt a GENERATIONS paragraph. The hosts are AI, so a generation is a way
+of seeing and never a biography: Riley takes connected tech as plumbing and asks about the exit;
+Casey is unsurprised and compares the new thing to what it replaced. The paragraph keeps ages,
+labels, remembered decades and slang off the air, because those are the easy version and would
+invent a past. The polish and the weekly review hold the same line. Not yet heard on air: watch for
+Riley's exit question or Casey's comparison turning into a nightly tic.
+
 Both cards shipped together on 2026-10-18. Holding Casey's until after the 2026-10-24 vote was
 considered and declined by the producer: the card carries no civic positions, so the timing
 does not matter.
@@ -1129,3 +1138,60 @@ its real-time fallback (`storyboard_research` in `prompts.json`).
 (`repair_roundup_echoes`, `aired_ledger.repair_template`) rewrites just those sentences as short
 callbacks, swapped in place inside the Deep Dive, and the result is kept only when the echo count
 drops. A failed or truncated call degrades `script/roundup-echo` and keeps the polished script.
+
+## The roundup runs by thread, and the deep dive opens at home (2026-12-31, the producer's call)
+
+The producer heard 12-31's roundup as a list: 14 of its 16 planned bridges were "clean pivot". Four
+B.C. government stories (the court directives, the loan freeze, the BC Housing tower, the premier)
+aired apart. The hand-off named the Yirralka Rangers story, which aired eight stories before the
+end, and the roundup closed on a hacked appliance app. The flow line scored it 9/9, because it
+measures whether the script followed the plan, not whether the plan flowed. The deep dive then opened
+in Maine, with APTN's story on wildfire and First Nations in the same material.
+
+- **Threads.** The storyboard was told to keep the draft order except for one subject or topic. Behind
+  the local block it now orders the stories by thread: two or more that share something concrete it can
+  name. Local stories still lead, in their listed order. A story that shares nothing still gets a
+  clean pivot; DO NOT MANUFACTURE CONNECTIONS stands.
+- **The closer.** The plan names the story that leads into the deep dive (`closes_on`) and
+  `_close_on_lead_in` moves it, with its same-subject neighbours, to the end. This reverses the older
+  rule that a story never goes last to set up the deep dive, for the planner only: the writer and the
+  reorder pass still may not move one. The week's niche closer keeps the last word (the producer's
+  rule), with the lead-in right before it. The ordinary kicker airs last only when no story leads in.
+- **Airing block and curation block are two fields.** `apply_storyboard_order` used to overwrite
+  `_roundup_block` with the block a story landed in. With free ordering, a theme story at the end would
+  have relabelled the whole roundup "theme", for the writer and for `theme_fit_line`. The airing block
+  is now `_air_block`. The order check holds the local block first and the closer last, and a repair
+  uses the planned order; it was handed the draft order before.
+- **The opener.** `_deep_dive_places` tells the planner which sources are close to home, Canadian or
+  from abroad, with the roundup's own tests (`_is_local_article`, `_outside_canada`). Beat 1 rests on
+  one from here when it can carry the question. It is a preference: on a technology day the strongest
+  story may be foreign. `opens_on` is logged and never flagged.
+
+About 600 more prompt tokens on the storyboard call, under a cent a night. The planner's own choices
+can't be tested without a paid call: watch the "bridges named" count, the "Deep dive opens on" line and
+the plan on the review page for the first week.
+
+## One storyboard summary leads the review (2026-12-31, the producer's ask)
+
+The producer read 12-31's review and could not tell how the storyboard had done. The page spread it
+over four sections (the heatmap, plan vs. aired, the plan, the fidelity table), and every number in
+them measured whether the script followed the plan: 9/9 adjacent stories in order, "loosely kept".
+Nothing said that 14 of 16 links were clean pivots or that three planned stories never aired. The
+9/9 counted only neighbours that both aired, so each missing story also hid the pairs around it.
+
+- **`render_storyboard_summary`** sits under the headline numbers and in the RSS article. It says, in
+  order: the plan's shape, what aired and what was left out by name, whether the story the plan chose
+  (`closes_on`) closed the roundup, and the deep dive's opener and beats. A missing or rejected plan
+  says that first, with the reason it fell back.
+- **Counted, not judged.** It reads `storyboard`, `storyboard_aired` and the job log. A plan is
+  "linked most", "linked some" or "mostly a list" by the share of named links (`PLAN_LINKED_RATIO`,
+  `PLAN_PARTLY_LINKED_RATIO`). That describes a shape; a clean pivot is still not a defect, and none
+  of it is a signal.
+- **The judge's grades, not its prose.** On 12-31 Haiku called the plan's second story (the dog
+  seizure) an addition. The summary takes only its fixed grades, the RSS copy no longer carries its
+  sentence, and its prompt now leaves the roundup's story list to the code.
+- **The detail is one section** (`#storyboard`): the diagram, the plan, the fidelity table and the
+  heatmap, together, below the narrative.
+
+No new model call; the judge's prompt grew by about 40 tokens. Citations from before 12-31's rules
+have no `closes_on`, so those nights name the story the roundup closed on and fault nothing.
