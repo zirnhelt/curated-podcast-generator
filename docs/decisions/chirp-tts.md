@@ -42,6 +42,29 @@ producer over Kore/Charon from a full deep dive: "not a perfect replacement but 
   (`_tts_refusal`: a money wall, or 400/401/403/404). A timeout or 5xx continues.
 - Audio is requested as LINEAR16 and encoded to MP3 here, because the API's own MP3 is 32 kbps.
 
+## Listening check (2026-12-31)
+
+The duration and silence checks can't tell a right word from a wrong one, and "B C ess" was only
+found by the producer's ear. The producer asked for the finished audio to be transcribed and
+compared with the script, on two parts only: the cold open and the weather.
+
+- **Finished mp3, not the raw take.** The timeline sidecar gives each turn's position, so the
+  check hears what a listener does, needs no change to the render, and runs on any past episode
+  whose audio is on disk. The cost: the theme comes up under the cold open's last two seconds
+  and could cost the transcriber a closing word.
+- **Compared with what the voice was sent** (`_voice_text`), because `speak_numbers` rounds:
+  "$26.6 billion" airs as "about twenty-seven billion dollars" and is right.
+- **No name hints to the transcriber.** They would turn a misread "Quesnel" into a correct one.
+- **Three grades.** Words missing, extra, repeated or changed are differences; pairs that sound
+  alike are listed as spelling; a number is always a difference. Only a number, or three words
+  in all, reaches "What to do", and never above a minor note.
+- **What it misses.** A mispronunciation the model still recognises, a stutter it tidies away,
+  tone, pacing. `gpt-transcribe` returns no word times or confidence to help with either.
+- **Model.** `whisper-1` and the `gpt-4o` transcribers shut down on 2027-02-26. `gpt-transcribe`
+  is $0.0045 a minute: about $0.004 a night, $0.13 a month.
+- **Not chosen:** re-rendering a turn that fails. Decide after a couple of weeks of results show
+  how often the transcriber, not the voice, is the one that is wrong.
+
 ## Speaking rate
 
 Measured 2026-12-30 with TTS Eval on one episode: 337 ms/word − 57 ms (deep dive, 52 takes) and

@@ -87,6 +87,7 @@ python podcast_generator.py --stage render     # TTS + assembly only, no publish
 # Run one stage at a time
 python podcast_generator.py --stage publish    # transcript, feeds, index.html, R2 sync
 python podcast_generator.py --stage recover    # re-render past episodes missing audio
+python podcast_generator.py --stage listen     # transcribe the cold open + weather (paid, ~$0.004)
 python podcast_generator.py --stage audio      # recover + render + publish (back-compat)
 
 # Re-render or re-publish a past or hand-edited script
@@ -120,6 +121,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 7. Google Chirp 3 HD renders each speaker turn (OpenAI is the fallback until it shuts down 2027-01-06)
 8. pydub assembles: cold open (before the music) → intro → welcome → interval → news roundup → interval → deep dive → outro
 9. Transcript + RSS entry, commit, deploy to `gh-pages`
+10. After everything has shipped, the listening check transcribes the cold open and weather and compares them with the script (`listening_check.py`), for the nightly review
 
 ### Stages and exit codes — rules in `.claude/rules/operations.md`
 
@@ -131,6 +133,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 | `recover` | `run_recover_stage` | re-render the last 3 days' orphaned episodes |
 | `render` | `run_render_stage` | 7–8 |
 | `publish` | `run_publish_stage` | 9: transcript, RSS, `index.html`, R2 |
+| `listen` | `run_listen_stage` | 10: report only, paid (~$0.004); not part of `audio` or `all` |
 | `audio` | `run_audio_stage` | recover + render + publish |
 | `all` | — | 1–9 (default) |
 
