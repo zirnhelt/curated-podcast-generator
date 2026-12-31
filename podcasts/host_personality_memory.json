@@ -110,9 +110,9 @@
         "occurrences": 2
       },
       {
-        "date": "2026-12-22",
-        "clue": "funding-risk:~ \u2014 lenders' time cost complicates the permitting speed case",
-        "occurrences": 1
+        "date": "2026-12-31",
+        "clue": "funding-risk:~ \u2014 Riley wants a reserve for drought years",
+        "occurrences": 2
       },
       {
         "date": "2026-12-23",
@@ -152,6 +152,16 @@
       {
         "date": "2026-12-29",
         "clue": "evidence-bar:~ \u2014 Regulator's own measurements reduce reliance on company claims",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-31",
+        "clue": "Indigenous-tech:+ \u2014 Riley insists the Nation's refusal must stop the project",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-31",
+        "clue": "structural-lens:x \u2014 Riley concedes design should follow the Nation's location veto",
         "occurrences": 1
       }
     ],
@@ -309,16 +319,6 @@
     ],
     "personality_clues": [
       {
-        "date": "2026-10-31",
-        "clue": "structural-lens:x Concedes stake differs from standing for students",
-        "occurrences": 1
-      },
-      {
-        "date": "2026-11-04",
-        "clue": "evidence-bar:+ Demands a delivered part to a rural address first.",
-        "occurrences": 1
-      },
-      {
         "date": "2026-11-04",
         "clue": "community-trust:+ Trusts consumer groups over the regulator's own checks.",
         "occurrences": 1
@@ -379,9 +379,9 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-14",
-        "clue": "evidence-bar:x \u2014 concedes the custody question needs answering before picking a holder",
-        "occurrences": 1
+        "date": "2026-12-31",
+        "clue": "evidence-bar:x \u2014 Casey admits written no is already clear at Eastport",
+        "occurrences": 2
       },
       {
         "date": "2026-12-29",
@@ -456,6 +456,16 @@
       {
         "date": "2026-12-30",
         "clue": "pilot-skepticism:~ \u2014 notes one bounty covers first win, not ongoing upkeep",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-31",
+        "clue": "community-trust:~ \u2014 Casey questions whether the Nation should accept developer-funded review",
+        "occurrences": 1
+      },
+      {
+        "date": "2026-12-31",
+        "clue": "funding-risk:+ \u2014 Casey stresses the bad year falls on communities",
         "occurrences": 1
       }
     ],
