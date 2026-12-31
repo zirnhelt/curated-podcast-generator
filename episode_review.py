@@ -308,7 +308,8 @@ _MULTI: dict[str, str] = {
 _SPEND_LINE = r"💰 Spend by service: (\{.*\})"
 
 _SERVICE_LABELS = {"anthropic": "Anthropic", "brave-search": "Brave Search",
-                   "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS", "openai-stt": "OpenAI transcription", "chirp-tts": "Google Chirp TTS",
+                   "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS",
+                   "openai-stt": "OpenAI transcription", "chirp-tts": "Google Chirp TTS",
                    "kagi-extract": "Kagi Extract", "cohere": "Cohere"}
 
 # Things worth counting rather than listing — nine near-identical warnings are
@@ -2271,7 +2272,8 @@ def render_listening(check: dict[str, Any] | None) -> str:
         items.append(
             f"<p><strong>{who}:</strong> "
             + (f"{len(diffs)} difference{'s' if len(diffs) != 1 else ''} in {c.get('words')} words."
-               if diffs else f"all {c.get('words')} words matched.") + "</p>"
+               if diffs else f"nothing missing or changed in {c.get('words')} words." if spelled
+               else f"all {c.get('words')} words matched.") + "</p>"
             + (f"<ul>{lines}</ul>" if lines else "")
             + ("<p class=\"note\">Close enough to be spelling, worth an ear: "
                + ", ".join(f"“{escape(str(s.get('script')))}” written “{escape(str(s.get('heard')))}”"
