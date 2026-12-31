@@ -219,7 +219,7 @@ def compared_nights(outside: list[dict], haiku: dict[str, dict], date: str) -> l
 def _why(row: dict, dim: str) -> str:
     item = next((r for r in row.get("low") or [] if r.get("dim") == dim), None)
     if not item:
-        return ""
+        return "It gave no line." if row["dims"][dim] <= LOW_SCORE else ""
     if item.get("private"):
         return "Its line is kept in the private data repo, because it questions a claim."
     quote = f"“{escape(str(item['quote']))}” " if item.get("quote") else ""

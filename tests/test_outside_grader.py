@@ -211,6 +211,11 @@ def test_model_text_is_escaped_and_the_doubted_claim_stays_off_the_page(files):
     assert "forty jobs" not in html and "private data repo" in html
 
 
+def test_a_low_score_with_no_line_says_so():
+    row = {"dims": {**DIMS, "mission": 3}, "low": []}
+    assert og._why(row, "mission") == "It gave no line." and og._why(row, "rural_lens") == ""
+
+
 def test_agreement_is_said_plainly(files):
     assert "They agree on all six." in og.render(DATE, *files([DATE], haiku_dims=DIMS))
 
