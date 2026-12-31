@@ -260,12 +260,9 @@ def test_the_review_shows_it_on_the_page_and_in_the_feed(files, monkeypatch):
 
 # ── The prepaid balance ──────────────────────────────────────────────────────
 
-def test_the_grader_comes_off_the_balance_without_skewing_episodes_left(tmp_path):
+def test_the_grader_comes_off_the_balance(tmp_path):
     p = tmp_path / "balance.json"
-    p.write_text(json.dumps({"start_usd": 5.0, "start_date": "2027-01-01", "spend": {"2027-01-04": 0.5}}))
-    left = er.openai_balance(DATE, {"spend_by_service": {"openai-grader": 0.01, "chirp-tts": 0.0}}, p)
-    assert left == [4.49, 8]    # one cent gone; still 50 cents an episode of OpenAI voice
-    saved = json.loads(p.read_text())
-    assert saved["other"] == {DATE: 0.01} and saved["spend"] == {"2027-01-04": 0.5}
-    er.openai_balance(DATE, {"spend_by_service": {"openai-grader": 0.01}}, p)
-    assert json.loads(p.read_text())["other"] == {DATE: 0.01}   # a re-run counts it once
+    p.write_text(json.dumps({"start_usd": 5.0, "start_date": "2027-01-01", "spend": {}}))
+    spend = {"spend_by_service": {"openai-grader": 0.02, "openai-tts": 0.48, "anthropic": 0.3}}
+    assert er.openai_balance(DATE, spend, p) == [4.5, 9]
+    assert er.openai_balance(DATE, spend, p) == [4.5, 9]   # a re-run counts it once

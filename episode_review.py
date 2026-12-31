@@ -926,7 +926,7 @@ def _stacked_bar(parts: list[tuple[str, float]]) -> str:
 
 # Colour follows the service, never its rank: Anthropic is the same slice colour every night.
 _SERVICE_SLOTS = {"anthropic": 1, "openai-tts": 2, "brave-answers": 3, "kagi-extract": 4,
-                  "brave-search": 5, "cohere": 6, "openai-grader": 7}
+                  "brave-search": 5, "cohere": 6, "openai-grader": 8}
 
 
 def _pie_chart(by_service: dict[str, float]) -> str:
@@ -2325,8 +2325,8 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
         render_cycle(rows, week_anchor(date, facts)), actions, render_charts(facts),
         render_trends(history or [], review_metrics(facts), date), detail,
         f'<section id="storyboard">\n{storyboard}\n</section>' if storyboard else "",
-        render_claims(load_claims(date)),
         outside_grader.render(date, GRADES_FILE),
+        render_claims(load_claims(date)),
         render_research(load_research(date), facts),
         f"<details><summary>Raw numbers</summary>\n{tables}\n</details>" if tables else ""] if p)
     page = PAGE.format(title=escape(title), published=_human_date(date),
@@ -2569,20 +2569,17 @@ def _finding_schema(signals: dict[str, str]) -> dict:
 
 
 # The OpenAI prepaid balance is not readable through the API, so it is estimated:
-# the balance at the last top-up minus the TTS spend the review already parses
+# the balance at the last top-up minus the OpenAI spend the review already parses
 # from each night's log. `start_usd`/`start_date` are set by hand after a top-up.
 OPENAI_BALANCE_FILE = Path("podcasts/openai_balance.json")
 OPENAI_LOW_EPISODES = 3  # warn at this many episodes left or fewer
 
 
 def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -> list[float] | None:
-    """[remaining USD, episodes left] after recording the night's spend; None with no ledger.
+    """[remaining USD, episodes left] after recording the night's OpenAI spend; None with no ledger.
 
     A night that spent nothing (a failed render) is not recorded, so it never
-    counts as a free episode in the per-episode average. OpenAI calls that are not
-    TTS (any other `openai-*` service) come off the balance under `other`, outside
-    that average: on a Chirp night they are the only OpenAI spend, and a third of a
-    cent would read as an episode's voice.
+    counts as a free episode in the per-episode average.
     """
     path = path or OPENAI_BALANCE_FILE
     try:
@@ -2592,20 +2589,12 @@ def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -
     except (OSError, ValueError, KeyError, TypeError):
         return None
     spend: dict[str, float] = dict(ledger.get("spend") or {})
-    other: dict[str, float] = dict(ledger.get("other") or {})
-    by_service = facts.get("spend_by_service") or {}
-    tonight = by_service.get("openai-tts", 0.0)
-    tonight_other = sum(v for k, v in by_service.items() if k.startswith("openai-") and k != "openai-tts")
-    if date >= since and (tonight > 0 or tonight_other > 0):
-        if tonight > 0:
-            spend[date] = round(tonight, 4)
-            ledger["spend"] = dict(sorted(spend.items()))
-        if tonight_other > 0:
-            other[date] = round(tonight_other, 4)
-            ledger["other"] = dict(sorted(other.items()))
-        atomic_write_json(path, ledger)
+    tonight = sum(v for k, v in (facts.get("spend_by_service") or {}).items() if k.startswith("openai-"))
+    if tonight > 0 and date >= since:
+        spend[date] = round(tonight, 4)
+        atomic_write_json(path, {**ledger, "spend": dict(sorted(spend.items()))})
     counted = {d: v for d, v in spend.items() if d >= since and v > 0}
-    remaining = start - sum(counted.values()) - sum(v for d, v in other.items() if d >= since)
+    remaining = start - sum(counted.values())
     recent = sorted(counted)[-7:]
     if not recent:
         return [round(remaining, 2), 0]
@@ -2648,7 +2637,7 @@ def run_signals(facts: dict[str, Any]) -> dict[str, str]:
             signals["ai-tells-shipped"] = f"{hits} AI-tell pattern hit(s) in the shipped script"
     bal = facts.get("openai_balance")
     if isinstance(bal, list) and len(bal) == 2 and bal[1] <= OPENAI_LOW_EPISODES:
-        signals["openai-balance-low"] = f"about {bal[1]} episode(s) of TTS left (${bal[0]:.2f} estimated)"
+        signals["openai-balance-low"] = f"about {bal[1]} episode(s) of OpenAI credit left (${bal[0]:.2f} estimated)"
     share = facts.get("casey_deep_dive_word_pct")
     if isinstance(share, int) and not VOICE_SHARE_BAND[0] <= share <= VOICE_SHARE_BAND[1]:
         signals["voice-ratio"] = f"Casey spoke {share}% of the deep dive's words"

@@ -922,4 +922,4 @@ Haiku writes the script and Haiku grades it. Over the first 27 graded nights the
 
 **Haiku stays in charge.** The evolution policy's undo rule rests on the Haiku series, so the outside scores live in their own file and feed nothing. The two-week comparison counts only nights on which Haiku also had the sources: rows with `grader_version` 2 or later, which PR #707 adds. Until then the page shows both scores and counts no night. After 14 the page says it is time to pick, with each grader's averages and how often they differed per dimension.
 
-**Cost.** About 40K tokens in and 1K out: half a cent a night, $0.15 a month. The prepaid balance estimate subtracts it (`other` in `openai_balance.json`).
+**Cost.** About 40K tokens in and 1K out: half a cent a night, $0.15 a month. The prepaid balance estimate now counts every `openai-*` service, not only TTS.
