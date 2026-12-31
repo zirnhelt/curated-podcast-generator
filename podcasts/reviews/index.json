@@ -1,5 +1,359 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "Episode Review — Indigenous Lands & Innovation, December 31, 2026",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-31.html",
+    "content_html": "<p class=\"meta\">Theme: Indigenous Lands &amp; Innovation. Focus: Guardians &amp; Land Stewardship (week 4 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/52928382874\">52928382874</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>3 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/claim-check</code> fell back. Search the run log for <code>Degraded 'script/claim-check'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)</span> <span class=\"recur\">Recurring: on the roadmap, seen 3 nights.</span></li>\n<li><strong><code>script/curate</code> fell back. Search the run log for <code>Degraded 'script/curate'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: News roundup carries 2 on-theme story(ies) (floor 3) on Indigenous Lands &amp; Innovation day — 9 theme article(s) reached the pool. Check the upstream theme score </span></li>\n<li><strong>The deep dive's lead fit today's theme poorly. Read the run log's deep-dive selection and Cariboo pick against the feed's charter scores.</strong><br><span class=\"evidence\">the deep dive's lead sat at p53 on today's charter</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>The focus cycle matched no articles, so the day ran on base theme selection</h3>\n<p>The scheduled focus for this run was <code>Guardians &amp; Land Stewardship</code> (week 4 of a 4-week cycle). Zero articles matched it, below the minimum of 2, so the pipeline fell back to base theme selection under <code>Indigenous Lands &amp; Innovation</code>. The fallback is logged as <code>only 0 article(s) matched focus</code>. Of 78 loaded articles, 13 were on-theme and 63 were bonus; 10 focus-routed articles were held and none were released.</p>\n<p>The held articles were routed to other focus days (Earth Systems &amp; Climate Science for 5 of them, Agriculture &amp; Ranching for 3, Digital Life &amp; Security and Books, Libraries &amp; Podcasting for 1 each), so they are not lost, but they will not air on this focus. The focus-routing check should be reviewed against whether a 4-week cycle is expected to produce zero matches on week 4.</p>\n\n<h3>The roundup pool was short on theme, and one claim aired unsupported</h3>\n<p>The news roundup carried 2 on-theme stories against a floor of 3, though 9 theme articles reached the pool. The roundup pool kept 18 stories, of which 23 were dropped by the airtime budget (<code>NEWS_ROUNDUP_COUNT</code>); by design, those can resurface on a better-matched day. The selection step reported the shortfall and recommended checking the upstream theme score before changing selection logic.</p>\n<p>Separately, the claim-check step let 1 claim air without support, because no usable rewrite existed and the story's lead sentence was the only source. That claim went to air unsourced; a maintainer should check which story it was before the next episode.</p>\n<p>Citation alignment was 12 of 18 for the roundup and 3 of 4 for the deep dives. The roundup-side gap is the more likely place the unsupported claim came from.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive keeps the central question and host stances, but the Cariboo beat and landing are partly reshaped, and the roundup adds a dog-seizure story and changes the Mercer and litigation framing. The biggest gap is that the plan's Cariboo beat about a Nation project was turned into a generic hope, with no named Cariboo Nation project.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success (stood down: episode already made)</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>78</td></tr>\n<tr><td>Kept after dedup</td><td>55</td></tr>\n<tr><td>Held / released</td><td>0 released, 10 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — local:7, standalone:4, public_safety:3, theme:2, community_life:1, kicker:1</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.94, 2937 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 49% of the words</td></tr>\n<tr><td>Audio</td><td>19.4 min</td></tr>\n<tr><td>Audio size</td><td>17.7 MB</td></tr>\n<tr><td>Citations matched</td><td>12/18 roundup, 3/4 deep dive</td></tr>\n<tr><td>Feed</td><td>337 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>99,408</td></tr>\n<tr><td>API calls</td><td>49 total: claude 15 · brave-search 13 · kagi-extract 12 · cohere 7 · brave-answers 2</td></tr>\n<tr><td>Anthropic cost</td><td>$0.18 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.41 at list price: Anthropic $0.178 · Brave Answers $0.110 · Brave Search $0.065 · Kagi Extract $0.048 · Cohere $0.005</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$4.34 left, about 14 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2026-12-31T10:06:33+00:00",
+    "metrics": {
+      "audio_minutes": 19.4,
+      "script_words": 2937,
+      "tell_hits": 0,
+      "roundup_cite_pct": 66.7,
+      "deep_dive_cite_pct": 75.0,
+      "cost_usd": 0.406,
+      "cost_by_service": {
+        "anthropic": 0.1778,
+        "brave-search": 0.065,
+        "kagi-extract": 0.048,
+        "brave-answers": 0.1097,
+        "cohere": 0.0055
+      },
+      "calls_by_service": {
+        "claude": 15,
+        "brave-search": 13,
+        "kagi-extract": 12,
+        "brave-answers": 2,
+        "cohere": 7
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "3 things to look at before tomorrow's run.",
+      "theme": "Indigenous Lands & Innovation",
+      "kpis": [
+        [
+          "Episode",
+          "19.4 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "2,937",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "12/18 · 3/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.41",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~14 episodes",
+          "$4.34 estimated"
+        ],
+        [
+          "Done at",
+          "1:24 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "degraded:script/claim-check",
+          "todo": "script/claim-check fell back.",
+          "evidence": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+          "minor": false,
+          "nights_seen": 3
+        },
+        {
+          "signal": "degraded:script/curate",
+          "todo": "script/curate fell back.",
+          "evidence": "degrade() row: News roundup carries 2 on-theme story(ies) (floor 3) on Indigenous Lands & Innovation day — 9 theme article(s) reached the pool. Check the upstream theme score ",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "off-theme-deep-dive",
+          "todo": "The deep dive's lead fit today's theme poorly. Read the run log's deep-dive selection and Cariboo pick against the feed's charter scores.",
+          "evidence": "the deep dive's lead sat at p53 on today's charter",
+          "minor": false,
+          "nights_seen": 0
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-28",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Music & Live Performance",
+          "week": 2,
+          "of": 5,
+          "next": "Visual Arts & Heritage",
+          "event": null
+        },
+        {
+          "date": "2026-12-29",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-30",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Homestead & Off-Grid Tech",
+          "week": 2,
+          "of": 5,
+          "next": "Digital Life & Security",
+          "event": null
+        },
+        {
+          "date": "2026-12-31",
+          "day": "Thu",
+          "today": true,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2027-01-01",
+          "day": "Fri",
+          "today": false,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2027-01-02",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2027-01-03",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Earth Systems & Climate Science",
+          "week": 3,
+          "of": 5,
+          "next": "Discovery, Health & How Science Works",
+          "event": null
+        }
+      ],
+      "anchor": "the Quesnel FireSmart application",
+      "focus": {
+        "name": "Guardians & Land Stewardship",
+        "centred": false
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aptnnews.ca/national-news/absolutely-silencing-jared-lowndes-family-calls-for-change-after-inquest-in-b-c/",
+          "title": "[APTN News] ‘Absolutely silencing’: Jared Lowndes’ family calls for change after inquest in B.C.",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.abc.net.au/news/2026-12-29/feral-pigs-buffalo-arnhem-land-climate-change-rangers-research/107513482",
+          "title": "[ABC News] Rangers act on feral pigs, buffalo transforming Arnhem Land flood plains",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aptnnews.ca/national-news/liberals-have-only-acted-on-6-of-recommendations-made-by-the-special-committee-that-protects-animals-in-canada/",
+          "title": "[APTN News] Liberals have only acted on 6% of recommendations made by the special committee that protects animals in Canada.",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "over the 3-story cap for one subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aljazeera.com/news/2026/12/31/indonesias-papua-trapped-in-a-spiral-of-violence-decades-after-dutch-rule?traffic_source=rss",
+          "title": "[Al Jazeera English] Indonesia’s Papua ‘trapped in spiral of violence’ decades after Dutch rule",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://indianexpress.com/article/india/seven-naga-men-killed-as-suspected-militants-ambush-vehicles-in-manipur-11024696/",
+          "title": "[indianexpress.com] Gunmen kill seven Naga community members in Manipur ambush",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.nytimes.com/2026/12/29/world/americas/2026-was-a-year-of-gold-fueled-chaos.html",
+          "title": "[NYT Top Stories] 2026 Was a Year of Gold-Fueled Chaos",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.piquenewsmagazine.com/must-reads/us-strikes-cuba-in-a-major-escalation-leading-to-a-diplomatic-rupture-13173926",
+          "title": "[Pique Newsmagazine] US strikes Cuba in a major escalation leading to a diplomatic rupture",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.aljazeera.com/news/2026/12/14/elephant-deaths-raise-alarm-over-kenyas-shrinking-wildlife-habitats?traffic_source=rss",
+          "title": "[Al Jazeera English] Elephant deaths raise alarm over Kenya’s shrinking wildlife habitats",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "over the 3-story cap for one subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.nsnews.com/local-news/lawsuit-blames-north-vancouver-fire-department-for-millions-in-damages-13182787",
+          "title": "[North Shore News: nsnews] Lawsuit blames North Vancouver fire department for millions in damages",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.rte.ie/news/europe/2026/1230/1604292-eu-deforestation-world/",
+          "title": "[rte.ie] EU begins deforestation checks on commodity imports despite trade objections",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.sciencealert.com/dna-reveals-a-mysterious-population-collapse-in-the-congo-rainforest-1400-years-ago",
+          "title": "[ScienceAlert] DNA Reveals a Mysterious Population Collapse in The Congo Rainforest 1,400 Years Ago",
+          "source": "",
+          "theme_pct": 84,
+          "reason": "made room for a Canadian story",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "http://www.africanews.com/2026/12/29/thousands-of-arabs-risk-statelessness-as-they-flee-niger-ahead-of-deadline/",
+          "title": "[africanews.com] Niger orders Mahamid Arabs out as tens of thousands flee",
+          "source": "",
+          "theme_pct": 80,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.reuters.com/world/africa/rwanda-backed-rebels-renew-push-towards-strategic-city-eastern-congo-2026-12-21/",
+          "title": "[reuters.com] Kabila-led DR Congo rebels advance toward Uvira as control of Sange remains disputed",
+          "source": "",
+          "theme_pct": 73,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.realagriculture.com/2026/12/rethinking-on-farm-fuel-storage-needs-as-input-costs-climb/",
+          "title": "[RealAgriculture] Rethinking on-farm fuel storage needs as input costs climb",
+          "source": "",
+          "theme_pct": 73,
+          "reason": "over the airtime budget",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.piquenewsmagazine.com/national-news/france-says-canada-declined-extradition-request-for-hassan-diab-over-1980-bombing-13149416",
+          "title": "[Pique Newsmagazine] France says Canada declined extradition request for Hassan Diab over 1980 bombing",
+          "source": "",
+          "theme_pct": 73,
+          "reason": "over the airtime budget",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "Should Indigenous Nations hold a binding consent and veto role over developments on their traditional lands, and how should that consent be secured, funded, and sequenced relative to project design?",
+        "riley": "Riley argues that smaller, better-designed projects are a step forward and that Nation consent should be built into the design process and written into permit terms, with the developer paying for the Nation's review, so that a no has real force.",
+        "casey": "Casey argues that a smaller design does not answer the question of consent, that the coverage shows no enforceable mechanism giving a Nation's no any force, and that the costs of review, drought losses, displacement, and litigation are unaccounted for on any invoice.",
+        "resolution": "The two did not fully converge: they agreed a Nation's no should be written into permit terms, that the reserve for bad years is missing, and that fire monitoring cannot be the whole answer, but Riley could state the principle of a written no without yet being able to write the clause, and they left the Passamaquoddy's view open for the Nation itself to give.",
+        "topics": [
+          "Consent and veto mechanisms in seabed computing projects off Eastport, Maine",
+          "Federal funding for the Indigenous Prairie Bison Initiative and its per-project caps and missing reserve",
+          "Wildfire displacement, Nation-run monitoring, and the housing and infrastructure costs of evacuation",
+          "B.C.'s rescinding of directives on civil litigation involving Indigenous peoples",
+          "Sequencing of consent relative to project design and the effects on Cariboo communities"
+        ],
+        "sources": [
+          {
+            "title": "New Funding Helps Indigenous Bison Herds Grow",
+            "url": "https://www.smallfarmcanada.ca/news/new-funding-helps-indigenous-bison-herds-grow/"
+          },
+          {
+            "title": "Locals in a tiny Maine city are pushing back against an undersea data center",
+            "url": "https://www.fastcompany.com/91664622/ai-data-center-maine-ocean-climate"
+          },
+          {
+            "title": "In the line of wildfire: The growing toll of the climate crisis for First Nations",
+            "url": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "drift"
+    },
+    "theme": "Indigenous Lands & Innovation",
+    "signals": {
+      "degraded:script/curate": "degrade() row: News roundup carries 2 on-theme story(ies) (floor 3) on Indigenous Lands & Innovation day — 9 theme article(s) reached the pool. Check the upstream theme score ",
+      "degraded:script/claim-check": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+      "off-theme-deep-dive": "the deep dive's lead sat at p53 on today's charter"
+    }
+  },
+  {
     "date": "2026-12-30",
     "title": "Episode Review — Repair Culture & Practical Tech, December 30, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-30.html",
@@ -9558,318 +9912,5 @@
       "theme": "kept"
     },
     "theme": "Repair Culture & Practical Tech"
-  },
-  {
-    "date": "2026-12-01",
-    "title": "Episode Review — Working Lands & Industry, December 1, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-01.html",
-    "content_html": "<p class=\"meta\">Theme: Working Lands &amp; Industry. Focus: Tourism &amp; the Outdoor Economy (week 4 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46603812360\">46603812360</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong><code>script/weather-fallback</code> fell back. Search the run log for <code>Degraded 'script/weather-fallback'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Two of ten released stories were held-over items; eight remain held for their focus days</h3>\n<p>The focus routing released 2 articles and held 8 that did not match today's focus, Tourism &amp; the Outdoor Economy (cycle week 4 of 4). The two released were <em>The Atlantic</em> piece on the Venezuelan state, held since 2026-11-23, and <em>RealAgriculture</em> on regenerative agriculture, held since 2026-11-28. The eight still held carry release dates from 2026-12-02 to 2026-12-13 and target other focuses, including Health, Wellness &amp; Aging and Discovery, Health &amp; How Science Works. Nothing held is off-charter for the theme.</p>\n<p>The roundup pool kept 18 stories, 15 on theme and 3 local, and the airtime budget cut 23 more. Those 23 are not lost; a cut story can resurface on a better-matched day. The same 3 local stories that were available all aired, and the roundup opened on local news.</p>\n\n<h3>The script shipped at 3,290 words against a 3,400-word target after the first draft fell short</h3>\n<p>The first draft came in at 2,667 words against a target of 3,400, and was sent back for one expand pass. The shipped script is 3,290 words. Under the pipeline's own rule this is acceptable, since a thin day shipping under target is intended and only SHORT_EPISODE_WORDS would make it a problem. The expand pass recovered most of the gap but not all of it.</p>\n<p>Citation alignment was weaker in the deep dives than in the roundup: 2 of 4 deep-dive citations matched, against 12 of 18 in the roundup. The deep-dive sources were the four pieces on cranberry farmers, Polish farm insurance, agtech financing and regenerative agriculture. Set this against the 4 deep dives that aired and the 6 of 6 deep-dive beats that aired: the structure was complete while the citations were not. Check the deep-dive citation step before assuming the sourcing is sound.</p>\n\n<h3>Weather fell back to Environment Canada because Open-Meteo did not answer</h3>\n<p>The weather segment could not get Open-Meteo, so Environment Canada's forecast stood in. Williams Lake leads the forecast; Horsefly gets no figure at all. A listener in Horsefly heard no local temperature tonight. Consider a second weather source for the Cariboo communities, or a spoken fallback line for communities with no figure.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The deep dive keeps its central question, stances and landing, but beat 6's Cariboo case is reframed as an open question about contracts and the Cariboo link is never grounded in a named operation. The roundup also drops the bridge from DRIPA into forestry and reorders several stories.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 2 (3:05 AM Pacific) — Cloudflare scheduler — this review's own run</td><td>3:05 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>64</td></tr>\n<tr><td>Kept after dedup</td><td>51</td></tr>\n<tr><td>Held / released</td><td>2 released, 8 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:15, local:3</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.78, 3290 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 42% of the words</td></tr>\n<tr><td>Audio</td><td>20.0 min</td></tr>\n<tr><td>Audio size</td><td>18.3 MB</td></tr>\n<tr><td>Citations matched</td><td>12/18 roundup, 2/4 deep dive</td></tr>\n<tr><td>Feed</td><td>307 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>80,296</td></tr>\n<tr><td>API calls</td><td>137 total: openai-tts 102 · claude 11 · brave-search 7 · kagi-extract 7 · cohere 6 · brave-answers 4</td></tr>\n<tr><td>Anthropic cost</td><td>$0.14 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.282 · Brave Answers $0.164 · Anthropic $0.141 · Brave Search $0.035 · Kagi Extract $0.028 · Cohere $0.005</td></tr>\n</tbody>\n</table>",
-    "published": "2026-12-01T10:06:08+00:00",
-    "metrics": {
-      "audio_minutes": 20.0,
-      "script_words": 3290,
-      "tell_hits": 0,
-      "roundup_cite_pct": 66.7,
-      "deep_dive_cite_pct": 50.0,
-      "cost_usd": 0.656
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "1 thing to look at before tomorrow's run.",
-      "theme": "Working Lands & Industry",
-      "kpis": [
-        [
-          "Episode",
-          "20.0 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,290",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "12/18 · 2/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.66",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:29 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "degraded:script/weather-fallback",
-          "todo": "script/weather-fallback fell back.",
-          "evidence": "degrade() row: Open-Meteo did not answer — Environment Canada's forecast stood in (Williams Lake leads; Horsefly gets no figure)",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-30",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Visual Arts & Heritage",
-          "week": 3,
-          "of": 5,
-          "next": "Books, Libraries & Podcasting",
-          "event": null
-        },
-        {
-          "date": "2026-12-01",
-          "day": "Tue",
-          "today": true,
-          "theme": "Working Lands & Industry",
-          "focus": "Tourism & the Outdoor Economy",
-          "week": 4,
-          "of": 4,
-          "next": "Agriculture & Ranching",
-          "event": null
-        },
-        {
-          "date": "2026-12-02",
-          "day": "Wed",
-          "today": false,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Digital Life & Security",
-          "week": 3,
-          "of": 5,
-          "next": "Vehicles & Field Gear",
-          "event": null
-        },
-        {
-          "date": "2026-12-03",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Guardians & Land Stewardship",
-          "week": 4,
-          "of": 4,
-          "next": "Governance, Title & Treaty",
-          "event": null
-        },
-        {
-          "date": "2026-12-04",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Conservation & the Environment",
-          "week": 4,
-          "of": 4,
-          "next": "Wildfire & Climate Resilience",
-          "event": null
-        },
-        {
-          "date": "2026-12-05",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-12-06",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Discovery, Health & How Science Works",
-          "week": 4,
-          "of": 5,
-          "next": "Health, Wellness & Aging",
-          "event": null
-        }
-      ],
-      "anchor": "Who should carry the risk when something goes wrong?",
-      "focus": {
-        "name": "Agriculture & Ranching",
-        "centred": true,
-        "moved_from": "Tourism & the Outdoor Economy"
-      },
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://agritechinsights.com/index.php/2026/11/28/ai-powered-grape-harvester-slashes-labor-waste/",
-          "title": "[agritechinsights.com] Farm equipment makers and growers turn to automation and low-cost retrofits",
-          "source": "",
-          "theme_pct": 100,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.farms.com/news/canadian-wheat-quality-good-despite-challenging-prairie-harvest-249796.aspx",
-          "title": "[farms.com] Canadian wheat reaches 36.1 million tonnes as regional yields diverge",
-          "source": "",
-          "theme_pct": 99,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/canola-pulse-prices-grains-research-record-beef-demand-realag-on-the-weekend-nov-28-29-26/",
-          "title": "[RealAgriculture] Canola & pulse prices, grains research, & record beef demand | RealAg on the Weekend Nov 28 & 29/26",
-          "source": "",
-          "theme_pct": 99,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://vancouversun.com/news/local-news/ottawa-announces-65-billion-forestry-rescue-package",
-          "title": "[Vancouver Sun] Ottawa lays out plans for $6.5 billion forestry rescue package",
-          "source": "",
-          "theme_pct": 98,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.canada.ca/en/pacific-economic-development/news/2026/11/government-of-canada-announces-over-192-million-to-protect-businesses-and-jobs-in-bcs-forest-sector.html",
-          "title": "[news releases] Government of Canada announces over $19.2 million to protect businesses and jobs in B.C.’s forest sector",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.woodbusiness.ca/tpi-shares-plan-to-restart-temiscaming-pulp-mill/",
-          "title": "[Canadian Forest Industries] TPI shares plan to restart Témiscaming pulp mill",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/mid-sized-u-s-beef-processors-join-call-for-congress-to-drop-mcool-from-farm-bill/",
-          "title": "[RealAgriculture] Mid-sized U.S. beef processors join call for Congress to drop MCOOL from Farm Bill",
-          "source": "",
-          "theme_pct": 94,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.woodbusiness.ca/fpac-welcomes-canadas-forest-sector-strategy/",
-          "title": "[Canadian Forest Industries] FPAC Welcomes Canada’s Forest Sector Strategy - Wood Business",
-          "source": "",
-          "theme_pct": 94,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.realagriculture.com/2026/11/farm-tax-is-changing-is-your-farm-ready/",
-          "title": "[RealAgriculture] Farm tax is changing — is your farm ready?",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.northernminer.com/news/nyrstar-halts-dutch-zinc-smelter-over-energy-costs/1003898353/",
-          "title": "[The Northern Miner] Nyrstar halts Dutch zinc smelter over energy costs",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.wrp.pl/pozostale/pustynia-ponad-40degc-i-plan-na-270-tys-krow-inwestycja-juz-ruszyla-pasze-dla-stada-maja-dac-wlasne-uprawy-2696029",
-          "title": "[wrp.pl] Dairy farms scale up through desert investment, processing and automation",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.woodbusiness.ca/eudr-rules-introduce-new-customs-requirements-for-international-exporters-starting-december-30/",
-          "title": "[Canadian Forest Industries] EUDR rules introduce new customs requirements for international exporters starting December 30",
-          "source": "",
-          "theme_pct": 91,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.northernminer.com/news/barrick-gives-mine-managers-more-say-on-targets/1003898385/",
-          "title": "[The Northern Miner] Barrick gives mine managers more say on targets",
-          "source": "",
-          "theme_pct": 90,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.northernminer.com/news/canadians-want-more-local-say-on-mining-poll-finds/1003898312/",
-          "title": "[The Northern Miner] Canadians want more local say on mining, poll finds",
-          "source": "",
-          "theme_pct": 88,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.smallfarmcanada.ca/news/how-many-christmas-tree-farms-are-there-in-canada/",
-          "title": "[Small Farm Canada] How Many Christmas Tree Farms Are There in Canada?",
-          "source": "",
-          "theme_pct": 88,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        }
-      ],
-      "deep_dive": {
-        "question": "When a farm suffers a loss from a bad season, falling prices, or a tool that fails, who should bear that loss: the grower who signed, the buyer and suppliers who made the pitch, or the public through insurance and policy?",
-        "riley": "Risk should be shared before purchase through validated trials, clear written contracts set before buying, and insurance rules corrected so that growers are not left uncompensated; operators who knowingly choose a gamble should bear its result, but drought or early frost are not gambles.",
-        "casey": "Growers bear disproportionate risk because trials are designed by vendors, data ownership and contract terms are often unclear, and adaptation costs and cost-price squeezes fall on farms without any compensating mechanism, so the burden should rest on buyers and the system unless the operator clearly chose the gamble.",
-        "resolution": "They did not reach agreement. They agreed the written rule must be set before purchase and that the Cariboo case is unsettled, with the list of existing local contracts and the buyer-failure exception left open for further research.",
-        "topics": [
-          "Trial design and vendor-controlled validation of farm technology (AIVA, Halter)",
-          "Crop insurance deductibles and claim rules (Poland)",
-          "Climate adaptation costs for B.C. cranberry growers",
-          "Cost-price squeeze and CAP funding flexibility in the EU",
-          "Local direct-sales markets and the EU Deforestation Regulation's application to Cariboo operators"
-        ],
-        "sources": [
-          {
-            "title": "Polish farm groups challenge insurance, hunting and livestock transport rules",
-            "url": "https://www.topagrar.pl/articles/polityka-rolna/polskie-rolnictwo-moze-sie-rozleciec-j-k-ardanowski-ostrzega-przed-skutkami-nowej-polityki-ue-2696031"
-          },
-          {
-            "title": "Farmers seek proven agtech as financial risks raise adoption stakes",
-            "url": "https://www.farms.com/news/seed-growers-don-t-need-more-agtech-they-need-better-agtech-249786.aspx"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "drift",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "kept",
-      "theme": "kept"
-    },
-    "theme": "Working Lands & Industry"
   }
 ]
