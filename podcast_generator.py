@@ -1798,7 +1798,8 @@ DEBATE_MEMORY_RETENTION_DAYS = 90
 CTA_MEMORY_RETENTION_DAYS = 365
 
 # Host personality evolution settings — seeded from bespoke_hosts.json so that
-# the daily show inherits the richer character definitions used in long-form episodes.
+# the daily show keeps the richer character definitions written for the long-form show
+# (retired 2026-12-31; this file is the part of it the daily show still needs).
 def _build_bespoke_anchors() -> dict:
     hosts = load_bespoke_hosts()
     return {
@@ -11523,7 +11524,7 @@ def format_burned_phrases_for_prompt(ledger=None):
         reverse=True,
     )[:cfg['top_n_reported']]
 
-    # Static half (hard bans + rhythm budget) is shared with generate_bespoke.py
+    # Static half (hard bans + rhythm budget) is shared with episode_review.py
     # via config_loader; only the measured half is computed here.
     static = format_static_tell_block()
     if not static and not ranked:

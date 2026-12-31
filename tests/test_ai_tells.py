@@ -136,13 +136,7 @@ class TestPromptsDoNotTeachTheTic:
         }
         assert len(cards) == 4 and not offenders, "\n  ".join(sorted(offenders))
 
-    def test_bespoke_inherits_the_bans(self):
-        """generate_bespoke builds its own prompt and used to inherit nothing."""
-        import generate_bespoke
-
-        assert "BURNED PHRASES" in generate_bespoke.SYSTEM_PROMPT
-
-    def test_static_block_shared_with_bespoke(self):
+    def test_static_block_carries_bans_and_rhythm(self):
         block = config_loader.format_static_tell_block()
         assert "genuinely" in block
         assert "RHYTHM BUDGET" in block

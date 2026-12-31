@@ -212,7 +212,7 @@ Tuning changes inside a defined envelope merge on their own, are measured, and r
 | `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `pronunciations.json` | [chirp-tts.md](docs/decisions/chirp-tts.md), [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |
 | `api-cost.md` | `podcast_generator.py`, `episode_review.py`, `review_scripts.py`, `standing_notes.py`, `config_loader.py`, workflows | [operations.md](docs/decisions/operations.md) |
 | `configuration.md` | `config/`, `config_loader.py`, `podcasts/` | — |
-| `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `generate_bespoke.py`, `seed.py`, `psa_selector.py` | — |
+| `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `seed.py`, `psa_selector.py` | — |
 
 Also: [MANIFESTO.md](docs/MANIFESTO.md) (the editor's values for both curators) and
 [2026-02-16-multi-feed-model.md](docs/decisions/2026-02-16-multi-feed-model.md) (the move to seven themed upstream feeds).

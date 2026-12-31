@@ -138,7 +138,7 @@ Go to **Settings → Secrets and variables → Actions**.
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API key (script, storyboard, polish, fact-check) |
 | `GEMINI_TTS_CLOUD_SA_KEY` | Google Cloud service-account key with the Text-to-Speech API enabled (the nightly voices) |
-| `OPENAI_API_KEY` | OpenAI API key (fallback TTS until OpenAI retires it 2027-01-06; bespoke episodes) |
+| `OPENAI_API_KEY` | OpenAI API key (fallback TTS until OpenAI retires it 2027-01-06; the listening check and the outside grader) |
 
 **Optional — research and enrichment**
 

@@ -7961,8 +7961,8 @@ class TestEpisodeMetadata:
         assert parsed.text == notes
 
     def test_every_interpolated_cdata_goes_through_cdata_safe(self):
-        # Both feed writers (daily and the parked bespoke one) wrap every
-        # f-string CDATA body; a bare one is a feed one "]]>" away from broken.
+        # The feed writer wraps every f-string CDATA body; a bare one is a feed
+        # one "]]>" away from broken.
         from pathlib import Path
         root = Path(__file__).resolve().parent.parent
         bare = [
