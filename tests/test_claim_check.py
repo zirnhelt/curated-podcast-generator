@@ -307,9 +307,9 @@ def test_the_judge_reads_research_past_the_old_cap(pg, monkeypatch):
 def test_the_stage_puts_the_deep_dive_research_first(pg):
     import inspect
     src = inspect.getsource(pg.run_script_stage)
-    call = src[src.index("script, claims = check_claims("):]
-    call = call[:call.index("active_thought_seeds")]
-    assert call.index("brave_context") < call.index("additional_research")
+    extra = src[src.index("claim_extra = "):src.index("script, claims = check_claims(")]
+    assert "extra=claim_extra" in src
+    assert extra.index("brave_context") < extra.index("additional_research")
 
 
 def _free_page(pg, monkeypatch, prose):

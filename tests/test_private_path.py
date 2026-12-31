@@ -115,19 +115,21 @@ def test_queue_never_committed_or_deployed_publicly():
                     assert '_data' in line, (wf, name, line)
 
 
-LEFT_CLAIMS = 'podcasts/claims_left.json'
+PRIVATE_FILES = ['claims_left', 'outside_grade_lines']
 
 
-def test_left_claims_are_git_ignored_and_committed_only_to_curator_data():
-    """The claim check's left claims carry their text (2026-12-29): private only."""
-    assert subprocess.run(['git', 'check-ignore', '-q', '--no-index', LEFT_CLAIMS], cwd=REPO).returncode == 0
+@pytest.mark.parametrize('stem', PRIVATE_FILES)
+def test_doubted_claims_are_git_ignored_and_committed_only_to_curator_data(stem):
+    """The claim check's left claims (2026-12-29) and the outside grader's doubted ones: private only."""
+    assert subprocess.run(['git', 'check-ignore', '-q', '--no-index', f'podcasts/{stem}.json'],
+                          cwd=REPO).returncode == 0
     staged = []
     for wf, name, job in _jobs():
         for step in job.get('steps', []):
             w = step.get('with') or {}
-            if 'commit-push' in str(step.get('uses', '')) and 'claims_left' in str(w.get('paths', '')):
+            if 'commit-push' in str(step.get('uses', '')) and stem in str(w.get('paths', '')):
                 staged.append((wf, w.get('working-directory')))
-            assert 'claims_left' not in str(step.get('run', '')), (wf, name, step.get('name'))
+            assert stem not in str(step.get('run', '')), (wf, name, step.get('name'))
     assert staged == [('daily-podcast.yml', '_data')]
 
 

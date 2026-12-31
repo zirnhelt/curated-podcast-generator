@@ -3,6 +3,7 @@ paths:
   - "podcast_generator.py"
   - "tests/test_podcast_generator.py"
   - "episode_review.py"
+  - "outside_grader.py"
   - "tests/test_episode_review.py"
   - "tests/test_run_report.py"
   - "config_loader.py"
@@ -58,6 +59,7 @@ paths:
 - Only tool-written items retire. The review's run labels must follow the schedule (`_trigger_label`); a stale label was the most-sighted roadmap item for three weeks.
 - **A failed run's review names why it stopped**: the job's exit code (`EXIT_MEANINGS`, kept in step with `EXIT_*` by a test) and the pipeline's credit-wall line ride in the `run-failed` evidence (2026-12-11).
 - **The run reviewed is the one whose `generate-podcast` job ran** (`_generating_run`), never just the first green one: a late check can turn the shipping run red while later rungs no-op green (2026-12-27).
+- **Two graders, one in charge** (`outside_grader.py`, 2026-12-31): a small OpenAI model scores each script on Haiku's rubric, with the writer's sources, at the end of the script stage (`script/outside-grade`; the sources' text exists only there). Its scores go to `podcasts/outside_grades.jsonl`, never into `grades.jsonl`, `overall` or an evolution signal. The review page shows both, biggest disagreement first. A failure `degrade()`s and never stops the run, a billing wall included. Bump `OUTSIDE_VERSION` on any change to its model, prompt or inputs. The line behind a low source_fidelity score is private (`podcasts/outside_grade_lines.json` in curator-data), like a left claim.
 - Once the review is live on Pages, the review job dispatches `super-rss-feed`'s `refresh-editorial.yml` (scheduler PAT), so it reaches `feed-local` that morning rather than with the next nightly.
 
 **Branch cleanup** (`cleanup-branches.yml`) deletes a `claude/*` branch only when it adds nothing to `main` or its tip is a closed PR's head; no open PR is not enough (2026-12-27).

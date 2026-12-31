@@ -46,6 +46,7 @@ from xml.sax.saxutils import escape
 
 import requests
 
+import outside_grader
 from config_loader import (
     HAIKU_MODEL,
     atomic_write_json,
@@ -309,7 +310,7 @@ _SPEND_LINE = r"💰 Spend by service: (\{.*\})"
 
 _SERVICE_LABELS = {"anthropic": "Anthropic", "brave-search": "Brave Search",
                    "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS", "chirp-tts": "Google Chirp TTS",
-                   "kagi-extract": "Kagi Extract", "cohere": "Cohere"}
+                   "kagi-extract": "Kagi Extract", "cohere": "Cohere", "openai-grader": "OpenAI grader"}
 
 # Things worth counting rather than listing — nine near-identical warnings are
 # one fact, not nine.
@@ -714,7 +715,8 @@ def render_numbers_table(facts: dict[str, Any]) -> str:
 # number is drawn from the facts rather than restated by a model.
 
 # Signals that are worth a look but never make the night "needs attention".
-_MINOR_SIGNALS = {"ai-tells-shipped", "voice-ratio"}
+# (a night without the outside grade costs the comparison a night, not the show anything)
+_MINOR_SIGNALS = {"ai-tells-shipped", "voice-ratio", "degraded:script/outside-grade"}
 
 # What to do about each signal: where to look, in one line. A degrade() row
 # gets the generic line with its segment named.
@@ -924,7 +926,7 @@ def _stacked_bar(parts: list[tuple[str, float]]) -> str:
 
 # Colour follows the service, never its rank: Anthropic is the same slice colour every night.
 _SERVICE_SLOTS = {"anthropic": 1, "openai-tts": 2, "brave-answers": 3, "kagi-extract": 4,
-                  "brave-search": 5, "cohere": 6}
+                  "brave-search": 5, "cohere": 6, "openai-grader": 7}
 
 
 def _pie_chart(by_service: dict[str, float]) -> str:
@@ -2073,7 +2075,7 @@ def evolution_section(today: Any) -> str:
 # Where to look when billed and estimated part: the constant each estimate is priced from.
 _PRICE_CONSTANTS = {
     ("podcast", "anthropic"): "podcast_generator._CLAUDE_PRICES",
-    ("podcast", "openai"): "podcast_generator._OPENAI_TTS_USD_PER_M_CHARS",
+    ("podcast", "openai"): "podcast_generator._OPENAI_TTS_USD_PER_M_CHARS and outside_grader.PRICE_USD_PER_M",
     ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT and _BRAVE_ANSWERS_USD",
     ("podcast", "kagi"): "podcast_generator._FLAT_USD_PER_UNIT",
     ("curator", "anthropic"): "super-rss-feed api_usage.HAIKU_PRICING",
@@ -2315,7 +2317,8 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
         render_adherence_heatmap(history or [], adherence or {}, date, theme)] if p)
 
     content = "\n\n".join(p for p in [lede, banner, evolution, actions, detail,
-                                      render_storyboard_summary(plan, aired, facts, fidelity), tables] if p)
+                                      render_storyboard_summary(plan, aired, facts, fidelity),
+                                      outside_grader.render(date, GRADES_FILE, detail=False), tables] if p)
     page_body = "\n\n".join(p for p in [
         lede, banner, evolution, render_kpis(facts, runs),
         render_storyboard_summary(plan, aired, facts, fidelity, link=True),
@@ -2323,6 +2326,7 @@ def build_review(date: str, runs: list[dict], facts: dict[str, Any], narrative: 
         render_trends(history or [], review_metrics(facts), date), detail,
         f'<section id="storyboard">\n{storyboard}\n</section>' if storyboard else "",
         render_claims(load_claims(date)),
+        outside_grader.render(date, GRADES_FILE),
         render_research(load_research(date), facts),
         f"<details><summary>Raw numbers</summary>\n{tables}\n</details>" if tables else ""] if p)
     page = PAGE.format(title=escape(title), published=_human_date(date),
@@ -2572,10 +2576,13 @@ OPENAI_LOW_EPISODES = 3  # warn at this many episodes left or fewer
 
 
 def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -> list[float] | None:
-    """[remaining USD, episodes left] after recording the night's TTS spend; None with no ledger.
+    """[remaining USD, episodes left] after recording the night's spend; None with no ledger.
 
     A night that spent nothing (a failed render) is not recorded, so it never
-    counts as a free episode in the per-episode average.
+    counts as a free episode in the per-episode average. OpenAI calls that are not
+    TTS (any other `openai-*` service) come off the balance under `other`, outside
+    that average: on a Chirp night they are the only OpenAI spend, and a third of a
+    cent would read as an episode's voice.
     """
     path = path or OPENAI_BALANCE_FILE
     try:
@@ -2585,12 +2592,20 @@ def openai_balance(date: str, facts: dict[str, Any], path: Path | None = None) -
     except (OSError, ValueError, KeyError, TypeError):
         return None
     spend: dict[str, float] = dict(ledger.get("spend") or {})
-    tonight = (facts.get("spend_by_service") or {}).get("openai-tts", 0.0)
-    if tonight > 0 and date >= since:
-        spend[date] = round(tonight, 4)
-        atomic_write_json(path, {**ledger, "spend": dict(sorted(spend.items()))})
+    other: dict[str, float] = dict(ledger.get("other") or {})
+    by_service = facts.get("spend_by_service") or {}
+    tonight = by_service.get("openai-tts", 0.0)
+    tonight_other = sum(v for k, v in by_service.items() if k.startswith("openai-") and k != "openai-tts")
+    if date >= since and (tonight > 0 or tonight_other > 0):
+        if tonight > 0:
+            spend[date] = round(tonight, 4)
+            ledger["spend"] = dict(sorted(spend.items()))
+        if tonight_other > 0:
+            other[date] = round(tonight_other, 4)
+            ledger["other"] = dict(sorted(other.items()))
+        atomic_write_json(path, ledger)
     counted = {d: v for d, v in spend.items() if d >= since and v > 0}
-    remaining = start - sum(counted.values())
+    remaining = start - sum(counted.values()) - sum(v for d, v in other.items() if d >= since)
     recent = sorted(counted)[-7:]
     if not recent:
         return [round(remaining, 2), 0]
