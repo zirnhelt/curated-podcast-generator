@@ -26,8 +26,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
 import re
+import listening_check
 import spoken_numbers
 import socket
+import subprocess
 import tempfile
 import zlib
 import httpx
@@ -577,7 +579,14 @@ _LOOKUPS_REUSED: dict[str, int] = {}
 _LOOKUPS_SKIPPED: dict[str, int] = {}
 
 
+# USD per audio minute, checked 2026-12-31 on OpenAI's gpt-transcribe model page.
+LISTEN_MODEL = "gpt-transcribe"
+_OPENAI_STT_USD_PER_MINUTE = 0.0045
+
+
 def _service_usd(service: str, unit: str, count: int) -> float:
+    if service == "openai-stt":
+        return count * _OPENAI_STT_USD_PER_MINUTE / 60
     if service == "openai-tts":
         return count * _OPENAI_TTS_USD_PER_M_CHARS.get(OPENAI_TTS_MODEL, 0.0) / 1e6
     if service == "brave-answers" and unit == "tokens" and count > 0:
@@ -14089,6 +14098,15 @@ def speak_numbers(text: str) -> str:
         return text
 
 
+def _voice_text(text: str) -> str:
+    """A turn as the per-turn voices are sent it: no delivery cues (only Gemini performs
+    them; the others would read them aloud), names respelled, numbers as words."""
+    clean = strip_stage_directions(text)
+    for word, alias in load_pronunciations().items():
+        clean = clean.replace(word, alias)
+    return speak_numbers(clean)
+
+
 def chirp_available() -> bool:
     """Whether a Google service account is configured. Cheap: no I/O, no token."""
     return bool(os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
@@ -14161,12 +14179,7 @@ def _render_take(text: str, speaker: str, output_file: str) -> None:
     else:
         request, speed = _openai_speech_request(speaker)
 
-    # Drop Gemini-only delivery cues (the others would read them aloud), then apply
-    # shared pronunciation substitutions
-    clean = strip_stage_directions(text)
-    for word, alias in load_pronunciations().items():
-        clean = clean.replace(word, alias)
-    clean = speak_numbers(clean)
+    clean = _voice_text(text)
 
     # TTS timeouts are network blips, not API overload — 2 retries with a short
     # base delay is enough; the pre-split in _render_section keeps each call small.
@@ -18436,6 +18449,116 @@ def run_publish_stage(script_path: str = None, date_str: str = None) -> bool:
     return not degraded
 
 
+# The weather has no header of its own: it is the welcome turn or turns (sometimes both
+# hosts') carrying two different words from this list, or two of the towns it always
+# reads. On the 172 scripts with a WELCOME header, 2026-07 to 2026-12, that finds every
+# weather turn, and on a few nights a welcome turn beside it; 3 nights had none.
+_WEATHER_WORDS_RE = re.compile(
+    r"\b(overcast|cloud\w*|clear|fog\w*|smok\w*|drizzle|rain\w*|snow\w*|showers|precipitation"
+    r"|degrees|minus|high of|low of)\b", re.IGNORECASE)
+_WEATHER_TOWNS = ("100 Mile House", "Williams Lake", "Quesnel")
+LISTEN_PAD_MS = 150  # encoder delay and soft word edges; the gaps either side are longer
+
+
+def _is_weather_turn(text: str) -> bool:
+    return (len({w.lower() for w in _WEATHER_WORDS_RE.findall(text)}) >= 2
+            or sum(town in text for town in _WEATHER_TOWNS) >= 2)
+
+
+def _listening_clips(script: str, turns: list[dict]) -> tuple[list[dict], list[str]]:
+    """(clips to transcribe, parts that can't be checked and why).
+
+    Paired turn for turn with the render's timeline. A section that doesn't pair (a
+    silent turn was cut, or a voice that renders whole sections) is named, not guessed at:
+    a clip compared with the wrong text would report a perfect read as garbage.
+    """
+    parsed = parse_script_into_segments(script)
+    clips: list[dict] = []
+    missing: list[str] = []
+    for part, key, wanted in (("Cold open", "preamble", _is_spoken),
+                              ("Weather", "welcome", _is_weather_turn)):
+        said = parsed[key]
+        timed = [t for t in turns if _VTT_SECTION_KEYS.get(t.get("section")) == key]
+        if not any(wanted(p["text"]) for p in said):
+            missing.append(f"{part}: not in the script")
+        elif [p["speaker"] for p in said] != [t.get("speaker") for t in timed]:
+            missing.append(f"{part}: the timeline does not match the script turn for turn")
+        else:
+            clips += [{"part": part, "speaker": p["speaker"], "text": p["text"],
+                       "start_ms": t["start_ms"], "dur_ms": t["dur_ms"]}
+                      for p, t in zip(said, timed) if wanted(p["text"])]
+    return clips, missing
+
+
+def _cut_clip(audio_filename: str, start_ms: int, dur_ms: int) -> bytes:
+    """One turn of the finished episode, padded, as a small mono MP3."""
+    start = max(start_ms - LISTEN_PAD_MS, 0)
+    return subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", audio_filename, "-ss", f"{start / 1000:.3f}",
+         "-t", f"{(dur_ms + 2 * LISTEN_PAD_MS) / 1000:.3f}", "-ac", "1", "-b:a", "96k",
+         "-f", "mp3", "pipe:1"],
+        check=True, capture_output=True, timeout=60).stdout
+
+
+def _listen_to(audio_filename: str, clips: list[dict]) -> list[dict]:
+    """Transcribe each clip and compare it with what the voice was sent."""
+    client = get_openai_client()
+    if not client:
+        raise RuntimeError("OPENAI_API_KEY not set")
+    aliases = load_pronunciations()
+    heard_clips = []
+    for clip in clips:
+        audio = _cut_clip(audio_filename, clip["start_ms"], clip["dur_ms"])
+        # No prompt and no keywords: told to expect "Quesnel", the model would write
+        # "Quesnel" however it was said.
+        heard = api_retry(lambda: client.audio.transcriptions.create(
+            model=LISTEN_MODEL, file=("clip.mp3", audio)), max_retries=1, base_delay=2).text.strip()
+        seconds = (clip["dur_ms"] + 2 * LISTEN_PAD_MS) / 1000
+        _log_api_call("openai-stt", "seconds", math.ceil(seconds))
+        said = _voice_text(clip["text"])
+        found = listening_check.compare(said, heard, aliases)
+        print(f"👂 {clip['part']} ({clip['speaker']}): {len(found['differences'])} difference(s), "
+              f"{len(found['spellings'])} spelling(s)")
+        heard_clips.append({"part": clip["part"], "speaker": clip["speaker"],
+                            "seconds": round(seconds, 1), "words": len(listening_check.words(said)),
+                            "heard": heard, **found})
+    return heard_clips
+
+
+def run_listen_stage(script_path: str = None, date_str: str = None) -> None:
+    """Stage: listen back to the cold open and the weather, for the nightly review.
+
+    Report only. It runs after everything has shipped, never re-renders, and never
+    fails the run: whatever goes wrong is a `listen/check` row. Cut from the finished
+    mp3, so it hears what a listener does, and works on any episode whose audio is here.
+    """
+    with segment("listen/check", critical=False):
+        try:
+            _listen_back(script_path, date_str)
+        except Exception as e:  # degrade(), not a bare raise: only its line reaches the review
+            degrade("listen/check", f"{type(e).__name__}: {e}")
+
+
+def _listen_back(script_path: str | None, date_str: str | None) -> None:
+    """Check one episode and write the result into its citations JSON."""
+    script_filename = resolve_script_for_audio(script_path, date_str)
+    if not script_filename:
+        raise FileNotFoundError("no script to check the audio against")
+    audio_filename, date_key, safe_theme = _episode_paths(script_filename)
+    if not os.path.exists(audio_filename):
+        raise FileNotFoundError(f"{Path(audio_filename).name} is not here")
+    timeline = json.loads(Path(derive_episode_sidecar_path(
+        audio_filename, "video_timeline")).read_text(encoding="utf-8"))
+    clips, missing = _listening_clips(
+        Path(script_filename).read_text(encoding="utf-8"), timeline.get("turns") or [])
+    for note in missing:
+        print(f"👂 Not checked — {note}")
+    result = {"model": LISTEN_MODEL, "clips": _listen_to(audio_filename, clips), "missing": missing}
+    citations = PODCASTS_DIR / f"citations_{date_key}_{safe_theme}.json"
+    data = json.loads(citations.read_text(encoding="utf-8"))
+    _atomic_write_json(citations, {**data, "listening": result}, ensure_ascii=False)
+
+
 def run_audio_stage(script_path: str = None, date_str: str = None) -> bool:
     """Stage 2: render audio from a saved script and publish the episode.
 
@@ -18484,12 +18607,14 @@ def main(argv: list[str] = None) -> None:
     )
     parser.add_argument(
         "--stage",
-        choices=("all", "script", "audio", "render", "publish", "recover"),
+        choices=("all", "script", "audio", "render", "publish", "recover", "listen"),
         default="all",
         help="Which part to run: 'script' curates and writes the script, "
              "'render' turns it into audio, 'publish' writes the transcript, "
              "feeds and site and syncs to R2, 'recover' re-renders past "
-             "episodes whose audio never landed, 'audio' does "
+             "episodes whose audio never landed, 'listen' transcribes the cold "
+             "open and weather and compares them with the script (paid, about "
+             "half a cent), 'audio' does "
              "recover+render+publish, 'all' does everything (default).",
     )
     parser.add_argument(
@@ -18503,7 +18628,7 @@ def main(argv: list[str] = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    episode_stages = ("audio", "render", "publish")
+    episode_stages = ("audio", "render", "publish", "listen")
     if args.stage not in episode_stages and (args.date or args.script):
         parser.error(
             "--date and --script only apply to --stage "
@@ -18533,6 +18658,10 @@ def main(argv: list[str] = None) -> None:
         if args.stage == "publish":
             if not run_publish_stage(script_path=args.script, date_str=args.date):
                 sys.exit(EXIT_PUBLISH_DEGRADED)
+            return
+
+        if args.stage == "listen":
+            run_listen_stage(script_path=args.script, date_str=args.date)
             return
 
         # run_audio_stage's return value used to be discarded here, so a render

@@ -718,6 +718,25 @@ jobs:
           message: Record YouTube upload - ${{ steps.stamp.outputs.date }}
           paths: podcasts/youtube_uploads.json
 
+      # Transcribes the cold open and the weather from the finished mp3 and
+      # compares them with what the voice was sent, for the nightly review
+      # (~$0.004 a night). Report only, and down here because nothing may wait
+      # for it: the episode, the site and the video are already out.
+      - name: Listen back to the cold open and weather
+        if: steps.render.outcome == 'success' && steps.generate.outputs.generated == 'true'
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python podcast_generator.py --stage listen
+
+      - name: Commit the listening check
+        if: steps.render.outcome == 'success' && steps.generate.outputs.generated == 'true'
+        uses: ./.github/actions/commit-push
+        with:
+          message: Listening check - ${{ steps.stamp.outputs.date }}
+          paths: podcasts/citations_*.json
+
       # No-op when the video was uploaded to YouTube (the MP4 is deleted after
       # upload); in render-only/test mode this is how you review the video.
       - name: Upload video for review (render-only mode)
