@@ -1,0 +1,17 @@
+Model name:                              AMD EPYC 9V45 96-Core Processor
+cores 4
+install 32s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+load 3.8s
+casey wˈɛlkəm tə kˈɛɹəbˌu sˈɪɡnᵊlz, ɐn ˌAIʤˈɛnəɹˌATᵻd ɹəvjˈu ʌv ðə lˈATᵻst tˈɛk nˈuz ænd Idˈiəz ðæt ˈɪmpˌækt ˌWəɹ ɹˈʊɹᵊl kəmjˈunəTiz. ˌIm kˈAsi. ˌɪts fɹˈIdˌA, ʤˈænjəwˌɛɹi fˈɜɹst, twˈɛnti twˈɛntisˌɛvən. tədˈAz θˈim ɪz wˈIld spˈAsᵻz ænd ˌWtdˈɔɹ lˈIf. hˈɪɹ ɪn ðə kˈɛɹəbˌu, ˌɔn ðə tɹədˈɪʃᵊnəl ænd ˌʌnsˈidᵻd tˈɛɹətˌɔɹiz ʌv ðə sˈɛkwɛpəm, tsˈɪlkOtˌɪn, ænd dˈɑkᵊl nˈAʃənz.
+riley ˌænd ˌIm ɹˈIli. tədˈA wɪɹ ˈWt ɪn ðə bˈækkˌʌntɹi, wˌɛɹ fˈIəɹ, ˈævəlˌænʧ, ænd flˈʌd dəsˈId wˈɛðəɹ pˈipᵊl kæn stˈA pˌʊt ɔɹ hæv tə ɡˌO. ˈWt æt hˈɔɹsflˌI lˈAk ðɪs mˈɔɹnɪŋ ɪts fˈɔɡi ænd mˈInəs tˈɛn, wɪð ɐ hˈI ʌv zˈɪɹO tədˈA ænd ɐ fˈɔɹ pɜɹ sˈɛnt ʧˈæns ʌv pɹisˌɪpətˈAʃən. əɹˈWnd ðə kˈɛɹəbˌu, wˈʌn hˈʌndɹəd mˈIl hˈWs ɪz mˈInəs ˈAt wɪð klˈɪɹ skˈIz, wˈɪljəmz lˈAk ɪz mˈInəs sˈɪks ænd fˈɔɡi, kwɛnˈɛl ɪz mˈInəs fˈIv ænd pˈɑɹtli klˈWdi, ænd ˌænəhˈim lˈAk ɪz mˈInəs fˌɪftˈin ænd fˈɔɡi. dɹˈɛs wˈɔɹm.
+casey ˈɪntu ðə nˈuz.
+kokoro-a-riley-af_heart-casey-am_michael.mp3: 52.4s speech, 17.9s work, 0.34 s/s, 22:43 show = 7.8 min
+casey wˈɛlkəm tə kˈɛɹəbˌu sˈɪɡnᵊlz, ɐn ˌAIʤˈɛnəɹˌATᵻd ɹəvjˈu ʌv ðə lˈATᵻst tˈɛk nˈuz ænd Idˈiəz ðæt ˈɪmpˌækt ˌWəɹ ɹˈʊɹᵊl kəmjˈunəTiz. ˌIm kˈAsi. ˌɪts fɹˈIdˌA, ʤˈænjəwˌɛɹi fˈɜɹst, twˈɛnti twˈɛntisˌɛvən. tədˈAz θˈim ɪz wˈIld spˈAsᵻz ænd ˌWtdˈɔɹ lˈIf. hˈɪɹ ɪn ðə kˈɛɹəbˌu, ˌɔn ðə tɹədˈɪʃᵊnəl ænd ˌʌnsˈidᵻd tˈɛɹətˌɔɹiz ʌv ðə sˈɛkwɛpəm, tsˈɪlkOtˌɪn, ænd dˈɑkᵊl nˈAʃənz.
+riley ˌænd ˌIm ɹˈIli. tədˈA wɪɹ ˈWt ɪn ðə bˈækkˌʌntɹi, wˌɛɹ fˈIəɹ, ˈævəlˌænʧ, ænd flˈʌd dəsˈId wˈɛðəɹ pˈipᵊl kæn stˈA pˌʊt ɔɹ hæv tə ɡˌO. ˈWt æt hˈɔɹsflˌI lˈAk ðɪs mˈɔɹnɪŋ ɪts fˈɔɡi ænd mˈInəs tˈɛn, wɪð ɐ hˈI ʌv zˈɪɹO tədˈA ænd ɐ fˈɔɹ pɜɹ sˈɛnt ʧˈæns ʌv pɹisˌɪpətˈAʃən. əɹˈWnd ðə kˈɛɹəbˌu, wˈʌn hˈʌndɹəd mˈIl hˈWs ɪz mˈInəs ˈAt wɪð klˈɪɹ skˈIz, wˈɪljəmz lˈAk ɪz mˈInəs sˈɪks ænd fˈɔɡi, kwɛnˈɛl ɪz mˈInəs fˈIv ænd pˈɑɹtli klˈWdi, ænd ˌænəhˈim lˈAk ɪz mˈInəs fˌɪftˈin ænd fˈɔɡi. dɹˈɛs wˈɔɹm.
+casey ˈɪntu ðə nˈuz.
+kokoro-b-riley-af_bella-casey-am_fenrir.mp3: 48.5s speech, 17.2s work, 0.35 s/s, 22:43 show = 8.1 min
