@@ -362,6 +362,21 @@ def load_weekly_anchors_config():
     with open(path, 'r') as f:
         return json.load(f)
 
+def load_meta_moment_briefs() -> dict:
+    """Air date -> a Meta Moment the producer has read (config/meta_moment_briefs.json).
+    {} if the file is absent; an unreadable one raises, and the caller falls back."""
+    path = CONFIG_DIR / "meta_moment_briefs.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))["briefs"]
+
+
+def ipa_name_count() -> int:
+    """How many names pronunciations.json gives exact sounds (its `ipa` table, 0 without one)."""
+    path = CONFIG_DIR / "pronunciations.json"
+    return len(json.loads(path.read_text(encoding="utf-8")).get("ipa") or {})
+
+
 @lru_cache(maxsize=1)
 def load_ai_tells_config():
     """Load the AI speech-tell corpus (cached). Returns {} if file absent.

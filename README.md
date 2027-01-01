@@ -230,6 +230,7 @@ Everything lives in `config/`. Most content and tone changes need no code edits.
 | `disciplines.json` | Topic groups that keep same-field stories together in the roundup |
 | `super_cycles.json` | Multi-week rotating focus within each theme |
 | `weekly_anchors.json` | The running weekly case each deep dive checks in on |
+| `meta_moment_briefs.json` | Sunday Meta Moments written ahead, by air date, and aired word for word |
 | `psa_organizations.json` | Community organizations for PSA rotation |
 | `psa_events.json` | Awareness events tied to PSA selection |
 | `notable_dates.json` | Local holidays and awareness dates |

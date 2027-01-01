@@ -23,6 +23,7 @@ All content lives in `config/` JSON files, loaded through LRU-cached loaders. No
 | `ai_tells.json` | Hard-banned phrases, `score_script` pattern families, phrase-ledger tuning, rhythm budget |
 | `prompts.json` | All Claude prompt templates |
 | `pronunciations.json` | Name → spoken alias, applied in order before synthesis; a longer name must precede any name it contains |
+| `meta_moment_briefs.json` | Sunday Meta Moments the producer has read, by air date; aired word for word that day, ignored every other |
 | `standing_notes.txt` | **The producer's** standing rules and facts, one per line, in the cached script system prompt and both fact-check prompts. Edited by hand or by merging a weekly proposal PR |
 | `interests.txt` | Article relevance rubric |
 | `blocklist.json` | Excluded domains and keywords; `email_producer_senders` |
