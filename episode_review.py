@@ -311,6 +311,7 @@ _SPEND_LINE = r"💰 Spend by service: (\{.*\})"
 _SERVICE_LABELS = {"anthropic": "Anthropic", "brave-search": "Brave Search",
                    "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS",
                    "openai-stt": "OpenAI transcription", "chirp-tts": "Google Chirp TTS",
+                   "kokoro-tts": "Kokoro TTS (backup, free)",
                    "kagi-extract": "Kagi Extract", "cohere": "Cohere", "openai-grader": "OpenAI grader"}
 
 # Things worth counting rather than listing — nine near-identical warnings are
@@ -1144,7 +1145,7 @@ def kpi_tiles(facts: dict[str, Any], runs: list[dict]) -> list[tuple[str, str, s
         tiles.append(("Cost", f"${sum(facts['spend_by_service'].values()):.2f}", "list price, all services"))
     bal = facts.get("openai_balance")
     if isinstance(bal, list) and len(bal) == 2:
-        tiles.append(("OpenAI TTS left", f"~{bal[1]} episodes", f"${bal[0]:.2f} estimated"))
+        tiles.append(("OpenAI credit left", f"~{bal[1]} episodes", f"${bal[0]:.2f} estimated"))
     shipped = _credited_run(runs)
     # A red run finished the episode only if its log shows audio.
     if (shipped and shipped.get("finished")
@@ -2082,7 +2083,7 @@ def evolution_section(today: Any) -> str:
 # Where to look when billed and estimated part: the constant each estimate is priced from.
 _PRICE_CONSTANTS = {
     ("podcast", "anthropic"): "podcast_generator._CLAUDE_PRICES",
-    ("podcast", "openai"): "podcast_generator._OPENAI_TTS_USD_PER_M_CHARS and outside_grader.PRICE_USD_PER_M",
+    ("podcast", "openai"): "podcast_generator._OPENAI_STT_USD_PER_MINUTE and outside_grader.PRICE_USD_PER_M",
     ("podcast", "brave"): "podcast_generator._FLAT_USD_PER_UNIT and _BRAVE_ANSWERS_USD",
     ("podcast", "kagi"): "podcast_generator._FLAT_USD_PER_UNIT",
     ("curator", "anthropic"): "super-rss-feed api_usage.HAIKU_PRICING",

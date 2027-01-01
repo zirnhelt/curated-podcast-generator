@@ -12,7 +12,7 @@ from config_loader import (
     load_psa_events,
     load_bespoke_hosts,
     load_notable_dates,
-    get_voice_for_host,
+    get_chirp_voice_for_host,
     get_theme_for_day,
     get_all_config,
     message_text,
@@ -57,8 +57,8 @@ class TestConfigLoader:
         hosts = load_hosts_config()
         assert "riley" in hosts
         assert "casey" in hosts
-        assert hosts["riley"]["voice"] == "nova"
-        assert hosts["casey"]["voice"] == "echo"
+        assert hosts["riley"]["chirp_voice"] == "Leda"
+        assert hosts["casey"]["chirp_voice"] == "Iapetus"
 
     def test_load_themes_config(self):
         themes = load_themes_config()
@@ -86,9 +86,9 @@ class TestConfigLoader:
         assert "agentic_polish_and_factcheck" in prompts
         assert "template" in prompts["script_generation"]
 
-    def test_get_voice_for_host(self):
-        assert get_voice_for_host("riley") == "nova"
-        assert get_voice_for_host("casey") == "echo"
+    def test_get_chirp_voice_for_host(self):
+        assert get_chirp_voice_for_host("riley") == "Leda"
+        assert get_chirp_voice_for_host("casey") == "Iapetus"
 
     def test_get_theme_for_day(self):
         theme = get_theme_for_day(0)

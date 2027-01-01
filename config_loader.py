@@ -453,14 +453,14 @@ def load_notable_dates():
             return json.load(f)["dates"]
     return []
 
-def get_voice_for_host(host_key):
-    """Get TTS voice for a host."""
-    return load_hosts_config()[host_key]["voice"]
-
-
 def get_chirp_voice_for_host(host_key: str) -> str:
     """Get Google Chirp 3 HD voice name for a host."""
     return load_hosts_config()[host_key]["chirp_voice"]
+
+
+def get_kokoro_voice_for_host(host_key: str) -> str:
+    """Get the backup voice's (Kokoro) voice name for a host."""
+    return load_hosts_config()[host_key]["kokoro_voice"]
 
 
 def get_pitch_for_host(host_key: str) -> float:
@@ -480,12 +480,8 @@ def get_gemini_audio_profile_for_host(host_key):
     """
     return load_hosts_config()[host_key].get("gemini_audio_profile", "")
 
-def get_voice_instructions_for_host(host_key):
-    """Get OpenAI TTS delivery/emotion instructions for a host."""
-    return load_hosts_config()[host_key]["voice_instructions"]
-
 def get_speed_for_host(host_key):
-    """Get OpenAI TTS speed multiplier for a host (defaults to 1.0)."""
+    """Get the speaking-rate multiplier for a host (defaults to 1.0)."""
     return load_hosts_config()[host_key].get("speed", 1.0)
 
 def _stage_direction_cues():
@@ -502,7 +498,7 @@ def _stage_direction_pattern(retired_only=False):
     Both delimiters, and both whitelists. Cues are written `[thoughtfully]` now
     that the Gemini prompt is scaffolded the way the model documents, but every
     script already on disk carries the older `(wry)` parentheticals and a
-    re-render of one still has to strip them for the OpenAI path.
+    re-render of one still has to strip them for the Chirp path.
 
     retired_only=True narrows it to the cues the whitelist no longer offers —
     what a *Gemini* re-render of an old script has to drop even on the rung that

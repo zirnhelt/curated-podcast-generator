@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """
-TTS Evaluation Script: OpenAI TTS vs Gemini multi-speaker
+TTS Evaluation Script: Google Chirp 3 HD voices and Gemini multi-speaker
 
 Reads the most recent podcast script from podcasts/, extracts sample sections,
-generates audio from each provider, and prints a comparison report.
+generates audio from the chosen provider, and prints a comparison report.
 
 Usage:
     python evaluate_tts.py --section all --output-dir /tmp/tts-eval
-    python evaluate_tts.py --section news --skip-openai
-    python evaluate_tts.py --section deep_dive --skip-gemini
     python evaluate_tts.py --section deep_dive --skip-gemini --audition-chirp
 
 Requirements:
-    OPENAI_API_KEY                           — for OpenAI path
     GEMINI_API_KEY                           — for Gemini path (GEMINI_TTS_MODEL to override model)
     GOOGLE_APPLICATION_CREDENTIALS           — for Chirp 3 HD (Text-to-Speech API enabled)
 
@@ -136,35 +133,12 @@ def _stitch_section(
 
     combined.export(str(out_path), format="mp3")
     if len({w for w, _ in pace}) > 1:
-        # A row for podcast_generator._SPEECH_RATE_FITS: (slope, -intercept).
+        # A row for podcast_generator._SPEECH_RATE_FIT: (slope, -intercept).
         slope, intercept = statistics.linear_regression(*zip(*pace))
         flagged = sum(ms < 0.80 * (w * slope + intercept) for w, ms in pace)
         print(f"    speech-rate fit: {slope:.0f} ms/word {intercept:+.0f} ms over "
               f"{len(pace)} takes; {flagged} under the 0.80 retry floor")
     return out_path, len(combined) / 1000, time.time() - t0
-
-
-def _generate_openai_section(
-    seg_list: list[dict],
-    section_name: str,
-    output_dir: Path,
-) -> tuple[Path, float, float]:
-    """Render the section on the pipeline's OpenAI model and voices."""
-    from openai import OpenAI
-    from podcast_generator import OPENAI_TTS_MODEL, _openai_speech_request, api_retry
-
-    client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
-    print(f"    OpenAI model: {OPENAI_TTS_MODEL}")
-
-    def synthesize(text: str, speaker: str) -> bytes:
-        # Same request the render path builds: model, voice, and either `speed`
-        # or `instructions`.
-        request, _ = _openai_speech_request(speaker)
-        return api_retry(lambda: client.audio.speech.create(input=text, **request)).content
-
-    return _stitch_section(
-        seg_list, section_name, output_dir / f"openai_{section_name}.mp3", synthesize
-    )
 
 
 # Riley/Casey. Each candidate voice appears once, so two renders cover all four.
@@ -275,28 +249,18 @@ def _probe_scope(seg_list: list[dict], chunk: list[dict]) -> str:
             f"(largest of {n} chunks; the section is {_char_count(seg_list)})")
 
 
-def _print_report(section: str, openai_result, gemini_result=None) -> None:
+def _print_report(section: str, gemini_result: tuple[Path, float, float]) -> None:
     header = f"=== TTS Evaluation: {section} ==="
     print("\n" + header)
     print("-" * len(header))
 
-    rows = []
-    if openai_result:
-        path, dur, elapsed = openai_result
-        rows.append(("OpenAI (tts-1)", dur, elapsed, path))
-    if gemini_result:
-        path, dur, elapsed = gemini_result
-        model = os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
-        rows.append((f"Gemini ({model.replace('gemini-', '')})", dur, elapsed, path))
-
+    path, dur, elapsed = gemini_result
+    model = os.getenv("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts")
+    name = f"Gemini ({model.replace('gemini-', '')})"
     print(f"{'Provider':<22} {'Duration':>10} {'Latency':>10}")
     print("-" * 45)
-    for name, dur, elapsed, path in rows:
-        print(f"{name:<22} {dur:>9.1f}s {elapsed:>9.1f}s")
-
-    print()
-    for name, dur, elapsed, path in rows:
-        print(f"  {name}: {path}")
+    print(f"{name:<22} {dur:>9.1f}s {elapsed:>9.1f}s")
+    print(f"\n  {name}: {path}")
 
 
 def _probe_gemini_rungs(seg_list: list[dict], repeats: int) -> None:
@@ -500,29 +464,28 @@ def _parse_voice_pairs(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Compare OpenAI vs Gemini TTS for Cariboo Signals")
+    parser = argparse.ArgumentParser(description="Render script sections on Chirp or Gemini TTS for listening")
     parser.add_argument(
         "--section",
         choices=["welcome", "news", "community_spotlight", "deep_dive", "all"],
         default="all",
     )
     parser.add_argument("--output-dir", default=os.path.join(tempfile.gettempdir(), "tts-eval"))
-    parser.add_argument("--skip-openai", action="store_true")
     parser.add_argument("--skip-gemini", action="store_true")
     parser.add_argument("--podcasts-dir", default="podcasts")
     parser.add_argument(
         "--probe-gemini", action="store_true",
-        help="Instead of comparing providers, ask Gemini the same text with "
+        help="Instead of rendering sections, ask Gemini the same text with "
              "progressively less prompt around it, to find which element it rejects",
     )
     parser.add_argument(
         "--probe-models", action="store_true",
-        help="Instead of comparing providers, measure answer rate and latency "
+        help="Instead of rendering sections, measure answer rate and latency "
              "for each candidate Gemini model on a real section request",
     )
     parser.add_argument(
         "--probe-voices", action="store_true",
-        help="Instead of comparing providers, render one real chunk with each "
+        help="Instead of rendering sections, render one real chunk with each "
              "candidate Gemini voice pair, so the register can be picked by ear",
     )
     parser.add_argument(
@@ -610,17 +573,7 @@ def main():
         print(f"\n▶ {section}: {len(seg_list)} turns, {chars} chars "
               f"(~${estimated_gemini_cost:.4f} Gemini Flash)")
 
-        openai_result = None
         gemini_result = None
-
-        if not args.skip_openai and os.getenv("OPENAI_API_KEY"):
-            print(f"  Generating OpenAI TTS for {section}...")
-            try:
-                openai_result = _generate_openai_section(seg_list, section, output_dir)
-            except Exception as e:
-                print(f"  ⚠️  OpenAI failed: {e}")
-        elif not args.skip_openai:
-            print("  Skipping OpenAI: OPENAI_API_KEY not set")
 
         if not args.skip_gemini:
             import gemini_tts
@@ -635,7 +588,8 @@ def main():
                 print(f"  Skipping Gemini: not configured for the "
                       f"{gemini_tts.GEMINI_TTS_BACKEND} backend")
 
-        _print_report(section, openai_result, gemini_result)
+        if gemini_result:
+            _print_report(section, gemini_result)
 
         if args.audition_chirp:
             pairs = _parse_voice_pairs(args.voice_pairs, CHIRP_PAIR_CANDIDATES)

@@ -1752,22 +1752,16 @@ class TestProviderResolution:
         assert pg.get_active_tts_provider() == "chirp"
         assert pg.get_tts_credit() == "Google Chirp TTS"
 
-    def test_openai_on_request(self, monkeypatch):
-        pg = self._fresh(monkeypatch)
-        monkeypatch.setattr(pg, "TTS_PROVIDER", "openai")
-        assert pg.get_active_tts_provider() == "openai"
-        assert "OpenAI" in pg.get_tts_credit()
-
     def test_gemini_flag(self, monkeypatch):
         pg = self._fresh(monkeypatch, gemini=True)
         assert pg.get_active_tts_provider() == "gemini"
         assert pg.get_tts_credit() == "Gemini TTS"
 
     def test_rendered_provider_beats_flags(self, monkeypatch):
-        # Gemini requested, but the run fell back to OpenAI — credit OpenAI
-        pg = self._fresh(monkeypatch, gemini=True, used="openai")
-        assert pg.get_active_tts_provider() == "openai"
-        assert "OpenAI" in pg.get_tts_credit()
+        # Gemini requested, but the run fell back to Chirp — credit Chirp
+        pg = self._fresh(monkeypatch, gemini=True, used="chirp")
+        assert pg.get_active_tts_provider() == "chirp"
+        assert "Chirp" in pg.get_tts_credit()
 
     def test_plain_text_credits_reflect_provider(self, monkeypatch):
         pg = self._fresh(monkeypatch, gemini=True)
@@ -1777,29 +1771,29 @@ class TestProviderResolution:
 
     def test_citations_credit_refreshed_after_fallback(self, monkeypatch, tmp_path):
         # Citations were written while Gemini was the flagged provider, then
-        # rendering fell back to OpenAI — the file must be re-credited.
+        # rendering fell back to Chirp — the file must be re-credited.
         import json
-        pg = self._fresh(monkeypatch, gemini=True, used="openai")
+        pg = self._fresh(monkeypatch, gemini=True, used="chirp")
         citations = tmp_path / "citations_2026-07-23_test_theme.json"
         citations.write_text(json.dumps(
             {"credits": {"text_to_speech": "Gemini TTS"}}
         ), encoding="utf-8")
         pg.refresh_citations_tts_credit(citations)
         data = json.loads(citations.read_text(encoding="utf-8"))
-        assert "OpenAI" in data["credits"]["text_to_speech"]
+        assert "Chirp" in data["credits"]["text_to_speech"]
 
     def test_citations_refresh_missing_file_is_noop(self, monkeypatch, tmp_path):
-        pg = self._fresh(monkeypatch, gemini=True, used="openai")
+        pg = self._fresh(monkeypatch, gemini=True, used="chirp")
         pg.refresh_citations_tts_credit(tmp_path / "nope.json")  # must not raise
 
     def test_rendered_providers_beat_the_routing_pin(self, monkeypatch):
-        # Gemini rendered the cold open before the 429, OpenAI rendered the rest
+        # Gemini rendered the cold open before the 429, Chirp rendered the rest
         # (2026-07-26). The audio is genuinely mixed — credit both.
-        pg = self._fresh(monkeypatch, gemini=True, used="openai",
-                         rendered=("gemini", "openai"))
-        assert pg.get_tts_credit() == "Gemini TTS and OpenAI TTS"
-        # The routing pin still routes remaining work to OpenAI.
-        assert pg.get_active_tts_provider() == "openai"
+        pg = self._fresh(monkeypatch, gemini=True, used="chirp",
+                         rendered=("gemini", "chirp"))
+        assert pg.get_tts_credit() == "Gemini TTS and Google Chirp TTS"
+        # The routing pin still routes remaining work to Chirp.
+        assert pg.get_active_tts_provider() == "chirp"
 
     def test_single_rendered_provider_is_named_alone(self, monkeypatch):
         pg = self._fresh(monkeypatch, gemini=True, rendered=("gemini",))
@@ -1812,19 +1806,19 @@ class TestProviderResolution:
 
     def test_record_tts_render_dedupes_and_keeps_order(self, monkeypatch):
         pg = self._fresh(monkeypatch, gemini=True)
-        for provider in ("gemini", "openai", "gemini", "openai"):
+        for provider in ("gemini", "chirp", "gemini", "chirp"):
             pg.record_tts_render(provider)
-        assert pg._tts_providers_rendered == ["gemini", "openai"]
+        assert pg._tts_providers_rendered == ["gemini", "chirp"]
 
     def test_two_providers_are_both_credited(self, monkeypatch):
-        pg = self._fresh(monkeypatch, rendered=("gemini", "openai"))
-        assert pg.get_tts_credit() == "Gemini TTS and OpenAI TTS"
+        pg = self._fresh(monkeypatch, rendered=("gemini", "chirp"))
+        assert pg.get_tts_credit() == "Gemini TTS and Google Chirp TTS"
 
     def test_refresh_repairs_description_not_just_credits_key(self, monkeypatch, tmp_path):
         # The 2026-07-26 defect: refresh fixed credits.text_to_speech and left
         # the description saying Gemini — and the RSS publishes the description.
         import json
-        pg = self._fresh(monkeypatch, gemini=True, used="openai", rendered=("openai",))
+        pg = self._fresh(monkeypatch, gemini=True, used="chirp", rendered=("chirp",))
         citations = tmp_path / "citations_2026-07-26_test_theme.json"
         citations.write_text(json.dumps({
             "credits": {"text_to_speech": "Gemini TTS"},
@@ -1834,8 +1828,8 @@ class TestProviderResolution:
         }), encoding="utf-8")
         pg.refresh_citations_tts_credit(citations)
         data = json.loads(citations.read_text(encoding="utf-8"))
-        assert data["credits"]["text_to_speech"] == "OpenAI TTS"
-        assert "Today's Voices: OpenAI TTS" in data["episode"]["description"]
+        assert data["credits"]["text_to_speech"] == "Google Chirp TTS"
+        assert "Today's Voices: Google Chirp TTS" in data["episode"]["description"]
         assert "Gemini" not in data["episode"]["description"]
 
     def test_refresh_repairs_description_when_credits_key_already_correct(
@@ -1843,15 +1837,15 @@ class TestProviderResolution:
         # Regression: the old early-return bailed as soon as the credits key
         # matched, which is exactly when the description was left stale.
         import json
-        pg = self._fresh(monkeypatch, gemini=True, used="openai", rendered=("openai",))
+        pg = self._fresh(monkeypatch, gemini=True, used="chirp", rendered=("chirp",))
         citations = tmp_path / "citations_2026-07-26_test_theme.json"
         citations.write_text(json.dumps({
-            "credits": {"text_to_speech": "OpenAI TTS"},
+            "credits": {"text_to_speech": "Google Chirp TTS"},
             "episode": {"description": "Today's Voices: Gemini TTS<br>"},
         }), encoding="utf-8")
         pg.refresh_citations_tts_credit(citations)
         data = json.loads(citations.read_text(encoding="utf-8"))
-        assert "Today's Voices: OpenAI TTS" in data["episode"]["description"]
+        assert "Today's Voices: Google Chirp TTS" in data["episode"]["description"]
 
     def test_refresh_leaves_a_consistent_file_untouched(self, monkeypatch, tmp_path):
         import json
