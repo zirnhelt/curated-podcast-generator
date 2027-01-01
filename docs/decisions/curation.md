@@ -461,6 +461,21 @@ but only for a story no other one in the roundup shares an outlet with. Over 325
 (6,930 roundup stories) it credits 98 more, 8 of them since 12-09; a sample of 30 were all
 airings.
 
+**A paraphrased story counts as told by its summary's words (2027-01-01, the producer's report).** The
+reader marked Outside Online's Oregon trash story "Not aired" on the day it aired. The turn said "Outside
+Online profiles Sean Thomas... cleaning up dumped garbage"; the headline says trash, backcountry and
+off-trail, so it gave the matcher too few words, and the citations said `discussed: false`. It was the
+pattern, not one story: read against the scripts, 104 of the 115 roundup stories marked untold from
+2026-12-01 to 2027-01-01 had aired. A wrong "untold" also costs the story its video slide and its place in
+the description, and lets the link air again: WIRED's rare-earth startup aired on 12-09 and on 12-23.
+`_summary_match_position` is the last resort after the headline tests: headline plus summary words, in one
+roundup turn, 5 of them, or 3 when the turn names the outlet (2 when no other story shares it). It finds 92
+of the 104 and none of the 11 that did not air. Counting 4 words, or a word said in up to two turns, found
+two to five more and matched unrelated nights' stories two to three times as often, and a false "told" bars
+the story for good. The news section now keeps a blank line between turns, so a slide is timed from the
+story's own turn: adjacent stories out of air order fell from 141 to 18 of 498. Not fixed: deep-dive sources,
+where the same test credited a second story from a named outlet (about 5 of 28 "untold" ones had aired).
+
 **An on-theme story outlasts a tail story under the theme floor (2026-12-20, the producer's call on
 12-18's note).** The Friday 12-18 roundup filled its tail in pool order: the community-life cluster
 took the last three slots, and the climate cluster after it was cut whole "over the airtime budget",
