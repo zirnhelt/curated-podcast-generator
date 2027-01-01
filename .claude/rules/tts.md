@@ -19,6 +19,7 @@ paths:
 ### TTS — see [docs/decisions/chirp-tts.md](../../docs/decisions/chirp-tts.md), [docs/decisions/openai-tts.md](../../docs/decisions/openai-tts.md)
 
 **Google Chirp 3 HD is the nightly provider** (`TTS_PROVIDER`, default `chirp`): `Leda` (Riley) + `Iapetus` (Casey), `chirp_voice` in `hosts.json`, per turn. It takes the host's `speed` and no style direction.
+- `pitch_semitones` in `hosts.json` (Riley -1) lowers a Chirp voice by asking for faster speech and slowing the clip to match. **Never use a pitch-shift filter**: rubberband left artifacts.
 **OpenAI `tts-1` is the fallback until OpenAI shuts it down on 2027-01-06**: `nova` (Riley) + `echo` (Casey). `OPENAI_TTS_MODEL` selects the model. The steerable `gpt-4o-mini-tts` was tried and reverted: no `speed`, and the acoustic scene resampled mid-turn.
 - `_SPEECH_RATE_FITS` is keyed by model. Refit it from the transcript sidecars, never by assumption.
 - Every take is checked for duration (`_expected_speech_ms`, retry below 0.80) and amplitude (`_is_silent_take`). **A turn that won't render is cut, never shipped as silence**, and the cut is `degrade()`d.

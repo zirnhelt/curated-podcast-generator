@@ -67,6 +67,7 @@ from config_loader import (
     load_ai_tells_config,
     format_static_tell_block,
     get_chirp_voice_for_host,
+    get_pitch_for_host,
     get_voice_for_host,
     get_voice_instructions_for_host,
     get_speed_for_host,
@@ -14163,25 +14164,36 @@ def _chirp_payload(text: str, voice: str, speed: float) -> dict:
     }
 
 
-def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
+def _chirp_synthesize(text: str, voice: str, speed: float, pitch: float = 0) -> bytes:
     """One Chirp 3 HD take as MP3 bytes. Raises with Google's own error text.
 
     Asked for as WAV and encoded here: the API's own MP3 is 32 kbps, and MP3 is
     what every caller of the OpenAI path already reads.
+
+    *pitch* is in semitones: Chirp speaks faster by the same factor the clip is
+    then slowed by, so the pace is unchanged. A pitch-shift filter (rubberband)
+    left audible artifacts.
     """
     from gemini_tts import _cloud_access_token
 
+    factor = 2 ** (pitch / 12)
     resp = requests.post(
         CHIRP_TTS_URL,
         headers={"Authorization": f"Bearer {_cloud_access_token()}"},
-        json=_chirp_payload(text, voice, speed),
+        json=_chirp_payload(text, voice, speed / factor),
         timeout=(10, 60),
     )
     if resp.status_code != 200:
         raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
     wav = base64.b64decode(resp.json()["audioContent"])
     mp3 = io.BytesIO()
-    AudioSegment.from_file(io.BytesIO(wav), format="wav").export(mp3, format="mp3", bitrate="192k")
+    take = AudioSegment.from_file(io.BytesIO(wav), format="wav")
+    resample = {}
+    if pitch:
+        # Relabel the sample rate (slower and lower), then let ffmpeg resample back.
+        resample = {"parameters": ["-ar", str(take.frame_rate)]}
+        take = take._spawn(take.raw_data, overrides={"frame_rate": round(take.frame_rate * factor)})
+    take.export(mp3, format="mp3", bitrate="192k", **resample)
     return mp3.getvalue()
 
 
@@ -14227,7 +14239,7 @@ def _render_take(text: str, speaker: str, output_file: str) -> None:
     # base delay is enough; the pre-split in _render_section keeps each call small.
     def _synthesize() -> bytes:
         if chirp:
-            content = api_retry(lambda: _chirp_synthesize(clean, voice, speed),
+            content = api_retry(lambda: _chirp_synthesize(clean, voice, speed, get_pitch_for_host(speaker)),
                                 max_retries=2, base_delay=1)
             _log_api_call("chirp-tts", "chars", len(clean))
             return content
