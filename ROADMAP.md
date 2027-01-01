@@ -6,7 +6,7 @@
 - Two AI hosts: Riley (tech systems) and Casey (community development)
 - 7 rotating weekly themes
 - Music interludes via Sumo AI theme (intro/interval/outro)
-- Google Chirp 3 HD for host voices (Leda, Iapetus), with no backup voice
+- Google Chirp 3 HD for host voices (Leda, Iapetus); Kokoro on the runner (af_heart, am_michael) as the backup
 
 ## Working Well
 - Music interludes integrated via pydub

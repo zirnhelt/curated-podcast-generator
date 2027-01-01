@@ -389,12 +389,12 @@ def _chirp_setup(monkeypatch, tmp_path, silent_texts=()):
     return rendered
 
 
-class TestChirpFailureHasNoBackup:
-    """Chirp has no second voice. When it is failing, no mp3 is left behind (the next run
-    renders the saved script whole). When it refuses one line, only that line goes."""
+class TestChirpFailureWithoutTheBackup:
+    """With no backup voice to hand (KOKORO_HOME unset), no mp3 is left behind and the next run
+    renders the saved script whole. When Chirp refuses one line, only that line goes."""
 
     def _fail_on(self, monkeypatch, tmp_path, failing_text, error="Chirp HTTP 503: down",
-                 kind=podcast_generator.ChirpFailedError):
+                 kind=podcast_generator.VoiceFailedError):
         pg = podcast_generator
         rendered = _chirp_setup(monkeypatch, tmp_path)
         working = pg.generate_tts_for_segment
@@ -452,12 +452,84 @@ class TestChirpFailureHasNoBackup:
         _chirp_setup(monkeypatch, tmp_path)
 
         def dead(*a):
-            raise pg.ChirpFailedError("Chirp HTTP 503: down")
+            raise pg.VoiceFailedError("Chirp HTTP 503: down")
 
         monkeypatch.setattr(pg, "generate_tts_for_segment", dead)
         out = tmp_path / "episode.mp3"
         assert pg.generate_audio_tts_only("script", str(out)) is None
         assert not out.exists()
+
+
+class TestKokoroTakesOver:
+    """A failing Chirp hands the whole episode to Kokoro: never a show in two sets of voices."""
+
+    def _night(self, monkeypatch, tmp_path, kokoro_fails=False, prepare=lambda: None):
+        pg = podcast_generator
+        _chirp_setup(monkeypatch, tmp_path)
+        spoken, rows = [], []
+
+        def segment(text, speaker, output_file):
+            provider = pg.get_active_tts_provider()
+            if provider == "chirp" and "The dead turn." in text:
+                raise pg.VoiceFailedError("Chirp HTTP 503: down")
+            if provider == "kokoro" and kokoro_fails:
+                raise pg.VoiceFailedError("Kokoro: the worker died")
+            spoken.append((provider, text))
+            with open(output_file, "wb") as f:
+                f.write(b"\x00")
+
+        monkeypatch.setattr(pg, "generate_tts_for_segment", segment)
+        monkeypatch.setattr(pg, "_tts_provider_used", None)
+        monkeypatch.setattr(pg, "_tts_out_of_credits", False)
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: rows.append(name))
+        monkeypatch.setattr(pg.kokoro_tts, "enabled", lambda: True)
+        monkeypatch.setattr(pg.kokoro_tts, "prepare", prepare)
+        return spoken, rows, tmp_path / "episode.mp3"
+
+    def test_mid_episode_failure_starts_the_whole_show_again(self, monkeypatch, tmp_path):
+        pg = podcast_generator
+        spoken, rows, out = self._night(monkeypatch, tmp_path)
+        assert pg.generate_audio_from_script("script", str(out), weather_used=True) == str(out)
+        kokoro = [text for provider, text in spoken if provider == "kokoro"]
+        assert "Welcome to the show everyone." in kokoro and "The dead turn." in kokoro
+        assert rows == ["render/chirp-failed"]
+        # Credited, in writing and aloud, as the one voice the listener hears.
+        assert pg.get_tts_credit() == "Kokoro TTS"
+        credits = next(t for t in kokoro if "is produced by" in t)
+        assert "today's voices by Kokoro TTS" in credits and "Weather data from" in credits
+        turns = json.load(open(tmp_path / "video_timeline.json"))["turns"]
+        assert len([t for t in turns if t["section"] == "welcome"]) == 1, "the abandoned attempt leaves no turns"
+
+    @pytest.mark.parametrize("gemini", [False, True])
+    def test_failed_canary_goes_straight_to_kokoro(self, monkeypatch, tmp_path, gemini):
+        pg = podcast_generator
+        spoken, rows, out = self._night(monkeypatch, tmp_path)
+        monkeypatch.setattr(pg, "USE_GEMINI_TTS", gemini)
+        monkeypatch.setattr(pg, "gemini_available", lambda: True)
+        monkeypatch.setattr(pg, "gemini_canary", lambda: None)
+        monkeypatch.setattr(pg, "_probe_chirp", lambda *a: RuntimeError("Chirp HTTP 503: down"))
+        assert pg.generate_audio_from_script("script", str(out)) == str(out)
+        assert {provider for provider, _ in spoken} == {"kokoro"}
+        assert rows == ["render/gemini-canary"] * gemini + ["render/chirp-canary"]
+
+    def test_kokoro_failing_too_ends_the_render(self, monkeypatch, tmp_path):
+        spoken, rows, out = self._night(monkeypatch, tmp_path, kokoro_fails=True)
+        assert podcast_generator.generate_audio_from_script("script", str(out)) is None
+        assert not out.exists()
+        assert rows == ["render/chirp-failed", "render/kokoro-failed"]
+
+    def test_a_backup_that_cannot_install_ends_the_render(self, monkeypatch, tmp_path):
+        def prepare():
+            raise RuntimeError("Kokoro could not be installed")
+        _, rows, out = self._night(monkeypatch, tmp_path, prepare=prepare)
+        assert podcast_generator.generate_audio_from_script("script", str(out)) is None
+        assert rows == ["render/kokoro-failed", "render/chirp-failed"]
+
+    def test_the_no_music_path_hands_over_too(self, monkeypatch, tmp_path):
+        spoken, rows, out = self._night(monkeypatch, tmp_path)
+        assert podcast_generator.generate_audio_tts_only("script", str(out)) == str(out)
+        assert podcast_generator.get_tts_credit() == "Kokoro TTS"
+        assert rows == ["render/chirp-failed"]
 
 
 class TestSpokenCreditsNameTheirSources:

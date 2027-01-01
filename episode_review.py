@@ -311,6 +311,7 @@ _SPEND_LINE = r"💰 Spend by service: (\{.*\})"
 _SERVICE_LABELS = {"anthropic": "Anthropic", "brave-search": "Brave Search",
                    "brave-answers": "Brave Answers", "openai-tts": "OpenAI TTS",
                    "openai-stt": "OpenAI transcription", "chirp-tts": "Google Chirp TTS",
+                   "kokoro-tts": "Kokoro TTS (backup, free)",
                    "kagi-extract": "Kagi Extract", "cohere": "Cohere", "openai-grader": "OpenAI grader"}
 
 # Things worth counting rather than listing — nine near-identical warnings are

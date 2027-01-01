@@ -1,4 +1,4 @@
-"""Chirp 3 HD as the only nightly voice: preflight, canary, and what a failure costs."""
+"""Chirp 3 HD, the nightly voice: preflight, canary, and what a failure costs."""
 
 import types
 
@@ -65,6 +65,27 @@ class TestPreflight:
         monkeypatch.setattr(pg, "chirp_available", lambda: False)
         pg._check_tts_budget()
 
+    @pytest.mark.parametrize("chirp_configured", [True, False])
+    def test_a_refusal_goes_on_once_the_backup_is_installed(self, monkeypatch, degraded,
+                                                            chirp_configured):
+        _probe(monkeypatch, UNPAID)
+        monkeypatch.setattr(pg, "chirp_available", lambda: chirp_configured)
+        monkeypatch.setattr(pg.kokoro_tts, "enabled", lambda: True)
+        monkeypatch.setattr(pg.kokoro_tts, "prepare", lambda: None)
+        pg._check_tts_budget()
+        assert degraded == ["script/budget-preflight"]
+
+    def test_a_refusal_stops_the_day_when_the_backup_cannot_install(self, monkeypatch, degraded):
+        def prepare():
+            raise RuntimeError("Hugging Face is down")
+        _probe(monkeypatch, UNPAID)
+        monkeypatch.setattr(pg.kokoro_tts, "enabled", lambda: True)
+        monkeypatch.setattr(pg.kokoro_tts, "prepare", prepare)
+        with pytest.raises(SystemExit) as e:
+            pg._check_tts_budget()
+        assert e.value.code == pg.EXIT_CREDITS_EXHAUSTED
+        assert degraded == ["render/kokoro-failed"]
+
     @pytest.mark.parametrize("gemini_answers", [True, False])
     def test_gemini_night_needs_one_of_the_two(self, monkeypatch, degraded, gemini_answers):
         monkeypatch.setattr(pg, "USE_GEMINI_TTS", True)
@@ -125,7 +146,7 @@ class TestTurnFailure:
     @pytest.mark.parametrize("failure,tries", [(DOWN, 1 + pg.CHIRP_TAKE_RETRIES), (DENIED, 1)])
     def test_a_lasting_failure_names_itself(self, monkeypatch, tmp_path, failure, tries):
         calls = self._synthesis(monkeypatch, failure)
-        with pytest.raises(pg.ChirpFailedError, match="riley turn.*Chirp HTTP"):
+        with pytest.raises(pg.VoiceFailedError, match="riley turn.*Chirp HTTP"):
             pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
         assert len(calls) == tries
 
@@ -134,7 +155,7 @@ class TestTurnFailure:
         for _ in range(pg.MAX_REFUSED_TAKES):
             with pytest.raises(pg.RefusedTakeError, match="HTTP 400"):
                 pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
-        with pytest.raises(pg.ChirpFailedError):
+        with pytest.raises(pg.VoiceFailedError):
             pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
         assert len(calls) == pg.MAX_REFUSED_TAKES + 1, "a refusal is not worth a retry"
 
