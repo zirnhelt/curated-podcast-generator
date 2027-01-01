@@ -187,6 +187,14 @@ def _flat(text: str) -> str:
     return " ".join(re.findall(r"\w+", text.lower()))
 
 
+# A rank or title the hosts say in full that sources abbreviate: on 2027-01-01 a general named
+# with "Major General" aired against a source's "Maj. Gen.". The rank is still checked.
+_ABBREVIATED = {"major": "maj", "general": "gen", "lieutenant": "lt", "colonel": "col",
+                "captain": "capt", "brigadier": "brig", "admiral": "adm", "commander": "cmdr",
+                "superintendent": "supt", "inspector": "insp", "professor": "prof",
+                "senator": "sen", "governor": "gov", "reverend": "rev", "honourable": "hon"}
+
+
 class Evidence:
     """One source text, indexed for `supports`."""
 
@@ -202,7 +210,10 @@ class Evidence:
         self._words = words | {re.sub(r"'s?$", "", w) for w in words}
 
     def _has_word(self, w: str) -> bool:
-        """The word, its plural or singular, or its adjective ("Australia", "Australian")."""
+        """The word, its plural or singular, its adjective ("Australia", "Australian"), or the
+        source's abbreviation of a rank or title said in full ("Maj." for "Major")."""
+        if _ABBREVIATED.get(w) in self._words:
+            return True
         forms = {w, f"{w}s", f"{w}n", f"{w}an", f"{w}ian", re.sub(r"(?:s|n|an|ian)$", "", w)}
         return not forms.isdisjoint(self._words) if len(w) > 3 else w in self._words
 

@@ -469,3 +469,17 @@ def test_an_outlet_credited_by_name_matches_its_domain():
         assert [c.text for c in cc.extract_claims(said) if not ev.supports(c)] == [], said
     assert [c.text for c in cc.extract_claims("The Calgary Herald reports it.")
             if not story.evidence.supports(c)] == ["Calgary Herald"]
+
+
+def test_a_rank_said_in_full_matches_its_abbreviation():
+    """2027-01-01: the deep dive named a general as "Major General …"; the source wrote
+    "Maj. Gen. …", so the correct name aired counted as unsupported."""
+    ev = cc.Evidence("Wildfire Today\nMaj. Gen. Dana Reyes, who oversees the headquarters, said the fire "
+                     "moved a kilometer in 36 seconds. Lt. Col. Ann Poe agreed.")
+    said = ("Wildfire Today quotes Major General Dana Reyes on the fire. "
+            "Lieutenant Colonel Ann Poe agreed.")
+    assert [c.text for c in cc.extract_claims(said) if c.kind == "name" and not ev.supports(c)] == []
+    # The rank is still checked: a different one misses.
+    only = cc.Evidence("Maj. Gen. Dana Reyes said the fire moved fast.")
+    assert [c.text for c in cc.extract_claims("Colonel Dana Reyes spoke.") if not only.supports(c)] == [
+        "Colonel Dana Reyes"]
