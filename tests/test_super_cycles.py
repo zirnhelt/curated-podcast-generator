@@ -687,6 +687,93 @@ class TestArticleHolding:
         copies = [a for a in theme if a.get("url") == "mining-url"]
         assert len(copies) == 1 and "_held_from" not in copies[0]
 
+    # --- A far better fit on another day waits for it (2027-01-01) ----------
+    #
+    # Replayed on December: the week's best Indigenous Lands stories aired on the
+    # outdoor and science days, where they scored 38 and 12 against 84 and 72 on
+    # Thursday's charter.
+
+    FRIDAY = date(2026, 12, 25)     # Wild Spaces & Outdoor Life
+    THURSDAY = date(2026, 12, 31)   # Indigenous Lands & Innovation
+
+    def _fit(self, url, today, scores, title="Nation files court challenge over northern mine",
+             kw=2, boosted=50):
+        a = _article(title, url, kw=kw, boosted=boosted)
+        a["_theme_score_raw"] = today
+        a["_theme_scores_raw"] = {"friday": today, **scores}
+        return a
+
+    def _route(self, articles, day=None):
+        day = day or self.FRIDAY
+        return pg.route_articles_for_focus(
+            _filler_pool() + articles, [], day, pg.get_theme_for_day(day.weekday()),
+            get_focus_for_day(day.weekday(), day))
+
+    def test_a_story_that_fits_another_day_far_better_waits_for_it(self, holding_env):
+        theme, bonus = self._route([self._fit("mine-url", 38, {"thursday": 84, "tuesday": 50})])
+        assert all(a["url"] != "mine-url" for a in theme + bonus)
+        entry = pg.load_memory(pg.HOLDING_FILE)["mine-url"]
+        assert entry["status"] == "held" and entry["target_date"] == self.THURSDAY.isoformat()
+        assert entry["charter_fit"] == 84
+
+    def test_a_fit_short_of_twice_todays_stays(self, holding_env):
+        theme, _ = self._route([self._fit("mine-url", 38, {"thursday": 70})])
+        assert any(a["url"] == "mine-url" for a in theme)
+        assert "mine-url" not in pg.load_memory(pg.HOLDING_FILE)
+
+    def test_a_fit_under_the_floor_stays_however_weak_today(self, holding_env):
+        theme, _ = self._route([self._fit("mine-url", 5, {"thursday": 55})])
+        assert any(a["url"] == "mine-url" for a in theme)
+
+    def test_a_local_story_never_waits(self, holding_env):
+        local = self._fit("local-url", 10, {"thursday": 90},
+                          title="Williams Lake First Nation opens new health centre")
+        theme, _ = self._route([local])
+        assert any(a["url"] == "local-url" for a in theme)
+        # Never held; the keyword rule may still hand its deep dive to Thursday.
+        assert pg.load_memory(pg.HOLDING_FILE).get("local-url", {}).get("status") != "held"
+
+    def test_an_urgent_story_airs_today_with_a_callback(self, holding_env):
+        urgent = self._fit("mine-url", 38, {"thursday": 84}, boosted=95)
+        theme, bonus = self._route([urgent])
+        assert any(a["url"] == "mine-url" and a.get("_no_deep_dive") for a in bonus)
+        assert pg.load_memory(pg.HOLDING_FILE)["mine-url"]["status"] == "aired_early"
+
+    def test_the_geographic_day_keeps_the_keyword_rule(self, holding_env):
+        saturday = date(2026, 12, 26)
+        stray = self._fit("stray-url", 5, {"thursday": 84}, title="A quiet column", kw=0)
+        self._route([stray], day=saturday)
+        assert "stray-url" not in pg.load_memory(pg.HOLDING_FILE)
+
+    def test_a_released_story_arrives_with_its_days_fit(self, holding_env):
+        held = self._fit("mine-url", 38, {"thursday": 84})
+        pg.save_memory(pg.HOLDING_FILE, {"mine-url": {
+            "article": held, "held_date": self.FRIDAY.isoformat(),
+            "target_date": self.THURSDAY.isoformat(), "target_weekday": 3,
+            "target_focus_slug": "x", "target_focus_name": "X", "status": "held",
+            "charter_fit": 84}})
+        pool = _filler_pool()
+        for i, a in enumerate(pool):
+            a["_theme_score_raw"] = 10 * i          # 0..(n-1)*10; 84 beats nine
+        theme, _ = pg.route_articles_for_focus(
+            pool, [], self.THURSDAY, pg.get_theme_for_day(3), get_focus_for_day(3, self.THURSDAY))
+        released = next(a for a in theme if a["url"] == "mine-url")
+        assert released["_theme_score_raw"] == 84
+        assert released["_theme_score"] == round(9 / len(pool) * 100)
+
+    def test_a_keyword_held_story_still_lands_unscored(self, holding_env):
+        held = _article("Copper mine expansion", "mining-url")
+        held["_theme_score_raw"], held["_theme_score"] = 38, 90
+        held["_theme_scores_raw"] = {"tuesday": 70}
+        pg.save_memory(pg.HOLDING_FILE, {"mining-url": {
+            "article": held, "held_date": "2026-07-18", "target_date": "2026-07-21",
+            "target_focus_slug": "mining-energy", "status": "held"}})
+        theme, _ = pg.route_articles_for_focus(
+            _filler_pool(), [], date(2026, 7, 21), "Working Lands & Industry",
+            get_focus_for_day(1, date(2026, 7, 21)))
+        released = next(a for a in theme if a["url"] == "mining-url")
+        assert "_theme_score_raw" not in released and "_theme_score" not in released
+
     # --- Both buckets are routed (2026-08-17 regression) -------------------
     #
     # The hold loop used to iterate theme_articles only — the one bucket that by
