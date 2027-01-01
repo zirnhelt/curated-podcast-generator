@@ -6,7 +6,7 @@
 - Two AI hosts: Riley (tech systems) and Casey (community development)
 - 7 rotating weekly themes
 - Music interludes via Sumo AI theme (intro/interval/outro)
-- OpenAI TTS for host voices (nova, echo)
+- Google Chirp 3 HD for host voices (Leda, Iapetus), with no backup voice
 
 ## Working Well
 - Music interludes integrated via pydub
@@ -87,7 +87,7 @@ close one; it comes back only if the reviews raise it 2 more times._
 - [ ] Audit the TTS credit across the stage boundary. `run_publish_stage` is a separate
       process where `_tts_providers_rendered` is empty, so `get_tts_credit()` falls back to
       the env flag — check it cannot clobber the mixed credit the render stage wrote
-      (`"Gemini TTS and OpenAI TTS"`) with a flag-derived guess.
+      (`"Gemini TTS and Google Chirp TTS"`) with a flag-derived guess.
 - [x] Submit to Apple Podcasts (see [docs/submit-apple-podcasts.md](docs/submit-apple-podcasts.md))
   - [x] Upgrade cover art to 1400x1400+ pixels (Apple minimum) — 3000x3000
   - [x] Replace placeholder email in config/podcast.json
@@ -141,7 +141,7 @@ close one; it comes back only if the reviews raise it 2 more times._
 - [ ] Multi-show support - same infrastructure, different regional focuses
 - [ ] Decouple rendering from the daily deadline — bank Gemini sections opportunistically in
       a separate scheduled job with generous retries, and let the daily run assemble what
-      landed, using OpenAI only for what never did. Needs the two-phase render and section
+      landed, using Chirp only for what never did. Needs the two-phase render and section
       WAV persistence first.
 - [ ] Consider Gemini for holistic podcast generation - may be possible on free tier
 - [ ] Consider pydub for music integration and reducing API calls to Claude

@@ -1806,7 +1806,7 @@ class TestOpenAIBalance:
 
     def test_tile_on_the_report(self):
         tiles = episode_review.kpi_tiles({"openai_balance": [9.68, 31]}, [])
-        assert ("OpenAI TTS left", "~31 episodes", "$9.68 estimated") in tiles
+        assert ("OpenAI credit left", "~31 episodes", "$9.68 estimated") in tiles
 
 
 class TestPublishedItemHygiene:
@@ -1886,7 +1886,7 @@ class TestBilledCost:
         self._write(tmp_path, monkeypatch, self.CAL)
         html = episode_review.cost_section(date(2026, 12, 13))
         assert "<h2>Billed vs estimated</h2>" in html
-        assert "_OPENAI_TTS_USD_PER_M_CHARS" in html
+        assert "_OPENAI_STT_USD_PER_MINUTE" in html
         assert "FLAT_COST_PER_CALL" in html
         assert "kagi&lt;x&gt;" in html and "kagi<x>" not in html
         assert html.count("<li>") == 3

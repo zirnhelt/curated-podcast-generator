@@ -1,6 +1,6 @@
 """Tests for the two per-take checksums in generate_tts_for_segment.
 
-Duration: a truncated take (OpenAI silently dropping words) used to only
+Duration: a truncated take (the voice silently dropping words) used to only
 print a warning — the published transcript is built from the segment's
 *real* measured duration, so a caption window still gets sized to whatever
 audio actually rendered, but the text shown is the full (untruncated)
@@ -19,13 +19,8 @@ import pytest
 import podcast_generator as pg
 
 
-@pytest.fixture(autouse=True)
-def _openai_provider(monkeypatch):
-    """These tests are about the OpenAI path; don't reach it through Chirp's fallback."""
-    monkeypatch.setattr(pg, "TTS_PROVIDER", "openai")
-    monkeypatch.setattr(pg, "_tts_provider_used", None)
 
-AUDIBLE_DBFS = -3.0   # what a real tts-1 take peaks at
+AUDIBLE_DBFS = -3.0   # what a real take peaks at
 SILENT_DBFS = -90.0   # what digital silence reads as
 
 
@@ -66,33 +61,20 @@ class FakeAudioSegmentCls:
         return _decode(fileobj.read())
 
 
-class FakeResponse:
-    def __init__(self, content):
-        self.content = content
+class FakeChirp:
+    """Stands in for _chirp_synthesize, answering with each take in turn."""
 
-
-class FakeSpeech:
     def __init__(self, takes):
         # Each take is either a duration, or a (duration, peak_dbfs) pair.
         self._takes = [t if isinstance(t, tuple) else (t, AUDIBLE_DBFS) for t in takes]
         self.calls = 0
-        self.last_kwargs = {}
+        self.sent = None
 
-    def create(self, **kwargs):
+    def __call__(self, text, voice, speed):
         self.calls += 1
-        self.last_kwargs = kwargs
+        self.sent = (text, voice, speed)
         duration_ms, peak = self._takes[min(self.calls, len(self._takes)) - 1]
-        return FakeResponse(_content(duration_ms, peak))
-
-
-class FakeAudioNamespace:
-    def __init__(self, takes):
-        self.speech = FakeSpeech(takes)
-
-
-class FakeClient:
-    def __init__(self, takes):
-        self.audio = FakeAudioNamespace(takes)
+        return _content(duration_ms, peak)
 
 
 TEXT = " ".join(["word"] * 20)  # 20 words, well above the 10-word floor
@@ -101,32 +83,31 @@ TEXT = " ".join(["word"] * 20)  # 20 words, well above the 10-word floor
 @pytest.fixture(autouse=True)
 def _patch_tts_deps(monkeypatch):
     monkeypatch.setattr(pg, "AudioSegment", FakeAudioSegmentCls)
-    monkeypatch.setattr(pg, "get_voice_for_host", lambda host: "nova")
     monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 1.0)
 
 
 class TestTTSDurationRetry:
     def test_full_length_take_does_not_retry(self, monkeypatch, tmp_path):
         # Comfortably above _expected_speech_ms for 20 words; no retry.
-        client = FakeClient([8000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([8000])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 1
+        assert chirp.calls == 1
         assert _duration_of(out) == 8000
 
     def test_short_take_retries_and_keeps_longer_result(self, monkeypatch, tmp_path, capsys):
         # First take is 50% of expected (well under the 0.80 threshold);
         # retry comes back full-length and should be what's on disk after.
-        client = FakeClient([4000, 8000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([4000, 8000])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 2
+        assert chirp.calls == 2
         assert _duration_of(out) == 8000
         err = capsys.readouterr().out
         assert "possible word omission, retrying once" in err
@@ -135,13 +116,13 @@ class TestTTSDurationRetry:
     def test_retry_still_short_keeps_longer_of_the_two_and_warns(self, monkeypatch, tmp_path, capsys):
         # Neither take clears the 0.80 threshold; keep whichever is longer
         # (the retry, at 4500ms) and warn that the retry didn't fully recover.
-        client = FakeClient([4000, 4500])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([4000, 4500])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 2
+        assert chirp.calls == 2
         assert _duration_of(out) == 4500
         out_text = capsys.readouterr().out
         assert "Retry didn't recover the missing words either" in out_text
@@ -149,13 +130,13 @@ class TestTTSDurationRetry:
     def test_retry_worse_than_original_keeps_original(self, monkeypatch, tmp_path):
         # Retry regresses (3000ms < the original 4000ms) — the original,
         # still-short take should be kept rather than the worse retry.
-        client = FakeClient([4000, 3000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([4000, 3000])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 2
+        assert chirp.calls == 2
         assert _duration_of(out) == 4000
 
     def test_silent_longer_retry_falls_back_to_the_first_take(self, monkeypatch, tmp_path):
@@ -163,13 +144,13 @@ class TestTTSDurationRetry:
         # kept on length alone, shipping dead air the first-take check exists
         # to stop.
         monkeypatch.setattr(pg, "_RUN_SEGMENTS", [])
-        client = FakeClient([(4000, AUDIBLE_DBFS), (8000, SILENT_DBFS)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([(4000, AUDIBLE_DBFS), (8000, SILENT_DBFS)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 2
+        assert chirp.calls == 2
         kept = FakeAudioSegmentCls.from_mp3(str(out))
         assert len(kept) == 4000 and kept.max_dBFS == AUDIBLE_DBFS
         assert any(r["name"] == "render/tts-silent-retry" for r in pg._RUN_SEGMENTS)
@@ -178,53 +159,53 @@ class TestTTSDurationRetry:
         # speed=1.1 means ~10% shorter audio is expected and should not
         # itself trip the "possible word omission" retry.
         monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 1.1)
-        client = FakeClient([int(8000 / 1.1)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([int(8000 / 1.1)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "casey", str(out))
 
-        assert client.audio.speech.calls == 1
+        assert chirp.calls == 1
 
 
 class TestTTSSilentTake:
     def test_audible_take_does_not_retry(self, monkeypatch, tmp_path):
-        client = FakeClient([(8000, AUDIBLE_DBFS)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([(8000, AUDIBLE_DBFS)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 1
+        assert chirp.calls == 1
 
     def test_silent_take_retries_and_keeps_audible_result(self, monkeypatch, tmp_path, capsys):
         # The silent take is the *right length* for its text, so the duration
         # ratio is 1.0 — only the peak level can catch it.
-        client = FakeClient([(8000, SILENT_DBFS), (8000, AUDIBLE_DBFS)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([(8000, SILENT_DBFS), (8000, AUDIBLE_DBFS)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 2
+        assert chirp.calls == 2
         assert FakeAudioSegmentCls.from_mp3(str(out)).max_dBFS == AUDIBLE_DBFS
         assert "of silence for riley" in capsys.readouterr().out
 
     def test_two_silent_takes_raise(self, monkeypatch, tmp_path):
-        client = FakeClient([(8000, SILENT_DBFS), (8000, SILENT_DBFS)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([(8000, SILENT_DBFS), (8000, SILENT_DBFS)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         out = tmp_path / "seg.mp3"
         with pytest.raises(pg.SilentTakeError):
             pg.generate_tts_for_segment(TEXT, "riley", str(out))
 
-        assert client.audio.speech.calls == 2
+        assert chirp.calls == 2
 
     def test_silence_is_caught_even_when_duration_check_would_pass(self, monkeypatch, tmp_path):
         # Regression for 2026-08-16: a full-length silent take sailed through
         # the duration ratio (~1.0) and shipped 27s of dead air on air.
-        client = FakeClient([(8000, SILENT_DBFS), (8000, SILENT_DBFS)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([(8000, SILENT_DBFS), (8000, SILENT_DBFS)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         with pytest.raises(pg.SilentTakeError):
             pg.generate_tts_for_segment(TEXT, "riley", str(tmp_path / "seg.mp3"))
@@ -232,12 +213,12 @@ class TestTTSSilentTake:
     def test_quiet_but_audible_take_is_not_treated_as_silent(self, monkeypatch, tmp_path):
         # A genuinely soft delivery must not be thrown away — the threshold
         # sits in dead space well below any real speech.
-        client = FakeClient([(8000, -35.0)])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([(8000, -35.0)])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
 
         pg.generate_tts_for_segment(TEXT, "riley", str(tmp_path / "seg.mp3"))
 
-        assert client.audio.speech.calls == 1
+        assert chirp.calls == 1
 
     def test_empty_take_counts_as_silent(self, monkeypatch, tmp_path):
         # A zero-length clip has no peak to measure; _is_silent_take must not
@@ -245,102 +226,25 @@ class TestTTSSilentTake:
         assert pg._is_silent_take(FakeAudio(0, AUDIBLE_DBFS))
 
 
-class TestOpenAITTSModelSelection:
-    """tts-1 takes a speed multiplier; the steerable models take direction.
-
-    Sending `speed` to a model that ignores it would leave _expected_speech_ms
-    dividing by a multiplier the audio never had, quietly moving the 0.80 floor
-    on every segment.
-    """
-
-    def test_legacy_model_sends_speed_and_no_instructions(self, monkeypatch, tmp_path):
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "tts-1")
-        monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 1.1)
-        client = FakeClient([8000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
-
-        pg.generate_tts_for_segment(TEXT, "casey", str(tmp_path / "seg.mp3"))
-
-        sent = client.audio.speech.last_kwargs
-        assert sent["model"] == "tts-1"
-        assert sent["speed"] == 1.1
-        assert "instructions" not in sent
-
-    def test_steerable_model_sends_instructions_and_no_speed(self, monkeypatch, tmp_path):
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
-        monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 1.1)
-        monkeypatch.setattr(pg, "get_voice_instructions_for_host", lambda host: "Voice: dry.")
-        client = FakeClient([8000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
-
-        pg.generate_tts_for_segment(TEXT, "casey", str(tmp_path / "seg.mp3"))
-
-        sent = client.audio.speech.last_kwargs
-        assert sent["model"] == "gpt-4o-mini-tts"
-        assert sent["instructions"] == "Voice: dry."
-        assert "speed" not in sent
-
-    def test_steerable_model_estimates_duration_at_unit_speed(self, monkeypatch, tmp_path):
-        """The host's 1.1 multiplier is direction now, so it must not divide."""
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
-        monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 2.0)
-        monkeypatch.setattr(pg, "get_voice_instructions_for_host", lambda host: "Voice: dry.")
-        # 20 words at unit speed expects ~6738ms; 0.80 of that is ~5390ms.
-        # A 5000ms take is short against 1.0 and would look fine against 2.0.
-        client = FakeClient([5000, 8000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
-
-        pg.generate_tts_for_segment(TEXT, "casey", str(tmp_path / "seg.mp3"))
-
-        assert client.audio.speech.calls == 2
-
-
-class TestSpeechRateFit:
-    """The 369ms/word fit is tts-1's. Borrowing it is allowed, silently isn't."""
-
-    def test_fitted_model_uses_its_own_row_and_stays_quiet(self, monkeypatch):
-        recorded = []
-        monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append(name))
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "tts-1")
-        monkeypatch.setattr(pg, "_borrowed_fit_reported", False)
-
-        assert pg._speech_rate_fit() == (369, 642)
-        assert recorded == []
-
-    def test_steerable_model_uses_its_own_measured_row(self, monkeypatch):
-        """Measured off 2026-08-23..25's sidecars, so it must not borrow."""
-        recorded = []
-        monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append(name))
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
-        monkeypatch.setattr(pg, "_borrowed_fit_reported", False)
-
-        assert pg._speech_rate_fit() == (372, 660)
-        assert recorded == []
-
-    def test_unfitted_model_borrows_and_says_so_once(self, monkeypatch):
-        recorded = []
-        monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append(name))
-        # A model with no row of its own — gpt-4o-mini-tts has one now.
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "gpt-4o-mini-tts-preview")
-        monkeypatch.setattr(pg, "_borrowed_fit_reported", False)
-
-        assert pg._speech_rate_fit() == (369, 642)
-        assert pg._speech_rate_fit() == (369, 642)
-        # Once, not once per segment — degrade() concatenates repeat details.
-        assert recorded == ["render/borrowed-speech-rate"]
+def test_the_host_voice_and_speed_are_sent(monkeypatch, tmp_path):
+    monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 1.1)
+    chirp = FakeChirp([8000])
+    monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
+    pg.generate_tts_for_segment(TEXT, "casey", str(tmp_path / "seg.mp3"))
+    assert chirp.sent == (TEXT, pg.get_chirp_voice_for_host("casey"), 1.1)
 
 
 class TestSpokenNumbers:
     """Digits become words in the text sent to TTS; the script text is untouched."""
 
     def test_synthesis_input_is_spoken_but_source_text_is_not(self, monkeypatch, tmp_path):
-        client = FakeClient([8000])
-        monkeypatch.setattr(pg, "get_openai_client", lambda: client)
+        chirp = FakeChirp([8000])
+        monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
         text = "The 1990s plan stalled and the build opens in 2027, at a cost of about $1.5 billion."
 
         pg.generate_tts_for_segment(text, "riley", str(tmp_path / "seg.mp3"))
 
-        sent = client.audio.speech.last_kwargs["input"]
+        sent = chirp.sent[0]
         assert not any(c.isdigit() for c in sent)
         assert "twenty twenty-seven" in sent
         assert "2027" in text  # the caller's string (the published script) keeps its digits

@@ -28,7 +28,6 @@ from podcast_generator import (
     _billing_wall,
     _credit_wall,
     _abort_if_billing_wall,
-    _check_tts_budget,
     check_api_budget,
     api_retry,
     EXIT_BUDGET_EXHAUSTED,
@@ -881,15 +880,14 @@ class TestServiceSpend:
         monkeypatch.setattr(pg, "_api_call_counts", {})
         monkeypatch.setattr(pg, "_api_input_token_totals", {})
         monkeypatch.setattr(pg, "_api_cost_by_service", {})
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "tts-1")
         pg._log_api_call("kagi-extract", "pages", 10)
-        pg._log_api_call("openai-tts", "chars", 4_000_000)
+        pg._log_api_call("openai-stt", "seconds", 600)
         pg._log_api_call("brave-search", "results", 7)
         line = pg._format_spend_line()
         payload = json.loads(line.split(": ", 1)[1])
         assert payload["calls"]["kagi-extract"] == 10
         assert payload["usd"]["kagi-extract"] == 0.04
-        assert payload["usd"]["openai-tts"] == 60.0
+        assert payload["usd"]["openai-stt"] == 0.045
         assert payload["usd"]["brave-search"] == 0.005
 
     def test_answers_is_priced_on_its_query_fee_plus_tokens(self, monkeypatch):
@@ -916,11 +914,6 @@ class TestServiceSpend:
         assert summary.endswith("💰 Lookups reused, not paid for: brave-answers 2, kagi-extract 9")
         facts = episode_review.scan_log(summary)
         assert facts["spend"][1] == "{'claude': 1}" and facts["spend_usd"]
-
-    def test_unknown_tts_model_is_uncosted_not_zero_priced_wrongly(self, monkeypatch):
-        import podcast_generator as pg
-        monkeypatch.setattr(pg, "OPENAI_TTS_MODEL", "gpt-4o-mini-tts")
-        assert pg._service_usd("openai-tts", "chars", 1000) == 0.0
 
 
 class TestRefusalRetry:
@@ -6673,60 +6666,6 @@ class TestCreditWallDetection:
         with pytest.raises(Exception):
             api_retry(blocked)
         assert len(calls) == 1
-
-
-class TestTtsBudgetPreflight:
-    """2026-08-26: the script stage spent the day before the render found no credits."""
-
-    def _openai(self, monkeypatch, side_effect=None):
-        client = MagicMock()
-        if side_effect:
-            client.audio.speech.create.side_effect = side_effect
-        monkeypatch.setattr("podcast_generator.get_openai_client", lambda: client)
-        return client
-
-    def test_healthy_openai_costs_one_tiny_call_and_continues(self, monkeypatch):
-        client = self._openai(monkeypatch)
-        monkeypatch.setattr("podcast_generator.get_active_tts_provider", lambda: "gemini")
-        _check_tts_budget()
-        assert client.audio.speech.create.call_count == 1
-        # A wasted preflight must not cost real money.
-        assert len(client.audio.speech.create.call_args.kwargs["input"]) <= 2
-
-    def test_no_key_is_a_noop(self, monkeypatch):
-        monkeypatch.setattr("podcast_generator.get_openai_client", lambda: None)
-        assert _check_tts_budget() is None
-
-    def test_both_providers_dry_aborts_before_the_script_spend(self, monkeypatch):
-        """The exact 2026-08-26 shape: OpenAI walled, Gemini canary dead."""
-        self._openai(monkeypatch, Exception(OPENAI_CREDIT_ERROR))
-        monkeypatch.setattr("podcast_generator.get_active_tts_provider", lambda: "gemini")
-        import gemini_tts
-        monkeypatch.setattr(gemini_tts, "canary", lambda: None)
-        with pytest.raises(SystemExit) as exc:
-            _check_tts_budget()
-        assert exc.value.code == EXIT_CREDITS_EXHAUSTED
-
-    def test_a_live_gemini_still_ships_the_day(self, monkeypatch):
-        """Aborting a day Gemini would have rendered is worse than the wasted run."""
-        self._openai(monkeypatch, Exception(OPENAI_CREDIT_ERROR))
-        monkeypatch.setattr("podcast_generator.get_active_tts_provider", lambda: "gemini")
-        import gemini_tts
-        monkeypatch.setattr(gemini_tts, "canary", lambda: "gemini-2.5-flash-preview-tts")
-        assert _check_tts_budget() is None
-
-    def test_openai_only_setup_aborts_when_walled(self, monkeypatch):
-        self._openai(monkeypatch, Exception(OPENAI_CREDIT_ERROR))
-        monkeypatch.setattr("podcast_generator.get_active_tts_provider", lambda: "openai")
-        with pytest.raises(SystemExit) as exc:
-            _check_tts_budget()
-        assert exc.value.code == EXIT_CREDITS_EXHAUSTED
-
-    def test_a_non_billing_failure_does_not_skip_the_day(self, monkeypatch):
-        """A timeout is the render's problem, not a reason to cancel the episode."""
-        self._openai(monkeypatch, Exception("Connection reset by peer"))
-        monkeypatch.setattr("podcast_generator.get_active_tts_provider", lambda: "gemini")
-        assert _check_tts_budget() is None
 
 
 class TestCheckApiBudget:

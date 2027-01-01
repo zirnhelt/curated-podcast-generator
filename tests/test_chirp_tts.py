@@ -1,22 +1,24 @@
-"""Chirp 3 HD as the nightly voice: preflight, canary, and the per-turn fallback."""
+"""Chirp 3 HD as the only nightly voice: preflight, canary, and what a failure costs."""
+
+import types
 
 import pytest
 
 import podcast_generator as pg
 
-GONE = RuntimeError("Error code: 404 - {'error': {'code': 'model_not_found'}}")
 DENIED = RuntimeError("Chirp HTTP 403: Cloud Text-to-Speech API has not been used")
-TIMEOUT = RuntimeError("Read timed out")
+UNPAID = RuntimeError("Chirp HTTP 403: This API method requires billing to be enabled.")
+DOWN = RuntimeError("Chirp HTTP 503: unavailable")
 
 
 @pytest.fixture(autouse=True)
 def _chirp_night(monkeypatch):
-    monkeypatch.setattr(pg, "TTS_PROVIDER", "chirp")
     monkeypatch.setattr(pg, "USE_GEMINI_TTS", False)
     monkeypatch.setattr(pg, "_tts_provider_used", None)
     monkeypatch.setattr(pg, "_tts_providers_rendered", [])
+    monkeypatch.setattr(pg, "_tts_out_of_credits", False)
     monkeypatch.setattr(pg, "chirp_available", lambda: True)
-    monkeypatch.setattr(pg, "get_openai_client", lambda: object())
+    monkeypatch.setattr(pg, "get_openai_client", lambda: pytest.fail("asked OpenAI for a voice"))
 
 
 @pytest.fixture
@@ -26,102 +28,112 @@ def degraded(monkeypatch):
     return rows
 
 
-def _probes(monkeypatch, chirp, openai):
-    monkeypatch.setattr(pg, "_probe_chirp", lambda: chirp)
-    monkeypatch.setattr(pg, "_probe_openai_tts", lambda: openai)
+def _probe(monkeypatch, exc):
+    monkeypatch.setattr(pg, "_probe_chirp", lambda *a: exc)
 
 
 @pytest.mark.parametrize("exc,refused", [
-    (GONE, True), (DENIED, True), (TIMEOUT, False),
-    (RuntimeError("Chirp HTTP 503: unavailable"), False),
-    (RuntimeError("Error code: 429 - rate limit"), False),
-    (RuntimeError("Error code: 429 - insufficient_quota"), True),
+    (DENIED, True), (UNPAID, True), (DOWN, False),
+    (RuntimeError("Read timed out"), False),
+    (RuntimeError("Chirp HTTP 429: RESOURCE_EXHAUSTED"), False),
+    (RuntimeError("no Google credentials configured"), True),
 ])
 def test_refusal_is_told_apart_from_a_blip(exc, refused):
     assert bool(pg._tts_refusal(exc)) is refused
 
 
 class TestPreflight:
-    def test_healthy_chirp_never_asks_openai(self, monkeypatch, degraded):
-        monkeypatch.setattr(pg, "_probe_chirp", lambda: None)
-        monkeypatch.setattr(pg, "_probe_openai_tts", lambda: pytest.fail("asked OpenAI"))
+    def test_healthy_chirp_passes_quietly(self, monkeypatch, degraded):
+        _probe(monkeypatch, None)
         pg._check_tts_budget()
         assert degraded == []
 
-    def test_openai_carries_the_night(self, monkeypatch, degraded):
-        _probes(monkeypatch, DENIED, None)
-        pg._check_tts_budget()
-        assert degraded == ["script/budget-preflight"]
-
-    def test_stops_before_spending_when_both_refuse(self, monkeypatch):
-        _probes(monkeypatch, DENIED, GONE)
+    @pytest.mark.parametrize("exc,code", [
+        (DENIED, pg.EXIT_RENDER_FAILED), (UNPAID, pg.EXIT_CREDITS_EXHAUSTED)])
+    def test_stops_before_spending_when_chirp_refuses(self, monkeypatch, exc, code):
+        _probe(monkeypatch, exc)
         with pytest.raises(SystemExit) as e:
             pg._check_tts_budget()
-        assert e.value.code == pg.EXIT_RENDER_FAILED
-
-    def test_empty_openai_balance_keeps_its_own_exit_code(self, monkeypatch):
-        _probes(monkeypatch, DENIED, RuntimeError("insufficient_quota"))
-        with pytest.raises(SystemExit) as e:
-            pg._check_tts_budget()
-        assert e.value.code == pg.EXIT_CREDITS_EXHAUSTED
+        assert e.value.code == code
 
     def test_a_blip_does_not_cost_the_day(self, monkeypatch):
-        _probes(monkeypatch, TIMEOUT, GONE)
+        _probe(monkeypatch, DOWN)
         pg._check_tts_budget()
 
     def test_local_run_with_no_tts_is_left_alone(self, monkeypatch):
         monkeypatch.setattr(pg, "chirp_available", lambda: False)
-        monkeypatch.setattr(pg, "get_openai_client", lambda: None)
         pg._check_tts_budget()
+
+    @pytest.mark.parametrize("gemini_answers", [True, False])
+    def test_gemini_night_needs_one_of_the_two(self, monkeypatch, degraded, gemini_answers):
+        monkeypatch.setattr(pg, "USE_GEMINI_TTS", True)
+        monkeypatch.setattr(pg, "gemini_canary", lambda: "model" if gemini_answers else None)
+        _probe(monkeypatch, DENIED)
+        if gemini_answers:
+            pg._check_tts_budget()
+            assert degraded == ["script/budget-preflight"]
+        else:
+            with pytest.raises(SystemExit):
+                pg._check_tts_budget()
 
 
 class TestCanary:
-    def test_pins_openai_before_any_audio(self, monkeypatch, degraded):
-        _probes(monkeypatch, DENIED, None)
+    def test_answering_chirp_goes_ahead(self, monkeypatch, degraded):
+        _probe(monkeypatch, None)
         assert pg._run_chirp_canary() is True
-        assert pg.get_active_tts_provider() == "openai"
+        assert degraded == []
+
+    @pytest.mark.parametrize("exc,out_of_credits", [(DENIED, False), (UNPAID, True)])
+    def test_failure_is_reported_with_its_kind(self, monkeypatch, degraded, exc, out_of_credits):
+        _probe(monkeypatch, exc)
+        assert pg._run_chirp_canary() is False
+        assert degraded == ["render/chirp-canary"]
+        assert pg._tts_out_of_credits is out_of_credits
+
+    def test_no_credentials_is_a_failure_not_a_crash(self, monkeypatch, degraded):
+        monkeypatch.setattr(pg, "chirp_available", lambda: False)
+        assert pg._run_chirp_canary() is False
         assert degraded == ["render/chirp-canary"]
 
-    def test_nothing_left_to_render_with(self, monkeypatch, degraded):
-        _probes(monkeypatch, DENIED, None)
-        monkeypatch.setattr(pg, "get_openai_client", lambda: None)
-        assert pg._run_chirp_canary() is False
 
+class TestTurnFailure:
+    def _synthesis(self, monkeypatch, *outcomes):
+        """_chirp_synthesize answering with each outcome in turn, the last one forever."""
+        calls = []
 
-class TestTurnFallback:
-    def _render(self, monkeypatch, failure):
-        used = []
+        def synthesize(text, voice, speed):
+            outcome = outcomes[min(len(calls), len(outcomes) - 1)]
+            calls.append(voice)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
+        monkeypatch.setattr(pg, "_chirp_synthesize", synthesize)
+        monkeypatch.setattr("time.sleep", lambda s: None)
+        take = types.SimpleNamespace(max_dBFS=-3.0)
+        monkeypatch.setattr(pg, "AudioSegment", types.SimpleNamespace(from_mp3=lambda p: take))
+        monkeypatch.setattr(pg, "_is_silent_take", lambda t: False)
+        return calls
 
-        def take(text, speaker, out):
-            used.append(pg.get_active_tts_provider())
-            if used[-1] == "chirp":
-                raise failure
-        monkeypatch.setattr(pg, "_render_take", take)
-        return used
+    @pytest.mark.parametrize("blip", [500, 502, 503, 504, 429])
+    def test_a_blip_is_ridden_out(self, monkeypatch, tmp_path, blip):
+        calls = self._synthesis(monkeypatch, RuntimeError(f"Chirp HTTP {blip}: x"), DOWN, b"mp3")
+        pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
+        assert len(calls) == 3
+        assert (tmp_path / "x.mp3").read_bytes() == b"mp3"
 
-    def test_failed_turn_moves_the_rest_to_openai(self, monkeypatch, degraded):
-        used = self._render(monkeypatch, DENIED)
-        pg.generate_tts_for_segment("One.", "riley", "x")
-        pg.generate_tts_for_segment("Two.", "casey", "x")
-        assert used == ["chirp", "openai", "openai"]
-        assert degraded == ["render/tts-provider-fallback"]
+    @pytest.mark.parametrize("failure,tries", [(DOWN, 1 + pg.CHIRP_TAKE_RETRIES), (DENIED, 1)])
+    def test_a_lasting_failure_names_itself(self, monkeypatch, tmp_path, failure, tries):
+        calls = self._synthesis(monkeypatch, failure)
+        with pytest.raises(pg.ChirpFailedError, match="riley turn.*Chirp HTTP"):
+            pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
+        assert len(calls) == tries
 
-    def test_silent_take_is_the_callers_to_cut(self, monkeypatch, degraded):
-        self._render(monkeypatch, pg.SilentTakeError("silent"))
+    def test_silent_take_is_the_callers_to_cut(self, monkeypatch):
+        def silent(*a):
+            raise pg.SilentTakeError("silent")
+        monkeypatch.setattr(pg, "_render_take", silent)
         with pytest.raises(pg.SilentTakeError):
             pg.generate_tts_for_segment("One.", "riley", "x")
-        assert pg.get_active_tts_provider() == "chirp"
-
-    def test_without_openai_the_error_surfaces(self, monkeypatch):
-        self._render(monkeypatch, DENIED)
-        monkeypatch.setattr(pg, "get_openai_client", lambda: None)
-        with pytest.raises(RuntimeError, match="403"):
-            pg.generate_tts_for_segment("One.", "riley", "x")
-
-
-def test_hosts_have_the_chosen_voices():
-    assert pg.get_chirp_voice_for_host("riley") == "Leda"
-    assert pg.get_chirp_voice_for_host("casey") == "Iapetus"
 
 
 @pytest.mark.parametrize("apostrophe", ["'", "’"])

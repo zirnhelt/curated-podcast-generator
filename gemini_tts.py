@@ -193,7 +193,7 @@ CLOUD_INPUT_BYTE_LIMIT = int(os.getenv("GEMINI_TTS_CLOUD_INPUT_BYTE_LIMIT", "400
 # costs 10.1 requests an episode against 8.1 for the per-field reading — two
 # extra sampling draws, and only 0.4 more than studio already makes at its own
 # limit. The other way round, if the rule is the sum and we had assumed
-# otherwise, every chunk 400s and the episode goes to OpenAI whole: the outcome
+# otherwise, every chunk 400s and the episode goes to Chirp whole: the outcome
 # this whole backend exists to stop. Two draws is the cheaper mistake.
 #
 # 1 200 covers the worst prompt the ladder can send: 1 160 bytes (two speakers,
@@ -245,7 +245,7 @@ DEFAULT_SAMPLE_RATE = 24_000
 SAMPLE_WIDTH_BYTES = 2  # s16le
 INTER_CHUNK_GAP_MS = 200
 
-# ~150 wpm ≈ 400 ms/word — same duration-ratio checksum as the OpenAI path
+# ~150 wpm ≈ 400 ms/word — same duration-ratio checksum as the per-turn path
 EXPECTED_MS_PER_WORD = 400
 
 # Below this ratio the response isn't fast pacing, it's dropped content — a technically
@@ -292,7 +292,7 @@ REQUEST_CONNECT_TIMEOUT = 15
 # character count is the scale. Constants are PROVISIONAL — fitted to one
 # measured take plus the 8 500-char chunk ceiling — and deliberately generous
 # (~3x observed). Refit them from the `latency=` field now logged on every call:
-# pair it against `chars=` across a few episodes, the same way _SPEECH_RATE_FITS
+# pair it against `chars=` across a few episodes, the same way _SPEECH_RATE_FIT
 # was fitted from the transcript sidecars. Until then expect the floor to be
 # loose rather than tight, which costs a wasted wait rather than a lost take.
 #
@@ -632,7 +632,7 @@ RETRY_LADDER: tuple[_Rung, ...] = (
 # (0+120, 15+120, 45+120 = 420; the fourth needs 90+120 = 630). 660 keeps four.
 # GEMINI_RENDER_DEADLINE_S deliberately does NOT move with it — a good night
 # now costs ~600 s of Gemini across the whole episode, so 1 500 binds only on a
-# night that is going to OpenAI anyway, and that is when spending less is right.
+# night that is going to Chirp anyway, and that is when spending less is right.
 #
 # 660 -> 950 with the move to request-char budgeting, which is the third time
 # this pair has had to move together and the reason the rule is stated here at
@@ -647,7 +647,7 @@ RETRY_LADDER: tuple[_Rung, ...] = (
 # GEMINI_RENDER_DEADLINE_S still does not move, and the trade is now tighter:
 # 1 500 s affords roughly 1.7 exhausted sections rather than 2.3. That is the
 # right side to be on — a night where two full ladders have already failed is a
-# night that belongs to OpenAI, and the deadline saying so sooner is the
+# night that belongs to Chirp, and the deadline saying so sooner is the
 # behaviour it exists for. Watch it if `render/gemini-*` degradations start
 # naming the deadline rather than the ladder.
 SECTION_BUDGET_S = float(os.getenv("GEMINI_TTS_SECTION_BUDGET_S", "950"))
@@ -715,7 +715,7 @@ def gemini_available() -> bool:
     Backend-aware: studio needs GEMINI_API_KEY, cloud needs a service-account
     credential (GOOGLE_APPLICATION_CREDENTIALS). Neither loads anything here —
     the real credential check happens at the first call, where a bad one falls
-    the run to OpenAI through the canary. The cloud gate is deliberately the env
+    the run to Chirp through the canary. The cloud gate is deliberately the env
     var rather than a live google.auth probe: the gate must stay cheap and never
     do I/O, and on GitHub Actions the auth step is what sets it.
     """
@@ -814,7 +814,7 @@ def build_transcript(segments: list[dict], keep_cues: bool = True) -> str:
     """Build the speaker-labeled transcript for one request.
 
     keep_cues=False strips the whitelisted `[thoughtfully]`-style tags, the way
-    the OpenAI path always does — a retry rung for when Gemini appears
+    the per-turn path always does — a retry rung for when Gemini appears
     to be rejecting the request rather than failing to serve it. keep_cues=True
     still drops the *retired* cues: a script on disk may carry one the current
     prompt no longer explains, and an unexplained cue gets read aloud.
@@ -1278,7 +1278,7 @@ def _cloud_access_token() -> str:
     google.auth is imported lazily so the studio path — and the test suite, which
     stubs neither — never load it. A missing or unreadable credential raises a
     RuntimeError naming the fix rather than a bare library error; the canary then
-    reads it as "Gemini unusable this run" and pins OpenAI.
+    reads it as "Gemini unusable this run" and pins Chirp.
     """
     global _cloud_credentials
     try:
@@ -1582,7 +1582,7 @@ def _synthesize_chunk(
             last_error = e
             if isinstance(e, SpendCapError):
                 # Every rung and every model rides the same project. Hand the
-                # section back now and let the per-section OpenAI fallback take
+                # section back now and let the per-section Chirp fallback take
                 # it, rather than spending the budget confirming the cap.
                 print("  ⚠️  Gemini TTS project spend cap reached — no rung reaches past it")
                 break
@@ -1771,7 +1771,7 @@ def canary() -> str | None:
         # Passing on the primary leaves the override clear, so a section that
         # struggles later can still climb to the fallback model — a model change
         # mid-episode keeps the same prebuilt voices, which is a far smaller
-        # break than dropping the show onto OpenAI's. Passing only on the
+        # break than dropping the show onto Chirp's. Passing only on the
         # fallback means the primary is down for this run, so pin the fallback
         # and stop spending attempts on a model already known to be failing.
         set_model_override(None if i == 0 else model)

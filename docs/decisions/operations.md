@@ -199,9 +199,10 @@ email queue, pins the week's anchor, and marks every chosen article as cited, wh
 stops dedup offering them again. On 2026-08-26 all of that was spent for an episode that could
 never air.
 
-OpenAI is the universal fallback, so its health alone answers "can this day ship?" — the common
-path is one ~1-character synthesis, well under a hundredth of a cent. **The configured primary
-is probed only once OpenAI is already walled** (Azure, removed 2026-09-23, was never aborted
+*(Until 2027-01; Chirp is now the only nightly voice and is probed every night, see
+[chirp-tts.md](chirp-tts.md).)* OpenAI was the universal fallback, so its health alone answered "can this day ship?" — the common
+path was one ~1-character synthesis, well under a hundredth of a cent. **The configured primary
+was probed only once OpenAI was already walled** (Azure, removed 2026-09-23, was never aborted
 on: a subscription has no equivalent cheap probe). Skipping a day that Gemini would have rendered is worse than
 the wasted run this exists to prevent, so the abort fires only when nothing left can render.
 
@@ -467,7 +468,7 @@ $3.11; October 1–8: 43 for $1.82) a query costs about $0.041, ~90% of it input
 $5 credit buys ~120 queries a month and the default is **4 a run** (it was 8 until 2026-10-12,
 which at October's pace would have spent the credit by about the 22nd). Every call logs the
 `usage` block Brave returns (`_log_api_call("brave-answers", …)`); refit the limit off a
-measured month the way `_SPEECH_RATE_FITS` was refitted from the sidecars, not off appetite.
+measured month the way `_SPEECH_RATE_FIT` was refitted from the sidecars, not off appetite.
 
 **Backfill runs after curation, not before** (2026-09-27). The 2026-09-26 review flagged the
 12-call body-backfill budget: it ran over up to 40 pre-curation candidates, the airtime cap
@@ -932,7 +933,7 @@ The bespoke show ("Deep Dives") published one long-form debate episode, on 2026-
 
 **What went.** `generate_bespoke.py`, its workflow, its settings (`config/bespoke_config.json`), its debate memory, the three theme cuts only it mixed in (`bespoke-theme-*.mp3`), and the trigger in `seed.py` and `seed-content.yml` that started it once three pending seeds shared a tag. `seed-content.yml` no longer needs `actions: write`.
 
-**The web page went too, the same day and on the producer's word.** `bespoke.html`, its credits block in `config/credits.json`, and its lines in `refresh-html-pages.yml` and `security-audit.yml` are gone. No other page linked to it, and it held the site's only link to the feed. Deleting it from `main` leaves the live copies up (`gh-pages` deploys keep old files, and nothing prunes R2), so `take-down-bespoke-page.yml` removes both, once, when it lands on `main`. Delete that workflow after it has run.
+**The web page went too, the same day and on the producer's word.** `bespoke.html`, its credits block in `config/credits.json`, and its lines in `refresh-html-pages.yml` and `security-audit.yml` are gone. No other page linked to it, and it held the site's only link to the feed. Deleting it from `main` leaves the live copies up (`gh-pages` deploys keep old files, and nothing prunes R2), so `take-down-bespoke-page.yml` removes both, once, when it lands on `main`. It ran on 2026-12-31 and the workflow is deleted.
 
 **What stays, and why.**
 - The March episode for anyone subscribed: `bespoke-feed.xml`, its cover `Deepdives.png`, its audio (on R2 and `gh-pages`, not on `main`), and its script, citations and notes in `podcasts/bespoke/`. The full theme song and its credit lines stay with it.

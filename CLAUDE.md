@@ -28,7 +28,7 @@ The values behind both curators (this show and `super-rss-feed`) are in
 > | 6650–8725 | Feed fetch, roundup curation and sequencing, deep-dive selection | `fetch_podcast_feed`, `_sequence_roundup`, `pick_cariboo_deep_dive`, `select_deep_dive_from_feed` |
 > | 8725–9720 | Phrase ledger, script scoring, citations | `load_phrase_ledger`, `score_script`, `generate_citations_file` |
 > | 9720–10485 | Storyboard and script writing | `storyboard_script`, `apply_storyboard_order`, `generate_podcast_script` |
-> | 10485–11375 | Pacing, segment parsing, per-turn TTS (Chirp, OpenAI) | `parse_script_into_segments`, `generate_tts_for_segment` |
+> | 10485–11375 | Pacing, segment parsing, per-turn TTS (Chirp) | `parse_script_into_segments`, `generate_tts_for_segment` |
 > | 11375–12000 | Meta Moment, territory check | `generate_meta_moment_text`, `scrub_territory_claims` |
 > | 12000–12940 | Audio assembly, R2 | `generate_audio_from_script`, `sync_site_to_r2` |
 > | 12940–13630 | Transcripts, RSS, script file | `generate_podcast_rss_feed`, `save_script_to_file` |
@@ -118,7 +118,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 4. Cluster same-story articles; super-cycle routing (release matured held articles, hold off-theme ones for their day); select roundup stories and deep-dive articles
 5. Claude storyboards the roundup and deep dive (`storyboard_script`), writes the two-host script to that plan, then polishes it (a discarded polish airs the draft and `degrade()`s `script/polish`; the outcome is `episode.models.polish`). Length rules: `.claude/rules/operations.md`. Then `check_claims` matches every roundup and deep-dive figure, date, name and quote to its source (`claim_check.py`, `.claude/rules/curation.md`)
 6. Write citations JSON and every memory/state file; save the script to `podcasts/podcast_script_{date}_{theme}.txt` — **end of the script stage**; the workflow commits here
-7. Google Chirp 3 HD renders each speaker turn (OpenAI is the fallback until it shuts down 2027-01-06)
+7. Google Chirp 3 HD renders each speaker turn. It has no backup voice: if it fails, no audio is made, the run goes red, and the next run renders the saved script
 8. pydub assembles: cold open (before the music) → intro → welcome → interval → news roundup → interval → deep dive → outro
 9. Transcript + RSS entry, commit, deploy to `gh-pages`
 10. After everything has shipped, the listening check transcribes the cold open and weather and compares them with the script (`listening_check.py`), for the nightly review
@@ -145,7 +145,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 |------|---------|
 | 75 | `EXIT_BUDGET_EXHAUSTED` — Anthropic usage limit; skip the day as a warning (it lifts itself) |
 | 76 | `EXIT_NO_ARTICLES` — upstream feed gave nothing usable; skip as a warning |
-| 77 | `EXIT_RENDER_FAILED` — no audio; the run goes red |
+| 77 | `EXIT_RENDER_FAILED` — no audio, or the preflight found that no voice can render; the run goes red |
 | 78 | `EXIT_PUBLISH_DEGRADED` — audio is safe, a publish surface failed |
 | 79 | `EXIT_CREDITS_EXHAUSTED` — a provider is out of credits; the run goes **red**, because only a human can top it up |
 

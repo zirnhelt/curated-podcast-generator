@@ -23,11 +23,9 @@ producer over Kore/Charon from a full deep dive: "not a perfect replacement but 
   text, and accepted both. The 2026-12-30 deep dive was 54 turns in 54 calls, so chunking is not
   the cause and a larger `TTS_SEGMENT_MAX_CHARS` would not help. The structural fix is a
   dialogue model.
-- **No style direction.** `voice_instructions` is not sent; only `speakingRate` is, from the
+- **No style direction.** Chirp takes none; only `speakingRate` is sent, from the
   host's `speed` (Casey's 1.1x works).
-- **After 2027-01-06 there is no fallback.** Until then a failed canary pins the episode to
-  OpenAI, and a failed turn moves the rest of it there. Afterwards the episode is lost until the
-  recover stage re-renders it.
+- **There is no backup voice.** See "When Chirp fails" below.
 - **"B.C.'s" came out as "B C ess"** (2026-12-31, the first Chirp episode, producer's ear). The
   period before the apostrophe appears to end the initialism, so the pronunciation table sends
   "BC's". Plain "B.C." is unchanged, and so are scripts and transcripts.
@@ -38,9 +36,37 @@ producer over Kore/Charon from a full deep dive: "not a perfect replacement but 
   written to a file before the **script** stage so the preflight can use it. Until this change
   the script stage had no TTS credentials at all, so `_check_tts_budget` returned early every
   night in CI.
-- The preflight stops the day before any spend only when **every** provider refuses outright
+- The preflight stops the day before any spend only when Chirp refuses outright
   (`_tts_refusal`: a money wall, or 400/401/403/404). A timeout or 5xx continues.
 - Audio is requested as LINEAR16 and encoded to MP3 here, because the API's own MP3 is 32 kbps.
+
+## When Chirp fails (the OpenAI backup removed, 2027-01)
+
+Until 2027-01-06 a failed canary or turn moved the episode to OpenAI's `tts-1`. That model is gone,
+and so is the code. OpenAI itself stays, for the listening check and the outside grader.
+
+**No audio, a red run, and the same script again an hour later.** The script is committed before the
+render, so a failed render costs only the render: the 2:05, 3:05 and 4:05 AM runs reuse it, and the
+recover stage tries again for three days. An episode an hour late beats one with a hole in it.
+
+- **Retries.** Four, waiting 2, 4, 8 and 16 s, on 429, 5xx, timeouts and dropped connections (it was
+  two, over 3 s, with 500 and 504 not retried, when OpenAI stood behind it).
+- **Not the TTS-only path.** That path exists for bugs in the music assembly. On a voice failure it
+  would re-voice the whole script on the provider that just failed, and if Chirp had recovered it
+  would ship an episode with no music and no spoken credits.
+- **Not cutting the turn.** A turn that comes back silent is cut, because Chirp answered and the
+  words are lost either way. A turn Chirp *refuses* (a 400 on that text) is not: the hosts answer each
+  other, and the cut could remove the half of a claim that made it fair. The cost is that one refused
+  line fails every retry and the day has no episode until someone edits the script. No such refusal
+  has been seen. Open to the producer to change.
+- **The credits line.** If only the spoken credits fail, the episode ships without them and says so
+  (`render/credits`), as it always has.
+- **No key.** An empty `GEMINI_TTS_CLOUD_SA_KEY` used to warn and carry on. It now stops the run at the
+  auth step, before anything is spent.
+- **Billing.** Google's "requires billing to be enabled" counts as a money wall, so it exits 79.
+
+Measured before the change: the 2027-01-01 episode was Chirp throughout, 89 Chirp calls, no error
+retried, and no OpenAI voice call.
 
 ## Listening check (2026-12-31)
 
@@ -69,5 +95,5 @@ compared with the script, on two parts only: the cold open and the weather.
 
 Measured 2026-12-30 with TTS Eval on one episode: 337 ms/word − 57 ms (deep dive, 52 takes) and
 410 ms/word − 1748 ms (news, 25 takes). tts-1's `369 / 642` falls between the two, so the
-`chirp3-hd` row of `_SPEECH_RATE_FITS` uses it. Provisional: refit from the sidecars after about
+`_SPEECH_RATE_FIT` uses it. Provisional: refit from the sidecars after about
 ten episodes. Chirp ran about 4-5% longer than tts-1 on the news and the deep dive.

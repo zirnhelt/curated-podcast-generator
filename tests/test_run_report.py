@@ -155,23 +155,17 @@ class TestProviderFallbackIsReported:
         self, tmp_path, monkeypatch
     ):
         out = tmp_path / "podcast_audio_2026-08-02_science.mp3"
-        calls = []
-
         real = pg.generate_audio_tts_only
 
-        def fake_openai_client():
-            return object()
-
-        def tts_only(script, output_filename, _force_openai=False):
-            calls.append(_force_openai)
-            if not _force_openai:
-                # Exercise the real handler's fallback branch.
-                return real(script, output_filename, _force_openai=False)
+        def tts_only(script, output_filename):
+            if pg.get_active_tts_provider() == "gemini":
+                return real(script, output_filename)  # the real handler's fallback branch
             out.write_bytes(b"mp3")
             return str(out)
 
-        monkeypatch.setattr(pg, "get_openai_client", fake_openai_client)
-        monkeypatch.setattr(pg, "get_active_tts_provider", lambda: "gemini")
+        monkeypatch.setattr(pg, "USE_GEMINI_TTS", True)
+        monkeypatch.setattr(pg, "_tts_provider_used", None)
+        monkeypatch.setattr(pg, "chirp_available", lambda: True)
         monkeypatch.setattr(pg, "gemini_available", lambda: True)
         monkeypatch.setattr(pg, "parse_script_into_segments",
                             lambda s: (_ for _ in ()).throw(RuntimeError("gemini 500")))
@@ -180,6 +174,7 @@ class TestProviderFallbackIsReported:
         result = tts_only("Riley: hi", str(out))
 
         assert result == str(out), "the episode must still ship"
+        assert pg.get_active_tts_provider() == "chirp"
         names = [r["name"] for r in pg._RUN_SEGMENTS]
         assert "render/tts-provider-fallback" in names
         assert all(r["status"] == "degraded" for r in pg._RUN_SEGMENTS)

@@ -138,7 +138,7 @@ Go to **Settings → Secrets and variables → Actions**.
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude API key (script, storyboard, polish, fact-check) |
 | `GEMINI_TTS_CLOUD_SA_KEY` | Google Cloud service-account key with the Text-to-Speech API enabled (the nightly voices) |
-| `OPENAI_API_KEY` | OpenAI API key (fallback TTS until OpenAI retires it 2027-01-06; the listening check and the outside grader) |
+| `OPENAI_API_KEY` | OpenAI API key (the listening check and the outside grader; no voices) |
 
 **Optional — research and enrichment**
 
@@ -392,7 +392,7 @@ The weekly script review (`periodic-review.yml`) runs Sundays.
 
 - **Claude:** the September 2026 baseline was $31.21 a month at list price across both API keys (the show plus the sibling feed's scoring), roughly $1 a day. The script writer runs on Haiku 5.5, and storyboard and polish run on Sonnet 5.5. Current prices and the model routing are in [`.claude/rules/api-cost.md`](.claude/rules/api-cost.md).
 - **Google Chirp 3 HD:** free up to 1M characters a month; the show uses about 640K.
-- **OpenAI TTS (fallback):** not measured in this repo. Check your OpenAI usage dashboard for the current figure.
+- **OpenAI:** about a cent a night, for the listening check and the outside grader.
 - **Cohere (optional):** well under $0.01 a day at typical volumes.
 
 ---
