@@ -724,5 +724,26 @@
     "date": "2026-12-31",
     "focus": "guardians-stewardship",
     "focus_name": "Guardians & Land Stewardship"
+  },
+  "2027-01-01": {
+    "timestamp": 1798791296.551509,
+    "topics": [
+      "[My Cariboo Now] Scout Island continues to attract a number ",
+      "[Quesnel Cariboo Observer] \u2018Vile\u2019: B.C. Green Leader Lowan t",
+      "[Williams Lake Tribune] Parts of B.C. coast under Orange and",
+      "[Williams Lake Tribune] University of Victoria satellite to ",
+      "[Outside Online] Oregon\u2019s Backcountry Has a Trash Problem. T",
+      "[thehindu.com] Floods kill 115 in Congo capital after days o",
+      "[Wildfire Today] \u2018Rapid\u2019 wildfire kills 4 Canadian military ",
+      "[journaldemontreal.com] Record-strength El Ni\u00f1o rains kill 1"
+    ],
+    "themes": [
+      "rural development",
+      "environmental impact",
+      "Indigenous tech"
+    ],
+    "date": "2027-01-01",
+    "focus": "wildfire-resilience",
+    "focus_name": "Wildfire & Climate Resilience"
   }
 }
