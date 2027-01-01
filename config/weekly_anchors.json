@@ -64,6 +64,7 @@
     }
   ],
   "pins": {
-    "2026-W53": {"case": "quesnel-fireSmart-funding", "lens": "money"}
+    "2026-W53": {"case": "quesnel-fireSmart-funding", "lens": "money"},
+    "2027-W01": {"case": "dripa-repeal-supreme-court", "lens": "clock"}
   }
 }
