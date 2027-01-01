@@ -6,6 +6,7 @@ All text content loaded from config/ directory for easy updates.
 """
 
 import argparse
+import bisect
 import difflib
 import io
 import ipaddress
@@ -1679,6 +1680,13 @@ HOLD_PROTECT_TOP_FRAC = 0.10
 # scored before a ranking over it says anything at all.
 HOLD_RANK_MIN_THEME_RAW = HOLD_MIN_THEME_RAW // 2
 HOLD_RANK_MIN_COVERAGE = 0.5
+# A non-local, non-urgent story that the feed scores at least this raw fit against
+# an upcoming topical day's charter, and HOLD_BETTER_DAY_RATIO times today's, waits
+# for that day whatever its keywords say (`_better_day`; the producer, 2027-01-01).
+# December's replay: four of the last week's aired stories, two of them the week's
+# best Indigenous Lands stories, aired on other days.
+HOLD_BETTER_DAY_MIN_RAW = 60
+HOLD_BETTER_DAY_RATIO = 2
 # Below this many on-theme articles from the feed, a themed episode is already
 # rationing before any ranking runs: the deep dive wants 3 and the roundup's
 # theme block wants ROUNDUP_THEME_FLOOR. Set at the sum, since those are the two
@@ -6094,7 +6102,7 @@ def _theme_fit_raw(article: dict) -> int:
     return raw if isinstance(raw, int) else 0
 
 
-def _relabel_for_day(article: dict, theme_name: str) -> dict:
+def _relabel_for_day(article: dict, theme_name: str, day: str = "") -> dict:
     """Recompute a released article's theme labels against the day it lands on.
 
     `_keyword_matches`, `_is_bonus`, `_theme_score` and `_theme_score_raw` are
@@ -6116,9 +6124,11 @@ def _relabel_for_day(article: dict, theme_name: str) -> dict:
     roundup aired fifteen stories with an empty theme block.
 
     Strict keywords, not `_build_theme_keywords`: this gates a decision.
-    The stale scores are dropped rather than rewritten — there is no charter
-    judgment for today's theme to replace them with, and a wrong number that
-    looks authoritative is worse than no number.
+    The stale scores are dropped rather than rewritten — a wrong number that
+    looks authoritative is worse than no number. A story held for its charter
+    fit (`_better_day`) passes `day`: the feed's `_theme_scores_raw[day]` is a
+    real judgment for the landing day, so it becomes `_theme_score_raw`, and the
+    router ranks it against today's pool for the percentile.
     """
     title = re.sub(r'^\W*\[[^\]]*\]\s*', '', article.get('title', ''))
     text = f"{title} {article.get('summary', '')} {article.get('_excerpt', '')}".lower()
@@ -6127,11 +6137,37 @@ def _relabel_for_day(article: dict, theme_name: str) -> dict:
     article['_keyword_matches'] = max(0, hits - anti)
     article['_is_bonus'] = article['_keyword_matches'] == 0
     article.pop('_theme_score', None)
-    article.pop('_theme_score_raw', None)
+    day_raw = (article.get('_theme_scores_raw') or {}).get(day) if day else None
+    if isinstance(day_raw, int):
+        article['_theme_score_raw'] = day_raw
+    else:
+        article.pop('_theme_score_raw', None)
     # A cluster label numbers one run's clustering ("cluster-1" restarts every call):
     # carried into today's run it names an unrelated story of today's.
     article.pop('_topic_cluster', None)
     return article
+
+
+def _better_day(article: dict, today_name: str, day_slots: list) -> tuple | None:
+    """The upcoming topical day whose charter fits this story far better than today's.
+
+    Reads the feed's `_theme_scores_raw` (day name -> raw fit). `day_slots` holds
+    (date, target) for the first of each other topical weekday within
+    HOLD_MAX_DAYS. Returns (date, target, raw there) for the best fit that clears
+    HOLD_BETTER_DAY_MIN_RAW and HOLD_BETTER_DAY_RATIO times today's, else None.
+    """
+    scores = article.get('_theme_scores_raw')
+    if not isinstance(scores, dict):
+        return None
+    own = scores.get(today_name)
+    today_raw = max(_theme_fit_raw(article), own if isinstance(own, int) else 0)
+    bar = max(HOLD_BETTER_DAY_MIN_RAW, HOLD_BETTER_DAY_RATIO * today_raw)
+    best = None
+    for slot_date, target in day_slots:
+        raw = scores.get(DAY_NAMES[slot_date.weekday()])
+        if isinstance(raw, int) and raw >= bar and (best is None or raw > best[2]):
+            best = (slot_date, target, raw)
+    return best
 
 
 def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_theme,
@@ -6169,7 +6205,12 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
     Returns (theme_articles, bonus_articles).
     """
     today_iso = today_date.isoformat()
+    today_name = DAY_NAMES[today_date.weekday()]
     holding = _load_article_holding(today_date)
+    # Today's feed raws, for ranking a released story's restored fit the way the
+    # feed ranks its own (ties share the lower rank, upstream `percentile_ranks`).
+    feed_raws = sorted(a['_theme_score_raw'] for a in theme_articles + bonus_articles
+                       if isinstance(a.get('_theme_score_raw'), int))
 
     # --- Release matured holds into today's pool ---------------------------
     released = []
@@ -6203,11 +6244,16 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
         # Labels travel with the article and describe the day it was held on,
         # not the day it lands on. Nothing re-derived them until 2026-09-17, so
         # a story imported FOR today arrived pre-stamped as off-theme.
-        _relabel_for_day(article, today_theme)
+        # Held for its charter fit: it lands with the feed's score for this day.
+        _relabel_for_day(article, today_theme, today_name if entry.get('charter_fit') else "")
         article['_held_from'] = entry.get('held_date', '')
         released.append(article)
         print(f"  📤 Released from holding (held {article['_held_from']}, "
               f"kw={article['_keyword_matches']}): {article.get('title', '')[:60]}")
+    for article in released:
+        if isinstance(article.get('_theme_score_raw'), int) and feed_raws:
+            below = bisect.bisect_left(feed_raws, article['_theme_score_raw'])
+            article['_theme_score'] = round(below / len(feed_raws) * 100)
     theme_articles = released + theme_articles
 
     # --- Hold / divert off-theme articles matching an upcoming day ---------
@@ -6220,6 +6266,7 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
     # but only reaches a Tuesday slot on the weeks the rotation happens to be
     # on Forestry, so the 2026-08-17 lumber-tariffs piece had no home to go to.
     slot_keywords = []
+    better_slots: list = []  # (date, target): the next of each other topical weekday
     for slot_date, _wd, slot_theme, slot_focus in get_upcoming_day_slots(
             today_date, horizon_days=28):
         # A geographic day is never a routing target. Its identity is WHERE a
@@ -6238,6 +6285,10 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
         # the focus when the rotation supplied one, else the plain daily theme.
         target = slot_focus or {'slug': _theme_slug(slot_theme), 'name': slot_theme}
         slot_keywords.append((slot_date, target, keywords))
+        if ((slot_date - today_date).days <= HOLD_MAX_DAYS
+                and slot_date.weekday() != today_date.weekday()
+                and slot_date.weekday() not in {d.weekday() for d, _ in better_slots}):
+            better_slots.append((slot_date, target))
 
     # Strict keywords, not `_build_theme_keywords`: the description prose put
     # 'that', 'shape', 'everyday' and 'life' in Saturday's list, so almost
@@ -6296,6 +6347,13 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
         # municipal life either, since most of what it counted was place names
         # and the word 'local'.
         off_subject = _keyword_hit_count(text, today_subject_keywords) <= 1
+        # A far better fit elsewhere outranks today's keywords and today's charter
+        # keep. Topical days only, like the December replay; never a local story,
+        # a held or recalled one, or a producer's seed.
+        better = (None if (is_local or not url or _is_geographic_theme(today_theme)
+                           or a.get('_held_from') or a.get('_recalled_from')
+                           or a.get('_seed_id'))
+                  else _better_day(a, today_name, better_slots))
         if is_local or _is_geographic_theme(today_theme):
             weak_today = off_subject
         else:
@@ -6319,7 +6377,9 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
         #     charter puts nothing above the floor.
         # Both are provisional and both log, so they can be refitted off a
         # measured month rather than off appetite.
-        if weak_today and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW:
+        if better:
+            pass
+        elif weak_today and _theme_fit_raw(a) >= HOLD_MIN_THEME_RAW:
             weak_today = False
             print(f"  🧭 Kept for today on charter fit (raw={_theme_fit_raw(a)} "
                   f">= {HOLD_MIN_THEME_RAW}, 0 keyword hits): {a.get('title', '')[:56]}")
@@ -6349,16 +6409,21 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
             recall_count += 1
             print(f"  🗳️  Airing today, booked back for {recall_date.isoformat()} "
                   f"({event_focus.get('name', '')}): {a.get('title', '')[:60]}")
-        if (not url or a.get('_held_from') or a.get('_recalled_from')
-                or a.get('_seed_id') or on_todays_focus or belongs_to_today):
+        if not better and (not url or a.get('_held_from') or a.get('_recalled_from')
+                           or a.get('_seed_id') or on_todays_focus or belongs_to_today):
             kept_bucket.append(a)
             continue
-        matches = [(sd, t) for sd, t, kws in slot_keywords
-                   if _keyword_hit_count(text, kws) >= HOLD_MIN_FOCUS_HITS]
-        if not matches:
-            kept_bucket.append(a)
-            continue
-        target_date, target_focus = matches[0]
+        if better:
+            target_date, target_focus, there = better
+            print(f"  🧭 Fits {target_focus['name']} far better (raw {there} there, "
+                  f"{_theme_fit_raw(a)} today): {a.get('title', '')[:56]}")
+        else:
+            matches = [(sd, t) for sd, t, kws in slot_keywords
+                       if _keyword_hit_count(text, kws) >= HOLD_MIN_FOCUS_HITS]
+            if not matches:
+                kept_bucket.append(a)
+                continue
+            target_date, target_focus = matches[0]
         boosted = a.get('_boosted_score', a.get('ai_score', 0))
         entry = {
             'article': a,
@@ -6367,6 +6432,7 @@ def route_articles_for_focus(theme_articles, bonus_articles, today_date, today_t
             'target_weekday': target_date.weekday(),
             'target_focus_slug': target_focus['slug'],
             'target_focus_name': target_focus['name'],
+            **({'charter_fit': better[2]} if better else {}),
         }
         if is_local:
             # Never held — local news is the most time-sensitive material in the
@@ -7618,7 +7684,7 @@ def _assert_feed_fresh(items: list, feed_url: str) -> None:
 FEED_CONTRACT_ITEM_FIELDS = (
     "id", "url", "title", "summary", "date_published", "authors", "ai_score",
     "_excerpt", "_is_bonus", "_keyword_matches", "_theme_score", "_theme_score_raw",
-    "_kite_sources", "_kite_context", "_niche",
+    "_theme_scores_raw", "_kite_sources", "_kite_context", "_niche",
 )
 FEED_CONTRACT_FEED_FIELDS = ("theme", "theme_description")  # under `_podcast`
 
