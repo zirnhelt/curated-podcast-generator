@@ -1,0 +1,38 @@
+{
+  "_comment": "Sunday Meta Moments written ahead and approved for air by the producer, keyed by air date (a Sunday). On that date the turns air word for word in place of the generated segment; {next} becomes the name of the segment that follows, and a turn with if_ipa_names airs only when pronunciations.json gives exactly that many names their exact sounds. A date that isn't here, or a brief that fails its checks, gets the usual segment. `facts` is the whole list of what the dialogue may claim: a name outside it is refused. Say a hope as a hope. See docs/decisions/editorial-voice.md.",
+  "briefs": {
+    "2027-01-03": {
+      "facts": [
+        "Changed: both hosts moved from OpenAI voices to the Chirp voices from Google, first aired Thursday, December 31, 2026",
+        "Changed: Riley's voice sits one semitone lower, first aired Saturday, January 2, 2027",
+        "Reason: the producer found Riley a touch sing-song in the first Chirp episode",
+        "Reason: OpenAI shuts down the old voices on Wednesday, January 6, 2027",
+        "Changed: nine local names, Quesnel, Nazko and Secwépemc among them, go to the voice with their exact sounds, each from a published source",
+        "Limit: the show's Chirp voices take English sounds only, and the community a name belongs to has the final say on it",
+        "Changed: if Chirp fails, Kokoro, a free backup with its own two voices, reads the whole episode on the machine that builds the show",
+        "Hope: names said with more care",
+        "Hope: a less sing-song Riley",
+        "Hope: fewer missed shows"
+      ],
+      "turns": [
+        {"host": "riley", "text": "Quick meta moment before we move on. If Casey and I have sounded different since Thursday, it isn't your speaker. We both have new voices."},
+        {"host": "casey", "text": "News to me. From in here, I'd swear I always sounded like this."},
+        {"host": "riley", "text": "Same. The old voices came from OpenAI, and OpenAI shuts them down this Wednesday. So the team moved us both to a set from Google called Chirp."},
+        {"host": "casey", "text": "I'm the skeptic on this show, and my voice now comes from something called Chirp. Go on."},
+        {"host": "riley", "text": "I got one more adjustment. In that first episode I came out a touch sing-song, so since Saturday I've been a semitone lower, one key down on a piano. The hope is that I can read you a road report without it turning into a lullaby."},
+        {"host": "casey", "text": "Did it work?"},
+        {"host": "riley", "text": "I can't tell you. The Riley who'd know the difference is the one they changed."},
+        {"host": "casey", "text": "Then what about the names? I care more about how we say those than about either of us.", "if_ipa_names": 9},
+        {"host": "riley", "text": "Nine local names now go to the voice with their exact sounds spelled out, taken from published sources. Quesnel, Nazko and Secwépemc are three of them. The hope is that we say them with more care.", "if_ipa_names": 9},
+        {"host": "casey", "text": "More care, and still not perfect. These voices only work in English sounds, and some of these names have sounds English doesn't.", "if_ipa_names": 9},
+        {"host": "riley", "text": "So we'll get closer and still miss some. The community a name belongs to has the final say on it, over us and over any guide.", "if_ipa_names": 9},
+        {"host": "casey", "text": "And when Chirp goes down? It runs on somebody else's computers, and those have bad nights."},
+        {"host": "riley", "text": "Then a free backup called Kokoro reads the whole show, on the same machine that puts it together. The hope is fewer mornings when you go looking for an episode and there isn't one."},
+        {"host": "casey", "text": "It has its own two voices, though. So if we both turn up one day sounding like strangers, you'll know why."},
+        {"host": "riley", "text": "So far this is mostly hope. These voices are days old, and you'll hear what's off before we do."},
+        {"host": "casey", "text": "So tell us. If we say a name wrong, yours or your town's, write to feedback at cariboo signals dot c-a. I won't remember ever saying it the old way, but I'll take the correction."},
+        {"host": "riley", "text": "Put it in writing, so one of us remembers. On to the {next}."}
+      ]
+    }
+  }
+}

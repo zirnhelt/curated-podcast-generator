@@ -66,6 +66,8 @@ from config_loader import (
     load_bespoke_hosts,
     load_super_cycles_config,
     load_ai_tells_config,
+    load_meta_moment_briefs,
+    ipa_name_count,
     format_static_tell_block,
     get_chirp_voice_for_host,
     get_kokoro_voice_for_host,
@@ -15380,6 +15382,46 @@ def generate_meta_moment_text(changelog: str, seams: "dict | None" = None) -> st
     return ""
 
 
+def meta_moment_from_brief(air_date: str, seams: "dict | None" = None) -> str:
+    """The Meta Moment the producer approved for `air_date`, word for word, or ''.
+
+    Commit subjects can't carry a reason or a hope, and the generated segment may
+    air neither. A brief can, because it is written and checked ahead and the producer
+    approved it for air: no model rewrites it, so what airs is what was approved. Only the name of the
+    next segment is filled in, and a turn with `if_ipa_names` is left out unless
+    pronunciations.json holds exactly that many exact sounds. Any fault falls back
+    to the generated segment: a one-off may never cost the Sunday its own.
+    """
+    try:
+        brief = load_meta_moment_briefs().get(air_date)
+        if brief is None:
+            return ""
+        ipa_names = ipa_name_count()
+        turns = [t for t in brief["turns"] if t.get("if_ipa_names") in (None, ipa_names)]
+        if not turns or any(t["host"] not in ("riley", "casey") or not t["text"].strip()
+                            for t in turns):
+            raise ValueError("a turn is missing, empty or not a host's")
+        dialogue = "\n\n".join(f"**{t['host'].upper()}:** {t['text'].strip()}" for t in turns)
+        unknown = _meta_moment_unknown_names(dialogue, "\n".join(brief["facts"]))
+        if unknown:
+            raise ValueError(f"it names {', '.join(unknown[:5])}, absent from its facts")
+    except Exception as exc:
+        degrade("script/meta-moment/brief",
+                f"the brief for {air_date} can't air ({type(exc).__name__}: {exc}) — the "
+                "segment is generated from the week's commits instead")
+        return ""
+    print(f"   🔁 Meta Moment: airing the producer's brief for {air_date} ({len(turns)} turns)")
+    return "**META MOMENT**\n" + dialogue.replace(
+        "{next}", (seams or {}).get("next") or "rest of the show")
+
+
+def sunday_meta_moment(script: str, air_date: str) -> str:
+    """Sunday's Meta Moment block: the producer's brief for the date, else the week's commits."""
+    seams = _meta_moment_seams(script)
+    return (meta_moment_from_brief(air_date, seams)
+            or generate_meta_moment_text(get_weekly_changelog(), seams=seams))
+
+
 def _splice_meta_moment(script: str, block: str) -> "str | None":
     """The script with `block` ahead of the community spotlight — or ahead of the
     deep dive when a day ships without one — or None when it has neither. A
@@ -18186,8 +18228,7 @@ def run_script_stage() -> tuple[str, str] | None:
 
             # Sunday: "Meta Moment" — light recap of the week's tweaks to the show itself
             if today_weekday == 6:
-                meta_text = generate_meta_moment_text(get_weekly_changelog(),
-                                                      seams=_meta_moment_seams(script))
+                meta_text = sunday_meta_moment(script, date_key)
                 spliced = _splice_meta_moment(script, meta_text) if meta_text else None
                 if spliced:
                     script = spliced

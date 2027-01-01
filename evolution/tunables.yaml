@@ -45,6 +45,7 @@ forbidden_paths:
   - "config/hosts.json"
   - "config/indigenous_nations.json"
   - "config/interests.txt"
+  - "config/meta_moment_briefs.json"
   - "config/notable_dates.json"
   - "config/prompts.json"
   - "config/pronunciations.json"

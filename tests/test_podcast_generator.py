@@ -11243,3 +11243,164 @@ class TestDailyWorkflowIdempotency:
         assert run.returncode == 0, run.stderr
         assert ("PROCEEDED" not in run.stdout) is skips
         assert ("generated=false" in (tmp_path / "out").read_text()) is skips
+
+
+class TestMetaMomentBrief:
+    """2027-01-03: the producer asked for a Meta Moment on the week's voice changes,
+    "the why and the hoped-for benefits". Commit subjects carry neither, so one
+    Sunday can air dialogue the producer approved, word for word, from
+    config/meta_moment_briefs.json. Every other Sunday is untouched."""
+
+    _DATE = "2027-01-03"
+    _BRIEF = {
+        "facts": ["The hosts now use the Chirp voices from Google"],
+        "turns": [
+            {"host": "riley", "text": "Quick meta moment before we move on. We have new voices."},
+            {"host": "casey", "text": "So I hear."},
+            {"host": "riley", "text": "Nine names have exact sounds.", "if_ipa_names": 9},
+            {"host": "casey", "text": "Closer, never perfect.", "if_ipa_names": 9},
+            {"host": "riley", "text": "They come from Google, and they are called Chirp."},
+            {"host": "casey", "text": "On to the {next}."},
+        ],
+    }
+
+    @pytest.fixture
+    def rows(self, monkeypatch):
+        import podcast_generator as pg
+        recorded = []
+        monkeypatch.setattr(pg, "degrade", lambda name, detail: recorded.append((name, detail)))
+        return recorded
+
+    def _serve(self, monkeypatch, brief, ipa=0, date=_DATE):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "load_meta_moment_briefs", lambda: {date: brief})
+        monkeypatch.setattr(pg, "ipa_name_count", lambda: ipa)
+
+    def test_airs_the_approved_words_exactly(self, monkeypatch, rows):
+        import podcast_generator as pg
+        self._serve(monkeypatch, self._BRIEF, ipa=9)
+        assert pg.meta_moment_from_brief(self._DATE, {"next": "deep dive"}) == (
+            "**META MOMENT**\n"
+            "**RILEY:** Quick meta moment before we move on. We have new voices.\n\n"
+            "**CASEY:** So I hear.\n\n"
+            "**RILEY:** Nine names have exact sounds.\n\n"
+            "**CASEY:** Closer, never perfect.\n\n"
+            "**RILEY:** They come from Google, and they are called Chirp.\n\n"
+            "**CASEY:** On to the deep dive.")
+        assert rows == []
+
+    @pytest.mark.parametrize("ipa", [0, 8, 10])
+    def test_names_part_airs_only_when_the_table_holds_that_many(self, monkeypatch, rows, ipa):
+        import podcast_generator as pg
+        self._serve(monkeypatch, self._BRIEF, ipa=ipa)
+        block = pg.meta_moment_from_brief(self._DATE, {"next": "community spotlight"})
+        assert "Nine" not in block and "Closer" not in block
+        assert block.endswith("**CASEY:** On to the community spotlight.")
+        assert rows == []
+
+    def test_no_seam_hands_to_the_rest_of_the_show(self, monkeypatch, rows):
+        import podcast_generator as pg
+        self._serve(monkeypatch, self._BRIEF)
+        assert pg.meta_moment_from_brief(self._DATE, {}).endswith("On to the rest of the show.")
+
+    def test_any_other_date_does_nothing(self, monkeypatch, rows):
+        import podcast_generator as pg
+        self._serve(monkeypatch, self._BRIEF)
+        assert pg.meta_moment_from_brief("2027-01-10", {}) == ""
+        assert rows == []
+
+    @pytest.mark.parametrize("broken", [
+        {"facts": ["x"]},
+        {"facts": ["x"], "turns": []},
+        {"facts": ["x"], "turns": [{"host": "riley", "text": " "}]},
+        {"facts": ["x"], "turns": [{"host": "narrator", "text": "Hello."}]},
+        {"turns": _BRIEF["turns"]},
+        ["not", "a", "brief"],
+    ])
+    def test_a_broken_brief_falls_back_and_says_so(self, monkeypatch, rows, broken):
+        import podcast_generator as pg
+        self._serve(monkeypatch, broken)
+        assert pg.meta_moment_from_brief(self._DATE, {}) == ""
+        assert [name for name, _ in rows] == ["script/meta-moment/brief"]
+
+    def test_an_unreadable_file_falls_back_and_says_so(self, monkeypatch, rows):
+        import podcast_generator as pg
+
+        def unreadable():
+            raise ValueError("bad json")
+        monkeypatch.setattr(pg, "load_meta_moment_briefs", unreadable)
+        assert pg.meta_moment_from_brief(self._DATE, {}) == ""
+        assert [name for name, _ in rows] == ["script/meta-moment/brief"]
+
+    def test_a_name_outside_the_facts_is_refused(self, monkeypatch, rows):
+        import podcast_generator as pg
+        brief = {"facts": ["The hosts have new voices"], "turns": self._BRIEF["turns"]}
+        self._serve(monkeypatch, brief)
+        assert pg.meta_moment_from_brief(self._DATE, {}) == ""
+        assert "Chirp" in rows[0][1] and "Google" in rows[0][1]
+
+    def test_a_brief_spares_the_model_call_and_a_dateless_sunday_makes_it(self, monkeypatch, rows):
+        import podcast_generator as pg
+        calls = []
+        monkeypatch.setattr(pg, "get_weekly_changelog", lambda: "- A change")
+        monkeypatch.setattr(pg, "generate_meta_moment_text",
+                            lambda log, seams=None: calls.append((log, seams)) or "GENERATED")
+        script = ("**NEWS ROUNDUP**\n**RILEY:** One story.\n\n"
+                  "**COMMUNITY SPOTLIGHT**\n**CASEY:** A group.")
+        self._serve(monkeypatch, self._BRIEF)
+        assert "We have new voices" in pg.sunday_meta_moment(script, self._DATE)
+        assert calls == []
+        assert pg.sunday_meta_moment(script, "2027-01-10") == "GENERATED"
+        assert calls == [("- A change", pg._meta_moment_seams(script))]
+
+    def test_a_broken_brief_still_gets_the_usual_segment(self, monkeypatch, rows):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "get_weekly_changelog", lambda: "- A change")
+        monkeypatch.setattr(pg, "generate_meta_moment_text", lambda log, seams=None: "GENERATED")
+        self._serve(monkeypatch, {"facts": ["x"], "turns": []})
+        assert pg.sunday_meta_moment("**DEEP DIVE**\n**RILEY:** Hi.", self._DATE) == "GENERATED"
+
+
+def _brief_cases():
+    from config_loader import load_meta_moment_briefs
+    return [(date, ipa) for date in load_meta_moment_briefs() for ipa in (0, 9)]
+
+
+class TestShippedMetaMomentBriefs:
+    """What config/meta_moment_briefs.json holds airs unread by any model or
+    later check, so the checks every other line of the show gets run here."""
+
+    @pytest.fixture(params=_brief_cases(), ids=str)
+    def block(self, request, monkeypatch):
+        import podcast_generator as pg
+        date, ipa = request.param
+        rows = []
+        monkeypatch.setattr(pg, "ipa_name_count", lambda: ipa)
+        monkeypatch.setattr(pg, "degrade", lambda *a: rows.append(a))
+        text = pg.meta_moment_from_brief(date, {"next": "community spotlight"})
+        assert rows == [] and text
+        return text
+
+    def test_every_date_is_a_sunday(self):
+        from datetime import date
+        from config_loader import load_meta_moment_briefs
+        assert all(date.fromisoformat(d).weekday() == 6 for d in load_meta_moment_briefs())
+
+    def test_it_parses_as_an_alternating_dialogue(self, block):
+        script = f"{block}\n\n**COMMUNITY SPOTLIGHT**\n**CASEY:** A group.\n"
+        turns = parse_script_into_segments(script)["meta_moment"]
+        speakers = [t["speaker"] for t in turns]
+        assert speakers[0] == "riley"
+        assert all(a != b for a, b in zip(speakers, speakers[1:]))
+        assert "community spotlight" in turns[-1]["text"]
+
+    def test_it_carries_no_ai_tell(self, block):
+        import podcast_generator as pg
+        assert pg.find_hard_banned(block) == []
+        score = pg.score_script(block)
+        assert {k: v for k, v in score["pattern_hits"].items() if v} == {}
+
+    def test_the_voice_can_say_every_name(self, block):
+        import podcast_generator as pg
+        assert pg.unaliased_indigenous_names(block) == []
+        assert not re.search(r"\d", block)
