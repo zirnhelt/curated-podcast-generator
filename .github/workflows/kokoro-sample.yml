@@ -22,7 +22,7 @@ jobs:
       - name: Install Kokoro
         run: |
           s=$SECONDS
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q kokoro==0.9.4 soundfile
           python -c "import spacy.cli; spacy.cli.download('en_core_web_sm')"
           (lscpu | grep 'Model name'; echo "cores $(nproc)"; echo "install $((SECONDS-s))s") | tee out/${{ matrix.part }}.txt
@@ -48,4 +48,4 @@ jobs:
         run: |
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
           git add out && git commit -m "Results: ${{ matrix.part }}"
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          for i in 1 2 3; do git pull --rebase origin claude/kokoro-voice-sample && git push origin HEAD:claude/kokoro-voice-sample && break; sleep 5; done
