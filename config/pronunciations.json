@@ -6,8 +6,9 @@
     "My Cariboo Now": "MyCaribouNow",
     "Cariboo": "caribou",
     "Quesnel": "Kwenell",
-    "Tŝilhqot'in": "Tsilkohtin",
-    "Secwépemc": "Sekwepem",
+    "Tŝilhqot'in": "Sillkohteen",
+    "Secwépemc": "Shuhweppum",
+    "Secwepemc": "Shuhweppum",
     "Dakelh": "Dahkel",
     "Nazko": "Nazkoh",
     "Lac la Hache": "Lack luh Hash",
@@ -33,7 +34,7 @@
     "Lhtako": "Lahtako",
     "Kúkpi7": "Kookpee",
     "Kukpi7": "Kookpee",
-    "Tsilhqot'in": "Tsilkohtin",
+    "Tsilhqot'in": "Sillkohteen",
     "Xat'sull": "Hatsull",
     "Nlaka'pamux": "Entlakapum",
     "Wet'suwet'en": "Wetsoahden",
@@ -62,5 +63,17 @@
     "Cst.": "Constable",
     "Sgt.": "Sergeant",
     "wltribune.com": "double you el Tribune dot com"
+  },
+  "_ipa_comment": "The exact sounds of a name above, for Chirp only, sent beside its respelling: the respelling is what airs if Chirp ignores or refuses them (docs/decisions/chirp-tts.md). US English sounds only. Every entry names its published source; no source, no entry. Stress is marked only where a source gives it, and 'derived' means the source writes English syllables and the IPA is our reading of them.",
+  "ipa": {
+    "Quesnel": {"ipa": "kwəˈnɛl", "source": "Wikipedia's IPA, citing CBC Daybreak North; the 2018 BC guide has qwi-nel"},
+    "Chilcotin": {"ipa": "ʧɪlˈkoʊtɪn", "source": "Wikipedia's IPA, citing the BC Ministry of Education; the 2018 BC guide has chill-ko-tin"},
+    "Tŝilhqot'in": {"ipa": "sɪlkoʊtiːn", "source": "derived from the 2018 BC guide: sill-ko-teen"},
+    "Secwépemc": {"ipa": "ʃəˈwɛpəm", "source": "derived from the BC Ministry of Education's First Nations Studies guide: She-whep-m (the producer's pick over the 2018 BC guide's sec-wep-emc); stress from the name's own accent"},
+    "Dakelh": {"ipa": "dɑːkɛl", "source": "derived from the BC Ministry of Education's First Nations Studies guide: Da-kelh"},
+    "Nazko": {"ipa": "næzkoʊ", "source": "derived from the 2018 BC guide: nazz-co"},
+    "Tŝideldel": {"ipa": "tsaɪdɛldɛl", "source": "derived from the 2018 BC guide: tsigh-dell-dell"},
+    "Xeni Gwet'in": {"ipa": "hɑːneɪ ɡwɪtiːn", "source": "derived from the 2018 BC guide: hon-ay gwi-teen"},
+    "Lhtako": {"ipa": "lɑːtɑːkoʊ", "source": "derived from the 2018 BC guide: lah-ta-ko"}
   }
 }
