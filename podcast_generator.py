@@ -83,6 +83,7 @@ from config_loader import (
     json_output_config as _json_output,
     atomic_write_text as _atomic_write_text,
     atomic_write_json as _atomic_write_json,
+    load_ipa,
     load_pronunciations,
     format_standing_notes_block,
 )
@@ -14063,13 +14064,28 @@ def chirp_available() -> bool:
     return bool(os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
 
 
-def _chirp_payload(text: str, voice: str, speed: float) -> dict:
-    """text:synthesize body for one Chirp 3 HD take."""
-    return {
+# Respellings whose IPA Chirp refused tonight: sent without it for the rest of the run.
+_refused_ipa: set[str] = set()
+
+
+def _ipa_in(text: str) -> dict[str, str]:
+    """The respelled names in *text* that have IPA to send. Whole words only, as Chirp matches."""
+    return {said: ipa for said, ipa in load_ipa().items()
+            if said not in _refused_ipa and re.search(rf"(?<!\w){re.escape(said)}(?!\w)", text)}
+
+
+def _chirp_payload(text: str, voice: str, speed: float, ipa: dict[str, str] | None = None) -> dict:
+    """text:synthesize body for one Chirp 3 HD take. *ipa* gives words in it their exact sounds."""
+    payload = {
         "input": {"text": text},
         "voice": {"languageCode": "en-US", "name": f"en-US-Chirp3-HD-{voice}"},
         "audioConfig": {"audioEncoding": "LINEAR16", "speakingRate": speed},
     }
+    if ipa:
+        payload["input"]["customPronunciations"] = {"pronunciations": [
+            {"phrase": said, "phoneticEncoding": "PHONETIC_ENCODING_IPA", "pronunciation": sounds}
+            for said, sounds in ipa.items()]}
+    return payload
 
 
 def _chirp_synthesize(text: str, voice: str, speed: float, pitch: float = 0) -> bytes:
@@ -14085,12 +14101,25 @@ def _chirp_synthesize(text: str, voice: str, speed: float, pitch: float = 0) -> 
     from gemini_tts import _cloud_access_token
 
     factor = 2 ** (pitch / 12)
-    resp = requests.post(
-        CHIRP_TTS_URL,
-        headers={"Authorization": f"Bearer {_cloud_access_token()}"},
-        json=_chirp_payload(text, voice, speed / factor),
-        timeout=(10, 60),
-    )
+
+    def post(ipa: dict[str, str] | None = None) -> requests.Response:
+        return requests.post(
+            CHIRP_TTS_URL,
+            headers={"Authorization": f"Bearer {_cloud_access_token()}"},
+            json=_chirp_payload(text, voice, speed / factor, ipa),
+            timeout=(10, 60),
+        )
+
+    ipa = _ipa_in(text)
+    resp = post(ipa)
+    if resp.status_code == 400 and ipa:
+        # A refused line is cut from the episode, so first find out whether it was the IPA.
+        refusal = " ".join(resp.text.split())[:200]
+        resp = post()
+        if resp.status_code == 200:
+            _refused_ipa.update(ipa)
+            degrade("render/refused-ipa", f"Chirp refused the IPA for {', '.join(ipa)} ({refusal}); "
+                                          "respellings only for the rest of the run")
     if resp.status_code != 200:
         raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
     wav = base64.b64decode(resp.json()["audioContent"])

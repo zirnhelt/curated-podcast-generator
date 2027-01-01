@@ -39,6 +39,49 @@ the clip like tape was clean, so `_chirp_synthesize` asks Chirp for speech 5.9% 
 flattening it. The approved sample was slowed finished audio; Chirp at 1.059x was not auditioned.
 Chirp's own `pitch` field is untested.
 
+## Exact sounds for nine names (2027-01-01)
+
+A respelling is a hint the voice reads its own way: one clip of "Tsilkohtin" came back to a
+transcriber as "Kilcotton". Chirp takes IPA per phrase (`customPronunciations`), so nine names now
+carry it in `pronunciations.json`, beside their respelling.
+
+- **The respelling stays the text.** The IPA is attached to the respelled word, so the listening
+  check, transcripts, duration check and Kokoro see what they always did, and losing the IPA
+  leaves the line read from the table.
+- **Refused IPA is not a refused line.** Google answers 400 for a sound it doesn't know. The line is
+  sent again without IPA; if that works, those names go without it for the run and
+  `render/refused-ipa` is filed. If it doesn't, the words were at fault and the cut rule applies.
+- **Measured on GitHub, 2027-01-01.** A phrase matches before 's, ’s and a hyphen, and as two words
+  ("Honay Gwiteen"). It is **case-sensitive**. ɬ, q and ʔ are refused, and x is accepted though
+  it is not on Google's US English list. IPA with no stress mark is accepted.
+- **So no IPA here is the community's own pronunciation.** The sounds English lacks can't be sent.
+- **Why markup or SSML was not used.** A request takes one of text, markup or SSML. The IPA list works
+  with the first two and is refused with SSML.
+
+| Name | IPA | Where it comes from |
+|---|---|---|
+| Quesnel | kwəˈnɛl | Wikipedia, citing CBC Daybreak North; 2018 BC guide: qwi-nel |
+| Chilcotin | ʧɪlˈkoʊtɪn | Wikipedia, citing the BC Ministry of Education; 2018 BC guide: chill-ko-tin |
+| Tŝilhqot'in | sɪlkoʊtiːn | derived, 2018 BC guide: sill-ko-teen |
+| Secwépemc | ʃəˈwɛpəm | derived, BC Ministry of Education guide: She-whep-m; stress from the accent |
+| Dakelh | dɑːkɛl | derived, BC Ministry of Education guide: Da-kelh |
+| Nazko | næzkoʊ | derived, 2018 BC guide: nazz-co |
+| Tŝideldel | tsaɪdɛldɛl | derived, 2018 BC guide: tsigh-dell-dell |
+| Xeni Gwet'in | hɑːneɪ ɡwɪtiːn | derived, 2018 BC guide: hon-ay gwi-teen |
+| Lhtako | lɑːtɑːkoʊ | derived, 2018 BC guide: lah-ta-ko |
+
+**Left out:** Anahim Lake. No published pronunciation was found, so it keeps its respelling.
+
+**Two respellings changed the same day**, at the producer's word. Both air every night.
+
+- *Tŝilhqot'in*: "Tsilkohtin" to "Sillkohteen", from the 2018 BC guide.
+- *Secwépemc*: "Sekwepem" to "Shuhweppum". The guides disagree: "sec-wep-emc" in the 2018 BC guide,
+  "She-whep-m" in the Ministry of Education's. The producer chose the second, which is closer to the
+  nation's own form, [ʃəˈxʷɛpməx] on Wikipedia. The respelling was picked from three by
+  transcription, in both voices: "Shehwhepm" came back as "She Wefum" and "Cher weapon".
+
+TRU has recordings of Secwépemc names. The community is the final authority.
+
 ## How it is wired
 
 - Auth is the service account the Gemini cloud trial left behind (`GEMINI_TTS_CLOUD_SA_KEY`),

@@ -213,6 +213,22 @@ def load_pronunciations() -> dict:
         return {}
 
 @lru_cache(maxsize=1)
+def load_ipa() -> dict[str, str]:
+    """Respelling -> IPA for the names Chirp is given exact sounds for (cached).
+
+    Keyed by the respelling because that is what the voice is sent, so a name Chirp won't
+    take in IPA is still read the way the table spells it.
+    """
+    aliases = load_pronunciations()
+    try:
+        with open(CONFIG_DIR / "pronunciations.json", 'r', encoding='utf-8') as f:
+            table = json.load(f).get("ipa", {})
+        return {aliases[name]: entry["ipa"] for name, entry in table.items()}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"⚠️  IPA in config/pronunciations.json unusable ({type(e).__name__}: {e}) — respellings only")
+        return {}
+
+@lru_cache(maxsize=1)
 def load_indigenous_nations():
     """Nation names and aliases the territory check recognises (cached).
 
