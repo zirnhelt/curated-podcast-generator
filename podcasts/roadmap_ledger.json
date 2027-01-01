@@ -779,8 +779,8 @@
       "title": "The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.",
       "detail": "The script step degraded with one name lacking a pronunciation entry (Esk'et) on 2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or substituting. The same nation name is expected to recur through the election coverage. Closing this means adding the Esk'et entry to config/pronunciations.json and having the script step fail or flag, rather than pass through, any name with no mapping.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-11-12",
       "seen": [
         "2026-11-12",
@@ -884,18 +884,19 @@
       "detail": "On 2026-11-20 the roundup opened with two local stories, but the deep_dive_cariboo field reads no, and the deep dive led with p87 from four sources, none of them local. The facts show 10 on-theme candidates went unused, so a local angle was available to the deep-dive selector and was not chosen. The closing change is to have the deep-dive selection step require at least one Cariboo-tagged candidate when one exists in the theme feed, and log the reason when it does not.",
       "source": "review",
       "status": "retired",
-      "occurrences": 0,
+      "occurrences": 1,
       "first_seen": "2026-11-20",
       "seen": [
         "2026-11-20",
         "2026-11-22",
         "2026-11-23",
         "2026-11-24",
-        "2026-11-25"
+        "2026-11-25",
+        "2027-01-01"
       ],
       "signal": "deep-dive-non-local",
-      "signal_seen": "2026-11-25",
-      "last_seen": "2026-11-25"
+      "signal_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     {
       "id": "weather-check-dropped-when-open-meteo-unreachable",
@@ -1107,16 +1108,17 @@
       "detail": "The script/claim-check degradation records 1 claim aired without support, either because no usable rewrite existed or because the story's lead sentence was the claim. Citation alignment shows 15 of 18 roundup citations matched, so the unsupported claim sits in the roundup rather than the deep dives, which matched 4 of 4. The mechanism the facts give is the rewrite path failing on a lead sentence. Closing this means the claim-check path should drop or hold a claim it cannot source instead of airing it.",
       "source": "review",
       "status": "open",
-      "occurrences": 3,
+      "occurrences": 4,
       "first_seen": "2026-12-25",
       "seen": [
         "2026-12-25",
         "2026-12-27",
-        "2026-12-28"
+        "2026-12-28",
+        "2027-01-01"
       ],
       "signal": "degraded:script/claim-check",
-      "signal_seen": "2026-12-31",
-      "last_seen": "2026-12-28"
+      "signal_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     },
     {
       "id": "meta-moment-refusal-shipped-as-degraded-segment",
@@ -1177,5 +1179,5 @@
       "last_seen": "2026-12-31"
     }
   ],
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }

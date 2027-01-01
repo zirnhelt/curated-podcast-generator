@@ -41,17 +41,10 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-12..2026-12-30) — 3 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-11-18..2027-01-01) — 2 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **The name Esk'et has no entry in config/pronunciations.json and reached TTS unmapped.**
-      The script step degraded with one name lacking a pronunciation entry (Esk'et) on
-      2026-11-12, and the pipeline sent it to text-to-speech as written instead of stopping or
-      substituting. The same nation name is expected to recur through the election coverage.
-      Closing this means adding the Esk'et entry to config/pronunciations.json and having the
-      script step fail or flag, rather than pass through, any name with no mapping. (signal
-      `degraded:script/pronunciation`; seen in 2 reviews, latest 2026-12-29)
 - [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
       three deep dive lines still retold the roundup after polish, including the Arc A750
       tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove
@@ -66,7 +59,7 @@ close one; it comes back only if the reviews raise it 2 more times._
       roundup rather than the deep dives, which matched 4 of 4. The mechanism the facts give is
       the rewrite path failing on a lead sentence. Closing this means the claim-check path
       should drop or hold a claim it cannot source instead of airing it. (signal
-      `degraded:script/claim-check`; seen in 3 reviews, latest 2026-12-28)
+      `degraded:script/claim-check`; seen in 4 reviews, latest 2027-01-01)
 
 <!-- reviews:end -->
 
