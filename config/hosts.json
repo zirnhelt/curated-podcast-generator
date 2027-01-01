@@ -4,6 +4,7 @@
     "pronouns": "she/her",
     "speed": 1.0,
     "chirp_voice": "Leda",
+    "pitch_semitones": -1,
     "gemini_voice": "Kore",
     "gemini_audio_profile": "earnest and intense, pitch held level. Conviction carries a line, never volume or lift; moderate pace, plain-spoken.",
     "emoji": "🎤",

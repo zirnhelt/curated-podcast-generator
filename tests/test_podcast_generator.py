@@ -9565,6 +9565,69 @@ class TestRoundupOutletCredit:
         assert discussed is False
 
 
+class TestRoundupSummaryEvidence:
+    """2027-01-01: the Oregon trash story aired as "Outside Online profiles Sean Thomas...",
+    saying "garbage" for the headline's "trash", and the citations called it untold, so the
+    reader showed it as Not aired."""
+
+    SCRIPT = (
+        "**COLD OPEN**\n\n**RILEY:** Today: a hiker, a decade of garbage, and a bird count.\n\n"
+        "**NEWS ROUNDUP**\n\n"
+        "**RILEY:** [pause:1200] The avalanche warning for the B.C. Interior still runs through "
+        "Monday. CBC reports weak layers sit beneath a cohesive slab.\n\n"
+        "**CASEY:** [pause:1200] Outside Online profiles Sean Thomas, a 37-year-old Portland hiker "
+        "who has spent about a decade cleaning up dumped garbage on public land across the Pacific "
+        "Northwest. The piece also looks at what this dumping costs taxpayers and how to organize a "
+        "local cleanup.\n\n"
+        "**RILEY:** Drywall and roofing down a logging road, and a volunteer with four dogs.\n\n"
+        "**DEEP DIVE: Wild Spaces**\n\n"
+        "**CASEY:** Lakehead students slept in a teepee outside the Thunder Bay office to oppose "
+        "the federal bill.\n")
+    OREGON = {"title": "[Outside Online] Oregon\u2019s Backcountry Has a Trash Problem. This Hiker Is "
+                       "Going Off-Trail to Fix It.",
+              "url": "u-oregon", "source": "Outside Online",
+              "summary": "Explore how Oregon hiker Sean Thomas tackles illegal dumping on public lands, "
+                         "its taxpayer cost, and how you can organize a local trail cleanup."}
+
+    def _told(self, article, *others):
+        return dict((a["title"], d) for a, d in
+                    match_articles_to_script([article, *others], self.SCRIPT))[article["title"]]
+
+    def test_a_paraphrased_headline_is_found_by_its_summary(self):
+        assert self._told(self.OREGON) is True
+        assert self._told({**self.OREGON, "summary": ""}) is False  # the headline alone misses it
+
+    def test_a_shared_outlet_needs_more_words(self):
+        twin = {"title": "[Outside Online] Best insulated jackets for a wet winter", "url": "u-twin",
+                "source": "Outside Online", "summary": "Editors tried jackets on public land."}
+        assert self._told(self.OREGON, twin) is True
+        assert self._told(twin, self.OREGON) is False
+
+    def test_words_in_passing_are_not_a_telling(self):
+        other = {"title": "[Global News] Alberta boy dies after B.C. snowmobiling trip", "url": "u-boy",
+                 "source": "Global News",
+                 "summary": "RCMP said people should keep avalanche safety equipment on public land, "
+                            "and a local group will organize training."}
+        assert self._told(other) is False
+
+    def test_only_the_roundup_counts(self):
+        """A roundup story the deep dive's words happen to cover was not told in the roundup."""
+        camp = {"title": "[cbc.ca] Campers settle in at MP's door", "url": "u-camp", "source": "cbc.ca",
+                "summary": "Lakehead students stayed overnight in a teepee outside a Thunder Bay office "
+                           "to oppose a bill."}
+        assert self._told(camp) is False
+
+    def test_the_slide_is_timed_from_the_storys_own_turn(self, monkeypatch, tmp_path):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        avalanche = {"title": "[cbc.ca] Avalanche warning for the B.C. Interior extended", "url": "u-av"}
+        path = pg.generate_citations_file([self.OREGON, avalanche], [], "Wild Spaces & Outdoor Life",
+                                          script=self.SCRIPT)
+        arts = json.loads(Path(path).read_text(encoding="utf-8"))["segments"]["news_roundup"]["articles"]
+        assert [(a["url"], a["discussed"]) for a in arts] == [("u-av", True), ("u-oregon", True)]
+        assert arts[0]["mention_offset_frac"] < 0.2 < arts[1]["mention_offset_frac"] < 0.5
+
+
 class TestMatchDeepDiveToScript:
     """2026-10-16: the deep dive argued from the Prop 45 and Santa Ana stories,
     and the title-only matcher marked both undiscussed (1 of 4 sources)."""

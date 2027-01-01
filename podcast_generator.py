@@ -67,6 +67,7 @@ from config_loader import (
     load_ai_tells_config,
     format_static_tell_block,
     get_chirp_voice_for_host,
+    get_pitch_for_host,
     get_speed_for_host,
     get_theme_for_day,
     get_focus_for_day,
@@ -10802,6 +10803,44 @@ def _sole_outlet_ids(articles) -> set:
     return {id(a) for a, k in zip(articles, keys) if k and counts[k] == 1}
 
 
+# The hosts are told to paraphrase, so a headline alone misses stories they told in full:
+# on 2027-01-01 "Oregon's Backcountry Has a Trash Problem" aired as "Outside Online profiles
+# Sean Thomas... cleaning up dumped garbage" and the citations called it untold. Headline plus
+# summary words, each rare in the script, in one roundup turn: this many with no outlet named,
+# fewer when the turn names the story's outlet. Of the 115 roundup stories marked untold from
+# 2026-12-01 to 2027-01-01, 104 had aired: this finds 92 of them and none of the 11 that had not.
+_SUMMARY_MATCH_MIN = 5
+_SUMMARY_MATCH_MIN_SOLE_OUTLET = 2
+_SUMMARY_MATCH_MIN_SHARED_OUTLET = 3
+# What the citations keep of a summary, and so what the numbers above were fitted on.
+_SUMMARY_MATCH_CHARS = 200
+_ROUNDUP_SECTION_RE = re.compile(r"\*\*news roundup\*\*(.*?)(?=\n\*\*[^*\n]*[^:*\n]\*\*|\Z)", re.S)
+
+
+def _summary_match_position(article, script_lower, sole_outlet=False):
+    """Offset of the roundup turn that says the most of this story's headline and summary
+    words, or None when no turn says enough. A section's own text is read whole."""
+    summary = (article.get('summary') or '')[:_SUMMARY_MATCH_CHARS]
+    if not summary:
+        return None
+    title = re.sub(r'^[^\[]*\[[^\]]*\]\s*', '', article.get('title', ''))
+    patterns = [re.compile(r"\b" + re.escape(t)) for t in _content_tokens(f"{title} {summary}")]
+    rare = [p for p in patterns if 0 < len(p.findall(script_lower)) <= _MATCH_RARE_MAX]
+    outlet = _outlet_pattern(article)
+    with_outlet = _SUMMARY_MATCH_MIN_SOLE_OUTLET if sole_outlet else _SUMMARY_MATCH_MIN_SHARED_OUTLET
+    section = _ROUNDUP_SECTION_RE.search(script_lower)
+    if not section and "**deep dive" in script_lower:
+        return None
+    start, body = (section.start(1), section.group(1)) if section else (0, script_lower)
+    best, position = 0, None
+    for offset, turn in _script_turns(body):
+        found = [m.start() for p in rare if (m := p.search(turn))]
+        needed = with_outlet if outlet and outlet.search(turn) else _SUMMARY_MATCH_MIN
+        if len(found) >= needed and len(found) > best:
+            best, position = len(found), start + offset + min(found)
+    return position
+
+
 def _script_match_position(article, script_lower, credit_outlet=False):
     """First character offset where *article*'s title is mentioned in the
     lowercased script, or None if it isn't discussed.
@@ -10838,9 +10877,11 @@ def _script_match_position(article, script_lower, credit_outlet=False):
     if best is not None:
         return best
 
-    # Nothing quoted closely enough — fall back to content-word overlap.
-    return _token_match_position(cleaned, script_lower,
-                                 _outlet_pattern(article) if credit_outlet else None)
+    # Nothing quoted closely enough — fall back to content-word overlap, then to the
+    # summary's words for a headline the hosts put entirely their own way.
+    pos = _token_match_position(cleaned, script_lower,
+                                _outlet_pattern(article) if credit_outlet else None)
+    return pos if pos is not None else _summary_match_position(article, script_lower, credit_outlet)
 
 
 def match_articles_to_script(articles, script):
@@ -11887,7 +11928,8 @@ def generate_citations_file(news_articles, deep_dive_articles, theme_name, scrip
     # narration (the prompt's block order can diverge from the final script).
     # Ordering and mention fracs key on the news section's own narration so
     # cold-open teaser mentions can't skew them.
-    news_section = " ".join(
+    # A blank line between turns: `_script_turns` scopes a match to one of them.
+    news_section = "\n\n".join(
         t["text"] for t in parse_script_into_segments(script)["news"]
     ) if script else ""
     news_matched = order_articles_by_script(
@@ -13997,25 +14039,36 @@ def _chirp_payload(text: str, voice: str, speed: float) -> dict:
     }
 
 
-def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
+def _chirp_synthesize(text: str, voice: str, speed: float, pitch: float = 0) -> bytes:
     """One Chirp 3 HD take as MP3 bytes. Raises with Google's own error text.
 
     Asked for as WAV and encoded here: the API's own MP3 is 32 kbps, and MP3 is
     what every caller reads.
+
+    *pitch* is in semitones: Chirp speaks faster by the same factor the clip is
+    then slowed by, so the pace is unchanged. A pitch-shift filter (rubberband)
+    left audible artifacts.
     """
     from gemini_tts import _cloud_access_token
 
+    factor = 2 ** (pitch / 12)
     resp = requests.post(
         CHIRP_TTS_URL,
         headers={"Authorization": f"Bearer {_cloud_access_token()}"},
-        json=_chirp_payload(text, voice, speed),
+        json=_chirp_payload(text, voice, speed / factor),
         timeout=(10, 60),
     )
     if resp.status_code != 200:
         raise RuntimeError(f"Chirp HTTP {resp.status_code}: {' '.join(resp.text.split())[:400]}")
     wav = base64.b64decode(resp.json()["audioContent"])
     mp3 = io.BytesIO()
-    AudioSegment.from_file(io.BytesIO(wav), format="wav").export(mp3, format="mp3", bitrate="192k")
+    take = AudioSegment.from_file(io.BytesIO(wav), format="wav")
+    resample = {}
+    if pitch:
+        # Relabel the sample rate (slower and lower), then let ffmpeg resample back.
+        resample = {"parameters": ["-ar", str(take.frame_rate)]}
+        take = take._spawn(take.raw_data, overrides={"frame_rate": round(take.frame_rate * factor)})
+    take.export(mp3, format="mp3", bitrate="192k", **resample)
     return mp3.getvalue()
 
 
@@ -14044,10 +14097,11 @@ def generate_tts_for_segment(text, speaker, output_file):
 def _render_take(text: str, speaker: str, output_file: str) -> None:
     """One checked Chirp take, written to output_file as MP3."""
     voice, speed = get_chirp_voice_for_host(speaker), get_speed_for_host(speaker)
+    pitch = get_pitch_for_host(speaker)
     clean = _voice_text(text)
 
     def _synthesize() -> bytes:
-        content = api_retry(lambda: _chirp_synthesize(clean, voice, speed),
+        content = api_retry(lambda: _chirp_synthesize(clean, voice, speed, pitch),
                             max_retries=CHIRP_TAKE_RETRIES, base_delay=CHIRP_RETRY_DELAY_S)
         _log_api_call("chirp-tts", "chars", len(clean))
         return content

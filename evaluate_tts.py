@@ -152,7 +152,9 @@ def _audition_chirp(
     seg_list: list[dict], section_name: str, pairs: list[tuple[str, str]], output_dir: Path
 ) -> bool:
     """Render the section once per Chirp voice pair. True when every pair rendered."""
-    from podcast_generator import _chirp_synthesize, api_retry, get_speed_for_host
+    from podcast_generator import (
+        _chirp_synthesize, api_retry, get_pitch_for_host, get_speed_for_host,
+    )
 
     ok = True
     for pair in pairs:
@@ -160,7 +162,9 @@ def _audition_chirp(
 
         def synthesize(text: str, speaker: str) -> bytes:
             return api_retry(
-                lambda: _chirp_synthesize(text, voices[speaker], get_speed_for_host(speaker))
+                lambda: _chirp_synthesize(
+                    text, voices[speaker], get_speed_for_host(speaker), get_pitch_for_host(speaker)
+                )
             )
 
         label = "-".join(pair)

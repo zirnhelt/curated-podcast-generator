@@ -102,7 +102,7 @@ class TestTurnFailure:
         """_chirp_synthesize answering with each outcome in turn, the last one forever."""
         calls = []
 
-        def synthesize(text, voice, speed):
+        def synthesize(text, voice, speed, pitch):
             outcome = outcomes[min(len(calls), len(outcomes) - 1)]
             calls.append(voice)
             if isinstance(outcome, Exception):

@@ -19,6 +19,7 @@ paths:
 ### TTS — see [docs/decisions/chirp-tts.md](../../docs/decisions/chirp-tts.md), [docs/decisions/openai-tts.md](../../docs/decisions/openai-tts.md)
 
 **Google Chirp 3 HD is the nightly provider and the only per-turn voice**: `Leda` (Riley) + `Iapetus` (Casey), `chirp_voice` in `hosts.json`, per turn. It takes the host's `speed` and no style direction.
+- `pitch_semitones` in `hosts.json` (Riley -1) lowers a Chirp voice by asking for faster speech and slowing the clip to match. **Never use a pitch-shift filter**: rubberband left artifacts.
 **Chirp has no backup** since the OpenAI voice was removed (`tts-1` shut down 2027-01-06). A take gets `CHIRP_TAKE_RETRIES` tries after the first (30 s of waits); a turn that still fails raises `ChirpFailedError`, which ends the render: no mp3, a `render/chirp-failed` or `render/chirp-canary` row, exit 77 (79 for a billing refusal). The next ladder rung renders the saved script again. Never route it to the TTS-only path. A text Chirp refuses (HTTP 400) is cut and the episode airs, `render/refused-line` (the producer's call, 2027-01-01); past `MAX_REFUSED_TAKES` it counts as a Chirp failure. Losing only the spoken credits still ships (`render/credits`).
 - `_SPEECH_RATE_FIT` is Chirp's. Refit it from the transcript sidecars, never by assumption.
 - Every take is checked for duration (`_expected_speech_ms`, retry below 0.80) and amplitude (`_is_silent_take`). **A turn that comes back silent twice is cut, never shipped as silence**, and the cut is `degrade()`d.

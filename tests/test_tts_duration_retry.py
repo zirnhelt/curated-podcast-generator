@@ -70,9 +70,9 @@ class FakeChirp:
         self.calls = 0
         self.sent = None
 
-    def __call__(self, text, voice, speed):
+    def __call__(self, text, voice, speed, pitch):
         self.calls += 1
-        self.sent = (text, voice, speed)
+        self.sent = (text, voice, speed, pitch)
         duration_ms, peak = self._takes[min(self.calls, len(self._takes)) - 1]
         return _content(duration_ms, peak)
 
@@ -226,12 +226,13 @@ class TestTTSSilentTake:
         assert pg._is_silent_take(FakeAudio(0, AUDIBLE_DBFS))
 
 
-def test_the_host_voice_and_speed_are_sent(monkeypatch, tmp_path):
+def test_the_host_voice_speed_and_pitch_are_sent(monkeypatch, tmp_path):
+    monkeypatch.setattr(pg, "get_pitch_for_host", lambda host: -1)
     monkeypatch.setattr(pg, "get_speed_for_host", lambda host: 1.1)
     chirp = FakeChirp([8000])
     monkeypatch.setattr(pg, "_chirp_synthesize", chirp)
     pg.generate_tts_for_segment(TEXT, "casey", str(tmp_path / "seg.mp3"))
-    assert chirp.sent == (TEXT, pg.get_chirp_voice_for_host("casey"), 1.1)
+    assert chirp.sent == (TEXT, pg.get_chirp_voice_for_host("casey"), 1.1, -1)
 
 
 class TestSpokenNumbers:
