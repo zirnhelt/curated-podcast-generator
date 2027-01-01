@@ -225,7 +225,7 @@ Everything lives in `config/`. Most content and tone changes need no code edits.
 | `interests.txt` | Scoring interests passed to Claude for article relevance |
 | `standing_notes.txt` | Standing producer rules applied to every episode |
 | `ai_tells.json` | Speech-pattern corpus for script scoring and the banned-phrase gate |
-| `pronunciations.json` | Text substitutions so place and nation names are spoken correctly |
+| `pronunciations.json` | Respellings, and exact sounds (IPA) for some, so place and nation names are spoken correctly |
 | `indigenous_nations.json` | Nations the show may name on air, for the territory check |
 | `disciplines.json` | Topic groups that keep same-field stories together in the roundup |
 | `super_cycles.json` | Multi-week rotating focus within each theme |

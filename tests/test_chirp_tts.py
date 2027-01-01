@@ -1,4 +1,4 @@
-"""Chirp 3 HD, the nightly voice: preflight, canary, and what a failure costs."""
+"""Chirp 3 HD, the nightly voice: preflight, canary, exact sounds, and what a failure costs."""
 
 import types
 
@@ -175,3 +175,64 @@ def test_bc_possessive_loses_the_periods_chirp_spells_out(apostrophe):
     for word, alias in load_pronunciations().items():
         text = text.replace(word, alias)
     assert text == "On December 15th, BC's Attorney General left B.C. today."
+
+
+class TestExactSounds:
+    """IPA rides beside the respelling, so losing it costs the sounds and never the line."""
+
+    @pytest.fixture(autouse=True)
+    def _table(self, monkeypatch):
+        monkeypatch.setattr(pg, "load_ipa", lambda: {"Kwenell": "kwəˈnɛl", "Dahkel": "dɑːkɛl"})
+        monkeypatch.setattr(pg, "_refused_ipa", set())
+
+    @pytest.fixture
+    def google(self, monkeypatch):
+        """Google answering with each status in turn. Returns the request inputs it was sent."""
+        import base64
+
+        import gemini_tts
+        sent, statuses = [], []
+
+        def post(url, json, **kwargs):
+            sent.append(json["input"])
+            return types.SimpleNamespace(
+                status_code=statuses.pop(0) if statuses else 200, text="INVALID_ARGUMENT",
+                json=lambda: {"audioContent": base64.b64encode(b"wav").decode()})
+        monkeypatch.setattr(pg.requests, "post", post)
+        monkeypatch.setattr(gemini_tts, "_cloud_access_token", lambda: "tok")
+        monkeypatch.setattr(pg, "AudioSegment", types.SimpleNamespace(
+            from_file=lambda buf, format: types.SimpleNamespace(
+                export=lambda out, **kwargs: out.write(b"mp3"))))
+        return types.SimpleNamespace(sent=sent, statuses=statuses)
+
+    def test_a_name_goes_out_respelled_with_its_sounds(self, google):
+        pg._chirp_synthesize("Kwenell's mayor spoke.", "Leda", 1.0)
+        assert google.sent == [{"text": "Kwenell's mayor spoke.", "customPronunciations": {
+            "pronunciations": [{"phrase": "Kwenell", "phoneticEncoding": "PHONETIC_ENCODING_IPA",
+                                "pronunciation": "kwəˈnɛl"}]}}]
+
+    @pytest.mark.parametrize("text", ["No names here.", "Kwenellian is another word."])
+    def test_a_line_without_a_name_is_sent_as_before(self, google, text):
+        pg._chirp_synthesize(text, "Leda", 1.0)
+        assert google.sent == [{"text": text}]
+
+    def test_refused_sounds_cost_the_sounds_and_not_the_line(self, google, degraded):
+        google.statuses[:] = [400, 200]
+        assert pg._chirp_synthesize("In Kwenell.", "Leda", 1.0) == b"mp3"
+        assert google.sent[1] == {"text": "In Kwenell."}
+        assert degraded == ["render/refused-ipa"]
+        pg._chirp_synthesize("Kwenell and Dahkel.", "Leda", 1.0)
+        phrases = [p["phrase"] for p in google.sent[2]["customPronunciations"]["pronunciations"]]
+        assert phrases == ["Dahkel"], "a refused name stays off for the run, the others stay on"
+
+    def test_a_line_refused_either_way_is_the_callers_to_cut(self, google, degraded):
+        google.statuses[:] = [400, 400]
+        with pytest.raises(RuntimeError, match="Chirp HTTP 400"):
+            pg._chirp_synthesize("In Kwenell.", "Leda", 1.0)
+        assert degraded == [] and not pg._refused_ipa, "the words were at fault, not the sounds"
+
+    def test_an_outage_is_not_blamed_on_the_sounds(self, google):
+        google.statuses[:] = [503]
+        with pytest.raises(RuntimeError, match="Chirp HTTP 503"):
+            pg._chirp_synthesize("In Kwenell.", "Leda", 1.0)
+        assert len(google.sent) == 1

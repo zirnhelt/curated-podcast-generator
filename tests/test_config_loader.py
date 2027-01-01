@@ -270,6 +270,47 @@ class TestPronunciations:
             assert not alias.isupper(), (name, alias)
 
 
+class TestIpa:
+    """2027-01-01: exact sounds for Chirp, beside the respellings."""
+
+    # Google's US English phonemes for Text-to-Speech, longest first, and the marks.
+    SOUNDS = ("aɪ aʊ eɪ oʊ ɔɪ ɑː iː uː ɔː p b t d k ɡ m n ŋ f v θ ð s z ʃ ʒ h l ɹ ʧ ʤ j w "
+              "æ ə ɚ ɛ ɪ ʊ ʌ ˈ ˌ .").split()
+
+    def _table(self):
+        import json
+
+        import config_loader
+        return json.loads((config_loader.CONFIG_DIR / "pronunciations.json").read_text(encoding="utf-8"))["ipa"]
+
+    def test_every_entry_has_a_respelling_a_source_and_sounds_chirp_lists(self):
+        from config_loader import load_ipa, load_pronunciations
+        aliases, table = load_pronunciations(), self._table()
+        assert table and len(load_ipa()) == len(table)
+        for name, entry in table.items():
+            assert load_ipa()[aliases[name]] == entry["ipa"], name
+            assert entry["source"].strip(), name
+            rest = entry["ipa"].replace(" ", "")
+            for sound in self.SOUNDS:
+                rest = rest.replace(sound, "")
+            assert rest == "", f"{name}: {rest!r} is not a US English sound"
+
+    def test_a_broken_table_costs_the_sounds_only(self, monkeypatch, tmp_path):
+        import config_loader
+        (tmp_path / "pronunciations.json").write_text('{"aliases": {"A": "B"}, "ipa": {"C": {"ipa": "k"}}}')
+        monkeypatch.setattr(config_loader, "CONFIG_DIR", tmp_path)
+        for load in (config_loader.load_pronunciations, config_loader.load_ipa):
+            monkeypatch.setattr(config_loader, load.__name__, load.__wrapped__)
+        assert config_loader.load_ipa() == {}
+        assert config_loader.load_pronunciations() == {"A": "B"}
+
+    def test_the_acknowledged_nations_read_the_same_however_spelled(self):
+        from config_loader import load_pronunciations
+        table = load_pronunciations()
+        assert table["Tŝilhqot'in"] == table["Tsilhqot'in"] == "Sillkohteen"  # BC guide: sill-ko-teen
+        assert table["Secwépemc"] == table["Secwepemc"] == "Shuhweppum"  # Ministry of Education guide: She-whep-m
+
+
 class TestUnaliasedIndigenousNames:
     """2026-11-08: "Kukpi7" and three Tŝilhqot'in communities aired with no
     respelling, read letter by letter; the producer heard it before any check did."""
