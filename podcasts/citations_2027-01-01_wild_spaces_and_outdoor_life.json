@@ -1283,5 +1283,43 @@
       }
     ],
     "score": 99.3
+  },
+  "listening": {
+    "model": "gpt-transcribe",
+    "clips": [
+      {
+        "part": "Cold open",
+        "speaker": "casey",
+        "seconds": 26.2,
+        "words": 77,
+        "heard": "Fog is sitting on the lakes this Friday, and it's the cold that makes the morning feel longer. Today we're following wildfire and climate resilience through the backcountry. On today's episode, a Cortez Island farmer who'd open every gate and hope her goats find the lake, and the four soldiers killed when a fire covered a kilometer in 36 seconds. Then the deep dive asks who pays to get people ready to stay put, and who gets paid to do it.",
+        "differences": [],
+        "spellings": [
+          {
+            "script": "cortes",
+            "heard": "cortez"
+          },
+          {
+            "script": "kilometre",
+            "heard": "kilometer"
+          }
+        ]
+      },
+      {
+        "part": "Weather",
+        "speaker": "riley",
+        "seconds": 30.1,
+        "words": 77,
+        "heard": "And I’m Riley. Today we’re out in the backcountry, where fire, avalanche, and flood decide whether people can stay put or have to go. Outer Horsefly Lake this morning, it’s foggy and minus 10, with a high of zero today and a 4 percent chance of precipitation. Around the Cariboo, 100 Mile House is minus 8 with clear skies, Williams Lake is minus 6 and foggy, Quesnel is minus 5 and partly cloudy, and Anahim Lake is minus 15 and foggy. Dress warm.",
+        "differences": [],
+        "spellings": [
+          {
+            "script": "out at",
+            "heard": "outer"
+          }
+        ]
+      }
+    ],
+    "missing": []
   }
 }
