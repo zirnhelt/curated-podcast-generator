@@ -118,7 +118,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 4. Cluster same-story articles; super-cycle routing (release matured held articles, hold off-theme ones for their day); select roundup stories and deep-dive articles
 5. Claude storyboards the roundup and deep dive (`storyboard_script`), writes the two-host script to that plan, then polishes it (a discarded polish airs the draft and `degrade()`s `script/polish`; the outcome is `episode.models.polish`). Length rules: `.claude/rules/operations.md`. Then `check_claims` matches every roundup and deep-dive figure, date, name and quote to its source (`claim_check.py`, `.claude/rules/curation.md`)
 6. Write citations JSON and every memory/state file; save the script to `podcasts/podcast_script_{date}_{theme}.txt` — **end of the script stage**; the workflow commits here
-7. Google Chirp 3 HD renders each speaker turn. It has no backup voice: if it fails, no audio is made, the run goes red, and the next run renders the saved script
+7. Google Chirp 3 HD renders each speaker turn. If it fails, Kokoro voices the whole episode on the runner (`kokoro_tts.py`); if that fails too, no audio is made, the run goes red, and the next run renders the saved script
 8. pydub assembles: cold open (before the music) → intro → welcome → interval → news roundup → interval → deep dive → outro
 9. Transcript + RSS entry, commit, deploy to `gh-pages`
 10. After everything has shipped, the listening check transcribes the cold open and weather and compares them with the script (`listening_check.py`), for the nightly review
@@ -209,7 +209,7 @@ Tuning changes inside a defined envelope merge on their own, are measured, and r
 | `operations.md` | `podcast_generator.py`, `episode_review.py`, `outside_grader.py`, `config_loader.py`, `.github/`, `cloudflare/` | [operations.md](docs/decisions/operations.md) |
 | `curation.md` | `podcast_generator.py`, `dedup_articles.py`, `claim_check.py`, `cohere_enrichment.py`, theme/cycle/feed config | [curation.md](docs/decisions/curation.md) |
 | `editorial-voice.md` | `podcast_generator.py`, `weekly_anchor.py`, `native_land.py`, `email_ingest.py`, `standing_notes.py`, prompt/host/tell config | [editorial-voice.md](docs/decisions/editorial-voice.md) |
-| `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `pronunciations.json` | [chirp-tts.md](docs/decisions/chirp-tts.md), [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |
+| `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `kokoro_tts.py`, `pronunciations.json` | [chirp-tts.md](docs/decisions/chirp-tts.md), [kokoro-tts.md](docs/decisions/kokoro-tts.md), [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |
 | `api-cost.md` | `podcast_generator.py`, `episode_review.py`, `review_scripts.py`, `standing_notes.py`, `config_loader.py`, workflows | [operations.md](docs/decisions/operations.md) |
 | `configuration.md` | `config/`, `config_loader.py`, `podcasts/` | — |
 | `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `seed.py`, `psa_selector.py` | — |

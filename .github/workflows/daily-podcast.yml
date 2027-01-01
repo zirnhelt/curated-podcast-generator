@@ -198,21 +198,17 @@ jobs:
 
       # Google service account for the nightly voices (Chirp 3 HD, and Gemini's
       # cloud backend). Before the script stage, whose preflight checks that a TTS
-      # provider answers before any money is spent. Chirp has no backup voice, so a
-      # missing secret stops the run here, red, with nothing spent; only a Gemini
-      # dispatch, which can run on GEMINI_API_KEY, goes on. The key is never echoed.
+      # provider answers before any money is spent. Without the secret the run goes
+      # on: the backup voice (Kokoro, on this runner) is installed by that check, and
+      # the run stops there, red and with nothing spent, if it can't be. The key is
+      # never echoed.
       - name: Authenticate to Google Cloud (TTS)
         env:
           GEMINI_TTS_CLOUD_SA_KEY: ${{ secrets.GEMINI_TTS_CLOUD_SA_KEY }}
-          TTS_REQUESTED: ${{ inputs.tts_provider }}
         run: |
           if [ -z "$GEMINI_TTS_CLOUD_SA_KEY" ]; then
-            if [ "$TTS_REQUESTED" = "gemini" ]; then
-              echo "::warning::GEMINI_TTS_CLOUD_SA_KEY is empty — this Gemini run has no Chirp fallback"
-              exit 0
-            fi
-            echo "::error::GEMINI_TTS_CLOUD_SA_KEY is empty — Chirp cannot render and there is no backup voice"
-            exit 1
+            echo "::warning::GEMINI_TTS_CLOUD_SA_KEY is empty — Chirp cannot render, so the backup voice will"
+            exit 0
           fi
           printf '%s' "$GEMINI_TTS_CLOUD_SA_KEY" > "${RUNNER_TEMP}/gcp-tts-sa.json"
           echo "GOOGLE_APPLICATION_CREDENTIALS=${RUNNER_TEMP}/gcp-tts-sa.json" >> "$GITHUB_ENV"
@@ -228,6 +224,9 @@ jobs:
         # 20 of these minutes can be the polish batch wait (BATCH_POLL_TIMEOUT).
         timeout-minutes: 45
         env:
+          # Lets this step install and use the backup voice if Chirp fails. Not set on the
+          # recover step: 15 minutes is too short for a whole episode on this machine.
+          KOKORO_HOME: ${{ runner.temp }}/kokoro
           # The outside grade at the end of the stage (outside_grader.py).
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -450,6 +449,7 @@ jobs:
         if: steps.generate.outputs.generated == 'true'
         timeout-minutes: 40
         env:
+          KOKORO_HOME: ${{ runner.temp }}/kokoro  # the backup voice, as in the script step
           # Claude is still reachable from the audio path for provider-fallback
           # bookkeeping, so the key stays.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

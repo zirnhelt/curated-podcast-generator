@@ -1,0 +1,8 @@
+# The backup voice's own virtualenv (kokoro_tts.py). Never installed beside requirements-lock.txt.
+# After a change, rebuild the lock on Python 3.11, then see Kokoro Drill pass:
+#   uv pip compile requirements-kokoro.in -o requirements-kokoro.txt --generate-hashes --python-version 3.11 --python-platform x86_64-manylinux_2_28
+kokoro==0.9.4
+# The CPU wheel (the PyPI one brings 3 GB of GPU libraries). 2.16 dropped torch.jit.script, which Kokoro's text step needs.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl
+# misaki downloads this by itself, unpinned, if it isn't here.
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

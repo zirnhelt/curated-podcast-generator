@@ -8,6 +8,7 @@
     "content_curation": "Claude (Anthropic)",
     "script_generation": "Claude (Anthropic)",
     "text_to_speech_chirp": "Google Chirp TTS",
+    "text_to_speech_kokoro": "Kokoro TTS",
     "text_to_speech_gemini": "Gemini TTS",
     "cover_art": "ChatGPT (OpenAI)",
     "weather_data": "Open-Meteo",
@@ -37,7 +38,7 @@
       },
       {
         "label": "TTS Voices",
-        "value": "Google Chirp TTS — each episode's notes credit the provider used"
+        "value": "Google Chirp TTS (Kokoro TTS as backup) — each episode's notes credit the provider used"
       },
       {
         "label": "Cover Art",

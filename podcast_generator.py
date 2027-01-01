@@ -26,6 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
 import re
+import kokoro_tts
 import listening_check
 import spoken_numbers
 import socket
@@ -67,6 +68,7 @@ from config_loader import (
     load_ai_tells_config,
     format_static_tell_block,
     get_chirp_voice_for_host,
+    get_kokoro_voice_for_host,
     get_pitch_for_host,
     get_speed_for_host,
     get_theme_for_day,
@@ -423,13 +425,16 @@ def _check_tts_budget() -> None:
     providers of the day were out of credits and nothing found out until the
     render stage, one stage too late.
 
+    When Chirp refuses, the backup voice is installed here and now, a minute's work:
+    that proves the day can still be voiced before the script is paid for.
+
     Chirp is asked on every night, a Gemini one included, because it is what a
     Gemini night falls back to. Only an outright refusal stops the day: a timeout
     or a 5xx may well have cleared by the render, and the script is reused if not.
     """
     gemini = get_active_tts_provider() == "gemini"
-    if not chirp_available() and not (gemini and gemini_available()):
-        return  # no voice configured: a local script-stage run (CI stops at its auth step)
+    if not chirp_available() and not (gemini and gemini_available()) and not kokoro_tts.enabled():
+        return  # no voice configured: a local script-stage run
     exc = (_probe_chirp() if chirp_available()
            else RuntimeError("no Google credentials configured"))
     if exc is None:
@@ -441,6 +446,11 @@ def _check_tts_budget() -> None:
                 "and a mid-render failure has nowhere to go")
         return
     if refusal := _tts_refusal(exc):
+        if _backup_voice_ready():
+            degrade("script/budget-preflight",
+                    f"Chirp TTS refuses to render today ({refusal}); the backup voice, Kokoro, "
+                    "is installed and will voice the whole episode unless Chirp recovers first")
+            return
         print(f"🛑 No voice can render today. Chirp: {refusal}.")
         print("   Skipping today's episode: no script, no Brave enrichment, no TTS spend.")
         sys.exit(EXIT_CREDITS_EXHAUSTED if _credit_wall(exc) else EXIT_RENDER_FAILED)
@@ -1390,14 +1400,14 @@ MUSIC_BED_OVERLAP_MS = 2000
 # between the two rather than near either.
 SILENT_TAKE_DBFS = -50.0
 
-# Google Chirp 3 HD is the nightly voice and has no backup since OpenAI retired its
-# speech models on 2027-01-06 (docs/decisions/chirp-tts.md). Gemini is parked
-# (docs/decisions/gemini-tts.md), runs only on an explicit tts_provider=gemini
+# Google Chirp 3 HD is the nightly voice (docs/decisions/chirp-tts.md). When it fails,
+# Kokoro voices the whole episode on the runner (docs/decisions/kokoro-tts.md). Gemini is
+# parked (docs/decisions/gemini-tts.md), runs only on an explicit tts_provider=gemini
 # dispatch, and falls back to Chirp.
 USE_GEMINI_TTS = bool(os.getenv("USE_GEMINI_TTS"))           # full switch to Gemini multi-speaker
 CHIRP_TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
-# Waits of 2, 4, 8 and 16 s. With no second voice, a take that stays down ends the
-# render, so a blip gets half a minute to clear before it costs the run.
+# Waits of 2, 4, 8 and 16 s. A take that stays down hands the whole episode to the backup
+# voice, so a blip gets half a minute to clear before it costs the night its usual voices.
 CHIRP_TAKE_RETRIES = 4
 # Lines Chirp may refuse in one episode before the fault is taken to be Chirp's (or the
 # request's) and not the text's. Cutting on without a limit could air a gutted show.
@@ -1419,7 +1429,7 @@ _tts_providers_rendered: list[str] = []
 
 
 def get_active_tts_provider() -> str:
-    """Active TTS provider key: 'chirp' | 'gemini'.
+    """Active TTS provider key: 'chirp' | 'gemini' | 'kokoro' (only ever pinned by a failure).
 
     Single source of truth for provider-dependent behaviour (rendering,
     credits) so published credits can never drift from the audio path.
@@ -1510,26 +1520,46 @@ def _report_anchor_degradations(name: str) -> None:
         degrade(name, detail)
 
 
-def _report_chirp_failure(name: str, exc: Exception) -> None:
-    """Say in the run report why tonight has no audio. The caller returns None.
+def _backup_voice_ready() -> bool:
+    """Whether Kokoro can voice an episode in this run, installing it if it has to."""
+    if not kokoro_tts.enabled():
+        return False
+    print("  🗣️  Chirp is failing: setting up the backup voice, Kokoro...")
+    try:
+        kokoro_tts.prepare()
+    except Exception as e:  # noqa: BLE001 - no backup is a reported outcome, never a crash
+        degrade("render/kokoro-failed", str(e))
+        return False
+    return True
 
-    No partial or second-best episode is made: the script is already committed, and
-    the next ladder rung (or the recover stage, for three days) renders that same
-    script again from the top.
+
+def _switch_to_backup_voice(name: str, exc: Exception) -> bool:
+    """A voice failed. True when Kokoro takes over, for the caller to start the episode again.
+
+    The whole episode, never the rest of it: the hosts must not change voices mid-show.
+    False leaves the night with no audio: the script is already committed, and the next
+    ladder rung (or the recover stage, for three days) renders it again from the top.
     """
-    global _tts_out_of_credits
+    global _tts_provider_used, _tts_out_of_credits
+    if get_active_tts_provider() == "kokoro":
+        degrade("render/kokoro-failed", f"the backup voice failed too ({exc}) — no audio this "
+                                        "run; the saved script is rendered again by the next run")
+        return False
     _tts_out_of_credits = _credit_wall(exc)
-    degrade(name, f"Chirp TTS failed ({exc}) and there is no backup voice — no audio this run; "
-                  "the saved script is rendered again by the next run")
+    if _backup_voice_ready():
+        _tts_provider_used = "kokoro"
+        degrade(name, f"Chirp TTS failed ({exc}) — the whole episode is voiced by the backup, Kokoro")
+        return True
+    degrade(name, f"Chirp TTS failed ({exc}) and no backup voice could take over — no audio this "
+                  "run; the saved script is rendered again by the next run")
+    return False
 
 
 def _run_chirp_canary() -> bool:
-    """False, and reported, when Chirp won't answer: nothing can render, so nothing is tried."""
+    """False, and reported, when no voice will answer: nothing can render, so nothing is tried."""
     exc = (_probe_chirp(CHIRP_TAKE_RETRIES) if chirp_available()
            else RuntimeError("no Google credentials configured"))
-    if exc is not None:
-        _report_chirp_failure("render/chirp-canary", exc)
-    return exc is None
+    return exc is None or _switch_to_backup_voice("render/chirp-canary", exc)
 
 
 def _run_gemini_canary() -> None:
@@ -1566,12 +1596,15 @@ def _run_gemini_canary() -> None:
     )
 
 
-# Set when Chirp failed for money, so the run exits 79 (a bill to fix) and not 77.
+# Set when Chirp failed for money, so a run with no audio exits 79 (a bill to fix) and not 77.
 _tts_out_of_credits = False
 
 # Maximum characters per TTS call. Segments above this are pre-split at
 # sentence boundaries so no single call carries enough text to risk a hang.
 TTS_SEGMENT_MAX_CHARS = 500
+# Kokoro rushes past about 400 phonemes, roughly one a character. At 300 only a single
+# long sentence goes over.
+KOKORO_SEGMENT_MAX_CHARS = 300
 
 # Silence between the chunks of one pre-split turn. Each chunk is trimmed of its
 # own head and tail, so a bare join left the seam at 120-185 ms on 2026-10-02
@@ -13962,8 +13995,8 @@ class RefusedTakeError(CutTakeError):
     row = "render/refused-line"
 
 
-class ChirpFailedError(RuntimeError):
-    """Chirp would not render a turn. There is no second voice, so the render stops here."""
+class VoiceFailedError(RuntimeError):
+    """The voice would not render a turn, so this attempt at the episode stops here."""
 
 
 def _is_silent_take(audio) -> bool:
@@ -14072,13 +14105,33 @@ def _chirp_synthesize(text: str, voice: str, speed: float, pitch: float = 0) -> 
     return mp3.getvalue()
 
 
+# Respellings made for Chirp that Kokoro trips on, and what it is sent instead. It said the
+# run-together outlet name as "Mike Haribunau" (first full render, 2027-01-01).
+_KOKORO_RESPELL = {"MyCaribouNow": "My caribou now"}
+
+
+def _kokoro_synthesize(text: str, voice: str, speed: float) -> bytes:
+    """One Kokoro take as MP3 bytes, encoded like Chirp's."""
+    for word, respelled in _KOKORO_RESPELL.items():
+        text = text.replace(word, respelled)
+    mp3 = io.BytesIO()
+    wav = io.BytesIO(kokoro_tts.synthesize(text, voice, speed))
+    AudioSegment.from_file(wav, format="wav").export(mp3, format="mp3", bitrate="192k")
+    return mp3.getvalue()
+
+
+def _max_take_chars() -> int:
+    """The longest text one take may carry on the voice now speaking."""
+    return KOKORO_SEGMENT_MAX_CHARS if get_active_tts_provider() == "kokoro" else TTS_SEGMENT_MAX_CHARS
+
+
 def generate_tts_for_segment(text, speaker, output_file):
-    """Generate one turn's audio on Chirp, the only per-turn voice.
+    """Generate one turn's audio on the per-turn voice: Chirp, or Kokoro once it has taken over.
 
     Raises CutTakeError when only these words are lost (two silent takes, or a text Chirp
     refuses; the producer chose cutting over holding the episode, 2027-01-01), and
-    ChirpFailedError when Chirp itself is failing (the caller gives up on the render: an
-    hour's wait for a whole episode beats shipping half of one).
+    VoiceFailedError when the voice itself is failing (the caller starts the episode again on
+    the backup, or gives up on the render if that was the backup).
     """
     global _refused_takes
     try:
@@ -14091,16 +14144,20 @@ def generate_tts_for_segment(text, speaker, output_file):
             _refused_takes += 1
             if _refused_takes <= MAX_REFUSED_TAKES:
                 raise RefusedTakeError(f"{speaker}: {e}") from e
-        raise ChirpFailedError(f"{speaker} turn, {len(text)} chars: {type(e).__name__}: {e}") from e
+        raise VoiceFailedError(f"{speaker} turn, {len(text)} chars: {type(e).__name__}: {e}") from e
 
 
 def _render_take(text: str, speaker: str, output_file: str) -> None:
-    """One checked Chirp take, written to output_file as MP3."""
-    voice, speed = get_chirp_voice_for_host(speaker), get_speed_for_host(speaker)
-    pitch = get_pitch_for_host(speaker)
+    """One checked take on the active per-turn voice, written to output_file as MP3."""
+    speed = get_speed_for_host(speaker)
     clean = _voice_text(text)
+    kokoro = get_active_tts_provider() == "kokoro"
 
     def _synthesize() -> bytes:
+        if kokoro:  # on this machine, so there is no blip to ride out
+            _log_api_call("kokoro-tts", "chars", len(clean))
+            return _kokoro_synthesize(clean, get_kokoro_voice_for_host(speaker), speed)
+        voice, pitch = get_chirp_voice_for_host(speaker), get_pitch_for_host(speaker)
         content = api_retry(lambda: _chirp_synthesize(clean, voice, speed, pitch),
                             max_retries=CHIRP_TAKE_RETRIES, base_delay=CHIRP_RETRY_DELAY_S)
         _log_api_call("chirp-tts", "chars", len(clean))
@@ -15546,7 +15603,8 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
         # exist because the per-section fallback alone let a dead provider cost
         # either the whole render step or the episode's voice consistency.
         gemini_set_render_deadline(GEMINI_RENDER_DEADLINE_S)
-        _run_gemini_canary()
+        if get_active_tts_provider() != "kokoro":
+            _run_gemini_canary()
     if get_active_tts_provider() == "chirp" and not _run_chirp_canary():
         return None
 
@@ -15687,12 +15745,12 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         _tts_provider_used = "chirp"
                         # fall through to the Chirp per-segment path below
 
-                # Chirp: per-segment calls with heuristic gap stitching
+                # Chirp or Kokoro: per-segment calls with heuristic gap stitching
                 prev_speaker = None
                 prev_text = None
                 pending_overlap_ms = overlap_ms
                 for i, segment in enumerate(seg_list):
-                    chunks = _split_at_sentences(segment['text'])
+                    chunks = _split_at_sentences(segment['text'], max_chars=_max_take_chars())
                     chunk_label = f" ({len(chunks)} chunks)" if len(chunks) > 1 else ""
                     print(f"    {segment['speaker']}: {len(segment['text'])} chars{chunk_label}")
 
@@ -15897,11 +15955,14 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
         # Export
         combined.export(output_filename, format="mp3", bitrate=f"{MP3_BITRATE_KBPS}k")
 
-    except ChirpFailedError as e:
+    except VoiceFailedError as e:
         # Not the TTS-only path below: that would re-voice the whole script on the
         # provider that just failed, and ship an episode with no music if it recovered.
         print(f"❌ {e}")
-        _report_chirp_failure("render/chirp-failed", e)
+        if _switch_to_backup_voice("render/chirp-failed", e):
+            return generate_audio_from_script(
+                script, output_filename, theme_name=theme_name, brave_used=brave_used,
+                weather_used=weather_used, kagi_used=kagi_used, weather_source=weather_source)
         return None
     except Exception as e:
         print(f"❌ Error generating audio with music: {e}")
@@ -16086,9 +16147,10 @@ def generate_audio_tts_only(script, output_filename):
         record_tts_render(_tts_provider_used)
         return output_filename
 
-    except ChirpFailedError as e:
+    except VoiceFailedError as e:
         print(f"❌ {e}")
-        _report_chirp_failure("render/chirp-failed", e)
+        if _switch_to_backup_voice("render/chirp-failed", e):
+            return generate_audio_tts_only(script, output_filename)
         return None
     except Exception as e:
         print(f"❌ Error generating TTS audio: {e}")
@@ -18489,7 +18551,7 @@ def run_audio_stage(script_path: str = None, date_str: str = None) -> bool:
     print("✅ Audio stage complete!")
     print(_format_daily_cost_summary())
 
-    if _tts_out_of_credits:
+    if _tts_out_of_credits and not rendered:
         print()
         print("❌ Google Cloud billing is stopping Chirp — audio was not generated.")
         print("   Fix the billing account on the Google Cloud project to restore service.")

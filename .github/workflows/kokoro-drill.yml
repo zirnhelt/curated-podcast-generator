@@ -1,0 +1,64 @@
+name: Kokoro Drill
+
+# Renders the newest script with Chirp unreachable, through the real render stage, so the
+# backup voice is known to work before a night needs it. Publishes and commits nothing:
+# read-only token, no secrets, and the mp3 is kept as an artifact for a week.
+on:
+  pull_request:
+    paths:
+      - 'kokoro_tts.py'
+      - 'requirements-kokoro.txt'
+      - '.github/workflows/kokoro-drill.yml'
+  schedule:
+    - cron: '20 18 2 * *'  # monthly: the pins are fixed, but the sites they come from are not
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.11'
+
+      - name: Install ffmpeg and the pipeline's dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install -q -r requirements-lock.txt
+
+      - name: Render the newest script on the backup voice
+        timeout-minutes: 40  # the nightly render step's own limit
+        env:
+          KOKORO_HOME: ${{ runner.temp }}/kokoro
+        run: |
+          script=$(ls podcasts/podcast_script_2*.txt | sort | tail -1)
+          python podcast_generator.py --stage render --script "$script"
+
+      - name: Check the episode and its credit
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess
+          audio = max(pathlib.Path("podcasts").glob("podcast_audio_*.mp3"), key=lambda p: p.stat().st_mtime)
+          seconds = float(subprocess.check_output(
+              ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(audio)]))
+          citations = audio.with_suffix(".json").name.replace("podcast_audio_", "citations_")
+          credit = json.loads((audio.parent / citations).read_text())["credits"]["text_to_speech"]
+          print(f"{audio.name}: {seconds / 60:.1f} min, voices by {credit}")
+          assert seconds > 600 and credit == "Kokoro TTS"
+          PY
+
+      - name: Keep the audio for a listen
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: kokoro-drill
+          path: podcasts/podcast_audio_*.mp3
+          retention-days: 7

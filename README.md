@@ -47,7 +47,7 @@ super-rss-feed (scored articles, per-day themed feed)
   Polish and fact-check pass (Claude; Opus escalation for thin sourcing)
         │
         ▼
-  Google Chirp 3 HD renders each speaker turn
+  Google Chirp 3 HD renders each speaker turn (Kokoro, on the runner, if Chirp fails)
         │
         ▼
   pydub assembles audio:
@@ -284,6 +284,7 @@ Both are AI hosts. The script avoids personal or family references and keeps the
 | `generate_html.py` | Generates `index.html` from config |
 | `validate_feed.py` | Validates `podcast-feed.xml` against Apple Podcasts requirements |
 | `gemini_tts.py` | Gemini multi-speaker TTS (parked; Chirp 3 HD is the nightly provider) |
+| `kokoro_tts.py` | The backup voice: installs Kokoro-82M on the runner when Chirp fails, and runs it |
 | `evaluate_tts.py` | TTS output evaluation |
 | `cloudflare/scheduler/` | Cloudflare Worker that dispatches the daily workflow on time |
 | `cloudflare/clicks/` | Separate Worker for click tracking |

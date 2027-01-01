@@ -458,6 +458,11 @@ def get_chirp_voice_for_host(host_key: str) -> str:
     return load_hosts_config()[host_key]["chirp_voice"]
 
 
+def get_kokoro_voice_for_host(host_key: str) -> str:
+    """Get the backup voice's (Kokoro) voice name for a host."""
+    return load_hosts_config()[host_key]["kokoro_voice"]
+
+
 def get_pitch_for_host(host_key: str) -> float:
     """Semitones to shift a host's Chirp voice (negative is lower, defaults to 0)."""
     return load_hosts_config()[host_key].get("pitch_semitones", 0)

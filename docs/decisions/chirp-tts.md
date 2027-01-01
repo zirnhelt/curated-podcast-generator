@@ -25,7 +25,7 @@ producer over Kore/Charon from a full deep dive: "not a perfect replacement but 
   dialogue model.
 - **No style direction.** Chirp takes none; only `speakingRate` is sent, from the
   host's `speed` (Casey's 1.1x works).
-- **There is no backup voice.** See "When Chirp fails" below.
+- **The backup is Kokoro**, on the runner. See "When Chirp fails" below and [kokoro-tts.md](kokoro-tts.md).
 - **"B.C.'s" came out as "B C ess"** (2026-12-31, the first Chirp episode, producer's ear). The
   period before the apostrophe appears to end the initialism, so the pronunciation table sends
   "BC's". Plain "B.C." is unchanged, and so are scripts and transcripts.
@@ -46,13 +46,17 @@ Chirp's own `pitch` field is untested.
   the script stage had no TTS credentials at all, so `_check_tts_budget` returned early every
   night in CI.
 - The preflight stops the day before any spend only when Chirp refuses outright
-  (`_tts_refusal`: a money wall, or 400/401/403/404). A timeout or 5xx continues.
+  (`_tts_refusal`: a money wall, or 400/401/403/404) and Kokoro can't be installed. A timeout or 5xx continues.
 - Audio is requested as LINEAR16 and encoded to MP3 here, because the API's own MP3 is 32 kbps.
 
 ## When Chirp fails (the OpenAI backup removed, 2027-01)
 
 Until 2027-01-06 a failed canary or turn moved the episode to OpenAI's `tts-1`. That model is gone,
 and so is the code. OpenAI itself stays, for the listening check and the outside grader.
+
+**Since Kokoro became the backup (2027-01), a failure starts the whole episode again on it**
+([kokoro-tts.md](kokoro-tts.md)). What follows is what happens when Kokoro can't take over either,
+and the rules for retries, refused lines and credits, which are unchanged.
 
 **No audio, a red run, and the same script again an hour later.** The script is committed before the
 render, so a failed render costs only the render: the 2:05, 3:05 and 4:05 AM runs reuse it, and the
@@ -72,8 +76,8 @@ recover stage tries again for three days. An episode an hour late beats one with
   render, because by then the fault is not the text. No refusal has been seen yet.
 - **The credits line.** If only the spoken credits fail, the episode ships without them and says so
   (`render/credits`), as it always has.
-- **No key.** An empty `GEMINI_TTS_CLOUD_SA_KEY` used to warn and carry on. It now stops the run at the
-  auth step, before anything is spent.
+- **No key.** An empty `GEMINI_TTS_CLOUD_SA_KEY` warns and carries on: the preflight installs Kokoro, or
+  stops the run before anything is spent.
 - **Billing.** Google's "requires billing to be enabled" counts as a money wall, so it exits 79.
 
 Measured before the change: the 2027-01-01 episode was Chirp throughout, 89 Chirp calls, no error
