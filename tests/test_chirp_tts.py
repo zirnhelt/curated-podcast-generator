@@ -17,6 +17,7 @@ def _chirp_night(monkeypatch):
     monkeypatch.setattr(pg, "_tts_provider_used", None)
     monkeypatch.setattr(pg, "_tts_providers_rendered", [])
     monkeypatch.setattr(pg, "_tts_out_of_credits", False)
+    monkeypatch.setattr(pg, "_refused_takes", 0)
     monkeypatch.setattr(pg, "chirp_available", lambda: True)
     monkeypatch.setattr(pg, "get_openai_client", lambda: pytest.fail("asked OpenAI for a voice"))
 
@@ -127,6 +128,15 @@ class TestTurnFailure:
         with pytest.raises(pg.ChirpFailedError, match="riley turn.*Chirp HTTP"):
             pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
         assert len(calls) == tries
+
+    def test_a_refused_line_is_cut_until_there_are_too_many(self, monkeypatch, tmp_path):
+        calls = self._synthesis(monkeypatch, RuntimeError("Chirp HTTP 400: INVALID_ARGUMENT"))
+        for _ in range(pg.MAX_REFUSED_TAKES):
+            with pytest.raises(pg.RefusedTakeError, match="HTTP 400"):
+                pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
+        with pytest.raises(pg.ChirpFailedError):
+            pg.generate_tts_for_segment("One.", "riley", str(tmp_path / "x.mp3"))
+        assert len(calls) == pg.MAX_REFUSED_TAKES + 1, "a refusal is not worth a retry"
 
     def test_silent_take_is_the_callers_to_cut(self, monkeypatch):
         def silent(*a):

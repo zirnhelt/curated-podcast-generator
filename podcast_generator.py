@@ -1398,6 +1398,10 @@ CHIRP_TTS_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 # Waits of 2, 4, 8 and 16 s. With no second voice, a take that stays down ends the
 # render, so a blip gets half a minute to clear before it costs the run.
 CHIRP_TAKE_RETRIES = 4
+# Lines Chirp may refuse in one episode before the fault is taken to be Chirp's (or the
+# request's) and not the text's. Cutting on without a limit could air a gutted show.
+MAX_REFUSED_TAKES = 2
+_refused_takes = 0
 CHIRP_RETRY_DELAY_S = 2
 
 # Routing pin: the provider every *remaining* section should render with. Set
@@ -13893,13 +13897,27 @@ def _split_at_sentences(text, max_chars=TTS_SEGMENT_MAX_CHARS):
     return result
 
 
-class SilentTakeError(RuntimeError):
+class CutTakeError(RuntimeError):
+    """These words can't be voiced, but the episode can: the caller cuts them and carries on."""
+
+    row = "render/cut-take"  # the run-report row the cut is filed under
+
+
+class SilentTakeError(CutTakeError):
     """A TTS take came back the right length and completely silent.
 
     Distinct from a transport failure: the request succeeded and the audio is
     well-formed, it just contains no speech. Callers drop the take rather than
     appending it, because keeping it ships dead air of exactly that length.
     """
+
+    row = "render/silent-take"
+
+
+class RefusedTakeError(CutTakeError):
+    """Chirp refused this text (HTTP 400) while answering for the rest of the script."""
+
+    row = "render/refused-line"
 
 
 class ChirpFailedError(RuntimeError):
@@ -14004,15 +14022,22 @@ def _chirp_synthesize(text: str, voice: str, speed: float) -> bytes:
 def generate_tts_for_segment(text, speaker, output_file):
     """Generate one turn's audio on Chirp, the only per-turn voice.
 
-    Raises SilentTakeError if two consecutive takes come back silent (the caller cuts
-    the turn), and ChirpFailedError if Chirp won't render it (the caller gives up on the
-    episode: an hour's wait for a whole one beats shipping it with a hole).
+    Raises CutTakeError when only these words are lost (two silent takes, or a text Chirp
+    refuses; the producer chose cutting over holding the episode, 2027-01-01), and
+    ChirpFailedError when Chirp itself is failing (the caller gives up on the render: an
+    hour's wait for a whole episode beats shipping half of one).
     """
+    global _refused_takes
     try:
         _render_take(text, speaker, output_file)
-    except SilentTakeError:
+    except CutTakeError:
         raise
     except Exception as e:
+        # 400 is a verdict on the text. 401, 403 and 404 are about the account or the voice.
+        if re.search(r"Chirp HTTP 400\b", str(e)):
+            _refused_takes += 1
+            if _refused_takes <= MAX_REFUSED_TAKES:
+                raise RefusedTakeError(f"{speaker}: {e}") from e
         raise ChirpFailedError(f"{speaker} turn, {len(text)} chars: {type(e).__name__}: {e}") from e
 
 
@@ -15453,7 +15478,9 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
     # This call owns the whole episode's audio, so it owns the credit. Clearing
     # keeps a second render in the same process (the TTS-only fallback) from
     # inheriting the previous attempt's providers.
+    global _refused_takes
     _tts_providers_rendered.clear()
+    _refused_takes = 0
 
     if USE_GEMINI_TTS:
         if not gemini_available():
@@ -15620,21 +15647,21 @@ def generate_audio_from_script(script, output_filename, theme_name=None, brave_u
                         temp_file = os.path.join(tmpdir, f"{prefix}_{i}_{j}.mp3")
                         try:
                             generate_tts_for_segment(chunk_text, segment['speaker'], temp_file)
-                        except SilentTakeError as ste:
-                            # Dropping the chunk loses these words; keeping it ships
-                            # dead air of exactly the same length, which is worse to
+                        except CutTakeError as cut:
+                            # Dropping the chunk loses these words; keeping a silent one
+                            # ships dead air of exactly the same length, which is worse to
                             # listen to and invisible in every duration we record.
-                            print(f"    ⚠️  Dropping silent chunk: {ste}")
+                            print(f"    ⚠️  Dropping chunk: {cut}")
                             degrade(
-                                "render/silent-take",
-                                f"section '{prefix}' turn {i} ({segment['speaker']}) came back "
-                                f"silent twice — {len(chunk_text)} chars cut from the audio",
+                                cut.row,
+                                f"section '{prefix}' turn {i} ({segment['speaker']}): "
+                                f"{len(chunk_text)} chars cut from the audio — {cut}",
                             )
                             continue
                         chunk_audio = normalize_segment(AudioSegment.from_mp3(temp_file), TARGET_SPEECH_DBFS)
                         chunk_audios.append(trim_tts_silence(chunk_audio))
                     if not chunk_audios:
-                        continue  # whole turn was silent; prev_* stay on the last turn heard
+                        continue  # whole turn was cut; prev_* stay on the last turn heard
                     speech = chunk_audios[0]
                     for chunk_audio in chunk_audios[1:]:
                         speech += AudioSegment.silent(duration=TTS_CHUNK_GAP_MS) + chunk_audio
@@ -15872,9 +15899,9 @@ def generate_audio_tts_only(script, output_filename):
 
     # This path re-renders the whole episode from scratch, discarding anything a
     # failed music-path attempt produced — so its providers must not be credited.
+    global _tts_provider_used, _refused_takes
     _tts_providers_rendered.clear()
-
-    global _tts_provider_used
+    _refused_takes = 0
     provider = get_active_tts_provider()
     if provider == "gemini":
         if not gemini_available():
@@ -15951,12 +15978,12 @@ def generate_audio_tts_only(script, output_filename):
                         temp_file = os.path.join(tmpdir, f"seg_{idx:03d}.mp3")
                         try:
                             generate_tts_for_segment(segment['text'], segment['speaker'], temp_file)
-                        except SilentTakeError as ste:
-                            print(f"  ⚠️  Dropping silent turn: {ste}")
+                        except CutTakeError as cut:
+                            print(f"  ⚠️  Dropping turn: {cut}")
                             degrade(
-                                "render/silent-take",
-                                f"'{title}' turn {idx} ({segment['speaker']}) came back silent "
-                                f"twice — {len(segment['text'])} chars cut from the audio",
+                                cut.row,
+                                f"'{title}' turn {idx} ({segment['speaker']}): "
+                                f"{len(segment['text'])} chars cut from the audio — {cut}",
                             )
                             continue
                         speech = trim_tts_silence(AudioSegment.from_mp3(temp_file))

@@ -54,11 +54,13 @@ recover stage tries again for three days. An episode an hour late beats one with
 - **Not the TTS-only path.** That path exists for bugs in the music assembly. On a voice failure it
   would re-voice the whole script on the provider that just failed, and if Chirp had recovered it
   would ship an episode with no music and no spoken credits.
-- **Not cutting the turn.** A turn that comes back silent is cut, because Chirp answered and the
-  words are lost either way. A turn Chirp *refuses* (a 400 on that text) is not: the hosts answer each
-  other, and the cut could remove the half of a claim that made it fair. The cost is that one refused
-  line fails every retry and the day has no episode until someone edits the script. No such refusal
-  has been seen. Open to the producer to change.
+- **A refused line is cut (the producer's call, 2027-01-01).** A 400 is Chirp's verdict on that text, so
+  every retry and every later run would fail the same way. The choice was to hold the episode until
+  someone edits the script, or to cut the line and air the rest at the risk of losing the half of an
+  exchange that made it fair. He chose the cut. It is filed as `render/refused-line`. A long turn is
+  voiced in pieces of up to 500 characters, and only the refused piece goes. The published transcript
+  keeps the words, as it does for a silent take. After two refusals in one episode the third stops the
+  render, because by then the fault is not the text. No refusal has been seen yet.
 - **The credits line.** If only the spoken credits fail, the episode ships without them and says so
   (`render/credits`), as it always has.
 - **No key.** An empty `GEMINI_TTS_CLOUD_SA_KEY` used to warn and carry on. It now stops the run at the

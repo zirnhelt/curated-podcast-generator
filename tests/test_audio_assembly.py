@@ -390,17 +390,18 @@ def _chirp_setup(monkeypatch, tmp_path, silent_texts=()):
 
 
 class TestChirpFailureHasNoBackup:
-    """Chirp has no second voice. A failure must leave no mp3 behind (the next run
-    renders the saved script whole), never a shorter or music-less episode."""
+    """Chirp has no second voice. When it is failing, no mp3 is left behind (the next run
+    renders the saved script whole). When it refuses one line, only that line goes."""
 
-    def _fail_on(self, monkeypatch, tmp_path, failing_text, error="Chirp HTTP 503: down"):
+    def _fail_on(self, monkeypatch, tmp_path, failing_text, error="Chirp HTTP 503: down",
+                 kind=podcast_generator.ChirpFailedError):
         pg = podcast_generator
         rendered = _chirp_setup(monkeypatch, tmp_path)
         working = pg.generate_tts_for_segment
 
         def segment(text, speaker, output_file):
             if failing_text in text:
-                raise pg.ChirpFailedError(error)
+                raise kind(error)
             working(text, speaker, output_file)
 
         monkeypatch.setattr(pg, "generate_tts_for_segment", segment)
@@ -417,6 +418,17 @@ class TestChirpFailureHasNoBackup:
         assert rendered.count("Welcome to the show everyone.") == 1, "must not start over"
         assert rows == ["render/chirp-failed"]
         assert podcast_generator._tts_out_of_credits is False
+
+    def test_a_refused_line_is_cut_and_the_episode_airs(self, monkeypatch, tmp_path):
+        """The producer's call, 2027-01-01: cut the line rather than hold the episode."""
+        result, out, rendered, rows = self._fail_on(
+            monkeypatch, tmp_path, "The dead turn.", "Chirp HTTP 400: INVALID_ARGUMENT",
+            podcast_generator.RefusedTakeError)
+        assert result == str(out)
+        assert "Closing it out." in rendered
+        assert rows == ["render/refused-line"]
+        turns = json.load(open(tmp_path / "video_timeline.json"))["turns"]
+        assert len([t for t in turns if t["section"] == "deep"]) == 2
 
     def test_a_billing_failure_keeps_its_own_exit_code(self, monkeypatch, tmp_path):
         self._fail_on(monkeypatch, tmp_path, "The dead turn.",
@@ -515,7 +527,7 @@ class TestSilentTakeIsDroppedNotShipped:
         assert "Closing it out." in rendered
         deep = [t for t in self._timeline(tmp_path) if t["section"] == "deep"]
         assert len(deep) == 2, "the silent turn must not occupy a slot in the timeline"
-        assert "Dropping silent chunk" in capsys.readouterr().out
+        assert "Dropping chunk" in capsys.readouterr().out
 
     def test_dropped_turn_is_recorded_as_a_degradation(self, monkeypatch, tmp_path):
         pg = podcast_generator
