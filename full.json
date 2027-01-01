@@ -1,0 +1,382 @@
+[
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Fog is sitting on the lakes this Friday, and it's the cold that makes the morning feel longer. Today we're following wildfire and climate resilience through the backcountry. On today's episode, a Cortes Island farmer who'd open every gate and hope her goats find the lake, and the four soldiers killed when a fire covered a kilometre in thirty-six seconds. Then the Deep Dive asks who pays to get people ready to stay put, and who gets paid to do it."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Welcome to caribou Signals, an AI-generated review of the latest tech news and ideas that impact our rural communities. I'm Casey. It's Friday, January first, twenty twenty-seven. Today's theme is Wild Spaces & Outdoor Life. Here in the caribou, on the traditional and unceded territories of the Sekwepem, Tsilkohtin, and Dahkel nations."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "And I'm Riley. Today we're out in the backcountry, where fire, avalanche, and flood decide whether people can stay put or have to go. Out at Horsefly Lake this morning it's foggy and minus ten, with a high of zero today and a four per cent chance of precipitation. Around the caribou, One Hundred Mile House is minus eight with clear skies, Williams Lake is minus six and foggy, Kwenell is minus five and partly cloudy, and Anaheem Lake is minus fifteen and foggy. Dress warm."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Into the news."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "A lot of today's news is weather that arrives faster than people can plan for it, with a few quieter stories from farms, trails, and the far north."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Starting close to home. The fifty-ninth Williams Lake Christmas Bird Count, held on December twentieth, recorded a record seventy-four species. MyCaribouNow reports the numbers from a post on the Scout Island Facebook page: five thousand four hundred and four individual birds, within about two hundred of the ten-year average. Pigeons led with more than thirteen hundred, up by more than five hundred on last year. Golden-crowned kinglets, one of the smallest songbirds in North America, came in at two hundred and thirteen."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The Kwenell caribou Observer carried B.C. Green Party Leader Emily Lowan's year-end interview, in which she said the new Conservative government \"appears to be floundering.\" Her sharpest words were for recently appointed Attorney General Caroline Elliott, whom she called a \"vile individual.\" Elliott plans to lead an effort to repeal the Declaration on the Rights of Indigenous Peoples Act, and she argues she must defend the public interest and property rights."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The University of Victoria's Centre for Aerospace Research has a roughly four hundred and forty thousand dollars Canadian Space Agency grant to build a CubeSat, a miniature satellite, for a mission called Voices from Above. The project is a partnership with Esquimalt First Nation, and the Williams Lake Tribune reports that once in orbit it's expected to broadcast land acknowledgements, greetings in Indigenous languages, stories, and artwork. Anyone with a handheld amateur radio receiver and an antenna will be able to pick up the signal."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "A handheld radio and an antenna. I like how low that bar is."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Environment and Climate Change Canada issued Orange and Yellow Coastal Flood Warnings for parts of the B.C. coast, and the Williams Lake Tribune reports the orange warning covered eastern Haida Gwaii. The hazards were high storm surge, large waves, and very high tides that could push water above the highest astronomical tide, with high forecast confidence. The window there was December twenty-sixth, from two to six p m Pacific time. EmergencyInfoBC's advice was plain: stay away from the coastline and from flood water, which can be cold and dangerous."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The avalanche warning for the B.C. Interior and western Alberta that we covered on Wednesday still runs through Monday, January fourth. CBC and other outlets report that weak layers formed in November and early December sit beneath a cohesive slab up to one hundred centimetres thick. Those layers can fail with little warning, and a slide can be triggered from a distance. Avalanche Canada's advice is to choose slopes under thirty degrees, avoid runout zones and thin rocky ground, and cross exposed terrain one person at a time. Castanet reports that Ward Stamer, BC's minister of state for emergency management, urged backcountry users to change their plans if conditions warrant."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Outside Online profiles Sean Thomas, a thirty-seven-year-old Portland hiker who has spent about a decade cleaning up dumped garbage on public land across the Pacific Northwest. His finds include retro Christmas ornaments, old bags of marijuana, truck tires, drywall, and roofing. He started hiking after losing weight, then kept coming across dead-end roads that finished in garbage dumps. The piece also looks at what this dumping costs taxpayers and how to organize a local cleanup."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Drywall and roofing down a logging road, and a volunteer with four dogs finding it."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The Atlantic's piece on Rapa Nui, carried by the S\u00fcddeutsche Zeitung, opens in the line to board a five-hour flight to the Pacific island. The writer says you can easily spot the returning locals, because they're the ones carrying Dunkin' Donuts boxes. It's a first-person account called \"What I learned at the end of the world,\" about a remote island that beckons to cranks and scientists alike."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The Northern Miner reports that Reunion Gold founder David Fennell plans to take a new venture public through a reverse takeover of Avidian Gold, aiming to raise between sixty-five million dollars and one hundred million dollars. The target is the Cullaton Lake property in southern Nunavut, which covers ninety square kilometres, sits about four hundred kilometres northwest of Churchill, Manitoba, and has a gold mine that's been idle for four decades. Barrick's subsidiary sold the property to Laurentian Mountains Canadian Investments on December tenth, but Barrick kept a right to buy back a sixty per cent stake, at a price tied to the project's after-tax value."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "So the new company does the exploring, and Barrick keeps a door back in."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "CleanTechnica reports that Fervo Energy's Project Red geothermal pilot in Nevada has returned about seventy per cent of the water it circulated underground, with monthly regulatory records mostly between seventy and seventy-seven per cent. Water goes down into hot rock, heats up, and comes back to the surface. Whatever stays in the rock has to be replaced. For the larger Cape Station development in Utah, Fervo expects newer wells to recover more than ninety-nine per cent, and the water a developer can obtain may decide how large a geothermal field can be."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The Daily Climate points to a study in Environmental Research Communications covering nitrogen dioxide at three hundred sites in the UK, France, Belgium, the Netherlands, Germany, Austria, and Italy. Traffic-related NO2 in western European cities roughly halved over the past decade, most likely because of cleaner vehicles. Levels remain above World Health Organization guidelines in many cities, and the UK government is considering cutting electric vehicle targets after pressure from the car industry."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Half as much in ten years is a result cities can build on."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Resilience.org reprints a piece by Hannah Ritchie from Our World in Data, drawing on a Nature Food study by Chandrakant Singh and Martin Persson. Over the last two decades the world has cut down forests at a rate of roughly one Costa Rica per year, with agriculture the largest driver. Beef alone accounts for forty-one per cent, as an annual average from two thousand and one to twenty twenty-three. Oilseeds come second, dominated by soy and palm oil."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Small Farm Canada looks at community pastures, where small livestock producers pay a grazing fee to use shared land instead of buying more acreage. These systems have run in parts of Canada for decades, managed by producer associations, community organizations, or other bodies, depending on the province. For a small operator who needs more grass, a fee replaces a land purchase."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "A second Small Farm Canada piece is about switchgrass, a native perennial grass. A twenty nineteen study in the Canadian Journal of Plant Science estimated roughly fifteen hundred hectares under cultivation in eastern Canada, and growing conditions favour Ontario and Quebec. It can provide livestock bedding, biomass, erosion control, and wildlife habitat, and University of Guelph researchers see rising interest in perennial crops that make use of marginal land."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Pique Newsmagazine reports on a World Weather Attribution study of twenty-four extreme weather events in twenty twenty-six, from Canadian wildfires to U.S. heat waves and extreme rain in Mozambique and South Africa. Climate change was a factor in nineteen of them. The report calls El Ni\u00f1o the \"Godzilla in the room\" and says it's only part of the story, with climate change the strongest long-term driver. Pique sets that beside BC's holiday season of storm surges, floods, cancelled ferries, and power outages."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "We covered the World Meteorological Organization's El Ni\u00f1o peak forecast on Christmas Day. The update is about what follows the peak: The Guardian reports that the UN now forecasts a January peak with risks running through twenty twenty-seven. The New York Times, through themorning.science, reports that a record El Ni\u00f1o is disrupting global markets, with effects rippling through the economy into the new year."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Markets send the first invoice. River towns get the next one."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Rising rivers pushed about ten thousand people out of their homes in northeastern Argentina, in flooding linked to El Ni\u00f1o, ABS-CBN reports. Paraguay began a preventive evacuation of Alberdi, a town of seven thousand five hundred, where the Paraguay River reached nine point one four metres and was rising about twenty centimetres a day, threatening the only road. The military commander in charge, Manuel Rodr\u00edguez, said authorities had forty-eight hours to empty the town before it was cut off. Argentina authorized two Paraguayan Navy vessels to operate from Formosa through January fifteenth, with an option to extend. In Uruguay, six hundred and forty-four people were displaced, and Paysand\u00fa's mayor, Nicol\u00e1s Olivera, said the Uruguay River \"rose very quickly.\""
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Al Jazeera English reports that total fire bans were in force across parts of Victoria and South Australia on Tuesday, December twenty-ninth, amid heat and strong winds. Officials warned Melbourne faced \"extreme\" fire danger and urged people in the highest-risk areas to leave their homes. The Beyond the Valley music festival, about ninety minutes west of Melbourne, cancelled its first two days. Victoria's Country Fire Authority chief officer, Garry Cook, told the ABC that fires starting in those conditions would be \"really difficult to contain.\""
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Leaving works while the road is still open."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Dezeen reports that Canadian design studio Pavillon has designed Le Suzuki, a nine hundred-square-foot chalet in La Minerve, Quebec. A tight site gave it a trapezoidal floor plan. It reinterprets a nineteen-seventies cottage, owned by the family of Pavillon co-founder Julie Bureau, that was destroyed in a fire. Bureau, who is also the client, remembers its red facade and weekends riding motocross bikes through the nearby woods. The new chalet, designed with architect Sophie Lalonde, is clad in silver corrugated metal that mirrors the colours of the sky and landscape."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Now to a local group for our Community Spotlight, the caribou chilkohtin Conservation Society. It's an environmental education nonprofit that has run Water Wise, Waste Wise, and school field programs since nineteen ninety-six. It collects donated skates for its Skates for All program, and kids' sizes seven to ten are always in demand. Drop them off at Total Ice or the caribou Memorial Recreation Complex, or find out more at conservationsociety.ca."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "A pair sitting in your closet could be some kid's first season on the ice."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The wild places people love can be very hard to get out of. So when fire or flood moves faster than people can leave, who pays to get them ready to stay, and who gets paid? Start on Cortes Island, between Vancouver Island and the mainland, with a Pique Newsmagazine story about a farmer named Tamara McPhail."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "McPhail has spent twenty-six years raising cows, sheep, and goats on a one hundred and twenty-seven-hectare agricultural land trust. She's watched dry spells get longer and downpours get heavier. Her plan if a wildfire comes and she has to abandon them is to open every gate, wish them luck, and hope they find their way to a nearby lake."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "And the people may not have it much easier getting out than the goats do."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The island isn't sitting still, though. In June twenty twenty-three a fire broke out behind Manson's Lagoon, near the main village, so this is a risk residents have seen up close. Fire Chief Elijah McKenty leads a volunteer department that's taking prevention out into the forests, with outside advice from Vaillant on how remote communities can prepare. McKenty has been chief since November twenty twenty-two and signed a five-year contract last summer."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "So one person gets paid, and a lot of people turn out as volunteers. Follow the money behind them. It comes from property taxes through the Strathcona Regional District, plus grants and donations, including from wealthy residents."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "And the community has shown it will ask for more. For twenty twenty-three, the island's firefighting association requested about one hundred and thirty thousand dollars extra to meet new provincial standards."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Which worked out to about two hundred and fifty dollars more a year for the average property owner. The province raises the standard, and the island's owners pick up the difference."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "It also means the spending is local and visible. People on Cortes can see what their two hundred and fifty dollars is for, and argue about whether the next dollar goes to equipment or to thinning near the village."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "They can argue. McPhail's herd still depends on an open gate and a lake."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "True. A fire department is built around people and buildings, and animals need their own line in the plan. A marked route to water, agreed with the neighbours ahead of time, would be a start."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Goats are not famous for following a marked route."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Fair warning to the goats. Now take away the time to carry out any plan. On October seventeenth, at Canadian Forces Base Wainwright in Alberta, a wildfire during a live-fire training exercise killed four military members and injured thirty-nine others. Wildfire Today quotes Major General Wade Rutland saying the fire was a kilometre away when the wind shifted, and it covered that distance in thirty-six seconds."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Thirty-six seconds. Nobody runs a checklist in that."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Rutland called it far from normal, and officials described the winds as uncommonly strong. Gusts reached up to one hundred and thirty kilometres an hour and drove the flames across a fireguard toward soldiers on a nearby range."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The fire had a starting point. CBC reports it began on an automatic grenade launcher range, and unexploded ordnance meant firefighters couldn't go in. It was monitored all day. The cause is still under investigation, but someone scheduled live fire on that ground, and the people in the path didn't choose that risk."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Then write the choice down. A base can set a published wind limit for live fire, and a rule for what happens when a fire is burning somewhere crews can't reach. Anyone can check it against the forecast that morning."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Watching it all day didn't stop it at the fireguard. A rule that says \"monitor\" has already been tried there."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "So the rule has to say what monitoring triggers: who pulls people back, at what wind speed, and how far. Better fire-behaviour modelling could help set those numbers."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Then there's the bill afterward. Care for the injured was first expected to strain local health resources."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "And Acute Care Alberta's interim CEO, Sayeh Zielke, said there were forty-three ICU spaces available. The system had room when thirty-nine people were hurt."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Room that the public keeps open and pays for ahead of time. The exercise made the risk, and hospitals had to be ready to catch it."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Wainwright gave almost no notice. A flood driven by a climate pattern can give months. That record El Ni\u00f1o we mentioned is the strongest observed since modern records began in nineteen fifty, and the WMO expected effects possibly lasting until March or even May. It can bring drought to one region and heavy rain to another. Months of notice lets a government move boats, trucks, and staff before the water rises."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Notice isn't protection. The WMO confirmed the strength of this event in early December. Around Christmas, rain tied to it set off floods and landslides in Ecuador that killed at least seventeen people in Esmeraldas province."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "A forecast for a whole season can't tell one hillside which night it will slide."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Right, so somebody has to pay for the drainage, the roads, and the safer ground before that night. Afterward, authorities were telling residents in Ecuador to stay clear of flooded and slide-prone places while roads were still damaged."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The Alberdi evacuation we talked about shows what acting on a warning looks like. Paraguay sent more than two hundred military personnel, eighty-eight buses, and over sixty cargo vehicles, along with the two navy boats."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "That's the response, and it's a big one. But by December thirty-first, about one thousand three hundred and fifty-one people had left a town of seven thousand five hundred. The commander had talked about forty-eight hours, and the operation started on the twenty-sixth."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "So the convoy can be ready and the town can still take longer than planned. I'd call the buses a real gain, and the timeline unproven."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "And every bus, boat, and shelter has a cost. So does every house and herd left behind, and that second list rarely comes with a receipt."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Then publish the first list. A line for each vessel and shelter gives Paraguayans a number to set against what higher ground or a second road into Alberdi would cost."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Kinshasa shows what happens where the ground under people is the weak part. In the capital of the Democratic Republic of the Congo, flooding between December twenty-first and twenty-fourth killed at least one hundred and fifteen people and affected more than five thousand six hundred households. Heavy rain overwhelmed poor drainage, and people along riverbanks and in flood-prone neighbourhoods were at particular risk."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The government did respond. Prime Minister Judith Suminwa Tuluka called an emergency interministerial meeting, and authorities took steps on rainwater drainage and irregular construction. Those are the right two targets."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The city has been here. Flooding in April twenty twenty-five killed about thirty people. This time at least ten health facilities were damaged, along with wells and latrines, and health officials warned of a possible cholera outbreak."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Governor Daniel Bumba named collapsing walls, landslides, and overflowing rivers as the main causes. Each of those is something engineers know how to work on."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "Knowing how has never been the expensive part. The meteorological agency warned the rain could last until at least February, and the people on those riverbanks are paying in the meantime."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Which brings it back toward home. This next part is our own reasoning, not a reported event."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "And if that family clears fuel on its own land the way Cortes is working in its forests, the neighbours benefit too. The family gets the invoice."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "The Cortes model points to an answer. If the whole district gains, the district can share the cost through taxes, with grants on top, and put livestock in the written plan beside people."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "On Cortes, that model already asks about two hundred and fifty dollars more from an average owner just to meet a provincial standard. In a thinly settled stretch of the caribou, there are fewer owners to split the next increase."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Then the province should carry a share when it sets the standard. Cortes can show exactly what meeting one cost its owners, and that's a figure to take to Victoria."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "That moves me partway. Then there's Wainwright, where the fire started with an exercise. When somebody's activity creates the spark, I'd want the cost of preparing for it written into the permission to do it."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "I'd name whoever authorizes the activity and publish the rule, wind limit and all. Where lightning or weather starts it, shared funding like the island's is the best tool we've seen today."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "The best tool, and still untested by the fire it's meant for. McPhail's last step is a gate and some luck."
+ },
+ {
+  "host": "riley",
+  "pause_ms": 200,
+  "text": "Which is why her animals belong in the Cortes plan before the next dry spell. If you farm or fight fires somewhere with one way out, tell us who pays for your plan, at feedback at cariboo signals dot c-a. Enjoy your weekend, and if it takes you into the Interior backcountry, read the avalanche bulletin first."
+ },
+ {
+  "host": "casey",
+  "pause_ms": 200,
+  "text": "And if you've already worked out what to do with the goats, I'd like to hear it."
+ }
+]

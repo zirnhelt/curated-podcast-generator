@@ -1,0 +1,51 @@
+# Temporary: runs only on its own branch and touches nothing in the show.
+name: Kokoro voice sample
+on:
+  push:
+    branches: [claude/kokoro-voice-sample]
+permissions:
+  contents: write
+jobs:
+  kokoro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [sample, full]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install Kokoro
+        run: |
+          s=$SECONDS
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q kokoro==0.9.4 soundfile
+          python -c "import spacy.cli; spacy.cli.download('en_core_web_sm')"
+          (lscpu | grep 'Model name'; echo "cores $(nproc)"; echo "install $((SECONDS-s))s") | tee out/${{ matrix.part }}.txt
+      - name: Sample
+        if: matrix.part == 'sample'
+        run: |
+          set -o pipefail
+          python render_kokoro_sample.py 2>&1 | tee -a out/sample.txt
+          mv kokoro-*.mp3 out/
+      - name: Transcript check
+        if: matrix.part == 'sample'
+        continue-on-error: true
+        run: |
+          pip install -q faster-whisper
+          cp out/*.mp3 . && python transcribe.py | tee out/transcript.txt
+      - name: Full show timing
+        if: matrix.part == 'full'
+        run: |
+          set -o pipefail
+          python time_full.py 2>&1 | tee -a out/full.txt
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add out && git commit -m "Results: ${{ matrix.part }}"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
