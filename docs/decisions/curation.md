@@ -1447,3 +1447,11 @@ The night's one left claim (`script/claim-check`, the roadmap item seen on 3 nig
 `Evidence.supports` now accepts a name whose words, run together with or without a leading "the", are one word of the source: `lethbridgeherald.com`, `straitstimes.com`, `thetyee.ca`. A single word needs more than three letters. A different outlet ("Calgary Herald") still misses.
 
 Across November and December the hosts credited a domain-only outlet by name on 15 nights (The Guardian, Dagens Lantbruk, Global News, Farm Progress and others). Each credit went to the judge as unsupported, where it could be cleared, cut or left. It is local Python only, with fewer claims sent to the judge.
+
+## A rank said in full matches its abbreviation (2027-01-01)
+
+The first night on #721 still left one claim. The private log showed it was a deep-dive sentence quoting a Canadian Forces general by his full rank ("Major General …") about the Wainwright training-range fire. The Wildfire Today source writes "Maj. Gen. …". The evidence held `maj` and `gen`, so the words `major` and `general` never matched, the judge's rewrite was refused (`fix_rejected`), and a correct name aired counted as unsupported. This is the same family as the domain credit the night before: a name the source writes another way.
+
+Police ranks were already dropped from a name's words (`_NOT_A_NAME`). Military and civil ranks and titles are kept instead, so a wrong rank still fails. `Evidence._has_word` now accepts the source's abbreviation of a word the hosts said in full (`_ABBREVIATED`: major/maj, general/gen, lieutenant/lt, colonel/col, captain/capt and others). "Colonel" with the same name still misses.
+
+Over November, December and January 1, 10 scripts said a full rank or title before a name (Senator, Governor, Superintendent, Professor, Lieutenant, Major). It is local Python only, with fewer claims sent to the judge.
