@@ -559,14 +559,14 @@ list") had been in the prompt the whole time.
   name from the week's subjects passes only if that line carries it; a turn it cannot place
   may use only names some cited line carries. A refusal takes the existing retry with its
   reason. Replayed over the 17 aired Meta Moments, it flags only 12-20.
-- **One Sunday can air a brief the producer has read** (`config/meta_moment_briefs.json`,
+- **One Sunday can air a brief the producer approved** (`config/meta_moment_briefs.json`,
   `meta_moment_from_brief`, 2027-01-01). The producer asked for the January 3 segment to explain the
   week's new voices, "the why and the hoped-for benefits". The generated segment can't: it
   reads commit subjects, and its prompt says a reason that isn't in the list did not happen.
   - **Word for word, not a prompt.** Handing the facts to the model and keeping the guards was
     the other choice. The guards check names, not reasons, so a made-up reason or a hope told
-    as a result would pass, at 1 AM, with nobody reading. The dialogue the producer read is the dialogue
-    that airs. What can differ: the name of the next segment, and whether the names part is in.
+    as a result would pass, at 1 AM, with nobody reading. The dialogue sent to the producer
+    is the dialogue that airs. What can differ: the name of the next segment, and whether the names part is in.
   - **The names part waits on the change it describes.** Its turns carry `if_ipa_names: 9` and
     air only when `pronunciations.json` gives exactly nine names their exact sounds. Ten, or
     none, and the segment closes up without them.
@@ -582,6 +582,8 @@ list") had been in the prompt the whole time.
     is never read again, so an old brief can stay.
   - **Written to be true on a Kokoro night.** The script is finished before the voices are
     chosen, so no line says "the voice you're hearing now is Chirp".
+  - **Approved, not proofread.** The producer was sent the January 3 dialogue and chose to air it
+    without reading it, so its facts were checked against this repo and OpenAI's deprecations page.
   - **It replaces the week's recap.** Nothing else that changed that week is mentioned.
 
 ## Inbound mail, and who caught it (`email_ingest.py`, `config/blocklist.json`)

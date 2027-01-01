@@ -11248,7 +11248,7 @@ class TestDailyWorkflowIdempotency:
 class TestMetaMomentBrief:
     """2027-01-03: the producer asked for a Meta Moment on the week's voice changes,
     "the why and the hoped-for benefits". Commit subjects carry neither, so one
-    Sunday can air dialogue the producer has read, word for word, from
+    Sunday can air dialogue the producer approved, word for word, from
     config/meta_moment_briefs.json. Every other Sunday is untouched."""
 
     _DATE = "2027-01-03"

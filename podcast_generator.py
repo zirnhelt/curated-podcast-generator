@@ -15386,8 +15386,8 @@ def meta_moment_from_brief(air_date: str, seams: "dict | None" = None) -> str:
     """The Meta Moment the producer approved for `air_date`, word for word, or ''.
 
     Commit subjects can't carry a reason or a hope, and the generated segment may
-    air neither. A brief can, because the producer has read every line of it: no
-    model rewrites it, so what airs is the sample they read. Only the name of the
+    air neither. A brief can, because it is written and checked ahead and the producer
+    approved it for air: no model rewrites it, so what airs is what was approved. Only the name of the
     next segment is filled in, and a turn with `if_ipa_names` is left out unless
     pronunciations.json holds exactly that many exact sounds. Any fault falls back
     to the generated segment: a one-off may never cost the Sunday its own.

@@ -379,7 +379,7 @@ def load_weekly_anchors_config():
         return json.load(f)
 
 def load_meta_moment_briefs() -> dict:
-    """Air date -> a Meta Moment the producer has read (config/meta_moment_briefs.json).
+    """Air date -> a Meta Moment the producer approved for air (config/meta_moment_briefs.json).
     {} if the file is absent; an unreadable one raises, and the caller falls back."""
     path = CONFIG_DIR / "meta_moment_briefs.json"
     if not path.exists():

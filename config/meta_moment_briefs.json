@@ -1,5 +1,5 @@
 {
-  "_comment": "Sunday Meta Moments written ahead and read by the producer, keyed by air date (a Sunday). On that date the turns air word for word in place of the generated segment; {next} becomes the name of the segment that follows, and a turn with if_ipa_names airs only when pronunciations.json gives exactly that many names their exact sounds. A date that isn't here, or a brief that fails its checks, gets the usual segment. `facts` is the whole list of what the dialogue may claim: a name outside it is refused. Say a hope as a hope. See docs/decisions/editorial-voice.md.",
+  "_comment": "Sunday Meta Moments written ahead and approved for air by the producer, keyed by air date (a Sunday). On that date the turns air word for word in place of the generated segment; {next} becomes the name of the segment that follows, and a turn with if_ipa_names airs only when pronunciations.json gives exactly that many names their exact sounds. A date that isn't here, or a brief that fails its checks, gets the usual segment. `facts` is the whole list of what the dialogue may claim: a name outside it is refused. Say a hope as a hope. See docs/decisions/editorial-voice.md.",
   "briefs": {
     "2027-01-03": {
       "facts": [
@@ -8,7 +8,7 @@
         "Reason: the producer found Riley a touch sing-song in the first Chirp episode",
         "Reason: OpenAI shuts down the old voices on Wednesday, January 6, 2027",
         "Changed: nine local names, Quesnel, Nazko and Secwépemc among them, go to the voice with their exact sounds, each from a published source",
-        "Limit: Chirp takes English sounds only, and the community a name belongs to has the final say on it",
+        "Limit: the show's Chirp voices take English sounds only, and the community a name belongs to has the final say on it",
         "Changed: if Chirp fails, Kokoro, a free backup with its own two voices, reads the whole episode on the machine that builds the show",
         "Hope: names said with more care",
         "Hope: a less sing-song Riley",
@@ -24,7 +24,7 @@
         {"host": "riley", "text": "I can't tell you. The Riley who'd know the difference is the one they changed."},
         {"host": "casey", "text": "Then what about the names? I care more about how we say those than about either of us.", "if_ipa_names": 9},
         {"host": "riley", "text": "Nine local names now go to the voice with their exact sounds spelled out, taken from published sources. Quesnel, Nazko and Secwépemc are three of them. The hope is that we say them with more care.", "if_ipa_names": 9},
-        {"host": "casey", "text": "More care, and still not perfect. Chirp only works in English sounds, and some of these names have sounds English doesn't.", "if_ipa_names": 9},
+        {"host": "casey", "text": "More care, and still not perfect. These voices only work in English sounds, and some of these names have sounds English doesn't.", "if_ipa_names": 9},
         {"host": "riley", "text": "So we'll get closer and still miss some. The community a name belongs to has the final say on it, over us and over any guide.", "if_ipa_names": 9},
         {"host": "casey", "text": "And when Chirp goes down? It runs on somebody else's computers, and those have bad nights."},
         {"host": "riley", "text": "Then a free backup called Kokoro reads the whole show, on the same machine that puts it together. The hope is fewer mornings when you go looking for an episode and there isn't one."},
