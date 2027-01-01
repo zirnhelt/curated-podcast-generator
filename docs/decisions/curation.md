@@ -471,10 +471,10 @@ the description, and lets the link air again: WIRED's rare-earth startup aired o
 `_summary_match_position` is the last resort after the headline tests: headline plus summary words, in one
 roundup turn, 5 of them, or 3 when the turn names the outlet (2 when no other story shares it). It finds 92
 of the 104 and none of the 11 that did not air. Counting 4 words, or a word said in up to two turns, found
-two to five more and matched unrelated nights' stories two to three times as often, and a false "told" bars
-the story for good. The news section now keeps a blank line between turns, so a slide is timed from the
+one to five more and matched stories to unrelated nights' scripts about twice as often, and a false "told"
+bars the story for good. The news section now keeps a blank line between turns, so a slide is timed from the
 story's own turn: adjacent stories out of air order fell from 141 to 18 of 498. Not fixed: deep-dive sources,
-where the same test credited a second story from a named outlet (about 5 of 28 "untold" ones had aired).
+where the same test credited a second story from a named outlet (at least 5 of 28 "untold" ones had aired).
 
 **An on-theme story outlasts a tail story under the theme floor (2026-12-20, the producer's call on
 12-18's note).** The Friday 12-18 roundup filled its tail in pool order: the community-life cluster
