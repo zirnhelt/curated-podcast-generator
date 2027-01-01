@@ -3,6 +3,7 @@ paths:
   - "podcast_generator.py"
   - "tests/test_podcast_generator.py"
   - "episode_review.py"
+  - "outside_grader.py"
   - "tests/test_episode_review.py"
   - "tests/test_run_report.py"
   - "config_loader.py"
@@ -39,7 +40,7 @@ paths:
 
 **Atomic writes.** Every memory/state/feed write goes through `config_loader.atomic_write_text` / `atomic_write_json`. The loaders read a truncated JSON as `{}`, so a non-atomic write silently loses history.
 
-**Third-party text and URLs.** Episode notes are HTML in a public feed: feed titles, bylines and model summaries go in `html.escape`d, links only when `_public_http_url` passes, and every CDATA body (bespoke feed included) through `_cdata_safe`. Every fetch of a feed- or model-supplied URL goes through `_get_public`, never a bare `requests.get`: each hop is checked by name and by resolved address, the body is capped (`MAX_BODY_BYTES`) and the whole call is abandoned at `MAX_FETCH_SECONDS`. Keep that clock a thread join, never a check between chunks.
+**Third-party text and URLs.** Episode notes are HTML in a public feed: feed titles, bylines and model summaries go in `html.escape`d, links only when `_public_http_url` passes, and every CDATA body through `_cdata_safe`. Every fetch of a feed- or model-supplied URL goes through `_get_public`, never a bare `requests.get`: each hop is checked by name and by resolved address, the body is capped (`MAX_BODY_BYTES`) and the whole call is abandoned at `MAX_FETCH_SECONDS`. Keep that clock a thread join, never a check between chunks.
 
 **Weather.** Open-Meteo first; a failed Horsefly fetch falls back to `fetch_fallback_weather`: MET Norway for Horsefly (`fetch_met_horsefly`, a User-Agent naming the show) and Environment Canada for the region (`fetch_eccc_weather`). Without MET Norway's figure Williams Lake leads and Horsefly gets none. The provider(s) cross stages in `# Weather:` and both credits name each with its licence (`WRITTEN_CREDITS`); every fallback night `degrade()`s as `script/weather-fallback`.
 
@@ -54,10 +55,11 @@ paths:
 
 **Daily review → roadmap** (`episode_review.py`). One Haiku call a night turns the review into candidate findings; dedup, counting and rendering are Python. An item reaches `ROADMAP.md` on its `ROADMAP_MIN_OCCURRENCES`th sighting. The tool owns only the block between `<!-- reviews:begin -->` and `<!-- reviews:end -->`; a human closes an item by checking its box.
 - **Findings are keyed on signals** read off the facts (`run_signals`: `degraded:<segment>`, `short-script`, `citations:*`, `no-local-roundup`, `split-topic`, `deep-dive-non-local` (from `roundup_shape_line`: no local source and no Cariboo community named in the aired deep dive, `_deep_dive_names_cariboo`), `off-charter-theme-block`, `off-theme-deep-dive`, `thin-deep-dive` (from `theme_fit_line`), `storyboard-drift` (from `storyboard_flow_line`), …), never on the model's id or title, and an item closes itself once its signal has been absent `SIGNAL_QUIET_DAYS`. A new failure mode worth tracking gets a signal, not a looser title match.
-- **The review page lists the run's paid lookups** (`render_research`, from the citations `research.log`): every Brave Search, Answers and Kagi Extract call logs its query or story to `_RESEARCH_LOG`, and a new paid lookup must too.
+- **The review page lists the run's paid lookups** (`render_research`, from the citations `research.log`): every Brave Search, Answers and Kagi Extract call logs its query or story to `_RESEARCH_LOG`, and a new paid lookup must too. A list shorter than the run's own call count says so, and the lookups the run reused instead of paying for (`_LOOKUPS_REUSED`) close the section (2026-12-31).
 - Only tool-written items retire. The review's run labels must follow the schedule (`_trigger_label`); a stale label was the most-sighted roadmap item for three weeks.
 - **A failed run's review names why it stopped**: the job's exit code (`EXIT_MEANINGS`, kept in step with `EXIT_*` by a test) and the pipeline's credit-wall line ride in the `run-failed` evidence (2026-12-11).
 - **The run reviewed is the one whose `generate-podcast` job ran** (`_generating_run`), never just the first green one: a late check can turn the shipping run red while later rungs no-op green (2026-12-27).
+- **Two graders, one in charge** (`outside_grader.py`, 2026-12-31): a small OpenAI model scores each script on Haiku's rubric, with the writer's sources, at the end of the script stage (`script/outside-grade`; the sources' text exists only there). Its scores go to `podcasts/outside_grades.jsonl`, never into `grades.jsonl`, `overall` or an evolution signal. The review page shows both, biggest disagreement first. A failure `degrade()`s and never stops the run, a billing wall included. Bump `OUTSIDE_VERSION` on any change to its model, prompt or inputs. The line behind a low source_fidelity score is private (`podcasts/outside_grade_lines.json` in curator-data), like a left claim.
 - Once the review is live on Pages, the review job dispatches `super-rss-feed`'s `refresh-editorial.yml` (scheduler PAT), so it reaches `feed-local` that morning rather than with the next nightly.
 
 **Branch cleanup** (`cleanup-branches.yml`) deletes a `claude/*` branch only when it adds nothing to `main` or its tip is a closed PR's head; no open PR is not enough (2026-12-27).

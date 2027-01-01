@@ -3,9 +3,11 @@ paths:
   - "podcast_generator.py"
   - "gemini_tts.py"
   - "evaluate_tts.py"
+  - "listening_check.py"
   - "tests/test_chirp_tts.py"
   - "tests/test_gemini_tts.py"
   - "tests/test_audio_assembly.py"
+  - "tests/test_listening_check.py"
   - "tests/test_tts_duration_retry.py"
   - "config/pronunciations.json"
   - ".github/workflows/tts-eval.yml"
@@ -24,6 +26,7 @@ paths:
 - **Roundup grouping** (`turn_gap_ms`): a reaction sits closer to the story it answers than to the next one — reactions capped at `NEWS_REACTION_GAP_MAX_MS`, story intros floored at `NEWS_STORY_GAP_MS` (higher when the same voice continues). A tag only raises a story break.
 - **Never filter turns by length**: the prompt asks for "Right." / "How so?" backchannels. Chunks of one turn join with `TTS_CHUNK_GAP_MS`, and never split inside an initialism.
 - **Spoken numbers** (`speak_numbers`, the `spoken-numbers` package) rewrite digits as words in the per-turn TTS input only (Chirp and OpenAI), after the pronunciation table. Scripts, transcripts and citations keep digits. A failure airs the digits and `degrade()`s `render/spoken-numbers`. Bumping the package means a new commit pin in both requirements files.
+- **Listening check** (`--stage listen`, `listening_check.py`): `gpt-transcribe` hears the cold open and the weather in the finished mp3, compared with `_voice_text` (what the voice was sent, never the script). Report only: it runs after everything ships, never re-renders, never fails the run. Never give the transcriber a prompt or keywords; it would write the expected name however it was read ([chirp-tts.md](../../docs/decisions/chirp-tts.md)).
 - Credits name every provider that actually rendered audio (`_compose_tts_credit`). `get_active_tts_provider()` is the routing answer and must not be used for a credit.
 
 **Gemini multi-speaker TTS is parked** — [docs/decisions/gemini-tts.md](../../docs/decisions/gemini-tts.md) holds its exit criterion and 45 KB of history.

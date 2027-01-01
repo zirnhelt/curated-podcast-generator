@@ -75,7 +75,8 @@
     "target_weekday": 4,
     "target_focus_slug": "conservation-environment",
     "target_focus_name": "Conservation & the Environment",
-    "status": "held"
+    "status": "released",
+    "release_date": "2027-01-01"
   },
   "https://news.climate.columbia.edu/2026/11/30/why-the-fossil-fuel-endgame-doesnt-require-a-cop-consensus/": {
     "article": {
@@ -506,7 +507,8 @@
     "target_weekday": 4,
     "target_focus_slug": "conservation-environment",
     "target_focus_name": "Conservation & the Environment",
-    "status": "held"
+    "status": "released",
+    "release_date": "2027-01-01"
   },
   "https://sciencebasedmedicine.org/do-healthy-people-need-to-monitor-their-blood-sugar/?utm_source=rss&utm_medium=rss&utm_campaign=do-healthy-people-need-to-monitor-their-blood-sugar": {
     "article": {
@@ -551,46 +553,6 @@
     "target_focus_slug": "discovery-health",
     "target_focus_name": "Discovery, Health & How Science Works",
     "status": "held"
-  },
-  "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/": {
-    "article": {
-      "id": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/",
-      "url": "https://www.aptnnews.ca/national-news/in-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations/",
-      "title": "[APTN News] In the line of wildfire: The growing toll of the climate crisis for First Nations",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83d\udd27 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.aptnnews.ca%2Fnational-news%2Fin-the-line-of-wildfire-the-growing-toll-of-the-climate-crisis-for-first-nations%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Wildfires have forced Sharnelle Paul and her family from their home three times in the...</p>",
-      "summary": "Wildfires have forced Sharnelle Paul and her family from their home three times in the...",
-      "_excerpt": "Wildfires have forced Sharnelle Paul and her family from their home three times in the... The post In the line of wildfire: The growing toll of the climate crisis for First Nations appeared first on APTN News .",
-      "date_published": "2026-12-29T18:42:12+00:00",
-      "authors": [
-        {
-          "name": "APTN News",
-          "url": "https://www.aptnnews.ca"
-        }
-      ],
-      "ai_score": 65,
-      "_quality": 67,
-      "_relevance": 80,
-      "_local": 20,
-      "_theme_score": 53,
-      "_theme_score_raw": 6,
-      "_kite_sources": 0,
-      "_kite_context": "",
-      "_composite_podcast": 55,
-      "_keyword_matches": 0,
-      "_category": "climate",
-      "_source_category": "climate",
-      "_is_bonus": true,
-      "_niche": false,
-      "image": null,
-      "_boosted_score": 65
-    },
-    "held_date": "2026-12-30",
-    "target_date": "2026-12-31",
-    "target_weekday": 3,
-    "target_focus_slug": "guardians-stewardship",
-    "target_focus_name": "Guardians & Land Stewardship",
-    "status": "released",
-    "release_date": "2026-12-31"
   },
   "https://www.smallfarmcanada.ca/news/could-switchgrass-be-a-good-fit-for-your-small-farm/": {
     "article": {
@@ -944,7 +906,7 @@
       "id": "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
       "url": "https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/",
       "title": "[New Atlas] New process unlocks more value out of wood waste",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fmaterials%2Fborate-assisted-fractionation-lignin-wood%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Wood chips, lignin (brown powder) and pulp illustrate how a new process could help pulp mills produce valuable chemicals and materials alongside paper\" src=\"https://assets.newatlas.com/dims4/default/5de01bb/2147483647/strip/true/crop/7728x5152+0+0/resize/1440x960!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F02%2F9e%2F37b94b474b30b3f9f831dfd51ca8%2Ffes30685.jpg\"/><p>Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood.</p><p><a href=\"https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/materials/\">Materials</a>, <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/epfl/\" rel=\"tag\">EPFL</a>, <a href=\"https://newatlas.com/tag/university-of-british-columbia/\" rel=\"tag\">University of British Columbia</a>, <a href=\"https://newatlas.com/tag/wood/\" rel=\"tag\">Wood</a></p></p>",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fnewatlas.com%2Fmaterials%2Fborate-assisted-fractionation-lignin-wood%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p><img alt=\"Wood chips, lignin (brown powder) and pulp illustrate how a new process could help pulp mills produce valuable chemicals and materials alongside paper\" src=\"https://assets.newatlas.com/dims4/default/5de01bb/2147483647/strip/true/crop/7728x5152+0+0/resize/1440x960!/format/webp/quality/85/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F02%2F9e%2F37b94b474b30b3f9f831dfd51ca8%2Ffes30685.jpg\"/><p>Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood.</p><p><a href=\"https://newatlas.com/materials/borate-assisted-fractionation-lignin-wood/\">Continue Reading</a></p><p><b>Category:</b> <a href=\"https://newatlas.com/materials/\">Materials</a>, <a href=\"https://newatlas.com/engineering/\">Engineering</a></p><p><b>Tags:</b> <a href=\"https://newatlas.com/tag/epfl/\" rel=\"tag\">EPFL</a>, <a href=\"https://newatlas.com/tag/university-of-british-columbia/\" rel=\"tag\">University of British Columbia</a>, <a href=\"https://newatlas.com/tag/wood/\" rel=\"tag\">Wood</a></p></p>",
       "summary": "Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood. Continue Reading Category: Materials , Engineering Tags: EPFL",
       "_excerpt": "Few materials have given as much to humanity as wood. From shelters built hundreds of thousands of years ago to Viking ships to possibly trillions of books. Scientists have developed a new pulping process that gets even more out of wood. Continue Reading Category: Materials , Engineering Tags: EPFL , University of British Columbia , Wood",
       "date_published": "2026-12-31T03:56:06+00:00",
@@ -958,20 +920,25 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 73,
-      "_theme_score_raw": 4,
+      "_theme_score": 81,
+      "_theme_score_raw": 14,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 67,
+      "_composite_podcast": 73,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
       "_is_bonus": true,
       "_niche": false,
       "image": null,
+      "_cross_theme": {
+        "day": "thursday",
+        "label": "Indigenous Lands & Innovation",
+        "shown_at": "2026-12-31T06:11:04.727637+00:00"
+      },
       "_boosted_score": 60
     },
-    "held_date": "2026-12-31",
+    "held_date": "2027-01-01",
     "target_date": "2027-01-11",
     "target_weekday": 0,
     "target_focus_slug": "words-journalism",
@@ -1150,7 +1117,7 @@
       "id": "https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/",
       "url": "https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/",
       "title": "[Hackaday] DIY Drone Blaster from Microwave Oven Parts",
-      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83e\udeb6 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F28%2Fdiy-drone-blaster-from-microwave-oven-parts%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div><img alt=\"person standing next to microwave dish\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/DroneMicrowave-feature.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This <a class=\"read-more\" href=\"https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/\">\u2026read more</a>",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fhackaday.com%2F2026%2F12%2F28%2Fdiy-drone-blaster-from-microwave-oven-parts%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<div><img alt=\"person standing next to microwave dish\" class=\"attachment-large size-large wp-post-image\" height=\"450\" src=\"https://hackaday.com/wp-content/uploads/2026/12/DroneMicrowave-feature.png?w=800\" style=\"margin:0 auto;margin-bottom:15px;\" width=\"800\"/></div>This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This <a class=\"read-more\" href=\"https://hackaday.com/2026/12/28/diy-drone-blaster-from-microwave-oven-parts/\">\u2026read more</a>",
       "summary": "This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This \u2026read more",
       "_excerpt": "This microwave drone weapon is firmly in the \u201cDon\u2019t Try This At Home\u201d category, however it is very educational. It\u2019s not [Tech Ingredients] first venture into directive energy devices. This \u2026read more",
       "date_published": "2026-12-29T06:00:42+00:00",
@@ -1164,11 +1131,11 @@
       "_quality": 0,
       "_relevance": 0,
       "_local": 0,
-      "_theme_score": 53,
-      "_theme_score_raw": 3,
+      "_theme_score": 55,
+      "_theme_score_raw": 6,
       "_kite_sources": 0,
       "_kite_context": "",
-      "_composite_podcast": 54,
+      "_composite_podcast": 56,
       "_keyword_matches": 0,
       "_category": "news",
       "_source_category": "news",
@@ -1176,17 +1143,140 @@
       "_niche": false,
       "image": "https://hackaday.com/wp-content/uploads/2026/12/DroneMicrowave-feature.png",
       "_cross_theme": {
-        "day": "wednesday",
-        "label": "Repair Culture & Practical Tech",
-        "shown_at": "2026-12-30T06:09:49.253476+00:00"
+        "day": "thursday",
+        "label": "Indigenous Lands & Innovation",
+        "shown_at": "2026-12-31T06:11:04.727637+00:00"
       },
       "_boosted_score": 65
     },
-    "held_date": "2026-12-31",
+    "held_date": "2027-01-01",
     "target_date": "2027-01-06",
     "target_weekday": 2,
     "target_focus_slug": "digital-life-security",
     "target_focus_name": "Digital Life & Security",
+    "status": "held"
+  },
+  "https://www.thestar.com/news/canada/british-columbia/military-helicopter-suffered-serious-damage-in-vancouver-emergency-landing/article_e5b4bf13-2abc-5bc3-bfd7-532ee1a59237.html": {
+    "article": {
+      "id": "https://www.thestar.com/news/canada/british-columbia/military-helicopter-suffered-serious-damage-in-vancouver-emergency-landing/article_e5b4bf13-2abc-5bc3-bfd7-532ee1a59237.html",
+      "url": "https://www.thestar.com/news/canada/british-columbia/military-helicopter-suffered-serious-damage-in-vancouver-emergency-landing/article_e5b4bf13-2abc-5bc3-bfd7-532ee1a59237.html",
+      "title": "[thestar.com] Canadian military Cyclone helicopter seriously damaged in Vancouver emergency landing",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.thestar.com%2Fnews%2Fcanada%2Fbritish-columbia%2Fmilitary-helicopter-suffered-serious-damage-in-vancouver-emergency-landing%2Farticle_e5b4bf13-2abc-5bc3-bfd7-532ee1a59237.html\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nA Royal Canadian Air Force CH-148 Cyclone helicopter suffered serious damage during an emergency landing at HMCS Discovery, a Vancouver base, on Oct. 26, according to a flight-safety investigation report. The training flight was planned as a round trip from Victoria to Whistler, with a stop at the base.\n\nAs the helicopter took off from HMCS Discovery, a loud noise came from the engine compartment, followed by an immediate loss of power. The pilot landed using one engine. No one was injured. Investigators have identified no contributing human factors and are focusing on material and systems factors.",
+      "summary": "A Royal Canadian Air Force CH-148 Cyclone helicopter suffered serious damage during an emergency landing at HMCS Discovery, a Vancouver base, on Oct. 26, according to a flight-safety investigation report. The training flight was planned as a round trip from Victoria to Whistler, with a stop at the",
+      "_excerpt": "A Royal Canadian Air Force CH-148 Cyclone helicopter suffered serious damage during an emergency landing at HMCS Discovery, a Vancouver base, on Oct. 26, according to a flight-safety investigation report (thestar.com, ctvnews.ca, timescolonist.com). The training flight was planned as a round trip from Victoria to Whistler, with a stop at the base (thestar.com, timescolonist.com). As the helicopter took off from HMCS Discovery, a loud noise came from the engine compartment, followed by an immediate loss of power. The pilot landed using one engine (thestar.com, ctvnews.ca, timescolonist.com). No one was injured. Investigators have identified no contributing human factors and are focusing on material and systems factors (thestar.com, timescolonist.com). Fleet pause: The military temporarily suspended flying operations for all 26 ship-based CH-148 Cyclones after the Vancouver incident, the Times Colonist reported (timescolonist.com). Aircraft role: The military uses West Coast Cyclones for naval air support, surveillance, search-and-rescue missions and transport (timescolonist.com).",
+      "date_published": "2026-12-22T18:14:00+00:00",
+      "authors": [
+        {
+          "name": "thestar.com",
+          "url": "https://www.thestar.com"
+        }
+      ],
+      "ai_score": 35,
+      "_quality": 60,
+      "_relevance": 0,
+      "_local": 15,
+      "_theme_score": 69,
+      "_theme_score_raw": 10,
+      "_kite_sources": 3,
+      "_kite_context": "Where: Vancouver, Canada",
+      "_composite_podcast": 63,
+      "_keyword_matches": 0,
+      "_category": "news",
+      "_source_category": "news",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 35,
+      "_body": "A Royal Canadian Air Force CH-148 Cyclone helicopter suffered serious damage during an emergency landing at HMCS Discovery, a Vancouver base, on Oct. 26, according to a flight-safety investigation report (thestar.com, ctvnews.ca, timescolonist.com). The training flight was planned as a round trip from Victoria to Whistler, with a stop at the base (thestar.com, timescolonist.com). As the helicopter took off from HMCS Discovery, a loud noise came from the engine compartment, followed by an immediate loss of power. The pilot landed using one engine (thestar.com, ctvnews.ca, timescolonist.com). No one was injured. Investigators have identified no contributing human factors and are focusing on material and systems factors (thestar.com, timescolonist.com). Fleet pause: The military temporarily suspended flying operations for all 26 ship-based CH-148 Cyclones after the Vancouver incident, the Times Colonist reported (timescolonist.com). Aircraft role: The military uses West Coast Cyclones for naval air support, surveillance, search-and-rescue missions and transport (timescolonist.com)."
+    },
+    "held_date": "2027-01-01",
+    "target_date": "2027-01-10",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.sciencedaily.com/releases/2026/12/261219011225.htm": {
+    "article": {
+      "id": "https://www.sciencedaily.com/releases/2026/12/261219011225.htm",
+      "url": "https://www.sciencedaily.com/releases/2026/12/261219011225.htm",
+      "title": "[ScienceDaily] Scientists identify nearly 500 chemicals in pesticides that may increase breast cancer risk",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.sciencedaily.com%2Freleases%2F2026%2F12%2F261219011225.htm\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\nScientists have identified nearly 500 chemicals used in pesticide products that may increase breast cancer risk, many of which receive limited safety scrutiny. The discovery raises troubling questions about everyday chemical exposures as breast cancer rates climb, particularly among younger women.",
+      "summary": "Scientists have identified nearly 500 chemicals used in pesticide products that may increase breast cancer risk, many of which receive limited safety scrutiny. The discovery raises troubling questions about everyday chemical exposures as breast cancer rates climb, particularly among younger women.",
+      "_excerpt": "Scientists have identified nearly 500 chemicals used in pesticide products that may increase breast cancer risk, many of which receive limited safety scrutiny. The discovery raises troubling questions about everyday chemical exposures as breast cancer rates climb, particularly among younger women.",
+      "date_published": "2026-12-31T17:11:49+00:00",
+      "authors": [
+        {
+          "name": "ScienceDaily",
+          "url": "https://www.sciencedaily.com"
+        }
+      ],
+      "ai_score": 47,
+      "_quality": 68,
+      "_relevance": 55,
+      "_local": 0,
+      "_theme_score": 55,
+      "_theme_score_raw": 6,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 57,
+      "_keyword_matches": 0,
+      "_category": "science",
+      "_source_category": "science",
+      "_is_bonus": true,
+      "_niche": false,
+      "image": null,
+      "_boosted_score": 47
+    },
+    "held_date": "2027-01-01",
+    "target_date": "2027-01-10",
+    "target_weekday": 6,
+    "target_focus_slug": "discovery-health",
+    "target_focus_name": "Discovery, Health & How Science Works",
+    "status": "held"
+  },
+  "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/": {
+    "article": {
+      "id": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
+      "url": "https://www.dezeen.com/2026/12/28/cotswold-coach-house-stamp/",
+      "title": "[Dezeen] Folding timber shutters front Cotswolds coach house revamped by Stamp",
+      "content_html": "<p style=\"margin:0 0 0.75em;padding:5px 10px;background:#f0f4f8;border-left:3px solid #7b9fc4;border-radius:3px;font-size:0.82em;color:#444;line-height:1.8;\">\ud83c\udf32 <a href=\"https://zirnhelt.github.io/super-rss-feed/review.html?url=https%3A%2F%2Fwww.dezeen.com%2F2026%2F12%2F28%2Fcotswold-coach-house-stamp%2F\" style=\"color:#7b9fc4;text-decoration:none;\">\u270f\ufe0f</a></p>\n<p>Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use.</p>",
+      "summary": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use.",
+      "_excerpt": "Architecture studio Stamp has renovated a Grade II-listed coach house in the Cotswolds, future-proofing its layout and fronting it with folding timber shutters that nod to its former use. The post Folding timber shutters front Cotswolds coach house revamped by Stamp appeared first on Dezeen .",
+      "date_published": "2026-12-28T11:00:00+00:00",
+      "authors": [
+        {
+          "name": "Dezeen",
+          "url": "https://www.dezeen.com"
+        }
+      ],
+      "ai_score": 24,
+      "_quality": 45,
+      "_relevance": 25,
+      "_local": 0,
+      "_theme_score": 63,
+      "_theme_score_raw": 8,
+      "_kite_sources": 0,
+      "_kite_context": "",
+      "_composite_podcast": 47,
+      "_keyword_matches": 0,
+      "_category": "design",
+      "_source_category": "design",
+      "_is_bonus": true,
+      "_niche": true,
+      "image": "https://static-2026.dezeen.com/uploads/2026/12/cotswold-coach-house-renovation-stamp-sq_dezeen_2364_col_0-1024x1024.jpg",
+      "_cross_theme": {
+        "day": "wednesday",
+        "label": "Repair Culture & Practical Tech",
+        "shown_at": "2026-12-30T06:09:49.253476+00:00"
+      },
+      "_boosted_score": 24
+    },
+    "held_date": "2027-01-01",
+    "target_date": "2027-01-12",
+    "target_weekday": 1,
+    "target_focus_slug": "forestry",
+    "target_focus_name": "Forestry & Timber",
     "status": "held"
   }
 }

@@ -87,6 +87,7 @@ python podcast_generator.py --stage render     # TTS + assembly only, no publish
 # Run one stage at a time
 python podcast_generator.py --stage publish    # transcript, feeds, index.html, R2 sync
 python podcast_generator.py --stage recover    # re-render past episodes missing audio
+python podcast_generator.py --stage listen     # transcribe the cold open + weather (paid, ~$0.004)
 python podcast_generator.py --stage audio      # recover + render + publish (back-compat)
 
 # Re-render or re-publish a past or hand-edited script
@@ -120,6 +121,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 7. Google Chirp 3 HD renders each speaker turn (OpenAI is the fallback until it shuts down 2027-01-06)
 8. pydub assembles: cold open (before the music) → intro → welcome → interval → news roundup → interval → deep dive → outro
 9. Transcript + RSS entry, commit, deploy to `gh-pages`
+10. After everything has shipped, the listening check transcribes the cold open and weather and compares them with the script (`listening_check.py`), for the nightly review
 
 ### Stages and exit codes — rules in `.claude/rules/operations.md`
 
@@ -131,6 +133,7 @@ Tests require no API keys — `tests/conftest.py` installs lightweight stubs for
 | `recover` | `run_recover_stage` | re-render the last 3 days' orphaned episodes |
 | `render` | `run_render_stage` | 7–8 |
 | `publish` | `run_publish_stage` | 9: transcript, RSS, `index.html`, R2 |
+| `listen` | `run_listen_stage` | 10: report only, paid (~$0.004); not part of `audio` or `all` |
 | `audio` | `run_audio_stage` | recover + render + publish |
 | `all` | — | 1–9 (default) |
 
@@ -203,13 +206,13 @@ Tuning changes inside a defined envelope merge on their own, are measured, and r
 
 | Rule file (`.claude/rules/`) | Loads when you touch | Decision record |
 |---|---|---|
-| `operations.md` | `podcast_generator.py`, `episode_review.py`, `config_loader.py`, `.github/`, `cloudflare/` | [operations.md](docs/decisions/operations.md) |
+| `operations.md` | `podcast_generator.py`, `episode_review.py`, `outside_grader.py`, `config_loader.py`, `.github/`, `cloudflare/` | [operations.md](docs/decisions/operations.md) |
 | `curation.md` | `podcast_generator.py`, `dedup_articles.py`, `claim_check.py`, `cohere_enrichment.py`, theme/cycle/feed config | [curation.md](docs/decisions/curation.md) |
 | `editorial-voice.md` | `podcast_generator.py`, `weekly_anchor.py`, `native_land.py`, `email_ingest.py`, `standing_notes.py`, prompt/host/tell config | [editorial-voice.md](docs/decisions/editorial-voice.md) |
 | `tts.md` | `podcast_generator.py`, `gemini_tts.py`, `pronunciations.json` | [chirp-tts.md](docs/decisions/chirp-tts.md), [openai-tts.md](docs/decisions/openai-tts.md), [gemini-tts.md](docs/decisions/gemini-tts.md) |
 | `api-cost.md` | `podcast_generator.py`, `episode_review.py`, `review_scripts.py`, `standing_notes.py`, `config_loader.py`, workflows | [operations.md](docs/decisions/operations.md) |
 | `configuration.md` | `config/`, `config_loader.py`, `podcasts/` | — |
-| `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `generate_bespoke.py`, `seed.py`, `psa_selector.py` | — |
+| `subsystems.md` | `podcast_generator.py`, `cohere_enrichment.py`, `seed.py`, `psa_selector.py` | — |
 
 Also: [MANIFESTO.md](docs/MANIFESTO.md) (the editor's values for both curators) and
 [2026-02-16-multi-feed-model.md](docs/decisions/2026-02-16-multi-feed-model.md) (the move to seven themed upstream feeds).

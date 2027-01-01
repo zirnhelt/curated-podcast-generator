@@ -455,3 +455,17 @@ def test_without_the_private_checkout_nothing_is_written(pg, monkeypatch, tmp_pa
     monkeypatch.setattr(pg, "private_path", lambda rel: tmp_path / rel)
     assert pg.record_left_claims("2026-12-24", [{"sentence": "x"}]) == 0
     assert not (tmp_path / "podcasts" / "claims_left.json").exists()
+
+
+def test_an_outlet_credited_by_name_matches_its_domain():
+    """2026-12-31: the hosts credited "the Lethbridge Herald" for a story whose outlet arrived
+    as lethbridgeherald.com; no word matched, the judge's rewrite was refused, and a correct
+    credit aired as unsupported (the night's one left claim)."""
+    story = cc.Story("B.C. defends private-college loan freeze", "lethbridgeherald.com",
+                     "The British Columbia government is defending its freeze on loans.")
+    for said in ("The Lethbridge Herald reports the freeze stands.",
+                 "The Tyee reports the freeze stands.", "The Straits Times reports it."):
+        ev = cc.Evidence(f"{story.title}\n{story.outlet}\nthetyee.ca straitstimes.com\n{story.text}")
+        assert [c.text for c in cc.extract_claims(said) if not ev.supports(c)] == [], said
+    assert [c.text for c in cc.extract_claims("The Calgary Herald reports it.")
+            if not story.evidence.supports(c)] == ["Calgary Herald"]

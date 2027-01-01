@@ -16,19 +16,17 @@ Examples:
   python seed.py url "https://example.com/mesh-networks" --note "great rural angle"
   python seed.py thought "What if communities owned their own LTE towers?"
   python seed.py url "https://..." --priority high --theme "Resilient Rural Futures"
-  python seed.py url "https://..." --tag "billionaires"   # bespoke episode tag
+  python seed.py url "https://..." --tag "billionaires"   # a label, for your own sorting
   python seed.py list
   python seed.py remove abc123
 
-Bespoke episodes:
-  When 3+ seeds share the same --tag, a bespoke long-form debate episode is
-  automatically triggered via generate_bespoke.py. Tags are free-form strings
-  (e.g. "billionaires", "middle-east", "ai-regulation").
+Tags:
+  Free-form labels (e.g. "billionaires", "ai-regulation"), listed in tags.json and
+  tags.txt for the iOS Shortcut's picker. A tagged seed airs like any other.
 """
 
 import argparse
 import json
-import os
 import re
 import sys
 import uuid
@@ -141,75 +139,6 @@ def _save_seeds(data: dict) -> None:
     print(f"Saved to {SEEDS_FILE}")
 
 
-BESPOKE_TRIGGER_THRESHOLD = 3
-
-
-def check_bespoke_trigger(data: dict, tag: str) -> None:
-    """Check if enough tagged seeds exist to trigger a bespoke episode.
-
-    When the count of pending seeds with *tag* reaches BESPOKE_TRIGGER_THRESHOLD,
-    dispatch the generate-bespoke.yml workflow via the GitHub API.
-
-    Requires GITHUB_TOKEN and GITHUB_REPOSITORY environment variables
-    (automatically available inside GitHub Actions).
-    """
-    tag_lower = tag.lower()
-    pending_tagged = [
-        s for s in data.get("seeds", [])
-        if s.get("tag", "").lower() == tag_lower and s.get("status") == "pending"
-    ]
-    count = len(pending_tagged)
-    print(f"  Tag '{tag_lower}': {count} pending seed(s) (trigger at {BESPOKE_TRIGGER_THRESHOLD})")
-
-    if count < BESPOKE_TRIGGER_THRESHOLD:
-        return
-
-    token = os.environ.get("GITHUB_TOKEN")
-    repo = os.environ.get("GITHUB_REPOSITORY")
-    if not token or not repo:
-        print(f"  Threshold reached! Run manually: python generate_bespoke.py --tag {tag_lower}")
-        return
-
-    import ssl
-    import urllib.error
-    import urllib.request
-    url = f"https://api.github.com/repos/{repo}/actions/workflows/generate-bespoke.yml/dispatches"
-    payload = json.dumps({"ref": "main", "inputs": {"tag": tag_lower}}).encode()
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, context=ssl.create_default_context()) as resp:  # nosec B310 – HTTPS-only, GitHub API, cert-validated
-            if resp.status == 204:
-                print(f"  Auto-triggered bespoke episode for tag '{tag_lower}'!")
-            else:
-                print(f"  Unexpected response {resp.status} when dispatching bespoke workflow")
-    except urllib.error.HTTPError as e:
-        body = ""
-        try:
-            body = e.read().decode("utf-8", errors="replace")
-        except Exception:
-            pass
-        if e.code == 401:
-            print(f"  Could not dispatch bespoke workflow: 401 Bad credentials — GITHUB_TOKEN is invalid or expired.")
-        elif e.code == 403:
-            print(f"  Could not dispatch bespoke workflow: 403 Forbidden — token is missing the 'workflow' scope.")
-        else:
-            print(f"  Could not dispatch bespoke workflow: HTTP {e.code} — {body}")
-        print(f"  Run manually: python generate_bespoke.py --tag {tag_lower}")
-    except Exception as e:
-        print(f"  Could not dispatch bespoke workflow: {e}")
-        print(f"  Run manually: python generate_bespoke.py --tag {tag_lower}")
-
-
 def _iso_date(value: str) -> str:
     """argparse type: a YYYY-MM-DD date, returned unchanged."""
     try:
@@ -253,11 +182,9 @@ def cmd_url(args) -> None:
     if args.theme:
         print(f"  Theme hint: {args.theme}")
     if args.tag:
-        print(f"  Bespoke tag: {args.tag.lower()}")
+        print(f"  Tag: {args.tag.lower()}")
     if args.priority == "high":
         print("  Priority: HIGH (wins deep dive selection when its theme day arrives)")
-    if args.tag:
-        check_bespoke_trigger(data, args.tag)
 
 
 def cmd_thought(args) -> None:
@@ -280,9 +207,7 @@ def cmd_thought(args) -> None:
     if args.theme:
         print(f"  Theme hint: {args.theme}")
     if args.tag:
-        print(f"  Bespoke tag: {args.tag.lower()}")
-    if args.tag:
-        check_bespoke_trigger(data, args.tag)
+        print(f"  Tag: {args.tag.lower()}")
 
 
 def cmd_list(args) -> None:
@@ -313,7 +238,7 @@ def cmd_list(args) -> None:
         if s.get("note"):
             print(f"           note: {s['note']}")
         if s.get("tag"):
-            print(f"           bespoke tag: #{s['tag']}")
+            print(f"           tag: #{s['tag']}")
         if s.get("best_theme_name"):
             day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
             day_abbr = day_names[s["best_theme_day"]] if s.get("best_theme_day") is not None else "?"
@@ -350,7 +275,7 @@ def main():
     p_url.add_argument("--theme", default=None,
                        help=f"Target theme hint (e.g. 'Resilient Rural Futures'). Options: {', '.join(THEMES)}")
     p_url.add_argument("--tag", default=None,
-                       help="Bespoke topic tag (e.g. 'billionaires'). When 3+ seeds share a tag, a bespoke episode is auto-generated.")
+                       help="Free-form label (e.g. 'billionaires')")
     p_url.add_argument("--deep-dive", action="store_true",
                        help="Pin to the deep dive: every pinned seed due that day is the deep dive, past ranking")
     p_url.add_argument("--date", default=None, type=_iso_date,
@@ -365,7 +290,7 @@ def main():
     p_thought.add_argument("--priority", choices=["normal", "high"], default="normal")
     p_thought.add_argument("--theme", default=None, help="Target theme hint")
     p_thought.add_argument("--tag", default=None,
-                           help="Bespoke topic tag (same as --tag for url)")
+                           help="Free-form label (same as --tag for url)")
 
     # list command
     p_list = sub.add_parser("list", help="List seeds")

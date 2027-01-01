@@ -461,6 +461,21 @@ but only for a story no other one in the roundup shares an outlet with. Over 325
 (6,930 roundup stories) it credits 98 more, 8 of them since 12-09; a sample of 30 were all
 airings.
 
+**A paraphrased story counts as told by its summary's words (2027-01-01, the producer's report).** The
+reader marked Outside Online's Oregon trash story "Not aired" on the day it aired. The turn said "Outside
+Online profiles Sean Thomas... cleaning up dumped garbage"; the headline says trash, backcountry and
+off-trail, so it gave the matcher too few words, and the citations said `discussed: false`. It was the
+pattern, not one story: read against the scripts, 104 of the 115 roundup stories marked untold from
+2026-12-01 to 2027-01-01 had aired. A wrong "untold" also costs the story its video slide and its place in
+the description, and lets the link air again: WIRED's rare-earth startup aired on 12-09 and on 12-23.
+`_summary_match_position` is the last resort after the headline tests: headline plus summary words, in one
+roundup turn, 5 of them, or 3 when the turn names the outlet (2 when no other story shares it). It finds 92
+of the 104 and none of the 11 that did not air. Counting 4 words, or a word said in up to two turns, found
+one to five more and matched stories to unrelated nights' scripts about twice as often, and a false "told"
+bars the story for good. The news section now keeps a blank line between turns, so a slide is timed from the
+story's own turn: adjacent stories out of air order fell from 141 to 18 of 498. Not fixed: deep-dive sources,
+where the same test credited a second story from a named outlet (at least 5 of 28 "untold" ones had aired).
+
 **An on-theme story outlasts a tail story under the theme floor (2026-12-20, the producer's call on
 12-18's note).** The Friday 12-18 roundup filled its tail in pool order: the community-life cluster
 took the last three slots, and the climate cluster after it was cut whole "over the airtime budget",
@@ -1313,6 +1328,16 @@ is judged on source fidelity too.
 
 Since 12-24 the second Kagi Extract pass read every final roundup story's page for the claim check: 18-20 pages a night where 5 had been usual. About 14 a night came back "read" but not "used": no longer than the body the story already held, because the free fetch had read the same page. That fetch kept only 2,000 characters as the body and threw the rest away. It now keeps the page's prose to `CLAIM_SOURCE_CHARS` as `_page_text`, and the every-story pass skips a story whose free prose reaches `KAGI_SKIP_FREE_PROSE_CHARS` (1,500): the claim check reads the same page either way. The thin-story pass and Kagi News clusters (never free-fetched) are unchanged. A claim fix credits Kagi only when Kagi's own page was there (`_page_via_kagi`), not any `_page_text`. Pages whose upstream excerpt came from super-rss-feed's own Extract are not skipped: the feed doesn't mark them, and the excerpt is cut at 2,000 characters.
 
+## Spares wait for a slot, and an outlet that always refuses Kagi is not asked (2026-12-31)
+
+On 2026-12-31 two New York Times stories were refused by Kagi Extract, searched on Brave, then cut for airtime. The producer asked for both kinds of waste to stop.
+
+**Spares.** The roundup was curated to the cut plus `ROUNDUP_BACKFILL_SPARES` (5), every thin story in it was researched, and only then was it cut to size. In December 2026 that spent 39 of 255 Extract pages and 11 of 41 title searches on stories no episode carried. `_research_roundup_cut` now cuts first and researches only the stories holding a slot. One with no retrievable detail leaves the pool and the cut is made again, so the spare that takes its slot is researched before it airs. It stops when every story in the cut has been researched, so an aired story is never thinner than before. The free page fetch and the feed's excerpt still cover the spares, because the cut reads bodies for theme words; what a spare loses is the chance to climb into the cut on text that was bought for it.
+
+**Refusing outlets.** From 11-18 to 12-31, nytimes.com refused Kagi 24 times and theatlantic.com 11, and neither was ever read. aptnnews.ca was refused about as often as it was read. `_kagi_refusing_hosts` counts per host (the NYT arrives as several feeds) over the stored research logs: `KAGI_REFUSED_MIN` (3) refusals and no page read in `KAGI_REFUSED_WINDOW_DAYS` (30) means the outlet isn't asked. No state file, and the way back is built in: a skipped page logs no row, so the old refusals leave the window and the outlet gets a few pages to prove itself about once a month. Replayed over December this skips 20 pages, none of which had been read; a 14-day window skips 12. Extract rows now carry `host`; for older rows it comes from the story's link in the same file, and a story with no link there is not counted.
+
+A skipped story goes where a refusal already sent it, the Brave title search, so this adds no searches. Kagi's price page ($4/1000 pages) and docs don't say whether a refused page is billed, so the second change may save only the wait. The run log counts both (`_LOOKUPS_SKIPPED`, "Lookups skipped").
+
 ## A borrowed focus never repeats the fortnight's deep dive (2026-12-29, the producer's call on that day's note)
 
 On 2026-12-29 a 30-outlet story on Chile's Mapocho pollution moved a Tourism & the Outdoor
@@ -1414,3 +1439,11 @@ the show told and "Indian Democracy Isn't Dead After All".
 - An inquest whose headline scores as the day's own theme is still kept, as before.
 - Crime is filtered upstream first (`super-rss-feed` → `excluded_content`). "Behind bars" is missing
   there; here it is only the last gate.
+
+## An outlet credited by name matches its domain (2026-12-31)
+
+The night's one left claim (`script/claim-check`, the roadmap item seen on 3 nights) was read in the new private log (`claims_left.json`). It was a roundup sentence crediting the Lethbridge Herald with two other outlets for the story. The story's outlet arrived as `lethbridgeherald.com`, so the story's evidence held the single word `lethbridgeherald` and no `lethbridge` or `herald`. The two other outlets matched through the Kagi cluster's text, the judge's rewrite was refused (`fix_rejected`), and a correct credit aired counted as unsupported.
+
+`Evidence.supports` now accepts a name whose words, run together with or without a leading "the", are one word of the source: `lethbridgeherald.com`, `straitstimes.com`, `thetyee.ca`. A single word needs more than three letters. A different outlet ("Calgary Herald") still misses.
+
+Across November and December the hosts credited a domain-only outlet by name on 15 nights (The Guardian, Dagens Lantbruk, Global News, Farm Progress and others). Each credit went to the judge as unsupported, where it could be cleared, cut or left. It is local Python only, with fewer claims sent to the judge.

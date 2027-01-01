@@ -7961,8 +7961,8 @@ class TestEpisodeMetadata:
         assert parsed.text == notes
 
     def test_every_interpolated_cdata_goes_through_cdata_safe(self):
-        # Both feed writers (daily and the parked bespoke one) wrap every
-        # f-string CDATA body; a bare one is a feed one "]]>" away from broken.
+        # The feed writer wraps every f-string CDATA body; a bare one is a feed
+        # one "]]>" away from broken.
         from pathlib import Path
         root = Path(__file__).resolve().parent.parent
         bare = [
@@ -8418,9 +8418,9 @@ class TestSparseFilterBudget:
                     {"title": "Lost page", "url": "https://x.test/c"}]
         pg._extract_roundup_stories(articles)
         assert pg._RESEARCH_LOG == [
-            {"kind": "kagi-extract", "story": "Fire hall", "result": "used"},
-            {"kind": "kagi-extract", "story": "Water plant", "result": "refused"},
-            {"kind": "kagi-extract", "story": "Lost page", "result": "unmatched"}]
+            {"kind": "kagi-extract", "story": "Fire hall", "host": "x.test", "result": "used"},
+            {"kind": "kagi-extract", "story": "Water plant", "host": "x.test", "result": "refused"},
+            {"kind": "kagi-extract", "story": "Lost page", "host": "x.test", "result": "unmatched"}]
 
     def test_a_failed_kagi_request_stops_the_rest(self, monkeypatch):
         """An HTTP failure is account-level or an outage: the remaining pages go to Brave
@@ -8446,6 +8446,20 @@ class TestSparseFilterBudget:
         pg._research_roundup_story({"title": "Over budget"}, "test-key")
         assert pg._RESEARCH_LOG == [
             {"kind": "body-search", "story": "Mill reopens", "result": "no results"}]
+
+    def test_a_stand_in_search_for_a_thin_page_is_logged(self, monkeypatch):
+        """2026-12-31: six deep-dive searches ran unlogged, so the review listed 7 of 13."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "BRAVE_SEARCH_CALL_LIMIT", 2)
+        monkeypatch.setattr(pg, "_fetch_article_text", lambda url: "")
+        found = {"Mill reopens": [{"description": "Short snippet."}], "https://x.test/m": []}
+        monkeypatch.setattr(pg, "_brave_search", lambda q, *a, **k: found.get(q, []))
+        pg._fetch_article_body("https://x.test/m", brave_key="test-key", title="Mill reopens")
+        pg._fetch_article_body("https://x.test/n", brave_key="test-key", title="Over budget")
+        assert pg._RESEARCH_LOG == [
+            {"kind": "page-search", "query": "Mill reopens", "story": "Mill reopens", "result": "used"},
+            {"kind": "page-search", "query": "https://x.test/m", "story": "Mill reopens",
+             "result": "no results"}]
 
     def test_a_body_search_logs_what_it_bought(self, monkeypatch):
         import podcast_generator as pg
@@ -8484,14 +8498,144 @@ class TestSparseFilterBudget:
         pg._enrich_articles_with_body(articles, max_articles=40, use_brave=False)
         assert all(not a.get("_body") for a in articles)
 
+    @staticmethod
+    def _curate_first(monkeypatch):
+        """Curation reduced to its contract: the first `pool_size` stories, and the rest."""
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "_curate_roundup_pool",
+                            lambda pool, theme, size: (list(pool[:size]), list(pool[size:])))
+
+    def test_a_spare_is_not_researched_while_no_slot_opens(self, monkeypatch):
+        """Dec 2026: 39 Kagi pages and 11 searches went to stories no episode carried."""
+        import podcast_generator as pg
+        self._curate_first(monkeypatch)
+        calls = []
+
+        def _search(query, api_key, count=5):
+            calls.append(query)
+            return [{"description": "Substantive search snippet about the story. " * 5}]
+        monkeypatch.setattr(pg, "_brave_search", _search)
+        stories = [{"title": f"Story {i}"} for i in range(6)]
+        roundup, spares, brave_used = pg._research_roundup_cut(stories, "Any", 4)
+        assert calls == [f"Story {i}" for i in range(4)]
+        assert [a["title"] for a in roundup] == calls and brave_used
+        assert [a["title"] for a in spares] == ["Story 4", "Story 5"]
+        assert pg._LOOKUPS_SKIPPED == {"thin spare stories": 2}
+
+    def test_a_spare_that_takes_a_slot_is_researched_first(self, monkeypatch):
+        """Two stories have no detail anywhere; the first spare has none either."""
+        import podcast_generator as pg
+        self._curate_first(monkeypatch)
+        calls, bare = [], {"Story 1", "Story 3", "Story 4"}
+
+        def _search(query, api_key, count=5):
+            calls.append(query)
+            return [] if query in bare else [
+                {"description": "Substantive search snippet about the story. " * 5}]
+        monkeypatch.setattr(pg, "_brave_search", _search)
+        stories = [{"title": f"Story {i}"} for i in range(9)]
+        roundup, spares, _ = pg._research_roundup_cut(stories, "Any", 4)
+        assert [a["title"] for a in roundup] == ["Story 0", "Story 2", "Story 5", "Story 6"]
+        assert all(len(a["_body"]) >= pg.NEWS_BODY_MIN_CHARS for a in roundup)
+        assert calls == [f"Story {i}" for i in range(7)]  # each once, the last spares never
+        assert [a["title"] for a in spares] == ["Story 7", "Story 8"]
+
+    def test_the_three_story_floor_counts_the_whole_cut(self, monkeypatch):
+        """A lone replacement with no detail is dropped, not restored by the floor."""
+        import podcast_generator as pg
+        self._curate_first(monkeypatch)
+        monkeypatch.setattr(pg, "_brave_search", lambda *a, **k: [])
+        body = {"_body": "A council vote on the new water treatment plant. " * 10}
+        stories = [{"title": f"Story {i}", **body} for i in range(4)]
+        stories[1:1] = [{"title": "Bare"}]
+        stories[4:4] = [{"title": "Bare spare"}]
+        roundup, _, _ = pg._research_roundup_cut(stories, "Any", 4)
+        assert [a["title"] for a in roundup] == ["Story 0", "Story 1", "Story 2", "Story 3"]
+        # With nothing to replace them, two bare stories still air rather than one alone.
+        few = [{"title": "Rich", **body}, {"title": "Bare A"}, {"title": "Bare B"}]
+        assert len(pg._research_roundup_cut(few, "Any", 4)[0]) == 3
+
+    @pytest.mark.parametrize("pool_size", [6, 12, 18])
+    def test_every_aired_story_was_researched_under_the_real_curation(self, monkeypatch, pool_size):
+        """The real cut re-sorts on bodies research changes: whatever it settles on was researched."""
+        import podcast_generator as pg
+        researched = []
+        real = pg._filter_sparse_news_articles
+
+        def _spy(articles, floor=3):
+            researched.extend(a["title"] for a in articles)
+            return real(articles, floor)
+        monkeypatch.setattr(pg, "_filter_sparse_news_articles", _spy)
+        monkeypatch.setattr(pg, "_enrich_articles_with_body", lambda *a, **k: None)
+        monkeypatch.setattr(pg, "BRAVE_SEARCH_CALL_LIMIT", 99)
+        # Every third story has nothing; the rest gain a body full of theme words.
+        monkeypatch.setattr(pg, "_brave_search", lambda q, k, count=5: [] if int(q.split()[-1]) % 3 == 0
+                            else [{"description": "Repair, tools and right to repair. " * 14}])
+        theme = "Repair Culture & Practical Tech"
+        stories = [{"title": f"Dispatch number {i}", "url": f"https://o{i}.test/{i}", "ai_score": 90 - i,
+                    "summary": "Water plant vote in Williams Lake." if i % 4 == 0 else "A quiet report."}
+                   for i in range(pool_size + pg.ROUNDUP_BACKFILL_SPARES)]
+        roundup, _, _ = pg._research_roundup_cut(stories, theme, pool_size)
+        assert roundup and {a["title"] for a in roundup} <= set(researched)
+        assert len(researched) == len(set(researched))
+        assert all(len(a.get("_body", "")) >= pg.NEWS_BODY_MIN_CHARS for a in roundup)
+
+    @staticmethod
+    def _night(tmp_path, day, rows, articles=()):
+        """A stored episode whose log has these (story, result[, host]) Kagi rows."""
+        import json
+        log = [{"kind": "kagi-extract", "story": r[0], "result": r[1],
+                **({"host": r[2]} if len(r) > 2 else {})} for r in rows]
+        (tmp_path / f"citations_{day}_theme.json").write_text(json.dumps({
+            "segments": {"news_roundup": {"articles": list(articles)}},
+            "research": {"block": "", "log": log}}))
+
+    def test_an_outlet_that_always_refuses_kagi_is_known_by_its_host(self, monkeypatch, tmp_path):
+        import podcast_generator as pg
+        from datetime import date
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        # Old rows carry no host: it comes from the story's link. Two feeds, one site.
+        self._night(tmp_path, "2026-12-20",
+                    [("Never aired", "refused"), ("Top", "refused"), ("Biz", "refused")],
+                    [{"title": "Top", "url": "https://www.nytimes.com/a"},
+                     {"title": "Biz", "url": "https://www.nytimes.com/b"}])
+        self._night(tmp_path, "2026-12-28", [
+            ("c", "refused", "nytimes.com"),
+            ("d", "refused", "aptnnews.ca"), ("e", "refused", "aptnnews.ca"),
+            ("f", "refused", "aptnnews.ca"), ("g", "read", "aptnnews.ca"),
+            ("h", "refused", "thetyee.ca"), ("i", "refused", "thetyee.ca"),
+            ("j", "timed out", "slow.test"), ("k", "failed", "slow.test"), ("l", "timed out", "slow.test")])
+        (tmp_path / "citations_2026-12-29_theme.json").write_text("{not json")
+        assert pg._kagi_refusing_hosts(date(2026, 12, 31)) == {"nytimes.com"}
+        # Skipped nights log nothing, so the old refusals age out and it is asked again.
+        assert pg._kagi_refusing_hosts(date(2027, 1, 20)) == set()
+
+    def test_a_refusing_outlet_goes_straight_to_brave(self, monkeypatch):
+        import podcast_generator as pg
+        story = "The regional district board voted to fund the new fire hall on Tuesday. " * 10
+        sent = self._kagi_replies(monkeypatch, [[{"url": "https://ok.test/1", "markdown": story}]])
+        monkeypatch.setattr(pg, "_kagi_refusing_hosts", lambda today: {"wall.test"})
+        searched = []
+        monkeypatch.setattr(pg, "_brave_search",
+                            lambda q, k, count=5: searched.append(q) or [])
+        articles = [{"title": "Walled", "url": "https://www.wall.test/1", "_fetched": True,
+                     "_body": "A council vote on the new water treatment plant. " * 4},
+                    {"title": "Open", "url": "https://ok.test/1", "_fetched": True}]
+        kept, _ = pg._filter_sparse_news_articles(articles)
+        pg._extract_roundup_stories(articles, every=True)  # not asked by the second pass either
+        assert sent == [["https://ok.test/1"]]
+        assert searched == ["Walled"] and len(kept) == 2  # one search, as after a refusal
+        assert pg._LOOKUPS_SKIPPED == {"kagi-extract (outlet always refuses)": 1}
+        assert [r["story"] for r in pg._RESEARCH_LOG if r["kind"] == "kagi-extract"] == ["Open"]
+
     def test_run_curates_before_the_paid_backfill(self):
-        """The sparse filter (the paid step) sits between the two curation passes."""
+        """The paid step works on the curated cut plus spares, never on the pool."""
         from pathlib import Path
         src = (Path(__file__).resolve().parent.parent / "podcast_generator.py").read_text()
         spares = src.index("_pool_size + ROUNDUP_BACKFILL_SPARES")
-        sparse = src.index("= _filter_sparse_news_articles(news_articles)")
-        final = src.index("_curate_roundup_pool(news_articles, today_theme, _pool_size)")
-        assert spares < sparse < final
+        paid = src.index("= _research_roundup_cut(\n")
+        second = src.index("_extract_roundup_stories(news_articles, every=True)")
+        assert spares < paid < second
 
 
 class TestScriptQuestionAnswers:
@@ -9480,6 +9624,69 @@ class TestRoundupOutletCredit:
                  "source": "My Cariboo Now"}
         [(_, discussed)] = match_articles_to_script([other], self.SCRIPT)
         assert discussed is False
+
+
+class TestRoundupSummaryEvidence:
+    """2027-01-01: the Oregon trash story aired as "Outside Online profiles Sean Thomas...",
+    saying "garbage" for the headline's "trash", and the citations called it untold, so the
+    reader showed it as Not aired."""
+
+    SCRIPT = (
+        "**COLD OPEN**\n\n**RILEY:** Today: a hiker, a decade of garbage, and a bird count.\n\n"
+        "**NEWS ROUNDUP**\n\n"
+        "**RILEY:** [pause:1200] The avalanche warning for the B.C. Interior still runs through "
+        "Monday. CBC reports weak layers sit beneath a cohesive slab.\n\n"
+        "**CASEY:** [pause:1200] Outside Online profiles Sean Thomas, a 37-year-old Portland hiker "
+        "who has spent about a decade cleaning up dumped garbage on public land across the Pacific "
+        "Northwest. The piece also looks at what this dumping costs taxpayers and how to organize a "
+        "local cleanup.\n\n"
+        "**RILEY:** Drywall and roofing down a logging road, and a volunteer with four dogs.\n\n"
+        "**DEEP DIVE: Wild Spaces**\n\n"
+        "**CASEY:** Lakehead students slept in a teepee outside the Thunder Bay office to oppose "
+        "the federal bill.\n")
+    OREGON = {"title": "[Outside Online] Oregon\u2019s Backcountry Has a Trash Problem. This Hiker Is "
+                       "Going Off-Trail to Fix It.",
+              "url": "u-oregon", "source": "Outside Online",
+              "summary": "Explore how Oregon hiker Sean Thomas tackles illegal dumping on public lands, "
+                         "its taxpayer cost, and how you can organize a local trail cleanup."}
+
+    def _told(self, article, *others):
+        return dict((a["title"], d) for a, d in
+                    match_articles_to_script([article, *others], self.SCRIPT))[article["title"]]
+
+    def test_a_paraphrased_headline_is_found_by_its_summary(self):
+        assert self._told(self.OREGON) is True
+        assert self._told({**self.OREGON, "summary": ""}) is False  # the headline alone misses it
+
+    def test_a_shared_outlet_needs_more_words(self):
+        twin = {"title": "[Outside Online] Best insulated jackets for a wet winter", "url": "u-twin",
+                "source": "Outside Online", "summary": "Editors tried jackets on public land."}
+        assert self._told(self.OREGON, twin) is True
+        assert self._told(twin, self.OREGON) is False
+
+    def test_words_in_passing_are_not_a_telling(self):
+        other = {"title": "[Global News] Alberta boy dies after B.C. snowmobiling trip", "url": "u-boy",
+                 "source": "Global News",
+                 "summary": "RCMP said people should keep avalanche safety equipment on public land, "
+                            "and a local group will organize training."}
+        assert self._told(other) is False
+
+    def test_only_the_roundup_counts(self):
+        """A roundup story the deep dive's words happen to cover was not told in the roundup."""
+        camp = {"title": "[cbc.ca] Campers settle in at MP's door", "url": "u-camp", "source": "cbc.ca",
+                "summary": "Lakehead students stayed overnight in a teepee outside a Thunder Bay office "
+                           "to oppose a bill."}
+        assert self._told(camp) is False
+
+    def test_the_slide_is_timed_from_the_storys_own_turn(self, monkeypatch, tmp_path):
+        import podcast_generator as pg
+        monkeypatch.setattr(pg, "PODCASTS_DIR", tmp_path)
+        avalanche = {"title": "[cbc.ca] Avalanche warning for the B.C. Interior extended", "url": "u-av"}
+        path = pg.generate_citations_file([self.OREGON, avalanche], [], "Wild Spaces & Outdoor Life",
+                                          script=self.SCRIPT)
+        arts = json.loads(Path(path).read_text(encoding="utf-8"))["segments"]["news_roundup"]["articles"]
+        assert [(a["url"], a["discussed"]) for a in arts] == [("u-av", True), ("u-oregon", True)]
+        assert arts[0]["mention_offset_frac"] < 0.2 < arts[1]["mention_offset_frac"] < 0.5
 
 
 class TestMatchDeepDiveToScript:

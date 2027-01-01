@@ -2494,5 +2494,33 @@
       "B.C.'s rescinding of directives on civil litigation involving Indigenous peoples",
       "Sequencing of consent relative to project design and the effects on Cariboo communities"
     ]
+  },
+  "2027-01-01": {
+    "timestamp": 1798791299.150325,
+    "date": "2027-01-01",
+    "theme": "Wild Spaces & Outdoor Life",
+    "focus": "wildfire-resilience",
+    "anchor": "quesnel-fireSmart-funding",
+    "central_question": "When a wildfire or flood outruns evacuation, who should pay to prepare people to stay, and should the party who sets or permits the ignition be the named payer?",
+    "riley_position": "Riley argues that local plans with named budget lines and published rules, such as permit-holder accountability and early-warning investment, are better than waiting on rescue, and that the party permitting a risky activity should be named and held to a checkable standard.",
+    "riley_key_evidence": [
+      "Tamara McPhail's 127-hectare land trust plan to open gates and let animals reach a lake, and the Manson's Lagoon fire of June 2023 near Cortes Island's main village",
+      "CFB Wainwright wildfire during live-fire training that killed four military members and injured 39, covering a kilometre in 36 seconds, with 43 ICU spaces made available by Acute Care Alberta",
+      "Paraguayan commander's 48-hour window to evacuate Alberdi and Argentina's authorization of two Paraguayan Navy vessels running through January 15"
+    ],
+    "casey_position": "Casey argues that the cost of prevention, animal loss, and evacuation is consistently unbudgeted and unnamed in the sources, that volunteers are being treated as the last line of defence, and that the cost should be written into permits and borne by the party who chose the risk rather than defaulting to the person in the path.",
+    "casey_key_evidence": [
+      "The Cortes Island article names no funder for gates, fence lines, or herd, and the volunteer department under Fire Chief Elijah McKenty carries prevention work without a stated budget",
+      "The CFB Wainwright ignition came from a live-fire exercise on a grenade launcher range that firefighters could not enter, with the cause still under investigation",
+      "The Paysandu mayor's statement that 'The Uruguay River rose very quickly' and the El Nino forecast showing 2026-27 as the strongest observed since 1950, peaking December to January with effects possibly into March or May"
+    ],
+    "resolution": "They did not reach agreement: Riley would name the permit holder and publish the rule, while Casey would name the permit holder and write the cost into the permit without leaving the person in the path carrying it by default, and both acknowledged the sources do not settle the question. They did agree that early warning matters and that a written plan naming who pays for prevention, animals, and evacuation decisions should be tested in real exercises.",
+    "topics_covered": [
+      "Wildfire prevention and volunteer fire departments on Cortes Island",
+      "Accountability for ignition sources during military live-fire exercises at CFB Wainwright",
+      "Early-warning systems and the cost of evacuation during El Nino flooding in South America",
+      "Unbudgeted costs of livestock loss, evacuation, and healthcare surge capacity",
+      "Application of these funding gaps to Cariboo ranch families and rural fire districts"
+    ]
   }
 }

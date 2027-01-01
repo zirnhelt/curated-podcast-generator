@@ -127,34 +127,5 @@
       "name": "MET Norway",
       "disclosure": "MET Norway's forecasts give Horsefly its weather figure on nights Open-Meteo does not answer (CC BY 4.0)"
     }
-  ],
-  "bespoke_html": {
-    "heading": "Credits",
-    "items": [
-      {
-        "label": "Theme Song",
-        "value": "<a href='string-theory-kickoff.mp3'>String Theory Kickoff by Suno</a>"
-      },
-      {
-        "label": "Script",
-        "value": "Claude (Anthropic)"
-      },
-      {
-        "label": "TTS Voices",
-        "value": "OpenAI or Gemini TTS — each episode's notes credit the provider used"
-      },
-      {
-        "label": "Sources",
-        "value": "Curated by listeners + Brave Search"
-      },
-      {
-        "label": "Producer",
-        "value": "Erich Zirnhelt"
-      },
-      {
-        "label": "License",
-        "value": "<a href='https://creativecommons.org/licenses/by-nc/4.0/'>CC BY-NC 4.0</a> © 2026 Erich Zirnhelt"
-      }
-    ]
-  }
+  ]
 }

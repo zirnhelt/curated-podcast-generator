@@ -26,8 +26,10 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import requests
 import re
+import listening_check
 import spoken_numbers
 import socket
+import subprocess
 import tempfile
 import zlib
 import httpx
@@ -96,6 +98,7 @@ from gemini_tts import (
 from dedup_articles import deduplicate_articles, format_evolving_story_context, cluster_and_rescore_corpus, load_recent_citations
 import claim_check
 import cohere_enrichment
+import outside_grader
 # Territory confirmation for on-air nation names — see native_land.py.
 # Imported plainly rather than lazily: the module makes no network call
 # at import time and the check has to be reachable from the script stage.
@@ -571,9 +574,20 @@ _api_cost_by_service: dict[str, float] = {}
 # (Answers questions the research pass asked, Extract pages the free fetch read);
 # reported under the cost snapshot (_format_daily_cost_summary).
 _LOOKUPS_REUSED: dict[str, int] = {}
+# Paid lookups the run decided not to make, by reason: a thin spare no slot needed
+# (_research_roundup_cut), a page from an outlet that always refuses Kagi
+# (_kagi_refusing_hosts). Reported on the line after.
+_LOOKUPS_SKIPPED: dict[str, int] = {}
+
+
+# USD per audio minute, checked 2026-12-31 on OpenAI's gpt-transcribe model page.
+LISTEN_MODEL = "gpt-transcribe"
+_OPENAI_STT_USD_PER_MINUTE = 0.0045
 
 
 def _service_usd(service: str, unit: str, count: int) -> float:
+    if service == "openai-stt":
+        return count * _OPENAI_STT_USD_PER_MINUTE / 60
     if service == "openai-tts":
         return count * _OPENAI_TTS_USD_PER_M_CHARS.get(OPENAI_TTS_MODEL, 0.0) / 1e6
     if service == "brave-answers" and unit == "tokens" and count > 0:
@@ -593,6 +607,13 @@ def _log_api_call(service: str, unit: str, count: int) -> None:
         _api_cost_by_service[service] = _api_cost_by_service.get(service, 0.0) + usd
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     print(f"  [api] {ts} service={service} {unit}={count}")
+
+
+def _log_outside_grade(tokens: dict[str, int]) -> None:
+    """Meter the outside grader's call, priced on its input and output tokens."""
+    _log_api_call("openai-grader", "tokens", tokens["input"] + tokens["output"])
+    _api_cost_by_service["openai-grader"] = (
+        _api_cost_by_service.get("openai-grader", 0.0) + outside_grader.usd(tokens))
 
 
 # USD per million tokens (input, output, cache read), first-party list prices
@@ -692,6 +713,7 @@ def _format_daily_cost_summary() -> str:
     call_counts = dict(_api_call_counts)
     t = _api_usage_totals
     reused = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_REUSED.items()) if v)
+    skipped = ", ".join(f"{k} {v}" for k, v in sorted(_LOOKUPS_SKIPPED.items()) if v)
     return (
         f"💰 Daily cost snapshot — Anthropic input tokens: {anthropic_input:,} | "
         f"API call counts: {call_counts}\n"
@@ -699,6 +721,7 @@ def _format_daily_cost_summary() -> str:
         f"cache read {t['cache_read']:,}, output {t['output']:,} "
         f"(~{t['thinking_est']:,} thinking, estimated)"
         + (f"\n💰 Lookups reused, not paid for: {reused}" if reused else "")
+        + (f"\n💰 Lookups skipped: {skipped}" if skipped else "")
     )
 
 
@@ -1151,13 +1174,18 @@ BRAVE_DEEP_DIVE_COOLDOWN_SECS = float(os.getenv("PODCAST_BRAVE_DEEP_DIVE_COOLDOW
 # reply for all six pages sent on 2026-11-19. Unset key = off.
 KAGI_EXTRACT_CALL_LIMIT = int(os.getenv("PODCAST_KAGI_EXTRACT_CALL_LIMIT", "24"))  # 0=disabled
 # 24 since 2026-12-24: every roundup story's page, not only the thin ones (18, plus
-# up to 5 thin spares the airtime cap then drops). About 6 cents more a night.
+# room for the spares that replace a dropped story). About 6 cents more a night.
 KAGI_EXTRACT_WORKERS = 6
 # The every-story pass skips a page the free fetch already read as prose of at
 # least this length (`_page_text`, kept to CLAIM_SOURCE_CHARS): Dec 25-30 it sent
 # 18-20 pages a night and ~14 of them came back no longer than what the story
 # already held ("read", not "used", in the research log).
 KAGI_SKIP_FREE_PROSE_CHARS = 1500
+# An outlet Kagi Extract was refused by this many times in the window, and never read,
+# is not asked (_kagi_refusing_hosts). A skipped page logs nothing, so the refusals age
+# out of the window and the outlet gets another try about once a month.
+KAGI_REFUSED_WINDOW_DAYS = 30
+KAGI_REFUSED_MIN = 3
 #
 # A themes.json `event_focus` carrying a `research` brief turns the research pass
 # from a judgement call into a roster sweep — one search per candidate per
@@ -1328,9 +1356,10 @@ DEEP_DIVE_RERANK_POOL = 12
 # of the segment.
 ROUNDUP_CLUSTER_MAX = 3
 
-# Paid body backfill (Brave title search) runs after the roundup is curated, on
-# the cut plus this many spares, so a story the sparse filter drops has a
-# replacement. It used to run over up to 40 pre-curation candidates: on
+# Paid body backfill (Kagi Extract, then a Brave title search) runs after the roundup
+# is curated. This many spares are curated beside the cut, so a story the sparse
+# filter drops has a replacement, and a spare is researched only once it takes a slot
+# (_research_roundup_cut). It used to run over up to 40 pre-curation candidates: on
 # 2026-09-26 the 12-call budget ran out on stories the airtime cap then cut
 # (38 of 53), and survivors kept their stubs. The free direct fetch and the
 # feed excerpt still run over the whole pool, because curation reads `_body`
@@ -1770,7 +1799,8 @@ DEBATE_MEMORY_RETENTION_DAYS = 90
 CTA_MEMORY_RETENTION_DAYS = 365
 
 # Host personality evolution settings — seeded from bespoke_hosts.json so that
-# the daily show inherits the richer character definitions used in long-form episodes.
+# the daily show keeps the richer character definitions written for the long-form show
+# (retired 2026-12-31; this file is the part of it the daily show still needs).
 def _build_bespoke_anchors() -> dict:
     hosts = load_bespoke_hosts()
     return {
@@ -2210,10 +2240,17 @@ def _fetch_article_body(url, brave_key=None, title=None):
         queries.append(url)        # URL search as fallback
         best = body
         for q in queries:
-            for r in _brave_search_rate_limit(q, brave_key, count=2):
+            sent = _BRAVE_SEARCH_STATE["search_calls"]
+            hits = _brave_search_rate_limit(q, brave_key, count=2)
+            before = len(best)
+            for r in hits:
                 desc = r.get("description", "")
                 if len(desc) > len(best):
                     best = desc
+            if _BRAVE_SEARCH_STATE["search_calls"] > sent:  # a walled or spent meter sent nothing
+                _RESEARCH_LOG.append({"kind": "page-search", "query": q, "story": (title or url)[:200],
+                                      "result": "used" if len(best) > before else
+                                                "nothing longer" if hits else "no results"})
             if len(best) >= _BRAVE_MIN:
                 break
         if len(best) > len(body):
@@ -4710,6 +4747,44 @@ def _kagi_extract_page(url: str, key: str) -> tuple[list, Exception | None]:
         return [], e
 
 
+def _url_host(url: str) -> str:
+    return urlparse(url or "").netloc.lower().removeprefix("www.")
+
+
+def _kagi_refusing_hosts(today: date) -> set[str]:
+    """Outlets that refused Kagi Extract KAGI_REFUSED_MIN+ times in the past
+    KAGI_REFUSED_WINDOW_DAYS and were never read, from the citations' research logs.
+
+    Per host, not per feed: "NYT Business" and "NYT Top Stories" are one site. One page
+    read in the window keeps an outlet in (APTN News refuses about half). A timeout or
+    a failed request is not a refusal.
+    """
+    refused, read = Counter(), set()
+    for path in glob.glob(str(PODCASTS_DIR / "citations_*.json")):
+        m = re.match(r"citations_(\d{4}-\d{2}-\d{2})_", os.path.basename(path))
+        if not m or not 0 < (today - date.fromisoformat(m.group(1))).days <= KAGI_REFUSED_WINDOW_DAYS:
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            rows = [r for r in data["research"]["log"] if r.get("kind") == "kagi-extract"]
+            # Rows before 2027-01-01 carry no host: take it from the story's own link.
+            listed = [a for s in data["segments"].values() for a in s.get("articles") or []]
+            hosts = {a["title"][:200]: _url_host(a.get("url"))
+                     for a in listed + (data.get("cuts") or [])}
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        for r in rows:
+            host = r.get("host") or hosts.get(r.get("story"))
+            if not host:
+                continue
+            if r.get("result") == "refused":
+                refused[host] += 1
+            elif r.get("result") in ("read", "used"):
+                read.add(host)
+    return {h for h, n in refused.items() if n >= KAGI_REFUSED_MIN and h not in read}
+
+
 def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     """Read roundup stories' own pages through Kagi Extract; return pages read.
 
@@ -4719,7 +4794,9 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
     roundup, so the claim check has the page and not only the text the free fetch
     got (the producer, 2026-12-24). No story is asked twice, and the second pass
     skips a story whose free fetch already kept KAGI_SKIP_FREE_PROSE_CHARS of the
-    page's prose as `_page_text`: the claim check has that page already.
+    page's prose as `_page_text`: the claim check has that page already. Neither pass
+    asks an outlet that always refuses (_kagi_refusing_hosts): its story takes the
+    path a refusal leads to anyway.
     The page is the story's own, so no `_body_via`. It is kept whole as `_page_text`
     (CLAIM_SOURCE_CHARS) and its head becomes the body when longer, except on a Kagi
     News cluster, whose multi-outlet body stands. Capped by KAGI_EXTRACT_CALL_LIMIT
@@ -4748,6 +4825,18 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
             _LOOKUPS_REUSED["kagi-extract"] = _LOOKUPS_REUSED.get("kagi-extract", 0) + len(read_free)
             print(f"  ⏭️  Kagi Extract: {len(read_free)} roundup page(s) already read by the free fetch")
             wanted = [a for a in wanted if not any(a is r for r in read_free)]
+    if wanted:
+        if "refusing" not in _KAGI_EXTRACT_STATE:  # one read of the citations a run
+            _KAGI_EXTRACT_STATE["refusing"] = _kagi_refusing_hosts(get_pacific_now().date())
+        hopeless = [a for a in wanted if _url_host(a["url"]) in _KAGI_EXTRACT_STATE["refusing"]]
+        for a in hopeless:
+            a["_extract_asked"] = True  # settled for the run: the second pass must not recount it
+        if hopeless:
+            _LOOKUPS_SKIPPED["kagi-extract (outlet always refuses)"] = (
+                _LOOKUPS_SKIPPED.get("kagi-extract (outlet always refuses)", 0) + len(hopeless))
+            print(f"  ⏭️  Kagi Extract: {len(hopeless)} page(s) not asked for, the outlet always refuses "
+                  f"({', '.join(sorted({_url_host(a['url']) for a in hopeless}))})")
+            wanted = [a for a in wanted if not a.get("_extract_asked")]
     chosen = wanted[:max(left, 0)]
     if not chosen:
         return 0
@@ -4765,7 +4854,8 @@ def _extract_roundup_stories(articles: list, every: bool = False) -> int:
         _KAGI_EXTRACT_STATE["pages"] += 1
         _log_api_call("kagi-extract", "pages", 1)
         # What each page bought, for the review's research section.
-        row = {"kind": "kagi-extract", "story": a.get("title", "")[:200], "result": "unmatched"}
+        row = {"kind": "kagi-extract", "story": a.get("title", "")[:200],
+               "host": _url_host(url), "result": "unmatched"}
         _RESEARCH_LOG.append(row)
         if failure is not None:
             row["result"] = "failed"
@@ -4840,11 +4930,11 @@ def _research_roundup_story(article: dict, brave_key: str) -> bool:
     if not results:
         return False
     want = _significant_words(title)
-    own_host = urlparse(article.get("url", "")).netloc.lower().removeprefix("www.")
+    own_host = _url_host(article.get("url", ""))
     best, best_via = article.get("_body", "") or "", None
     for r in results:
         desc = r.get("description", "") or ""
-        host = urlparse(r.get("url", "")).netloc.lower().removeprefix("www.")
+        host = _url_host(r.get("url", ""))
         same_story = bool(want) and len(want & _significant_words(r.get("title", ""))) * 2 >= len(want)
         text = ""
         if same_story and r.get("url"):
@@ -4863,7 +4953,7 @@ def _research_roundup_story(article: dict, brave_key: str) -> bool:
     return True
 
 
-def _filter_sparse_news_articles(articles: list) -> list:
+def _filter_sparse_news_articles(articles: list, floor: int = 3) -> tuple[list, bool]:
     """Research every curated roundup story before the script is written; cut what
     still has nothing.
 
@@ -4878,9 +4968,12 @@ def _filter_sparse_news_articles(articles: list) -> list:
 
     The search used to call `_brave_search` directly, outside every budget, over
     the whole ~80-article pool: 40-55 Search requests a day in September 2026
-    against per-run ceilings that add up to 28. It runs on the curated roundup
-    (plus ROUNDUP_BACKFILL_SPARES), never on the whole candidate pool: on
+    against per-run ceilings that add up to 28. It runs on stories that hold a
+    roundup slot (_research_roundup_cut), never on the whole candidate pool: on
     2026-09-26 the 12-call budget ran out on stories the airtime cap then cut.
+
+    `floor`: when fewer than this many survive, everything is kept (3 stories make
+    a roundup). Returns (kept, whether Brave text was used).
     """
     brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
     kept, skipped = [], []
@@ -4907,12 +5000,48 @@ def _filter_sparse_news_articles(articles: list) -> list:
         for t in skipped:
             print(f"     - {t[:80]}")
 
-    # Safety floor: never drop the list below 3 articles
-    if len(kept) < 3 and skipped:
+    # Safety floor: never drop the list below `floor` articles
+    if len(kept) < floor and skipped:
         print("  ⚠️  Too few articles after sparse filter — restoring full list")
         return articles, brave_used
 
     return kept, brave_used
+
+
+def _research_roundup_cut(candidates: list, theme_name: str,
+                          pool_size: int) -> tuple[list, list, bool]:
+    """Cut the curated candidates to `pool_size`, paying only for stories that hold a slot.
+
+    `candidates` is the cut plus ROUNDUP_BACKFILL_SPARES. Each round researches the
+    stories in the cut that it has not reached yet; one with no retrievable detail leaves
+    the pool and the cut is made again, so the spare that takes its slot is researched
+    then. Ends when the cut holds no new story: none airs unresearched. The
+    spares used to be researched with the rest, and in December 2026 that bought 39
+    Kagi pages and 11 Brave searches for stories no episode carried.
+
+    Returns (roundup, stories cut for room, whether Brave text was used).
+    """
+    pool, researched, brave_used = list(candidates), set(), False
+    # The free steps still cover the spares: the cut reads `_body` for theme words.
+    _enrich_articles_with_body(pool, label="roundup cut and spares", use_brave=False)
+    _fill_body_from_excerpt(pool)
+    while True:
+        cut, spares = _curate_roundup_pool(pool, theme_name, pool_size)
+        fresh = [a for a in cut if id(a) not in researched]
+        if not fresh:
+            break
+        # The three-story floor counts everything still in the pool, not this round's few.
+        kept, used = _filter_sparse_news_articles(fresh, floor=3 - (len(pool) - len(fresh)))
+        brave_used = brave_used or used
+        researched.update(id(a) for a in fresh)
+        sparse = {id(a) for a in fresh} - {id(a) for a in kept}
+        pool = [a for a in pool if id(a) not in sparse]
+    held = sum(1 for a in spares if id(a) not in researched
+               and len(a.get("_body", "") or "") < NEWS_BODY_RICH_CHARS)
+    if held:
+        _LOOKUPS_SKIPPED["thin spare stories"] = held
+        print(f"  ⏭️  {held} thin spare(s) not researched: no slot opened for them")
+    return cut, spares, brave_used
 
 
 def _assess_deep_dive_article_quality(deep_dive_articles):
@@ -10794,6 +10923,44 @@ def _sole_outlet_ids(articles) -> set:
     return {id(a) for a, k in zip(articles, keys) if k and counts[k] == 1}
 
 
+# The hosts are told to paraphrase, so a headline alone misses stories they told in full:
+# on 2027-01-01 "Oregon's Backcountry Has a Trash Problem" aired as "Outside Online profiles
+# Sean Thomas... cleaning up dumped garbage" and the citations called it untold. Headline plus
+# summary words, each rare in the script, in one roundup turn: this many with no outlet named,
+# fewer when the turn names the story's outlet. Of the 115 roundup stories marked untold from
+# 2026-12-01 to 2027-01-01, 104 had aired: this finds 92 of them and none of the 11 that had not.
+_SUMMARY_MATCH_MIN = 5
+_SUMMARY_MATCH_MIN_SOLE_OUTLET = 2
+_SUMMARY_MATCH_MIN_SHARED_OUTLET = 3
+# What the citations keep of a summary, and so what the numbers above were fitted on.
+_SUMMARY_MATCH_CHARS = 200
+_ROUNDUP_SECTION_RE = re.compile(r"\*\*news roundup\*\*(.*?)(?=\n\*\*[^*\n]*[^:*\n]\*\*|\Z)", re.S)
+
+
+def _summary_match_position(article, script_lower, sole_outlet=False):
+    """Offset of the roundup turn that says the most of this story's headline and summary
+    words, or None when no turn says enough. A section's own text is read whole."""
+    summary = (article.get('summary') or '')[:_SUMMARY_MATCH_CHARS]
+    if not summary:
+        return None
+    title = re.sub(r'^[^\[]*\[[^\]]*\]\s*', '', article.get('title', ''))
+    patterns = [re.compile(r"\b" + re.escape(t)) for t in _content_tokens(f"{title} {summary}")]
+    rare = [p for p in patterns if 0 < len(p.findall(script_lower)) <= _MATCH_RARE_MAX]
+    outlet = _outlet_pattern(article)
+    with_outlet = _SUMMARY_MATCH_MIN_SOLE_OUTLET if sole_outlet else _SUMMARY_MATCH_MIN_SHARED_OUTLET
+    section = _ROUNDUP_SECTION_RE.search(script_lower)
+    if not section and "**deep dive" in script_lower:
+        return None
+    start, body = (section.start(1), section.group(1)) if section else (0, script_lower)
+    best, position = 0, None
+    for offset, turn in _script_turns(body):
+        found = [m.start() for p in rare if (m := p.search(turn))]
+        needed = with_outlet if outlet and outlet.search(turn) else _SUMMARY_MATCH_MIN
+        if len(found) >= needed and len(found) > best:
+            best, position = len(found), start + offset + min(found)
+    return position
+
+
 def _script_match_position(article, script_lower, credit_outlet=False):
     """First character offset where *article*'s title is mentioned in the
     lowercased script, or None if it isn't discussed.
@@ -10830,9 +10997,11 @@ def _script_match_position(article, script_lower, credit_outlet=False):
     if best is not None:
         return best
 
-    # Nothing quoted closely enough — fall back to content-word overlap.
-    return _token_match_position(cleaned, script_lower,
-                                 _outlet_pattern(article) if credit_outlet else None)
+    # Nothing quoted closely enough — fall back to content-word overlap, then to the
+    # summary's words for a headline the hosts put entirely their own way.
+    pos = _token_match_position(cleaned, script_lower,
+                                _outlet_pattern(article) if credit_outlet else None)
+    return pos if pos is not None else _summary_match_position(article, script_lower, credit_outlet)
 
 
 def match_articles_to_script(articles, script):
@@ -11396,7 +11565,7 @@ def format_burned_phrases_for_prompt(ledger=None):
         reverse=True,
     )[:cfg['top_n_reported']]
 
-    # Static half (hard bans + rhythm budget) is shared with generate_bespoke.py
+    # Static half (hard bans + rhythm budget) is shared with episode_review.py
     # via config_loader; only the measured half is computed here.
     static = format_static_tell_block()
     if not static and not ranked:
@@ -11879,7 +12048,8 @@ def generate_citations_file(news_articles, deep_dive_articles, theme_name, scrip
     # narration (the prompt's block order can diverge from the final script).
     # Ordering and mention fracs key on the news section's own narration so
     # cold-open teaser mentions can't skew them.
-    news_section = " ".join(
+    # A blank line between turns: `_script_turns` scopes a match to one of them.
+    news_section = "\n\n".join(
         t["text"] for t in parse_script_into_segments(script)["news"]
     ) if script else ""
     news_matched = order_articles_by_script(
@@ -13971,6 +14141,15 @@ def speak_numbers(text: str) -> str:
         return text
 
 
+def _voice_text(text: str) -> str:
+    """A turn as the per-turn voices are sent it: no delivery cues (only Gemini performs
+    them; the others would read them aloud), names respelled, numbers as words."""
+    clean = strip_stage_directions(text)
+    for word, alias in load_pronunciations().items():
+        clean = clean.replace(word, alias)
+    return speak_numbers(clean)
+
+
 def chirp_available() -> bool:
     """Whether a Google service account is configured. Cheap: no I/O, no token."""
     return bool(os.getenv("GOOGLE_APPLICATION_CREDENTIALS"))
@@ -14054,12 +14233,7 @@ def _render_take(text: str, speaker: str, output_file: str) -> None:
     else:
         request, speed = _openai_speech_request(speaker)
 
-    # Drop Gemini-only delivery cues (the others would read them aloud), then apply
-    # shared pronunciation substitutions
-    clean = strip_stage_directions(text)
-    for word, alias in load_pronunciations().items():
-        clean = clean.replace(word, alias)
-    clean = speak_numbers(clean)
+    clean = _voice_text(text)
 
     # TTS timeouts are network blips, not API overload — 2 retries with a short
     # base delay is enough; the pre-split in _render_section keeps each call small.
@@ -14822,17 +14996,20 @@ def _left_claim_rows(mismatches: list, rows: list) -> list[dict]:
             for m, row in zip(mismatches, rows) if row.get("outcome") == "left"]
 
 
-def record_left_claims(date_key: str, rows: list) -> int:
+def record_left_claims(date_key: str, rows: list, rel: str = CLAIMS_LEFT_FILE,
+                       what: str = "left claim(s)") -> int:
     """Write the night's left claims to curator-data's `CLAIMS_LEFT_FILE`; returns how many.
+
+    The outside grader's private lines are kept the same way, in their own file (`rel`).
 
     Only under `CURATOR_DATA_DIR`: unset, the private path resolves into this public
     repo, so nothing is written. A re-run replaces its own date; older than
     `CLAIMS_LEFT_KEEP_DAYS` is dropped. The log carries the count, never the text.
     """
     if not os.environ.get(DATA_DIR_ENV):
-        print("   🔒 Left claims not recorded: no private data checkout")
+        print(f"   🔒 {len(rows)} {what} not recorded: no private data checkout")
         return 0
-    path = private_path(CLAIMS_LEFT_FILE)
+    path = private_path(rel)
     try:
         data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (OSError, ValueError):
@@ -14844,7 +15021,7 @@ def record_left_claims(date_key: str, rows: list) -> int:
     data[date_key] = rows
     path.parent.mkdir(parents=True, exist_ok=True)
     _atomic_write_json(path, dict(sorted(data.items())))
-    print(f"   🔒 {len(rows)} left claim(s) recorded privately")
+    print(f"   🔒 {len(rows)} {what} recorded privately")
     return len(rows)
 
 
@@ -14959,6 +15136,38 @@ def check_claims(script: str, news_articles: list, deep_dive_articles: list, ext
         degrade("script/claim-check", f"{counts['left']} claim(s) aired without support "
                                       "(no usable rewrite, or the story's lead sentence)")
     return checked, counts
+
+
+def grade_outside(script: str, date_key: str, theme: str, articles: list, extra: str = "") -> dict | None:
+    """The outside grader's row for tonight's script, recorded, or None. Never raises.
+
+    `articles` are what the claim check read, so the grader judges fidelity on the text the
+    writer had; `extra` is the background. Listener mail and the producer's seeds stay out of
+    it: this call goes to OpenAI. Every failure degrades and the night has no outside score. A
+    billing wall is no exception (no `_abort_if_billing_wall`): the script is already saved,
+    and the render checks its own voice.
+    """
+    name = "script/outside-grade"
+    client = get_openai_client()
+    if not client:
+        degrade(name, "no outside score: no OpenAI client")
+        return None
+    sources = "\n\n".join(
+        f"{s.outlet}: {s.title}\n{s.text.strip()[:CLAIM_SOURCE_CHARS]}" for s in map(_claim_story, articles))
+    try:
+        reply, tokens = outside_grader.ask(
+            script, theme, f"{sources}\n\n[BACKGROUND]\n{extra[:CLAIM_EXTRA_CHARS]}", client)
+        _log_outside_grade(tokens)
+        graded = outside_grader.parse_grade(reply, script)
+        row = outside_grader.record(date_key, theme, graded)
+        private = outside_grader.split_private(graded)[1]
+        if private:
+            record_left_claims(date_key, private, outside_grader.PRIVATE_FILE, "outside-grade line(s)")
+    except Exception as e:
+        degrade(name, f"no outside score: {type(e).__name__}: {str(e)[:160]}")
+        return None
+    print(f"🧑‍⚖️ Outside grade: {row['overall']:.2f} ({row['model']})")
+    return row
 
 
 def _report_cohere_degradations(name: str) -> None:
@@ -17560,12 +17769,12 @@ def run_script_stage() -> tuple[str, str] | None:
             # reach citations, so dedup lets them resurface on a better-matched
             # theme day.
             _pool_size = SATURDAY_NEWS_ROUNDUP_COUNT if today_weekday == 5 else NEWS_ROUNDUP_COUNT
-            # Curate with spares, search only those for thin bodies, then cut to
-            # size: a sparse story's slot goes to the next one in line.
+            # Curate with spares, then cut to size, researching only what holds a
+            # slot: a sparse story's slot goes to the next one in line.
             news_articles, _roundup_dropped = _curate_roundup_pool(
                 news_articles, today_theme, _pool_size + ROUNDUP_BACKFILL_SPARES)
-            news_articles, _sparse_brave_used = _filter_sparse_news_articles(news_articles)
-            news_articles, _spares_dropped = _curate_roundup_pool(news_articles, today_theme, _pool_size)
+            news_articles, _spares_dropped, _sparse_brave_used = _research_roundup_cut(
+                news_articles, today_theme, _pool_size)
             _roundup_dropped = _roundup_dropped + _spares_dropped
             _extract_roundup_stories(news_articles, every=True)
             _blocks = Counter(a.get('_roundup_block') for a in news_articles)
@@ -18132,6 +18341,14 @@ def run_script_stage() -> tuple[str, str] | None:
             _ledger = update_phrase_ledger(script, date_key)
             _burned = len(_ledger.get('burned', {}))
             print(f"📓 Phrase ledger updated — {_burned} phrase(s) currently burned")
+
+        with segment("script/outside-grade", critical=False):
+            # Last, with everything above on disk: nothing waits on it. The claim check's
+            # background without the listener mail, which goes to no second company.
+            grade_outside(script, date_key, today_theme, news_articles + deep_dive_articles,
+                          "\n".join(str(t) for t in (
+                              brave_context, additional_research, *_POLISH_FINDINGS,
+                              anchor_block_for_polish, evolving_context, psa_info, twit_items) if t))
     else:
         print(f"🔄 Script already exists, reusing: {script_filename}")
 
@@ -18286,6 +18503,116 @@ def run_publish_stage(script_path: str = None, date_str: str = None) -> bool:
     return not degraded
 
 
+# The weather has no header of its own: it is the welcome turn or turns (sometimes both
+# hosts') carrying two different words from this list, or two of the towns it always
+# reads. On the 172 scripts with a WELCOME header, 2026-07 to 2026-12, that finds every
+# weather turn, and on a few nights a welcome turn beside it; 3 nights had none.
+_WEATHER_WORDS_RE = re.compile(
+    r"\b(overcast|cloud\w*|clear|fog\w*|smok\w*|drizzle|rain\w*|snow\w*|showers|precipitation"
+    r"|degrees|minus|high of|low of)\b", re.IGNORECASE)
+_WEATHER_TOWNS = ("100 Mile House", "Williams Lake", "Quesnel")
+LISTEN_PAD_MS = 150  # encoder delay and soft word edges; the gaps either side are longer
+
+
+def _is_weather_turn(text: str) -> bool:
+    return (len({w.lower() for w in _WEATHER_WORDS_RE.findall(text)}) >= 2
+            or sum(town in text for town in _WEATHER_TOWNS) >= 2)
+
+
+def _listening_clips(script: str, turns: list[dict]) -> tuple[list[dict], list[str]]:
+    """(clips to transcribe, parts that can't be checked and why).
+
+    Paired turn for turn with the render's timeline. A section that doesn't pair (a
+    silent turn was cut, or a voice that renders whole sections) is named, not guessed at:
+    a clip compared with the wrong text would report a perfect read as garbage.
+    """
+    parsed = parse_script_into_segments(script)
+    clips: list[dict] = []
+    missing: list[str] = []
+    for part, key, wanted in (("Cold open", "preamble", _is_spoken),
+                              ("Weather", "welcome", _is_weather_turn)):
+        said = parsed[key]
+        timed = [t for t in turns if _VTT_SECTION_KEYS.get(t.get("section")) == key]
+        if not any(wanted(p["text"]) for p in said):
+            missing.append(f"{part}: not in the script")
+        elif [p["speaker"] for p in said] != [t.get("speaker") for t in timed]:
+            missing.append(f"{part}: the timeline does not match the script turn for turn")
+        else:
+            clips += [{"part": part, "speaker": p["speaker"], "text": p["text"],
+                       "start_ms": t["start_ms"], "dur_ms": t["dur_ms"]}
+                      for p, t in zip(said, timed) if wanted(p["text"])]
+    return clips, missing
+
+
+def _cut_clip(audio_filename: str, start_ms: int, dur_ms: int) -> bytes:
+    """One turn of the finished episode, padded, as a small mono MP3."""
+    start = max(start_ms - LISTEN_PAD_MS, 0)
+    return subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", audio_filename, "-ss", f"{start / 1000:.3f}",
+         "-t", f"{(dur_ms + 2 * LISTEN_PAD_MS) / 1000:.3f}", "-ac", "1", "-b:a", "96k",
+         "-f", "mp3", "pipe:1"],
+        check=True, capture_output=True, timeout=60).stdout
+
+
+def _listen_to(audio_filename: str, clips: list[dict]) -> list[dict]:
+    """Transcribe each clip and compare it with what the voice was sent."""
+    client = get_openai_client()
+    if not client:
+        raise RuntimeError("OPENAI_API_KEY not set")
+    aliases = load_pronunciations()
+    heard_clips = []
+    for clip in clips:
+        audio = _cut_clip(audio_filename, clip["start_ms"], clip["dur_ms"])
+        # No prompt and no keywords: told to expect "Quesnel", the model would write
+        # "Quesnel" however it was said.
+        heard = api_retry(lambda: client.audio.transcriptions.create(
+            model=LISTEN_MODEL, file=("clip.mp3", audio)), max_retries=1, base_delay=2).text.strip()
+        seconds = (clip["dur_ms"] + 2 * LISTEN_PAD_MS) / 1000
+        _log_api_call("openai-stt", "seconds", math.ceil(seconds))
+        said = _voice_text(clip["text"])
+        found = listening_check.compare(said, heard, aliases)
+        print(f"👂 {clip['part']} ({clip['speaker']}): {len(found['differences'])} difference(s), "
+              f"{len(found['spellings'])} spelling(s)")
+        heard_clips.append({"part": clip["part"], "speaker": clip["speaker"],
+                            "seconds": round(seconds, 1), "words": len(listening_check.words(said)),
+                            "heard": heard, **found})
+    return heard_clips
+
+
+def run_listen_stage(script_path: str = None, date_str: str = None) -> None:
+    """Stage: listen back to the cold open and the weather, for the nightly review.
+
+    Report only. It runs after everything has shipped, never re-renders, and never
+    fails the run: whatever goes wrong is a `listen/check` row. Cut from the finished
+    mp3, so it hears what a listener does, and works on any episode whose audio is here.
+    """
+    with segment("listen/check", critical=False):
+        try:
+            _listen_back(script_path, date_str)
+        except Exception as e:  # degrade(), not a bare raise: only its line reaches the review
+            degrade("listen/check", f"{type(e).__name__}: {e}")
+
+
+def _listen_back(script_path: str | None, date_str: str | None) -> None:
+    """Check one episode and write the result into its citations JSON."""
+    script_filename = resolve_script_for_audio(script_path, date_str)
+    if not script_filename:
+        raise FileNotFoundError("no script to check the audio against")
+    audio_filename, date_key, safe_theme = _episode_paths(script_filename)
+    if not os.path.exists(audio_filename):
+        raise FileNotFoundError(f"{Path(audio_filename).name} is not here")
+    timeline = json.loads(Path(derive_episode_sidecar_path(
+        audio_filename, "video_timeline")).read_text(encoding="utf-8"))
+    clips, missing = _listening_clips(
+        Path(script_filename).read_text(encoding="utf-8"), timeline.get("turns") or [])
+    for note in missing:
+        print(f"👂 Not checked — {note}")
+    result = {"model": LISTEN_MODEL, "clips": _listen_to(audio_filename, clips), "missing": missing}
+    citations = PODCASTS_DIR / f"citations_{date_key}_{safe_theme}.json"
+    data = json.loads(citations.read_text(encoding="utf-8"))
+    _atomic_write_json(citations, {**data, "listening": result}, ensure_ascii=False)
+
+
 def run_audio_stage(script_path: str = None, date_str: str = None) -> bool:
     """Stage 2: render audio from a saved script and publish the episode.
 
@@ -18334,12 +18661,14 @@ def main(argv: list[str] = None) -> None:
     )
     parser.add_argument(
         "--stage",
-        choices=("all", "script", "audio", "render", "publish", "recover"),
+        choices=("all", "script", "audio", "render", "publish", "recover", "listen"),
         default="all",
         help="Which part to run: 'script' curates and writes the script, "
              "'render' turns it into audio, 'publish' writes the transcript, "
              "feeds and site and syncs to R2, 'recover' re-renders past "
-             "episodes whose audio never landed, 'audio' does "
+             "episodes whose audio never landed, 'listen' transcribes the cold "
+             "open and weather and compares them with the script (paid, about "
+             "half a cent), 'audio' does "
              "recover+render+publish, 'all' does everything (default).",
     )
     parser.add_argument(
@@ -18353,7 +18682,7 @@ def main(argv: list[str] = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    episode_stages = ("audio", "render", "publish")
+    episode_stages = ("audio", "render", "publish", "listen")
     if args.stage not in episode_stages and (args.date or args.script):
         parser.error(
             "--date and --script only apply to --stage "
@@ -18383,6 +18712,10 @@ def main(argv: list[str] = None) -> None:
         if args.stage == "publish":
             if not run_publish_stage(script_path=args.script, date_str=args.date):
                 sys.exit(EXIT_PUBLISH_DEGRADED)
+            return
+
+        if args.stage == "listen":
+            run_listen_stage(script_path=args.script, date_str=args.date)
             return
 
         # run_audio_stage's return value used to be discarded here, so a render
