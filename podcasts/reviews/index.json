@@ -1,5 +1,356 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Episode Review — Wild Spaces & Outdoor Life, January 1, 2027",
+    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2027-01-01.html",
+    "content_html": "<p class=\"meta\">Theme: Wild Spaces &amp; Outdoor Life. Focus: Wildfire &amp; Climate Resilience (moved from Conservation &amp; the Environment, week 4 of 4). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/53110748535\">53110748535</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>2 things to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Investigate.</strong><br><span class=\"evidence\">the deep dive had no local source and named no Cariboo community on air</span></li>\n<li><strong><code>script/claim-check</code> fell back. Search the run log for <code>Degraded 'script/claim-check'</code> and decide whether the fallback is acceptable or the cause needs fixing.</strong><br><span class=\"evidence\">degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)</span> <span class=\"recur\">Recurring: on the roadmap, seen 3 nights.</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Primary run produced the episode; two fallback rungs stood down as designed</h3>\n<p>The Primary run at 1:05 AM Pacific created the episode and finished at 1:23 AM Pacific. Fallback 1 (2:05 AM Pacific) completed green with stood_down set, so it skipped its generate job because the episode already existed. Fallback 2 (3:05 AM Pacific) is this review's own run and is still running. No run ran the generate job a second time.</p>\n\n<h3>Five stories were held for other focus weeks and two were released late</h3>\n<p>Focus routing released 2 articles and held 5. The held stories were routed to Books, Libraries &amp; Podcasting, Discovery, Health &amp; How Science Works (two stories), Digital Life &amp; Security, and Forestry &amp; Timber, with target release dates between 2027-01-06 and 2027-01-12. The two released stories were held from 2026-12-19 and 2026-12-28, and each carried a keyword count of 0 at release.</p>\n<p>The deep dive opened on a Canadian story, \"How to fight fire when evacuation is impossible\" from Pique Newsmagazine, with 2 Canadian or local sources in the lineup. The four deep dives were the Congo flood story, the Canadian military wildfire story, the El Niño rains story, and the Pique story. The deep dive lead was charter-aligned at p85, and 12 on-theme candidates went unused.</p>\n<p>The roundup pool kept 18 stories but the airtime budget (NEWS_ROUNDUP_COUNT) dropped 44 of them. The pool is designed to be larger than one segment can air, so the dropped stories remain available for later days. Conservation &amp; the Environment is focus week 4 of 4, so the held stories will be released in a different focus window and the cut stories may resurface on better-matched days.</p>\n\n<h3>One claim aired without support</h3>\n<p>The claim-check step let one claim through to air without support. The pipeline had no usable rewrite for it, or it sat in the story's lead sentence. The listener heard a factual statement the pipeline could not source. Claim-check should hold a claim it cannot support rather than air it, and the rewrite path for lead sentences needs review.</p>\n\n<h3>Four short TTS takes, two still short after retry</h3>\n<p>The TTS step returned 4 takes shorter than their word count predicted. Each was retried once, and 2 retries were still short. The longer of the two takes was kept, so no content was dropped from the episode. The still-short takes may sound clipped in the audio, and the retry threshold should be checked against the word-count prediction.</p>\n\n<h2>The storyboard in short</h2>\n<p><strong>The plan linked most of its stories, and the script aired all 18 stories in order.</strong></p>\n<ul><li><strong>Links in the plan:</strong> 9 of 17 links name something the two stories share; the other 8 are clean pivots. On air, both stories aired back to back for 9 of the 9 named.</li><li><strong>On air:</strong> All 18 planned stories aired. The 18 that aired kept the plan's order.</li><li><strong>Into the deep dive:</strong> The plan chose “Southern Australia warned of ‘catastrophic’ bushfire risk” to lead into it, but 1 story followed it and the roundup closed on “Pavillon models metal Quebec chalet on memory of destroyed 1970s cottage”.</li><li><strong>Deep dive:</strong> Planned to open on “How to fight fire when evacuation is impossible” (Canada). 5 of 5 planned beats reached the script. A model's reading, loosely kept: 2 beats as planned, 3 changed; question asked, stances held, Cariboo beat changed, landing changed.</li></ul>\n\n<h2>Two graders</h2>\n<p><strong>Haiku gave 4.0 of 5, the outside grader 3.5.</strong> They differ most on source fidelity (Haiku 4, outside 2).</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Fallback 1 (2:05 AM Pacific) — Cloudflare scheduler</td><td>2:05 AM Pacific</td><td>+0 min</td><td>success (stood down: episode already made)</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>85</td></tr>\n<tr><td>Kept after dedup</td><td>70</td></tr>\n<tr><td>Held / released</td><td>2 released, 5 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:12, local:4, standalone:2</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.82, 3466 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 45% of the words</td></tr>\n<tr><td>Audio</td><td>22.7 min</td></tr>\n<tr><td>Audio size</td><td>20.8 MB</td></tr>\n<tr><td>Citations matched</td><td>16/18 roundup, 3/4 deep dive</td></tr>\n<tr><td>Feed</td><td>338 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>118,859</td></tr>\n<tr><td>API calls</td><td>37 total: claude 12 · kagi-extract 7 · cohere 6 · brave-search 5 · brave-answers 4 · openai-stt 2 · openai-grader 1</td></tr>\n<tr><td>Anthropic cost</td><td>$0.20 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.49 at list price: Brave Answers $0.225 · Anthropic $0.198 · Kagi Extract $0.028 · Brave Search $0.025 · OpenAI transcription $0.004 · Cohere $0.004 · OpenAI grader $0.004</td></tr>\n<tr><td>OpenAI balance (est.)</td><td>$4.33 left, about 16 episodes</td></tr>\n</tbody>\n</table>",
+    "published": "2027-01-01T10:06:25+00:00",
+    "metrics": {
+      "audio_minutes": 22.7,
+      "script_words": 3466,
+      "tell_hits": 0,
+      "roundup_cite_pct": 88.9,
+      "deep_dive_cite_pct": 75.0,
+      "cost_usd": 0.487,
+      "cost_by_service": {
+        "anthropic": 0.1976,
+        "kagi-extract": 0.028,
+        "brave-search": 0.025,
+        "brave-answers": 0.2246,
+        "openai-grader": 0.0035,
+        "cohere": 0.0036,
+        "openai-stt": 0.0043
+      },
+      "calls_by_service": {
+        "claude": 12,
+        "kagi-extract": 7,
+        "brave-search": 5,
+        "brave-answers": 4,
+        "openai-grader": 1,
+        "cohere": 6,
+        "openai-stt": 2
+      }
+    },
+    "summary": {
+      "level": "warn",
+      "label": "Shipped, needs a look",
+      "summary": "2 things to look at before tomorrow's run.",
+      "theme": "Wild Spaces & Outdoor Life",
+      "kpis": [
+        [
+          "Episode",
+          "22.7 min",
+          "audio runtime"
+        ],
+        [
+          "Script",
+          "3,466",
+          "words shipped"
+        ],
+        [
+          "Citations",
+          "16/18 · 3/4",
+          "roundup · deep dive"
+        ],
+        [
+          "Cost",
+          "$0.49",
+          "list price, all services"
+        ],
+        [
+          "OpenAI TTS left",
+          "~16 episodes",
+          "$4.33 estimated"
+        ],
+        [
+          "Done at",
+          "1:23 AM",
+          "Primary rung"
+        ]
+      ],
+      "actions": [
+        {
+          "signal": "deep-dive-non-local",
+          "todo": "Investigate.",
+          "evidence": "the deep dive had no local source and named no Cariboo community on air",
+          "minor": false,
+          "nights_seen": 0
+        },
+        {
+          "signal": "degraded:script/claim-check",
+          "todo": "script/claim-check fell back.",
+          "evidence": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+          "minor": false,
+          "nights_seen": 3
+        }
+      ],
+      "cycle": [
+        {
+          "date": "2026-12-28",
+          "day": "Mon",
+          "today": false,
+          "theme": "Arts, Culture & Digital Storytelling",
+          "focus": "Music & Live Performance",
+          "week": 2,
+          "of": 5,
+          "next": "Visual Arts & Heritage",
+          "event": null
+        },
+        {
+          "date": "2026-12-29",
+          "day": "Tue",
+          "today": false,
+          "theme": "Working Lands & Industry",
+          "focus": "Tourism & the Outdoor Economy",
+          "week": 4,
+          "of": 4,
+          "next": "Agriculture & Ranching",
+          "event": null
+        },
+        {
+          "date": "2026-12-30",
+          "day": "Wed",
+          "today": false,
+          "theme": "Repair Culture & Practical Tech",
+          "focus": "Homestead & Off-Grid Tech",
+          "week": 2,
+          "of": 5,
+          "next": "Digital Life & Security",
+          "event": null
+        },
+        {
+          "date": "2026-12-31",
+          "day": "Thu",
+          "today": false,
+          "theme": "Indigenous Lands & Innovation",
+          "focus": "Guardians & Land Stewardship",
+          "week": 4,
+          "of": 4,
+          "next": "Governance, Title & Treaty",
+          "event": null
+        },
+        {
+          "date": "2027-01-01",
+          "day": "Fri",
+          "today": true,
+          "theme": "Wild Spaces & Outdoor Life",
+          "focus": "Conservation & the Environment",
+          "week": 4,
+          "of": 4,
+          "next": "Wildfire & Climate Resilience",
+          "event": null
+        },
+        {
+          "date": "2027-01-02",
+          "day": "Sat",
+          "today": false,
+          "theme": "Cariboo Local Affairs",
+          "focus": null,
+          "week": null,
+          "of": null,
+          "next": null,
+          "event": null
+        },
+        {
+          "date": "2027-01-03",
+          "day": "Sun",
+          "today": false,
+          "theme": "Science, Wonder & the Natural World",
+          "focus": "Earth Systems & Climate Science",
+          "week": 3,
+          "of": 5,
+          "next": "Discovery, Health & How Science Works",
+          "event": null
+        }
+      ],
+      "anchor": "the Quesnel FireSmart application",
+      "focus": {
+        "name": "Wildfire & Climate Resilience",
+        "centred": true,
+        "moved_from": "Conservation & the Environment"
+      },
+      "cuts": [
+        {
+          "kind": "deep_dive",
+          "url": "https://www.piquenewsmagazine.com/environment/bcs-extreme-weather-fuelled-by-both-el-nino-and-climate-change-report-13183138",
+          "title": "[Pique Newsmagazine] B.C.'s extreme weather fuelled by both El Niño and climate change: report",
+          "source": "",
+          "theme_pct": 100,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.outsideonline.com/outdoor-adventure/environment/oregon-illegal-dumping-public-land-cleanup/",
+          "title": "[Outside Online] Oregon’s Backcountry Has a Trash Problem. This Hiker Is Going Off-Trail to Fix It.",
+          "source": "",
+          "theme_pct": 98,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.nytimes.com/2026/12/19/business/dealbook/el-nino-economy-business.html",
+          "title": "[NYT Business] A Record El Niño Is Here, and It’s Disrupting Global Markets",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.resilience.org/stories/2026-12-21/what-has-driven-deforestation-in-the-21st-century/",
+          "title": "[Resilience.org] What has driven deforestation in the 21st century?",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.abs-cbn.com/news/world/2026/12/27/paraguay-evacuates-town-of-7-500-amid-floods-linked-to-el-ni-o-1702",
+          "title": "[abs-cbn.com] Rising rivers force evacuations in Argentina, Paraguay and Uruguay",
+          "source": "",
+          "theme_pct": 97,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/avalanche-bc-alberta-extended-coastal-flood-warning-9.7476124",
+          "title": "[cbc.ca] Avalanche Canada extends backcountry warning across B.C., Alberta to Jan. 4",
+          "source": "",
+          "theme_pct": 96,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.prensa.com/mundo/el-nino-golpea-a-peru-derrumbes-bloquean-la-panamericana-sur-rios-se-desbordan-y-cientos-de-personas-quedan-varadas/",
+          "title": "[prensa.com] El Niño overflows rivers in South America and forces mass evacuations",
+          "source": "",
+          "theme_pct": 95,
+          "reason": "not picked for the deep dive",
+          "aired": false
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss",
+          "title": "[Al Jazeera English] Southern Australia warned of ‘catastrophic’ bushfire risk",
+          "source": "",
+          "theme_pct": 94,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://cleantechnica.com/2026/12/20/fervos-geothermal-pilot-recovered-70-of-its-water-cape-targets-more-than-99/",
+          "title": "[CleanTechnica] Fervo’s Geothermal Pilot Recovered 70% of Its Water. Cape Targets More Than 99%.",
+          "source": "",
+          "theme_pct": 93,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theguardian.com/environment/2026/dec/22/nitrogen-dioxide-pollution-vehicles-halved-across-western-europe",
+          "title": "[The Daily Climate] Nitrogen dioxide pollution from vehicles has halved across western Europe, study shows",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.theatlantic.com/ideas/2026/12/easter-island-collapse-mystery/689925/?utm_source=feed",
+          "title": "[The Atlantic] The Island That Beckons to Cranks and Scientists Alike",
+          "source": "",
+          "theme_pct": 92,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "deep_dive",
+          "url": "https://www.smallfarmcanada.ca/news/more-grazing-land-without-buying-more-land/",
+          "title": "[Small Farm Canada] More Grazing Land Without Buying More Land",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "aired in the roundup; not picked for the deep dive",
+          "aired": true
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.techradar.com/science/robotics/researchers-have-developed-system-for-robots-to-determine-their-location-just-by-looking-around-no-gps-needed",
+          "title": "[TechRadar] Researchers develop a robot system to find locations without GPS",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "over the 3-story cap for one subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.scientificamerican.com/article/see-how-u-s-glaciers-are-shrinking/",
+          "title": "[Scientific American] See how U.S. glaciers are shrinking",
+          "source": "",
+          "theme_pct": 91,
+          "reason": "no room left for a pair from its subject area",
+          "aired": false
+        },
+        {
+          "kind": "roundup",
+          "url": "https://www.scientificamerican.com/article/a-telescope-that-films-the-sky-just-kick-started-a-new-era-of-astronomy/",
+          "title": "[Scientific American] A telescope that films the sky just kick-started a new era of astronomy",
+          "source": "",
+          "theme_pct": 89,
+          "reason": "no room left for a pair from its subject area",
+          "aired": false
+        }
+      ],
+      "deep_dive": {
+        "question": "When a wildfire or flood outruns evacuation, who should pay to prepare people to stay, and should the party who sets or permits the ignition be the named payer?",
+        "riley": "Riley argues that local plans with named budget lines and published rules, such as permit-holder accountability and early-warning investment, are better than waiting on rescue, and that the party permitting a risky activity should be named and held to a checkable standard.",
+        "casey": "Casey argues that the cost of prevention, animal loss, and evacuation is consistently unbudgeted and unnamed in the sources, that volunteers are being treated as the last line of defence, and that the cost should be written into permits and borne by the party who chose the risk rather than defaulting to the person in the path.",
+        "resolution": "They did not reach agreement: Riley would name the permit holder and publish the rule, while Casey would name the permit holder and write the cost into the permit without leaving the person in the path carrying it by default, and both acknowledged the sources do not settle the question. They did agree that early warning matters and that a written plan naming who pays for prevention, animals, and e",
+        "topics": [
+          "Wildfire prevention and volunteer fire departments on Cortes Island",
+          "Accountability for ignition sources during military live-fire exercises at CFB Wainwright",
+          "Early-warning systems and the cost of evacuation during El Nino flooding in South America",
+          "Unbudgeted costs of livestock loss, evacuation, and healthcare surge capacity",
+          "Application of these funding gaps to Cariboo ranch families and rural fire districts"
+        ],
+        "sources": [
+          {
+            "title": "Floods kill 115 in Congo capital after days of heavy rain",
+            "url": "https://www.thehindu.com/news/international/congo-deaths-during-days-of-flooding-in-kinshasa/article71854619.ece"
+          },
+          {
+            "title": "‘Rapid’ wildfire kills 4 Canadian military members, injures 39 others",
+            "url": "https://wildfiretoday.com/rapid-wildfire-kills-4-canadian-military-members-injures-39-others/"
+          },
+          {
+            "title": "Record-strength El Niño rains kill 17 in coastal Ecuador",
+            "url": "https://www.journaldemontreal.com/2026/12/26/intemperies-meurtrieres-liees-a-el-nino-equateur-perou-et-paraguay-durement-frappes"
+          }
+        ]
+      }
+    },
+    "adherence": {
+      "frame": "kept",
+      "order": "loose",
+      "bridges": "loose",
+      "question": "kept",
+      "stances": "kept",
+      "beats": "kept",
+      "landing": "loose",
+      "theme": "kept"
+    },
+    "theme": "Wild Spaces & Outdoor Life",
+    "signals": {
+      "degraded:script/claim-check": "degrade() row: 1 claim(s) aired without support (no usable rewrite, or the story's lead sentence)",
+      "deep-dive-non-local": "the deep dive had no local source and named no Cariboo community on air"
+    }
+  },
+  {
     "date": "2026-12-31",
     "title": "Episode Review — Indigenous Lands & Innovation, December 31, 2026",
     "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-31.html",
@@ -9603,314 +9954,5 @@
       "theme": "kept"
     },
     "theme": "Indigenous Lands & Innovation"
-  },
-  {
-    "date": "2026-12-02",
-    "title": "Episode Review — Repair Culture & Practical Tech, December 2, 2026",
-    "url": "https://zirnhelt.github.io/curated-podcast-generator/podcasts/reviews/episode-review-2026-12-02.html",
-    "content_html": "<p class=\"meta\">Theme: Repair Culture &amp; Practical Tech. Focus: Digital Life &amp; Security (week 3 of 5). Run <a href=\"https://github.com/zirnhelt/curated-podcast-generator/actions/runs/46838127130\">46838127130</a>.</p>\n\n<div class=\"verdict lvl-warn\"><span class=\"icon\" aria-hidden=\"true\">▲</span><div><strong>Shipped, needs a look</strong>1 thing to look at before tomorrow's run.</div></div>\n\n<h2>What to do</h2>\n<ol class=\"actions\">\n<li><strong>Open the day's citations JSON and check which deep-dive sources the script failed to use.</strong><br><span class=\"evidence\">1/4 deep-dive citations matched the script</span></li>\n</ol>\n\n<h2>What happened</h2>\n<h3>Four of nine released articles came from a held backlog, and the Cariboo deep dive was pinned to the front</h3>\n<p>Focus routing released 9 held articles and kept 4 held. The 4 still held are from the Discovery, Health &amp; How Science Works, Agriculture &amp; Ranching, and Guardians &amp; Land Stewardship focuses, released on 2026-12-06, 2026-12-08 and 2026-12-03. Two of the held articles were released from the Digital Life &amp; Security week, which is the week's focus.</p>\n<p>The roundup opened on local news, with all 5 local stories available aired. The deep dive also led on Cariboo material. Those were editorial choices the pipeline made against the week's focus, and they are why the 4 held articles went unaired tonight.</p>\n\n<h3>Script shipped at 3564 words against a 3400 target after a single expand pass</h3>\n<p>The first draft came in at 2663 words against a 3400 target and was sent back for one expand pass. The shipped script is 3564 words. The draft was 737 words under target, and the expand pass landed the script above it.</p>\n<p>The roundup pool kept 18 stories, 13 from the theme feed and 5 local, but the airtime budget cut 37 from the pool. Those cut stories remain available and may air on a better-matched day. The deep dive ran 4 segments, and 4 deep dive sources were used. Only 1 of the 4 deep dive citations matched, against 15 of 18 roundup citations matched. That gap in citation alignment is the weakest point of the run.</p>\n<p>Change the deep dive's citation step so that unmatched sources are flagged before render, not after.</p>\n\n<h3>One TTS take stayed short after retry, and the longer take was kept</h3>\n<p>One TTS take came back shorter than its word count predicted. It was retried once, and the retry was still short. The longer of the two takes was kept, so no content was dropped from the episode. The take that stayed short is the only audio-side anomaly in the run.</p>\n\n<p><strong>Script vs. storyboard: loosely kept.</strong> The roundup and deep dive follow the plan's shape, but the deep dive drifts into an unplanned repair-café and right-to-repair detour and skips or reshapes several beats. The landing is also left open in a different way than planned.</p>\n\n<h3>The day's triggers</h3>\n<table>\n<thead><tr><th>Trigger</th><th>Created</th><th>Drift</th><th>Outcome</th></tr></thead>\n<tbody>\n<tr><td>Primary (1:05 AM Pacific) — Cloudflare scheduler</td><td>1:05 AM Pacific</td><td>+0 min</td><td>success</td></tr>\n<tr><td>Backstop (4:05 AM Pacific) — GitHub cron — this review's own run</td><td>1:42 AM Pacific</td><td>+0 min</td><td>running this review</td></tr>\n</tbody>\n</table>\n\n<h3>What shipped</h3>\n<table>\n<thead><tr><th>Measure</th><th>Value</th></tr></thead>\n<tbody>\n<tr><td>Articles loaded</td><td>63</td></tr>\n<tr><td>Kept after dedup</td><td>54</td></tr>\n<tr><td>Held / released</td><td>9 released, 4 held</td></tr>\n<tr><td>Roundup pool</td><td>18 stories — theme:13, local:5</td></tr>\n<tr><td>Deep dive</td><td>4 articles</td></tr>\n<tr><td>Script</td><td>0 pattern hit(s), voice ratio 0.68, 3564 words</td></tr>\n<tr><td>Deep dive split</td><td>Casey 42% of the words</td></tr>\n<tr><td>Audio</td><td>21.9 min</td></tr>\n<tr><td>Audio size</td><td>20.0 MB</td></tr>\n<tr><td>Citations matched</td><td>15/18 roundup, 1/4 deep dive</td></tr>\n<tr><td>Feed</td><td>308 episodes</td></tr>\n<tr><td>YouTube</td><td>ok — processed, public</td></tr>\n<tr><td>Anthropic input tokens</td><td>88,331</td></tr>\n<tr><td>API calls</td><td>140 total: openai-tts 104 · claude 12 · kagi-extract 8 · brave-search 7 · cohere 6 · brave-answers 3</td></tr>\n<tr><td>Anthropic cost</td><td>$0.15 at list price (estimate)</td></tr>\n<tr><td>Total cost</td><td>$0.66 at list price: OpenAI TTS $0.308 · Anthropic $0.155 · Brave Answers $0.123 · Brave Search $0.035 · Kagi Extract $0.032 · Cohere $0.005</td></tr>\n</tbody>\n</table>",
-    "published": "2026-12-02T08:42:41+00:00",
-    "metrics": {
-      "audio_minutes": 21.9,
-      "script_words": 3564,
-      "tell_hits": 0,
-      "roundup_cite_pct": 83.3,
-      "deep_dive_cite_pct": 25.0,
-      "cost_usd": 0.658
-    },
-    "summary": {
-      "level": "warn",
-      "label": "Shipped, needs a look",
-      "summary": "1 thing to look at before tomorrow's run.",
-      "theme": "Repair Culture & Practical Tech",
-      "kpis": [
-        [
-          "Episode",
-          "21.9 min",
-          "audio runtime"
-        ],
-        [
-          "Script",
-          "3,564",
-          "words shipped"
-        ],
-        [
-          "Citations",
-          "15/18 · 1/4",
-          "roundup · deep dive"
-        ],
-        [
-          "Cost",
-          "$0.66",
-          "list price, all services"
-        ],
-        [
-          "Done at",
-          "1:25 AM",
-          "Primary rung"
-        ]
-      ],
-      "actions": [
-        {
-          "signal": "citations:deep-dive",
-          "todo": "Open the day's citations JSON and check which deep-dive sources the script failed to use.",
-          "evidence": "1/4 deep-dive citations matched the script",
-          "minor": false,
-          "nights_seen": 0
-        }
-      ],
-      "cycle": [
-        {
-          "date": "2026-11-30",
-          "day": "Mon",
-          "today": false,
-          "theme": "Arts, Culture & Digital Storytelling",
-          "focus": "Visual Arts & Heritage",
-          "week": 3,
-          "of": 5,
-          "next": "Books, Libraries & Podcasting",
-          "event": null
-        },
-        {
-          "date": "2026-12-01",
-          "day": "Tue",
-          "today": false,
-          "theme": "Working Lands & Industry",
-          "focus": "Tourism & the Outdoor Economy",
-          "week": 4,
-          "of": 4,
-          "next": "Agriculture & Ranching",
-          "event": null
-        },
-        {
-          "date": "2026-12-02",
-          "day": "Wed",
-          "today": true,
-          "theme": "Gear, Gadgets & Practical Tech",
-          "focus": "Digital Life & Security",
-          "week": 3,
-          "of": 5,
-          "next": "Vehicles & Field Gear",
-          "event": null
-        },
-        {
-          "date": "2026-12-03",
-          "day": "Thu",
-          "today": false,
-          "theme": "Indigenous Lands & Innovation",
-          "focus": "Guardians & Land Stewardship",
-          "week": 4,
-          "of": 4,
-          "next": "Governance, Title & Treaty",
-          "event": null
-        },
-        {
-          "date": "2026-12-04",
-          "day": "Fri",
-          "today": false,
-          "theme": "Wild Spaces & Outdoor Life",
-          "focus": "Conservation & the Environment",
-          "week": 4,
-          "of": 4,
-          "next": "Wildfire & Climate Resilience",
-          "event": null
-        },
-        {
-          "date": "2026-12-05",
-          "day": "Sat",
-          "today": false,
-          "theme": "Cariboo Local Affairs",
-          "focus": null,
-          "week": null,
-          "of": null,
-          "next": null,
-          "event": null
-        },
-        {
-          "date": "2026-12-06",
-          "day": "Sun",
-          "today": false,
-          "theme": "Science, Wonder & the Natural World",
-          "focus": "Discovery, Health & How Science Works",
-          "week": 4,
-          "of": 5,
-          "next": "Health, Wellness & Aging",
-          "event": null
-        }
-      ],
-      "anchor": "Who should carry the risk when something goes wrong?",
-      "focus": {
-        "name": "Maker & Repair",
-        "centred": true,
-        "moved_from": "Digital Life & Security"
-      },
-      "cuts": [
-        {
-          "kind": "deep_dive",
-          "url": "https://www.youtube.com/watch?v=s8zYIlBc3nw",
-          "title": "[iFixit] Nintendo Fixed the Switch 2’s Battery. But Not Everywhere",
-          "source": "",
-          "theme_pct": 100,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/30/prius-air-conditioner-compressor-drives-cable-winch/",
-          "title": "[Hackaday] Prius Air Conditioner Compressor Drives Cable Winch",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.hackster.io/news/this-guy-vibe-coded-his-own-autonomous-lawnmower-17a4c681d86f",
-          "title": "[Hackster News] This Guy Vibe-Coded His Own Autonomous Lawnmower",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.engadget.com/2319538/monitor-flickering-when-turned-on-how-to-fix/",
-          "title": "[Engadget] Why your monitor flickers when you turn it on and can it be fixed?",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://all3dp.com/2/blender-3d-print-toolbox-simply-explained/",
-          "title": "[All3DP] Blender 3D Print Toolbox: Find Print Problems Before Your Slicer Does",
-          "source": "",
-          "theme_pct": 97,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.archdaily.com/1189001/designing-for-maintenance-the-long-life-of-buildings-after-completion",
-          "title": "[ArchDaily] Designing for Maintenance: The Long Life of Buildings After Completion",
-          "source": "",
-          "theme_pct": 96,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://dreaming3d.net/blogs/news/north-carolina-has-the-3d-printing-appendix-in-its-code-book-that-book-isn-t-in-force-yet",
-          "title": "[Dreaming3D Inc - News] North Carolina has the 3D-printing appendix in its code book. That book isn’t in force yet.",
-          "source": "",
-          "theme_pct": 96,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hackaday.com/2026/11/26/another-split-flap-display-you-can-print-yourself/",
-          "title": "[Hackaday] Another Split Flap Display You Can Print Yourself",
-          "source": "",
-          "theme_pct": 96,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://3dprintingindustry.com/news/octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections-257408/?utm_source=rss&utm_medium=rss&utm_campaign=octoprint-2-0-0-adds-plugin-route-to-bambu-lab-printers-after-years-of-serial-only-connections",
-          "title": "[3D Printing Industry] OctoPrint 2.0.0 Adds Plugin Route to Bambu Lab Printers After Years of Serial-Only Connections",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.jonathantracey.com/post/how-to-charge-an-anker-solix-with-surplus-solaredge-power",
-          "title": "[jontracey4] How to charge an Anker SOLIX with surplus SolarEdge power",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://www.popularwoodworking.com/toolreviews/nano-truer-by-nano-hone-review/",
-          "title": "[Popular Woodworking] Nano Truer by Nano Hone Review",
-          "source": "",
-          "theme_pct": 95,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://hamradio.my/cardputer-hamos-m5stack-cardputer-adv-amateur-radio-toolkit/",
-          "title": "[9M2PJU] Cardputer HamOS: 47 Amateur Radio Apps in One Pocket Firmware for the M5Stack Cardputer ADV",
-          "source": "",
-          "theme_pct": 94,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://blog.adafruit.com/2026/12/01/an-epaper-tag-updated-over-nfc-from-your-phone/",
-          "title": "[Adafruit Blog] An ePaper tag updated over NFC from your phone",
-          "source": "",
-          "theme_pct": 94,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://3dprintingindustry.com/news/fraunhofer-ilt-repairs-landing-gear-without-replacing-it-257526/?utm_source=rss&utm_medium=rss&utm_campaign=fraunhofer-ilt-repairs-landing-gear-without-replacing-it",
-          "title": "[3D Printing Industry] Fraunhofer ILT Repairs Landing Gear Without Replacing It",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "aired in the roundup; not picked for the deep dive",
-          "aired": true
-        },
-        {
-          "kind": "deep_dive",
-          "url": "https://3dprintingindustry.com/news/u-s-army-patents-dual-polymer-filament-that-doubles-interlayer-strength-257513/?utm_source=rss&utm_medium=rss&utm_campaign=u-s-army-patents-dual-polymer-filament-that-doubles-interlayer-strength",
-          "title": "[3D Printing Industry] U.S. Army Patents Dual-Polymer Filament That Doubles Interlayer Strength",
-          "source": "",
-          "theme_pct": 93,
-          "reason": "not picked for the deep dive",
-          "aired": false
-        }
-      ],
-      "deep_dive": {
-        "question": "When a maker's repair or diagnostic tool fails or causes harm, who should carry the risk and responsibility: the owner, the maker, the vendor, or the standards body and law?",
-        "riley": "The owner should do first-line maintenance and diagnosis, the maker and vendor should design for repairability and publish documentation, and a community of checkers at repair cafés and shared benches provides the practical verification layer.",
-        "casey": "The risk of failures falls disproportionately on the household with the least capacity to absorb it, and without vendor-published failure data, standards, or legal duties, the owner cannot reliably assess or control the risk of tools that command parts.",
-        "resolution": "They did not fully resolve the question. They agreed that a record is needed and that a bench test with engine off and on is a practical gate, and that the vendor owes published failure data. Casey still doubts the household can be the first reader, and Riley concedes the neighbour and vendor come before any standards body, so the question of who reads first when the cause is undocumented was left",
-        "topics": [
-          "Owner maintenance of 3D printer build plates and cheap failures",
-          "Diagnostic tools built from disassembled engine code and the risks of commanding vehicle parts",
-          "Repair café growth, registration counts, and volunteer activity",
-          "Right-to-repair legislation, state counts, and EU battery rules affecting devices like the Switch 2",
-          "Design for repairability and the role of vendor-published failure data"
-        ],
-        "sources": [
-          {
-            "title": "My biggest 3D printing mistake was neglecting my build plate, here's what I learned",
-            "url": "https://www.howtogeek.com/my-biggest-3d-printing-mistake-was-neglecting-my-build-plate-heres-what-i-learned/"
-          }
-        ]
-      }
-    },
-    "adherence": {
-      "frame": "kept",
-      "order": "loose",
-      "bridges": "loose",
-      "question": "kept",
-      "stances": "kept",
-      "beats": "kept",
-      "landing": "loose",
-      "theme": "kept"
-    },
-    "theme": "Repair Culture & Practical Tech"
   }
 ]
