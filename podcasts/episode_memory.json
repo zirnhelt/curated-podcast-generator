@@ -1,25 +1,4 @@
 {
-  "2026-11-27": {
-    "timestamp": 1795767302.809161,
-    "topics": [
-      "[Williams Lake Tribune] Weather blamed for lower attendance ",
-      "[Williams Lake Tribune] Holiday traditions and sights infuse",
-      "[news releases] Government of Canada and Lheidli T\u2019enneh Fir",
-      "[My Cariboo Now] Cariboo expected to see warmer-than-normal ",
-      "[Quesnel Cariboo Observer] City of Quesnel secures funding f",
-      "[japantimes.co.jp] Climate change intensified Indonesia\u2019s wo",
-      "[theguardian.com] Climate-driven extreme weather kills tens ",
-      "[My Cariboo Now] Endangered whitebark pine planted in Chilco"
-    ],
-    "themes": [
-      "rural development",
-      "environmental impact",
-      "Indigenous tech"
-    ],
-    "date": "2026-11-27",
-    "focus": null,
-    "focus_name": null
-  },
   "2026-11-28": {
     "timestamp": 1795853778.856327,
     "topics": [
@@ -745,5 +724,25 @@
     "date": "2027-01-01",
     "focus": "wildfire-resilience",
     "focus_name": "Wildfire & Climate Resilience"
+  },
+  "2027-01-02": {
+    "timestamp": 1798877681.731139,
+    "topics": [
+      "[Williams Lake Tribune] Williams Lake Stampede Street Party ",
+      "[Williams Lake Tribune] Holiday gift wrapping supports Willi",
+      "[Quesnel Cariboo Observer] Northern Health announces first P",
+      "[CFJC Today Kamloops] First ER closure of 2027 to impact Nic",
+      "[Williams Lake Tribune] The year in B.C. politics: Top story",
+      "[Quesnel Cariboo Observer] Quesnel SAR volunteered more than",
+      "[Quesnel Cariboo Observer] Quesnel citizens lends voice to H",
+      "[Williams Lake Tribune] Cariboo Regional District seeks comp"
+    ],
+    "themes": [
+      "rural development",
+      "Indigenous tech"
+    ],
+    "date": "2027-01-02",
+    "focus": null,
+    "focus_name": null
   }
 }
