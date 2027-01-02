@@ -1,33 +1,4 @@
 {
-  "2026-10-03": {
-    "timestamp": 1791015331.210307,
-    "date": "2026-10-03",
-    "theme": "Cariboo Local Affairs",
-    "focus": null,
-    "anchor": "small-better-or-excuse",
-    "central_question": "Does small-town governance deliver better accountability through proximity, or does it fail due to insufficient staff capacity and public scrutiny?",
-    "riley_position": "Small towns can be accountable because voters know their candidates and have demonstrated willingness to remove incumbents; a large field of newcomers shows the pipeline of willing candidates is open, not a sign of a captured system.",
-    "riley_key_evidence": [
-      "Walt Cobb won the 2018 mayoral race with 60.4% of the vote but finished third in 2022 when Rathor won with 34.1%, showing voters will punish underperforming incumbents",
-      "In 2022 Williams Lake had four serious mayoral candidates, and council had fourteen candidates running, demonstrating public engagement",
-      "Leaders and involved candidates like Sheldon Clare and Doerkson show up in their ridings and need strong margins to win"
-    ],
-    "casey_position": "Small-town accountability is illusory without external oversight; the public record is too thin to evaluate most candidates, acclaimed positions face no scrutiny, and without a professional press or integrity infrastructure, small size merely means insular decision-making.",
-    "casey_key_evidence": [
-      "Michael Franklin runs unopposed for the school board trustee seat, Steve Forseth and Maureen LeBourdais were both acclaimed as regional directors with no record publicly available",
-      "Scott Nelson, a council candidate, faces a June 2025 B.C. Supreme Court petition alleging breach of fiduciary duty and misappropriated funds, with a consent order in August 2025, yet a small council has no integrity commissioner to investigate",
-      "Surinderpal Rathor's record as mayor has not been established from available sources; his own Facebook lists seven council terms from 1993-2014 but his actual mayoral accomplishments are undocumented"
-    ],
-    "resolution": "The debaters agreed they lack sufficient information but identified a concrete test: asking each candidate and the city to publicly list deferred projects and priorities that couldn't be completed due to staff constraints, which would reveal whether capacity limits are tracked and what they actually mean in practice.",
-    "topics_covered": [
-      "Mayoral accountability and voter behavior in the 2018 and 2022 Williams Lake elections",
-      "Council candidate diversity and the significance of eight first-time candidates versus established candidates with known records",
-      "Regional district acclamations in Areas D and F and the lack of public scrutiny for unopposed positions",
-      "Scott Nelson's unresolved business lawsuit and the absence of an integrity commissioner in small-town governance",
-      "The role of local media (Tribune) and the conflict of interest when a reporter becomes a candidate",
-      "School board trustee Michael Franklin running unopposed and the challenge of evaluating single candidates"
-    ]
-  },
   "2026-10-04": {
     "timestamp": 1791105290.392168,
     "date": "2026-10-04",
@@ -2521,6 +2492,33 @@
       "Early-warning systems and the cost of evacuation during El Nino flooding in South America",
       "Unbudgeted costs of livestock loss, evacuation, and healthcare surge capacity",
       "Application of these funding gaps to Cariboo ranch families and rural fire districts"
+    ]
+  },
+  "2027-01-02": {
+    "timestamp": 1798877683.769591,
+    "date": "2027-01-02",
+    "theme": "Cariboo Local Affairs",
+    "focus": null,
+    "anchor": "quesnel-fireSmart-funding",
+    "central_question": "Who pays when local bodies carry work or losses that no budget line covers, and does asking the province count as naming a payer?",
+    "riley_position": "Local volunteer and community costs should be made visible and assigned a named, rule-based payer (budget line, payout rule, or dated provincial responsibility) rather than left unfunded.",
+    "riley_key_evidence": [
+      "Quesnel Search and Rescue volunteers logged 5,578 hours and 41 minutes in 2026 across 36 active members",
+      "Quesnel council pay rises annually by the B.C. Stats September CPI, three per cent this year",
+      "Williams Lake's endowment fund held $634,419 as of August 31st, before a $25,000 corporate donation"
+    ],
+    "casey_position": "Unfunded work and losses are currently absorbed by individuals and ranchers, and a figure or a request letter is not a payer; the payer and the mechanism remain unnamed.",
+    "casey_key_evidence": [
+      "The staff report puts the cost of Quesnel's council pay raise at about $6,000 and does not cost the search hours",
+      "Williams Lake's fund has no payout rule yet; council is still deliberating annual allocations, so it pays nobody",
+      "The CRD letter to the Ministry of Finance on December 4th names no amount, no date, and no answer from the province"
+    ],
+    "resolution": "No agreement was reached. Both agreed the question has no named payer yet; Riley proposed naming options (province, ICBC, or ranchers) and putting the question on the CRD agenda, while Casey doubted the province would answer and said the question is at least now named.",
+    "topics_covered": [
+      "Unfunded volunteer labour and replacement-cost reporting for Quesnel Search and Rescue",
+      "Williams Lake endowment fund design and the need for a payout rule",
+      "Cariboo Regional District request for compensation for livestock killed on open range and ICBC's role",
+      "SOGI 123 removal from B.C. schools and district-level funding decisions"
     ]
   }
 }

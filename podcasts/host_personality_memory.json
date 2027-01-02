@@ -70,11 +70,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-09",
-        "clue": "funding-risk:x \u2014 concedes hosting costs need a community budget line",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-03",
         "clue": "pilot-skepticism:- \u2014 dismisses 'only a pilot' objection as cheap",
         "occurrences": 1
@@ -152,6 +147,16 @@
       {
         "date": "2026-12-31",
         "clue": "structural-lens:x \u2014 Riley concedes design should follow the Nation's location veto",
+        "occurrences": 1
+      },
+      {
+        "date": "2027-01-02",
+        "clue": "structural-lens:+ \u2014 insists payers be named before calls come",
+        "occurrences": 1
+      },
+      {
+        "date": "2027-01-02",
+        "clue": "community-trust:~ \u2014 cites Williams Lake fund as a payer under construction",
         "occurrences": 1
       }
     ],
@@ -369,11 +374,6 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-31",
-        "clue": "evidence-bar:x \u2014 Casey admits written no is already clear at Eastport",
-        "occurrences": 2
-      },
-      {
         "date": "2026-12-29",
         "clue": "structural-lens:~ \u2014 Separates rancher loss from mine operator liability",
         "occurrences": 2
@@ -449,8 +449,13 @@
         "occurrences": 1
       },
       {
-        "date": "2026-12-31",
-        "clue": "funding-risk:+ \u2014 Casey stresses the bad year falls on communities",
+        "date": "2027-01-02",
+        "clue": "funding-risk:+ \u2014 repeatedly flags rules can be rewritten by councils",
+        "occurrences": 2
+      },
+      {
+        "date": "2027-01-02",
+        "clue": "rural-context:~ \u2014 grants ranchers' losses are real but boundary confusion matters",
         "occurrences": 1
       }
     ],
