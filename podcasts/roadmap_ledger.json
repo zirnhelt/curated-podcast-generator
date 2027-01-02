@@ -864,8 +864,8 @@
       "title": "Deep dive lines repeat roundup card figures after the polish pass.",
       "detail": "On 2026-11-18, three deep dive lines still retold the roundup after polish, including the Arc A750 tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove the overlap, so the same specific figures aired twice in one episode. The deep dive prompt should be tightened so it does not re-explain roundup items, or a check should reject deep dive sentences that repeat a roundup card's specific numbers before the script is accepted.",
       "source": "review",
-      "status": "open",
-      "occurrences": 2,
+      "status": "retired",
+      "occurrences": 0,
       "first_seen": "2026-11-18",
       "seen": [
         "2026-11-18",
@@ -1177,7 +1177,20 @@
       "signal": "off-theme-deep-dive",
       "signal_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    {
+      "id": "held-articles-released-zero-on-climate-focus-cluster",
+      "title": "Focus routing held eleven articles and released none into the roundup pool.",
+      "detail": "On 2027-01-02 focus routing held 11 articles and released 0, with six of the held set targeting Earth Systems & Climate Science and all dated 2027-01-03, and the roundup was built entirely from local material. The 45 stories cut by NEWS_ROUNDUP_COUNT are documented as by design, but the held climate cluster has no release path on this day. Closing this means confirming whether the focus-to-day schedule should release held articles when their target focus is not scheduled, and recording that decision in the config.",
+      "source": "review",
+      "status": "pending",
+      "occurrences": 1,
+      "first_seen": "2027-01-02",
+      "seen": [
+        "2027-01-02"
+      ],
+      "last_seen": "2027-01-02"
     }
   ],
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }

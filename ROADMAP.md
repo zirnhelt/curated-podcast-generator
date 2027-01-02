@@ -41,17 +41,10 @@ written outside the markers is never touched.
 
 <!-- reviews:begin -->
 
-_Distilled from the daily reviews by `episode_review.py` (2026-11-18..2027-01-01) — 2 open. An
+_Distilled from the daily reviews by `episode_review.py` (2026-12-25..2027-01-01) — 1 open. An
 item with a signal closes itself once the signal has been absent for 3 days. Check a box to
 close one; it comes back only if the reviews raise it 2 more times._
 
-- [ ] **Deep dive lines repeat roundup card figures after the polish pass.** On 2026-11-18,
-      three deep dive lines still retold the roundup after polish, including the Arc A750
-      tokens-per-second example (about 19 to 22, then around 33). The polish pass did not remove
-      the overlap, so the same specific figures aired twice in one episode. The deep dive prompt
-      should be tightened so it does not re-explain roundup items, or a check should reject deep
-      dive sentences that repeat a roundup card's specific numbers before the script is
-      accepted. (signal `degraded:script/roundup-echo`; seen in 2 reviews, latest 2026-12-30)
 - [ ] **One roundup claim aired without support because claim-check found no usable rewrite.**
       The script/claim-check degradation records 1 claim aired without support, either because
       no usable rewrite existed or because the story's lead sentence was the claim. Citation
